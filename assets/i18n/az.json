@@ -88,6 +88,7 @@
  "working": "işləyir…",
  "multiApiHelp": "Birdən çox API məzmununuzu öyrədir: ucuz şagird qız (məs.: Gemini Flash-Lite, DeepSeek, NVIDIA) əvvəlcə cəhd edir; başqa API-dən olan güclü müəllimə (məs.: Claude, ChatGPT, Watson) düzəldir, qiymət verir və terminləri sadalayır. Onun öyrətdikləri cihazınızda yaddaşa və lüğətə çevrilir — növbəti dəfə ucuz olan artıq özü bacarır və güclü olana yenidən ödəmirsiniz. Qarışdıra bilərsiniz: öyrədən, öyrənənlə eyni şirkətdən olmaq məcburiyyətində deyil.",
  "guideStep": "Addım {0} / {1}",
+ "progress": "İrəliləyiş",
  "guide1Title": "1. Nə istəyirsiniz?",
  "guide1Help": "Tapşırığı bir cümlə ilə yazın. Kod istəyə bağlıdır.",
  "guide2Title": "2. Açarınız (istəyə bağlı)",

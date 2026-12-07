@@ -1,5 +1,5 @@
-import {PROVIDERS,runSchool,classify,buildPrompt,trainSchool,memoryPrompt,examSchool,reportCard,notebookMarkdown,graduated,EXAMPLE_SCHOOL} from './escola.js?v=rev1';
-import {createMusic,SPOTIFY_PLAYLIST_URL} from './musica.js?v=rev1';
+import {PROVIDERS,runSchool,classify,buildPrompt,trainSchool,memoryPrompt,examSchool,reportCard,notebookMarkdown,graduated,EXAMPLE_SCHOOL} from './escola.js?v=rev2';
+import {createMusic,SPOTIFY_PLAYLIST_URL} from './musica.js?v=rev2';
 // português, guarani em segundo, inglês em terceiro
 export const LANGS=[['pt','Português'],['gn',"Avañe'ẽ (guarani)"],['en','English'],['es','Español'],['fr','Français'],['ar','العربية'],['da','Dansk'],['de','Deutsch'],['zh','中文'],['ja','日本語'],['ru','Русский'],['sl','Slovenščina'],['uk','Українська'],['az','Azərbaycan'],['it','Italiano'],['rm','Rumantsch'],['fa','فارسی'],['af','Afrikaans'],['zu','isiZulu'],['xh','isiXhosa'],['id','Bahasa Indonesia'],['eo','Esperanto'],['sv','Svenska'],['ga','Gaeilge'],['jv','Basa Jawa'],['zh-TW','繁體中文'],['hi','हिन्दी'],['ko','한국어'],['tr','Türkçe'],['vi','Tiếng Việt'],['th','ไทย'],['pl','Polski'],['nl','Nederlands'],['he','עברית']];
 const RTL=new Set(['ar','fa','he']);
@@ -11,11 +11,12 @@ function applyDict(){
   document.title=t('title');
   document.querySelectorAll('[data-i18n]').forEach(e=>e.textContent=t(e.dataset.i18n));
   document.querySelectorAll('[data-i18n-ph]').forEach(e=>e.placeholder=t(e.dataset.i18nPh));
+  document.querySelectorAll('[data-i18n-aria]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.i18nAria)));
   renderRooms();renderStats();renderLibrary();renderMemory();showStep(guideStep,false);
 }
 async function setLang(code){
   lang=LANGS.some(l=>l[0]===code)?code:'pt';
-  try{dict=await(await fetch(`assets/i18n/${lang}.json?v=rev1`)).json();}catch{dict={};}
+  try{dict=await(await fetch(`assets/i18n/${lang}.json?v=rev2`)).json();}catch{dict={};}
   localStorage.setItem('sala-lang',lang);$('#lang').value=lang;applyDict();
 }
 // chaves: só memória da aba, nunca localStorage

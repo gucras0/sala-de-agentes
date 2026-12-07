@@ -88,6 +88,7 @@
  "working": "dela…",
  "multiApiHelp": "Več kot en API usposablja vašo vsebino: poceni učenka (npr.: Gemini Flash-Lite, DeepSeek, NVIDIA) poskusi prva; močna učiteljica iz drugega API-ja (npr.: Claude, ChatGPT, Watson) popravi, da oceno in našteje izraze. Kar uči, postane pomnilnik in glosar na vaši napravi — naslednjič poceni že zmore sama in močni ne plačate znova. Lahko mešate: tista, ki uči, ni nujno iz istega podjetja kot tista, ki se uči.",
  "guideStep": "Korak {0} od {1}",
+ "progress": "Napredek",
  "guide1Title": "1. Kaj želite?",
  "guide1Help": "Nalogo napišite v enem stavku. Koda ni obvezna.",
  "guide2Title": "2. Vaš ključ (neobvezno)",

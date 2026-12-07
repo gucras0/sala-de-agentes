@@ -88,6 +88,7 @@
  "exampleSchool": "Ekzemplo: Colégio Marista Arquidiocesano",
  "multiApiHelp": "Pli ol unu API trejnanta vian enhavon: la malmultekosta lernantino (ekz.: Gemini Flash-Lite, DeepSeek, NVIDIA) provas unue; la forta instruistino de alia API (ekz.: Claude, ChatGPT, Watson) korektas, donas noton kaj listigas terminojn. Kion ŝi instruas fariĝas memoro kaj glosaro en via aparato — venontfoje, la malmultekosta jam sukcesas sola kaj vi ne pagas la fortan denove. Vi povas miksi: kiu instruas ne devas esti de la sama firmao kiel kiu lernas.",
  "guideStep": "Paŝo {0} el {1}",
+ "progress": "Progreso",
  "guide1Title": "1. Kion vi volas?",
  "guide1Help": "Skribu la taskon en unu frazo. Kodo estas laŭvola.",
  "guide2Title": "2. Via ŝlosilo (laŭvola)",

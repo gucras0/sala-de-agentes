@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-07 — rev2 (revisão Gemini)
+- Service worker: o fallback offline para `index.html` agora só vale para navegação (`mode==='navigate'`). Asset ou dicionário de língua sem cache e sem rede devolve erro de rede — nunca HTML no lugar do arquivo pedido. Cache hit continua servido; API de IA continua nunca interceptada nem cacheada.
+- Acessibilidade traduzida: `aria-label` de idioma, progresso e dificuldade saíram do texto fixo e entram pelo dicionário (`data-i18n-aria`), nas 34 línguas (110 chaves, guarani em segundo; chave nova `progress`).
+- Código limpo no fim: versão única `rev2`/SW v6 em index, imports e pré-cache; suíte verde (4 arquivos, novo `revisao-gemini.test.mjs` testando o SW por comportamento).
+
 ## 2026-12-07 — rev1 (revisão de segurança e fallback)
 - Removido backup `.tar.gz` do repositório e adicionado `.gitignore` (`*.tar.gz`, `*backup*`, logs, caches). Snapshot vai pra GitHub Releases, não pro Git. READMEs nas 34 línguas continuam na raiz por regra do projeto (tradução total, guarani em segundo).
 - Chave auditada: só memória da aba (objeto JS + campo password sem autocomplete), nunca localStorage/sessionStorage/cookie/URL; trocar de língua não apaga a chave digitada.

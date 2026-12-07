@@ -88,6 +88,7 @@
  "subjExam": "Ikamelo lokuhlolwa",
  "multiApiHelp": "Ama-API angaphezu kweyodwa aqeqesha okuqukethwe kwakho: umfundi wesifazane oshibhile (isib.: Gemini Flash-Lite, DeepSeek, NVIDIA) uzama kuqala; uthisha wesifazane onamandla ovela kwenye i-API (isib.: Claude, ChatGPT, Watson) uyalungisa, unika amaphuzu futhi ubala amagama. Lokho akufundisayo kuba inkumbulo nohlu lwamagama kudivayisi yakho — ngokuzayo oshibhile usezokwazi yedwa futhi awukhokheli onamandla futhi. Ungaxuba: ofundisayo akudingeki abe yinkampani efanayo nalowo ofundayo.",
  "guideStep": "Isinyathelo {0} kwangu-{1}",
+ "progress": "Inqubekelaphambili",
  "guide1Title": "1. Ufunani?",
  "guide1Help": "Bhala umsebenzi ngomusho owodwa. Ikhodi ayidingeki.",
  "guide2Title": "2. Ukhiye wakho (ongakhetha)",

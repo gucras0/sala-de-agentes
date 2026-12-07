@@ -88,6 +88,7 @@
  "subjExam": "Sala de prova",
  "multiApiHelp": "Mais de uma API treinando o seu conteúdo: a aluna barata (ex.: Gemini Flash-Lite, DeepSeek, NVIDIA) tenta primeiro; a professora forte de outra API (ex.: Claude, ChatGPT, Watson) corrige, dá nota e lista termos. O que ela ensina vira memória e glossário no seu aparelho — na próxima, a barata já acerta sozinha e você não paga a forte de novo. Pode misturar: quem ensina não precisa ser da mesma empresa de quem aprende.",
  "guideStep": "Passo {0} de {1}",
+ "progress": "Progresso",
  "guide1Title": "1. O que você quer?",
  "guide1Help": "Escreva a tarefa em uma frase. Código é opcional.",
  "guide2Title": "2. Sua chave (opcional)",

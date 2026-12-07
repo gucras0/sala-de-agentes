@@ -1,16 +1,16 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Sala de Agentes</title><meta name="description" content="A escola das IAs: tarefa simples pra IA barata, difícil pra forte. Economiza fichinha, no navegador.">
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#17243d">
-<link rel="stylesheet" href="assets/app.css?v=rev1"></head><body>
+<link rel="stylesheet" href="assets/app.css?v=rev2"></head><body>
 <header class="card"><h1 data-i18n="title">Sala de Agentes</h1><p data-i18n="subtitle"></p>
-<label><span data-i18n="language"></span> <select id="lang" aria-label="language"></select></label></header>
+<label><span data-i18n="language"></span> <select id="lang" data-i18n-aria="language" aria-label="Selecione seu idioma"></select></label></header>
 <main>
 <!-- Interface guiada KISS: um caminho só, passo a passo. Um passo por
      tela, um botão amarelo pra continuar; treinamento, prova, boletim
      e o resto moram em Mais opções, sem competir com o caminho. -->
 <section class="card" id="guide">
 <p id="guideStep" aria-live="polite"></p>
-<progress id="guideBar" max="3" value="1" aria-label="progresso"></progress>
+<progress id="guideBar" max="3" value="1" data-i18n-aria="progress" aria-label="Progresso"></progress>
 
 <div class="step" data-step="1">
 <h2 data-i18n="guide1Title" tabindex="-1"></h2><p data-i18n="guide1Help"></p>
@@ -19,7 +19,7 @@
 <details><summary data-i18n="code"></summary>
 <textarea id="code" rows="5" data-i18n-ph="codePh" spellcheck="false"></textarea></details>
 <details><summary data-i18n="difficulty"></summary>
-<select id="difficulty" aria-label="difficulty">
+<select id="difficulty" data-i18n-aria="difficulty" aria-label="Dificuldade">
 <option value="auto" data-i18n="auto"></option><option value="simple" data-i18n="simple"></option>
 <option value="medium" data-i18n="medium"></option><option value="hard" data-i18n="hard"></option></select></details>
 <button id="example" class="secondary" data-i18n="example"></button>
@@ -82,4 +82,4 @@
 <a href="https://humanrights.bio.link/" rel="noopener">humanrights.bio.link</a></p>
 <div id="music" aria-hidden="true"></div></footer>
 <noscript><p>Precisa de JavaScript ligado.</p></noscript>
-<script type="module" src="assets/app.js?v=rev1"></script></body></html>
+<script type="module" src="assets/app.js?v=rev2"></script></body></html>

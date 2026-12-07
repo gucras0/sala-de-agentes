@@ -88,6 +88,7 @@
  "subjExam": "Igumbi lovavanyo",
  "multiApiHelp": "Ii-API ezingaphezu kwesinye ziqeqesha umxholo wakho: umfundi wasetyhini onexabiso eliphantsi (umz.: Gemini Flash-Lite, DeepSeek, NVIDIA) uzama kuqala; utitshalakazi onamandla ovela kwenye i-API (umz.: Claude, ChatGPT, Watson) uyalungisa, unika amanqaku kwaye udwelisa amagama. Oko akufundisayo kuba yinkumbulo noluhlu lwamagama kwisixhobo sakho — kwixesha elizayo onexabiso eliphantsi sele ekwazi yedwa kwaye awuhlawuli onamandla kwakhona. Ungaxuba: ofundisayo akufuneki abe yinkampani enye nalowo ufundayo.",
  "guideStep": "Inyathelo {0} kwe {1}",
+ "progress": "Inkqubela-phambili",
  "guide1Title": "1. Ufuna ntoni?",
  "guide1Help": "Bhala umsebenzi ngesivakalisi esinye. Ikhowudi ayinyanzelekanga.",
  "guide2Title": "2. Isitshixo sakho (okukhethwa)",

@@ -88,6 +88,7 @@
  "subjExam": "Ruang ujian",
  "multiApiHelp": "Lebih dari satu API melatih kontenmu: siswi murah (mis.: Gemini Flash-Lite, DeepSeek, NVIDIA) mencoba dulu; ibu guru kuat dari API lain (mis.: Claude, ChatGPT, Watson) mengoreksi, memberi nilai, dan mendaftar istilah. Apa yang ia ajarkan menjadi memori dan glosarium di perangkatmu — lain kali yang murah sudah bisa sendiri dan kamu tidak membayar yang kuat lagi. Boleh dicampur: yang mengajar tidak harus dari perusahaan yang sama dengan yang belajar.",
  "guideStep": "Langkah {0} dari {1}",
+ "progress": "Kemajuan",
  "guide1Title": "1. Apa yang kamu mau?",
  "guide1Help": "Tulis tugas dalam satu kalimat. Kode opsional.",
  "guide2Title": "2. Kunci kamu (opsional)",

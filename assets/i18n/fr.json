@@ -88,6 +88,7 @@
  "exampleSchool": "Exemple : Colégio Marista Arquidiocesano",
  "multiApiHelp": "Plus d'une API pour entraîner votre contenu : l'élève bon marché (ex. : Gemini Flash-Lite, DeepSeek, NVIDIA) essaie d'abord ; la professeure forte d'une autre API (ex. : Claude, ChatGPT, Watson) corrige, donne une note et liste les termes. Ce qu'elle enseigne devient mémoire et glossaire sur votre appareil — la prochaine fois, celle bon marché réussit déjà toute seule et vous ne payez plus la forte. Vous pouvez mélanger : celle qui enseigne n'a pas besoin d'être de la même entreprise que celle qui apprend.",
  "guideStep": "Étape {0} sur {1}",
+ "progress": "Progression",
  "guide1Title": "1. Que voulez-vous ?",
  "guide1Help": "Écrivez la tâche en une phrase. Le code est optionnel.",
  "guide2Title": "2. Votre clé (optionnelle)",

@@ -88,6 +88,7 @@
  "exampleSchool": "Techapyrã: Colégio Marista Arquidiocesano",
  "multiApiHelp": "Heta API ombo'e nde mba'ekuaa: temimbo'e ibaratóva (techapyrã: Gemini Flash-Lite, DeepSeek, NVIDIA) oñeha'ã tenonde; mbo'ehára imbaretéva ambue API-gua (techapyrã: Claude, ChatGPT, Watson) omyatyrõ, ome'ẽ nota ha omoĩ ñe'ẽnguéra ryru. Mba'épa ombo'e oiko mandu'a ha ñe'ẽnguéra ryru nde aparato-pe — ambue jave, ibaratóva ojapo porã ijehegui ha nderehepyme'ẽvéi imbaretévape. Ikatu rembojehe'a: ombo'éva ndaha'éi tekotevẽ peteĩ empresa-gua oikuaáva ndive.",
  "guideStep": "Paso {0} {1}-gui",
+ "progress": "Ñemotenonde",
  "guide1Title": "1. Mba'épa reipotáva?",
  "guide1Help": "Ehai nde rembiapo peteĩ ñe'ẽme. Kódigo ikatu ndaipóri.",
  "guide2Title": "2. Nde llave (ikatu ndaipóri)",

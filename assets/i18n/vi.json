@@ -88,6 +88,7 @@
  "subjExam": "Phòng thi",
  "multiApiHelp": "Hơn một API huấn luyện nội dung của bạn: học sinh nữ rẻ (ví dụ: Gemini Flash-Lite, DeepSeek, NVIDIA) thử trước; cô giáo mạnh từ một API khác (ví dụ: Claude, ChatGPT, Watson) sửa, cho điểm và liệt kê thuật ngữ. Những gì cô dạy trở thành bộ nhớ và bảng thuật ngữ trên thiết bị của bạn — lần sau bạn rẻ đã tự làm đúng và bạn không phải trả cho cô mạnh nữa. Bạn có thể trộn: người dạy không cần cùng công ty với người học.",
  "guideStep": "Bước {0} / {1}",
+ "progress": "Tiến độ",
  "guide1Title": "1. Bạn muốn gì?",
  "guide1Help": "Viết nhiệm vụ trong một câu. Mã là tùy chọn.",
  "guide2Title": "2. Khóa của bạn (tùy chọn)",

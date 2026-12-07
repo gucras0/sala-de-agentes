@@ -88,6 +88,7 @@
  "working": "arbejder…",
  "multiApiHelp": "Mere end én API træner dit indhold: den billige elev (fx Gemini Flash-Lite, DeepSeek, NVIDIA) prøver først; den stærke lærerinde fra en anden API (fx Claude, ChatGPT, Watson) retter, giver karakter og oplister termer. Det, hun lærer fra sig, bliver til hukommelse og ordliste på din enhed — næste gang klarer den billige det selv, og du betaler ikke den stærke igen. Du kan blande: den, der underviser, behøver ikke være fra samme firma som den, der lærer.",
  "guideStep": "Trin {0} af {1}",
+ "progress": "Fremskridt",
  "guide1Title": "1. Hvad vil du?",
  "guide1Help": "Skriv opgaven i én sætning. Kode er valgfri.",
  "guide2Title": "2. Din nøgle (valgfri)",

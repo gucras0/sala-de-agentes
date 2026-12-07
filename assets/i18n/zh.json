@@ -88,6 +88,7 @@
  "exampleSchool": "示例: Colégio Marista Arquidiocesano",
  "multiApiHelp": "多个API训练你的内容：便宜的学生（例如：Gemini Flash-Lite、DeepSeek、NVIDIA）先尝试；另一个API的强老师（例如：Claude、ChatGPT、Watson）批改、打分并列出术语。她教的内容会变成你设备上的记忆和术语表——下一次，便宜的学生自己就能做对，你不用再付钱给强的。可以混合：教的人不必和学的人来自同一家公司。",
  "guideStep": "第 {0} 步，共 {1} 步",
+ "progress": "进度",
  "guide1Title": "1. 你想要什么？",
  "guide1Help": "用一句话写下任务。代码可选。",
  "guide2Title": "2. 你的密钥（可选）",

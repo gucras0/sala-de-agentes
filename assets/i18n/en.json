@@ -88,6 +88,7 @@
  "exampleSchool": "Example: Colégio Marista Arquidiocesano",
  "multiApiHelp": "More than one API training your content: the cheap student (e.g. Gemini Flash-Lite, DeepSeek, NVIDIA) tries first; the strong teacher from another API (e.g. Claude, ChatGPT, Watson) corrects, gives a grade and lists terms. What she teaches becomes memory and a glossary on your device — next time, the cheap one already gets it right on her own and you don't pay the strong one again. You can mix: whoever teaches doesn't need to be from the same company as whoever learns.",
  "guideStep": "Step {0} of {1}",
+ "progress": "Progress",
  "guide1Title": "1. What do you want?",
  "guide1Help": "Write the task in one sentence. Code is optional.",
  "guide2Title": "2. Your key (optional)",

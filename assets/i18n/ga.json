@@ -88,6 +88,7 @@
  "subjExam": "Seomra scrúdaithe",
  "multiApiHelp": "Tá níos mó ná API amháin ag cur oiliúna ar d'ábhar: déanann an dalta baineann shaor (m.sh. Gemini Flash-Lite, DeepSeek, NVIDIA) iarracht ar dtús; ceartaíonn an banmhúinteoir láidir ó API eile (m.sh. Claude, ChatGPT, Watson), tugann sí marc agus liostaíonn sí téarmaí. Éiríonn an méid a mhúineann sí ina chuimhne agus ina gluais ar do ghléas — an chéad uair eile, éireoidh leis an gceann saor léi féin agus ní íocfaidh tú an ceann láidir arís. Is féidir leat iad a mheascadh: ní gá don té a mhúineann a bheith ón gcomhlacht céanna leis an té a fhoghlaimíonn.",
  "guideStep": "Céim {0} as {1}",
+ "progress": "Dul chun cinn",
  "guide1Title": "1. Cad atá uait?",
  "guide1Help": "Scríobh an tasc in abairt amháin. Tá cód roghnach.",
  "guide2Title": "2. D'eochair (roghnach)",

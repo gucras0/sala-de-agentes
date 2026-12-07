@@ -88,6 +88,7 @@
  "subjExam": "Ruang ujian",
  "multiApiHelp": "Luwih saka siji API nglatih isimu: murid wadon sing murah (contone: Gemini Flash-Lite, DeepSeek, NVIDIA) nyoba dhisik; guru wadon sing kuwat saka API liya (contone: Claude, ChatGPT, Watson) mbenerake, menehi biji, lan ndhaptar istilah. Apa sing diwulangake dadi memori lan glosarium ing pirantimu — sabanjure sing murah wis bisa dhewe lan kowe ora mbayar sing kuwat maneh. Oleh dicampur: sing mulang ora kudu saka perusahaan sing padha karo sing sinau.",
  "guideStep": "Langkah {0} saka {1}",
+ "progress": "Kemajuan",
  "guide1Title": "1. Kowe pengin apa?",
  "guide1Help": "Tulis tugas ing sak ukara. Kode opsional.",
  "guide2Title": "2. Kuncimu (opsional)",

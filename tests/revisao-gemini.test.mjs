@@ -1,0 +1,93 @@
+// Revisão Gemini: (1) SW só cai no index.html em navegação offline;
+// (2) aria-label fixos do index.html traduzidos via data-i18n-aria.
+import assert from 'node:assert';
+import fs from 'node:fs';
+import vm from 'node:vm';
+
+// --- (1) sw.js: comportamento, não só texto ---
+const swSrc = fs.readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
+const ORIGIN = 'https://exemplo.github.io';
+function loadSw(cacheEntries) {
+  const store = new Map(Object.entries(cacheEntries));
+  const handlers = {};
+  const sandbox = {
+    console, URL, Response,
+    location: {origin: ORIGIN},
+    fetch: async () => { throw new TypeError('offline'); },
+    caches: {
+      open: async () => ({addAll: async () => {}, put: async () => {}}),
+      keys: async () => [], delete: async () => true,
+      match: async arg => store.get(typeof arg === 'string' ? arg : arg.url),
+    },
+    self: {
+      addEventListener: (type, fn) => { handlers[type] = fn; },
+      skipWaiting: async () => {}, clients: {claim: async () => {}},
+    },
+  };
+  vm.createContext(sandbox);
+  vm.runInContext(swSrc, sandbox);
+  return async request => {
+    let promised;
+    handlers.fetch({request, respondWith: p => { promised = p; }});
+    return promised;
+  };
+}
+const req = (path, mode) => ({method: 'GET', url: ORIGIN + path, mode});
+
+// navegação offline sem cache da rota -> index.html do cache
+{
+  const dispatch = loadSw({'index.html': new Response('<html>sala</html>')});
+  const r = await dispatch(req('/sala-agentes/rota', 'navigate'));
+  assert.equal(await r.text(), '<html>sala</html>', 'navigate offline cai no index.html');
+}
+// GET que não é navegação (asset/i18n) offline sem cache -> erro de rede,
+// nunca o HTML do index no lugar do arquivo pedido
+for (const mode of ['cors', 'no-cors', 'same-origin']) {
+  const dispatch = loadSw({'index.html': new Response('<html>sala</html>')});
+  const r = await dispatch(req('/sala-agentes/assets/i18n/gn.json', mode));
+  assert.equal(r.type, 'error', `${mode} offline sem cache é Response.error()`);
+  assert.equal(r.status, 0, `${mode} offline sem cache não é 200 HTML`);
+}
+// GET que não é navegação, mas está no cache -> serve o cache
+{
+  const url = ORIGIN + '/sala-agentes/assets/app.css';
+  const dispatch = loadSw({[url]: new Response('css'), 'index.html': new Response('<html>sala</html>')});
+  const r = await dispatch(req('/sala-agentes/assets/app.css', 'no-cors'));
+  assert.equal(await r.text(), 'css', 'asset em cache continua servido offline');
+}
+console.log('sw-fallback-navigate OK');
+
+// --- (2) aria-label traduzido ---
+const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+const app = fs.readFileSync(new URL('../assets/app.js', import.meta.url), 'utf8');
+// nenhum aria-label fixo em inglês/português solto dos três controles
+for (const fixed of ['aria-label="language"', 'aria-label="difficulty"', 'aria-label="progresso"'])
+  assert.ok(!html.includes(fixed), `sem aria-label fixo ${fixed}`);
+// os três controles declaram a chave; language/difficulty reaproveitam
+// chaves existentes, progress é a chave nova
+const ariaKeys = [...html.matchAll(/data-i18n-aria="([^"]+)"/g)].map(m => m[1]);
+assert.deepEqual(ariaKeys.sort(), ['difficulty', 'language', 'progress']);
+for (const [id, key] of [['lang', 'language'], ['guideBar', 'progress'], ['difficulty', 'difficulty']]) {
+  const tag = html.match(new RegExp(`<[^>]*id="${id}"[^>]*>`))[0];
+  assert.ok(tag.includes(`data-i18n-aria="${key}"`), `#${id} usa data-i18n-aria="${key}"`);
+}
+// app.js aplica a tradução no mesmo applyDict dos outros data-i18n-*
+assert.ok(app.includes("document.querySelectorAll('[data-i18n-aria]')"), 'applyDict varre data-i18n-aria');
+assert.ok(app.includes("setAttribute('aria-label',t(e.dataset.i18nAria))"), 'aria-label vem do dicionário');
+// 34 línguas (guarani 2ª): paridade de chaves e as três chaves aria
+// preenchidas em todas; fallback inicial do HTML bate com o pt
+const langs = ['pt', 'gn', 'en', 'es', 'fr', 'ar', 'da', 'de', 'zh', 'ja', 'ru', 'sl', 'uk', 'az', 'it', 'rm', 'fa', 'af', 'zu', 'xh', 'id', 'eo', 'sv', 'ga', 'jv', 'zh-TW', 'hi', 'ko', 'tr', 'vi', 'th', 'pl', 'nl', 'he'];
+assert.equal(langs.length, 34); assert.equal(langs[1], 'gn');
+const dicts = Object.fromEntries(langs.map(l =>
+  [l, JSON.parse(fs.readFileSync(new URL(`../assets/i18n/${l}.json`, import.meta.url), 'utf8'))]));
+for (const l of langs) {
+  assert.deepEqual(Object.keys(dicts[l]).sort(), Object.keys(dicts.pt).sort(), `${l} paridade de chaves`);
+  for (const k of ariaKeys) assert.ok(String(dicts[l][k]).trim(), `${l}.${k} preenchido`);
+}
+assert.notEqual(dicts.gn.progress, dicts.pt.progress, 'progress traduzido no guarani');
+assert.notEqual(dicts.en.progress, dicts.pt.progress, 'progress traduzido no inglês');
+for (const [id, key] of [['lang', 'language'], ['guideBar', 'progress'], ['difficulty', 'difficulty']]) {
+  const tag = html.match(new RegExp(`<[^>]*id="${id}"[^>]*>`))[0];
+  assert.ok(tag.includes(`aria-label="${dicts.pt[key]}"`), `#${id} fallback inicial = pt.${key}`);
+}
+console.log('aria-i18n OK 34 línguas x', Object.keys(dicts.pt).length, 'chaves');

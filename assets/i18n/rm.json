@@ -88,6 +88,7 @@
  "subjExam": "Stanza d'examen",
  "multiApiHelp": "Daplü ch'ün API trenescha tes cuntegn: la scolara favuraivla (p.ex. Gemini Flash-Lite, DeepSeek, NVIDIA) emprova l'emprim; la magistra ferma d'in auter API (p.ex. Claude, ChatGPT, Watson) curregia, dat üna nota e lista termins. Quai ch'ella instruescha daventa memoria e glossari sin tes apparat — la proxima giada reussescha la favuraivla suletta e ti na pajas betg danovamain la ferma. Ti pos maschadar: quella chi instruescha na sto betg esser da la medema firma sco quella chi emprenda.",
  "guideStep": "Pass {0} da {1}",
+ "progress": "Progress",
  "guide1Title": "1. Che vulais Vus?",
  "guide1Help": "Scrivai l'incumbensa en ina frasa. Il code è facultativ.",
  "guide2Title": "2. Vossa clav (facultativa)",

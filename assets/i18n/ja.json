@@ -88,6 +88,7 @@
  "exampleSchool": "例: Colégio Marista Arquidiocesano",
  "multiApiHelp": "複数のAPIがあなたのコンテンツを訓練します：安い生徒（例：Gemini Flash-Lite、DeepSeek、NVIDIA）がまず試し、別のAPIの強い先生（例：Claude、ChatGPT、Watson）が直し、点数をつけ、用語を一覧にします。先生が教えたことはあなたの端末でメモリと用語集になります — 次回は安い生徒が一人で正しくでき、強い先生に再び払う必要はありません。混ぜることができます：教える側は、学ぶ側と同じ会社である必要はありません。",
  "guideStep": "{1} ステップ中の {0}",
+ "progress": "進捗",
  "guide1Title": "1. 何をしたいですか？",
  "guide1Help": "タスクを一文で書いてください。コードは任意です。",
  "guide2Title": "2. あなたのキー（任意）",

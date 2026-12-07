@@ -88,6 +88,7 @@
  "exampleSchool": "Voorbeeld: Colégio Marista Arquidiocesano",
  "multiApiHelp": "Meer dan één API die jouw inhoud traint: de goedkope leerlinge (bijv. Gemini Flash-Lite, DeepSeek, NVIDIA) probeert het eerst; de sterke lerares van een andere API (bijv. Claude, ChatGPT, Watson) corrigeert, geeft een cijfer en zet termen op een rij. Wat zij onderwijst, wordt geheugen en woordenlijst op je apparaat — de volgende keer doet de goedkope het al goed in haar eentje en betaal je de sterke niet opnieuw. Je kunt mengen: wie onderwijst hoeft niet van hetzelfde bedrijf te zijn als wie leert.",
  "guideStep": "Stap {0} van {1}",
+ "progress": "Voortgang",
  "guide1Title": "1. Wat wil je?",
  "guide1Help": "Schrijf de taak in één zin. Code is optioneel.",
  "guide2Title": "2. Je sleutel (optioneel)",

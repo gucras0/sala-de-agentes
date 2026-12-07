@@ -88,6 +88,7 @@
  "working": "pracuje…",
  "multiApiHelp": "Więcej niż jedno API szkoli Twoje treści: tania uczennica (np.: Gemini Flash-Lite, DeepSeek, NVIDIA) próbuje jako pierwsza; mocna nauczycielka z innego API (np.: Claude, ChatGPT, Watson) poprawia, wystawia ocenę i wypisuje terminy. To, czego uczy, staje się pamięcią i glosariuszem na Twoim urządzeniu — następnym razem tania poradzi sobie sama i nie płacisz mocnej ponownie. Możesz mieszać: ta, która uczy, nie musi być z tej samej firmy co ta, która się uczy.",
  "guideStep": "Krok {0} z {1}",
+ "progress": "Postęp",
  "guide1Title": "1. Czego chcesz?",
  "guide1Help": "Napisz zadanie w jednym zdaniu. Kod jest opcjonalny.",
  "guide2Title": "2. Twój klucz (opcjonalny)",

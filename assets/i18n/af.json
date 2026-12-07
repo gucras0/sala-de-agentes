@@ -88,6 +88,7 @@
  "subjExam": "Eksamenslokaal",
  "multiApiHelp": "Meer as een API lei jou inhoud op: die goedkoop leerling (bv. Gemini Flash-Lite, DeepSeek, NVIDIA) probeer eerste; die sterk onderwyseres van 'n ander API (bv. Claude, ChatGPT, Watson) verbeter, gee 'n punt en lys terme. Wat sy leer, word geheue en woordelys op jou toestel — volgende keer kry die goedkoop een dit self reg en jy betaal nie weer vir die sterk een nie. Jy kan meng: wie leer gee, hoef nie van dieselfde maatskappy te wees as wie leer nie.",
  "guideStep": "Stap {0} van {1}",
+ "progress": "Vordering",
  "guide1Title": "1. Wat wil jy hê?",
  "guide1Help": "Skryf die taak in een sin. Kode is opsioneel.",
  "guide2Title": "2. Jou sleutel (opsioneel)",
