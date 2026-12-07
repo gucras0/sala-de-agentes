@@ -128,7 +128,7 @@ export async function trainSchool({topic,keys={},models={},endpoints={},projectI
   const studentTask=`Explique e dê um exemplo prático sobre: ${topic}. Seja curta e direta.`;
   const student=await runSchool({task:studentTask,difficulty:'simple',keys,models,endpoints,projectId,fetchImpl,onEvent});
   if(!student.answer)return{student,teacher:null,learned:[],prompt:student.prompt};
-  const teacherTask=`Você é a professora. Corrija a resposta da aluna sobre "${topic}": aponte erros, reescreva corrigida e curta, e termine com uma lista de termos no formato "termo = significado", um por linha.\n\nResposta da aluna:\n${student.answer}`;
+  const teacherTask=`Você é a professora. Corrija a resposta da aluna sobre "${topic}": comece com reforço positivo específico pelo que ela acertou na tarefa e no processo (não elogio vazio à pessoa), diga onde ela está e qual é o próximo passo, aponte erros com calma, reescreva corrigida e curta, e termine com uma lista de termos no formato "termo = significado", um por linha.\n\nResposta da aluna:\n${student.answer}`;
   const teacher=await runSchool({task:teacherTask,difficulty:'hard',keys,models,endpoints,projectId,fetchImpl,onEvent});
   const learned=teacher.answer?parseLearned(teacher.answer):[];
   return{student,teacher,learned,
@@ -150,7 +150,7 @@ export async function examSchool({topic,keys={},models={},endpoints={},projectId
   if(!q.answer)return{questions:q,answers:null,grading:null,score:null,prompt:q.prompt};
   const a=await runSchool({task:`Responda a prova sobre "${topic}", direto e curto:\n\n${q.answer}`,difficulty:'simple',keys,models,endpoints,projectId,fetchImpl,onEvent});
   if(!a.answer)return{questions:q,answers:a,grading:null,score:null};
-  const g=await runSchool({task:`Você é a professora. Corrija a prova sobre "${topic}", diga o que errou e termine com "Nota: X/10".\n\nPerguntas:\n${q.answer}\n\nRespostas da aluna:\n${a.answer}`,difficulty:'hard',keys,models,endpoints,projectId,fetchImpl,onEvent});
+  const g=await runSchool({task:`Você é a professora. Corrija a prova sobre "${topic}", dê reforço positivo específico pelo que acertou na tarefa, diga o que errou e termine com "Nota: X/10".\n\nPerguntas:\n${q.answer}\n\nRespostas da aluna:\n${a.answer}`,difficulty:'hard',keys,models,endpoints,projectId,fetchImpl,onEvent});
   return{questions:q,answers:a,grading:g,score:g.answer?parseScore(g.answer):null};
 }
 export function notebookMarkdown({memory={examples:[],glossary:[]},exams=[],report=[]}={}){

@@ -2,6 +2,8 @@
 
 [pt](README.md) · [gn](README.gn.md) · [en](README.en.md) · [es](README.es.md) · [fr](README.fr.md) · [ar](README.ar.md) · [da](README.da.md) · [de](README.de.md) · [zh](README.zh.md) · [ja](README.ja.md) · [ru](README.ru.md) · [sl](README.sl.md) · [uk](README.uk.md) · [az](README.az.md) · [it](README.it.md) · [rm](README.rm.md) · [fa](README.fa.md) · [af](README.af.md) · [zu](README.zu.md) · [xh](README.xh.md) · [id](README.id.md) · [eo](README.eo.md) · [sv](README.sv.md) · [ga](README.ga.md) · [jv](README.jv.md) · [zh-TW](README.zh-TW.md) · [hi](README.hi.md) · [ko](README.ko.md) · [tr](README.tr.md) · [vi](README.vi.md) · [th](README.th.md) · [pl](README.pl.md) · [nl](README.nl.md) · [he](README.he.md)
 
+Interface guidée KISS : un seul chemin, étape par étape — tâche, clé optionnelle, envoyer et voir la réponse ; le reste est dans Plus d'options.
+Playground des IA dans Plus d’options : expériences de pédagogie mariste (présence, simplicité, esprit de famille, amour du travail) et de constructivisme (apprendre en faisant, prédire-expliquer-vérifier, l’erreur devient une leçon), sans lien avec une institution mariste.
 L'école des IA : chacune dans une salle, vous envoyez la tâche et la moins chère qui la résout s'en charge.
 
 ## Comment ça marche

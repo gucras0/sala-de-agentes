@@ -1,5 +1,5 @@
-import {PROVIDERS,runSchool,classify,buildPrompt,trainSchool,memoryPrompt,examSchool,reportCard,notebookMarkdown,graduated,EXAMPLE_SCHOOL} from './escola.js?v=escola1';
-import {createMusic,SPOTIFY_PLAYLIST_URL} from './musica.js?v=escola1';
+import {PROVIDERS,runSchool,classify,buildPrompt,trainSchool,memoryPrompt,examSchool,reportCard,notebookMarkdown,graduated,EXAMPLE_SCHOOL} from './escola.js?v=guia2';
+import {createMusic,SPOTIFY_PLAYLIST_URL} from './musica.js?v=guia2';
 // português, guarani em segundo, inglês em terceiro
 export const LANGS=[['pt','Português'],['gn',"Avañe'ẽ (guarani)"],['en','English'],['es','Español'],['fr','Français'],['ar','العربية'],['da','Dansk'],['de','Deutsch'],['zh','中文'],['ja','日本語'],['ru','Русский'],['sl','Slovenščina'],['uk','Українська'],['az','Azərbaycan'],['it','Italiano'],['rm','Rumantsch'],['fa','فارسی'],['af','Afrikaans'],['zu','isiZulu'],['xh','isiXhosa'],['id','Bahasa Indonesia'],['eo','Esperanto'],['sv','Svenska'],['ga','Gaeilge'],['jv','Basa Jawa'],['zh-TW','繁體中文'],['hi','हिन्दी'],['ko','한국어'],['tr','Türkçe'],['vi','Tiếng Việt'],['th','ไทย'],['pl','Polski'],['nl','Nederlands'],['he','עברית']];
 const RTL=new Set(['ar','fa','he']);
@@ -11,11 +11,11 @@ function applyDict(){
   document.title=t('title');
   document.querySelectorAll('[data-i18n]').forEach(e=>e.textContent=t(e.dataset.i18n));
   document.querySelectorAll('[data-i18n-ph]').forEach(e=>e.placeholder=t(e.dataset.i18nPh));
-  renderRooms();renderStats();renderLibrary();renderMemory();
+  renderRooms();renderStats();renderLibrary();renderMemory();showStep(guideStep,false);
 }
 async function setLang(code){
   lang=LANGS.some(l=>l[0]===code)?code:'pt';
-  try{dict=await(await fetch(`assets/i18n/${lang}.json?v=escola1`)).json();}catch{dict={};}
+  try{dict=await(await fetch(`assets/i18n/${lang}.json?v=guia2`)).json();}catch{dict={};}
   localStorage.setItem('sala-lang',lang);$('#lang').value=lang;applyDict();
 }
 // chaves: só memória da aba, nunca localStorage
@@ -23,8 +23,8 @@ const keys={},models={},endpoints={};let projectId='';
 function renderRooms(){
   const box=$('#rooms');if(!box)return;box.innerHTML='';
   for(const[id,p]of Object.entries(PROVIDERS)){
-    const card=document.createElement('section');card.className='room';card.id='room-'+id;
-    card.innerHTML=`<h3>${p.name}</h3><p class="tiers"><span>${t('cheap')}: ${p.tiers.cheap||'—'}</span><span>${t('mid')}: ${p.tiers.mid||'—'}</span><span>${t('strong')}: ${p.tiers.strong||'—'}</span></p><p class="status" aria-live="polite">${t('waiting')}</p>`;
+    const card=document.createElement('details');card.className='room';card.id='room-'+id;
+    card.innerHTML=`<summary><strong>${p.name}</strong></summary><p class="tiers"><span>${t('cheap')}: ${p.tiers.cheap||'—'}</span><span>${t('mid')}: ${p.tiers.mid||'—'}</span><span>${t('strong')}: ${p.tiers.strong||'—'}</span></p><p class="status" aria-live="polite">${t('waiting')}</p>`;
     const k=document.createElement('input');k.type='password';k.autocomplete='off';k.placeholder=t('keys')+' — '+p.name;k.setAttribute('aria-label',t('keys')+' '+p.name);
     k.oninput=()=>keys[id]=k.value.trim();card.append(k);
     const m=document.createElement('input');m.placeholder=t('model');m.setAttribute('aria-label',t('model')+' '+p.name);
@@ -46,10 +46,27 @@ function renderLibrary(){
     d.append(b);box.append(d);});
 }
 let lastAnswer='',lastPrompt='';
+// Interface guiada KISS: um passo por tela, um botão amarelo.
+let guideStep=1;
+function showStep(n,focus=true){
+ guideStep=Math.min(3,Math.max(1,n));
+ document.querySelectorAll('.step').forEach(e=>e.hidden=Number(e.dataset.step)!==guideStep);
+ const bar=$('#guideBar');if(bar)bar.value=guideStep;
+ const lab=$('#guideStep');if(lab)lab.textContent=t('guideStep').replace('{0}',guideStep).replace('{1}',3);
+ const back=$('#guideBack'),next=$('#guideNext');
+ if(back)back.hidden=guideStep===1;
+ if(next)next.hidden=guideStep===3;
+ if(focus)document.querySelector(`.step[data-step="${guideStep}"] h2`)?.focus({preventScroll:true});
+ $('#guide')?.scrollIntoView({block:'start'});
+}
+function guideNext(){
+ if(guideStep===1&&!$('#task').value.trim()){$('#guideStatus').textContent=t('guideNeedTask');$('#task').focus();return;}
+ $('#guideStatus').textContent='';showStep(guideStep+1);
+}
 function renderSubjects(){const e=$('#subjects');if(!e)return;e.innerHTML='';
  for(const sub of EXAMPLE_SCHOOL.subjects){const b=document.createElement('button');b.className='secondary';
   b.textContent=`${t(sub.key)} · ${t(sub.tier)}`;
-  b.onclick=()=>{$('#topic').value=sub.topic;$('#task').value=sub.topic;$('#topic').scrollIntoView({behavior:'smooth'});};
+  b.onclick=()=>{$('#topic').value=sub.topic;$('#task').value=sub.topic;$('#moreSchool').open=true;$('#topic').scrollIntoView({behavior:'smooth'});};
   e.append(b);}}
 function memory(){try{return JSON.parse(localStorage.getItem('sala-memory')||'{"examples":[],"glossary":[]}');}catch{return{examples:[],glossary:[]};}}
 function recordAttempts(list=[]){const a=JSON.parse(localStorage.getItem('sala-attempts')||'[]');
@@ -90,8 +107,9 @@ function init(){
   sel.onchange=()=>setLang(sel.value);
   const sys=(navigator.language||'pt').slice(0,2);
   setLang(localStorage.getItem('sala-lang')||(LANGS.some(l=>l[0]===sys)?sys:'pt'));
-  $('#send').onclick=send;
-  $('#example').onclick=()=>{$('#task').value=t('exampleTask');$('#code').value='function soma(a,b){return a+b}';send();};
+  $('#send').onclick=send;$('#guideNext').onclick=guideNext;$('#guideBack').onclick=()=>showStep(guideStep-1);
+  $('#newTask').onclick=()=>{$('#task').value='';$('#code').value='';$('#answer').textContent='';$('#status').textContent='';showStep(1);$('#task').focus()};
+  $('#example').onclick=()=>{$('#task').value=t('exampleTask');$('#code').value='function soma(a,b){return a+b}';showStep(3);send();};
   $('#copy').onclick=async()=>{await navigator.clipboard.writeText(lastAnswer||$('#answer').textContent);$('#status').textContent=t('copied');};
   $('#copyPrompt').onclick=async()=>{await navigator.clipboard.writeText(lastPrompt||buildPrompt($('#task').value,$('#code').value));$('#status').textContent=t('copied');};
   $('#saveTask').onclick=()=>{const a=library();a.unshift({task:$('#task').value,code:$('#code').value,at:Date.now()});localStorage.setItem('sala-library',JSON.stringify(a.slice(0,200)));renderLibrary();};
@@ -108,7 +126,8 @@ function init(){
    $('#trainStatus').textContent=r.teacher?.answer?t('done'):t('noKey');
   }catch(e){$('#trainStatus').textContent=`${t('error')}: ${e.message||e}`;}
   $('#train').disabled=false;};
-  $('#loadExample').onclick=()=>{renderSubjects();$('#topic').value=EXAMPLE_SCHOOL.subjects[0].topic;$('#task').value=EXAMPLE_SCHOOL.subjects[0].topic;};
+  document.querySelectorAll('[data-pg]').forEach(b=>b.onclick=()=>{const n=b.dataset.pg;$('#task').value=t('pg'+n+'Task');$('#topic').value=t('pg'+n);showStep(1);$('#task').focus();});
+$('#loadExample').onclick=()=>{renderSubjects();$('#topic').value=EXAMPLE_SCHOOL.subjects[0].topic;$('#task').value=EXAMPLE_SCHOOL.subjects[0].topic;};
   $('#exam').onclick=async()=>{const topic=$('#topic').value.trim();if(!topic){$('#topic').focus();return;}
   $('#exam').disabled=true;$('#examStatus').textContent=t('working');
   const ev=ev=>{const el=document.querySelector(`#room-${ev.provider} .status`);if(el)el.textContent=ev.type==='start'?`${t('working')} ${ev.model}`:ev.type==='done'?t('done'):t('failed');};

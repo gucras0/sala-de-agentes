@@ -2,6 +2,8 @@
 
 [pt](README.md) · [gn](README.gn.md) · [en](README.en.md) · [es](README.es.md) · [fr](README.fr.md) · [ar](README.ar.md) · [da](README.da.md) · [de](README.de.md) · [zh](README.zh.md) · [ja](README.ja.md) · [ru](README.ru.md) · [sl](README.sl.md) · [uk](README.uk.md) · [az](README.az.md) · [it](README.it.md) · [rm](README.rm.md) · [fa](README.fa.md) · [af](README.af.md) · [zu](README.zu.md) · [xh](README.xh.md) · [id](README.id.md) · [eo](README.eo.md) · [sv](README.sv.md) · [ga](README.ga.md) · [jv](README.jv.md) · [zh-TW](README.zh-TW.md) · [hi](README.hi.md) · [ko](README.ko.md) · [tr](README.tr.md) · [vi](README.vi.md) · [th](README.th.md) · [pl](README.pl.md) · [nl](README.nl.md) · [he](README.he.md)
 
+Interfaccia guidata KISS: un solo percorso, passo passo — compito, chiave facoltativa, invia e vedi la risposta; il resto sta in Altre opzioni.
+Playground delle IA in Altre opzioni: esperimenti di pedagogia marista (presenza, semplicità, spirito di famiglia, amore per il lavoro) e costruttivismo (imparare facendo, prevedere-spiegare-verificare, l'errore diventa lezione), senza legami con un'istituzione marista.
 La scuola delle IA: ognuna in un'aula, tu mandi il compito e la più economica che lo risolve lo prende.
 
 ## Come funziona

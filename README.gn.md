@@ -2,6 +2,8 @@
 
 [pt](README.md) · [gn](README.gn.md) · [en](README.en.md) · [es](README.es.md) · [fr](README.fr.md) · [ar](README.ar.md) · [da](README.da.md) · [de](README.de.md) · [zh](README.zh.md) · [ja](README.ja.md) · [ru](README.ru.md) · [sl](README.sl.md) · [uk](README.uk.md) · [az](README.az.md) · [it](README.it.md) · [rm](README.rm.md) · [fa](README.fa.md) · [af](README.af.md) · [zu](README.zu.md) · [xh](README.xh.md) · [id](README.id.md) · [eo](README.eo.md) · [sv](README.sv.md) · [ga](README.ga.md) · [jv](README.jv.md) · [zh-TW](README.zh-TW.md) · [hi](README.hi.md) · [ko](README.ko.md) · [tr](README.tr.md) · [vi](README.vi.md) · [th](README.th.md) · [pl](README.pl.md) · [nl](README.nl.md) · [he](README.he.md)
 
+Ñembojoja KISS: peteĩ tape añó, paso paso — tembiaporã, llave ikatúva ndaipóri, emondo ha ehecha mbohovái; ambue oĩ Hetave mba'épe.
+IA-kuéra Ñembosarái Renda Opciónguéra Ambuépe: marista ñembo'e mba'e'ã (ñaimemé, jeikuaa'ỹre ñeñemomba'eguasu, ogaygua pytu, tembiapo rayhu) ha construtivismo (ñeikuaa jejapóvo, ñemoñe'ẽ tenonde-ñemyesakã-ñema'ẽ, jejavy oiko mbo'e), marista aty ndive jejokuaa'ỹre.
 IA-kuéra mbo'ehao: peteĩ-teĩ peteĩ kotýpe, nde remondo ne mba'apo ha pe ibaratovéva ikatúva ojapo ojapyhy.
 
 ## Mba'éichapa omba'apo

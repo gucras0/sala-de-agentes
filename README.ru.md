@@ -2,6 +2,8 @@
 
 [pt](README.md) · [gn](README.gn.md) · [en](README.en.md) · [es](README.es.md) · [fr](README.fr.md) · [ar](README.ar.md) · [da](README.da.md) · [de](README.de.md) · [zh](README.zh.md) · [ja](README.ja.md) · [ru](README.ru.md) · [sl](README.sl.md) · [uk](README.uk.md) · [az](README.az.md) · [it](README.it.md) · [rm](README.rm.md) · [fa](README.fa.md) · [af](README.af.md) · [zu](README.zu.md) · [xh](README.xh.md) · [id](README.id.md) · [eo](README.eo.md) · [sv](README.sv.md) · [ga](README.ga.md) · [jv](README.jv.md) · [zh-TW](README.zh-TW.md) · [hi](README.hi.md) · [ko](README.ko.md) · [tr](README.tr.md) · [vi](README.vi.md) · [th](README.th.md) · [pl](README.pl.md) · [nl](README.nl.md) · [he](README.he.md)
 
+Интерфейс KISS с подсказками: один путь, шаг за шагом — задача, необязательный ключ, отправить и увидеть ответ; остальное в «Дополнительно».
+Игровая площадка ИИ в разделе «Дополнительные параметры»: эксперименты маристской педагогики (присутствие, простота, семейный дух, любовь к труду) и конструктивизма (обучение через действие, предсказать-объяснить-проверить, ошибка становится уроком), без связи с маристским учреждением.
 Школа ИИ: каждый в своём классе, вы даёте задачу, а берётся самая дешёвая, которая справится.
 
 ## Как это работает

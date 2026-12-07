@@ -2,6 +2,8 @@
 
 [pt](README.md) · [gn](README.gn.md) · [en](README.en.md) · [es](README.es.md) · [fr](README.fr.md) · [ar](README.ar.md) · [da](README.da.md) · [de](README.de.md) · [zh](README.zh.md) · [ja](README.ja.md) · [ru](README.ru.md) · [sl](README.sl.md) · [uk](README.uk.md) · [az](README.az.md) · [it](README.it.md) · [rm](README.rm.md) · [fa](README.fa.md) · [af](README.af.md) · [zu](README.zu.md) · [xh](README.xh.md) · [id](README.id.md) · [eo](README.eo.md) · [sv](README.sv.md) · [ga](README.ga.md) · [jv](README.jv.md) · [zh-TW](README.zh-TW.md) · [hi](README.hi.md) · [ko](README.ko.md) · [tr](README.tr.md) · [vi](README.vi.md) · [th](README.th.md) · [pl](README.pl.md) · [nl](README.nl.md) · [he](README.he.md)
 
+Interfejs z przewodnikiem KISS: jedna ścieżka, krok po kroku — zadanie, opcjonalny klucz, wyślij i zobacz odpowiedź; reszta jest w Więcej opcji.
+Plac zabaw AI w Więcej opcji: eksperymenty pedagogiki marystowskiej (obecność, prostota, duch rodziny, miłość do pracy) i konstruktywizmu (uczenie przez działanie, przewidywanie-wyjaśnianie-sprawdzanie, błąd staje się lekcją), bez związku z instytucją marystowską.
 Szkoła AI: każda w swojej sali, podajesz zadanie, a bierze je najtańsza, która da radę.
 
 ## Jak to działa

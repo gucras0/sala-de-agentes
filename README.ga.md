@@ -2,6 +2,8 @@
 
 [pt](README.md) · [gn](README.gn.md) · [en](README.en.md) · [es](README.es.md) · [fr](README.fr.md) · [ar](README.ar.md) · [da](README.da.md) · [de](README.de.md) · [zh](README.zh.md) · [ja](README.ja.md) · [ru](README.ru.md) · [sl](README.sl.md) · [uk](README.uk.md) · [az](README.az.md) · [it](README.it.md) · [rm](README.rm.md) · [fa](README.fa.md) · [af](README.af.md) · [zu](README.zu.md) · [xh](README.xh.md) · [id](README.id.md) · [eo](README.eo.md) · [sv](README.sv.md) · [ga](README.ga.md) · [jv](README.jv.md) · [zh-TW](README.zh-TW.md) · [hi](README.hi.md) · [ko](README.ko.md) · [tr](README.tr.md) · [vi](README.vi.md) · [th](README.th.md) · [pl](README.pl.md) · [nl](README.nl.md) · [he](README.he.md)
 
+Comhéadan treoraithe KISS: cosán amháin, céim ar chéim — tasc, eochair roghnach, seol agus féach an freagra; fanann an chuid eile i Tuilleadh roghanna.
+Clós súgartha na nAI i Roghanna breise: turgnaimh oideolaíochta Marastaí (láithreacht, simplíocht, spiorad teaghlaigh, grá don obair) agus tógálachais (foghlaim trí dhéanamh, tuar-mínigh-seiceáil, iompaíonn botún ina cheacht), gan ceangal le hinstitiúid Mharastach.
 Scoil na hintleachta saorga: gach ceann ina seomra féin, cuireann tú an tasc isteach agus tógann an ceann is saoire a fhéadfaidh é a réiteach é.
 
 ## Conas a oibríonn sé

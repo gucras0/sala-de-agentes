@@ -1,7 +1,9 @@
 # Documentação — Sala de Agentes
 
 ## Quero usar
-Abra o site, escreva a tarefa, cole só o trecho de código necessário (contexto curto economiza fichinha), coloque a chave da IA que você tem e aperte **Mandar pra escola**. Sem chave, copie o prompt e cole no chat da IA.
+Interface guiada KISS, um caminho só em 3 passos: **1. O que você quer?** escreva a tarefa (código e dificuldade são opcionais, recolhidos); **2. Sua chave (opcional)** cole uma ou mais chaves nas salas recolhidas — sem chave, a escola monta o prompt pra você colar; **3. Mandar e ver a resposta** um toque em **Mandar pra escola**. Treinamento, prova, boletim, caderno, formatura, estatísticas e biblioteca moram em **Mais opções**, sem competir com o caminho.
+
+Ninguém precisa usar a sala direto: o mesmo conector guiado mora dentro do [Tradutor de Livros RPG](https://gucras0.github.io/Tradutor-ccxp-pax-tokyogameshow-vibecods/), na primeira página — ligue a escola, cole a segunda chave e a IA forte só corrige o que a auditoria apontar.
 
 ## Como a escola economiza
 A dificuldade é medida no seu aparelho, sem gastar IA: tamanho da tarefa, linhas de código e palavras como arquitetura, segurança, refatorar. Simples vai pra sala barata (modelo pequeno), difícil pra sala forte. Se a barata falhar ou responder curto demais, a próxima assume — você só paga pelo que precisou. A estimativa de fichinha economizada compara com mandar tudo pra sala mais cara; é estimativa, não fatura.
@@ -37,3 +39,18 @@ Um exemplo pronto de escola: Matemática, Português e línguas, História, Ciê
 4. **Na próxima tarefa parecida, a barata já recebe a memória** e acerta sozinha — você não paga a professora de novo.
 
 Quem ensina não precisa ser da mesma empresa de quem aprende: a professora pode ser o Claude e a aluna o DeepSeek, ou a professora o Watson e a aluna o Gemini. Cada chave fica só na aba, cada chamada vai direto do seu navegador pra API escolhida, e o boletim mostra qual sala acerta mais no seu conteúdo. Na prova, a professora de uma API examina a aluna de outra — nota 7 ou mais, formatura.
+
+## Playground das IAs: pedagogia marista e construtivismo
+Em **Mais opções**, o Playground traz templates de aula prontos: toque num experimento e ele preenche a tarefa do passo 1 — o caminho guiado continua o mesmo, sem botão extra competindo. Os templates seguem a estrutura objetivo → previsão → atividade prática → conferência → reforço positivo → próximo desafio: **Prever → explicar → conferir**, **Aluna tenta, professora reforça**, **Aprender fazendo** (mini-projeto de 15 minutos) e **Erro vira lição**.
+
+A inspiração declarada é dupla. Da **pedagogia marista** — tradição educativa de São Marcelino Champagnat e dos Irmãos Maristas, conhecida pela presença junto aos estudantes, simplicidade nas relações, espírito de família, amor ao trabalho e formação integral (afetiva, ética, social, cognitiva e religiosa) — pegamos presença, simplicidade, espírito de família e amor ao trabalho. Do **construtivismo** pegamos aprender fazendo, prever-explicar-conferir, mediação de quem já sabe um pouco mais e erro como material de aprendizagem, não como vergonha. Quando a aluna acerta, a professora dá reforço positivo antes de corrigir o resto; quando erra, corrige com calma e mostra o caminho.
+
+Isto é só inspiração pedagógica para organizar as IAs: **sem vínculo, endosso ou parceria com o Colégio Marista Arquidiocesano, com a Rede Marista ou com qualquer instituição marista**. O nome do colégio aparece apenas como exemplo de organização de matérias, como já estava.
+
+### Fontes (artigos e documentos citados)
+- CARDOSO, D. T. R. et al. A pedagogia marista e a gestão administrativa: transformando vidas pela educação. *Revista Logos & Existência*, v. 5, n. 2, p. 140–154, 2016. Formação integral (afetiva, ética, social, política, cognitiva e religiosa) e pedagogia da presença. https://periodicos.ufpb.br/ojs2/index.php/le/article/download/29144/16759/72442
+- VIEIRA, A. M. D. P. A pedagogia marista na educação superior. PUCPR (História da Educação): a pedagogia de Marcelino Champagnat (1789–1840) no *Le Guide des Écoles* e sua adequação à realidade de cada lugar.
+- Colégios Maristas. Formação Humana Integral: princípios e importância — presença, espírito de família, simplicidade, amor ao trabalho e agir à maneira de Maria. https://colegiosmaristas.com.br/maristaon/formacao-humana-integral-principios-e-importancia/
+- CHAND, S. P. Constructivism in Education: Exploring the Contributions of Piaget, Vygotsky, and Bruner. *International Journal of Science and Research*, v. 12, n. 7, 2023. DOI: 10.21275/SR23630021800 — conhecimento construído ativamente; Piaget (assimilação/acomodação), Vygotsky (contexto social e zona de desenvolvimento proximal), Bruner (descoberta).
+- HATTIE, J.; TIMPERLEY, H. The Power of Feedback. *Review of Educational Research*, v. 77, n. 1, p. 81–112, 2007. DOI: 10.3102/003465430298487 — feedback bom responde para onde vou, como estou indo e qual é o próximo passo; elogio à pessoa, sozinho, é o mais fraco. Por isso o reforço aqui é específico: nomeia o acerto na tarefa/processo e aponta o próximo desafio.
+- WISNIEWSKI, B.; ZIERER, K.; HATTIE, J. The Power of Feedback Revisited: A Meta-Analysis of Educational Feedback Research. *Frontiers in Psychology*, v. 10, 3087, 2020.

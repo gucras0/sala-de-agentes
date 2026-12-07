@@ -1,0 +1,32 @@
+// Interface guiada KISS: um caminho, 3 passos, resto em Mais opções.
+import assert from 'node:assert';import fs from 'node:fs';
+const html=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
+const app=fs.readFileSync(new URL('../assets/app.js',import.meta.url),'utf8');
+const css=fs.readFileSync(new URL('../assets/app.css',import.meta.url),'utf8');
+// três passos, só o primeiro visível na abertura
+assert.equal((html.match(/class="step"/g)||[]).length,3);
+assert.ok(html.includes('data-step="1"')&&!html.includes('data-step="1" hidden'));
+assert.ok(html.includes('data-step="2" hidden')&&html.includes('data-step="3" hidden'));
+// progresso + navegação guiada
+for(const id of ['guideStep','guideBar','guideBack','guideNext','newTask','guideStatus'])assert.ok(html.includes(`id="${id}"`),id);
+assert.ok(html.includes('max="3"'));
+// caminho: tarefa -> chave opcional -> mandar/resposta
+assert.ok(html.indexOf('id="task"')<html.indexOf('id="rooms"'));
+assert.ok(html.indexOf('id="rooms"')<html.indexOf('id="send"'));
+// treinamento/prova/boletim recolhidos, não competem com o caminho
+assert.ok(html.includes('<details class="card" id="moreSchool">'));
+assert.ok(html.indexOf('id="moreSchool"')>html.indexOf('id="guideNext"'));
+// validação do passo 1 e exemplo pula direto pra resposta
+assert.ok(app.includes('guideNeedTask')&&app.includes('showStep(3);send()'));
+assert.ok(app.includes("document.createElement('details')"),'salas recolhidas no passo 2');
+assert.ok(css.includes('#guideBar')&&css.includes('.guide-nav'));
+console.log('guia.test OK');
+// Playground: templates de aula dentro de Mais opções, sem competir
+const escola=fs.readFileSync(new URL('../assets/escola.js',import.meta.url),'utf8');
+const docs=fs.readFileSync(new URL('../docs/README.md',import.meta.url),'utf8');
+assert.ok(html.indexOf('id="playgroundBtns"')>html.indexOf('id="moreSchool"'));
+for(const n of [1,2,3,4])assert.ok(html.includes(`data-pg="${n}"`));
+assert.ok(app.includes("t('pg'+n+'Task')")&&app.includes('showStep(1)'),'template preenche tarefa e volta ao passo 1');
+assert.ok(escola.includes('reforço positivo'),'professora reforça acerto');
+assert.ok(docs.includes('pedagogia marista')&&docs.includes('construtivismo')&&docs.includes('sem vínculo'),'inspiração declarada, sem vínculo inventado');
+console.log('playground.test OK');

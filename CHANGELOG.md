@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-07 — guia2 (playground)
+- Playground das IAs em Mais opções: templates de aula (prever→explicar→conferir; aluna tenta, professora reforça; aprender fazendo; erro vira lição) inspirados na pedagogia marista (presença, simplicidade, espírito de família, amor ao trabalho) e no construtivismo, sem vínculo com instituição marista. Toque preenche a tarefa do passo 1.
+- Reforço positivo explícito: a professora começa pelo que a aluna acertou, na correção e na prova.
+- Textos nas 34 línguas; READMEs atualizados nas 34. Cache `guia2`, SW v3.
+
+## 2026-12-07 — guia1
+- Interface guiada KISS na primeira página: um caminho só em 3 passos (tarefa → chave opcional → mandar e ver a resposta), progresso visível, um botão amarelo por tela; salas recolhidas no passo 2 e treinamento/prova/boletim/caderno/formatura em Mais opções.
+- Textos do guia nas 34 línguas (guarani em segundo); READMEs atualizados nas 34.
+
 ## 2026-12-07 — escola1
 - Sala de Agentes: escola das IAs no navegador (GitHub Pages), modalidade jovem.
 - Roteamento que economiza fichinha: simples → IA barata, média → média, difícil → forte; falhou ou respondeu curto, a próxima sala assume.
