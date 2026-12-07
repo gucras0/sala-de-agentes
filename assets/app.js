@@ -1,5 +1,5 @@
-import {PROVIDERS,runSchool,classify,buildPrompt,trainSchool,memoryPrompt,examSchool,reportCard,notebookMarkdown,graduated,EXAMPLE_SCHOOL} from './escola.js?v=bases1';
-import {createMusic,SPOTIFY_PLAYLIST_URL} from './musica.js?v=bases1';
+import {PROVIDERS,runSchool,classify,buildPrompt,trainSchool,memoryPrompt,examSchool,reportCard,notebookMarkdown,graduated,EXAMPLE_SCHOOL} from './escola.js?v=rev1';
+import {createMusic,SPOTIFY_PLAYLIST_URL} from './musica.js?v=rev1';
 // português, guarani em segundo, inglês em terceiro
 export const LANGS=[['pt','Português'],['gn',"Avañe'ẽ (guarani)"],['en','English'],['es','Español'],['fr','Français'],['ar','العربية'],['da','Dansk'],['de','Deutsch'],['zh','中文'],['ja','日本語'],['ru','Русский'],['sl','Slovenščina'],['uk','Українська'],['az','Azərbaycan'],['it','Italiano'],['rm','Rumantsch'],['fa','فارسی'],['af','Afrikaans'],['zu','isiZulu'],['xh','isiXhosa'],['id','Bahasa Indonesia'],['eo','Esperanto'],['sv','Svenska'],['ga','Gaeilge'],['jv','Basa Jawa'],['zh-TW','繁體中文'],['hi','हिन्दी'],['ko','한국어'],['tr','Türkçe'],['vi','Tiếng Việt'],['th','ไทย'],['pl','Polski'],['nl','Nederlands'],['he','עברית']];
 const RTL=new Set(['ar','fa','he']);
@@ -15,22 +15,29 @@ function applyDict(){
 }
 async function setLang(code){
   lang=LANGS.some(l=>l[0]===code)?code:'pt';
-  try{dict=await(await fetch(`assets/i18n/${lang}.json?v=bases1`)).json();}catch{dict={};}
+  try{dict=await(await fetch(`assets/i18n/${lang}.json?v=rev1`)).json();}catch{dict={};}
   localStorage.setItem('sala-lang',lang);$('#lang').value=lang;applyDict();
 }
 // chaves: só memória da aba, nunca localStorage
 const keys={},models={},endpoints={};let projectId='';
 function renderRooms(){
-  const box=$('#rooms');if(!box)return;box.innerHTML='';
+  const box=$('#rooms');if(!box)return;box.replaceChildren();
   for(const[id,p]of Object.entries(PROVIDERS)){
     const card=document.createElement('details');card.className='room';card.id='room-'+id;
-    card.innerHTML=`<summary><strong>${p.name}</strong></summary><p class="tiers"><span>${t('cheap')}: ${p.tiers.cheap||'—'}</span><span>${t('mid')}: ${p.tiers.mid||'—'}</span><span>${t('strong')}: ${p.tiers.strong||'—'}</span></p><p class="status" aria-live="polite">${t('waiting')}</p>`;
+    const sum=document.createElement('summary'),strong=document.createElement('strong');
+    strong.textContent=p.name;sum.append(strong);card.append(sum);
+    const tiers=document.createElement('p');tiers.className='tiers';
+    for(const tier of['cheap','mid','strong']){const sp=document.createElement('span');
+      sp.textContent=`${t(tier)}: ${p.tiers[tier]||'—'}`;tiers.append(sp);}
+    card.append(tiers);
+    const st=document.createElement('p');st.className='status';st.setAttribute('aria-live','polite');
+    st.textContent=t('waiting');card.append(st);
     const k=document.createElement('input');k.type='password';k.autocomplete='off';k.placeholder=t('keys')+' — '+p.name;k.setAttribute('aria-label',t('keys')+' '+p.name);
-    k.oninput=()=>keys[id]=k.value.trim();card.append(k);
+    k.value=keys[id]||'';k.oninput=()=>keys[id]=k.value.trim();card.append(k);
     const m=document.createElement('input');m.placeholder=t('model');m.setAttribute('aria-label',t('model')+' '+p.name);
-    m.oninput=()=>models[id]=m.value.trim();card.append(m);
+    m.value=models[id]||'';m.oninput=()=>models[id]=m.value.trim();card.append(m);
     if(id==='custom'){const e=document.createElement('input');e.placeholder='https://…/v1/chat/completions';e.oninput=()=>endpoints[id]=e.value.trim();card.append(e);}
-    if(p.needsProjectId){const e=document.createElement('input');e.placeholder=t('projectId');e.oninput=()=>projectId=e.value.trim();card.append(e);}
+    if(p.needsProjectId){const e=document.createElement('input');e.placeholder=t('projectId');e.value=projectId;e.oninput=()=>projectId=e.value.trim();card.append(e);}
     box.append(card);
   }
 }
@@ -38,9 +45,9 @@ function stats(){try{return JSON.parse(localStorage.getItem('sala-stats')||'{"ta
 function renderStats(){const s=stats();const e=$('#stats');if(e)e.textContent=`${t('tasks')}: ${s.tasks} · ${t('calls')}: ${s.calls} · ${t('tokensSaved')}: ${s.saved}`;}
 function library(){try{return JSON.parse(localStorage.getItem('sala-library')||'[]');}catch{return[];}}
 function renderLibrary(){
-  const box=$('#library');if(!box)return;const items=library();box.innerHTML=items.length?'':`<p>${t('empty')}</p>`;
+  const box=$('#library');if(!box)return;const items=library();box.replaceChildren();if(!items.length){const p0=document.createElement('p');p0.textContent=t('empty');box.append(p0);}
   items.forEach((it,i)=>{const d=document.createElement('div');d.className='lib-item';
-    d.innerHTML=`<span></span>`;d.querySelector('span').textContent=it.task.slice(0,90);
+    const sp=document.createElement('span');sp.textContent=String(it.task||'').slice(0,90);d.append(sp);
     const b=document.createElement('button');b.className='secondary';b.textContent=t('delete');
     b.onclick=()=>{const a=library();a.splice(i,1);localStorage.setItem('sala-library',JSON.stringify(a));renderLibrary();};
     d.append(b);box.append(d);});
@@ -63,7 +70,7 @@ function guideNext(){
  if(guideStep===1&&!$('#task').value.trim()){$('#guideStatus').textContent=t('guideNeedTask');$('#task').focus();return;}
  $('#guideStatus').textContent='';showStep(guideStep+1);
 }
-function renderSubjects(){const e=$('#subjects');if(!e)return;e.innerHTML='';
+function renderSubjects(){const e=$('#subjects');if(!e)return;e.replaceChildren();
  for(const sub of EXAMPLE_SCHOOL.subjects){const b=document.createElement('button');b.className='secondary';
   b.textContent=`${t(sub.key)} · ${t(sub.tier)}`;
   b.onclick=()=>{$('#topic').value=sub.topic;$('#task').value=sub.topic;$('#moreSchool').open=true;$('#topic').scrollIntoView({behavior:'smooth'});};

@@ -1,0 +1,7 @@
+*.tar.gz
+*.tgz
+*.zip
+*backup*
+.DS_Store
+*.log
+node_modules/

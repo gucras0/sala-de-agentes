@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-07 — rev1 (revisão de segurança e fallback)
+- Removido backup `.tar.gz` do repositório e adicionado `.gitignore` (`*.tar.gz`, `*backup*`, logs, caches). Snapshot vai pra GitHub Releases, não pro Git. READMEs nas 34 línguas continuam na raiz por regra do projeto (tradução total, guarani em segundo).
+- Chave auditada: só memória da aba (objeto JS + campo password sem autocomplete), nunca localStorage/sessionStorage/cookie/URL; trocar de língua não apaga a chave digitada.
+- XSS: removido todo `innerHTML`; resposta da IA, tarefa salva e dicionário entram só por `textContent`.
+- Service worker: só GET da própria origem, só cacheia resposta 200; API de IA nunca é interceptada nem cacheada; offline cai pro index.
+- Fallback: timeout de 60s por sala (provedor travado não bloqueia a escola), chave recusada/limite (401/403/429) não tenta a mesma sala nos outros níveis, resposta curta legítima não dispara sala cara, e se todas responderem curto devolve a melhor curta em vez de jogar fora. Endpoint customizado exige https. Cache `rev1`, SW v5.
+
 ## 2026-12-07 — bases1
 - Avaliados KaibanJS, LangGraph.js e OpenAI Agents SDK (todos MIT) como base FOSS: nenhum coube como dependência no Pages sem bundler (peso/dependências/ambiente de servidor); avaliação com números em `docs/README.md`.
 - Conceitos aproveitados em código nosso, sem dependência: grafo de estados com trace, quadro de tentativas por estado, handoff pra próxima sala e guardrail de resposta vazia/curta em `assets/escola.js`. Cache `bases1`, SW v4.

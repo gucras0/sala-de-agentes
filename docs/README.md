@@ -66,3 +66,12 @@ Avaliamos usar software livre que já faz multiagente como base da escola. Os tr
 | [OpenAI Agents SDK](https://github.com/openai/openai-agents-js) | MIT | `@openai/agents` ~128 kB gzip (medição de versão anterior) + `zod`; realtime/sandbox pesam mais | Suporte oficial: Node 22+, Deno, Bun (Workers experimental); núcleo pode ser empacotado pro navegador sem tracing, realtime pede servidor pra token efêmero | Não entra. Conceitos aproveitados: **handoff** pra próxima sala e **guardrail** de resposta (`guardrailAnswer`: vazia/curta não passa, escala) |
 
 A escola inteira continua com o motor próprio de ~16 KB, 11 provedores com a chave da pessoa só na aba, e abertura leve. Se um dia houver bundler e a comunidade pedir ferramentas/MCP, reavaliar — hoje seria peso sem ganho pro caminho de um botão.
+
+
+## Revisão de segurança (rev1)
+
+- **Chave BYOK só na memória da aba**: objeto JS + campo `password` sem autocomplete. Nunca `localStorage`, `sessionStorage`, cookie ou URL. Fechar/recarregar a aba apaga. Estatísticas, biblioteca, memória e boletim no aparelho não guardam chave.
+- **XSS**: nenhum `innerHTML` no app; resposta de IA e texto da pessoa entram por `textContent`.
+- **Service worker**: só intercepta GET da própria origem e só cacheia HTTP 200. Chamada pra API de IA nunca passa pelo cache.
+- **Fallback**: timeout de 60s por tentativa; 401/403/429 aposenta aquela sala na tarefa; guardrail aceita resposta curta quando a pergunta é curta; se todas forem curtas, a melhor curta é entregue. Endpoint customizado só https (ou localhost).
+- **Higiene do repo**: backup compactado fora do Git (`.gitignore`); snapshot em GitHub Releases. Os 34 READMEs ficam na raiz de propósito: tradução total é regra do projeto, com guarani em segundo.

@@ -46,3 +46,28 @@ assert.ok(ev.includes('handoff'));assert.deepEqual(r3.trace.slice(0,2),['classif
 assert.equal(r3.trace.at(-1),'done');assert.equal(r3.board.done.length,1);
 assert.equal(boardState(r3.attempts,r3.chosen).doing.length,1);
 console.log('bases-foss-conceitos OK');
+// revisão: fallback, guardrail, chave, XSS, SW
+import {readFileSync} from 'node:fs';
+const appSrc=readFileSync(new URL('../assets/app.js',import.meta.url),'utf8');
+const escolaSrc=readFileSync(new URL('../assets/escola.js',import.meta.url),'utf8');
+const swSrc=readFileSync(new URL('../sw.js',import.meta.url),'utf8');
+assert.ok(!appSrc.includes('innerHTML'),'sem innerHTML (XSS)');
+assert.ok(!escolaSrc.includes('localStorage')&&!escolaSrc.includes('sessionStorage'),'chave só memória');
+assert.ok(appSrc.includes("k.type='password'")&&appSrc.includes("autocomplete='off'"));
+assert.ok(swSrc.includes("url.origin!==location.origin")&&swSrc.includes('r.status===200'),'SW não cacheia API nem erro');
+// resposta curta legítima não escala
+assert.equal(guardrailAnswer('4','Quanto é 2+2?').ok,true);
+assert.equal(guardrailAnswer('curta','Explique soma detalhadamente').ok,false);
+// chave recusada: mesma sala não tenta outros níveis
+let authCalls=0;
+const authFake=async()=>{authCalls++;return{ok:false,status:401,json:async()=>({error:{message:'bad key'}})};};
+let rAuth=await runSchool({task:'Explique soma com detalhes suficientes aqui',keys:{deepseek:'k'},fetchImpl:authFake});
+assert.equal(authCalls,1,'401 não repete a sala');assert.equal(rAuth.answer,'');
+// só resposta curta de todas: devolve a curta, não joga fora
+const shortFake=async()=>({ok:true,status:200,json:async()=>({choices:[{message:{content:'curta mas é o que há'}}]})});
+let rShort=await runSchool({task:'Explique soma com detalhes suficientes aqui',keys:{deepseek:'k'},fetchImpl:shortFake});
+assert.equal(rShort.answer,'curta mas é o que há');assert.equal(rShort.short,true);
+// endpoint custom http recusado (chave aberta)
+let rHttp=await runSchool({task:'Explique soma com detalhes suficientes aqui',keys:{custom:'k'},models:{custom:'m'},endpoints:{custom:'http://exemplo.com/v1/chat/completions'},fetchImpl:async()=>{throw new Error('não devia chamar');}});
+assert.ok(rHttp.attempts[0].error.includes('https'));
+console.log('revisao-seguranca-fallback OK');

@@ -48,37 +48,49 @@ export const estTokens=s=>Math.max(1,Math.ceil(String(s||'').length/4));
 let watsonToken={key:'',token:'',exp:0};
 async function watsonIam(apiKey,fetchImpl){
   if(watsonToken.key===apiKey&&watsonToken.token&&Date.now()<watsonToken.exp-300000)return watsonToken.token;
-  const r=await fetchImpl('https://iam.cloud.ibm.com/identity/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded',Accept:'application/json'},body:new URLSearchParams({grant_type:'urn:ibm:params:oauth:grant-type:apikey',apikey:apiKey}).toString()});
+  const r=await F('https://iam.cloud.ibm.com/identity/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded',Accept:'application/json'},body:new URLSearchParams({grant_type:'urn:ibm:params:oauth:grant-type:apikey',apikey:apiKey}).toString()});
   const d=await r.json().catch(()=>({}));
   if(!r.ok||!d.access_token)throw new Error(d.errorMessage||`IBM Watson recusou a chave (${r.status}).`);
   watsonToken={key:apiKey,token:d.access_token,exp:d.expiration?d.expiration*1000:Date.now()+(d.expires_in||3600)*1000};
   return watsonToken.token;
 }
+export const TIMEOUT_MS=60000;
+function withTimeout(fetchImpl,url,opts){
+  const ctl=typeof AbortController!=='undefined'?new AbortController():null;
+  const timer=ctl?setTimeout(()=>ctl.abort(),TIMEOUT_MS):null;
+  const done=()=>{if(timer)clearTimeout(timer);};
+  return fetchImpl(url,ctl?{...opts,signal:ctl.signal}:opts).then(r=>{done();return r;},e=>{done();
+    if(e&&(e.name==='AbortError'))throw new Error('A IA demorou demais e a sala desistiu dela (timeout).');
+    throw e;});
+}
+function httpError(msg,status){const e=new Error(msg);e.status=status;return e;}
 export async function callProvider({provider,apiKey,model,endpoint,projectId,prompt,fetchImpl=fetch}){
+  const F=(url,opts)=>withTimeout(fetchImpl,url,opts);
   const p=PROVIDERS[provider]; if(!p)throw new Error('IA desconhecida: '+provider);
   if(!apiKey)throw new Error('Falta a chave de '+p.name);
   let r;
   if(p.api==='gemini'){
-    r=await fetchImpl(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':apiKey},body:JSON.stringify({contents:[{parts:[{text:prompt}]}]})});
-    const d=await r.json().catch(()=>({})); if(!r.ok)throw new Error(d.error?.message||`Gemini respondeu ${r.status}.`);
+    r=await F(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':apiKey},body:JSON.stringify({contents:[{parts:[{text:prompt}]}]})});
+    const d=await r.json().catch(()=>({})); if(!r.ok)throw httpError(d.error?.message||`Gemini respondeu ${r.status}.`,r.status);
     return d.candidates?.[0]?.content?.parts?.map(x=>x.text||'').join('')||'';
   }
   if(p.api==='anthropic'){
-    r=await fetchImpl('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json','x-api-key':apiKey,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model,max_tokens:8192,messages:[{role:'user',content:prompt}]})});
-    const d=await r.json().catch(()=>({})); if(!r.ok)throw new Error(d.error?.message||`Claude respondeu ${r.status}.`);
+    r=await F('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json','x-api-key':apiKey,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model,max_tokens:8192,messages:[{role:'user',content:prompt}]})});
+    const d=await r.json().catch(()=>({})); if(!r.ok)throw httpError(d.error?.message||`Claude respondeu ${r.status}.`,r.status);
     return d.content?.filter(b=>b.type==='text').map(b=>b.text).join('')||'';
   }
   if(p.api==='watsonx'){
     if(!projectId)throw new Error('Falta o Project ID do IBM Watson.');
-    const token=await watsonIam(apiKey,fetchImpl);
-    r=await fetchImpl(`${p.endpoint}/ml/v1/text/chat?version=2024-03-14`,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json',Authorization:`Bearer ${token}`},body:JSON.stringify({model_id:model,project_id:projectId,messages:[{role:'user',content:prompt}],max_tokens:8192,temperature:0.2})});
-    const d=await r.json().catch(()=>({})); if(!r.ok)throw new Error(d.errors?.[0]?.message||d.message||`IBM Watson respondeu ${r.status}.`);
+    const token=await watsonIam(apiKey,F);
+    r=await F(`${p.endpoint}/ml/v1/text/chat?version=2024-03-14`,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json',Authorization:`Bearer ${token}`},body:JSON.stringify({model_id:model,project_id:projectId,messages:[{role:'user',content:prompt}],max_tokens:8192,temperature:0.2})});
+    const d=await r.json().catch(()=>({})); if(!r.ok)throw httpError(d.errors?.[0]?.message||d.message||`IBM Watson respondeu ${r.status}.`,r.status);
     return d.choices?.[0]?.message?.content||'';
   }
   const url=endpoint||p.endpoint; if(!url)throw new Error('Falta o endereço da API.');
-  try{r=await fetchImpl(url,{method:'POST',headers:{'Content-Type':'application/json',Authorization:`Bearer ${apiKey}`},body:JSON.stringify({model,messages:[{role:'user',content:prompt}],temperature:0.2,...(p.maxTokens?{max_tokens:p.maxTokens}:{})})});}
+  if(!/^https:\/\//i.test(url)&&!/^http:\/\/(localhost|127\.0\.0\.1)([:/]|$)/i.test(url))throw new Error('O endereço da API precisa ser https, pra chave não viajar aberta.');
+  try{r=await F(url,{method:'POST',headers:{'Content-Type':'application/json',Authorization:`Bearer ${apiKey}`},body:JSON.stringify({model,messages:[{role:'user',content:prompt}],temperature:0.2,...(p.maxTokens?{max_tokens:p.maxTokens}:{})})});}
   catch{throw new Error(`${p.name} não respondeu do navegador (conexão ou bloqueio CORS).`);}
-  const d=await r.json().catch(()=>({})); if(!r.ok)throw new Error(d.error?.message||d.detail||`${p.name} respondeu ${r.status}. Confira a chave e os créditos.`);
+  const d=await r.json().catch(()=>({})); if(!r.ok)throw httpError(d.error?.message||d.detail||`${p.name} respondeu ${r.status}. Confira a chave e os créditos.`,r.status);
   return d.choices?.[0]?.message?.content||'';
 }
 // Conceitos aproveitados de frameworks FOSS avaliados (ver docs/README.md),
@@ -88,10 +100,12 @@ export async function callProvider({provider,apiKey,model,endpoint,projectId,pro
 export const WORKFLOW_GRAPH={nodes:['classify','route','attempt','guardrail','handoff','done','prompt'],
  edges:[['classify','route'],['route','attempt'],['attempt','guardrail'],
  ['guardrail','done'],['guardrail','handoff'],['handoff','attempt'],['route','prompt']]};
-export function guardrailAnswer(answer=''){
+const SHORT_OK=/^(quanto|qual|quem|quando|onde|sim ou n[ãa]o|responda (s[óo]|apenas|curto)|em uma (palavra|frase|linha)|how (much|many)|what is the|yes or no|answer (only|briefly)|in one (word|sentence|line))/i;
+export function guardrailAnswer(answer='',task=''){
   const text=String(answer||'').trim();
   if(!text)return{ok:false,reason:'empty'};
-  if(text.length<40)return{ok:false,reason:'short'};
+  // resposta curta legítima (pergunta curta) não dispara sala cara à toa
+  if(text.length<40&&!SHORT_OK.test(String(task||'').trim()))return{ok:false,reason:'short'};
   return{ok:true,reason:'ok'};
 }
 // Quadro da escola: cada tentativa é um cartão; coluna pelo estado.
@@ -109,13 +123,13 @@ export async function runSchool({task,code='',difficulty,keys={},models={},endpo
   const diff=difficulty&&difficulty!=='auto'?difficulty:classify(task,code);
   const candidates=route({difficulty:diff,keys,models,endpoints});
   const prompt=buildPrompt(task,code);
-  const attempts=[];const trace=['classify','route'];
-  for(let i=0;i<candidates.length;i++){const c=candidates[i];trace.push('attempt');
+  const attempts=[];const trace=['classify','route'];const dead=new Set();let bestShort=null;
+  for(let i=0;i<candidates.length;i++){const c=candidates[i];if(dead.has(c.provider))continue;trace.push('attempt');
     onEvent({type:'start',...c,difficulty:diff});
     try{
       const answer=await callProvider({provider:c.provider,apiKey:keys[c.provider],model:c.model,endpoint:endpoints[c.provider],projectId,prompt,fetchImpl});
-      trace.push('guardrail');const ok=guardrailAnswer(answer).ok;
-      attempts.push({...c,ok,chars:answer.length});
+      trace.push('guardrail');const ok=guardrailAnswer(answer,task).ok;
+      attempts.push({...c,ok,chars:answer.length});if(!ok&&answer.trim()&&(!bestShort||answer.length>bestShort.answer.length))bestShort={answer,c};
       onEvent({type:ok?'done':'short',...c,chars:answer.length});
       if(ok){
         const tokens=estTokens(prompt)+estTokens(answer);
@@ -124,9 +138,14 @@ export async function runSchool({task,code='',difficulty,keys={},models={},endpo
         trace.push('done');
         return {answer,difficulty:diff,chosen:c,attempts,tokens,saved,escalated:attempts.length>1,trace,board:boardState(attempts,c)};
       }
-    }catch(e){attempts.push({...c,ok:false,error:String(e.message||e)});onEvent({type:'error',...c,error:String(e.message||e)});}
+    }catch(e){attempts.push({...c,ok:false,error:String(e.message||e),status:e.status||null});
+      // chave recusada (401/403) ou limite (429): não tentar a mesma sala nos outros níveis
+      if([401,403,429].includes(e.status))dead.add(c.provider);
+      onEvent({type:'error',...c,error:String(e.message||e)});}
     if(i+1<candidates.length){trace.push('handoff');onEvent({type:'handoff',from:c,to:candidates[i+1],difficulty:diff});}
   }
+  if(bestShort){trace.push('done');const tokens=estTokens(prompt)+estTokens(bestShort.answer);
+    return {answer:bestShort.answer,difficulty:diff,chosen:bestShort.c,attempts,tokens,saved:0,escalated:attempts.length>1,short:true,trace,board:boardState(attempts,bestShort.c)};}
   trace.push('prompt');
   return {answer:'',difficulty:diff,chosen:null,attempts,prompt,tokens:estTokens(prompt),saved:0,escalated:attempts.length>1,trace,board:boardState(attempts,null)};
 }
