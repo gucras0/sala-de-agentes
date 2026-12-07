@@ -1,0 +1,130 @@
+import {PROVIDERS,runSchool,classify,buildPrompt,trainSchool,memoryPrompt,examSchool,reportCard,notebookMarkdown,graduated,EXAMPLE_SCHOOL} from './escola.js?v=escola1';
+import {createMusic,SPOTIFY_PLAYLIST_URL} from './musica.js?v=escola1';
+// português, guarani em segundo, inglês em terceiro
+export const LANGS=[['pt','Português'],['gn',"Avañe'ẽ (guarani)"],['en','English'],['es','Español'],['fr','Français'],['ar','العربية'],['da','Dansk'],['de','Deutsch'],['zh','中文'],['ja','日本語'],['ru','Русский'],['sl','Slovenščina'],['uk','Українська'],['az','Azərbaycan'],['it','Italiano'],['rm','Rumantsch'],['fa','فارسی'],['af','Afrikaans'],['zu','isiZulu'],['xh','isiXhosa'],['id','Bahasa Indonesia'],['eo','Esperanto'],['sv','Svenska'],['ga','Gaeilge'],['jv','Basa Jawa'],['zh-TW','繁體中文'],['hi','हिन्दी'],['ko','한국어'],['tr','Türkçe'],['vi','Tiếng Việt'],['th','ไทย'],['pl','Polski'],['nl','Nederlands'],['he','עברית']];
+const RTL=new Set(['ar','fa','he']);
+const $=s=>document.querySelector(s);
+let dict={},lang='pt';
+const t=k=>dict[k]||k;
+function applyDict(){
+  document.documentElement.lang=lang;document.documentElement.dir=RTL.has(lang)?'rtl':'ltr';
+  document.title=t('title');
+  document.querySelectorAll('[data-i18n]').forEach(e=>e.textContent=t(e.dataset.i18n));
+  document.querySelectorAll('[data-i18n-ph]').forEach(e=>e.placeholder=t(e.dataset.i18nPh));
+  renderRooms();renderStats();renderLibrary();renderMemory();
+}
+async function setLang(code){
+  lang=LANGS.some(l=>l[0]===code)?code:'pt';
+  try{dict=await(await fetch(`assets/i18n/${lang}.json?v=escola1`)).json();}catch{dict={};}
+  localStorage.setItem('sala-lang',lang);$('#lang').value=lang;applyDict();
+}
+// chaves: só memória da aba, nunca localStorage
+const keys={},models={},endpoints={};let projectId='';
+function renderRooms(){
+  const box=$('#rooms');if(!box)return;box.innerHTML='';
+  for(const[id,p]of Object.entries(PROVIDERS)){
+    const card=document.createElement('section');card.className='room';card.id='room-'+id;
+    card.innerHTML=`<h3>${p.name}</h3><p class="tiers"><span>${t('cheap')}: ${p.tiers.cheap||'—'}</span><span>${t('mid')}: ${p.tiers.mid||'—'}</span><span>${t('strong')}: ${p.tiers.strong||'—'}</span></p><p class="status" aria-live="polite">${t('waiting')}</p>`;
+    const k=document.createElement('input');k.type='password';k.autocomplete='off';k.placeholder=t('keys')+' — '+p.name;k.setAttribute('aria-label',t('keys')+' '+p.name);
+    k.oninput=()=>keys[id]=k.value.trim();card.append(k);
+    const m=document.createElement('input');m.placeholder=t('model');m.setAttribute('aria-label',t('model')+' '+p.name);
+    m.oninput=()=>models[id]=m.value.trim();card.append(m);
+    if(id==='custom'){const e=document.createElement('input');e.placeholder='https://…/v1/chat/completions';e.oninput=()=>endpoints[id]=e.value.trim();card.append(e);}
+    if(p.needsProjectId){const e=document.createElement('input');e.placeholder=t('projectId');e.oninput=()=>projectId=e.value.trim();card.append(e);}
+    box.append(card);
+  }
+}
+function stats(){try{return JSON.parse(localStorage.getItem('sala-stats')||'{"tasks":0,"calls":0,"saved":0}');}catch{return{tasks:0,calls:0,saved:0};}}
+function renderStats(){const s=stats();const e=$('#stats');if(e)e.textContent=`${t('tasks')}: ${s.tasks} · ${t('calls')}: ${s.calls} · ${t('tokensSaved')}: ${s.saved}`;}
+function library(){try{return JSON.parse(localStorage.getItem('sala-library')||'[]');}catch{return[];}}
+function renderLibrary(){
+  const box=$('#library');if(!box)return;const items=library();box.innerHTML=items.length?'':`<p>${t('empty')}</p>`;
+  items.forEach((it,i)=>{const d=document.createElement('div');d.className='lib-item';
+    d.innerHTML=`<span></span>`;d.querySelector('span').textContent=it.task.slice(0,90);
+    const b=document.createElement('button');b.className='secondary';b.textContent=t('delete');
+    b.onclick=()=>{const a=library();a.splice(i,1);localStorage.setItem('sala-library',JSON.stringify(a));renderLibrary();};
+    d.append(b);box.append(d);});
+}
+let lastAnswer='',lastPrompt='';
+function renderSubjects(){const e=$('#subjects');if(!e)return;e.innerHTML='';
+ for(const sub of EXAMPLE_SCHOOL.subjects){const b=document.createElement('button');b.className='secondary';
+  b.textContent=`${t(sub.key)} · ${t(sub.tier)}`;
+  b.onclick=()=>{$('#topic').value=sub.topic;$('#task').value=sub.topic;$('#topic').scrollIntoView({behavior:'smooth'});};
+  e.append(b);}}
+function memory(){try{return JSON.parse(localStorage.getItem('sala-memory')||'{"examples":[],"glossary":[]}');}catch{return{examples:[],glossary:[]};}}
+function recordAttempts(list=[]){const a=JSON.parse(localStorage.getItem('sala-attempts')||'[]');
+ a.push(...list.map(x=>({provider:x.provider,name:x.name,ok:!!x.ok,score:x.score})));localStorage.setItem('sala-attempts',JSON.stringify(a.slice(-500)));renderReport();}
+function exams(){try{return JSON.parse(localStorage.getItem('sala-exams')||'[]');}catch{return[];}}
+function renderReport(){const e=$('#report');if(!e)return;const a=JSON.parse(localStorage.getItem('sala-attempts')||'[]');
+ const r=reportCard(a);e.textContent=r.length?r.map(x=>`${x.name}: ${x.ok}/${x.tries} (${x.rate}%)${x.avg!=null?` · ${t('score')} ${x.avg}`:''}`).join('\n'):t('empty');
+ const g=$('#graduation');if(g)g.textContent=graduated({memory:memory(),exams:exams()})?`🎓 ${t('passed')} ${t('certificate')}: Sala de Agentes — ${exams().filter(x=>x.score>=7).map(x=>x.topic).join(', ')}`:t('notYet');}
+function renderMemory(){const e=$('#memory');if(!e)return;const m=memory();
+ e.textContent=m.glossary.length||m.examples.length?m.glossary.map(g=>`${g.term} = ${g.meaning}`).join('\n')+`\n(${m.examples.length} exemplos)`:t('empty');}
+async function send(){
+  const task=$('#task').value.trim(),code=$('#code').value;
+  const status=$('#status'),out=$('#answer');
+  if(!task){status.textContent=t('task');$('#task').focus();return;}
+  $('#send').disabled=true;out.textContent='';status.textContent=t('working');
+  document.querySelectorAll('.room .status').forEach(e=>e.textContent=t('waiting'));
+  try{
+    const res=await runSchool({task:task+memoryPrompt(memory(),task),code,difficulty:$('#difficulty').value,keys,models,endpoints,projectId,
+      onEvent:ev=>{const el=document.querySelector(`#room-${ev.provider} .status`);if(!el)return;
+        el.textContent=ev.type==='start'?`${t('working')} ${ev.model}`:ev.type==='done'?`${t('done')} · ${ev.model}`:`${t('failed')} (${ev.error||t('answer')})`;
+        document.querySelector(`#room-${ev.provider}`)?.classList.toggle('active',ev.type==='start');}});
+    lastPrompt=buildPrompt(task,code);
+    if(res.answer){
+      lastAnswer=res.answer;out.textContent=res.answer;
+      status.textContent=`${t('route')}: ${res.chosen.name} · ${res.chosen.model} (${t(res.chosen.tier)}) · ${res.tokens} ${t('estTokens')} · ${res.escalated?t('escalated'):t('firstTry')}`;
+      recordAttempts(res.attempts);const s=stats();s.tasks++;s.calls+=res.attempts.length;s.saved+=res.saved;
+      localStorage.setItem('sala-stats',JSON.stringify(s));renderStats();
+    }else{
+      out.textContent=lastPrompt;
+      status.textContent=res.attempts.length?`${t('error')}: ${res.attempts.at(-1).error||''}`:t('noKey');
+    }
+  }catch(e){status.textContent=`${t('error')}: ${e.message||e}`;}
+  $('#send').disabled=false;
+}
+function init(){
+  const sel=$('#lang');
+  for(const[code,name]of LANGS){const o=document.createElement('option');o.value=code;o.textContent=name;sel.append(o);}
+  sel.onchange=()=>setLang(sel.value);
+  const sys=(navigator.language||'pt').slice(0,2);
+  setLang(localStorage.getItem('sala-lang')||(LANGS.some(l=>l[0]===sys)?sys:'pt'));
+  $('#send').onclick=send;
+  $('#example').onclick=()=>{$('#task').value=t('exampleTask');$('#code').value='function soma(a,b){return a+b}';send();};
+  $('#copy').onclick=async()=>{await navigator.clipboard.writeText(lastAnswer||$('#answer').textContent);$('#status').textContent=t('copied');};
+  $('#copyPrompt').onclick=async()=>{await navigator.clipboard.writeText(lastPrompt||buildPrompt($('#task').value,$('#code').value));$('#status').textContent=t('copied');};
+  $('#saveTask').onclick=()=>{const a=library();a.unshift({task:$('#task').value,code:$('#code').value,at:Date.now()});localStorage.setItem('sala-library',JSON.stringify(a.slice(0,200)));renderLibrary();};
+  $('#train').onclick=async()=>{const topic=$('#topic').value.trim();if(!topic){$('#topic').focus();return;}
+  $('#train').disabled=true;$('#trainStatus').textContent=t('working');
+  const ev=ev=>{const el=document.querySelector(`#room-${ev.provider} .status`);if(el)el.textContent=ev.type==='start'?`${t('working')} ${ev.model}`:ev.type==='done'?t('done'):t('failed');};
+  try{const r=await trainSchool({topic,keys,models,endpoints,projectId,onEvent:ev});
+   $('#studentOut').textContent=r.student.answer||r.prompt||'';
+   $('#teacherOut').textContent=r.teacher?.answer||t('noKey');
+   if(r.example){const m=memory();m.examples.push(r.example);
+     for(const g of r.learned)if(!m.glossary.some(x=>x.term.toLowerCase()===g.term.toLowerCase()))m.glossary.push(g);
+     localStorage.setItem('sala-memory',JSON.stringify({examples:m.examples.slice(-50),glossary:m.glossary.slice(-300)}));renderMemory();}
+   $('#learned').textContent=r.learned.map(g=>`${g.term} = ${g.meaning}`).join('\n')||t('empty');
+   $('#trainStatus').textContent=r.teacher?.answer?t('done'):t('noKey');
+  }catch(e){$('#trainStatus').textContent=`${t('error')}: ${e.message||e}`;}
+  $('#train').disabled=false;};
+  $('#loadExample').onclick=()=>{renderSubjects();$('#topic').value=EXAMPLE_SCHOOL.subjects[0].topic;$('#task').value=EXAMPLE_SCHOOL.subjects[0].topic;};
+  $('#exam').onclick=async()=>{const topic=$('#topic').value.trim();if(!topic){$('#topic').focus();return;}
+  $('#exam').disabled=true;$('#examStatus').textContent=t('working');
+  const ev=ev=>{const el=document.querySelector(`#room-${ev.provider} .status`);if(el)el.textContent=ev.type==='start'?`${t('working')} ${ev.model}`:ev.type==='done'?t('done'):t('failed');};
+  try{const r=await examSchool({topic,keys,models,endpoints,projectId,onEvent:ev});
+   $('#examOut').textContent=[r.questions?.answer,r.answers?.answer,r.grading?.answer].filter(Boolean).join('\n\n')||r.prompt||t('noKey');
+   recordAttempts([...(r.questions?.attempts||[]),...(r.answers?.attempts||[]),...(r.grading?.attempts||[])]);
+   if(r.score!=null){const a=exams();a.push({topic,score:r.score,grading:r.grading.answer,at:Date.now()});localStorage.setItem('sala-exams',JSON.stringify(a.slice(-100)));}
+   $('#examStatus').textContent=r.score!=null?`${t('score')}: ${r.score}/10 ${r.score>=7?'· '+t('passed'):''}`:t('noKey');renderReport();
+  }catch(e){$('#examStatus').textContent=`${t('error')}: ${e.message||e}`;}
+  $('#exam').disabled=false;};
+  $('#downloadNotebook').onclick=()=>{const md=notebookMarkdown({memory:memory(),exams:exams(),report:reportCard(JSON.parse(localStorage.getItem('sala-attempts')||'[]'))});
+   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([md],{type:'text/markdown'}));a.download='caderno-sala-de-agentes.md';a.click();URL.revokeObjectURL(a.href);};
+  $('#clearMemory').onclick=()=>{localStorage.removeItem('sala-memory');renderMemory();};
+  $('#clearStats').onclick=()=>{localStorage.removeItem('sala-stats');renderStats();};
+  $('#spotify').href=SPOTIFY_PLAYLIST_URL;
+  try{createMusic({bgMount:$('#music')});}catch{}
+  if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+init();

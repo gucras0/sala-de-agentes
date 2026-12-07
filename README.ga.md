@@ -1,0 +1,28 @@
+# Seomra na nGníomhairí
+
+[pt](README.md) · [gn](README.gn.md) · [en](README.en.md) · [es](README.es.md) · [fr](README.fr.md) · [ar](README.ar.md) · [da](README.da.md) · [de](README.de.md) · [zh](README.zh.md) · [ja](README.ja.md) · [ru](README.ru.md) · [sl](README.sl.md) · [uk](README.uk.md) · [az](README.az.md) · [it](README.it.md) · [rm](README.rm.md) · [fa](README.fa.md) · [af](README.af.md) · [zu](README.zu.md) · [xh](README.xh.md) · [id](README.id.md) · [eo](README.eo.md) · [sv](README.sv.md) · [ga](README.ga.md) · [jv](README.jv.md) · [zh-TW](README.zh-TW.md) · [hi](README.hi.md) · [ko](README.ko.md) · [tr](README.tr.md) · [vi](README.vi.md) · [th](README.th.md) · [pl](README.pl.md) · [nl](README.nl.md) · [he](README.he.md)
+
+Scoil na hintleachta saorga: gach ceann ina seomra féin, cuireann tú an tasc isteach agus tógann an ceann is saoire a fhéadfaidh é a réiteach é.
+
+## Conas a oibríonn sé
+
+1. Scríobhann tú an tasc. 2. Tomhaiseann an scoil an deacracht ar do ghléas, gan IS a úsáid. 3. Téann tasc éasca chuig an IS shaor; tasc deacair chuig an gceann láidir. 4. Má theipeann ar an gceann saor nó má fhreagraíonn sé ró-ghearr, glacann an chéad cheann eile cúram de — ní íocann tú ach as a raibh ag teastáil.
+
+## Do eochracha API
+
+Fanann siad sa chluaisín seo amháin, ní stóráiltear ná ní sheoltar chugainne iad riamh. Gan eochair, cuireann an seomra an leid le chéile duit le greamú san IS.
+
+Príobháideachas: eochracha sa chluaisín amháin; téann an tasc díreach ó do bhrabhsálaí chuig an IS a roghnaigh tú; fanann staitisticí ar an ngléas.
+
+- Ceol: Rubik's Cube Human Rights
+- Patreon: https://www.patreon.com/c/rubikscubehumanrights
+- https://humanrights.bio.link/
+
+Tionscadal de chuid Rubik's Cube Human Rights. Foinse oscailte.
+
+## Roadmap
+
+- [x] Seol chuig an scoil — saor → meánach → láidir
+- [x] Staitisticí ar an ngléas seo
+- [x] Leabharlann áitiúil
+- [ ] Féach ar shampla gan eochair

@@ -1,0 +1,28 @@
+# エージェント教室
+
+[pt](README.md) · [gn](README.gn.md) · [en](README.en.md) · [es](README.es.md) · [fr](README.fr.md) · [ar](README.ar.md) · [da](README.da.md) · [de](README.de.md) · [zh](README.zh.md) · [ja](README.ja.md) · [ru](README.ru.md) · [sl](README.sl.md) · [uk](README.uk.md) · [az](README.az.md) · [it](README.it.md) · [rm](README.rm.md) · [fa](README.fa.md) · [af](README.af.md) · [zu](README.zu.md) · [xh](README.xh.md) · [id](README.id.md) · [eo](README.eo.md) · [sv](README.sv.md) · [ga](README.ga.md) · [jv](README.jv.md) · [zh-TW](README.zh-TW.md) · [hi](README.hi.md) · [ko](README.ko.md) · [tr](README.tr.md) · [vi](README.vi.md) · [th](README.th.md) · [pl](README.pl.md) · [nl](README.nl.md) · [he](README.he.md)
+
+AIの学校：それぞれ教室にいて、あなたが課題を送ると、解決できる一番安いAIが引き受けます。
+
+## 仕組み
+
+1. 課題を書きます。2. 学校があなたの端末で難易度を測ります。AIは使いません。3. 簡単な課題は安いAIへ、難しい課題は強いAIへ。4. 安いAIが失敗したり答えが短すぎたりしたら、次が引き継ぎます — 必要な分だけ支払います。
+
+## あなたのAPIキー
+
+このタブの中だけにあり、保存も私たちへの送信もされません。キーがなくても、教室がプロンプトを用意するのでAIに貼り付けられます。
+
+プライバシー：キーはタブの中だけ。課題はブラウザから選んだAIへ直接送られます。統計は端末に残ります。
+
+- 音楽：Rubik's Cube Human Rights
+- Patreon: https://www.patreon.com/c/rubikscubehumanrights
+- https://humanrights.bio.link/
+
+Rubik's Cube Human Rights のプロジェクト。オープンソース。
+
+## Roadmap
+
+- [x] 学校に送る — 安い → 中間 → 強い
+- [x] この端末の統計
+- [x] ローカルライブラリ
+- [ ] キーなしの例を見る

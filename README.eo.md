@@ -1,0 +1,28 @@
+# Ĉambro de Agentoj
+
+[pt](README.md) · [gn](README.gn.md) · [en](README.en.md) · [es](README.es.md) · [fr](README.fr.md) · [ar](README.ar.md) · [da](README.da.md) · [de](README.de.md) · [zh](README.zh.md) · [ja](README.ja.md) · [ru](README.ru.md) · [sl](README.sl.md) · [uk](README.uk.md) · [az](README.az.md) · [it](README.it.md) · [rm](README.rm.md) · [fa](README.fa.md) · [af](README.af.md) · [zu](README.zu.md) · [xh](README.xh.md) · [id](README.id.md) · [eo](README.eo.md) · [sv](README.sv.md) · [ga](README.ga.md) · [jv](README.jv.md) · [zh-TW](README.zh-TW.md) · [hi](README.hi.md) · [ko](README.ko.md) · [tr](README.tr.md) · [vi](README.vi.md) · [th](README.th.md) · [pl](README.pl.md) · [nl](README.nl.md) · [he](README.he.md)
+
+La lernejo de la AI-oj: ĉiu en sia ĉambro, vi sendas la taskon kaj la plej malmultekosta, kiu solvas ĝin, prenas ĝin.
+
+## Kiel ĝi funkcias
+
+1. Vi skribas la taskon. 2. La lernejo mezuras la malfacilecon en via aparato, sen elspezi AI-on. 3. Simpla tasko iras al la malmultekosta AI; malfacila, al la forta. 4. Se la malmultekosta malsukcesas aŭ respondas tro mallonge, la sekva transprenas — vi pagas nur por tio, kio necesis.
+
+## Viaj API-ŝlosiloj
+
+Ili restas nur en ĉi tiu langeto, neniam konservataj aŭ sendataj al ni. Sen ŝlosilo, la ĉambro preparas la prompton por alglui en la AI-on.
+
+Privateco: ŝlosiloj nur en la langeto; la tasko iras rekte de via retumilo al la elektita AI; statistikoj restas en la aparato.
+
+- Muziko: Rubik's Cube Human Rights
+- Patreon: https://www.patreon.com/c/rubikscubehumanrights
+- https://humanrights.bio.link/
+
+Projekto de Rubik's Cube Human Rights. Malferma kodo.
+
+## Roadmap
+
+- [x] Sendi al la lernejo — malmultekosta → meza → forta
+- [x] Statistikoj en ĉi tiu aparato
+- [x] Loka biblioteko
+- [ ] Vidi ekzemplon sen ŝlosilo

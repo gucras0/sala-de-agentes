@@ -1,0 +1,28 @@
+# Učilnica agentov
+
+[pt](README.md) · [gn](README.gn.md) · [en](README.en.md) · [es](README.es.md) · [fr](README.fr.md) · [ar](README.ar.md) · [da](README.da.md) · [de](README.de.md) · [zh](README.zh.md) · [ja](README.ja.md) · [ru](README.ru.md) · [sl](README.sl.md) · [uk](README.uk.md) · [az](README.az.md) · [it](README.it.md) · [rm](README.rm.md) · [fa](README.fa.md) · [af](README.af.md) · [zu](README.zu.md) · [xh](README.xh.md) · [id](README.id.md) · [eo](README.eo.md) · [sv](README.sv.md) · [ga](README.ga.md) · [jv](README.jv.md) · [zh-TW](README.zh-TW.md) · [hi](README.hi.md) · [ko](README.ko.md) · [tr](README.tr.md) · [vi](README.vi.md) · [th](README.th.md) · [pl](README.pl.md) · [nl](README.nl.md) · [he](README.he.md)
+
+Šola UI: vsaka v svoji učilnici, ti daš nalogo, prevzame pa jo najcenejša, ki jo zmore.
+
+## Kako deluje
+
+1. Napišeš nalogo. 2. Šola oceni težavnost na tvoji napravi, brez porabe UI. 3. Enostavna naloga gre k poceni UI; težka k močni. 4. Če poceni ne uspe ali odgovori prekratko, prevzame naslednja — plačaš le tisto, kar je bilo potrebno.
+
+## Tvoji ključi API
+
+Ostanejo le v tem zavihku, nikoli se ne shranijo in ne pošljejo nam. Brez ključa učilnica sestavi poziv, da ga prilepiš v UI.
+
+Zasebnost: ključi le v zavihku; naloga gre naravnost iz tvojega brskalnika k UI, ki si jo izbral; statistika ostane na napravi.
+
+- Glasba: Rubik's Cube Human Rights
+- Patreon: https://www.patreon.com/c/rubikscubehumanrights
+- https://humanrights.bio.link/
+
+Projekt Rubik's Cube Human Rights. Odprta koda.
+
+## Roadmap
+
+- [x] Pošlji v šolo — poceni → srednja → močna
+- [x] Statistika na tej napravi
+- [x] Lokalna knjižnica
+- [ ] Ogled primera brez ključa

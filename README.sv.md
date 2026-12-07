@@ -1,0 +1,28 @@
+# Agentklassrummet
+
+[pt](README.md) · [gn](README.gn.md) · [en](README.en.md) · [es](README.es.md) · [fr](README.fr.md) · [ar](README.ar.md) · [da](README.da.md) · [de](README.de.md) · [zh](README.zh.md) · [ja](README.ja.md) · [ru](README.ru.md) · [sl](README.sl.md) · [uk](README.uk.md) · [az](README.az.md) · [it](README.it.md) · [rm](README.rm.md) · [fa](README.fa.md) · [af](README.af.md) · [zu](README.zu.md) · [xh](README.xh.md) · [id](README.id.md) · [eo](README.eo.md) · [sv](README.sv.md) · [ga](README.ga.md) · [jv](README.jv.md) · [zh-TW](README.zh-TW.md) · [hi](README.hi.md) · [ko](README.ko.md) · [tr](README.tr.md) · [vi](README.vi.md) · [th](README.th.md) · [pl](README.pl.md) · [nl](README.nl.md) · [he](README.he.md)
+
+AI-skolan: var och en i sitt klassrum, du ger uppgiften och den billigaste som klarar den tar den.
+
+## Så fungerar det
+
+1. Du skriver uppgiften. 2. Skolan mäter svårighetsgraden på din enhet utan att använda AI. 3. Enkel uppgift går till den billiga AI:n; svår till den starka. 4. Om den billiga misslyckas eller svarar för kort tar nästa över — du betalar bara för det som behövdes.
+
+## Dina API-nycklar
+
+De stannar bara i den här fliken, sparas aldrig och skickas aldrig till oss. Utan nyckel sätter klassrummet ihop prompten så att du kan klistra in den i AI:n.
+
+Integritet: nycklar bara i fliken; uppgiften går direkt från din webbläsare till AI:n du valde; statistik stannar på enheten.
+
+- Musik: Rubik's Cube Human Rights
+- Patreon: https://www.patreon.com/c/rubikscubehumanrights
+- https://humanrights.bio.link/
+
+Ett projekt av Rubik's Cube Human Rights. Öppen källkod.
+
+## Roadmap
+
+- [x] Skicka till skolan — billig → medel → stark
+- [x] Statistik på den här enheten
+- [x] Lokalt bibliotek
+- [ ] Se exempel utan nyckel

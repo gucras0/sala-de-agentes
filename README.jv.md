@@ -1,0 +1,28 @@
+# Ruang Agen
+
+[pt](README.md) · [gn](README.gn.md) · [en](README.en.md) · [es](README.es.md) · [fr](README.fr.md) · [ar](README.ar.md) · [da](README.da.md) · [de](README.de.md) · [zh](README.zh.md) · [ja](README.ja.md) · [ru](README.ru.md) · [sl](README.sl.md) · [uk](README.uk.md) · [az](README.az.md) · [it](README.it.md) · [rm](README.rm.md) · [fa](README.fa.md) · [af](README.af.md) · [zu](README.zu.md) · [xh](README.xh.md) · [id](README.id.md) · [eo](README.eo.md) · [sv](README.sv.md) · [ga](README.ga.md) · [jv](README.jv.md) · [zh-TW](README.zh-TW.md) · [hi](README.hi.md) · [ko](README.ko.md) · [tr](README.tr.md) · [vi](README.vi.md) · [th](README.th.md) · [pl](README.pl.md) · [nl](README.nl.md) · [he](README.he.md)
+
+Sekolah AI: saben AI ana ing ruangane dhewe, sampeyan ngirim tugas lan sing paling murah sing bisa ngrampungake bakal njupuk.
+
+## Cara kerjane
+
+1. Sampeyan nulis tugas. 2. Sekolah ngukur kangelan ing piranti sampeyan, tanpa nggunakake AI. 3. Tugas gampang menyang AI murah; sing angel menyang sing kuwat. 4. Yen sing murah gagal utawa wangsulane kakehan cendhak, sabanjure njupuk alih — sampeyan mung mbayar sing dibutuhake.
+
+## Kunci API sampeyan
+
+Mung ana ing tab iki, ora tau disimpen utawa dikirim menyang kita. Tanpa kunci, ruang iki nggawe prompt kanggo ditempel menyang AI.
+
+Privasi: kunci mung ing tab; tugas langsung saka browser sampeyan menyang AI sing dipilih; statistik tetep ing piranti.
+
+- Musik: Rubik's Cube Human Rights
+- Patreon: https://www.patreon.com/c/rubikscubehumanrights
+- https://humanrights.bio.link/
+
+Proyek Rubik's Cube Human Rights. Kode terbuka.
+
+## Roadmap
+
+- [x] Kirim menyang sekolah — murah → sedheng → kuwat
+- [x] Statistik ing piranti iki
+- [x] Pustaka lokal
+- [ ] Deleng conto tanpa kunci

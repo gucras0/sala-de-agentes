@@ -1,0 +1,28 @@
+# Sala agentów
+
+[pt](README.md) · [gn](README.gn.md) · [en](README.en.md) · [es](README.es.md) · [fr](README.fr.md) · [ar](README.ar.md) · [da](README.da.md) · [de](README.de.md) · [zh](README.zh.md) · [ja](README.ja.md) · [ru](README.ru.md) · [sl](README.sl.md) · [uk](README.uk.md) · [az](README.az.md) · [it](README.it.md) · [rm](README.rm.md) · [fa](README.fa.md) · [af](README.af.md) · [zu](README.zu.md) · [xh](README.xh.md) · [id](README.id.md) · [eo](README.eo.md) · [sv](README.sv.md) · [ga](README.ga.md) · [jv](README.jv.md) · [zh-TW](README.zh-TW.md) · [hi](README.hi.md) · [ko](README.ko.md) · [tr](README.tr.md) · [vi](README.vi.md) · [th](README.th.md) · [pl](README.pl.md) · [nl](README.nl.md) · [he](README.he.md)
+
+Szkoła AI: każda w swojej sali, podajesz zadanie, a bierze je najtańsza, która da radę.
+
+## Jak to działa
+
+1. Piszesz zadanie. 2. Szkoła ocenia trudność na Twoim urządzeniu, bez zużywania AI. 3. Łatwe zadanie trafia do taniej AI; trudne — do mocnej. 4. Jeśli tania nie da rady lub odpowie za krótko, przejmuje następna — płacisz tylko za to, co było potrzebne.
+
+## Twoje klucze API
+
+Zostają tylko w tej karcie, nigdy nie są zapisywane ani wysyłane do nas. Bez klucza sala przygotuje prompt do wklejenia w AI.
+
+Prywatność: klucze tylko w karcie; zadanie idzie prosto z Twojej przeglądarki do wybranej AI; statystyki zostają na urządzeniu.
+
+- Muzyka: Rubik's Cube Human Rights
+- Patreon: https://www.patreon.com/c/rubikscubehumanrights
+- https://humanrights.bio.link/
+
+Projekt Rubik's Cube Human Rights. Kod otwarty.
+
+## Roadmap
+
+- [x] Wyślij do szkoły — tania → średnia → mocna
+- [x] Statystyki na tym urządzeniu
+- [x] Biblioteka lokalna
+- [ ] Zobacz przykład bez klucza

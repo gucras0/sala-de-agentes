@@ -1,0 +1,28 @@
+# Agentekamer
+
+[pt](README.md) · [gn](README.gn.md) · [en](README.en.md) · [es](README.es.md) · [fr](README.fr.md) · [ar](README.ar.md) · [da](README.da.md) · [de](README.de.md) · [zh](README.zh.md) · [ja](README.ja.md) · [ru](README.ru.md) · [sl](README.sl.md) · [uk](README.uk.md) · [az](README.az.md) · [it](README.it.md) · [rm](README.rm.md) · [fa](README.fa.md) · [af](README.af.md) · [zu](README.zu.md) · [xh](README.xh.md) · [id](README.id.md) · [eo](README.eo.md) · [sv](README.sv.md) · [ga](README.ga.md) · [jv](README.jv.md) · [zh-TW](README.zh-TW.md) · [hi](README.hi.md) · [ko](README.ko.md) · [tr](README.tr.md) · [vi](README.vi.md) · [th](README.th.md) · [pl](README.pl.md) · [nl](README.nl.md) · [he](README.he.md)
+
+Die skool vir KI's: elkeen in sy eie kamer; jy stuur die taak en die goedkoopste een wat dit kan doen, neem dit.
+
+## Hoe dit werk
+
+1. Jy skryf die taak. 2. Die skool meet die moeilikheid op jou toestel, sonder om KI te gebruik. 3. 'n Eenvoudige taak gaan na die goedkoop KI; 'n moeilike een na die sterk KI. 4. As die goedkoop een misluk of te kort antwoord, neem die volgende oor — jy betaal net vir wat jy nodig gehad het.
+
+## Jou API-sleutels
+
+Hulle bly net in hierdie oortjie, word nooit gestoor of aan ons gestuur nie. Sonder 'n sleutel bou die kamer die prompt vir jou om in die KI te plak.
+
+Privaatheid: sleutels net in die oortjie; die taak gaan direk van jou blaaier na die KI wat jy gekies het; statistiek bly op die toestel.
+
+- Musiek: Rubik's Cube Human Rights
+- Patreon: https://www.patreon.com/c/rubikscubehumanrights
+- https://humanrights.bio.link/
+
+'n Projek van Rubik's Cube Human Rights. Oopbron.
+
+## Roadmap
+
+- [x] Stuur na die skool — goedkoop → medium → sterk
+- [x] Statistiek op hierdie toestel
+- [x] Plaaslike biblioteek
+- [ ] Sien voorbeeld sonder sleutel

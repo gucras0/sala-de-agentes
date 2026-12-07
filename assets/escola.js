@@ -1,0 +1,179 @@
+// Escola das IAs — roteamento que economiza fichinha.
+// Tarefa simples vai pra IA barata; difícil, pra forte. Se a barata
+// falhar ou responder curto demais, a próxima sala assume.
+export const PROVIDERS = {
+  gemini:{name:'Google Gemini',api:'gemini',chatUrl:'https://gemini.google.com/app',tiers:{cheap:'gemini-2.5-flash-lite',mid:'gemini-2.5-flash',strong:'gemini-2.5-pro'},cost:{cheap:1,mid:3,strong:12}},
+  claude:{name:'Claude',api:'anthropic',chatUrl:'https://claude.ai/new',tiers:{cheap:'claude-haiku-4-5',mid:'claude-sonnet-4-5',strong:'claude-opus-4-5'},cost:{cheap:4,mid:12,strong:60}},
+  chatgpt:{name:'ChatGPT / OpenAI',api:'openai-compatible',endpoint:'https://api.openai.com/v1/chat/completions',chatUrl:'https://chatgpt.com/',tiers:{cheap:'gpt-4.1-nano',mid:'gpt-4.1-mini',strong:'gpt-4.1'},cost:{cheap:1,mid:2,strong:8}},
+  deepseek:{name:'DeepSeek',api:'openai-compatible',endpoint:'https://api.deepseek.com/chat/completions',chatUrl:'https://chat.deepseek.com/',tiers:{cheap:'deepseek-chat',mid:'deepseek-chat',strong:'deepseek-reasoner'},cost:{cheap:1,mid:1,strong:2}},
+  mistral:{name:'Mistral',api:'openai-compatible',endpoint:'https://api.mistral.ai/v1/chat/completions',chatUrl:'https://chat.mistral.ai/chat',tiers:{cheap:'mistral-small-latest',mid:'mistral-medium-latest',strong:'mistral-large-latest'},cost:{cheap:1,mid:3,strong:8}},
+  groq:{name:'Groq',api:'openai-compatible',endpoint:'https://api.groq.com/openai/v1/chat/completions',chatUrl:'https://console.groq.com/playground',tiers:{cheap:'llama-3.1-8b-instant',mid:'llama-3.3-70b-versatile',strong:'llama-3.3-70b-versatile'},cost:{cheap:1,mid:2,strong:2}},
+  nvidia:{name:'NVIDIA',api:'openai-compatible',endpoint:'https://integrate.api.nvidia.com/v1/chat/completions',chatUrl:'https://build.nvidia.com/',tiers:{cheap:'meta/llama-3.1-8b-instruct',mid:'meta/llama-3.3-70b-instruct',strong:'meta/llama-3.1-405b-instruct'},cost:{cheap:1,mid:2,strong:6},maxTokens:8192},
+  openrouter:{name:'OpenRouter',api:'openai-compatible',endpoint:'https://openrouter.ai/api/v1/chat/completions',chatUrl:'https://openrouter.ai/chat',tiers:{cheap:'openai/gpt-4.1-nano',mid:'openai/gpt-4.1-mini',strong:'anthropic/claude-sonnet-4.5'},cost:{cheap:1,mid:2,strong:12}},
+  xai:{name:'xAI / Grok',api:'openai-compatible',endpoint:'https://api.x.ai/v1/chat/completions',chatUrl:'https://grok.com/',tiers:{cheap:'grok-4-fast',mid:'grok-4-fast',strong:'grok-4'},cost:{cheap:2,mid:2,strong:12}},
+  watson:{name:'IBM Watson (watsonx.ai)',api:'watsonx',endpoint:'https://us-south.ml.cloud.ibm.com',chatUrl:'https://dataplatform.cloud.ibm.com/',tiers:{cheap:'ibm/granite-3-3-8b-instruct',mid:'ibm/granite-3-3-8b-instruct',strong:'ibm/granite-3-3-8b-instruct'},cost:{cheap:1,mid:1,strong:1},needsProjectId:true},
+  custom:{name:'API compatível com OpenAI',api:'openai-compatible',endpoint:'',chatUrl:'',tiers:{cheap:'',mid:'',strong:''},cost:{cheap:2,mid:2,strong:2}},
+};
+const HARD=/arquitet|refator|seguran|concorr|race condition|deadlock|otimiz|performance|escalab|migra|debug|vulnerab|criptograf|distribu|consenso|algoritmo|complex|architecture|refactor|security|optimi[sz]|scalab|migrat/i;
+const SIMPLE=/explique|resuma|traduza|o que (é|faz)|liste|nomeie|explain|summari[sz]e|translate|what (is|does)|list\b/i;
+export function classify(task='',code=''){
+  const text=task+'\n'+code, lines=code?code.split('\n').length:0;
+  let score=0;
+  if(text.length>4000)score+=3; else if(text.length>1500)score+=2; else if(text.length>600)score+=1;
+  if(lines>120)score+=2; else if(lines>40)score+=1;
+  if(HARD.test(text))score+=2;
+  if(SIMPLE.test(task)&&text.length<800)score-=2;
+  return score<=0?'simple':score<=2?'medium':'hard';
+}
+export const TIER_FOR={simple:'cheap',medium:'mid',hard:'strong'};
+const ORDER=['cheap','mid','strong'];
+export function route({difficulty='simple',keys={},models={},endpoints={}}={}){
+  const start=ORDER.indexOf(TIER_FOR[difficulty]||'cheap');
+  const out=[];
+  for(let t=start;t<ORDER.length;t++){
+    const tier=ORDER[t];
+    const cands=Object.entries(PROVIDERS)
+      .filter(([id,p])=>keys[id]&&(models[id]||p.tiers[tier])&&(id!=='custom'||endpoints[id]))
+      .map(([id,p])=>({provider:id,name:p.name,tier,model:models[id]||p.tiers[tier],cost:p.cost[tier]}))
+      .sort((a,b)=>a.cost-b.cost);
+    // uma candidata por provedor na primeira sala; nas seguintes, só quem ainda não tentou no mesmo modelo
+    for(const c of cands) if(!out.some(o=>o.provider===c.provider&&o.model===c.model)) out.push(c);
+  }
+  return out;
+}
+export function buildPrompt(task,code=''){
+  return ['Você é um agente de código. Responda direto, sem enrolação, só o necessário.','', '## Tarefa',task, ...(code?['','## Código / contexto','```',code,'```']:[])].join('\n');
+}
+export const estTokens=s=>Math.max(1,Math.ceil(String(s||'').length/4));
+let watsonToken={key:'',token:'',exp:0};
+async function watsonIam(apiKey,fetchImpl){
+  if(watsonToken.key===apiKey&&watsonToken.token&&Date.now()<watsonToken.exp-300000)return watsonToken.token;
+  const r=await fetchImpl('https://iam.cloud.ibm.com/identity/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded',Accept:'application/json'},body:new URLSearchParams({grant_type:'urn:ibm:params:oauth:grant-type:apikey',apikey:apiKey}).toString()});
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok||!d.access_token)throw new Error(d.errorMessage||`IBM Watson recusou a chave (${r.status}).`);
+  watsonToken={key:apiKey,token:d.access_token,exp:d.expiration?d.expiration*1000:Date.now()+(d.expires_in||3600)*1000};
+  return watsonToken.token;
+}
+export async function callProvider({provider,apiKey,model,endpoint,projectId,prompt,fetchImpl=fetch}){
+  const p=PROVIDERS[provider]; if(!p)throw new Error('IA desconhecida: '+provider);
+  if(!apiKey)throw new Error('Falta a chave de '+p.name);
+  let r;
+  if(p.api==='gemini'){
+    r=await fetchImpl(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':apiKey},body:JSON.stringify({contents:[{parts:[{text:prompt}]}]})});
+    const d=await r.json().catch(()=>({})); if(!r.ok)throw new Error(d.error?.message||`Gemini respondeu ${r.status}.`);
+    return d.candidates?.[0]?.content?.parts?.map(x=>x.text||'').join('')||'';
+  }
+  if(p.api==='anthropic'){
+    r=await fetchImpl('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json','x-api-key':apiKey,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model,max_tokens:8192,messages:[{role:'user',content:prompt}]})});
+    const d=await r.json().catch(()=>({})); if(!r.ok)throw new Error(d.error?.message||`Claude respondeu ${r.status}.`);
+    return d.content?.filter(b=>b.type==='text').map(b=>b.text).join('')||'';
+  }
+  if(p.api==='watsonx'){
+    if(!projectId)throw new Error('Falta o Project ID do IBM Watson.');
+    const token=await watsonIam(apiKey,fetchImpl);
+    r=await fetchImpl(`${p.endpoint}/ml/v1/text/chat?version=2024-03-14`,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json',Authorization:`Bearer ${token}`},body:JSON.stringify({model_id:model,project_id:projectId,messages:[{role:'user',content:prompt}],max_tokens:8192,temperature:0.2})});
+    const d=await r.json().catch(()=>({})); if(!r.ok)throw new Error(d.errors?.[0]?.message||d.message||`IBM Watson respondeu ${r.status}.`);
+    return d.choices?.[0]?.message?.content||'';
+  }
+  const url=endpoint||p.endpoint; if(!url)throw new Error('Falta o endereço da API.');
+  try{r=await fetchImpl(url,{method:'POST',headers:{'Content-Type':'application/json',Authorization:`Bearer ${apiKey}`},body:JSON.stringify({model,messages:[{role:'user',content:prompt}],temperature:0.2,...(p.maxTokens?{max_tokens:p.maxTokens}:{})})});}
+  catch{throw new Error(`${p.name} não respondeu do navegador (conexão ou bloqueio CORS).`);}
+  const d=await r.json().catch(()=>({})); if(!r.ok)throw new Error(d.error?.message||d.detail||`${p.name} respondeu ${r.status}. Confira a chave e os créditos.`);
+  return d.choices?.[0]?.message?.content||'';
+}
+// Roda a fila da escola: tenta na ordem, sobe de sala se falhar/curto.
+export async function runSchool({task,code='',difficulty,keys={},models={},endpoints={},projectId='',fetchImpl=fetch,onEvent=()=>{}}){
+  const diff=difficulty&&difficulty!=='auto'?difficulty:classify(task,code);
+  const candidates=route({difficulty:diff,keys,models,endpoints});
+  const prompt=buildPrompt(task,code);
+  const attempts=[];
+  for(const c of candidates){
+    onEvent({type:'start',...c,difficulty:diff});
+    try{
+      const answer=await callProvider({provider:c.provider,apiKey:keys[c.provider],model:c.model,endpoint:endpoints[c.provider],projectId,prompt,fetchImpl});
+      const ok=answer.trim().length>=40;
+      attempts.push({...c,ok,chars:answer.length});
+      onEvent({type:ok?'done':'short',...c,chars:answer.length});
+      if(ok){
+        const tokens=estTokens(prompt)+estTokens(answer);
+        const strongCost=Math.max(...Object.values(PROVIDERS).map(p=>p.cost.strong));
+        const saved=Math.max(0,Math.round(tokens*(strongCost-c.cost)/1000));
+        return {answer,difficulty:diff,chosen:c,attempts,tokens,saved,escalated:attempts.length>1};
+      }
+    }catch(e){attempts.push({...c,ok:false,error:String(e.message||e)});onEvent({type:'error',...c,error:String(e.message||e)});}
+  }
+  return {answer:'',difficulty:diff,chosen:null,attempts,prompt,tokens:estTokens(prompt),saved:0,escalated:attempts.length>1};
+}
+
+// Treinamento: a professora (forte) corrige a aluna (barata);
+// exemplos corrigidos e termos viram memória+glossário no aparelho,
+// injetados nas próximas tarefas pra errar menos e gastar menos.
+export function memoryPrompt(memory={examples:[],glossary:[]},task=''){
+  const terms=(memory.glossary||[]).filter(g=>task.toLowerCase().includes(g.term.toLowerCase())).slice(0,20);
+  const ex=(memory.examples||[]).slice(-3);
+  if(!terms.length&&!ex.length)return'';
+  return ['','## Memória da escola (aprendido em treinamento)',
+    ...terms.map(g=>`- ${g.term} = ${g.meaning}`),
+    ...ex.map(e=>`- Exemplo corrigido (${e.topic}): ${e.correction.slice(0,300)}`)].join('\n');
+}
+export function parseLearned(text=''){
+  const glossary=[];
+  for(const line of String(text).split('\n')){
+    const m=line.match(/^\s*[-*]?\s*([^=:\n]{2,60})\s*=\s*(.{2,160})$/);
+    if(m&&!/^https?:/i.test(m[1]))glossary.push({term:m[1].trim(),meaning:m[2].trim()});
+  }
+  return glossary.slice(0,30);
+}
+export async function trainSchool({topic,keys={},models={},endpoints={},projectId='',fetchImpl=fetch,onEvent=()=>{}}){
+  const studentTask=`Explique e dê um exemplo prático sobre: ${topic}. Seja curta e direta.`;
+  const student=await runSchool({task:studentTask,difficulty:'simple',keys,models,endpoints,projectId,fetchImpl,onEvent});
+  if(!student.answer)return{student,teacher:null,learned:[],prompt:student.prompt};
+  const teacherTask=`Você é a professora. Corrija a resposta da aluna sobre "${topic}": aponte erros, reescreva corrigida e curta, e termine com uma lista de termos no formato "termo = significado", um por linha.\n\nResposta da aluna:\n${student.answer}`;
+  const teacher=await runSchool({task:teacherTask,difficulty:'hard',keys,models,endpoints,projectId,fetchImpl,onEvent});
+  const learned=teacher.answer?parseLearned(teacher.answer):[];
+  return{student,teacher,learned,
+    example:teacher.answer?{topic,correction:teacher.answer,at:Date.now()}:null};
+}
+
+// Boletim, prova, caderno e formatura.
+export function reportCard(attempts=[]){
+  const by={};
+  for(const a of attempts){const k=a.provider;by[k]=by[k]||{provider:k,name:a.name,tries:0,ok:0,scores:[]};
+    by[k].tries++;if(a.ok)by[k].ok++;if(typeof a.score==='number')by[k].scores.push(a.score);}
+  return Object.values(by).map(r=>({...r,rate:r.tries?Math.round(100*r.ok/r.tries):0,
+    avg:r.scores.length?Math.round(10*r.scores.reduce((x,y)=>x+y,0)/r.scores.length)/10:null}));
+}
+export function parseScore(text=''){const m=String(text).match(/nota\s*[:=]?\s*(\d+(?:[.,]\d+)?)/i)||String(text).match(/\b(\d+(?:[.,]\d+)?)\s*\/\s*10\b/);
+  if(!m)return null;const v=parseFloat(m[1].replace(',','.'));return v>=0&&v<=10?v:null;}
+export async function examSchool({topic,keys={},models={},endpoints={},projectId='',fetchImpl=fetch,onEvent=()=>{}}){
+  const q=await runSchool({task:`Você é a professora. Faça uma prova curta (3 perguntas) sobre "${topic}". Só as perguntas, numeradas.`,difficulty:'hard',keys,models,endpoints,projectId,fetchImpl,onEvent});
+  if(!q.answer)return{questions:q,answers:null,grading:null,score:null,prompt:q.prompt};
+  const a=await runSchool({task:`Responda a prova sobre "${topic}", direto e curto:\n\n${q.answer}`,difficulty:'simple',keys,models,endpoints,projectId,fetchImpl,onEvent});
+  if(!a.answer)return{questions:q,answers:a,grading:null,score:null};
+  const g=await runSchool({task:`Você é a professora. Corrija a prova sobre "${topic}", diga o que errou e termine com "Nota: X/10".\n\nPerguntas:\n${q.answer}\n\nRespostas da aluna:\n${a.answer}`,difficulty:'hard',keys,models,endpoints,projectId,fetchImpl,onEvent});
+  return{questions:q,answers:a,grading:g,score:g.answer?parseScore(g.answer):null};
+}
+export function notebookMarkdown({memory={examples:[],glossary:[]},exams=[],report=[]}={}){
+  const L=['# Caderno — Sala de Agentes',''];
+  if(memory.glossary?.length){L.push('## Glossário aprendido','',...memory.glossary.map(g=>`- ${g.term} = ${g.meaning}`),'');}
+  for(const e of memory.examples||[])L.push(`## Aula: ${e.topic}`,'',e.correction,'');
+  for(const x of exams)L.push(`## Prova: ${x.topic} — Nota: ${x.score??'?'}/10`,'',x.grading||'','');
+  if(report.length){L.push('## Boletim','',...report.map(r=>`- ${r.name}: ${r.ok}/${r.tries} (${r.rate}%)${r.avg!=null?` · nota média ${r.avg}`:''}`),'');}
+  L.push('Um projeto da Rubik\'s Cube Human Rights.');
+  return L.join('\n');
+}
+export function graduated({memory={examples:[],glossary:[]},exams=[]}={}){
+  return exams.some(x=>x.score>=7)&&(memory.examples?.length||0)>=1;
+}
+
+// Exemplo de escola: matérias viram salas, cada uma com seu nível.
+export const EXAMPLE_SCHOOL={name:'Colégio Marista Arquidiocesano',subjects:[
+ {key:'subjMath',tier:'mid',topic:'Matemática: frações e equações'},
+ {key:'subjLang',tier:'cheap',topic:'Português: interpretação de texto'},
+ {key:'subjHistory',tier:'cheap',topic:'História do Brasil'},
+ {key:'subjScience',tier:'mid',topic:'Ciências: sistema solar'},
+ {key:'subjArts',tier:'cheap',topic:'Artes: cores e composição'},
+ {key:'subjCode',tier:'strong',topic:'Informática: lógica de programação'},
+ {key:'subjGeo',tier:'cheap',topic:'Geografia: mapas e relevo'},
+ {key:'subjExam',tier:'strong',topic:'Prova geral de revisão'},
+]};

@@ -1,0 +1,28 @@
+# Agent Classroom
+
+[pt](README.md) · [gn](README.gn.md) · [en](README.en.md) · [es](README.es.md) · [fr](README.fr.md) · [ar](README.ar.md) · [da](README.da.md) · [de](README.de.md) · [zh](README.zh.md) · [ja](README.ja.md) · [ru](README.ru.md) · [sl](README.sl.md) · [uk](README.uk.md) · [az](README.az.md) · [it](README.it.md) · [rm](README.rm.md) · [fa](README.fa.md) · [af](README.af.md) · [zu](README.zu.md) · [xh](README.xh.md) · [id](README.id.md) · [eo](README.eo.md) · [sv](README.sv.md) · [ga](README.ga.md) · [jv](README.jv.md) · [zh-TW](README.zh-TW.md) · [hi](README.hi.md) · [ko](README.ko.md) · [tr](README.tr.md) · [vi](README.vi.md) · [th](README.th.md) · [pl](README.pl.md) · [nl](README.nl.md) · [he](README.he.md)
+
+The AI school: each one in a classroom, you send the task and the cheapest one that can solve it takes it.
+
+## How it works
+
+1. You write the task. 2. The school measures the difficulty on your device, without spending AI. 3. Simple tasks go to the cheap AI; hard ones, to the strong one. 4. If the cheap one fails or answers too briefly, the next one takes over — you only pay for what was needed.
+
+## Your API keys
+
+They stay only in this tab, never stored or sent to us. Without a key, the classroom builds the prompt for you to paste into the AI.
+
+Privacy: keys only in the tab; the task goes straight from your browser to the AI you chose; statistics stay on the device.
+
+- Music: Rubik's Cube Human Rights
+- Patreon: https://www.patreon.com/c/rubikscubehumanrights
+- https://humanrights.bio.link/
+
+A Rubik's Cube Human Rights project. Open source.
+
+## Roadmap
+
+- [x] Send to the school — cheap → mid → strong
+- [x] Statistics on this device
+- [x] Local library
+- [ ] See example without a key

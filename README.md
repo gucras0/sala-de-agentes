@@ -1,2 +1,28 @@
-# sala-de-agentes
-Escola de agentes de IA no navegador: várias APIs numa sala só, a barata resolve o simples, a forte treina a fraca no seu conteúdo, boletim, prova e formatura — economizando fichinha, em 34 línguas, com música da Rubik's Cube Human Rights.
+# Sala de Agentes
+
+[pt](README.md) · [gn](README.gn.md) · [en](README.en.md) · [es](README.es.md) · [fr](README.fr.md) · [ar](README.ar.md) · [da](README.da.md) · [de](README.de.md) · [zh](README.zh.md) · [ja](README.ja.md) · [ru](README.ru.md) · [sl](README.sl.md) · [uk](README.uk.md) · [az](README.az.md) · [it](README.it.md) · [rm](README.rm.md) · [fa](README.fa.md) · [af](README.af.md) · [zu](README.zu.md) · [xh](README.xh.md) · [id](README.id.md) · [eo](README.eo.md) · [sv](README.sv.md) · [ga](README.ga.md) · [jv](README.jv.md) · [zh-TW](README.zh-TW.md) · [hi](README.hi.md) · [ko](README.ko.md) · [tr](README.tr.md) · [vi](README.vi.md) · [th](README.th.md) · [pl](README.pl.md) · [nl](README.nl.md) · [he](README.he.md)
+
+A escola das IAs: cada uma numa sala, você manda a tarefa e a mais barata que resolve pega.
+
+## Como funciona
+
+1. Você escreve a tarefa. 2. A escola mede a dificuldade no seu aparelho, sem gastar IA. 3. Tarefa simples vai pra IA barata; difícil, pra forte. 4. Se a barata falhar ou responder curto demais, a próxima assume — você só paga pelo que precisou.
+
+## Suas chaves de API
+
+Ficam só nesta aba, nunca são guardadas nem enviadas pra nós. Sem chave, a sala monta o prompt pra você colar na IA.
+
+Privacidade: chaves só na aba; tarefa vai direto do seu navegador pra IA que você escolheu; estatísticas ficam no aparelho.
+
+- Música: Rubik's Cube Human Rights
+- Patreon: https://www.patreon.com/c/rubikscubehumanrights
+- https://humanrights.bio.link/
+
+Um projeto da Rubik's Cube Human Rights. Código aberto.
+
+## Roadmap
+
+- [x] Mandar pra escola — barata → média → forte
+- [x] Estatísticas neste aparelho
+- [x] Biblioteca local
+- [ ] Ver exemplo sem chave

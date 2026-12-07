@@ -1,0 +1,28 @@
+# Agenternes klasseværelse
+
+[pt](README.md) · [gn](README.gn.md) · [en](README.en.md) · [es](README.es.md) · [fr](README.fr.md) · [ar](README.ar.md) · [da](README.da.md) · [de](README.de.md) · [zh](README.zh.md) · [ja](README.ja.md) · [ru](README.ru.md) · [sl](README.sl.md) · [uk](README.uk.md) · [az](README.az.md) · [it](README.it.md) · [rm](README.rm.md) · [fa](README.fa.md) · [af](README.af.md) · [zu](README.zu.md) · [xh](README.xh.md) · [id](README.id.md) · [eo](README.eo.md) · [sv](README.sv.md) · [ga](README.ga.md) · [jv](README.jv.md) · [zh-TW](README.zh-TW.md) · [hi](README.hi.md) · [ko](README.ko.md) · [tr](README.tr.md) · [vi](README.vi.md) · [th](README.th.md) · [pl](README.pl.md) · [nl](README.nl.md) · [he](README.he.md)
+
+AI-skolen: hver i sit eget lokale, du giver opgaven, og den billigste, der kan løse den, tager den.
+
+## Sådan virker det
+
+1. Du skriver opgaven. 2. Skolen måler sværhedsgraden på din enhed uden at bruge AI. 3. Nem opgave går til den billige AI; svær til den stærke. 4. Hvis den billige fejler eller svarer for kort, tager den næste over — du betaler kun for det, der var nødvendigt.
+
+## Dine API-nøgler
+
+De bliver kun i denne fane, gemmes aldrig og sendes aldrig til os. Uden nøgle samler lokalet prompten, så du kan indsætte den i AI'en.
+
+Privatliv: nøgler kun i fanen; opgaven går direkte fra din browser til den AI, du valgte; statistik bliver på enheden.
+
+- Musik: Rubik's Cube Human Rights
+- Patreon: https://www.patreon.com/c/rubikscubehumanrights
+- https://humanrights.bio.link/
+
+Et projekt af Rubik's Cube Human Rights. Åben kildekode.
+
+## Roadmap
+
+- [x] Send til skolen — billig → mellem → stærk
+- [x] Statistik på denne enhed
+- [x] Lokalt bibliotek
+- [ ] Se eksempel uden nøgle

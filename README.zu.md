@@ -1,0 +1,28 @@
+# Igumbi Lama-ejenti
+
+[pt](README.md) · [gn](README.gn.md) · [en](README.en.md) · [es](README.es.md) · [fr](README.fr.md) · [ar](README.ar.md) · [da](README.da.md) · [de](README.de.md) · [zh](README.zh.md) · [ja](README.ja.md) · [ru](README.ru.md) · [sl](README.sl.md) · [uk](README.uk.md) · [az](README.az.md) · [it](README.it.md) · [rm](README.rm.md) · [fa](README.fa.md) · [af](README.af.md) · [zu](README.zu.md) · [xh](README.xh.md) · [id](README.id.md) · [eo](README.eo.md) · [sv](README.sv.md) · [ga](README.ga.md) · [jv](README.jv.md) · [zh-TW](README.zh-TW.md) · [hi](README.hi.md) · [ko](README.ko.md) · [tr](README.tr.md) · [vi](README.vi.md) · [th](README.th.md) · [pl](README.pl.md) · [nl](README.nl.md) · [he](README.he.md)
+
+Isikole sama-AI: ngalinye ekamelweni lalo, uthumela umsebenzi bese elishibhe kakhulu elikwazi ukuwenza liyawuthatha.
+
+## Kusebenza kanjani
+
+1. Ubhala umsebenzi. 2. Isikole silinganisa ubunzima kudivayisi yakho, ngaphandle kokusebenzisa i-AI. 3. Umsebenzi olula uya ku-AI eshibhile; onzima uya kwenamandla. 4. Uma eshibhile yehluleka noma iphendula kafushane kakhulu, elandelayo iyathatha — ukhokhela kuphela okudingekile.
+
+## Okhiye bakho be-API
+
+Bahlala kuleli thebhu kuphela, abagcinwa noma bathunyelwe kithi. Ngaphandle kokhiye, igumbi lakha i-prompt ozoyinamathisela ku-AI.
+
+Ubumfihlo: okhiye basethebhu kuphela; umsebenzi uya ngqo kusiphequluli sakho uye ku-AI oyikhethile; izibalo zihlala kudivayisi.
+
+- Umculo: Rubik's Cube Human Rights
+- Patreon: https://www.patreon.com/c/rubikscubehumanrights
+- https://humanrights.bio.link/
+
+Iphrojekthi ye-Rubik's Cube Human Rights. Ikhodi evulekile.
+
+## Roadmap
+
+- [x] Thumela esikoleni — eshibhile → ephakathi → enamandla
+- [x] Izibalo kule divayisi
+- [x] Umtapo wolwazi wendawo
+- [ ] Bona isibonelo ngaphandle kokhiye
