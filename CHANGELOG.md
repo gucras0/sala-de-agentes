@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-07 — bases1
+- Avaliados KaibanJS, LangGraph.js e OpenAI Agents SDK (todos MIT) como base FOSS: nenhum coube como dependência no Pages sem bundler (peso/dependências/ambiente de servidor); avaliação com números em `docs/README.md`.
+- Conceitos aproveitados em código nosso, sem dependência: grafo de estados com trace, quadro de tentativas por estado, handoff pra próxima sala e guardrail de resposta vazia/curta em `assets/escola.js`. Cache `bases1`, SW v4.
+
 ## 2026-12-07 — guia2 (playground)
 - Playground das IAs em Mais opções: templates de aula (prever→explicar→conferir; aluna tenta, professora reforça; aprender fazendo; erro vira lição) inspirados na pedagogia marista (presença, simplicidade, espírito de família, amor ao trabalho) e no construtivismo, sem vínculo com instituição marista. Toque preenche a tarefa do passo 1.
 - Reforço positivo explícito: a professora começa pelo que a aluna acertou, na correção e na prova.

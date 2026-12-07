@@ -81,28 +81,54 @@ export async function callProvider({provider,apiKey,model,endpoint,projectId,pro
   const d=await r.json().catch(()=>({})); if(!r.ok)throw new Error(d.error?.message||d.detail||`${p.name} respondeu ${r.status}. Confira a chave e os créditos.`);
   return d.choices?.[0]?.message?.content||'';
 }
+// Conceitos aproveitados de frameworks FOSS avaliados (ver docs/README.md),
+// reimplementados aqui em código nosso, sem dependência nem bundler:
+// grafo de estados (ideia do LangGraph.js), quadro de tarefas (KaibanJS)
+// e handoff + guardrail (OpenAI Agents SDK). Nenhum código deles foi copiado.
+export const WORKFLOW_GRAPH={nodes:['classify','route','attempt','guardrail','handoff','done','prompt'],
+ edges:[['classify','route'],['route','attempt'],['attempt','guardrail'],
+ ['guardrail','done'],['guardrail','handoff'],['handoff','attempt'],['route','prompt']]};
+export function guardrailAnswer(answer=''){
+  const text=String(answer||'').trim();
+  if(!text)return{ok:false,reason:'empty'};
+  if(text.length<40)return{ok:false,reason:'short'};
+  return{ok:true,reason:'ok'};
+}
+// Quadro da escola: cada tentativa é um cartão; coluna pelo estado.
+export function boardState(attempts=[],chosen=null){
+  const board={todo:[],doing:[],done:[]};
+  for(const a of attempts){
+    const card={provider:a.provider,name:a.name,tier:a.tier,model:a.model};
+    if(chosen&&a.provider===chosen.provider&&a.model===chosen.model&&a.ok)board.done.push(card);
+    else board.doing.push(card);
+  }
+  return board;
+}
 // Roda a fila da escola: tenta na ordem, sobe de sala se falhar/curto.
 export async function runSchool({task,code='',difficulty,keys={},models={},endpoints={},projectId='',fetchImpl=fetch,onEvent=()=>{}}){
   const diff=difficulty&&difficulty!=='auto'?difficulty:classify(task,code);
   const candidates=route({difficulty:diff,keys,models,endpoints});
   const prompt=buildPrompt(task,code);
-  const attempts=[];
-  for(const c of candidates){
+  const attempts=[];const trace=['classify','route'];
+  for(let i=0;i<candidates.length;i++){const c=candidates[i];trace.push('attempt');
     onEvent({type:'start',...c,difficulty:diff});
     try{
       const answer=await callProvider({provider:c.provider,apiKey:keys[c.provider],model:c.model,endpoint:endpoints[c.provider],projectId,prompt,fetchImpl});
-      const ok=answer.trim().length>=40;
+      trace.push('guardrail');const ok=guardrailAnswer(answer).ok;
       attempts.push({...c,ok,chars:answer.length});
       onEvent({type:ok?'done':'short',...c,chars:answer.length});
       if(ok){
         const tokens=estTokens(prompt)+estTokens(answer);
         const strongCost=Math.max(...Object.values(PROVIDERS).map(p=>p.cost.strong));
         const saved=Math.max(0,Math.round(tokens*(strongCost-c.cost)/1000));
-        return {answer,difficulty:diff,chosen:c,attempts,tokens,saved,escalated:attempts.length>1};
+        trace.push('done');
+        return {answer,difficulty:diff,chosen:c,attempts,tokens,saved,escalated:attempts.length>1,trace,board:boardState(attempts,c)};
       }
     }catch(e){attempts.push({...c,ok:false,error:String(e.message||e)});onEvent({type:'error',...c,error:String(e.message||e)});}
+    if(i+1<candidates.length){trace.push('handoff');onEvent({type:'handoff',from:c,to:candidates[i+1],difficulty:diff});}
   }
-  return {answer:'',difficulty:diff,chosen:null,attempts,prompt,tokens:estTokens(prompt),saved:0,escalated:attempts.length>1};
+  trace.push('prompt');
+  return {answer:'',difficulty:diff,chosen:null,attempts,prompt,tokens:estTokens(prompt),saved:0,escalated:attempts.length>1,trace,board:boardState(attempts,null)};
 }
 
 // Treinamento: a professora (forte) corrige a aluna (barata);

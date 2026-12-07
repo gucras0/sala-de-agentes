@@ -54,3 +54,15 @@ Isto é só inspiração pedagógica para organizar as IAs: **sem vínculo, endo
 - CHAND, S. P. Constructivism in Education: Exploring the Contributions of Piaget, Vygotsky, and Bruner. *International Journal of Science and Research*, v. 12, n. 7, 2023. DOI: 10.21275/SR23630021800 — conhecimento construído ativamente; Piaget (assimilação/acomodação), Vygotsky (contexto social e zona de desenvolvimento proximal), Bruner (descoberta).
 - HATTIE, J.; TIMPERLEY, H. The Power of Feedback. *Review of Educational Research*, v. 77, n. 1, p. 81–112, 2007. DOI: 10.3102/003465430298487 — feedback bom responde para onde vou, como estou indo e qual é o próximo passo; elogio à pessoa, sozinho, é o mais fraco. Por isso o reforço aqui é específico: nomeia o acerto na tarefa/processo e aponta o próximo desafio.
 - WISNIEWSKI, B.; ZIERER, K.; HATTIE, J. The Power of Feedback Revisited: A Meta-Analysis of Educational Feedback Research. *Frontiers in Psychology*, v. 10, 3087, 2020.
+
+## Bases FOSS avaliadas: KaibanJS, LangGraph.js e OpenAI Agents SDK
+
+Avaliamos usar software livre que já faz multiagente como base da escola. Os três são **MIT**, mas nenhum coube como dependência num site estático de GitHub Pages, sem bundler, leve no Android e com um caminho KISS só — então nenhum código deles entrou; aproveitamos só os conceitos, reimplementados em código nosso em `assets/escola.js` (sem dependência nova).
+
+| Base | Licença | Peso / dependências | Navegador / Pages | Veredito |
+|---|---|---|---|---|
+| [KaibanJS](https://github.com/kaiban-ai/KaibanJS) | MIT | pacote npm `kaibanjs` ~5,1 MB, 23 dependências (LangChain e provedores), beta 0.24.x | Board é app Vite/React; biblioteca pede instalação npm/bundler | Não entra. Conceito aproveitado: **quadro** de tarefas por estado (`boardState`) |
+| [LangGraph.js](https://github.com/langchain-ai/langgraphjs) | MIT | `@langchain/langgraph` ~204 kB min / ~59 kB gzip só o núcleo, mais `@langchain/core`, `zod` e pacote de cada provedor | Tem entrada `@langchain/langgraph/web` pro navegador, mas pede bundler | Não entra. Conceito aproveitado: **grafo de estados** explícito (`WORKFLOW_GRAPH` + `trace`: classify → route → attempt → guardrail → handoff/done) |
+| [OpenAI Agents SDK](https://github.com/openai/openai-agents-js) | MIT | `@openai/agents` ~128 kB gzip (medição de versão anterior) + `zod`; realtime/sandbox pesam mais | Suporte oficial: Node 22+, Deno, Bun (Workers experimental); núcleo pode ser empacotado pro navegador sem tracing, realtime pede servidor pra token efêmero | Não entra. Conceitos aproveitados: **handoff** pra próxima sala e **guardrail** de resposta (`guardrailAnswer`: vazia/curta não passa, escala) |
+
+A escola inteira continua com o motor próprio de ~16 KB, 11 provedores com a chave da pessoa só na aba, e abertura leve. Se um dia houver bundler e a comunidade pedir ferramentas/MCP, reavaliar — hoje seria peso sem ganho pro caminho de um botão.
