@@ -30,3 +30,12 @@ assert.ok(app.includes("t('pg'+n+'Task')")&&app.includes('showStep(1)'),'templat
 assert.ok(escola.includes('reforço positivo'),'professora reforça acerto');
 assert.ok(docs.includes('pedagogia marista')&&docs.includes('construtivismo')&&docs.includes('sem vínculo'),'inspiração declarada, sem vínculo inventado');
 console.log('playground.test OK');
+// Botão na primeira página: ver as IAs no Minecraft (não é bolha de fala)
+assert.ok(html.includes('id="seeMinecraft"'),'botão Minecraft na primeira página');
+assert.ok(html.includes('href="minecraft/replay.html?play=1"'),'botão abre o replay já tocando');
+assert.ok(html.indexOf('id="seeMinecraft"')<html.indexOf('id="guide"'),'botão visível antes do guia, sem abrir Mais opções');
+assert.ok(html.includes('data-i18n="seeMinecraft"'),'botão traduzido nas 37 línguas');
+assert.ok(css.includes('.minecraft-btn'),'botão com cara de botão, toque grande');
+const replay=fs.readFileSync(new URL('../minecraft/replay.html',import.meta.url),'utf8');
+assert.ok(replay.includes('URLSearchParams')&&replay.includes('has("play")'),'replay ?play=1 toca sozinho');
+console.log('botao-minecraft.test OK');

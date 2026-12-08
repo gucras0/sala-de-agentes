@@ -4,6 +4,8 @@
 
 **A Anon, díreach chuig an bpointe:** oscail an [taispeántas beo](https://gucras0.github.io/sala-de-agentes/), déan tástáil air ar Android le d'eochair fhíor — gan chlárú, gan shuiteáil, fanann an eochair sa chluaisín seo amháin. Bhris sé? Oscail ticéad leis an ngléas agus an chéim ar stad sé.
 
+[⛏️ Féach ar an intleacht shaorga i Minecraft](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1)
+
 Comhéadan treoraithe KISS: cosán amháin, céim ar chéim — tasc, eochair roghnach, seol agus féach an freagra; fanann an chuid eile i Tuilleadh roghanna.
 Clós súgartha na nAI i Roghanna breise: turgnaimh oideolaíochta Marastaí (láithreacht, simplíocht, spiorad teaghlaigh, grá don obair) agus tógálachais (foghlaim trí dhéanamh, tuar-mínigh-seiceáil, iompaíonn botún ina cheacht), gan ceangal le hinstitiúid Mharastach.
 Scoil na hintleachta saorga: gach ceann ina seomra féin, cuireann tú an tasc isteach agus tógann an ceann is saoire a fhéadfaidh é a réiteach é.

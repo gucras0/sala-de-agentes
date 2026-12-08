@@ -4,6 +4,8 @@
 
 **Anon, meteen ter zake:** open de [live demo](https://gucras0.github.io/sala-de-agentes/), test op Android met je echte sleutel — geen registratie, geen installatie, de sleutel blijft alleen in dit tabblad. Kapot? Open een ticket met het apparaat en de stap waar het vastliep.
 
+[⛏️ Bekijk de AI's in Minecraft](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1)
+
 KISS-begeleide interface: één pad, stap voor stap — taak, optionele sleutel, verzenden en antwoord zien; de rest staat bij Meer opties.
 AI-speeltuin in Meer opties: experimenten van maristenpedagogiek (aanwezigheid, eenvoud, familiegeest, liefde voor werk) en constructivisme (leren door te doen, voorspellen-uitleggen-controleren, fout wordt les), zonder band met een maristeninstelling.
 De AI-school: elk in een lokaal, jij stuurt de taak en de goedkoopste die haar oplost, neemt haar.

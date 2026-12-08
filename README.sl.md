@@ -4,6 +4,8 @@
 
 **Anon, naravnost k bistvu:** odpri [predstavitev v živo](https://gucras0.github.io/sala-de-agentes/), preizkusi na Androidu s svojim pravim ključem — brez prijave, brez namestitve, ključ ostane samo v tem zavihku. Se je pokvarilo? Odpri zahtevek z napravo in korakom, kjer se je ustavilo.
 
+[⛏️ Poglej AI-je v Minecraftu](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1)
+
 Voden vmesnik KISS: ena pot, korak za korakom — naloga, neobvezen ključ, pošlji in poglej odgovor; ostalo je v Več možnosti.
 Igralnica umetnih inteligenc v Več možnosti: poskusi maristične pedagogike (prisotnost, preprostost, družinski duh, ljubezen do dela) in konstruktivizma (učenje z delom, napovej-razloži-preveri, napaka postane lekcija), brez povezave z maristično ustanovo.
 Šola UI: vsaka v svoji učilnici, ti daš nalogo, prevzame pa jo najcenejša, ki jo zmore.

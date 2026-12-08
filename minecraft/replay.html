@@ -345,4 +345,6 @@ document.getElementById("feedbackReset").onclick=()=>{
   mostrarFeedback();
   document.getElementById("status").textContent="Aprendizado da câmera zerado.";};
 sessao=exemplo();atualizarYoutube();mostrarFeedback();desenhar();
+// Veio do botão "Ver as IAs no Minecraft" da primeira página: já toca.
+if(new URLSearchParams(location.search).has("play"))tocar();
 </script></body></html>

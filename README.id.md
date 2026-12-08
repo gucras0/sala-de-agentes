@@ -4,6 +4,8 @@
 
 **Anon, langsung ke intinya:** buka [demo langsung](https://gucras0.github.io/sala-de-agentes/), uji di Android dengan kunci aslimu — tanpa daftar, tanpa instal, kunci hanya tinggal di tab ini. Rusak? Buka tiket dan sebutkan perangkat serta langkah berhentinya.
 
+[⛏️ Lihat AI di Minecraft](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1)
+
 Antarmuka panduan KISS: satu jalur saja, langkah demi langkah — tugas, kunci opsional, kirim dan lihat jawaban; sisanya ada di Opsi lainnya.
 Playground AI di Opsi lainnya: eksperimen pedagogi Marist (kehadiran, kesederhanaan, semangat keluarga, cinta pada pekerjaan) dan konstruktivisme (belajar sambil melakukan, prediksi-jelaskan-periksa, kesalahan menjadi pelajaran), tanpa kaitan dengan institusi Marist.
 Sekolah AI: masing-masing di ruangnya sendiri, kamu mengirim tugas dan yang termurah yang bisa menyelesaikannya akan mengambilnya.

@@ -4,6 +4,8 @@
 
 **Anon, droit au but :** ouvre la [démo en direct](https://gucras0.github.io/sala-de-agentes/), teste-la sur Android avec ta vraie clé — sans inscription, sans installation, la clé reste dans cet onglet. Ça casse ? Ouvre un ticket avec l'appareil et l'étape où ça bloque.
 
+[⛏️ Voir les IA dans Minecraft](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1)
+
 Interface guidée KISS : un seul chemin, étape par étape — tâche, clé optionnelle, envoyer et voir la réponse ; le reste est dans Plus d'options.
 Playground des IA dans Plus d’options : expériences de pédagogie mariste (présence, simplicité, esprit de famille, amour du travail) et de constructivisme (apprendre en faisant, prédire-expliquer-vérifier, l’erreur devient une leçon), sans lien avec une institution mariste.
 L'école des IA : chacune dans une salle, vous envoyez la tâche et la moins chère qui la résout s'en charge.

@@ -4,6 +4,8 @@
 
 **Anon, doğrudan konuya:** [canlı demoyu](https://gucras0.github.io/sala-de-agentes/) aç, gerçek anahtarınla Android'de dene — kayıt yok, kurulum yok, anahtar yalnızca bu sekmede kalır. Bozuldu mu? Cihazı ve takıldığı adımı yazıp bilet aç.
 
+[⛏️ Minecraft'ta yapay zekâları gör](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1)
+
 KISS rehberli arayüz: tek yol, adım adım — görev, isteğe bağlı anahtar, gönder ve cevabı gör; gerisi Diğer seçenekler'de.
 Diğer seçeneklerde Yapay Zekâ Oyun Alanı: Marist pedagojisi (varlık, sadelik, aile ruhu, çalışma sevgisi) ve yapılandırmacılık (yaparak öğrenme, tahmin-açıklama-kontrol, hata derse dönüşür) deneyleri, Marist kurumuyla bağlantısı yoktur.
 Yapay zekâ okulu: her biri kendi sınıfında, görevi siz verirsiniz, başarabilen en ucuzu alır.

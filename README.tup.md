@@ -4,6 +4,8 @@
 
 **Anon, nhe'enga añetépe:** eipe'a [a'anga oikobéba](https://gucras0.github.io/sala-de-agentes/), eha'ã Android-pe nde mbokendaba añetéba ndive — jehaí'ỹre, ñemohendá'ỹre, mbokendaba opyta ko kuatiápe añónte. Oñembyaípa? Eipe'a peteĩ kuatia emombe'úbo mba'e tembiporu ha moõpa opyta.
 
+[⛏️ Ehecha akanga'anga-kuéra Minecraft-pe](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1)
+
 Tobá'anga oîembo'eba KISS: peteĩ tape añó, pyrõba pyrõba — mba'e-apobaba, mbokendaba nde porabopyra, emondó ha ehecha nhe'enga mboîebyra; ambue opyta Porabopyra ambue pe.
 Akanga'anga ñembosaraiba renda Porabopyra ambue pe: a'angaba marista morombo'e reko rehegua (oîba, mba'e'í reko, ogaygua reko, mba'e-apobaba rayhuba) ha construtivismo (eîkuaa eapóbo, emombe'u tenondé-emombe'u-ehesa'ỹijo, îaby oiko nhembo'e), marista renda ndive îoapyté'ỹme.
 Akanga'anga morombo'etaba: peteĩteĩ oka'ípe, eremondó mba'e-apobaba ha repy'í oapóba oîpysy.

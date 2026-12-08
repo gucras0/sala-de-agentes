@@ -4,6 +4,8 @@
 
 **Anon, ngqo ephuzwini:** vula [idemo ebukhoma](https://gucras0.github.io/sala-de-agentes/), yihlole ku-Android ngokhiye wakho wangempela — akukho ukubhalisa, akukho ukufaka, ukhiye uhlala kule thebhu kuphela. Yephukile? Vula ithikithi usho idivayisi nesinyathelo lapho ime khona.
 
+[⛏️ Bona ama-AI ku-Minecraft](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1)
+
 Isixhumi esiqondisiwe se-KISS: indlela eyodwa, isinyathelo ngesinyathelo — umsebenzi, ukhiye ongakhetha, thumela ubone impendulo; okunye kusezinkethweni eziningi.
 Indawo yokudlala yama-AI ku-Izinketho eziningi: izilingo ze-pedagogy yama-Marist (ukuba khona, ukulula, umoya womndeni, uthando lomsebenzi) ne-constructivism (ukufunda ngokwenza, bikezela-chaza-hlola, iphutha liba isifundo), ngaphandle kokuxhumana nesikhungo sama-Marist.
 Isikole sama-AI: ngalinye ekamelweni lalo, uthumela umsebenzi bese elishibhe kakhulu elikwazi ukuwenza liyawuthatha.

@@ -4,6 +4,8 @@
 
 **Anon, langsung menyang intine:** bukak [demo langsung](https://gucras0.github.io/sala-de-agentes/), coba ing Android nganggo kunci aslimu — tanpa ndhaptar, tanpa nginstal, kunci mung tetep ing tab iki. Rusak? Bukak tiket lan sebutna piranti lan langkah mandhege.
 
+[⛏️ Deleng AI ing Minecraft](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1)
+
 Antarmuka pandhuan KISS: mung siji dalan, langkah demi langkah — tugas, kunci opsional, kirim lan deleng wangsulan; sisane ana ing Pilihan liyane.
 Playground AI ing Pilihan liyane: eksperimen pedagogi Marist (anane, kesederhanaan, semangat kulawarga, tresna marang pegaweyan) lan konstruktivisme (sinau kanthi nindakake, medharake-nerangake-mriksa, kaluputan dadi piwulang), tanpa sesambungan karo institusi Marist.
 Sekolah AI: saben AI ana ing ruangane dhewe, sampeyan ngirim tugas lan sing paling murah sing bisa ngrampungake bakal njupuk.

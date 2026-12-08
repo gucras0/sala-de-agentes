@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-07 — rev6 (botão Ver as IAs no Minecraft na primeira página)
+- Primeira página ganha, no topo e sem competir com o botão amarelo do guia, o botão secundário **“⛏️ Ver as IAs no Minecraft”**: um toque abre `minecraft/replay.html?play=1`, o replay já tocando o timelapse delas construindo juntas (exemplo dito como demonstração; sessão real carregando o `escola-sessao.json`). Não é bolha de fala: é o botão pra ver a partida.
+- Texto do botão nas 37 línguas (111 chaves; guarani em segundo; tupi/sumério em compostos descritivos, sem fingir atestação antiga) e linha com o mesmo link nos 37 READMEs, paridade mantida.
+- Versão única `rev6` em index, imports, dicionários e registro do service worker.
+
 ## 2026-12-07 — README direto pro anon (live demo no topo)
 - Os 37 READMEs ganham, logo abaixo da navegação de línguas (português, guarani em segundo, inglês em terceiro), o convite direto e sem ofensa pra quem chega de fórum: abrir a demonstração ao vivo (https://gucras0.github.io/sala-de-agentes/), testar no Android com a chave de verdade — sem cadastro, sem instalar, chave só nesta aba — e, se quebrar, abrir ticket dizendo o aparelho e o passo onde parou.
 - Traduzido nas 37 línguas (paridade 32 linhas); tupi/sumério em compostos descritivos, sem fingir atestação antiga. Só README e changelog: código, cache e manifesto intactos.

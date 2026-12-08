@@ -4,6 +4,8 @@
 
 **Anon，直接講重點：**打開[線上示範](https://gucras0.github.io/sala-de-agentes/)，用你的真金鑰在 Android 上測試——免註冊、免安裝，金鑰只留在這個分頁。壞了？開一張工單，寫明裝置和卡住的步驟。
 
+[⛏️ 在 Minecraft 裡看 AI 們](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1)
+
 KISS 引導介面：只有一條路，一步一步來 — 任務、可選金鑰、送出並看回答；其餘都在「更多選項」裡。
 「更多選項」中的 AI 遊樂場：聖母會教育學（臨在、簡樸、家庭精神、熱愛工作）與建構主義（做中學、預測-解釋-查核、錯誤變成課程）的實驗，與聖母會機構無關。
 AI的學校：每個AI都在一間教室裡，你傳送任務，能解決的最便宜的那個來接。

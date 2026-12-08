@@ -4,6 +4,8 @@
 
 **Anon, lige til sagen:** åbn [live-demoen](https://gucras0.github.io/sala-de-agentes/), test den på Android med din rigtige nøgle — ingen tilmelding, ingen installation, nøglen bliver kun i denne fane. Gik den i stykker? Åbn en sag med enheden og trinnet, hvor den stoppede.
 
+[⛏️ Se AI'erne i Minecraft](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1)
+
 KISS-guidet grænseflade: kun én vej, trin for trin — opgave, valgfri nøgle, send og se svaret; resten er i Flere indstillinger.
 AI-legeplads i Flere muligheder: eksperimenter med maristisk pædagogik (nærvær, enkelhed, familieånd, kærlighed til arbejdet) og konstruktivisme (læring gennem handling, forudsig-forklar-tjek, fejl bliver til en lektion), uden tilknytning til en maristisk institution.
 AI-skolen: hver i sit eget lokale, du giver opgaven, og den billigste, der kan løse den, tager den.

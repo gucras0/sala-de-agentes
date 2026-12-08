@@ -4,6 +4,8 @@
 
 **Anon, direkt zur Sache:** Öffne die [Live-Demo](https://gucras0.github.io/sala-de-agentes/), teste sie auf Android mit deinem echten Schlüssel — keine Anmeldung, keine Installation, der Schlüssel bleibt nur in diesem Tab. Kaputt? Öffne ein Ticket mit Gerät und dem Schritt, an dem es hing.
 
+[⛏️ Die KIs in Minecraft ansehen](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1)
+
 KISS-geführte Oberfläche: nur ein Weg, Schritt für Schritt — Aufgabe, optionaler Schlüssel, senden und Antwort sehen; der Rest ist in Mehr Optionen.
 KI-Playground in Weitere Optionen: Experimente zur maristischen Pädagogik (Präsenz, Einfachheit, Familiengeist, Liebe zur Arbeit) und zum Konstruktivismus (Lernen durch Tun, Vorhersagen-Erklären-Überprüfen, Fehler wird zur Lektion), ohne Verbindung zu einer maristischen Institution.
 Die KI-Schule: jede in einem Klassenzimmer, Sie senden die Aufgabe und die günstigste, die sie lösen kann, übernimmt.

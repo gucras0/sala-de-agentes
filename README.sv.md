@@ -4,6 +4,8 @@
 
 **Anon, rakt på sak:** öppna [live-demon](https://gucras0.github.io/sala-de-agentes/), testa på Android med din riktiga nyckel — ingen registrering, ingen installation, nyckeln stannar bara i den här fliken. Gick det sönder? Öppna ett ärende med enheten och steget där det fastnade.
 
+[⛏️ Se AI:erna i Minecraft](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1)
+
 Guidad KISS-gränssnitt: bara en väg, steg för steg — uppgift, valfri nyckel, skicka och se svaret; resten finns i Fler alternativ.
 AI:ernas lekplats i Fler alternativ: experiment i maristisk pedagogik (närvaro, enkelhet, familjeanda, kärlek till arbetet) och konstruktivism (lära genom att göra, förutsäg-förklara-kontrollera, misstag blir en lektion), utan koppling till någon maristisk institution.
 AI-skolan: var och en i sitt klassrum, du ger uppgiften och den billigaste som klarar den tar den.

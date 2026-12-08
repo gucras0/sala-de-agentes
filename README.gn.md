@@ -4,6 +4,8 @@
 
 **Anon, añetehápe:** eipe'a [ñembosarái oikovéva](https://gucras0.github.io/sala-de-agentes/), eha'ã Android-pe nde llave añetéva ndive — jehai'ỹre, ñemohenda'ỹre, llave opyta ko kuatiápe añónte. Oñembyaipa? Eipe'a peteĩ ticket emombe'úvo mba'e tembiporu ha moõpa opyta.
 
+[⛏️ Ehecha IA-kuéra Minecraft-pe](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1)
+
 Ñembojoja KISS: peteĩ tape añó, paso paso — tembiaporã, llave ikatúva ndaipóri, emondo ha ehecha mbohovái; ambue oĩ Hetave mba'épe.
 IA-kuéra Ñembosarái Renda Opciónguéra Ambuépe: marista ñembo'e mba'e'ã (ñaimemé, jeikuaa'ỹre ñeñemomba'eguasu, ogaygua pytu, tembiapo rayhu) ha construtivismo (ñeikuaa jejapóvo, ñemoñe'ẽ tenonde-ñemyesakã-ñema'ẽ, jejavy oiko mbo'e), marista aty ndive jejokuaa'ỹre.
 IA-kuéra mbo'ehao: peteĩ-teĩ peteĩ kotýpe, nde remondo ne mba'apo ha pe ibaratovéva ikatúva ojapo ojapyhy.

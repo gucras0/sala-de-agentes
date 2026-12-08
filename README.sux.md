@@ -4,6 +4,8 @@
 
 **Anon, inim-šà-šè:** [igi-šà ti-la](https://gucras0.github.io/sala-de-agentes/) bad, Android-a šà-inim zi-zu-da igi-šúm — mu-šar nu, é-dù nu, šà-inim tab-bi-ta-àm. Hul? Dub šúm, a-na gigir ù har-ta gub-ba šar.
 
+[⛏️ Ĝeštug-kin Minecraft-a igi](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1)
+
 Igi-šà har šà-šúm KISS: diš har-šè, har-har — kin, šà-inim šà-zu-šè, šúm, inim-šub igi; muru4 Šà-šúm šu-ti-a ĝál.
 Ĝeštug-kin ki-e-ne-sè Šà-šúm šu-ti-a: kin-igi zu-šúm Marista (igi-ĝál, tur-šà, é-lú-šà, kin šà-zu), dù-zu-šà (dù-zu, igi-šúm-inim-šúm-igi-zu, hul zu-tur dù), é Marista nu-šà-šúm.
 É-dub-ba-a ĝeštug-kin: diš-diš é-šè, za-e kin šúm, kù-tur a-na zu-šub igi-šúm.
