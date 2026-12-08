@@ -64,7 +64,7 @@ class EscolaTest {
     }
     @Test void sessaoJsonEYoutube() {
         var s = new EscolaPlugin.Sessao("mundo");
-        s.eventos.add(new EscolaPlugin.EventoSessao(10, 0, "praça", "Aluna", 1, 2, 3, "STONE_BRICKS"));
+        s.eventos.add(new EscolaPlugin.EventoSessao(10, 0, "praça", "Aluna", 1, 2, 3, "STONE_BRICKS", "minha camada", "trecho do livro"));
         String json = EscolaPlugin.sessaoJson(s);
         assertTrue(json.contains("\"tipo\":\"mundo\""));
         assertTrue(json.contains("\"agente\":\"Aluna\""));

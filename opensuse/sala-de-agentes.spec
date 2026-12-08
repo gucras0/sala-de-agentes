@@ -1,6 +1,6 @@
 Name:           sala-de-agentes
 Version:        1.0.0
-Release:        labs38
+Release:        labs39
 Summary:        Sala de Agentes offline no aparelho
 License:        MIT
 URL:            https://humanrights.bio.link/
@@ -10,17 +10,18 @@ Requires:       python3, xdg-utils
 %description
 Sala de Agentes: site completo instalado no aparelho, servidor local em
 127.0.0.1:8766 e abre no navegador. Chave de IA so na aba.
-Site em labs38, 37 linguas. O .rpm publicado no GitHub e snapshot
-labs37; este spec remonta do codigo-fonte atual.
+Site em labs39, 37 linguas. O .rpm publicado no GitHub e este spec
+sao a mesma versao labs39, remontada do codigo-fonte atual.
 
 # Uso: na raiz do repo clonado, rpmbuild -bb opensuse/sala-de-agentes.spec
-# (o %install le os arquivos do repo a partir da pasta opensuse/).
+# (o %install le os arquivos do repo a partir da raiz, via %(pwd)).
+%global reporoot %(pwd)
 %install
 mkdir -p %{buildroot}/usr/share/sala-de-agentes %{buildroot}/usr/bin \
   %{buildroot}/usr/share/applications %{buildroot}/usr/share/doc/sala-de-agentes
-cp -a ../index.html ../manifest.webmanifest ../sw.js ../assets ../docs \
-  ../minecraft %{buildroot}/usr/share/sala-de-agentes/
-cp -a ../README*.md ../CHANGELOG.md ../LICENSE \
+cp -a %{reporoot}/index.html %{reporoot}/manifest.webmanifest %{reporoot}/sw.js %{reporoot}/assets %{reporoot}/docs \
+  %{reporoot}/minecraft %{buildroot}/usr/share/sala-de-agentes/
+cp -a %{reporoot}/README*.md %{reporoot}/CHANGELOG.md %{reporoot}/LICENSE \
   %{buildroot}/usr/share/sala-de-agentes/
 cat > %{buildroot}/usr/bin/sala-de-agentes <<'EOF'
 #!/bin/sh
@@ -43,8 +44,8 @@ Icon=applications-education
 Terminal=false
 Categories=Education;
 EOF
-cp -a ../LICENSE %{buildroot}/usr/share/doc/sala-de-agentes/copyright
-cp -a ../CHANGELOG.md %{buildroot}/usr/share/doc/sala-de-agentes/changelog.md
+cp -a %{reporoot}/LICENSE %{buildroot}/usr/share/doc/sala-de-agentes/copyright
+cp -a %{reporoot}/CHANGELOG.md %{buildroot}/usr/share/doc/sala-de-agentes/changelog.md
 
 %files
 /usr/share/sala-de-agentes

@@ -1,26 +1,26 @@
 # Sala de Agentes no openSUSE (.rpm)
 
-Versão openSUSE publicada no GitHub: `sala-de-agentes-1.0.0-labs37.noarch.rpm` (em base64 neste
+Versão openSUSE publicada no GitHub: `sala-de-agentes-1.0.0-labs39.noarch.rpm` (em base64 neste
 repo, porque o envio por aqui só aceita texto). Baixe a pasta `opensuse/`
 (ou clone o repo) e:
 
 ```sh
-base64 -d sala-de-agentes-1.0.0-labs37.noarch.rpm.b64 > sala-de-agentes-1.0.0-labs37.noarch.rpm
+base64 -d sala-de-agentes-1.0.0-labs39.noarch.rpm.b64 > sala-de-agentes-1.0.0-labs39.noarch.rpm
 sha256sum -c SHA256SUMS
-sudo zypper install ./sala-de-agentes-1.0.0-labs37.noarch.rpm
+sudo zypper install ./sala-de-agentes-1.0.0-labs39.noarch.rpm
 ```
 
 Também serve pra Fedora/RHEL e derivados (mesmo formato .rpm, `noarch`):
-no Fedora, `sudo dnf install ./sala-de-agentes-1.0.0-labs37.noarch.rpm`.
+no Fedora, `sudo dnf install ./sala-de-agentes-1.0.0-labs39.noarch.rpm`.
 Instala o site inteiro no aparelho, com ícone no menu; abrir sobe um servidor
 só local (`127.0.0.1:8766`) e abre no navegador: offline, sem depender do
 GitHub Pages. A chave de IA continua só na aba. Dependências: `python3` e
 `xdg-utils`. Desinstalar: `sudo zypper remove sala-de-agentes`.
 
-**Versão honesta:** o pacote publicado é um snapshot `labs37`; o site já está em `labs38` (atualização de textos da interface nas 37 línguas). O pacote funciona igual, só com os textos da época. Pra conteúdo atual, remonte do código-fonte (abaixo) — o script já gera com nome `labs38`.
+**Versão uniforme `labs39`:** site, pacotes desktop, plugin Minecraft, mod Minetest/Luanti e replay estão todos na mesma versão `labs39` — o pacote publicado é o site atual, sem snapshot antigo.
 
 Remontar do código-fonte: `python3 opensuse/build-rpm.py` gera
-`sala-de-agentes-1.0.0-labs38.noarch.rpm` (e o `sala-de-agentes.spec`
+`sala-de-agentes-1.0.0-labs39.noarch.rpm` (e o `sala-de-agentes.spec`
 acompanha, pra quem prefere `rpmbuild`).
 
 Honestidade: `.rpm` solto, ainda sem repositório no openSUSE Build Service —
