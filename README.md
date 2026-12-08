@@ -27,6 +27,17 @@ Software pronto. Comunidade: testem e contem o que quebrou (aparelho + passo ond
 
 [Documentação completa](docs/README.md) · [Replay das IAs no Minecraft](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1) · [Doar no Patreon](https://www.patreon.com/c/rubikscubehumanrights) · [Rubik's Cube Human Rights](https://humanrights.bio.link/)
 
+## Escolha sua versão
+
+Duas opções, sem mudar função nenhuma nesta rodada:
+
+| Opção | Onde | Para quem |
+|---|---|---|
+| **Versão atual** (branch `main`, esta página, `labs39`) | [Usar agora no site](https://gucras0.github.io/sala-de-agentes/) · [branch main](https://github.com/gucras0/sala-de-agentes/tree/main) | Quem quer usar hoje: é a versão que o GitHub Pages serve |
+| **Experimental** (branch `experimental`) | [branch experimental no GitHub](https://github.com/gucras0/sala-de-agentes/tree/experimental) | Quem quer testar o que está nascendo: **pode quebrar**, roda local ou pelo pacote; o Pages serve um branch só, então não troca dentro da página. Nasce igual à versão atual e diverge daí em diante |
+
+A Sala acompanha o Tradutor de Livros RPG, que está na versão 1.1 em desenvolvimento com menu de várias línguas (386 línguas selecionáveis contadas, estimativa antes de gastar a chave, escola por língua, um ZIP com um PDF por língua), IA trabalhando ao vivo (timer, ETA em faixa, terminal de logs reais e prévia da página) e expansão das línguas de interface em ondas: [Tradutor](https://github.com/gucras0/Tradutor-ccxp-pax-tokyogameshow-vibecods). Cada alteração dos dois projetos fica registrada passo a passo, em português e inglês, no [diário de desenvolvimento](https://github.com/gucras0/Tradutor-ccxp-pax-tokyogameshow-vibecods/blob/main/docs/diario-de-desenvolvimento.md). Durante o desenvolvimento, textos novos só em português e inglês; a tradução total para as 37 línguas entra de uma vez no ritual “fechamos o produto” — por isso este README e o em inglês têm esta seção e os outros 35 ainda não.
+
 ## O pitch
 
 Todo ano, milhares de livros de RPG, mangás e jogos nunca chegam às pessoas que os amariam — não porque ninguém os queira, mas porque traduzir é lento, caro e trancado atrás das editoras. Uma criança no Brasil, um falante de guarani na fronteira, um fã em Taiwan: esperam anos, ou para sempre.
@@ -106,6 +117,7 @@ Site ?v=labs39, 37 línguas. Software pronto pra comunidade testar: instalar os 
 - [x] APIs streamers no Minecraft, botão desligar stream, exemplo Adamastor (Camões, domínio público)
 - [x] Hash da API cria o mundo (provedor+código, nunca a chave) · upload de parâmetros do professor (JSON/chave=valor)
 - [x] 🧪 IA Labs — donate for more · Fase Hospital de Saúde Mental das APIs (canto superior direito), experimental OFF em toda abertura; Saber mais na bolha com exemplos de APIs gratuitas (Gemini, Groq, OpenRouter, NVIDIA, Mistral — confira o limite, chave só na aba)
+- [x] Branches versão atual × Experimental e seção “Escolha sua versão” (pt/en), acompanhando a 1.1 em desenvolvimento do Tradutor; diário de desenvolvimento pt/en no repo do Tradutor
 - [ ] Testar com chave real no Android da comunidade e corrigir tickets
 - [ ] Só função nova se a comunidade pedir no teste
 
@@ -118,3 +130,4 @@ Site ?v=labs39, 37 línguas. Software pronto pra comunidade testar: instalar os 
 - Claude (Anthropic)
 - ChatGPT (OpenAI)
 - NVIDIA AI (NVIDIA)
+- Grok (xAI)

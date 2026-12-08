@@ -118,3 +118,4 @@ Stran ?v=labs39, 37 jezikov. Pripravljena programska oprema za testiranje skupno
 - Claude (Anthropic)
 - ChatGPT (OpenAI)
 - NVIDIA AI (NVIDIA)
+- Grok (xAI)

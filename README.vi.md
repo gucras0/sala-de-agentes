@@ -118,3 +118,4 @@ Trang ?v=labs39, 37 ngôn ngữ. Phần mềm sẵn sàng để cộng đồng t
 - Claude (Anthropic)
 - ChatGPT (OpenAI)
 - NVIDIA AI (NVIDIA)
+- Grok (xAI)

@@ -118,3 +118,4 @@ Sayt ?v=labs39, 37 dil. İcmanın test etməsi üçün hazır proqram: paketlər
 - Claude (Anthropic)
 - ChatGPT (OpenAI)
 - NVIDIA AI (NVIDIA)
+- Grok (xAI)

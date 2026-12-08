@@ -118,3 +118,4 @@ AI มีค่าใช้จ่ายเปียโนสองหลัง�
 - Claude (Anthropic)
 - ChatGPT (OpenAI)
 - NVIDIA AI (NVIDIA)
+- Grok (xAI)

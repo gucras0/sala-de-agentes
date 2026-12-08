@@ -118,3 +118,4 @@ Site ?v=labs39, 37 langues. Logiciel prêt à tester par la communauté : instal
 - Claude (Anthropic)
 - ChatGPT (OpenAI)
 - NVIDIA AI (NVIDIA)
+- Grok (xAI)

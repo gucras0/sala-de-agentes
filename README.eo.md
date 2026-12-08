@@ -118,3 +118,4 @@ Retejo ?v=labs39, 37 lingvoj. Programaro preta por ke la komunumo testu: instali
 - Claude (Anthropic)
 - ChatGPT (OpenAI)
 - NVIDIA AI (NVIDIA)
+- Grok (xAI)

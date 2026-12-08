@@ -118,3 +118,4 @@ Láithreán ?v=labs39, 37 teanga. Bogearraí réidh don phobal le tástáil: is 
 - Claude (Anthropic)
 - ChatGPT (OpenAI)
 - NVIDIA AI (NVIDIA)
+- Grok (xAI)

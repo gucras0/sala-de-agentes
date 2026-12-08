@@ -118,3 +118,4 @@ Tapak ?v=labs39, 37 bahasa. Perisian siap diuji komuniti: memasang pakej pada me
 - Claude (Anthropic)
 - ChatGPT (OpenAI)
 - NVIDIA AI (NVIDIA)
+- Grok (xAI)

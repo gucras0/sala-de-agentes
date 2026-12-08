@@ -118,3 +118,4 @@ Sajt ?v=labs39, 37 språk. Programvara klar för communityn att testa: att insta
 - Claude (Anthropic)
 - ChatGPT (OpenAI)
 - NVIDIA AI (NVIDIA)
+- Grok (xAI)

@@ -118,3 +118,4 @@ Isayithi ?v=labs39, iilwimi ezingama-37. Isoftware ilungile ukuba uluntu luyivav
 - Claude (Anthropic)
 - ChatGPT (OpenAI)
 - NVIDIA AI (NVIDIA)
+- Grok (xAI)

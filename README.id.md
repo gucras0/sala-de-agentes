@@ -118,3 +118,4 @@ Situs ?v=labs39, 37 bahasa. Perangkat lunak siap diuji komunitas: memasang paket
 - Claude (Anthropic)
 - ChatGPT (OpenAI)
 - NVIDIA AI (NVIDIA)
+- Grok (xAI)

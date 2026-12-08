@@ -118,3 +118,4 @@ Site ?v=labs39, 37 Sprachen. Fertige Software zum Testen durch die Community: Di
 - Claude (Anthropic)
 - ChatGPT (OpenAI)
 - NVIDIA AI (NVIDIA)
+- Grok (xAI)

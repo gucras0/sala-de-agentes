@@ -118,3 +118,4 @@ Ki ?v=labs39, 37 inim. Kin-igi til, lú-šà igi-šúm-šè: paquete é-kin zi-a
 - Claude (Anthropic)
 - ChatGPT (OpenAI)
 - NVIDIA AI (NVIDIA)
+- Grok (xAI)

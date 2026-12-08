@@ -118,3 +118,4 @@ Rubik's Cube Human Rights のプロジェクト。オープンソース。
 - Claude (Anthropic)
 - ChatGPT (OpenAI)
 - NVIDIA AI (NVIDIA)
+- Grok (xAI)

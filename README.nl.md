@@ -118,3 +118,4 @@ Site ?v=labs39, 37 talen. Software klaar voor de community om te testen: de pakk
 - Claude (Anthropic)
 - ChatGPT (OpenAI)
 - NVIDIA AI (NVIDIA)
+- Grok (xAI)

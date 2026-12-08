@@ -27,6 +27,17 @@ Finished software. Community: test it and tell us what broke (device + the step 
 
 [Full documentation](docs/README.md) · [Watch the AIs replay in Minecraft](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1) · [Donate on Patreon](https://www.patreon.com/c/rubikscubehumanrights) · [Rubik's Cube Human Rights](https://humanrights.bio.link/)
 
+## Choose your version
+
+Two options, with no function changed in this round:
+
+| Option | Where | Who it is for |
+|---|---|---|
+| **Current version** (`main` branch, this page, `labs39`) | [Use it now on the site](https://gucras0.github.io/sala-de-agentes/) · [main branch](https://github.com/gucras0/sala-de-agentes/tree/main) | Anyone who wants to use it today: this is the version GitHub Pages serves |
+| **Experimental** (`experimental` branch) | [experimental branch on GitHub](https://github.com/gucras0/sala-de-agentes/tree/experimental) | Anyone who wants to test what is being born: **it may break**, run it locally or from a package; Pages serves a single branch, so it does not switch inside the page. It starts identical to the current version and diverges from there |
+
+The Classroom follows the RPG Book Translator, which is at version 1.1 in development with a many-languages menu (386 counted selectable languages, an estimate before spending your key, school per language, one ZIP with one PDF per language), live AI work view (timer, ETA ranges, real-log terminal and page preview) and interface-language expansion in waves: [Translator](https://github.com/gucras0/Tradutor-ccxp-pax-tokyogameshow-vibecods). Every change in both projects is recorded step by step, in Portuguese and English, in the [development diary](https://github.com/gucras0/Tradutor-ccxp-pax-tokyogameshow-vibecods/blob/main/docs/diario-de-desenvolvimento.md). While in development, new texts are written in Portuguese and English only; the full translation into the 37 languages arrives all at once at the “we close the product” ritual — that is why this README and the Portuguese one have this section and the other 35 do not yet.
+
 ## The pitch
 
 Every year, thousands of RPG books, manga and games never reach the people who would love them — not because nobody wants them, but because translation is slow, expensive, and locked behind publishers. A kid in Brazil, a Guarani speaker at the border, a fan in Taiwan: they wait years, or forever.
@@ -106,6 +117,7 @@ Site ?v=labs39, 37 languages. Finished software for the community to test: insta
 - [x] APIs as Minecraft streamers, stream-off button, Adamastor example (Camões, public domain)
 - [x] API hash creates the world (provider+code, never the key) · teacher parameters upload (JSON/key=value)
 - [x] 🧪 IA Labs — donate for more · API Mental Health Hospital phase (top right corner), experimental OFF on every opening; Learn more in the bubble with free API examples (Gemini, Groq, OpenRouter, NVIDIA, Mistral — check the limit, key only in the tab)
+- [x] Current version × Experimental branches and a “Choose your version” section (pt/en), following the Translator's 1.1 in development; pt/en development diary in the Translator repo
 - [ ] Test with a real key on the community's Android and fix tickets
 - [ ] New feature only if the community asks for it in testing
 
@@ -118,3 +130,4 @@ Site ?v=labs39, 37 languages. Finished software for the community to test: insta
 - Claude (Anthropic)
 - ChatGPT (OpenAI)
 - NVIDIA AI (NVIDIA)
+- Grok (xAI)
