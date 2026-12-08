@@ -60,3 +60,8 @@ assert.ok(livroJava.includes('trechoDaCamada')&&livroJava.includes('obrigatória
 const lua=fs.readFileSync(new URL('../minecraft/minetest/escola_agentes/init.lua',import.meta.url),'utf8');
 assert.ok(lua.includes('Sem livro, sem obra')&&lua.includes('fala_camada'),'Minetest exige livro');
 console.log('livro-obrigatorio-salvar-sessao.test OK');
+// Menu Twitch: acompanhar IAs + chat dos espectadores numa tela só
+for(const m of ['id="twitchMenu"','id="menuIAs"','id="chatLista"','id="chatTexto"','id="enviarChat"','id="chatOverlay"','AO VIVO','Chat dos espectadores','desenharChatOverlay','renderMenuIAs','corAgente'])
+  assert.ok(replayLivro.includes(m),m);
+assert.ok(replayLivro.includes('createTextNode'),'chat do espectador sem innerHTML (sem XSS)');
+console.log('menu-twitch.test OK');

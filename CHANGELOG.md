@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-07 — menu Twitch no replay (acompanhar IAs + chat dos espectadores)
+- Replay vira stream numa tela só: menu Twitch ao lado da obra (empilha no celular) com **AO VIVO**, botões pra **acompanhar cada IA** pelo nome (câmera fecha nela, legenda diz de quem é a camada) ou todas, e **chat dos espectadores**: cada IA fala no chat quando entra a camada dela (com o trecho do livro), espectador escreve nome e mensagem, reforço positivo aparece na hora. Chat desenhado também **dentro do canvas** como overlay, então entra no MP4; caixa pra desligar o overlay. Mensagem de espectador só por texto, sem HTML.
+
 ## 2026-12-07 — rev8 (livro obrigatório na obra + salvar sessão)
 - Cada IA constrói o mundo **com a informação do livro, obrigatoriamente**: na primeira página, “Ver as IAs no Minecraft” exige livro adicionado (fica só no aparelho, `sala-livros`); no Minecraft/Minetest, `/escola livro <informação>` (ou `livro-info`/`escola_livro_info`) antes da obra — sem livro, obra recusada. Cada camada cita um trecho do livro em rodízio, na fala do agente, no chat, na legenda e na tela do replay; fala e trecho vão gravados em cada bloco da sessão.
 - Replay ganha o botão final **“💾 Salvar sessão”**: baixa `escola-sessao.json` com blocos, fala e livro por camada, pra guardar, recarregar e compartilhar. Exemplo do replay traz livro de demonstração dito como demonstração.
