@@ -15,7 +15,7 @@ const p1=personalityFor('Gemini','GEM-AAAAAA'),p2=personalityFor('Gemini','GEM-A
 assert.deepEqual(p1,p2);
 const players=playersFromCodes(BG_AGENTS,BG_AGENTS.map((a,i)=>'COD-'+i));
 assert.equal(new Set(players.map(p=>p.personality.signature)).size,11,'personalidade única');
-// colou a API, a partida começa: cada API é uma jogadora
+// com o IA Labs ligado, colar a API põe ela como jogadora
 const m=createApiMatch('sessao-teste');
 const mistral=joinApiPlayer(m,'mistral');
 assert.ok(mistral.username.startsWith('MIS-')&&mistral.online&&mistral.joined);

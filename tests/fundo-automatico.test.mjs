@@ -1,6 +1,7 @@
 import assert from 'node:assert';import fs from 'node:fs';
 import {startBackgroundMatch,bgEvent,bgIdle,bgSession,pickVideoMime,timelapsePlan,bookExcerpts,scaleProof,saveSessionToLibrary,sessionLibrarySummary} from '../assets/fundo.js';
-// livro obrigatório: sem livro, partida não começa
+// partida com livro: sem título/texto, startBackgroundMatch retorna null
+// (sem livro o caminho é o createApiMatch, mundo livre — IA Labs OFF por padrão)
 assert.equal(startBackgroundMatch(null),null);
 assert.equal(startBackgroundMatch({nome:'x.txt',texto:'  '}),null);
 const book={nome:'livro.txt',texto:'A escola constrói o mundo com informação. Cada camada cita o livro obrigatoriamente. O reforço positivo ajuda a aprender.'};
@@ -16,10 +17,10 @@ assert.equal(pickVideoMime(t=>t==='video/mp4'),'video/mp4');
 assert.equal(pickVideoMime(t=>t.includes('webm')),'video/webm;codecs=vp9');
 assert.equal(timelapsePlan(m.events).length,m.events.length);
 assert.ok(bookExcerpts(book.texto).length>=2);
-// automação na tela: sem botão extra, pano de fundo, salva e baixa sozinha
+// pano de fundo atrás do ON/OFF do IA Labs: salva e baixa ao terminar
 const app=fs.readFileSync(new URL('../assets/app.js',import.meta.url),'utf8');
 const css=fs.readFileSync(new URL('../assets/app.css',import.meta.url),'utf8');
-assert.ok(app.includes('bgStart(livros[0])'),'livro adicionado liga sozinho');
+assert.ok(app.includes('bgStart(livros[0])'),'livro adicionado alimenta a partida (se o IA Labs estiver ligado)');
 assert.ok(app.includes("localStorage.getItem('sala-livros')"),'restaura e liga ao abrir');
 assert.ok(app.includes('recordTimelapse')&&app.includes('escola-partida-replay.'));
 assert.ok(css.includes('#bg-match')&&css.includes('pointer-events:none'));

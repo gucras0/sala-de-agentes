@@ -4,11 +4,11 @@ Uso, na raiz do repo clonado: python3 linux/build-deb.py"""
 import shutil, subprocess, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent
 SRC = ROOT.parent
-PKG, NAME, VERSION, PORT = "sala-de-agentes", "Sala de Agentes", "1.0.0+labs37", 8766
+PKG, NAME, VERSION, PORT = "sala-de-agentes", "Sala de Agentes", "1.0.0+labs38", 8766
 DESC = "Escola de agentes de IA no navegador, economizando fichinha"
 ICON = None
 CATS = "Education;Development;"
-SKIP = {"tests", ".github", "ci-local.mjs", "worker", "linux"}
+SKIP = {"tests", ".github", "ci-local.mjs", "worker", "linux", "windows", "macos", "desktop", "opensuse"}
 stage = ROOT/"stage"/PKG
 if stage.exists(): shutil.rmtree(stage)
 share = stage/"usr/share"/PKG; share.mkdir(parents=True)

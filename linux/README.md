@@ -1,6 +1,6 @@
 # Sala de Agentes no Linux (.deb)
 
-Agora tem suporte a Linux: pacote `.deb` pra Debian, Ubuntu, Mint e derivados,
+Pacote `.deb` pra Debian, Ubuntu, Mint e derivados,
 instalável pelo Synaptic ou pelo `apt`. O site inteiro vai instalado no aparelho
 (`/usr/share/sala-de-agentes`), com ícone no menu de aplicativos. Clicar no ícone
 (ou rodar `sala-de-agentes` no terminal) sobe um servidor só neste aparelho
@@ -27,6 +27,8 @@ Depois, um dos dois jeitos:
 
 Pra desinstalar: `sudo apt remove sala-de-agentes` (ou pelo Synaptic).
 
+**Versão honesta:** o pacote publicado é um snapshot `labs37`; o site já está em `labs38` (atualização de textos da interface nas 37 línguas). O pacote funciona igual, só com os textos da época. Pra conteúdo atual, remonte do código-fonte (abaixo) — o script já gera com nome `labs38`.
+
 Honestidade: é um `.deb` solto — ainda não está num repositório APT nem no
 Debian, então ele não aparece na busca do Synaptic pra todo mundo; quem baixa
 daqui instala em qualquer Debian/Ubuntu/Mint.
@@ -39,6 +41,7 @@ Na raiz do repositório clonado:
 python3 linux/build-deb.py
 ```
 
-Isso gera `sala-de-agentes_1.0.0+labs37_all.deb` na pasta `linux/`, a partir dos
-arquivos atuais do repo (sem testes, sem `.github`, sem worker). Precisa de
+Isso gera `sala-de-agentes_1.0.0+labs38_all.deb` na pasta `linux/`, a partir dos
+arquivos atuais do repo (sem testes, sem `.github`, sem worker e sem os
+pacotes das outras plataformas). Precisa de
 `dpkg-deb` (pacote `dpkg-dev` ou o próprio `dpkg`).

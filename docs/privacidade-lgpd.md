@@ -16,14 +16,16 @@
   os dados do site apaga tudo isso. Estatísticas da Sala não saem do
   aparelho.
 - **Terceiros visíveis:** música de fundo é um player do YouTube (a
-  playlist do Spotify é só um link nos créditos, sem player embutido);
-  fontes/motores vêm de CDN com versão travada. A CSP da página limita
-  script, frame e conexão ao necessário.
+  playlist do Spotify é só um link nos créditos, sem player embutido).
+  Abrir PDF/CBZ/ZIP baixa o motor (pdf.js/JSZip) do CDN jsDelivr, com
+  versão travada, só nesse momento — o arquivo em si não sai do aparelho.
+  A CSP da página limita script, frame e conexão ao necessário.
 - **Exemplo Marista:** o Colégio Marista Arquidiocesano aparece só como
   exemplo de organização de matérias, sem vínculo, endosso ou parceria
   com a instituição.
 - Direitos de acesso, correção e eliminação (LGPD): como não há conta nem
-  servidor nosso guardando seus dados, exercer é apagar/exportar no próprio
-  aparelho (biblioteca e estatísticas têm botão de apagar/exportar).
+  servidor nosso guardando seus dados, exercer é no próprio aparelho:
+  memória e estatísticas têm botão de apagar, o caderno baixa em Markdown,
+  e apagar os dados do site no navegador apaga tudo o que ficou guardado.
 
 Isto é um resumo em linguagem simples, não substitui orientação jurídica.

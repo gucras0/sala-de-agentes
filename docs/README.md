@@ -18,10 +18,10 @@ Ninguém precisa usar a sala direto: o mesmo conector guiado mora dentro do [Tra
 
 **IA Labs começa desligado.** O experimental (partida de fundo, voxel, Golly) está OFF em toda abertura, mesmo colando a API. Quem quiser liga no ON/OFF; quem não quiser nem vê. Tarefa e treino funcionam igual sem ele.
 
-**Onde roda:** no navegador (Web, Android e iOS, sem instalar) ou no computador — Linux `.deb` (Synaptic/apt), openSUSE/Fedora `.rpm` (zypper), Windows `.zip` e macOS `.app`, detalhes em [`desktop/README.md`](../desktop/README.md). TempleOS ficou de fora: não tem rede. Versão atual do site: `?v=labs38`, 37 línguas (português primeiro, guarani em segundo, inglês em terceiro; hebraico, árabe e persa em RTL).
+**Onde roda:** no navegador (Web, Android e iOS, sem instalar) ou no computador — Linux `.deb` (Synaptic/apt), openSUSE/Fedora `.rpm` (zypper), Windows `.zip` e macOS `.app`, detalhes em [`desktop/README.md`](../desktop/README.md). TempleOS ficou de fora: não tem rede. Os pacotes desktop publicados são snapshot `labs37`; o site já está em `labs38` (textos da interface atualizados) — remontar do código-fonte gera pacote `labs38`. Versão atual do site: `?v=labs38`, 37 línguas (português primeiro, guarani em segundo, inglês em terceiro; hebraico, árabe e persa em RTL).
 
 ## Chaves e privacidade
-Chave fica só na memória da aba: fechou, sumiu. A tarefa vai direto do seu navegador pra IA escolhida. Estatísticas (tarefas, chamadas, economia estimada) e biblioteca de tarefas ficam só no seu aparelho; dá pra apagar. Nada é enviado pra nós — não há servidor nosso, é GitHub Pages.
+Chave fica só na memória da aba: fechou, sumiu. A tarefa vai direto do seu navegador pra IA escolhida. Estatísticas (tarefas, chamadas, economia estimada) e biblioteca de tarefas ficam só no seu aparelho. Nada é enviado pra nós — não há servidor nosso, é GitHub Pages. Detalhe em [`privacidade-lgpd.md`](privacidade-lgpd.md).
 
 ## Provedores
 Gemini, Claude, ChatGPT/OpenAI, DeepSeek, Mistral, Groq, NVIDIA, OpenRouter, xAI/Grok, IBM Watson (watsonx.ai, precisa Project ID), Cerebras, SambaNova, GitHub Models, Cloudflare Workers AI (precisa Account ID), Hugging Face, Ollama local (sem chave) e qualquer API compatível com OpenAI (endereço + modelo). Um campo só, uma chave por vez, empresa detectada pelo formato; colar outra chave adiciona outra empresa. Modelo pode ser trocado em cada sala. Alguns provedores bloqueiam chamada direta do navegador (CORS); nesse caso a escola chama a próxima e o prompt continua copiável.
@@ -58,7 +58,7 @@ A obra virou **voxel leve tipo Forma**, escrito do zero em `assets/voxel.js` (se
 ### Resultados (voxel1, medidos)
 
 - Planta voxel: **704 voxels** determinísticos, mundo esparso, sem dependência.
-- Carga sintética: 100 partidas × 20 passos = **70.400 blocos**, 70.400 trechos do livro citados, 11 agentes, em ~100–170 ms nos testes locais.
+- Carga sintética: 100 partidas × 20 passos = **70.400 blocos**, 70.400 trechos do livro citados, 11 agentes da partida de fundo (não é o número de APIs da escola, que é maior), em ~100–170 ms nos testes locais.
 - Sala: suíte de testes do repo verde no `ci-local.mjs` (conferir na rodada atual; número de arquivos muda). Tradutor: suíte completa verde (37 línguas, guarani em segundo).
 - APIs streamers: cada jogadora é um canal 🔴 na lateral (espectadores são encenação local dita na tela), botão **⏻ Desligar stream** desliga a partida, e **📖 Exemplo: Adamastor** (Camões, Os Lusíadas, Canto V, domínio público) mostra a obra sem livro nem chave.
 - Ainda falta confirmar na mão da comunidade: visual no Android, chave real, download automático e MP4.
@@ -116,7 +116,7 @@ Avaliamos usar software livre que já faz multiagente como base da escola. Os tr
 | [LangGraph.js](https://github.com/langchain-ai/langgraphjs) | MIT | `@langchain/langgraph` ~204 kB min / ~59 kB gzip só o núcleo, mais `@langchain/core`, `zod` e pacote de cada provedor | Tem entrada `@langchain/langgraph/web` pro navegador, mas pede bundler | Não entra. Conceito aproveitado: **grafo de estados** explícito (`WORKFLOW_GRAPH` + `trace`: classify → route → attempt → guardrail → handoff/done) |
 | [OpenAI Agents SDK](https://github.com/openai/openai-agents-js) | MIT | `@openai/agents` ~128 kB gzip (medição de versão anterior) + `zod`; realtime/sandbox pesam mais | Suporte oficial: Node 22+, Deno, Bun (Workers experimental); núcleo pode ser empacotado pro navegador sem tracing, realtime pede servidor pra token efêmero | Não entra. Conceitos aproveitados: **handoff** pra próxima sala e **guardrail** de resposta (`guardrailAnswer`: vazia/curta não passa, escala) |
 
-A escola inteira continua com o motor próprio de ~16 KB, provedores com a chave da pessoa só na aba, e abertura leve. Se um dia houver bundler e a comunidade pedir ferramentas/MCP, reavaliar — hoje seria peso sem ganho pro caminho de um botão.
+A escola inteira continua com o motor próprio (`assets/escola.js`, ~33 KB), provedores com a chave da pessoa só na aba, e abertura leve. Se um dia houver bundler e a comunidade pedir ferramentas/MCP, reavaliar — hoje seria peso sem ganho pro caminho de um botão.
 
 
 ## Revisão de segurança (rev1)
@@ -144,5 +144,5 @@ módulos (`node --check assets/*.js`), os 23 testes do
 revisão externa + língua indígena: NFC, puso, tofu, glossário
 aglutinante, procedência, soberania, TMX/CSV) e a suíte completa.
 O `qualidade.js` é idêntico, byte a byte, na Sala e no Tradutor de
-Livros (md5 conferido ao instalar): mexeu num, copia para o outro,
-senão os dois sites divergem em silêncio.
+Livros: o sha256 dele está travado no `ci-local.mjs` dos dois repos —
+mexeu num, copia para o outro e atualiza os dois hashes, senão o CI barra.

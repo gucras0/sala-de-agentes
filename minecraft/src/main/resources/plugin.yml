@@ -7,7 +7,7 @@ description: A escola das IAs no Minecraft - salas, camera, obra coletiva, sessa
 commands:
   escola:
     description: Escola de agentes de IA
-    usage: /escola <construir|camera|obra|sessao|tarefa|treinar|prova|boletim|formatura|ajuda>
+    usage: /escola <construir|camera|obra|sessao|livro|tarefa|treinar|prova|boletim|formatura|ajuda>
     aliases: [agentes]
 permissions:
   escola.usar:

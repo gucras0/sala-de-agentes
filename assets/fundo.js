@@ -1,6 +1,8 @@
-// Partida automática de pano de fundo: sem botão extra. Livro é
-// obrigatório — cada camada cita um trecho do livro da pessoa.
-// Encenação local, sem chamada de IA extra e sem gastar chave.
+// Partida de pano de fundo do IA Labs: começa OFF em toda abertura,
+// mesmo colando a API — só roda com o ON/OFF ligado pela pessoa.
+// Com livro, cada camada cita um trecho dele; sem livro, o mundo
+// abre livre e devagar. Encenação local, sem chamada de IA extra
+// e sem gastar chave.
 import {createVoxelWorld,voxelBlueprint,applyVoxelOps,playersFromCodes,deliriumLine,drawVoxels,serializeVoxelWorld,apiPlayerCode,personalityFor,trackPlayTime,dailyDiaryEntry,mergeDailyDiary,formatPlayTime,streamerChannels,ADAMASTOR_EXAMPLE,worldFromApiHash,parseTeacherParams,createAutomaton,stepAutomaton,automatonVoxels} from './voxel.js?v=labs38';
 export const BG_AGENTS=[['Gemini','#4285f4'],['ChatGPT','#10a37f'],['NVIDIA','#76b900'],['Claude','#d97757'],['Grok','#8e9aaf'],['DeepSeek','#4d6bfe'],['Qwen','#6c3ce9'],['Kimi','#00b4a2'],['GLM','#3859ff'],['Breeze','#e8590c'],['TAIDE','#c2255c']];
 // Cada IA tem um código único nesta sessão e diz o código sempre
@@ -23,7 +25,8 @@ export function bookExcerpts(text='',max=24){
  for(let i=0;i<parts.length&&out.length<max;i+=step)out.push(parts[i].slice(0,160));
  return out.length?out:[clean.slice(0,160)];
 }
-// Sem livro (título + texto), não há partida: retorna null.
+// Partida com livro: sem título + texto retorna null (o caminho
+// sem livro é o createApiMatch, mundo livre).
 export function startBackgroundMatch(book,seed){
  if(!book?.nome||!String(book.texto||'').trim())return null;
  const excerpts=bookExcerpts(book.texto);
@@ -33,8 +36,9 @@ export function startBackgroundMatch(book,seed){
   world:createVoxelWorld(),blueprint:voxelBlueprint(),enabled:true,
   blocks:[],chat:[],events:[],tick:0,layer:0,agent:0,done:false,auto:true,startedAt:Date.now(),lastAt:Date.now(),automaton:createAutomaton({seed:12345})};
 }
-// Partida começa ao colar a API: lobby voxel sem livro (obra só com
-// livro, obrigatoriamente) e cada API colada entra como jogadora.
+// Lobby voxel sem livro: com o IA Labs ligado, cada API colada
+// entra como jogadora; o livro, quando entra, é citado camada a
+// camada. Colar a API com o experimental OFF não começa nada.
 export const API_PLAYERS={gemini:'Gemini',chatgpt:'ChatGPT',nvidia:'NVIDIA',
  claude:'Claude',xai:'Grok',deepseek:'DeepSeek',qwen:'Qwen',kimi:'Kimi',
  glm:'GLM',breeze:'Breeze',taide:'TAIDE',mistral:'Mistral',groq:'Groq',

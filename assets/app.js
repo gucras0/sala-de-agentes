@@ -132,7 +132,7 @@ async function addBooks(files){
    .replace('{1}',livros.map(l=>l.nome).join(', '));
  if(falhas.length)status.textContent+=' · '+falhas.join(', ')+': '+t('error');
  $('#nextOptions').hidden=false;
- bgStart(livros[0]); // pano de fundo liga sozinho, sem botão
+ bgStart(livros[0]); // só anda se o IA Labs estiver ligado (bgStart confere)
 }
 function booksTopic(){return livros.map(l=>l.nome.replace(/\.[^.]+$/,'')).join(', ');}
 function guideNext(){
@@ -179,9 +179,11 @@ async function send(){
   $('#send').disabled=false;
 }
 
-// Partida automática de pano de fundo: livro adicionado (ou restaurado
-// do aparelho) liga sozinha, sem botão extra. Sem livro, não começa.
-// Termina salvando a sessão e baixando replay JSON + vídeo sozinha.
+// Partida de pano de fundo do IA Labs: OFF em toda abertura, mesmo
+// colando a API ou adicionando livro. Ligando o ON/OFF, ela roda
+// atrás da interface (com livro citando trechos; sem livro, mundo
+// livre devagar) e termina salvando a sessão e baixando replay
+// JSON + vídeo.
 let bgMatch=null,bgCanvas=null,bgTimer=null,bgSaved=false;
 let voxelOn=false; // experimental OFF a cada abertura
 // Lateral do delírio: cada código API é um usuário jogando, com
@@ -220,7 +222,8 @@ function bgTimerStart(){
  clearInterval(bgTimer);
  bgTimer=setInterval(()=>{if(document.hidden||!bgMatch||bgMatch.done||!voxelOn)return;bgIdle(bgMatch);bgDraw();},9000);
 }
-// Colou a API, a partida começa: cada API é uma jogadora no mundo.
+// Com o IA Labs ligado, colar a API põe ela como jogadora no mundo.
+// Com o experimental OFF (padrão de toda abertura), não começa nada.
 function apiJoin(provider){
  if(!voxelOn)return;
  if(!bgMatch){bgMatch=createApiMatch();bgSaved=false;

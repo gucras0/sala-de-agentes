@@ -93,6 +93,10 @@ escola_chave_glm = ...
 | `/escola boletim` | acertos por sala + média das provas |
 | `/escola formatura` | média ≥ 7 ou 3 acertos: diploma em livro + fogos |
 | `/escola livro <informação do livro>` | **obrigatório antes da obra**: cada IA constrói a camada citando um trecho do livro (trechos separados por `;`) |
+| `/escola obra monumento` | biblioteca monumental feita de livros: escadaria, paredes de estante, cúpula dourada e obelisco |
+| `/escola camera cinema` | planos de cinema ao vivo em volta da obra |
+| `/escola camera gostei` / `nao` | reforço do espectador: o plano reforçado aparece mais |
+| `/escola ajuda` | lista os comandos no jogo |
 | `/escola obra predio` / `mundo` | **elas construindo o mundo**: prédio de 3 andares ou mundinho com praça, casa, torre e lago — cada camada é de uma IA, em rodízio |
 | `/escola camera obra` | câmera vendo a obra subir, bloco a bloco |
 | `/escola obra parar` | pausa a obra (o que subiu, ficou) |
@@ -128,7 +132,7 @@ no boletim e o termo vai pro caderno. `/escola camera obra` é a câmera
 vendo a obra subir; `/escola obra parar` pausa. Cuidado: a obra
 sobrescreve a área (no Minecraft só operador; no Minetest, priv `server`).
 
-Sem livro, sem obra: `/escola livro <informação>` primeiro (ou `livro-info` no `config.yml` / `escola_livro_info` no Minetest). Cada IA constrói a camada **citando um trecho do livro**, obrigatoriamente — a fala e o trecho vão gravados na sessão.
+Na obra do jogo o livro é regra do plugin/mod (na partida web do IA Labs ele é opcional). Sem livro, sem obra: `/escola livro <informação>` primeiro (ou `livro-info` no `config.yml` / `escola_livro_info` no Minetest). Cada IA constrói a camada **citando um trecho do livro**, obrigatoriamente — a fala e o trecho vão gravados na sessão.
 
 A obra fica **gravada como sessão** (bloco, camada, agente, tempo, fala e livro):
 
