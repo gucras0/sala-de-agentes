@@ -1,3 +1,9 @@
+## ?v=labs34 — Service worker: activate só apaga o próprio cache (08/12/2026)
+
+- **Um app não derruba o offline do outro:** Sala e Tradutor moram na mesma origem (`gucras0.github.io`) e dividem o `CacheStorage`. O `activate` apagava todo cache que não fosse o atual — incluindo `tradutor-livros-rpg-*` e `tradutor-runtime-*` (PDF.js, dicionários). Agora só apaga cache com prefixo `sala-agentes-` de versão antiga, igual ao filtro que o botão "Reparar cache" já usava.
+- **Versão:** index, módulos e testes casados em `labs34`.
+- **Testes:** `tests/revisao-sw-cache.test.mjs` ganhou o caso do `activate` (6 testes): cache do Tradutor e de outro app sobrevivem, só o antigo da Sala sai.
+
 ## ?v=labs33 — Service worker: cache exato e erro de rede (08/12/2026)
 
 - **Cache exato primeiro:** a busca no cache agora procura a URL com o `?v=` atual antes de ignorar a query. Com duas versões guardadas (transição de versão), a busca sem query devolvia a primeira que achava — que podia ser a velha. O `ignoreSearch` continua como reserva offline: só com versão anterior guardada, ela ainda abre em vez de tela morta.

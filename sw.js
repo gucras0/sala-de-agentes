@@ -10,7 +10,10 @@ const CORE=['./','index.html','manifest.webmanifest',`assets/app.css?v=${VERSION
 // allSettled + cache.add por arquivo: um 404 não derruba a instalação
 // inteira (addAll é tudo ou nada).
 self.addEventListener('install',e=>{e.waitUntil?.(caches.open(V).then(c=>Promise.allSettled(CORE.map(url=>c.add(url)))).then(()=>self.skipWaiting()));});
-self.addEventListener('activate',e=>{e.waitUntil?.(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
+// Activate só apaga cache com o prefixo deste app: Sala e Tradutor
+// moram na mesma origem (gucras0.github.io) e dividem o CacheStorage
+// — sem o filtro, um derrubava o offline do outro a cada versão.
+self.addEventListener('activate',e=>{e.waitUntil?.(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('sala-agentes-')&&k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
 // Só GET da própria origem. API de IA (outra origem) nunca é
 // interceptada nem cacheada: chave e resposta não ficam no aparelho.
 self.addEventListener('fetch',e=>{

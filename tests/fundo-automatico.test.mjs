@@ -23,7 +23,7 @@ assert.ok(app.includes('bgStart(livros[0])'),'livro adicionado liga sozinho');
 assert.ok(app.includes("localStorage.getItem('sala-livros')"),'restaura e liga ao abrir');
 assert.ok(app.includes('recordTimelapse')&&app.includes('escola-partida-replay.'));
 assert.ok(css.includes('#bg-match')&&css.includes('pointer-events:none'));
-assert.ok(app.includes("sw.js?v=labs33"));
+assert.ok(app.includes("sw.js?v=labs34"));
 // artigos coreanos citados na documentação
 const docs=fs.readFileSync(new URL('../docs/README.md',import.meta.url),'utf8');
 for(const cite of ['LIM','PARK','10.22804/kjep.2015.12.2.004','10.1080/03050068.2022.2147633','10.1080/03050068.2020.1812233'])

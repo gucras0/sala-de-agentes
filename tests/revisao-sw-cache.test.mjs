@@ -12,17 +12,18 @@ const swSrc = fs.readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
 const ORIGIN = 'https://exemplo.github.io';
 const BASE = ORIGIN + '/sala-agentes/assets/app.js';
 
-function loadSw({ entries = [], fetchImpl }) {
+function loadSw({ entries = [], fetchImpl, cacheNames = [] }) {
+  const deleted = [];
   // entries: [[url, texto], ...] na ordem de inserção do cache
   const store = new Map(entries);
   const handlers = {};
   const sandbox = {
     console, URL, Response, setTimeout, clearTimeout,
-    location: { origin: ORIGIN, href: ORIGIN + '/sala-agentes/sw.js?v=labs33' },
+    location: { origin: ORIGIN, href: ORIGIN + '/sala-agentes/sw.js?v=labs34' },
     fetch: fetchImpl,
     caches: {
       open: async () => ({ add: async () => {}, put: async () => {} }),
-      keys: async () => [], delete: async () => true,
+      keys: async () => cacheNames, delete: async k => { deleted.push(k); return true; },
       match: async (arg, opts) => {
         const url = typeof arg === 'string' ? new URL(arg, ORIGIN + '/sala-agentes/').href : arg.url;
         if (!opts?.ignoreSearch) {
@@ -35,43 +36,50 @@ function loadSw({ entries = [], fetchImpl }) {
       },
     },
     self: {
-      location: { origin: ORIGIN, href: ORIGIN + '/sala-agentes/sw.js?v=labs33' },
+      location: { origin: ORIGIN, href: ORIGIN + '/sala-agentes/sw.js?v=labs34' },
       addEventListener: (type, fn) => { handlers[type] = fn; },
       skipWaiting: async () => {}, clients: { claim: async () => {} },
     },
   };
   vm.createContext(sandbox);
   vm.runInContext(swSrc, sandbox);
-  return async url => {
+  const dispatch = async url => {
     let promised;
     const request = { method: 'GET', url, mode: 'cors', headers: new Map() };
     handlers.fetch({ request, respondWith: p => { promised = p; }, waitUntil: () => {} });
     return promised;
   };
+  dispatch.activate = async () => {
+    let promised;
+    handlers.activate({ waitUntil: p => { promised = p; } });
+    await promised;
+    return deleted;
+  };
+  return dispatch;
 }
 const offline = async () => { throw new TypeError('offline'); };
 
 test('cache exato vence: duas versões guardadas, serve a do ?v= pedido', async () => {
   const dispatch = loadSw({
-    entries: [[BASE + '?v=labs32', 'velho'], [BASE + '?v=labs33', 'atual']],
+    entries: [[BASE + '?v=labs32', 'velho'], [BASE + '?v=labs34', 'atual']],
     fetchImpl: offline,
   });
-  const r = await dispatch(BASE + '?v=labs33');
+  const r = await dispatch(BASE + '?v=labs34');
   assert.equal(await r.text(), 'atual');
 });
 
 test('ignoreSearch continua como reserva offline (só versão velha guardada)', async () => {
   const dispatch = loadSw({ entries: [[BASE + '?v=labs32', 'velho']], fetchImpl: offline });
-  const r = await dispatch(BASE + '?v=labs33');
+  const r = await dispatch(BASE + '?v=labs34');
   assert.equal(await r.text(), 'velho');
 });
 
 test('503 rápido da rede não ganha do cache', async () => {
   const dispatch = loadSw({
-    entries: [[BASE + '?v=labs33', 'do-cache']],
+    entries: [[BASE + '?v=labs34', 'do-cache']],
     fetchImpl: async () => new Response('erro do servidor', { status: 503 }),
   });
-  const r = await dispatch(BASE + '?v=labs33');
+  const r = await dispatch(BASE + '?v=labs34');
   assert.equal(r.status, 200);
   assert.equal(await r.text(), 'do-cache');
 });
@@ -81,15 +89,24 @@ test('404 sem cache segue pra tela (não finge sucesso)', async () => {
     entries: [],
     fetchImpl: async () => new Response('não achei', { status: 404 }),
   });
-  const r = await dispatch(BASE + '?v=labs33');
+  const r = await dispatch(BASE + '?v=labs34');
   assert.equal(r.status, 404);
 });
 
 test('rede boa continua vencendo o cache', async () => {
   const dispatch = loadSw({
-    entries: [[BASE + '?v=labs33', 'do-cache']],
+    entries: [[BASE + '?v=labs34', 'do-cache']],
     fetchImpl: async () => new Response('da-rede', { status: 200 }),
   });
-  const r = await dispatch(BASE + '?v=labs33');
+  const r = await dispatch(BASE + '?v=labs34');
   assert.equal(await r.text(), 'da-rede');
+});
+
+test('activate só apaga cache do próprio prefixo (não derruba o Tradutor)', async () => {
+  const dispatch = loadSw({
+    fetchImpl: offline,
+    cacheNames: ['sala-agentes-labs34', 'sala-agentes-labs32',
+      'tradutor-livros-rpg-labs37', 'tradutor-runtime-labs37', 'outro-app-qualquer'],
+  });
+  assert.deepEqual(await dispatch.activate(), ['sala-agentes-labs32']);
 });
