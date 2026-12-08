@@ -42,6 +42,7 @@ local ENDPOINTS = {
 local agentes, centros, cameras, volta = {}, {}, {}, {}
 local obra_origem, obra_camera_pos, obra_centro
 local cinema_geracao = 0
+local ultimo_plano = {}
 local FRASES = {
   "Presenca: estou aqui, aprendendo junto.",
   "Prever, explicar, conferir.",
@@ -136,8 +137,24 @@ end
 
 local function camera(player, arg)
   local nome = player:get_player_name()
-  if not next(centros) and arg ~= "obra" and arg ~= "cinema" and arg ~= "sair" then
+  if not next(centros) and arg ~= "obra" and arg ~= "cinema" and arg ~= "gostei" and arg ~= "nao" and arg ~= "sair" then
     minetest.chat_send_player(nome, "Constrói a escola primeiro: /escola construir"); return
+  end
+  if arg == "gostei" or arg == "nao" or arg == "não" then
+    local plano = ultimo_plano[nome] or "órbita"
+    local chave = "camera_" .. plano
+    local peso = storage:get_float(chave)
+    if peso == 0 then peso = 1 end
+    peso = math.max(0.35, math.min(2.5, peso * (arg == "gostei" and 1.18 or 0.85)))
+    storage:set_float(chave, peso)
+    if arg == "gostei" then
+      reforco(player:get_pos(),
+        "Espectador reforçou o plano '" .. plano .. "' — a câmera aprendeu.")
+    else
+      minetest.chat_send_player(nome, "Anotado sem punição: '" .. plano
+        .. "' aparece menos no próximo cinema. Peso " .. string.format("%.2f", peso))
+    end
+    return
   end
   if arg == "cinema" then
     if not obra_origem then
@@ -152,6 +169,11 @@ local function camera(player, arg)
       {200, 24, 18, "grua subindo"}, {300, 30, 12, "reveal final"},
       {340, 18, 26, "vista de cima"},
     }
+    table.sort(planos, function(a, b)
+      local pa = storage:get_float("camera_" .. a[4]); if pa == 0 then pa = 1 end
+      local pb = storage:get_float("camera_" .. b[4]); if pb == 0 then pb = 1 end
+      return pa > pb
+    end)
     for i, plano in ipairs(planos) do
       minetest.after((i-1)*5, function()
         if geracao ~= cinema_geracao then return end
@@ -161,7 +183,9 @@ local function camera(player, arg)
         player:set_pos(cam)
         player:set_look_horizontal(math.atan2(-(obra_centro.x-cam.x), obra_centro.z-cam.z))
         player:set_look_vertical(-0.45)
-        minetest.chat_send_player(nome, "🎬 " .. plano[4])
+        ultimo_plano[nome] = plano[4]
+        minetest.chat_send_player(nome, "🎬 " .. plano[4]
+          .. " (gostou? /escola camera gostei · não? /escola camera nao)")
       end)
     end
     minetest.after(#planos*5, function()
@@ -764,7 +788,7 @@ minetest.register_chatcommand("escola", {
     elseif cmd == "formatura" then formatura(player)
     else
       minetest.chat_send_player(nome,
-        "🏫 /escola construir|camera [tour|obra|cinema|sair]|obra <predio|mundo|monumento|parar>|sessao <salvar|replay|mp4|youtube>|tarefa <texto>|treinar <tema>|prova|boletim|formatura"
+        "🏫 /escola construir|camera [tour|obra|cinema|gostei|nao|sair]|obra <predio|mundo|monumento|parar>|sessao <salvar|replay|mp4|youtube>|tarefa <texto>|treinar <tema>|prova|boletim|formatura"
         .. (alguma_chave() and "" or " (demonstração, sem chave)"))
     end
     return true

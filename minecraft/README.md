@@ -145,6 +145,8 @@ escolher órbita, grua, close na camada ou vista de cima. Dentro do jogo,
 `/escola camera cinema` faz os mesmos planos ao vivo em volta da obra. Se o navegador não fizer MP4,
 ele baixa WebM e diz isso na tela (o YouTube aceita os dois).
 
+**Feedback do espectador → câmera aprendendo:** no replay, 💚 reforço positivo (ou 👎) em cada plano; o plano reforçado ganha mais tempo no próximo timelapse e o rejeitado aparece menos — aprendizado por reforço simples (bandit por plano, sem fingir rede neural), guardado só no aparelho, com botão pra zerar. No jogo, `/escola camera gostei` / `nao` faz o mesmo com os planos do cinema.
+
 **YouTube na sua conta:** a página do replay e o `escola-youtube.txt` trazem
 título, descrição e tags prontos pra copiar. Abra youtube.com/upload, suba o
 MP4 na **sua** conta e cole. Ninguém sobe por você; chave do servidor nunca

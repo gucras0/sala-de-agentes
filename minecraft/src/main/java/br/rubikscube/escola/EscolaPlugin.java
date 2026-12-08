@@ -69,6 +69,7 @@ public final class EscolaPlugin extends JavaPlugin {
     private Location obraCamera;
     private Sessao sessaoAtual;
     private Sessao sessaoSalva;
+    private final Map<UUID, String> ultimoPlano = new HashMap<>();
     private YamlConfiguration data;
     private File dataFile;
 
@@ -275,6 +276,10 @@ public final class EscolaPlugin extends JavaPlugin {
     // ---------- câmera ----------
     private void camera(Player player, String arg) {
         if (arg.equalsIgnoreCase("cinema")) { cameraCinema(player); return; }
+        if (arg.equalsIgnoreCase("gostei") || arg.equalsIgnoreCase("nao")
+                || arg.equalsIgnoreCase("não")) {
+            feedbackCamera(player, arg.equalsIgnoreCase("gostei")); return;
+        }
         if (arg.equalsIgnoreCase("obra")) {
             if (obraCamera == null) { player.sendMessage("§cSem obra ainda: /escola obra predio"); return; }
             if (!cameraReturn.containsKey(player.getUniqueId())) {
@@ -336,6 +341,9 @@ public final class EscolaPlugin extends JavaPlugin {
             {300.0, 30.0, 12.0, "reveal final"},
             {340.0, 18.0, 26.0, "vista de cima"},
         };
+        // aprendizado por reforço do espectador: plano mais reforçado vem primeiro
+        java.util.Arrays.sort(planos, (a, b) -> Double.compare(
+                data.getDouble("camera." + b[3]), data.getDouble("camera." + a[3])));
         int[] idx = {0};
         if (tourTask != null) tourTask.cancel();
         tourTask = Bukkit.getScheduler().runTaskTimer(this, () -> {
@@ -351,8 +359,23 @@ public final class EscolaPlugin extends JavaPlugin {
             Location cam = centro.clone().add(Math.cos(ang) * raio, altura, Math.sin(ang) * raio);
             cam.setDirection(centro.clone().subtract(cam).toVector());
             player.teleport(cam);
-            player.sendMessage("§e🎬 " + plano[3]);
+            ultimoPlano.put(player.getUniqueId(), (String) plano[3]);
+            player.sendMessage("§e🎬 " + plano[3]
+                    + " §7(gostou? /escola camera gostei · não? /escola camera nao)");
         }, 0L, 100L);
+    }
+
+    /** Feedback do espectador reforça (ou enfraquece) o plano de câmera. */
+    private void feedbackCamera(Player player, boolean positivo) {
+        String plano = ultimoPlano.getOrDefault(player.getUniqueId(), "órbita");
+        double peso = data.getDouble("camera." + plano, 1.0);
+        peso = Math.max(0.35, Math.min(2.5, peso * (positivo ? 1.18 : 0.85)));
+        data.set("camera." + plano, peso);
+        saveData();
+        if (positivo) reinforce(player.getLocation(),
+                "Espectador reforçou o plano '" + plano + "' — a câmera aprendeu.");
+        else player.sendMessage("§7Anotado sem punição: '" + plano
+                + "' aparece menos no próximo cinema. Peso agora " + String.format("%.2f", peso));
     }
 
     private void exitCamera(Player player) {
@@ -834,7 +857,7 @@ public final class EscolaPlugin extends JavaPlugin {
         if (args.length == 2 && args[0].equalsIgnoreCase("sessao"))
             return List.of("salvar", "replay", "mp4", "youtube");
         if (args.length == 2 && args[0].equalsIgnoreCase("camera")) {
-            List<String> out = new ArrayList<>(List.of("tour", "sair", "obra", "cinema"));
+            List<String> out = new ArrayList<>(List.of("tour", "sair", "obra", "cinema", "gostei", "nao"));
             out.addAll(roomCenters.keySet());
             return out;
         }
