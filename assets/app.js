@@ -1,6 +1,6 @@
-import {PROVIDERS,detectProvider,stripProviderHint,runSchool,classify,buildPrompt,trainSchool,memoryPrompt,examSchool,reportCard,notebookMarkdown,graduated,EXAMPLE_SCHOOL} from './escola.js?v=labs11';
-import {createMusic,SPOTIFY_PLAYLIST_URL} from './musica.js?v=labs11';
-import {startBackgroundMatch,bgEvent,bgIdle,bgSession,drawBackground,recordTimelapse,saveSessionToLibrary,sessionLibrarySummary,setBackgroundEnabled,createApiMatch,joinApiPlayer,attachBook,mergeDailyDiary,formatPlayTime,streamerChannels,ADAMASTOR_EXAMPLE,parseTeacherParams} from './fundo.js?v=labs11';
+import {PROVIDERS,detectProvider,stripProviderHint,runSchool,classify,buildPrompt,trainSchool,memoryPrompt,examSchool,reportCard,notebookMarkdown,graduated,EXAMPLE_SCHOOL} from './escola.js?v=labs12';
+import {createMusic,SPOTIFY_PLAYLIST_URL} from './musica.js?v=labs12';
+import {startBackgroundMatch,bgEvent,bgIdle,bgSession,drawBackground,recordTimelapse,saveSessionToLibrary,sessionLibrarySummary,setBackgroundEnabled,createApiMatch,joinApiPlayer,attachBook,mergeDailyDiary,formatPlayTime,streamerChannels,ADAMASTOR_EXAMPLE,parseTeacherParams} from './fundo.js?v=labs12';
 // português, guarani em segundo, inglês em terceiro
 export const LANGS=[['pt','Português'],['gn',"Avañe'ẽ (guarani)"],['en','English'],['es','Español'],['fr','Français'],['ar','العربية'],['da','Dansk'],['de','Deutsch'],['zh','中文'],['ja','日本語'],['ru','Русский'],['sl','Slovenščina'],['uk','Українська'],['az','Azərbaycan'],['it','Italiano'],['rm','Rumantsch'],['fa','فارسی'],['af','Afrikaans'],['zu','isiZulu'],['xh','isiXhosa'],['id','Bahasa Indonesia'],['eo','Esperanto'],['sv','Svenska'],['ga','Gaeilge'],['jv','Basa Jawa'],['zh-TW','繁體中文'],['hi','हिन्दी'],['ko','한국어'],['tr','Türkçe'],['vi','Tiếng Việt'],['th','ไทย'],['pl','Polski'],['nl','Nederlands'],['he','עברית'],['tup','Tupi (tupinambá)'],['sux','Eme-ĝir15 (sumério)'],['ms','Bahasa Melayu']];
 const RTL=new Set(['ar','fa','he']);
@@ -18,7 +18,7 @@ function applyDict(){
 }
 async function setLang(code){
   lang=LANGS.some(l=>l[0]===code)?code:'pt';
-  try{dict=await(await fetch(`assets/i18n/${lang}.json?v=labs11`)).json();}catch{dict={};}
+  try{dict=await(await fetch(`assets/i18n/${lang}.json?v=labs12`)).json();}catch{dict={};}
   localStorage.setItem('sala-lang',lang);$('#lang').value=lang;applyDict();
 }
 // chaves: só memória da aba, nunca localStorage
@@ -286,7 +286,7 @@ const iaLabsOn=$('#iaLabsOn');if(iaLabsOn){iaLabsOn.checked=voxelOn;iaLabsOn.onc
   $('#train').onclick=async()=>{const topic=$('#topic').value.trim();if(!topic){$('#topic').focus();return;}
   $('#train').disabled=true;$('#trainStatus').textContent=t('working');
   const ev=ev=>{const el=document.querySelector(`#room-${ev.provider} .status`);if(el)el.textContent=ev.type==='start'?`${t('working')} ${ev.model}`:ev.type==='done'?t('done'):t('failed');};
-  try{const r=await trainSchool({topic,keys,models,endpoints,projectId,onEvent:ev});
+  try{const r=await trainSchool({topic,keys,models,endpoints,projectId,onEvent:ev,teacherParams});
    $('#studentOut').textContent=r.student.answer||r.prompt||'';
    $('#teacherOut').textContent=r.teacher?.answer||t('noKey');
    if(r.example){const m=memory();m.examples.push(r.example);
@@ -301,7 +301,7 @@ $('#loadExample').onclick=()=>{renderSubjects();$('#topic').value=EXAMPLE_SCHOOL
   $('#exam').onclick=async()=>{const topic=$('#topic').value.trim();if(!topic){$('#topic').focus();return;}
   $('#exam').disabled=true;$('#examStatus').textContent=t('working');
   const ev=ev=>{const el=document.querySelector(`#room-${ev.provider} .status`);if(el)el.textContent=ev.type==='start'?`${t('working')} ${ev.model}`:ev.type==='done'?t('done'):t('failed');};
-  try{const r=await examSchool({topic,keys,models,endpoints,projectId,onEvent:ev});
+  try{const r=await examSchool({topic,keys,models,endpoints,projectId,onEvent:ev,teacherParams});
    $('#examOut').textContent=[r.questions?.answer,r.answers?.answer,r.grading?.answer].filter(Boolean).join('\n\n')||r.prompt||t('noKey');
    recordAttempts([...(r.questions?.attempts||[]),...(r.answers?.attempts||[]),...(r.grading?.attempts||[])]);
    if(r.score!=null){const a=exams();a.push({topic,score:r.score,grading:r.grading.answer,at:Date.now()});localStorage.setItem('sala-exams',JSON.stringify(a.slice(-100)));}
@@ -314,8 +314,16 @@ $('#loadExample').onclick=()=>{renderSubjects();$('#topic').value=EXAMPLE_SCHOOL
   $('#clearStats').onclick=()=>{localStorage.removeItem('sala-stats');renderStats();};
   $('#spotify').href=SPOTIFY_PLAYLIST_URL;
   try{createMusic({bgMount:$('#music')});}catch{}
-  if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js?v=labs11',{updateViaCache:'none'}).catch(()=>{});
+  if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js?v=labs12',{updateViaCache:'none'}).catch(()=>{});
 }
 init();
 
 {const fs=document.querySelector('#freeSearch');if(fs)fs.oninput=()=>{const q=fs.value.toLowerCase();document.querySelectorAll('#freeIndex li').forEach(li=>li.hidden=!li.dataset.free.includes(q));};}
+
+// Upload de parâmetros do professor: vale nas chamadas da
+// professora (treino/prova). Chave de API no arquivo é ignorada.
+{const f=document.querySelector('#teacherParamsFile');
+ if(f)f.onchange=async()=>{const file=f.files?.[0];if(!file)return;
+  const{params,ignored}=parseTeacherParams(await file.text());teacherParams=params;
+  const st=document.querySelector('#teacherParamsStatus');
+  if(st)st.textContent=JSON.stringify(params)+(ignored.length?' · ignorado: '+ignored.join(', '):'');};}

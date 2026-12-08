@@ -160,32 +160,37 @@ function withTimeout(fetchImpl,url,opts){
     throw e;});
 }
 function httpError(msg,status){const e=new Error(msg);e.status=status;return e;}
-export async function callProvider({provider,apiKey,model,endpoint,projectId,prompt,fetchImpl=fetch}){
+export async function callProvider({provider,apiKey,model,endpoint,projectId,prompt,temperature,maxTokens,params,fetchImpl=fetch}){
   const F=(url,opts)=>withTimeout(fetchImpl,url,opts);
   const p=PROVIDERS[provider]; if(!p)throw new Error('IA desconhecida: '+provider);
+  // Parâmetros do professor valem: topo ou params, vencem o padrão.
+  model=model||params?.model;
+  const tRaw=temperature??params?.temperature, mRaw=maxTokens??params?.maxTokens;
+  const effTemp=tRaw!=null&&Number.isFinite(Number(tRaw))?Math.min(2,Math.max(0,Number(tRaw))):0.2;
+  const effMax=mRaw!=null&&Number(mRaw)>0?Math.min(200000,Math.floor(Number(mRaw))):p.maxTokens;
   if(!apiKey)throw new Error('Falta a chave de '+p.name);
   let r;
   if(p.api==='gemini'){
-    r=await F(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':apiKey},body:JSON.stringify({contents:[{parts:[{text:prompt}]}]})});
+    r=await F(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':apiKey},body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{temperature:effTemp,...(effMax?{maxOutputTokens:effMax}:{})}})});
     const d=await r.json().catch(()=>({})); if(!r.ok)throw httpError(d.error?.message||`Gemini respondeu ${r.status}.`,r.status);
     return d.candidates?.[0]?.content?.parts?.map(x=>x.text||'').join('')||'';
   }
   if(p.api==='anthropic'){
-    r=await F('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json','x-api-key':apiKey,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model,max_tokens:8192,messages:[{role:'user',content:prompt}]})});
+    r=await F('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json','x-api-key':apiKey,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model,max_tokens:effMax||8192,temperature:effTemp,messages:[{role:'user',content:prompt}]})});
     const d=await r.json().catch(()=>({})); if(!r.ok)throw httpError(d.error?.message||`Claude respondeu ${r.status}.`,r.status);
     return d.content?.filter(b=>b.type==='text').map(b=>b.text).join('')||'';
   }
   if(p.api==='watsonx'){
     if(!projectId)throw new Error('Falta o Project ID do IBM Watson.');
     const token=await watsonIam(apiKey,F);
-    r=await F(`${p.endpoint}/ml/v1/text/chat?version=2024-03-14`,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json',Authorization:`Bearer ${token}`},body:JSON.stringify({model_id:model,project_id:projectId,messages:[{role:'user',content:prompt}],max_tokens:8192,temperature:0.2})});
+    r=await F(`${p.endpoint}/ml/v1/text/chat?version=2024-03-14`,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json',Authorization:`Bearer ${token}`},body:JSON.stringify({model_id:model,project_id:projectId,messages:[{role:'user',content:prompt}],max_tokens:effMax||8192,temperature:effTemp})});
     const d=await r.json().catch(()=>({})); if(!r.ok)throw httpError(d.errors?.[0]?.message||d.message||`IBM Watson respondeu ${r.status}.`,r.status);
     return d.choices?.[0]?.message?.content||'';
   }
   let url=endpoint||p.endpoint; if(!url)throw new Error('Falta o endereço da API.');
   if(url.includes('{accountId}')){if(!projectId)throw new Error('Falta o '+(p.projectLabel||'Account ID')+': cole no campo que abriu abaixo da chave.');url=url.replace('{accountId}',encodeURIComponent(projectId));}
   if(!/^https:\/\//i.test(url)&&!/^http:\/\/(localhost|127\.0\.0\.1)([:/]|$)/i.test(url))throw new Error('O endereço da API precisa ser https, pra chave não viajar aberta.');
-  try{r=await F(url,{method:'POST',headers:{'Content-Type':'application/json',Authorization:`Bearer ${apiKey}`},body:JSON.stringify({model,messages:[{role:'user',content:prompt}],temperature:0.2,...(p.maxTokens?{max_tokens:p.maxTokens}:{})})});}
+  try{r=await F(url,{method:'POST',headers:{'Content-Type':'application/json',Authorization:`Bearer ${apiKey}`},body:JSON.stringify({model,messages:[{role:'user',content:prompt}],temperature:effTemp,...(effMax?{max_tokens:effMax}:{})})});}
   catch{throw new Error(`${p.name} não respondeu do navegador (conexão ou bloqueio CORS).`);}
   const d=await r.json().catch(()=>({})); if(!r.ok)throw httpError(d.error?.message||d.detail||`${p.name} respondeu ${r.status}. Confira a chave e os créditos.`,r.status);
   return d.choices?.[0]?.message?.content||'';
@@ -216,7 +221,7 @@ export function boardState(attempts=[],chosen=null){
   return board;
 }
 // Roda a fila da escola: tenta na ordem, sobe de sala se falhar/curto.
-export async function runSchool({task,code='',difficulty,keys={},models={},endpoints={},projectId='',fetchImpl=fetch,onEvent=()=>{},override=null,prices=MODEL_PRICES}){
+export async function runSchool({task,code='',difficulty,keys={},models={},endpoints={},projectId='',fetchImpl=fetch,onEvent=()=>{},override=null,prices=MODEL_PRICES,params=null}){
   const classified=classifyWithReason(task,code);
   const diff=difficulty&&difficulty!=='auto'?difficulty:classified.difficulty;
   const decision=routeDecision({difficulty:diff,keys,models,endpoints,override});
@@ -229,7 +234,7 @@ export async function runSchool({task,code='',difficulty,keys={},models={},endpo
   for(let i=0;i<candidates.length;i++){const c=candidates[i];if(dead.has(c.provider))continue;trace.push('attempt');
     onEvent({type:'start',...c,difficulty:diff});
     try{
-      const answer=await callProvider({provider:c.provider,apiKey:keys[c.provider],model:c.model,endpoint:endpoints[c.provider],projectId,prompt,fetchImpl});
+      const answer=await callProvider({provider:c.provider,apiKey:keys[c.provider],model:params?.model||c.model,endpoint:endpoints[c.provider],projectId,prompt,temperature:params?.temperature,maxTokens:params?.maxTokens,params,fetchImpl});
       trace.push('guardrail');const ok=guardrailAnswer(answer,task).ok;
       attempts.push({...c,ok,chars:answer.length});if(!ok&&answer.trim()&&(!bestShort||answer.length>bestShort.answer.length))bestShort={answer,c};
       onEvent({type:ok?'done':'short',...c,chars:answer.length});
@@ -271,12 +276,12 @@ export function parseLearned(text=''){
   }
   return glossary.slice(0,30);
 }
-export async function trainSchool({topic,keys={},models={},endpoints={},projectId='',fetchImpl=fetch,onEvent=()=>{}}){
+export async function trainSchool({topic,keys={},models={},endpoints={},projectId='',fetchImpl=fetch,onEvent=()=>{},teacherParams=null}){
   const studentTask=`Explique e dê um exemplo prático sobre: ${topic}. Seja curta e direta.`;
   const student=await runSchool({task:studentTask,difficulty:'simple',keys,models,endpoints,projectId,fetchImpl,onEvent});
   if(!student.answer)return{student,teacher:null,learned:[],prompt:student.prompt};
   const teacherTask=`Você é a professora. Corrija a resposta da aluna sobre "${topic}": comece com reforço positivo específico pelo que ela acertou na tarefa e no processo (não elogio vazio à pessoa), diga onde ela está e qual é o próximo passo, aponte erros com calma, reescreva corrigida e curta, e termine com uma lista de termos no formato "termo = significado", um por linha.\n\nResposta da aluna:\n${student.answer}`;
-  const teacher=await runSchool({task:teacherTask,difficulty:'hard',keys,models,endpoints,projectId,fetchImpl,onEvent});
+  const teacher=await runSchool({task:teacherTask,difficulty:'hard',keys,models,endpoints,projectId,fetchImpl,onEvent,params:teacherParams});
   const learned=teacher.answer?parseLearned(teacher.answer):[];
   return{student,teacher,learned,
     example:teacher.answer?{topic,correction:teacher.answer,at:Date.now()}:null};
@@ -292,12 +297,12 @@ export function reportCard(attempts=[]){
 }
 export function parseScore(text=''){const m=String(text).match(/nota\s*[:=]?\s*(\d+(?:[.,]\d+)?)/i)||String(text).match(/\b(\d+(?:[.,]\d+)?)\s*\/\s*10\b/);
   if(!m)return null;const v=parseFloat(m[1].replace(',','.'));return v>=0&&v<=10?v:null;}
-export async function examSchool({topic,keys={},models={},endpoints={},projectId='',fetchImpl=fetch,onEvent=()=>{}}){
-  const q=await runSchool({task:`Você é a professora. Faça uma prova curta (3 perguntas) sobre "${topic}". Só as perguntas, numeradas.`,difficulty:'hard',keys,models,endpoints,projectId,fetchImpl,onEvent});
+export async function examSchool({topic,keys={},models={},endpoints={},projectId='',fetchImpl=fetch,onEvent=()=>{},teacherParams=null}){
+  const q=await runSchool({params:teacherParams,task:`Você é a professora. Faça uma prova curta (3 perguntas) sobre "${topic}". Só as perguntas, numeradas.`,difficulty:'hard',keys,models,endpoints,projectId,fetchImpl,onEvent});
   if(!q.answer)return{questions:q,answers:null,grading:null,score:null,prompt:q.prompt};
   const a=await runSchool({task:`Responda a prova sobre "${topic}", direto e curto:\n\n${q.answer}`,difficulty:'simple',keys,models,endpoints,projectId,fetchImpl,onEvent});
   if(!a.answer)return{questions:q,answers:a,grading:null,score:null};
-  const g=await runSchool({task:`Você é a professora. Corrija a prova sobre "${topic}", dê reforço positivo específico pelo que acertou na tarefa, diga o que errou e termine com "Nota: X/10".\n\nPerguntas:\n${q.answer}\n\nRespostas da aluna:\n${a.answer}`,difficulty:'hard',keys,models,endpoints,projectId,fetchImpl,onEvent});
+  const g=await runSchool({params:teacherParams,task:`Você é a professora. Corrija a prova sobre "${topic}", dê reforço positivo específico pelo que acertou na tarefa, diga o que errou e termine com "Nota: X/10".\n\nPerguntas:\n${q.answer}\n\nRespostas da aluna:\n${a.answer}`,difficulty:'hard',keys,models,endpoints,projectId,fetchImpl,onEvent});
   return{questions:q,answers:a,grading:g,score:g.answer?parseScore(g.answer):null};
 }
 export function notebookMarkdown({memory={examples:[],glossary:[]},exams=[],report=[]}={}){
