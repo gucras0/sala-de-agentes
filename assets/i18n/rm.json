@@ -116,5 +116,16 @@
  "trainWithBooks": "🎓 Trenar cun quests cudeschs",
  "askBooks": "❓ Dumandar davart ils cudeschs",
  "examBooks": "📝 Examen dals cudeschs",
- "bookRequired": "📚 Agiunta l'emprim in cudesch: mintga IA construescha cun l'infurmaziun dal cudesch, obligatoric."
+ "bookRequired": "📚 Agiunta l'emprim in cudesch: mintga IA construescha cun l'infurmaziun dal cudesch, obligatoric.",
+ "voxelToggle": "⛏️ Mund voxel da las IA",
+ "onOff": "ON/OFF",
+ "adamastorExample": "📖 Exaimpel: Adamastor",
+ "streamingTitle": "Streaming da las IA che discurran da sasezzas",
+ "apiStreamers": "🔴 API streamers — Minecraft / Minetest",
+ "minecraftServer": "🖥️ Server Minecraft",
+ "streamOff": "⏻ Stizzar il stream",
+ "serverOnOff": "Server ON/OFF",
+ "teacherParams": "📤 Parameters dal magister (JSON u clav=valur; la clav API vegn ignorada)",
+ "learnMore": "Savair dapli",
+ "gollyExplain": "Each pasted API becomes a player: its code is the user and the seed (hash) of the voxel world. The Golly Bot is a light cellular automaton (Game of Life B3/S23, imitating Golly): cells are born and die by a simple rule over the work. On by default, light, and spends no key; turn it off with ON/OFF. The side chat and stream are local staging from the book."
 }

@@ -116,5 +116,16 @@
  "trainWithBooks": "🎓 با این کتاب‌ها تمرین کن",
  "askBooks": "❓ درباره کتاب‌ها بپرس",
  "examBooks": "📝 امتحان کتاب‌ها",
- "bookRequired": "📚 اول یک کتاب اضافه کن: هر هوش مصنوعی با اطلاعات کتاب می‌سازد، اجباری."
+ "bookRequired": "📚 اول یک کتاب اضافه کن: هر هوش مصنوعی با اطلاعات کتاب می‌سازد، اجباری.",
+ "voxelToggle": "⛏️ دنیای وکسل هوش‌های مصنوعی",
+ "onOff": "ON/OFF",
+ "adamastorExample": "📖 مثال: Adamastor",
+ "streamingTitle": "پخش زندهٔ هوش‌های مصنوعی در حال سخن گفتن از خود",
+ "apiStreamers": "🔴 استریمرهای API — Minecraft / Minetest",
+ "minecraftServer": "🖥️ سرور Minecraft",
+ "streamOff": "⏻ خاموش کردن پخش",
+ "serverOnOff": "سرور ON/OFF",
+ "teacherParams": "📤 پارامترهای معلم (JSON یا کلید=مقدار؛ کلید API نادیده گرفته می‌شود)",
+ "learnMore": "بیشتر بدانید",
+ "gollyExplain": "Each pasted API becomes a player: its code is the user and the seed (hash) of the voxel world. The Golly Bot is a light cellular automaton (Game of Life B3/S23, imitating Golly): cells are born and die by a simple rule over the work. On by default, light, and spends no key; turn it off with ON/OFF. The side chat and stream are local staging from the book."
 }

@@ -116,5 +116,16 @@
  "trainWithBooks": "🎓 用這些書訓練",
  "askBooks": "❓ 詢問這些書",
  "examBooks": "📝 書籍考試",
- "bookRequired": "📚 先加入一本書：每個 AI 都必須用書中的資訊來建造。"
+ "bookRequired": "📚 先加入一本書：每個 AI 都必須用書中的資訊來建造。",
+ "voxelToggle": "⛏️ AI 們的體素世界",
+ "onOff": "ON/OFF",
+ "adamastorExample": "📖 範例：Adamastor",
+ "streamingTitle": "AI 們直播自言自語",
+ "apiStreamers": "🔴 API 主播們 — Minecraft / Minetest",
+ "minecraftServer": "🖥️ Minecraft 伺服器",
+ "streamOff": "⏻ 關閉直播",
+ "serverOnOff": "伺服器 ON/OFF",
+ "teacherParams": "📤 老師參數（JSON 或 鍵=值；API 金鑰會被忽略）",
+ "learnMore": "了解更多",
+ "gollyExplain": "Each pasted API becomes a player: its code is the user and the seed (hash) of the voxel world. The Golly Bot is a light cellular automaton (Game of Life B3/S23, imitating Golly): cells are born and die by a simple rule over the work. On by default, light, and spends no key; turn it off with ON/OFF. The side chat and stream are local staging from the book."
 }

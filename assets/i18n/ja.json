@@ -116,5 +116,16 @@
  "trainWithBooks": "🎓 この本で訓練する",
  "askBooks": "❓ 本について質問する",
  "examBooks": "📝 本の試験",
- "bookRequired": "📚 まず本を追加：すべてのAIは本の情報で建てます、必須です。"
+ "bookRequired": "📚 まず本を追加：すべてのAIは本の情報で建てます、必須です。",
+ "voxelToggle": "⛏️ AIたちのボクセル世界",
+ "onOff": "ON/OFF",
+ "adamastorExample": "📖 例：Adamastor",
+ "streamingTitle": "AIたちが主観を語る配信",
+ "apiStreamers": "🔴 API配信者たち — Minecraft / Minetest",
+ "minecraftServer": "🖥️ Minecraftサーバー",
+ "streamOff": "⏻ 配信を切る",
+ "serverOnOff": "サーバー ON/OFF",
+ "teacherParams": "📤 先生のパラメータ（JSONまたはキー=値；APIキーは無視されます）",
+ "learnMore": "詳しく見る",
+ "gollyExplain": "Each pasted API becomes a player: its code is the user and the seed (hash) of the voxel world. The Golly Bot is a light cellular automaton (Game of Life B3/S23, imitating Golly): cells are born and die by a simple rule over the work. On by default, light, and spends no key; turn it off with ON/OFF. The side chat and stream are local staging from the book."
 }

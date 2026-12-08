@@ -116,5 +116,16 @@
  "trainWithBooks": "🎓 التدرب بهذه الكتب",
  "askBooks": "❓ السؤال عن الكتب",
  "examBooks": "📝 امتحان الكتب",
- "bookRequired": "📚 أضف كتابًا أولًا: كل ذكاء اصطناعي يبني بمعلومات الكتاب، إلزاميًا."
+ "bookRequired": "📚 أضف كتابًا أولًا: كل ذكاء اصطناعي يبني بمعلومات الكتاب، إلزاميًا.",
+ "voxelToggle": "⛏️ عالم فوكسل الذكاءات الاصطناعية",
+ "onOff": "ON/OFF",
+ "adamastorExample": "📖 مثال: Adamastor",
+ "streamingTitle": "بث الذكاءات الاصطناعية وهي تتحدث عن نفسها",
+ "apiStreamers": "🔴 واجهات API الباثّة — Minecraft / Minetest",
+ "minecraftServer": "🖥️ خادم Minecraft",
+ "streamOff": "⏻ إيقاف البث",
+ "serverOnOff": "الخادم ON/OFF",
+ "teacherParams": "📤 معلمات المعلّم (JSON أو مفتاح=قيمة؛ يُتجاهل مفتاح API)",
+ "learnMore": "اعرف المزيد",
+ "gollyExplain": "Each pasted API becomes a player: its code is the user and the seed (hash) of the voxel world. The Golly Bot is a light cellular automaton (Game of Life B3/S23, imitating Golly): cells are born and die by a simple rule over the work. On by default, light, and spends no key; turn it off with ON/OFF. The side chat and stream are local staging from the book."
 }

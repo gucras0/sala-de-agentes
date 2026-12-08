@@ -116,5 +116,16 @@
  "trainWithBooks": "🎓 Latihan nganggo buku iki",
  "askBooks": "❓ Takon bab buku",
  "examBooks": "📝 Ujian buku",
- "bookRequired": "📚 Tambah buku dhisik: saben AI mbangun nganggo informasi buku, wajib."
+ "bookRequired": "📚 Tambah buku dhisik: saben AI mbangun nganggo informasi buku, wajib.",
+ "voxelToggle": "⛏️ Donya voxel para AI",
+ "onOff": "ON/OFF",
+ "adamastorExample": "📖 Tuladha: Adamastor",
+ "streamingTitle": "Streaming AI sing crita bab awake dhewe",
+ "apiStreamers": "🔴 API streamer — Minecraft / Minetest",
+ "minecraftServer": "🖥️ Server Minecraft",
+ "streamOff": "⏻ Pateni stream",
+ "serverOnOff": "Server ON/OFF",
+ "teacherParams": "📤 Parameter guru (JSON utawa kunci=aji; kunci API diabaikan)",
+ "learnMore": "Sinau luwih akeh",
+ "gollyExplain": "Each pasted API becomes a player: its code is the user and the seed (hash) of the voxel world. The Golly Bot is a light cellular automaton (Game of Life B3/S23, imitating Golly): cells are born and die by a simple rule over the work. On by default, light, and spends no key; turn it off with ON/OFF. The side chat and stream are local staging from the book."
 }

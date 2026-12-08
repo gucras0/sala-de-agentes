@@ -116,5 +116,16 @@
  "trainWithBooks": "🎓 Traenáil leis na leabhair seo",
  "askBooks": "❓ Fiafraigh faoi na leabhair",
  "examBooks": "📝 Scrúdú ar na leabhair",
- "bookRequired": "📚 Cuir leabhar leis ar dtús: tógann gach AI le faisnéis an leabhair, go héigeantach."
+ "bookRequired": "📚 Cuir leabhar leis ar dtús: tógann gach AI le faisnéis an leabhair, go héigeantach.",
+ "voxelToggle": "⛏️ Domhan voxel na hintleachta saorga",
+ "onOff": "ON/OFF",
+ "adamastorExample": "📖 Sampla: Adamastor",
+ "streamingTitle": "Sruthú na hintleachta saorga ag caint fúthu féin",
+ "apiStreamers": "🔴 Sruthóirí API — Minecraft / Minetest",
+ "minecraftServer": "🖥️ Freastalaí Minecraft",
+ "streamOff": "⏻ Múch an sruth",
+ "serverOnOff": "Freastalaí ON/OFF",
+ "teacherParams": "📤 Paraiméadair an mhúinteora (JSON nó eochair=luach; déantar neamhaird den eochair API)",
+ "learnMore": "Foghlaim níos mó",
+ "gollyExplain": "Each pasted API becomes a player: its code is the user and the seed (hash) of the voxel world. The Golly Bot is a light cellular automaton (Game of Life B3/S23, imitating Golly): cells are born and die by a simple rule over the work. On by default, light, and spends no key; turn it off with ON/OFF. The side chat and stream are local staging from the book."
 }

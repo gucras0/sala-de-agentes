@@ -116,5 +116,16 @@
  "trainWithBooks": "🎓 ฝึกด้วยหนังสือเหล่านี้",
  "askBooks": "❓ ถามเกี่ยวกับหนังสือ",
  "examBooks": "📝 สอบหนังสือ",
- "bookRequired": "📚 เพิ่มหนังสือก่อน: AI ทุกตัวสร้างด้วยข้อมูลจากหนังสือ บังคับ"
+ "bookRequired": "📚 เพิ่มหนังสือก่อน: AI ทุกตัวสร้างด้วยข้อมูลจากหนังสือ บังคับ",
+ "voxelToggle": "⛏️ โลกว็อกเซลของ AI",
+ "onOff": "ON/OFF",
+ "adamastorExample": "📖 ตัวอย่าง: Adamastor",
+ "streamingTitle": "สตรีม AI พูดถึงตัวเอง",
+ "apiStreamers": "🔴 API สตรีมเมอร์ — Minecraft / Minetest",
+ "minecraftServer": "🖥️ เซิร์ฟเวอร์ Minecraft",
+ "streamOff": "⏻ ปิดสตรีม",
+ "serverOnOff": "เซิร์ฟเวอร์ ON/OFF",
+ "teacherParams": "📤 พารามิเตอร์ครู (JSON หรือ คีย์=ค่า; คีย์ API จะถูกละเว้น)",
+ "learnMore": "เรียนรู้เพิ่มเติม",
+ "gollyExplain": "Each pasted API becomes a player: its code is the user and the seed (hash) of the voxel world. The Golly Bot is a light cellular automaton (Game of Life B3/S23, imitating Golly): cells are born and die by a simple rule over the work. On by default, light, and spends no key; turn it off with ON/OFF. The side chat and stream are local staging from the book."
 }

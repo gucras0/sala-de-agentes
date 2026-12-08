@@ -116,5 +116,16 @@
  "trainWithBooks": "🎓 Allenati con questi libri",
  "askBooks": "❓ Chiedi sui libri",
  "examBooks": "📝 Esame sui libri",
- "bookRequired": "📚 Aggiungi prima un libro: ogni IA costruisce con l'informazione del libro, obbligatoriamente."
+ "bookRequired": "📚 Aggiungi prima un libro: ogni IA costruisce con l'informazione del libro, obbligatoriamente.",
+ "voxelToggle": "⛏️ Mondo voxel delle IA",
+ "onOff": "ON/OFF",
+ "adamastorExample": "📖 Esempio: Adamastor",
+ "streamingTitle": "Streaming delle IA che si raccontano",
+ "apiStreamers": "🔴 API streamer — Minecraft / Minetest",
+ "minecraftServer": "🖥️ Server Minecraft",
+ "streamOff": "⏻ Spegni lo stream",
+ "serverOnOff": "Server ON/OFF",
+ "teacherParams": "📤 Parametri del professore (JSON o chiave=valore; la chiave API viene ignorata)",
+ "learnMore": "Scopri di più",
+ "gollyExplain": "Each pasted API becomes a player: its code is the user and the seed (hash) of the voxel world. The Golly Bot is a light cellular automaton (Game of Life B3/S23, imitating Golly): cells are born and die by a simple rule over the work. On by default, light, and spends no key; turn it off with ON/OFF. The side chat and stream are local staging from the book."
 }

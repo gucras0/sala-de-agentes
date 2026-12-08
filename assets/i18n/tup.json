@@ -116,5 +116,16 @@
  "trainWithBooks": "🎓 Eñembokatupyry ko kuatia ndive",
  "askBooks": "❓ Eporandu kuatia rehe",
  "examBooks": "📝 Kuatia ñeha'ã",
- "bookRequired": "📚 Emoinge raẽ kuatia-aranduka: akanga'anga peteĩ-teĩ omopu'ã kuatia marandu ndive, tekotevẽ."
+ "bookRequired": "📚 Emoinge raẽ kuatia-aranduka: akanga'anga peteĩ-teĩ omopu'ã kuatia marandu ndive, tekotevẽ.",
+ "voxelToggle": "⛏️ Akanga'anga-kuéra yvy voxel",
+ "onOff": "ON/OFF",
+ "adamastorExample": "📖 Rechaukaba: Adamastor",
+ "streamingTitle": "Akanga'anga-kuéra streaming oñe'ẽvo ijehegui",
+ "apiStreamers": "🔴 API streamer-kuéra — Minecraft / Minetest",
+ "minecraftServer": "🖥️ Minecraft servidor",
+ "streamOff": "⏻ Embogue stream",
+ "serverOnOff": "Servidor ON/OFF",
+ "teacherParams": "📤 Morombo'esara parámetro-kuéra (JSON térã mbokendaba=valor; API mbokendaba ndojehechái)",
+ "learnMore": "Eikuaa hetave",
+ "gollyExplain": "Each pasted API becomes a player: its code is the user and the seed (hash) of the voxel world. The Golly Bot is a light cellular automaton (Game of Life B3/S23, imitating Golly): cells are born and die by a simple rule over the work. On by default, light, and spends no key; turn it off with ON/OFF. The side chat and stream are local staging from the book."
 }

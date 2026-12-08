@@ -116,5 +116,16 @@
  "trainWithBooks": "🎓 Навчатися за цими книгами",
  "askBooks": "❓ Запитати про книги",
  "examBooks": "📝 Іспит за книгами",
- "bookRequired": "📚 Спочатку додайте книгу: кожен ШІ будує за інформацією з книги, обов'язково."
+ "bookRequired": "📚 Спочатку додайте книгу: кожен ШІ будує за інформацією з книги, обов'язково.",
+ "voxelToggle": "⛏️ Воксельний світ ШІ",
+ "onOff": "ON/OFF",
+ "adamastorExample": "📖 Приклад: Adamastor",
+ "streamingTitle": "Стрім ШІ, що говорять про себе",
+ "apiStreamers": "🔴 API-стримери — Minecraft / Minetest",
+ "minecraftServer": "🖥️ Сервер Minecraft",
+ "streamOff": "⏻ Вимкнути стрім",
+ "serverOnOff": "Сервер ON/OFF",
+ "teacherParams": "📤 Параметри вчителя (JSON або ключ=значення; ключ API ігнорується)",
+ "learnMore": "Докладніше",
+ "gollyExplain": "Each pasted API becomes a player: its code is the user and the seed (hash) of the voxel world. The Golly Bot is a light cellular automaton (Game of Life B3/S23, imitating Golly): cells are born and die by a simple rule over the work. On by default, light, and spends no key; turn it off with ON/OFF. The side chat and stream are local staging from the book."
 }
