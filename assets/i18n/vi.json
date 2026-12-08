@@ -115,5 +115,6 @@
  "nextOptions": "Lựa chọn hướng dẫn tiếp theo",
  "trainWithBooks": "🎓 Luyện với những cuốn sách này",
  "askBooks": "❓ Hỏi về sách",
- "examBooks": "📝 Kiểm tra sách"
+ "examBooks": "📝 Kiểm tra sách",
+ "bookRequired": "📚 Thêm sách trước: mọi AI xây bằng thông tin của sách, bắt buộc."
 }

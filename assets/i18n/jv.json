@@ -115,5 +115,6 @@
  "nextOptions": "Pilihan tuntunan sabanjure",
  "trainWithBooks": "🎓 Latihan nganggo buku iki",
  "askBooks": "❓ Takon bab buku",
- "examBooks": "📝 Ujian buku"
+ "examBooks": "📝 Ujian buku",
+ "bookRequired": "📚 Tambah buku dhisik: saben AI mbangun nganggo informasi buku, wajib."
 }

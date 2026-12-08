@@ -92,6 +92,7 @@ escola_chave_glm = ...
 | `/escola prova [tema]` | a professora pergunta, a aluna responde, nota de 0 a 10 |
 | `/escola boletim` | acertos por sala + média das provas |
 | `/escola formatura` | média ≥ 7 ou 3 acertos: diploma em livro + fogos |
+| `/escola livro <informação do livro>` | **obrigatório antes da obra**: cada IA constrói a camada citando um trecho do livro (trechos separados por `;`) |
 | `/escola obra predio` / `mundo` | **elas construindo o mundo**: prédio de 3 andares ou mundinho com praça, casa, torre e lago — cada camada é de uma IA, em rodízio |
 | `/escola camera obra` | câmera vendo a obra subir, bloco a bloco |
 | `/escola obra parar` | pausa a obra (o que subiu, ficou) |
@@ -127,7 +128,9 @@ no boletim e o termo vai pro caderno. `/escola camera obra` é a câmera
 vendo a obra subir; `/escola obra parar` pausa. Cuidado: a obra
 sobrescreve a área (no Minecraft só operador; no Minetest, priv `server`).
 
-A obra fica **gravada como sessão** (bloco, camada, agente, tempo):
+Sem livro, sem obra: `/escola livro <informação>` primeiro (ou `livro-info` no `config.yml` / `escola_livro_info` no Minetest). Cada IA constrói a camada **citando um trecho do livro**, obrigatoriamente — a fala e o trecho vão gravados na sessão.
+
+A obra fica **gravada como sessão** (bloco, camada, agente, tempo, fala e livro):
 
 | Comando | O que faz |
 |---|---|

@@ -79,4 +79,15 @@ class EscolaTest {
         assertEquals(10, EscolaPlugin.parseGrade("NOTA: 12"));
         assertEquals(0, EscolaPlugin.parseGrade("sem nota"));
     }
+
+    @Test void livroObrigatorioNaObra() {
+        assertFalse(Livro.temLivro(""));
+        assertFalse(Livro.temLivro(null));
+        String info = "Prever, explicar, conferir sempre; erro vira lição sem vergonha";
+        assertTrue(Livro.temLivro(info));
+        assertEquals(2, Livro.trechos(info).size());
+        assertNotEquals(Livro.trechoDaCamada(info, 0), Livro.trechoDaCamada(info, 1));
+        assertEquals(Livro.trechoDaCamada(info, 0), Livro.trechoDaCamada(info, 2));
+        assertTrue(Livro.fala("fundação", info, 0).contains("📚"));
+    }
 }

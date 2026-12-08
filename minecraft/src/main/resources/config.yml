@@ -121,3 +121,9 @@ provedores:
 # aprender fazendo, erro como material (construtivismo). Inspiração declarada,
 # sem vínculo com o Colégio Marista Arquidiocesano nem com a Rede Marista.
 interacao-automatica: true
+
+# Informação do livro: OBRIGATÓRIA na obra. Cada IA constrói a sua
+# camada citando um trecho daqui. Também dá pra definir no jogo:
+#   /escola livro <informação do livro>
+# Separe trechos por linha ou ponto e vírgula. Vazio = obra recusada.
+livro-info: ""

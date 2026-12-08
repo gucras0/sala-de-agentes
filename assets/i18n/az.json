@@ -115,5 +115,6 @@
  "nextOptions": "Növbəti yönləndirilən seçimlər",
  "trainWithBooks": "🎓 Bu kitablarla məşq et",
  "askBooks": "❓ Kitablar haqqında soruş",
- "examBooks": "📝 Kitab imtahanı"
+ "examBooks": "📝 Kitab imtahanı",
+ "bookRequired": "📚 Əvvəlcə kitab əlavə et: hər süni intellekt kitabın məlumatı ilə tikir, məcburi."
 }

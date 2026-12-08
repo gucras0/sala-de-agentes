@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-07 — rev8 (livro obrigatório na obra + salvar sessão)
+- Cada IA constrói o mundo **com a informação do livro, obrigatoriamente**: na primeira página, “Ver as IAs no Minecraft” exige livro adicionado (fica só no aparelho, `sala-livros`); no Minecraft/Minetest, `/escola livro <informação>` (ou `livro-info`/`escola_livro_info`) antes da obra — sem livro, obra recusada. Cada camada cita um trecho do livro em rodízio, na fala do agente, no chat, na legenda e na tela do replay; fala e trecho vão gravados em cada bloco da sessão.
+- Replay ganha o botão final **“💾 Salvar sessão”**: baixa `escola-sessao.json` com blocos, fala e livro por camada, pra guardar, recarregar e compartilhar. Exemplo do replay traz livro de demonstração dito como demonstração.
+- Texto novo nas 37 línguas (118 chaves; guarani em segundo). Versão única `rev8`.
+
 ## 2026-12-07 — rev7 (primeira página: ver as IAs, adicionar livros, opções guiadas)
 - GUI da primeira página em um caminho só: **“⛏️ Ver as IAs no Minecraft”** no topo, guia em 3 passos e, no passo 1, **“📚 Adicionar livros”** (.txt/.md/.json/.csv, até 2 MB por arquivo, texto lido e guardado só no aparelho — sem upload pra nós; PDF não é fingido).
 - Livro adicionado vira contexto da tarefa e matéria do treino/prova, e aparecem as **próximas opções guiadas**: treinar com esses livros, perguntar sobre os livros ou fazer prova dos livros — um toque cada, sem botão extra competindo com o amarelo.

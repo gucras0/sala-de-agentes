@@ -115,5 +115,6 @@
  "nextOptions": "다음 안내 옵션",
  "trainWithBooks": "🎓 이 책으로 훈련하기",
  "askBooks": "❓ 책에 대해 질문하기",
- "examBooks": "📝 책 시험"
+ "examBooks": "📝 책 시험",
+ "bookRequired": "📚 먼저 책을 추가하세요: 모든 AI는 책의 정보로 짓습니다, 필수입니다."
 }

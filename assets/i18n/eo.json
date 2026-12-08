@@ -115,5 +115,6 @@
  "nextOptions": "Gvidataj sekvaj opcioj",
  "trainWithBooks": "🎓 Trejni per ĉi tiuj libroj",
  "askBooks": "❓ Demandi pri la libroj",
- "examBooks": "📝 Ekzameno pri la libroj"
+ "examBooks": "📝 Ekzameno pri la libroj",
+ "bookRequired": "📚 Unue aldonu libron: ĉiu AI konstruas per la informo de la libro, devige."
 }

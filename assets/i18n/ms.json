@@ -115,5 +115,6 @@
  "nextOptions": "Pilihan berpandu seterusnya",
  "trainWithBooks": "🎓 Latih dengan buku ini",
  "askBooks": "❓ Tanya tentang buku",
- "examBooks": "📝 Peperiksaan buku"
+ "examBooks": "📝 Peperiksaan buku",
+ "bookRequired": "📚 Tambah buku dahulu: setiap AI membina dengan maklumat buku, wajib."
 }

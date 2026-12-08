@@ -115,5 +115,6 @@
  "nextOptions": "Yönlendirilmiş sonraki seçenekler",
  "trainWithBooks": "🎓 Bu kitaplarla çalış",
  "askBooks": "❓ Kitaplar hakkında sor",
- "examBooks": "📝 Kitap sınavı"
+ "examBooks": "📝 Kitap sınavı",
+ "bookRequired": "📚 Önce kitap ekle: her yapay zekâ kitabın bilgisiyle inşa eder, zorunlu."
 }

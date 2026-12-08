@@ -40,6 +40,28 @@ local ENDPOINTS = {
   sinica = "http://localhost:11434/v1/chat/completions",
 }
 local agentes, centros, cameras, volta = {}, {}, {}, {}
+-- Informação do livro: OBRIGATÓRIA na obra. Cada IA constrói a sua camada
+-- citando um trecho. Define com /escola livro <informação> (priv server)
+-- ou escola_livro_info no minetest.conf. Sem livro, obra recusada.
+local livro_info = storage:get_string("livro_info")
+if livro_info == "" then livro_info = minetest.settings:get("escola_livro_info") or "" end
+local function trechos_livro()
+  local out = {}
+  for parte in (livro_info or ""):gmatch("[^\n;]+") do
+    local t = parte:gsub("^%s+", ""):gsub("%s+$", ""):gsub("%s+", " ")
+    if #t >= 12 then out[#out+1] = #t > 140 and t:sub(1, 140) .. "…" or t end
+  end
+  if #out == 0 and livro_info and livro_info:match("%S") then out[1] = livro_info end
+  return out
+end
+local function trecho_camada(camada)
+  local t = trechos_livro()
+  if #t == 0 then return "" end
+  return t[(camada % #t) + 1]
+end
+local function fala_camada(fase, camada)
+  return "Minha camada: " .. fase .. " · 📚 " .. trecho_camada(camada)
+end
 local obra_origem, obra_camera_pos, obra_centro
 local cinema_geracao = 0
 local ultimo_plano = {}
@@ -647,12 +669,13 @@ local function animar_obra(player, planta, sessao, gravar)
       local sala = SALAS[(b.camada % #SALAS) + 1]
       if b.camada ~= camada_atual then
         camada_atual = b.camada
-        dizer(sala, "Minha camada: " .. b.fase)
+        dizer(sala, fala_camada(b.fase, b.camada))
         local obj = agentes[sala.nome]
         if obj then obj:set_pos({x=obra_origem.x+b.x+2.5,
           y=obra_origem.y+math.max(1, b.y), z=obra_origem.z+b.z+2.5}) end
         minetest.chat_send_player(player:get_player_name(),
-          "🏗️ Camada " .. (b.camada+1) .. " (" .. b.fase .. "): " .. sala.agente)
+          "🏗️ Camada " .. (b.camada+1) .. " (" .. b.fase .. "): " .. sala.agente
+          .. " · 📚 " .. trecho_camada(b.camada))
       end
       minetest.set_node({x=obra_origem.x+b.x, y=obra_origem.y+b.y, z=obra_origem.z+b.z},
         {name = MAT[b.material] or "default:stone"})
@@ -660,7 +683,8 @@ local function animar_obra(player, planta, sessao, gravar)
         sessao.eventos[#sessao.eventos+1] = {
           t = math.floor((minetest.get_us_time() - inicio) / 1000),
           camada = b.camada, fase = b.fase, agente = sala.agente,
-          x = b.x, y = b.y, z = b.z, material = b.material}
+          x = b.x, y = b.y, z = b.z, material = b.material,
+          fala = fala_camada(b.fase, b.camada), livro = trecho_camada(b.camada)}
       end
     end
     minetest.after(0.1, passo)
@@ -677,6 +701,11 @@ local function obra(player, arg)
   end
   if tipo ~= "predio" and tipo ~= "mundo" and tipo ~= "monumento" then
     minetest.chat_send_player(nome, "/escola obra <predio|mundo|monumento|parar>"); return
+  end
+  if #trechos_livro() == 0 then
+    minetest.chat_send_player(nome, "📚 Sem livro, sem obra: cada IA constrói com a "
+      .. "informação do livro, obrigatoriamente. Primeiro: /escola livro <informação do livro>")
+    return
   end
   local planta = planta_obra(tipo)
   local base = vector.round(player:get_pos())
@@ -767,7 +796,7 @@ local function sessao_cmd(player, arg)
 end
 
 minetest.register_chatcommand("escola", {
-  params = "<construir|camera|obra|sessao|tarefa|treinar|prova|boletim|formatura> [texto]",
+  params = "<construir|camera|obra|livro|sessao|tarefa|treinar|prova|boletim|formatura> [texto]",
   description = "Escola de agentes de IA",
   privs = {interact = true},
   func = function(nome, param)
@@ -779,6 +808,19 @@ minetest.register_chatcommand("escola", {
     elseif cmd == "obra" then
       if minetest.check_player_privs(nome, {server=true}) then obra(player, resto)
       else minetest.chat_send_player(nome, "Obra sobrescreve a área: só quem tem priv server.") end
+    elseif cmd == "livro" then
+      if not minetest.check_player_privs(nome, {server=true}) then
+        minetest.chat_send_player(nome, "Livro da obra: só quem tem priv server.")
+      elseif resto == "" then
+        minetest.chat_send_player(nome, #trechos_livro() > 0
+          and "📚 Livro da obra: " .. trecho_camada(0)
+          or "Sem livro ainda: /escola livro <informação do livro> — cada IA constrói com o livro, obrigatoriamente.")
+      else
+        livro_info = resto
+        storage:set_string("livro_info", livro_info)
+        minetest.chat_send_player(nome, "📚 Livro guardado (" .. #trechos_livro()
+          .. " trechos). Agora /escola obra predio: cada IA constrói citando o livro.")
+      end
     elseif cmd == "sessao" then sessao_cmd(player, resto)
     elseif cmd == "camera" then camera(player, resto)
     elseif cmd == "tarefa" then tarefa(player, resto)
@@ -788,7 +830,7 @@ minetest.register_chatcommand("escola", {
     elseif cmd == "formatura" then formatura(player)
     else
       minetest.chat_send_player(nome,
-        "🏫 /escola construir|camera [tour|obra|cinema|gostei|nao|sair]|obra <predio|mundo|monumento|parar>|sessao <salvar|replay|mp4|youtube>|tarefa <texto>|treinar <tema>|prova|boletim|formatura"
+        "🏫 /escola construir|camera [tour|obra|cinema|gostei|nao|sair]|obra <predio|mundo|monumento|parar>|livro <informação>|sessao <salvar|replay|mp4|youtube>|tarefa <texto>|treinar <tema>|prova|boletim|formatura"
         .. (alguma_chave() and "" or " (demonstração, sem chave)"))
     end
     return true

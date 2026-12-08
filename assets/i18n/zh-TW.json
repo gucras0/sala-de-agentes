@@ -115,5 +115,6 @@
  "nextOptions": "下一步引導選項",
  "trainWithBooks": "🎓 用這些書訓練",
  "askBooks": "❓ 詢問這些書",
- "examBooks": "📝 書籍考試"
+ "examBooks": "📝 書籍考試",
+ "bookRequired": "📚 先加入一本書：每個 AI 都必須用書中的資訊來建造。"
 }

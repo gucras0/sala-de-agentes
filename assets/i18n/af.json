@@ -115,5 +115,6 @@
  "nextOptions": "Begeleide volgende opsies",
  "trainWithBooks": "🎓 Oefen met hierdie boeke",
  "askBooks": "❓ Vra oor die boeke",
- "examBooks": "📝 Toets oor die boeke"
+ "examBooks": "📝 Toets oor die boeke",
+ "bookRequired": "📚 Voeg eers 'n boek by: elke KI bou met die boek se inligting, verpligtend."
 }

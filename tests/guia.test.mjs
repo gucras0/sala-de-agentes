@@ -48,3 +48,15 @@ assert.ok(app.includes('addBooks')&&app.includes("t('booksAdded')"),'livro lido 
 assert.ok(app.includes("$('#nextOptions').hidden=false"),'opções guiadas aparecem depois do livro');
 assert.ok(css.includes('.file-btn'),'botão de adicionar livros com toque grande');
 console.log('livros-guiado.test OK');
+// Livro obrigatório + botão final salvar sessão no replay
+assert.ok(app.includes("sala-livros")&&app.includes("t('bookRequired')"),'ver IAs exige livro adicionado');
+const replayLivro=fs.readFileSync(new URL('../minecraft/replay.html',import.meta.url),'utf8');
+for(const m of ['trechoLivro','exigirLivro','Sem livro, sem obra','id="salvarSessao"','Salvar sessão','escola-sessao.json'])
+  assert.ok(replayLivro.includes(m),m);
+const plugin=fs.readFileSync(new URL('../minecraft/src/main/java/br/rubikscube/escola/EscolaPlugin.java',import.meta.url),'utf8');
+const livroJava=fs.readFileSync(new URL('../minecraft/src/main/java/br/rubikscube/escola/Livro.java',import.meta.url),'utf8');
+assert.ok(plugin.includes('Sem livro, sem obra')&&plugin.includes('case "livro"'),'Minecraft exige livro');
+assert.ok(livroJava.includes('trechoDaCamada')&&livroJava.includes('obrigatória'),'cada camada cita o livro');
+const lua=fs.readFileSync(new URL('../minecraft/minetest/escola_agentes/init.lua',import.meta.url),'utf8');
+assert.ok(lua.includes('Sem livro, sem obra')&&lua.includes('fala_camada'),'Minetest exige livro');
+console.log('livro-obrigatorio-salvar-sessao.test OK');

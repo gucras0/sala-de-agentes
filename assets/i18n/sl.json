@@ -115,5 +115,6 @@
  "nextOptions": "Vodene naslednje možnosti",
  "trainWithBooks": "🎓 Vadi s temi knjigami",
  "askBooks": "❓ Vprašaj o knjigah",
- "examBooks": "📝 Izpit iz knjig"
+ "examBooks": "📝 Izpit iz knjig",
+ "bookRequired": "📚 Najprej dodaj knjigo: vsak AI gradi z informacijami iz knjige, obvezno."
 }

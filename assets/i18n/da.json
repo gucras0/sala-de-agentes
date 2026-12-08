@@ -115,5 +115,6 @@
  "nextOptions": "Guidede næste valg",
  "trainWithBooks": "🎓 Træn med disse bøger",
  "askBooks": "❓ Spørg om bøgerne",
- "examBooks": "📝 Prøve i bøgerne"
+ "examBooks": "📝 Prøve i bøgerne",
+ "bookRequired": "📚 Tilføj først en bog: hver AI bygger med bogens information, obligatorisk."
 }

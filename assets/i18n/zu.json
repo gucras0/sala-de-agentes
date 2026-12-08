@@ -115,5 +115,6 @@
  "nextOptions": "Izinketho ezilandelayo eziqondisiwe",
  "trainWithBooks": "🎓 Qeqesha ngalezi zincwadi",
  "askBooks": "❓ Buza ngezincwadi",
- "examBooks": "📝 Ukuhlolwa kwezincwadi"
+ "examBooks": "📝 Ukuhlolwa kwezincwadi",
+ "bookRequired": "📚 Faka incwadi kuqala: i-AI ngayinye yakha ngolwazi lwencwadi, kuyimpoqo."
 }

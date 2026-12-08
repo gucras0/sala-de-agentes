@@ -31,6 +31,7 @@ Sem arquivo, o botão de exemplo mostra um prédio subindo.</p>
 <button id="exemploMonumento" class="secondary">Exemplo: monumento de livros</button>
 <button id="play">▶ Replay</button>
 <button id="gravar">⏺ Gravar MP4</button>
+<button id="salvarSessao" class="secondary">💾 Salvar sessão</button>
 </div>
 <canvas id="tela" width="1280" height="720"></canvas>
 <div class="row"><input type="range" id="tempo" min="0" max="1000" value="0">
@@ -97,7 +98,8 @@ function exemplo(){
         agentes[camada%agentes.length]);}
       camada++;}}
   for(let x=-1;x<=13;x++)for(let z=-1;z<=11;z++)add("telhado",x,13,z,"DARK_OAK_SLAB",agentes[camada%agentes.length]);
-  return {versao:1,tipo:"predio",escola:"Escola de Agentes (exemplo)",blocos};
+  return {versao:1,tipo:"predio",escola:"Escola de Agentes (exemplo)",blocos,
+   livro:"Livro de exemplo (demonstração): prever, explicar, conferir; erro vira lição; presença e espírito de família; aprender fazendo, um passo de cada vez."};
 }
 function exemploMonumento(){
   const blocos=[];let camada=0;
@@ -121,7 +123,8 @@ function exemploMonumento(){
         add("cúpula",x,10+i,z,i%2?"GOLD_BLOCK":"QUARTZ_BLOCK");
     camada++;}
   for(let y=0;y<6;y++)add("obelisco",9,15+y,9,y===5?"GLOWSTONE":"QUARTZ_BLOCK");
-  return {versao:1,tipo:"monumento",escola:"Escola de Agentes (exemplo)",blocos};
+  return {versao:1,tipo:"monumento",escola:"Escola de Agentes (exemplo)",blocos,
+   livro:"Livro de exemplo (demonstração): a biblioteca guarda o que a turma aprendeu; cada camada cita um trecho; ninguém constrói sozinho."};
 }
 function limites(){
   let minX=1e9,maxX=-1e9,minZ=1e9,maxZ=-1e9,maxY=0;
@@ -205,6 +208,36 @@ function cameraParams(p,atual,L){
   }
   return base;
 }
+
+// Informação do livro, obrigatória: cada IA constrói citando um trecho.
+// Vem da sessão (fala/livro por bloco), do livro da sessão ou dos livros
+// adicionados na primeira página (sala-livros, só neste aparelho).
+function trechosLivro(){
+  const fontes=[];
+  if(sessao&&sessao.livro)fontes.push(sessao.livro);
+  try{for(const l of JSON.parse(localStorage.getItem("sala-livros")||"[]"))
+    fontes.push(l.texto||"");}catch{}
+  const out=[];
+  for(const f of fontes)for(const parte of String(f).split(/[\n;]+/)){
+    const t=parte.trim().replace(/\s+/g," ");
+    if(t.length>=12)out.push(t.length>140?t.slice(0,140)+"…":t);}
+  return out;
+}
+function trechoLivro(atual){
+  if(atual&&atual.livro)return atual.livro;
+  const t=trechosLivro();
+  return t.length?t[Math.abs(atual?atual.camada:0)%t.length]:"";
+}
+function temLivro(atual){
+  return !!(trechoLivro(atual)||(sessao&&sessao.blocos.some(b=>b.livro||b.fala)));
+}
+function exigirLivro(){
+  if(temLivro(sessao&&sessao.blocos[0]))return true;
+  document.getElementById("status").textContent=
+    "📚 Sem livro, sem obra: cada IA constrói com a informação do livro, obrigatoriamente. "
+    +"Adicione um livro na primeira página da escola ou carregue uma sessão com livro.";
+  return false;
+}
 function desenhar(){
   const W=tela.width,H=tela.height;
   ctx.fillStyle="#87b5d9";ctx.fillRect(0,0,W,H);
@@ -239,15 +272,18 @@ function desenhar(){
     ctx.lineTo(p[0],p[1]+s*0.72);ctx.lineTo(p[0]+s*0.5,p[1]+s*0.47);ctx.closePath();ctx.fill();
   }
   const atual=sessao.blocos[Math.max(0,visiveis-1)];
-  ctx.fillStyle="rgba(23,36,61,.88)";ctx.fillRect(24,24,620,92);
+  ctx.fillStyle="rgba(23,36,61,.88)";ctx.fillRect(24,24,760,128);
   ctx.fillStyle="#f4c542";ctx.font="700 34px system-ui";
   ctx.fillText("🏫 Escola de Agentes — obra coletiva",44,66);
   ctx.fillStyle="#fff";ctx.font="26px system-ui";
   ctx.fillText(atual?`${atual.fase} · ${atual.agente||""} · ${visiveis}/${total} blocos`:"",44,102);
+  ctx.fillStyle="#f4c542";ctx.font="24px system-ui";
+  const trecho=trechoLivro(atual);
+  ctx.fillText(trecho?("📚 "+trecho).slice(0,72):"📚 Sem livro: adicione um livro na primeira página",44,136);
   if(document.getElementById("camera").value==="cinema"){
     ctx.fillStyle="#000";ctx.fillRect(0,0,W,H*0.07);ctx.fillRect(0,H*0.93,W,H*0.07);}
   document.getElementById("legenda").textContent=atual
-    ?`Camada ${atual.camada+1} (${atual.fase}): ${atual.agente||""} colocando blocos.`
+    ?`Camada ${atual.camada+1} (${atual.fase}): ${atual.agente||""} colocando blocos. 📚 ${trechoLivro(atual)}`
     :"";
   document.getElementById("tempo").value=Math.round(progresso*1000);
 }
@@ -262,7 +298,7 @@ function quadro(agora){
   ultimo=agora;desenhar();
   if(tocando||gravador)requestAnimationFrame(quadro);
 }
-function tocar(){if(!sessao)return;
+function tocar(){if(!sessao||!exigirLivro())return;
   if(progresso>=1)progresso=0;
   tocando=true;ultimo=performance.now();
   document.getElementById("play").textContent="⏸ Pausar";
@@ -344,6 +380,24 @@ document.getElementById("feedbackReset").onclick=()=>{
   localStorage.removeItem("escola-camera-feedback");
   mostrarFeedback();
   document.getElementById("status").textContent="Aprendizado da câmera zerado.";};
+
+document.getElementById("salvarSessao").onclick=()=>{
+  if(!sessao){document.getElementById("status").textContent="Carregue a sessão primeiro.";return;}
+  if(!exigirLivro())return;
+  const dados={versao:1,tipo:sessao.tipo||"obra",criado:Date.now(),
+    escola:sessao.escola||"Escola de Agentes",
+    livro:sessao.livro||trechosLivro().join("; "),
+    blocos:sessao.blocos.map(b=>({...b,
+      fala:b.fala||`Minha camada: ${b.fase} · 📚 ${trechoLivro(b)}`,
+      livro:b.livro||trechoLivro(b)}))};
+  const blob=new Blob([JSON.stringify(dados)],{type:"application/json"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);a.download="escola-sessao.json";a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  document.getElementById("status").textContent=
+    "💾 Sessão salva: escola-sessao.json ("+dados.blocos.length
+    +" blocos, com a informação do livro em cada camada).";
+};
 sessao=exemplo();atualizarYoutube();mostrarFeedback();desenhar();
 // Veio do botão "Ver as IAs no Minecraft" da primeira página: já toca.
 if(new URLSearchParams(location.search).has("play"))tocar();

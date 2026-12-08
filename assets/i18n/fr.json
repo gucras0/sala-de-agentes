@@ -115,5 +115,6 @@
  "nextOptions": "Prochaines options guidées",
  "trainWithBooks": "🎓 S'entraîner avec ces livres",
  "askBooks": "❓ Poser une question sur les livres",
- "examBooks": "📝 Examen sur les livres"
+ "examBooks": "📝 Examen sur les livres",
+ "bookRequired": "📚 Ajoutez d'abord un livre : chaque IA construit avec l'information du livre, obligatoirement."
 }

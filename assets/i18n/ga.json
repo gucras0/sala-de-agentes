@@ -115,5 +115,6 @@
  "nextOptions": "Na roghanna treoraithe seo chugainn",
  "trainWithBooks": "🎓 Traenáil leis na leabhair seo",
  "askBooks": "❓ Fiafraigh faoi na leabhair",
- "examBooks": "📝 Scrúdú ar na leabhair"
+ "examBooks": "📝 Scrúdú ar na leabhair",
+ "bookRequired": "📚 Cuir leabhar leis ar dtús: tógann gach AI le faisnéis an leabhair, go héigeantach."
 }

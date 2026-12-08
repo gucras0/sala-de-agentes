@@ -115,5 +115,6 @@
  "nextOptions": "Proximas opziuns guidada",
  "trainWithBooks": "🎓 Trenar cun quests cudeschs",
  "askBooks": "❓ Dumandar davart ils cudeschs",
- "examBooks": "📝 Examen dals cudeschs"
+ "examBooks": "📝 Examen dals cudeschs",
+ "bookRequired": "📚 Agiunta l'emprim in cudesch: mintga IA construescha cun l'infurmaziun dal cudesch, obligatoric."
 }

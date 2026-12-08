@@ -70,6 +70,7 @@ public final class EscolaPlugin extends JavaPlugin {
     private Sessao sessaoAtual;
     private Sessao sessaoSalva;
     private final Map<UUID, String> ultimoPlano = new HashMap<>();
+    private String livroInfo = ""; // informação do livro: obrigatória na obra
     private YamlConfiguration data;
     private File dataFile;
 
@@ -89,6 +90,7 @@ public final class EscolaPlugin extends JavaPlugin {
         dataFile = new File(getDataFolder(), "dados.yml");
         data = YamlConfiguration.loadConfiguration(dataFile);
         if (getConfig().getBoolean("interacao-automatica", true)) startIdle();
+        livroInfo = data.getString("livro-info", getConfig().getString("livro-info", ""));
         getLogger().info("Escola de Agentes pronta: " + rooms.size() + " salas"
                 + (anyKey() ? "" : " (modo demonstração, sem chave no config.yml)"));
     }
@@ -133,6 +135,7 @@ public final class EscolaPlugin extends JavaPlugin {
             case "treinar" -> { if (admin(player)) train(player, rest); }
             case "prova" -> { if (admin(player)) exam(player, rest); }
             case "obra" -> { if (admin(player)) obra(player, rest); }
+            case "livro" -> { if (admin(player)) livro(player, rest); }
             case "sessao", "sessão" -> sessaoCmd(player, rest);
             case "boletim" -> reportCard(player);
             case "formatura" -> graduation(player);
@@ -154,6 +157,7 @@ public final class EscolaPlugin extends JavaPlugin {
         p.sendMessage("§f/escola tarefa <texto> §7- barata resolve, forte só se precisar");
         p.sendMessage("§f/escola treinar <tema> §7- aluna tenta, professora reforça");
         p.sendMessage("§f/escola prova [tema] §7- professora pergunta, aluna responde, nota 0-10");
+        p.sendMessage("§f/escola livro <informação do livro> §7- obrigatória: cada IA constrói com o livro");
         p.sendMessage("§f/escola obra <predio|mundo|monumento|parar> §7- as IAs constroem juntas, camada por camada");
         p.sendMessage("§f/escola camera obra §7- câmera vendo a obra subir   §f/escola camera cinema §7- planos cinematográficos");
         p.sendMessage("§f/escola sessao <salvar|replay|mp4|youtube> §7- salva a sessão, replay e MP4 no seu computador");
@@ -565,12 +569,25 @@ public final class EscolaPlugin extends JavaPlugin {
     // ---------- construção coletiva: elas construindo o mundo ----------
     /** Sessão gravada da obra: blocos, agentes e tempos, pra salvar/replay/MP4. */
     record EventoSessao(long t, int camada, String fase, String agente,
-                        int x, int y, int z, String material) {}
+                        int x, int y, int z, String material, String fala, String livro) {}
     static final class Sessao {
         final String tipo;
         final long inicio = System.currentTimeMillis();
         final List<EventoSessao> eventos = new ArrayList<>();
         Sessao(String tipo) { this.tipo = tipo; }
+    }
+
+    private void livro(Player player, String arg) {
+        if (arg.isBlank()) {
+            player.sendMessage(Livro.temLivro(livroInfo)
+                ? "§e📚 Livro da obra: §f" + Livro.trechoDaCamada(livroInfo, 0)
+                : "§cSem livro ainda: /escola livro <informação do livro> — cada IA constrói com o livro, obrigatoriamente.");
+            return;
+        }
+        livroInfo = arg.trim();
+        data.set("livro-info", livroInfo); saveData();
+        player.sendMessage("§a📚 Livro guardado (" + Livro.trechos(livroInfo).size()
+            + " trechos). Agora /escola obra predio: cada IA constrói citando o livro.");
     }
 
     private void obra(Player player, String arg) {
@@ -582,6 +599,11 @@ public final class EscolaPlugin extends JavaPlugin {
         }
         if (!Obra.tipoValido(tipo)) {
             player.sendMessage("§c/escola obra <predio|mundo|parar>");
+            return;
+        }
+        if (!Livro.temLivro(livroInfo)) {
+            player.sendMessage("§c📚 Sem livro, sem obra: cada IA constrói com a informação "
+                + "do livro, obrigatoriamente. Primeiro: /escola livro <informação do livro>");
             return;
         }
         if (obraTask != null) obraTask.cancel();
@@ -627,14 +649,15 @@ public final class EscolaPlugin extends JavaPlugin {
                 if (b.camada() != camadaAtual[0]) {
                     camadaAtual[0] = b.camada();
                     bar.setTitle("🏗️ " + b.fase() + " · " + room.agente() + " (" + room.nome() + ")");
-                    say(room, "Minha camada: " + b.fase());
+                    say(room, Livro.fala(b.fase(), livroInfo, b.camada()));
                     Villager v = agents.get(room.nome());
                     if (v != null) {
                         v.teleport(obraOrigin.clone().add(b.x() + 2.5, Math.max(1, b.y()), b.z() + 2.5));
                         v.lookAt(obraOrigin.clone().add(b.x(), b.y(), b.z()));
                     }
                     player.sendMessage("§7🏗️ Camada " + (b.camada() + 1) + " (" + b.fase()
-                            + "): §f" + room.agente());
+                            + "): §f" + room.agente() + " §7· 📚 "
+                            + Livro.trechoDaCamada(livroInfo, b.camada()));
                 }
                 Material m;
                 try { m = Material.valueOf(b.material()); }
@@ -643,7 +666,9 @@ public final class EscolaPlugin extends JavaPlugin {
                 at.getBlock().setType(m, false);
                 if (gravar) sessao.eventos.add(new EventoSessao(
                         System.currentTimeMillis() - inicio, b.camada(), b.fase(),
-                        room.agente(), b.x(), b.y(), b.z(), b.material()));
+                        room.agente(), b.x(), b.y(), b.z(), b.material(),
+                                Livro.fala(b.fase(), livroInfo, b.camada()),
+                                Livro.trechoDaCamada(livroInfo, b.camada())));
                 if (idx[0] % 12 == 0) {
                     w.spawnParticle(Particle.HAPPY_VILLAGER, at.clone().add(0.5, 0.8, 0.5),
                             3, 0.3, 0.3, 0.3, 0.02);
@@ -759,7 +784,9 @@ public final class EscolaPlugin extends JavaPlugin {
              .append(",\"agente\":\"").append(escJson(e.agente())).append('"')
              .append(",\"x\":").append(e.x()).append(",\"y\":").append(e.y())
              .append(",\"z\":").append(e.z())
-             .append(",\"material\":\"").append(escJson(e.material())).append("\"}");
+             .append(",\"material\":\"").append(escJson(e.material()))
+             .append("\",\"fala\":\"").append(escJson(e.fala()))
+             .append("\",\"livro\":\"").append(escJson(e.livro())).append("\"}");
         }
         return b.append("]}").toString();
     }
@@ -850,7 +877,7 @@ public final class EscolaPlugin extends JavaPlugin {
 
     @Override public List<String> onTabComplete(CommandSender sender, Command cmd, String alias, String[] args) {
         if (args.length == 1)
-            return List.of("construir", "camera", "obra", "sessao", "tarefa", "treinar", "prova", "boletim", "formatura", "ajuda")
+            return List.of("construir", "camera", "obra", "livro", "sessao", "tarefa", "treinar", "prova", "boletim", "formatura", "ajuda")
                     .stream().filter(s -> s.startsWith(args[0].toLowerCase())).toList();
         if (args.length == 2 && args[0].equalsIgnoreCase("obra"))
             return List.of("predio", "mundo", "monumento", "parar");
