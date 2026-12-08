@@ -238,7 +238,7 @@ $('#adamastorExample')?.addEventListener('click',()=>{
  if(!bgMatch.players.some(pl=>pl.joined&&pl.online))joinApiPlayer(bgMatch,'gemini');
  attachBook(bgMatch,{nome:ADAMASTOR_EXAMPLE.title,texto:ADAMASTOR_EXAMPLE.text});
  voxelOn=true;const t=$('#voxelOn');if(t)t.checked=true;setBackgroundEnabled(bgMatch,true);
- bgEvent(bgMatch,{progress:15});startBg();renderVoxelSide();drawBg();});
+ bgCanvasEnsure();bgEvent(bgMatch,{progress:15});bgTimerStart();bgDraw();});
 $('#voxelBubble')?.addEventListener('click',()=>{voxelSideOpen=!voxelSideOpen;renderVoxelSide();});
 const voxelToggle=$('#voxelOn');voxelToggle.checked=voxelOn;
   voxelToggle.onchange=()=>{voxelOn=voxelToggle.checked;
@@ -248,13 +248,14 @@ const voxelToggle=$('#voxelOn');voxelToggle.checked=voxelOn;
     if(bgMatch)try{const diario=mergeDailyDiary(JSON.parse(localStorage.getItem('sala-diario')||'[]'),bgSession(bgMatch).diary);
      localStorage.setItem('sala-diario',JSON.stringify(diario));}catch{}
     renderVoxelSide();}
-   else{if(bgCanvas)bgCanvas.hidden=false;
-    if(bgMatch){bgDraw();clearInterval(bgTimer);
-     bgTimer=setInterval(()=>{if(document.hidden||!bgMatch||bgMatch.done||!voxelOn)return;bgIdle(bgMatch);bgDraw();},9000);}
-    else if(livros.length)bgStart(livros[0]);}};
+   else{ // ON sem livro: mundo/stream ligam mesmo assim
+    if(!bgMatch){bgMatch=createApiMatch();bgSaved=false;
+     if(livros.length)attachBook(bgMatch,livros[0]);}
+    bgCanvasEnsure();bgDraw();bgTimerStart();}};
   $('#books').onchange=e=>addBooks([...e.target.files]);
  try{livros=JSON.parse(localStorage.getItem('sala-livros')||'[]');
   if(livros.length){$('#nextOptions').hidden=false;bgStart(livros[0]);}}catch{}
+ if(voxelOn&&!bgMatch){bgMatch=createApiMatch();bgCanvasEnsure();bgDraw();bgTimerStart();} // ON sem livro
   $('#optTrainBooks').onclick=()=>{$('#topic').value=booksTopic();$('#moreSchool').open=true;$('#train').scrollIntoView({behavior:'smooth'});$('#train').click();};
   $('#optAskBooks').onclick=()=>{$('#task').value=t('askBooks')+': '+booksTopic();showStep(2);};
   $('#optExamBooks').onclick=()=>{$('#topic').value=booksTopic();$('#moreSchool').open=true;$('#exam').scrollIntoView({behavior:'smooth'});$('#exam').click();};

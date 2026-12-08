@@ -24,13 +24,13 @@ assert.match(m.chat[0].text,/Entrei no mundo/);
 const gemini=joinApiPlayer(m,'gemini');
 assert.equal(m.players.filter(p=>p.online).length,2);
 bgIdle(m);assert.match(m.chat[0].text,/personalidade:/,'lateral delirando');
-// obra só com livro; com livro, só as jogadoras que colaram constroem
-bgEvent(m,{progress:100});assert.equal(m.blocks.length,0,'sem livro, sem obra');
+// ON/OFF sem livros: obra livre; com livro, cita trecho
+bgEvent(m,{progress:10});assert.ok(m.blocks.length>0,'sem livro, obra livre');
 attachBook(m,{nome:'livro.txt',texto:'A escola constrói o mundo com informação do livro. Cada camada cita um trecho obrigatoriamente sempre.'});
 bgEvent(m,{progress:100});
 assert.equal(m.blocks.length,bp.length);
 assert.deepEqual([...new Set(m.blocks.map(b=>b.username))].sort(),[gemini.username,mistral.username].sort());
-assert.ok(m.blocks.every(b=>b.excerpt&&b.personality));
+assert.ok(m.blocks.every(b=>b.personality));assert.ok(m.blocks.slice(-10).every(b=>b.excerpt));
 assert.match(m.chat[0].text,/O livro diz/);
 // on/off: desligada não constrói, não fala, jogadoras saem
 const m2=createApiMatch('off');joinApiPlayer(m2,'claude');
@@ -84,3 +84,22 @@ const pp=parseTeacherParams('{"provider":"claude","temperature":0.7,"apiKey":"SE
 assert.equal(pp.params.temperature,0.7);assert.ok(pp.ignored.includes('apiKey'));
 assert.ok(idxS.includes('teacherParamsFile'));
 console.log('hash-mundo-professor.test OK');
+// ON/OFF sem livros: liga e constrói obra livre; OFF para
+const semLivro=mkApi('sem-livro');joinApi(semLivro,'groq');idle(semLivro);
+assert.ok(semLivro.blocks.length>0);
+const antes=semLivro.blocks.length;
+import {setBackgroundEnabled as setOn} from '../assets/fundo.js';
+setOn(semLivro,false);idle(semLivro);ev(semLivro,{progress:80});
+assert.equal(semLivro.blocks.length,antes);
+setOn(semLivro,true);idle(semLivro);
+assert.ok(semLivro.blocks.length>antes);
+console.log('onoff-sem-livros.test OK');
+import {createAutomaton,stepAutomaton,automatonVoxels} from '../assets/fundo.js';
+const glider=createAutomaton({pattern:'glider'});
+for(let i=0;i<4;i++)stepAutomaton(glider);
+assert.equal(glider.generation,4);assert.equal(glider.cells.size,5);
+assert.ok(glider.cells.has('5,5'),'glider anda diagonal como no Golly');
+const sopa=createAutomaton({seed:42});stepAutomaton(sopa);
+assert.ok(sopa.cells.size>0&&sopa.cells.size<=400);
+assert.equal(automatonVoxels(glider).length,5);
+console.log('golly-automato.test OK');
