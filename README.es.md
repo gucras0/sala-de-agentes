@@ -4,7 +4,7 @@
 
 **Escuela de IA en el navegador: la barata resuelve lo simple, la fuerte entrena a la débil con tu contenido. Ahorra fichas.**
 
-Licencia MIT · 37 idiomas · versión labs37 · código abierto
+Licencia MIT · 37 idiomas · versión labs38 · código abierto
 
 ## [▶ Usar ahora](https://gucras0.github.io/sala-de-agentes/)
 
@@ -63,7 +63,7 @@ Un proyecto de Rubik's Cube Human Rights. Código abierto.
 
 ## Limitaciones honestas y cómo probar
 
-Sitio ?v=labs37, 37 idiomas. Software listo para que la comunidad lo pruebe: instalar los paquetes en una máquina de verdad y probar con clave real en Android sigue siendo prueba de la comunidad — si se rompe, abre un ticket con aparato + paso donde se detuvo. Paquetes sueltos, sin repositorio APT/OBS y sin firma Windows/Apple. Android/iOS: por el navegador, sin instalar. TempleOS quedó fuera: no tiene red.
+Sitio ?v=labs38, 37 idiomas. Software listo para que la comunidad lo pruebe: instalar los paquetes en una máquina de verdad y probar con clave real en Android sigue siendo prueba de la comunidad — si se rompe, abre un ticket con aparato + paso donde se detuvo. Paquetes sueltos, sin repositorio APT/OBS y sin firma Windows/Apple. Android/iOS: por el navegador, sin instalar. TempleOS quedó fuera: no tiene red.
 
 ## Roadmap
 

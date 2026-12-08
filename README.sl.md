@@ -4,7 +4,7 @@
 
 **Šola UI v brskalniku: poceni reši preprosto, močna uri šibko na tvoji vsebini. Prihrani žetone.**
 
-Licenca MIT · 37 jezikov · različica labs37 · odprta koda
+Licenca MIT · 37 jezikov · različica labs38 · odprta koda
 
 ## [▶ Uporabi zdaj](https://gucras0.github.io/sala-de-agentes/)
 
@@ -63,7 +63,7 @@ Projekt Rubik's Cube Human Rights. Odprta koda.
 
 ## Poštene omejitve in kako testirati
 
-Stran ?v=labs37, 37 jezikov. Pripravljena programska oprema za testiranje skupnosti: namestitev paketov na resnični stroj in test z resničnim ključem na Androidu je še vedno test skupnosti — če se pokvari, odpri zahtevek z napravo + korakom, kjer se je ustavilo. Paketi so posamični, brez repozitorija APT/OBS in brez podpisa Windows/Apple. Android/iOS: v brskalniku, brez namestitve. TempleOS je ostal zunaj: nima omrežja.
+Stran ?v=labs38, 37 jezikov. Pripravljena programska oprema za testiranje skupnosti: namestitev paketov na resnični stroj in test z resničnim ključem na Androidu je še vedno test skupnosti — če se pokvari, odpri zahtevek z napravo + korakom, kjer se je ustavilo. Paketi so posamični, brez repozitorija APT/OBS in brez podpisa Windows/Apple. Android/iOS: v brskalniku, brez namestitve. TempleOS je ostal zunaj: nima omrežja.
 
 ## Roadmap
 

@@ -4,7 +4,7 @@
 
 **Trường AI trong trình duyệt: AI rẻ giải quyết việc đơn giản, AI mạnh huấn luyện AI yếu bằng nội dung của bạn. Tiết kiệm token của bạn.**
 
-Giấy phép MIT · 37 ngôn ngữ · phiên bản labs37 · mã nguồn mở
+Giấy phép MIT · 37 ngôn ngữ · phiên bản labs38 · mã nguồn mở
 
 ## [▶ Dùng ngay](https://gucras0.github.io/sala-de-agentes/)
 
@@ -63,7 +63,7 @@ Một dự án của Rubik's Cube Human Rights. Mã nguồn mở.
 
 ## Giới hạn trung thực và cách thử
 
-Trang ?v=labs37, 37 ngôn ngữ. Phần mềm sẵn sàng để cộng đồng thử: cài các gói lên máy thật và thử bằng khóa thật trên Android vẫn là thử nghiệm của cộng đồng — hỏng thì mở phiếu với thiết bị + bước bị dừng. Các gói rời, không có kho APT/OBS và không có chữ ký Windows/Apple. Android/iOS: trong trình duyệt, không cần cài. TempleOS ở lại bên ngoài: không có mạng.
+Trang ?v=labs38, 37 ngôn ngữ. Phần mềm sẵn sàng để cộng đồng thử: cài các gói lên máy thật và thử bằng khóa thật trên Android vẫn là thử nghiệm của cộng đồng — hỏng thì mở phiếu với thiết bị + bước bị dừng. Các gói rời, không có kho APT/OBS và không có chữ ký Windows/Apple. Android/iOS: trong trình duyệt, không cần cài. TempleOS ở lại bên ngoài: không có mạng.
 
 ## Roadmap
 

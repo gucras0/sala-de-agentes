@@ -4,7 +4,7 @@
 
 **Tarayıcıda yapay zekâ okulu: ucuzu basiti çözer, güçlüsü zayıfı sizin içeriğinizle eğitir. Jetonlarınızı korur.**
 
-MIT lisansı · 37 dil · sürüm labs37 · açık kaynak
+MIT lisansı · 37 dil · sürüm labs38 · açık kaynak
 
 ## [▶ Şimdi kullan](https://gucras0.github.io/sala-de-agentes/)
 
@@ -63,7 +63,7 @@ Rubik's Cube Human Rights projesi. Açık kaynak.
 
 ## Dürüst sınırlamalar ve nasıl test edilir
 
-Site ?v=labs37, 37 dil. Topluluğun test etmesi için hazır yazılım: paketleri gerçek makineye kurmak ve Android'de gerçek anahtarla test etmek hâlâ topluluk testidir — bozulursa cihaz + durduğu adımla bilet açın. Paketler tek tek, APT/OBS deposu ve Windows/Apple imzası yok. Android/iOS: tarayıcıda, kurmadan. TempleOS dışarıda kaldı: ağı yok.
+Site ?v=labs38, 37 dil. Topluluğun test etmesi için hazır yazılım: paketleri gerçek makineye kurmak ve Android'de gerçek anahtarla test etmek hâlâ topluluk testidir — bozulursa cihaz + durduğu adımla bilet açın. Paketler tek tek, APT/OBS deposu ve Windows/Apple imzası yok. Android/iOS: tarayıcıda, kurmadan. TempleOS dışarıda kaldı: ağı yok.
 
 ## Roadmap
 

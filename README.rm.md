@@ -4,7 +4,7 @@
 
 **Scola da IA en il navigatur: la favuraivla schlia il simpel, la ferma trena la flaivla cun tes cuntegn. Spargna tes tokens.**
 
-Licenza MIT · 37 linguas · versiun labs37 · code avert
+Licenza MIT · 37 linguas · versiun labs38 · code avert
 
 ## [▶ Duvrar ussa](https://gucras0.github.io/sala-de-agentes/)
 
@@ -63,7 +63,7 @@ In project da Rubik's Cube Human Rights. Code avert.
 
 ## Limits onests e co testar
 
-Site ?v=labs37, 37 linguas. Software pront per che la cuminanza testia: installar ils pachets sin ina maschina vera e testar cun clav vera sin Android è anc test da la cuminanza — sche quai rumpe, avra in ticket cun apparata + pass nua ch'igl è sa fermà. Pachets libers, senza repositori APT/OBS e senza signatura Windows/Apple. Android/iOS: en il navigatur, senza installar. TempleOS è restà ora: el n'ha betg rait.
+Site ?v=labs38, 37 linguas. Software pront per che la cuminanza testia: installar ils pachets sin ina maschina vera e testar cun clav vera sin Android è anc test da la cuminanza — sche quai rumpe, avra in ticket cun apparata + pass nua ch'igl è sa fermà. Pachets libers, senza repositori APT/OBS e senza signatura Windows/Apple. Android/iOS: en il navigatur, senza installar. TempleOS è restà ora: el n'ha betg rait.
 
 ## Roadmap
 

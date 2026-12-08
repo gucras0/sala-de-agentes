@@ -2,9 +2,11 @@
 
 - **Chave de API:** fica só na memória desta aba (`type="password"`, sem
   autocomplete). Não é salva em `localStorage`, cookie nem URL, e só vai
-  direto do seu navegador para a empresa que você escolheu — ou para o
+  direto do seu navegador para a empresa reconhecida pelo formato da chave
+  (um campo só, sem seletor; Watson abre Project ID, Cloudflare abre
+  Account ID) — ou para o
   servidor local (Ollama/LM Studio) que você colou.
-- **Tarefa e conteúdo:** vão direto do navegador para a IA escolhida.
+- **Tarefa e conteúdo:** vão direto do navegador para a IA da chave colada (sem chave, sai só um prompt pra copiar).
   Livro/tarefa marcado como restrito/só local não sai do aparelho: sem
   candidato local, a escola para antes da fila em vez de mandar para fora.
   Servidor na rede local (192.168…) também é saída do aparelho e é barrado

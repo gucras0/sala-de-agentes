@@ -18,7 +18,7 @@ Ninguém precisa usar a sala direto: o mesmo conector guiado mora dentro do [Tra
 
 **IA Labs começa desligado.** O experimental (partida de fundo, voxel, Golly) está OFF em toda abertura, mesmo colando a API. Quem quiser liga no ON/OFF; quem não quiser nem vê. Tarefa e treino funcionam igual sem ele.
 
-**Onde roda:** no navegador (Web, Android e iOS, sem instalar) ou no computador — Linux `.deb` (Synaptic/apt), openSUSE/Fedora `.rpm` (zypper), Windows `.zip` e macOS `.app`, detalhes em [`desktop/README.md`](../desktop/README.md). TempleOS ficou de fora: não tem rede. Versão atual do site: `?v=labs37`, 37 línguas (português primeiro, guarani em segundo, inglês em terceiro; hebraico, árabe e persa em RTL).
+**Onde roda:** no navegador (Web, Android e iOS, sem instalar) ou no computador — Linux `.deb` (Synaptic/apt), openSUSE/Fedora `.rpm` (zypper), Windows `.zip` e macOS `.app`, detalhes em [`desktop/README.md`](../desktop/README.md). TempleOS ficou de fora: não tem rede. Versão atual do site: `?v=labs38`, 37 línguas (português primeiro, guarani em segundo, inglês em terceiro; hebraico, árabe e persa em RTL).
 
 ## Chaves e privacidade
 Chave fica só na memória da aba: fechou, sumiu. A tarefa vai direto do seu navegador pra IA escolhida. Estatísticas (tarefas, chamadas, economia estimada) e biblioteca de tarefas ficam só no seu aparelho; dá pra apagar. Nada é enviado pra nós — não há servidor nosso, é GitHub Pages.
@@ -35,7 +35,7 @@ Gemini, Claude, ChatGPT/OpenAI, DeepSeek, Mistral, Groq, NVIDIA, OpenRouter, xAI
 - [x] Uma IA treina a outra no conteúdo da pessoa: boletim, prova, caderno, formatura, reforço positivo
 - [x] Playground pedagogia marista + construtivismo, templates de aula, fontes citadas (inclusive artigos coreanos)
 - [x] Livros guiados: adicionar, treinar, perguntar, prova; biblioteca e estatísticas só no aparelho
-- [x] Partida de fundo automática com livro obrigatório, código único por IA na sessão, reprises e MP4
+- [x] Partida de fundo no IA Labs (OFF em toda abertura, mesmo colando a API; livro opcional — sem livro o mundo abre livre e devagar), código único por IA na sessão, reprises e MP4
 - [x] Voxel leve tipo Forma ON/OFF: IA Labs OFF em toda abertura, mesmo colando a API; ligando, cada API é jogadora com personalidade única, lateral delirando
 - [x] Diárias da partida: tempo jogado por API e personalidade, somado por dia no aparelho
 - [x] Bolha flutuante 💬 streaming das IAs subjetivando; referências científicas e FOSS explicados

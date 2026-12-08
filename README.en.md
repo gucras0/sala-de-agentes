@@ -4,7 +4,7 @@
 
 **An AI school in your browser: the cheap one handles the simple stuff, the strong one trains the weak one on your content. Saves your tokens.**
 
-MIT license · 37 languages · version labs37 · open source
+MIT license · 37 languages · version labs38 · open source
 
 ## [▶ Use it now](https://gucras0.github.io/sala-de-agentes/)
 
@@ -63,7 +63,7 @@ A Rubik's Cube Human Rights project. Open source.
 
 ## Honest limitations and how to test
 
-Site ?v=labs37, 37 languages. Finished software for the community to test: installing the packages on a real machine and testing with a real key on Android is still community testing — if it breaks, open a ticket with device + the step where it stopped. Loose packages, no APT/OBS repository and no Windows/Apple signature. Android/iOS: in the browser, no install. TempleOS stayed out: it has no network.
+Site ?v=labs38, 37 languages. Finished software for the community to test: installing the packages on a real machine and testing with a real key on Android is still community testing — if it breaks, open a ticket with device + the step where it stopped. Loose packages, no APT/OBS repository and no Windows/Apple signature. Android/iOS: in the browser, no install. TempleOS stayed out: it has no network.
 
 ## Roadmap
 

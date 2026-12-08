@@ -4,7 +4,7 @@
 
 **浏览器里的 AI 学校：便宜的解决简单的，强的用你的内容训练弱的。省你的额度。**
 
-MIT 许可证 · 37 种语言 · 版本 labs37 · 开源
+MIT 许可证 · 37 种语言 · 版本 labs38 · 开源
 
 ## [▶ 立即使用](https://gucras0.github.io/sala-de-agentes/)
 
@@ -63,7 +63,7 @@ Rubik's Cube Human Rights 的项目。开源。
 
 ## 诚实的限制和如何测试
 
-站点 ?v=labs37，37 种语言。软件已做好，供社区测试：在真机上安装软件包、用真密钥在 Android 上测试，仍是社区的测试——坏了就开工单，写明设备 + 卡住的步骤。软件包是散装的，没有 APT/OBS 仓库，也没有 Windows/Apple 签名。Android/iOS：在浏览器里用，不用安装。TempleOS 留在外面：它没有网络。
+站点 ?v=labs38，37 种语言。软件已做好，供社区测试：在真机上安装软件包、用真密钥在 Android 上测试，仍是社区的测试——坏了就开工单，写明设备 + 卡住的步骤。软件包是散装的，没有 APT/OBS 仓库，也没有 Windows/Apple 签名。Android/iOS：在浏览器里用，不用安装。TempleOS 留在外面：它没有网络。
 
 ## Roadmap
 

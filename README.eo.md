@@ -4,7 +4,7 @@
 
 **Lernejo de AI en la retumilo: la malmultekosta solvas la simplan, la forta trejnas la malfortan per via enhavo. Ŝparas viajn ĵetonojn.**
 
-Licenco MIT · 37 lingvoj · versio labs37 · malferma fonto
+Licenco MIT · 37 lingvoj · versio labs38 · malferma fonto
 
 ## [▶ Uzu nun](https://gucras0.github.io/sala-de-agentes/)
 
@@ -63,7 +63,7 @@ Projekto de Rubik's Cube Human Rights. Malferma kodo.
 
 ## Honestaj limigoj kaj kiel testi
 
-Retejo ?v=labs37, 37 lingvoj. Programaro preta por ke la komunumo testu: instali la pakaĵojn en vera maŝino kaj testi per vera ŝlosilo en Android ankoraŭ estas komunuma testo — rompiĝis, malfermu bileton kun aparato + paŝo kie ĝi haltis. Pakaĵoj liberaj, sen deponejo APT/OBS kaj sen subskribo Windows/Apple. Android/iOS: en la retumilo, sen instali. TempleOS restis ekstere: ĝi ne havas reton.
+Retejo ?v=labs38, 37 lingvoj. Programaro preta por ke la komunumo testu: instali la pakaĵojn en vera maŝino kaj testi per vera ŝlosilo en Android ankoraŭ estas komunuma testo — rompiĝis, malfermu bileton kun aparato + paŝo kie ĝi haltis. Pakaĵoj liberaj, sen deponejo APT/OBS kaj sen subskribo Windows/Apple. Android/iOS: en la retumilo, sen instali. TempleOS restis ekstere: ĝi ne havas reton.
 
 ## Roadmap
 

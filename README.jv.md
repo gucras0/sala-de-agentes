@@ -4,7 +4,7 @@
 
 **Sekolah AI ing browser: sing murah ngrampungake sing prasaja, sing kuwat nglatih sing ringkih nganggo konten sampeyan. Ngirit token sampeyan.**
 
-Lisensi MIT · 37 basa · versi labs37 · sumber terbuka
+Lisensi MIT · 37 basa · versi labs38 · sumber terbuka
 
 ## [▶ Gunakake saiki](https://gucras0.github.io/sala-de-agentes/)
 
@@ -63,7 +63,7 @@ Proyek Rubik's Cube Human Rights. Kode terbuka.
 
 ## Watesan jujur lan cara nguji
 
-Situs ?v=labs37, 37 basa. Perangkat lunak siap diuji komunitas: masang paket ing mesin tenanan lan nguji kanthi kunci tenanan ing Android isih uji komunitas — rusak, bukak tiket kanthi piranti + langkah papan mandhege. Paket lepas, tanpa repositori APT/OBS lan tanpa tandha tangan Windows/Apple. Android/iOS: ing browser, tanpa masang. TempleOS tetep ing njaba: ora duwe jaringan.
+Situs ?v=labs38, 37 basa. Perangkat lunak siap diuji komunitas: masang paket ing mesin tenanan lan nguji kanthi kunci tenanan ing Android isih uji komunitas — rusak, bukak tiket kanthi piranti + langkah papan mandhege. Paket lepas, tanpa repositori APT/OBS lan tanpa tandha tangan Windows/Apple. Android/iOS: ing browser, tanpa masang. TempleOS tetep ing njaba: ora duwe jaringan.
 
 ## Roadmap
 

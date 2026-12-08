@@ -4,7 +4,7 @@
 
 **Brauzerdə süni intellekt məktəbi: ucuzu sadəni həll edir, güclüsü zəifi sizin məzmununuzda öyrədir. Tokenlərinizə qənaət edir.**
 
-MIT lisenziyası · 37 dil · labs37 versiyası · açıq kod
+MIT lisenziyası · 37 dil · labs38 versiyası · açıq kod
 
 ## [▶ İndi istifadə et](https://gucras0.github.io/sala-de-agentes/)
 
@@ -63,7 +63,7 @@ Rubik's Cube Human Rights layihəsi. Açıq kod.
 
 ## Dürüst məhdudiyyətlər və necə test etməli
 
-Sayt ?v=labs37, 37 dil. İcmanın test etməsi üçün hazır proqram: paketləri real maşına quraşdırmaq və Android-də real açarla test etmək hələ icma testidir — sınsa, cihaz + dayandığı addım ilə bilet açın. Paketlər tək-təkdir, APT/OBS repozitoriyası və Windows/Apple imzası yoxdur. Android/iOS: brauzerdə, quraşdırmadan. TempleOS kənarda qaldı: şəbəkəsi yoxdur.
+Sayt ?v=labs38, 37 dil. İcmanın test etməsi üçün hazır proqram: paketləri real maşına quraşdırmaq və Android-də real açarla test etmək hələ icma testidir — sınsa, cihaz + dayandığı addım ilə bilet açın. Paketlər tək-təkdir, APT/OBS repozitoriyası və Windows/Apple imzası yoxdur. Android/iOS: brauzerdə, quraşdırmadan. TempleOS kənarda qaldı: şəbəkəsi yoxdur.
 
 ## Roadmap
 
