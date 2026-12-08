@@ -1,6 +1,6 @@
 # Escola de Agentes no Minecraft e no Minetest 🏫⛏️
 
-Anon, direto ao ponto: é a escola das IAs dentro do jogo. Quatro salas,
+Anon, direto ao ponto: é a escola das IAs dentro do jogo. Onze salas,
 uma IA em cada uma. A barata resolve o simples, a forte pega o difícil e
 treina a fraca. Tem **câmera** pra você ver elas interagindo, **reforço
 positivo** (corações, notas musicais e som) quando acertam, **boletim,
@@ -31,15 +31,18 @@ não é mod de Forge/Fabric). Java 21.
      `[IO.File]::WriteAllBytes("escola-de-agentes-1.0.0.jar",[Convert]::FromBase64String((Get-Content -Raw escola-de-agentes-1.0.0.jar.b64)))`
 2. Jogue o `.jar` na pasta `plugins/` do servidor e reinicie.
 3. Abra `plugins/EscolaDeAgentes/config.yml` e cole as chaves que você
-   tiver (Gemini, ChatGPT, NVIDIA, Claude). Sem chave = demonstração.
+   tiver (Gemini, ChatGPT, NVIDIA, Claude, Grok/xAI, DeepSeek, Qwen,
+   Moonshot/Kimi, Zhipu/GLM). Sem chave = demonstração.
 4. Entre no jogo, fique num lugar plano e digite:
 
 ```
 /escola construir
 ```
 
-Pronto, a escola sobe onde você está: Matemática, Português, Ciências e
-a Sala da Professora, com quadro, carteiras, estante e um agente em cada.
+Pronto, a escola sobe onde você está: Matemática, Português, Ciências,
+História (DeepSeek), Artes (Qwen), Taiwan (Breeze/MediaTek), Geografia
+(Grok), Informática (Kimi), Laboratório (GLM), Academia Sinica (TAIDE)
+e a Sala da Professora, com quadro, carteiras, estante e um agente em cada.
 
 ## Minetest / Luanti — 2 minutos
 
@@ -61,6 +64,12 @@ escola_chave_gemini = ...
 escola_chave_chatgpt = ...
 escola_chave_nvidia = ...
 escola_chave_claude = ...
+escola_chave_grok = ...
+escola_chave_deepseek = ...
+escola_chave_qwen = ...
+escola_chave_kimi = ...
+escola_chave_glm = ...
+# Breeze/TAIDE: servidor próprio local, chave pode ficar de fora
 ```
 
 5. No jogo: `/escola construir`. Mesmos comandos do Minecraft.
@@ -71,7 +80,7 @@ escola_chave_claude = ...
 
 | Comando | O que faz |
 |---|---|
-| `/escola construir` | levanta as 4 salas onde você está |
+| `/escola construir` | levanta as 11 salas onde você está |
 | `/escola camera tour` | a câmera passeia pelas salas vendo elas interagindo |
 | `/escola camera <sala>` | câmera fixa numa sala |
 | `/escola camera sair` | volta pro seu corpo |
@@ -91,6 +100,18 @@ Exemplo rápido pra testar sem chave:
 /escola prova
 /escola boletim
 ```
+
+## Todas as IAs (inclusive China e Taiwan)
+
+Gemini, ChatGPT, NVIDIA, Claude, **Grok (xAI)**, **DeepSeek**,
+**Qwen (Alibaba)**, **Moonshot/Kimi**, **Zhipu/GLM** — cada uma na sua
+sala, chave do servidor no config. **Taiwan:** **Breeze (MediaTek)** e
+**TAIDE (Academia Sinica participa)** são pesos abertos, sem API pública
+comercial: rode no seu servidor com vLLM/Ollama/LM Studio (compatível com
+OpenAI) e aponte o `endpoint` no config — padrão
+`http://localhost:11434/v1/chat/completions` (Ollama), modelo = nome que
+o seu servidor serve. Sem servidor local, essas duas salas ficam em
+demonstração e o resto funciona igual.
 
 ## Como a escola pensa
 

@@ -21,13 +21,49 @@ salas:
     provedor: nvidia
     modelo: "meta/llama-3.3-70b-instruct"
     nivel: media
+  - nome: "História"
+    agente: "Aluna DeepSeek"
+    provedor: deepseek
+    modelo: "deepseek-chat"
+    nivel: barata
+  - nome: "Artes"
+    agente: "Aluna Qwen"
+    provedor: qwen
+    modelo: "qwen-plus"
+    nivel: barata
+  - nome: "Taiwan"
+    agente: "Aluna Breeze"
+    provedor: breeze
+    modelo: "MediaTek-Research/Breeze-7B-Instruct-v1_0"
+    nivel: barata
+  - nome: "Geografia"
+    agente: "Monitora Grok"
+    provedor: grok
+    modelo: "grok-4-fast"
+    nivel: media
+  - nome: "Informática"
+    agente: "Monitora Kimi"
+    provedor: kimi
+    modelo: "kimi-k2-0905-preview"
+    nivel: media
+  - nome: "Laboratório"
+    agente: "Monitora GLM"
+    provedor: glm
+    modelo: "glm-4.6"
+    nivel: media
+  - nome: "Academia Sinica"
+    agente: "Pesquisadora TAIDE"
+    provedor: sinica
+    modelo: "gemma-3-taide-12b-chat"
+    nivel: media
   - nome: "Sala da Professora"
     agente: "Professora"
     provedor: claude
     modelo: "claude-sonnet-4-5"
     nivel: forte
 
-# tipo: openai (compatível: OpenAI, NVIDIA, DeepSeek, Mistral, Groq, OpenRouter, xAI)
+# tipo: openai (compatível: OpenAI, NVIDIA, xAI/Grok, DeepSeek, Qwen,
+#       Moonshot/Kimi, Zhipu/GLM, Breeze/MediaTek, TAIDE/Academia Sinica)
 #       anthropic (Claude) | gemini (Google)
 provedores:
   gemini:
@@ -46,6 +82,40 @@ provedores:
     tipo: anthropic
     endpoint: "https://api.anthropic.com/v1/messages"
     chave: ""
+
+  grok:
+    tipo: openai
+    endpoint: "https://api.x.ai/v1/chat/completions"
+    chave: ""
+  deepseek:
+    tipo: openai
+    endpoint: "https://api.deepseek.com/chat/completions"
+    chave: ""
+  qwen:
+    tipo: openai
+    endpoint: "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions"
+    chave: ""
+  kimi:
+    tipo: openai
+    endpoint: "https://api.moonshot.ai/v1/chat/completions"
+    chave: ""
+  glm:
+    tipo: openai
+    endpoint: "https://open.bigmodel.cn/api/paas/v4/chat/completions"
+    chave: ""
+  # Taiwan: Breeze (MediaTek) e TAIDE (Academia Sinica participa) são
+  # pesos abertos, sem API pública comercial. Rode no seu servidor
+  # (vLLM/Ollama/LM Studio, compatível com OpenAI) e aponte o endpoint;
+  # o modelo é o nome que o seu servidor serve. Chave pode ficar vazia
+  # se o servidor local não pedir.
+  breeze:
+    tipo: openai
+    endpoint: "http://localhost:11434/v1/chat/completions"
+    chave: "local"  # servidor próprio sem chave: "local" só marca que existe
+  sinica:
+    tipo: openai
+    endpoint: "http://localhost:11434/v1/chat/completions"
+    chave: "local"
 
 # Pedagogia: presença, simplicidade, espírito de família (marista) +
 # aprender fazendo, erro como material (construtivismo). Inspiração declarada,

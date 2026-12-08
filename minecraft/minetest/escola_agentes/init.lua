@@ -14,6 +14,13 @@ local SALAS = {
   {nome="Matematica", agente="Aluna", provedor="gemini", modelo="gemini-2.5-flash-lite", nivel="barata"},
   {nome="Portugues", agente="Aluna de Linguas", provedor="chatgpt", modelo="gpt-4.1-nano", nivel="barata"},
   {nome="Ciencias", agente="Monitora", provedor="nvidia", modelo="meta/llama-3.3-70b-instruct", nivel="media"},
+  {nome="Historia", agente="Aluna DeepSeek", provedor="deepseek", modelo="deepseek-chat", nivel="barata"},
+  {nome="Artes", agente="Aluna Qwen", provedor="qwen", modelo="qwen-plus", nivel="barata"},
+  {nome="Taiwan", agente="Aluna Breeze", provedor="breeze", modelo="MediaTek-Research/Breeze-7B-Instruct-v1_0", nivel="barata"},
+  {nome="Geografia", agente="Monitora Grok", provedor="grok", modelo="grok-4-fast", nivel="media"},
+  {nome="Informatica", agente="Monitora Kimi", provedor="kimi", modelo="kimi-k2-0905-preview", nivel="media"},
+  {nome="Laboratorio", agente="Monitora GLM", provedor="glm", modelo="glm-4.6", nivel="media"},
+  {nome="Academia Sinica", agente="Pesquisadora TAIDE", provedor="sinica", modelo="gemma-3-taide-12b-chat", nivel="media"},
   {nome="Professora", agente="Professora", provedor="claude", modelo="claude-sonnet-4-5", nivel="forte"},
 }
 local ENDPOINTS = {
@@ -21,6 +28,16 @@ local ENDPOINTS = {
   nvidia = "https://integrate.api.nvidia.com/v1/chat/completions",
   claude = "https://api.anthropic.com/v1/messages",
   gemini = "https://generativelanguage.googleapis.com/v1beta/models",
+  grok = "https://api.x.ai/v1/chat/completions",
+  deepseek = "https://api.deepseek.com/chat/completions",
+  qwen = "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions",
+  kimi = "https://api.moonshot.ai/v1/chat/completions",
+  glm = "https://open.bigmodel.cn/api/paas/v4/chat/completions",
+  -- Taiwan: Breeze (MediaTek) e TAIDE (Academia Sinica) sao pesos abertos,
+  -- sem API publica comercial: servidor proprio (vLLM/Ollama) compativel
+  -- com OpenAI. Troque pelo endereco do seu servidor se nao for local.
+  breeze = "http://localhost:11434/v1/chat/completions",
+  sinica = "http://localhost:11434/v1/chat/completions",
 }
 local agentes, centros, cameras, volta = {}, {}, {}, {}
 local FRASES = {
@@ -149,7 +166,8 @@ end
 -- IA (chave do servidor) ou demonstração dita
 local function perguntar(sala, prompt, cb)
   local k = chave(sala.provedor)
-  if k == "" or not http then
+  local local_sem_chave = sala.provedor == "breeze" or sala.provedor == "sinica"
+  if (k == "" and not local_sem_chave) or not http then
     cb("[demonstração, sem chave] " .. sala.agente .. " responderia: " .. prompt:sub(1, 120))
     return
   end
