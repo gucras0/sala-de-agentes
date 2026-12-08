@@ -23,19 +23,19 @@ details summary{min-height:48px;display:flex;align-items:center;cursor:pointer;f
 
 .voxel-toggle{display:flex;align-items:center;gap:10px;min-height:52px;border:2px solid #17243d;border-radius:14px;padding:12px;margin:6px 0;cursor:pointer;font-weight:700;background:#fff}
 .voxel-toggle input{width:26px;height:26px;accent-color:#5da24a;margin:0}
-#voxelSide{position:fixed;top:12px;right:12px;width:min(320px,86vw);max-height:calc(100vh - 24px);overflow:auto;background:rgba(14,14,16,.9);color:#efeff1;border:2px solid #9146ff;border-radius:16px;padding:12px;z-index:5;font-size:.92rem}
+#voxelSide{position:fixed;top:12px;inset-inline-end:12px;width:min(320px,86vw);max-height:calc(100vh - 24px);overflow:auto;background:rgba(14,14,16,.9);color:#efeff1;border:2px solid #9146ff;border-radius:16px;padding:12px;z-index:5;font-size:.92rem}
 #voxelSide h2{margin:0 0 8px;font-size:1rem;color:#bf94ff}
 #voxelSide ul{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:5px}
 #voxelSide .who{font-weight:800}
 @media(max-width:820px){#voxelSide{top:auto;bottom:12px;max-height:38vh}}
 
 /* Bolha flutuante: streaming das IAs subjetivando/delirando */
-#voxelBubble{position:fixed;right:12px;bottom:92px;z-index:71;width:56px;height:56px;
+#voxelBubble{position:fixed;inset-inline-end:12px;bottom:92px;z-index:71;width:56px;height:56px;
  border-radius:50%;border:2px solid #111;background:#f4c542;font-size:24px;cursor:pointer;
  box-shadow:0 4px 14px #0008}
 #voxelBubbleCount{font-size:12px;font-weight:700;vertical-align:top}
 
-.ia-labs{position:fixed;top:8px;right:8px;z-index:50;display:flex;flex-direction:column;gap:2px;background:rgba(10,16,32,.95);color:#fff;border:2px solid #f4c542;border-radius:12px;padding:6px 10px;font-size:13px;font-weight:700}.ia-labs a{color:#f4c542;text-decoration:none}.ia-labs label{display:flex;gap:6px;align-items:center;cursor:pointer}.ia-labs input{width:20px;height:20px;accent-color:#5da24a}
+.ia-labs{position:fixed;top:8px;inset-inline-end:8px;z-index:50;display:flex;flex-direction:column;gap:2px;background:rgba(10,16,32,.95);color:#fff;border:2px solid #f4c542;border-radius:12px;padding:6px 10px;font-size:13px;font-weight:700}.ia-labs a{color:#f4c542;text-decoration:none}.ia-labs label{display:flex;gap:6px;align-items:center;cursor:pointer}.ia-labs input{width:20px;height:20px;accent-color:#5da24a}
 
 /* Android enxuto: progresso no topo, details recolhidos */
 #guideBar{position:sticky;top:0;z-index:6;height:10px}

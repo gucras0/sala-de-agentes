@@ -3,7 +3,7 @@
 const VERSION=new URL(location.href).searchParams.get('v')||'dev';
 const V=`sala-agentes-${VERSION}`;
 const LANGUAGES=['af', 'ar', 'az', 'da', 'de', 'en', 'eo', 'es', 'fa', 'fr', 'ga', 'gn', 'he', 'hi', 'id', 'it', 'ja', 'jv', 'ko', 'ms', 'nl', 'pl', 'pt', 'rm', 'ru', 'sl', 'sux', 'sv', 'th', 'tr', 'tup', 'uk', 'vi', 'xh', 'zh', 'zh-TW', 'zu'];
-const CORE=['./','index.html','manifest.webmanifest',`assets/app.css?v=${VERSION}`,`assets/app.js?v=${VERSION}`,`assets/fundo.js?v=${VERSION}`,`assets/voxel.js?v=${VERSION}`,`assets/escola.js?v=${VERSION}`,`assets/musica.js?v=${VERSION}`,
+const CORE=['./','index.html','manifest.webmanifest',`assets/app.css?v=${VERSION}`,`assets/app.js?v=${VERSION}`,`assets/fundo.js?v=${VERSION}`,`assets/voxel.js?v=${VERSION}`,`assets/escola.js?v=${VERSION}`,`assets/musica.js?v=${VERSION}`,`assets/qualidade.js?v=${VERSION}`,
   // Dicionários das 37 línguas na instalação: offline na língua da
   // pessoa sem precisar ter aberto nela antes com rede.
   ...LANGUAGES.map(code=>`assets/i18n/${code}.json?v=${VERSION}`)];

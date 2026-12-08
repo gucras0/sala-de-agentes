@@ -154,3 +154,7 @@ O IA Labs / mundo voxel / Golly agora começa desligado nos dois sites: a págin
 - Boletim por sala, prova com nota da professora, caderno em Markdown pra baixar e formatura com certificado (nota ≥7 + aula na memória).
 - Exemplo Colégio Marista Arquidiocesano: matérias como salas com nível próprio, toque preenche treinamento/prova.
 - Música da Rubik's Cube Human Rights rolando (um player só), estatísticas e biblioteca só no aparelho, PWA offline.
+
+## labs20 — qualidade avançada
+
+Golden do plano de diagramação, teste de caos com retomada sem repetir parte pronta, cota de disco antes de guardar offline (persist+estimate), auditoria i18n das 37 línguas e CSS lógico RTL (ar/fa/he), version skew barrado em teste, axe-lite estático, higiene de memória com cleanup no erro e botão Reparar cache do app (só CacheStorage, memória/glossário intactos). CI no GitHub Actions roda a suíte inteira a cada push. Experimental continua OFF; tradução primeiro.
