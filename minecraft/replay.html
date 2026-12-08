@@ -21,18 +21,29 @@ a{color:#f4c542}
 </style></head><body><main>
 <h1>🏫 Replay da obra coletiva</h1>
 <p>Anon, direto ao ponto: no jogo, <b>/escola obra predio</b> (ou <b>mundo</b>),
-depois <b>/escola sessao salvar</b>. Baixe o <b>escola-sessao.json</b> do servidor
+depois <b>/escola sessao salvar</b>. Timelapse em <b>ritmo humano</b> (45s, dá pra ver cada camada; 15s rápido ou 90s bem humano). Tem também <b>/escola obra monumento</b>: biblioteca monumental feita de livros, com cúpula e obelisco. Baixe o <b>escola-sessao.json</b> do servidor
 pro seu computador, carregue aqui, aperte <b>Gravar MP4</b> e baixe o vídeo.
 Sem arquivo, o botão de exemplo mostra um prédio subindo.</p>
 <div class="row">
 <label class="file">Carregar escola-sessao.json
 <input type="file" id="arquivo" accept=".json,application/json"></label>
-<button id="exemplo" class="secondary">Exemplo sem arquivo</button>
+<button id="exemplo" class="secondary">Exemplo: prédio</button>
+<button id="exemploMonumento" class="secondary">Exemplo: monumento de livros</button>
 <button id="play">▶ Replay</button>
 <button id="gravar">⏺ Gravar MP4</button>
 </div>
 <canvas id="tela" width="1280" height="720"></canvas>
 <div class="row"><input type="range" id="tempo" min="0" max="1000" value="0">
+<label>Câmera <select id="camera" aria-label="Posição de câmera">
+<option value="cinema" selected>🎬 Cinematográfica (cortes)</option>
+<option value="orbita">Órbita</option>
+<option value="grua">Grua subindo</option>
+<option value="close">Close na camada</option>
+<option value="topo">Vista de cima</option></select></label>
+<label>Timelapse <select id="duracao" aria-label="Duração do timelapse">
+<option value="15000">15s rápido</option>
+<option value="45000" selected>45s ritmo humano</option>
+<option value="90000">90s bem humano</option></select></label>
 <select id="velocidade" aria-label="Velocidade">
 <option value="0.5">0,5×</option><option value="1" selected>1×</option>
 <option value="2">2×</option><option value="4">4×</option></select></div>
@@ -60,9 +71,9 @@ BRICKS:"#96543f",SANDSTONE:"#d9c9a3",GLASS:"#bfe3ea",OAK_PLANKS:"#b08a4f",
 OAK_LOG:"#6b4a2b",OAK_LEAVES:"#3e7d32",GLOWSTONE:"#f4c542",DARK_OAK_SLAB:"#4a3421",
 DARK_OAK_FENCE:"#4a3421",OAK_FENCE:"#8a6a3f",GRAVEL:"#8d857c",GRASS_BLOCK:"#5da24a",
 POPPY:"#d23b3b",DANDELION:"#f2d13c",WATER:"#3b6fd2",SAND:"#e3d7a8",
-DARK_OAK_PLANKS:"#4a3421"};
+DARK_OAK_PLANKS:"#4a3421",BOOKSHELF:"#7a4a2b",LECTERN:"#8a6a3f",ENCHANTING_TABLE:"#3b2b5a",GOLD_BLOCK:"#f2c93c"};
 let sessao=null,progresso=0,tocando=false,ultimo=0,gravador=null,pedaços=[];
-const DURACAO=30000; // replay inteiro em ~30s, qualquer tamanho de obra
+let DURACAO=45000; // timelapse em ritmo humano: dá pra ver cada camada subir
 
 function exemplo(){
   const blocos=[];let camada=0;
@@ -82,6 +93,30 @@ function exemplo(){
   for(let x=-1;x<=13;x++)for(let z=-1;z<=11;z++)add("telhado",x,13,z,"DARK_OAK_SLAB",agentes[camada%agentes.length]);
   return {versao:1,tipo:"predio",escola:"Escola de Agentes (exemplo)",blocos};
 }
+function exemploMonumento(){
+  const blocos=[];let camada=0;
+  const agentes=["Aluna","Aluna de Línguas","Monitora","Aluna DeepSeek","Aluna Qwen",
+   "Aluna Breeze","Monitora Grok","Monitora Kimi","Monitora GLM","Pesquisadora TAIDE","Professora"];
+  const add=(fase,x,y,z,material)=>blocos.push({t:blocos.length*20,camada,fase,x,y,z,material,
+    agente:agentes[camada%agentes.length]});
+  for(let degrau=0;degrau<3;degrau++){const r=9-degrau;
+    for(let x=-r;x<=r;x++)for(let z=-r;z<=r;z++)
+      if(Math.max(Math.abs(x),Math.abs(z))===r||degrau===2)
+        add("escadaria",x+9,degrau,z+9,degrau===2?"QUARTZ_BLOCK":"STONE_BRICKS");
+    camada++;}
+  for(let y=0;y<7;y++){for(let x=2;x<=16;x++)for(let z=2;z<=16;z++){
+    if(!(x===2||z===2||x===16||z===16))continue;
+    if(z===16&&x>=8&&x<=10&&y<4)continue;
+    const janela=y>=4&&y<=5;
+    add("biblioteca",x,3+y,z,janela?"GLASS":"BOOKSHELF");}camada++;}
+  for(let i=0;i<5;i++){const r=8-i;
+    for(let x=9-r;x<=9+r;x++)for(let z=9-r;z<=9+r;z++)
+      if(Math.max(Math.abs(x-9),Math.abs(z-9))===r||i===4)
+        add("cúpula",x,10+i,z,i%2?"GOLD_BLOCK":"QUARTZ_BLOCK");
+    camada++;}
+  for(let y=0;y<6;y++)add("obelisco",9,15+y,9,y===5?"GLOWSTONE":"QUARTZ_BLOCK");
+  return {versao:1,tipo:"monumento",escola:"Escola de Agentes (exemplo)",blocos};
+}
 function limites(){
   let minX=1e9,maxX=-1e9,minZ=1e9,maxZ=-1e9,maxY=0;
   for(const b of sessao.blocos){minX=Math.min(minX,b.x);maxX=Math.max(maxX,b.x);
@@ -94,6 +129,31 @@ function sombrear(hex,f){
   const r=Math.min(255,((n>>16)&255)*f),g=Math.min(255,((n>>8)&255)*f),b=Math.min(255,(n&255)*f);
   return `rgb(${r|0},${g|0},${b|0})`;
 }
+// Posições de câmera do timelapse. Cinematográfica = diretor automático:
+// dolly de entrada, órbita, grua subindo e reveal final, com cortes suaves.
+function suave(t){return t*t*(3-2*t);}
+function cameraParams(p,atual,L){
+  const modo=document.getElementById("camera").value;
+  const base={ang:p*Math.PI*2*0.75+0.7,zoom:1,tilt:0.42,cy:0.78,cx:L.cx,cz:L.cz};
+  if(modo==="orbita")return base;
+  if(modo==="grua")return {...base,ang:0.7+p*1.2,zoom:1.15-p*0.35,
+    tilt:0.25+p*0.55,cy:0.86-p*0.18};
+  if(modo==="topo")return {...base,zoom:0.82,tilt:0.95,cy:0.62};
+  if(modo==="close"&&atual)return {...base,zoom:1.7,tilt:0.38,cy:0.72,
+    cx:L.cx+(atual.x-L.cx)*0.55,cz:L.cz+(atual.z-L.cz)*0.55};
+  // cinema: keyframes [progresso, ang, zoom, tilt, cy]
+  const kf=[[0,0.4,1.35,0.22,0.88],[0.25,1.6,1.05,0.42,0.78],
+    [0.55,3.4,0.95,0.5,0.74],[0.8,4.9,1.1,0.68,0.66],[1,5.6,0.85,0.45,0.76]];
+  for(let i=1;i<kf.length;i++){
+    if(p<=kf[i][0]){
+      const [p0,a0,z0,t0,c0]=kf[i-1],[p1,a1,z1,t1,c1]=kf[i];
+      const f=suave((p-p0)/(p1-p0));
+      return {ang:a0+(a1-a0)*f,zoom:z0+(z1-z0)*f,tilt:t0+(t1-t0)*f,
+        cy:c0+(c1-c0)*f,cx:L.cx,cz:L.cz};
+    }
+  }
+  return base;
+}
 function desenhar(){
   const W=tela.width,H=tela.height;
   ctx.fillStyle="#87b5d9";ctx.fillRect(0,0,W,H);
@@ -102,14 +162,14 @@ function desenhar(){
     ctx.fillText("Carregue a sessão ou aperte Exemplo",60,H/2);return;}
   const L=limites(),total=sessao.blocos.length;
   const visiveis=Math.floor(progresso*total);
-  // câmera girando em volta da obra (replay câmera)
-  const ang=progresso*Math.PI*2*0.75+0.7;
-  const escala=Math.min(W,H)*0.92/(L.raio*1.55);
-  const cos=Math.cos(ang),sen=Math.sin(ang);
+  const atual0=sessao.blocos[Math.max(0,visiveis-1)];
+  const cam=cameraParams(progresso,atual0,L);
+  const escala=Math.min(W,H)*0.92/(L.raio*1.55)*cam.zoom;
+  const cos=Math.cos(cam.ang),sen=Math.sin(cam.ang);
   const proj=(x,y,z)=>{
-    const dx=x-L.cx,dz=z-L.cz;
+    const dx=x-cam.cx,dz=z-cam.cz;
     const rx=dx*cos-dz*sen,rz=dx*sen+dz*cos;
-    return [W/2+rx*escala,H*0.78-(y*0.92+rz*0.42)*escala,rz];
+    return [W/2+rx*escala,H*cam.cy-(y*0.92+rz*cam.tilt)*escala,rz];
   };
   const lista=sessao.blocos.slice(0,visiveis).map(b=>({b,p:proj(b.x,b.y,b.z)}));
   lista.sort((a,b)=>a.p[2]-b.p[2]||a.b.y-b.b.y);
@@ -133,6 +193,8 @@ function desenhar(){
   ctx.fillText("🏫 Escola de Agentes — obra coletiva",44,66);
   ctx.fillStyle="#fff";ctx.font="26px system-ui";
   ctx.fillText(atual?`${atual.fase} · ${atual.agente||""} · ${visiveis}/${total} blocos`:"",44,102);
+  if(document.getElementById("camera").value==="cinema"){
+    ctx.fillStyle="#000";ctx.fillRect(0,0,W,H*0.07);ctx.fillRect(0,H*0.93,W,H*0.07);}
   document.getElementById("legenda").textContent=atual
     ?`Camada ${atual.camada+1} (${atual.fase}): ${atual.agente||""} colocando blocos.`
     :"";
@@ -157,10 +219,15 @@ function tocar(){if(!sessao)return;
 document.getElementById("play").onclick=()=>{
   if(tocando){tocando=false;document.getElementById("play").textContent="▶ Replay";}
   else tocar();};
+document.getElementById("camera").onchange=()=>desenhar();
+document.getElementById("duracao").onchange=e=>{DURACAO=parseInt(e.target.value);};
 document.getElementById("tempo").oninput=e=>{progresso=e.target.value/1000;desenhar();};
 document.getElementById("exemplo").onclick=()=>{
   sessao=exemplo();progresso=0;atualizarYoutube();desenhar();
   document.getElementById("status").textContent="Exemplo carregado (demonstração, dito como demonstração).";};
+document.getElementById("exemploMonumento").onclick=()=>{
+  sessao=exemploMonumento();progresso=0;atualizarYoutube();desenhar();
+  document.getElementById("status").textContent="Exemplo do monumento de livros (demonstração).";};
 document.getElementById("arquivo").onchange=async e=>{
   const f=e.target.files[0];if(!f)return;
   try{const dados=JSON.parse(await f.text());
@@ -197,7 +264,7 @@ document.getElementById("gravar").onclick=()=>{
   document.getElementById("status").textContent="Gravando o replay com a câmera girando…";
 };
 function textosYoutube(){
-  const tipo=sessao&&sessao.tipo==="mundo"?"o mundo":"um prédio";
+  const tipo=sessao&&sessao.tipo==="mundo"?"o mundo":sessao&&sessao.tipo==="monumento"?"um monumento de livros":"um prédio";
   const blocos=sessao?sessao.blocos.length:0;
   return {
    titulo:`As IAs construindo ${tipo} juntas 🏫 Escola de Agentes (Minecraft/Minetest)`,

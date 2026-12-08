@@ -153,8 +153,8 @@ public final class EscolaPlugin extends JavaPlugin {
         p.sendMessage("§f/escola tarefa <texto> §7- barata resolve, forte só se precisar");
         p.sendMessage("§f/escola treinar <tema> §7- aluna tenta, professora reforça");
         p.sendMessage("§f/escola prova [tema] §7- professora pergunta, aluna responde, nota 0-10");
-        p.sendMessage("§f/escola obra <predio|mundo|parar> §7- as IAs constroem juntas, camada por camada");
-        p.sendMessage("§f/escola camera obra §7- câmera vendo a obra subir");
+        p.sendMessage("§f/escola obra <predio|mundo|monumento|parar> §7- as IAs constroem juntas, camada por camada");
+        p.sendMessage("§f/escola camera obra §7- câmera vendo a obra subir   §f/escola camera cinema §7- planos cinematográficos");
         p.sendMessage("§f/escola sessao <salvar|replay|mp4|youtube> §7- salva a sessão, replay e MP4 no seu computador");
         p.sendMessage("§f/escola boletim §7- notas por sala   §f/escola formatura §7- diploma + fogos");
         if (!anyKey()) p.sendMessage("§7Modo demonstração: sem chave no config.yml, respostas simuladas.");
@@ -274,6 +274,7 @@ public final class EscolaPlugin extends JavaPlugin {
 
     // ---------- câmera ----------
     private void camera(Player player, String arg) {
+        if (arg.equalsIgnoreCase("cinema")) { cameraCinema(player); return; }
         if (arg.equalsIgnoreCase("obra")) {
             if (obraCamera == null) { player.sendMessage("§cSem obra ainda: /escola obra predio"); return; }
             if (!cameraReturn.containsKey(player.getUniqueId())) {
@@ -315,6 +316,43 @@ public final class EscolaPlugin extends JavaPlugin {
         if (room == null) { player.sendMessage("§cSala não achei. Salas: " + String.join(", ", roomCenters.keySet())); return; }
         player.teleport(cameraPoints.get(room.nome()));
         player.sendMessage("§e🎥 Câmera na sala " + room.nome() + ". /escola camera sair pra voltar.");
+    }
+
+
+    /** Câmera cinematográfica: dolly, órbita, grua e reveal em volta da obra. */
+    private void cameraCinema(Player player) {
+        if (obraOrigin == null) { player.sendMessage("§cSem obra ainda: /escola obra predio"); return; }
+        if (!cameraReturn.containsKey(player.getUniqueId())) {
+            cameraReturn.put(player.getUniqueId(), player.getLocation().clone());
+            cameraMode.put(player.getUniqueId(), player.getGameMode());
+        }
+        player.setGameMode(GameMode.SPECTATOR);
+        Location centro = obraOrigin.clone().add(8, 5, 8);
+        // {ângulo graus, raio, altura, nome do plano}
+        Object[][] planos = {
+            {20.0, 26.0, 3.0, "dolly de entrada"},
+            {110.0, 22.0, 8.0, "órbita"},
+            {200.0, 24.0, 18.0, "grua subindo"},
+            {300.0, 30.0, 12.0, "reveal final"},
+            {340.0, 18.0, 26.0, "vista de cima"},
+        };
+        int[] idx = {0};
+        if (tourTask != null) tourTask.cancel();
+        tourTask = Bukkit.getScheduler().runTaskTimer(this, () -> {
+            if (!player.isOnline() || idx[0] >= planos.length) {
+                if (tourTask != null) tourTask.cancel();
+                if (player.isOnline())
+                    player.sendMessage("§e🎬 Fim do plano. /escola camera sair pra voltar.");
+                return;
+            }
+            Object[] plano = planos[idx[0]++];
+            double ang = Math.toRadians((Double) plano[0]);
+            double raio = (Double) plano[1], altura = (Double) plano[2];
+            Location cam = centro.clone().add(Math.cos(ang) * raio, altura, Math.sin(ang) * raio);
+            cam.setDirection(centro.clone().subtract(cam).toVector());
+            player.teleport(cam);
+            player.sendMessage("§e🎬 " + plano[3]);
+        }, 0L, 100L);
     }
 
     private void exitCamera(Player player) {
@@ -531,7 +569,7 @@ public final class EscolaPlugin extends JavaPlugin {
         Location base = player.getLocation().getBlock().getLocation()
                 .add(dir.normalize().multiply(8));
         obraOrigin = base.clone();
-        int largura = tipo.equals("mundo") ? 34 : 15;
+        int largura = tipo.equals("mundo") ? 34 : tipo.equals("monumento") ? 19 : 15;
         obraCamera = base.clone().add(largura / 2.0, 16, -14);
         obraCamera.setDirection(base.clone().add(largura / 2.0, 4, 8)
                 .subtract(obraCamera).toVector());
@@ -541,7 +579,7 @@ public final class EscolaPlugin extends JavaPlugin {
                 + camadas + " camadas, uma IA por camada em rodízio. "
                 + "Cuidado: a obra sobrescreve a área. /escola camera obra pra ver subindo.");
         hologram(base.clone().add(largura / 2.0, 18, 6),
-                "§e🏗️ " + (tipo.equals("mundo") ? "Elas construindo o mundo" : "Prédio da escola"));
+                "§e🏗️ " + (tipo.equals("mundo") ? "Elas construindo o mundo" : tipo.equals("monumento") ? "Monumento de livros" : "Prédio da escola"));
         animarObra(player, planta, sessaoAtual, true);
     }
 
@@ -704,7 +742,8 @@ public final class EscolaPlugin extends JavaPlugin {
     }
 
     static String youtubeTexto(Sessao s) {
-        String titulo = "As IAs construindo " + (s.tipo.equals("mundo") ? "o mundo" : "um prédio")
+        String titulo = "As IAs construindo " + (s.tipo.equals("mundo") ? "o mundo"
+                : s.tipo.equals("monumento") ? "um monumento de livros" : "um prédio")
                 + " juntas 🏫 Escola de Agentes (Minecraft/Minetest)";
         return "TÍTULO\n" + titulo + "\n\nDESCRIÇÃO\n"
                 + "Onze IAs, uma escola, uma obra coletiva: cada agente constrói uma camada, "
@@ -791,11 +830,11 @@ public final class EscolaPlugin extends JavaPlugin {
             return List.of("construir", "camera", "obra", "sessao", "tarefa", "treinar", "prova", "boletim", "formatura", "ajuda")
                     .stream().filter(s -> s.startsWith(args[0].toLowerCase())).toList();
         if (args.length == 2 && args[0].equalsIgnoreCase("obra"))
-            return List.of("predio", "mundo", "parar");
+            return List.of("predio", "mundo", "monumento", "parar");
         if (args.length == 2 && args[0].equalsIgnoreCase("sessao"))
             return List.of("salvar", "replay", "mp4", "youtube");
         if (args.length == 2 && args[0].equalsIgnoreCase("camera")) {
-            List<String> out = new ArrayList<>(List.of("tour", "sair", "obra"));
+            List<String> out = new ArrayList<>(List.of("tour", "sair", "obra", "cinema"));
             out.addAll(roomCenters.keySet());
             return out;
         }

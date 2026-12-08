@@ -56,6 +56,11 @@ class EscolaTest {
             assertTrue(fases.contains(f), f);
         assertTrue(Obra.tipoValido("predio") && Obra.tipoValido("mundo"));
         assertFalse(Obra.tipoValido("castelo"));
+        var monumento = Obra.planta("monumento");
+        assertTrue(monumento.size() <= Obra.MAX_BLOCOS);
+        assertTrue(monumento.stream().anyMatch(b -> b.material().equals("BOOKSHELF")));
+        assertTrue(monumento.stream().map(Obra.Bloco::fase).distinct().toList()
+                .containsAll(java.util.List.of("escadaria", "biblioteca", "cúpula", "obelisco")));
     }
     @Test void sessaoJsonEYoutube() {
         var s = new EscolaPlugin.Sessao("mundo");

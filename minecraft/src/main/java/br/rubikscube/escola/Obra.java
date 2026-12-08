@@ -29,13 +29,15 @@ public final class Obra {
     }
 
     public static boolean tipoValido(String tipo) {
-        return "predio".equals(tipo) || "mundo".equals(tipo);
+        return "predio".equals(tipo) || "mundo".equals(tipo) || "monumento".equals(tipo);
     }
 
     /** Planta completa, ordenada por camada (a ordem em que a obra sobe). */
     public static List<Bloco> planta(String tipo) {
         Planta p = new Planta();
-        if ("mundo".equals(tipo)) mundo(p); else predio(p, 0, 0);
+        if ("mundo".equals(tipo)) mundo(p);
+        else if ("monumento".equals(tipo)) monumento(p);
+        else predio(p, 0, 0);
         return p.pronta();
     }
 
@@ -91,6 +93,57 @@ public final class Obra {
         }
         arvore(p, ox - 3, oz + d + 3);
         arvore(p, ox + w + 2, oz + d + 3);
+    }
+
+
+    // ---------- monumento: biblioteca monumental, livros e obelisco ----------
+    private static void monumento(Planta p) {
+        // escadaria em degraus
+        for (int degrau = 0; degrau < 3; degrau++) {
+            int r = 9 - degrau;
+            for (int x = -r; x <= r; x++) for (int z = -r; z <= r; z++)
+                if (Math.max(Math.abs(x), Math.abs(z)) == r || degrau == 2)
+                    p.add("escadaria", x + 9, degrau, z + 9,
+                            degrau == 2 ? "QUARTZ_BLOCK" : "STONE_BRICKS");
+        }
+        // colunas e paredes de estante: o monumento é feito de livros
+        int base = 3, altura = 7;
+        for (int y = 0; y < altura; y++) {
+            for (int x = 2; x <= 16; x++) for (int z = 2; z <= 16; z++) {
+                boolean parede = x == 2 || z == 2 || x == 16 || z == 16;
+                if (!parede) continue;
+                boolean coluna = (x == 2 || x == 16) && (z == 2 || z == 16)
+                        || (x % 7 == 2 && (z == 2 || z == 16))
+                        || (z % 7 == 2 && (x == 2 || x == 16));
+                boolean porta = z == 16 && x >= 8 && x <= 10 && y < 4;
+                if (porta) continue;
+                boolean janela = y >= 4 && y <= 5 && !coluna;
+                p.add("biblioteca", x, base + y, z,
+                        coluna ? "QUARTZ_BLOCK" : janela ? "GLASS" : "BOOKSHELF");
+            }
+        }
+        // mesas de leitura, púlpitos e luz lá dentro
+        for (int x = 5; x <= 13; x += 4) for (int z = 5; z <= 13; z += 4) {
+            p.add("biblioteca", x, base, z, "LECTERN");
+            p.add("biblioteca", x + 1, base, z, "BOOKSHELF");
+        }
+        p.add("biblioteca", 9, base, 9, "ENCHANTING_TABLE");
+        for (int[] luz : new int[][]{{4,4},{14,4},{4,14},{14,14}})
+            p.add("biblioteca", luz[0], base + altura - 1, luz[1], "GLOWSTONE");
+        // cúpula em camadas que fecham
+        for (int i = 0; i < 5; i++) {
+            int r = 8 - i;
+            for (int x = 9 - r; x <= 9 + r; x++) for (int z = 9 - r; z <= 9 + r; z++)
+                if (Math.max(Math.abs(x - 9), Math.abs(z - 9)) == r || i == 4)
+                    p.add("cúpula", x, base + altura + i, z,
+                            i % 2 == 0 ? "QUARTZ_BLOCK" : "GOLD_BLOCK");
+        }
+        // obelisco no topo, apontando pro céu
+        for (int y = 0; y < 6; y++)
+            p.add("obelisco", 9, base + altura + 5 + y, 9,
+                    y == 5 ? "GLOWSTONE" : "QUARTZ_BLOCK");
+        arvore(p, -3, 20);
+        arvore(p, 21, 20);
     }
 
     private static void arvore(Planta p, int ox, int oz) {

@@ -117,7 +117,9 @@ Exemplo rápido pra testar sem chave:
 Elas construindo o mundo: `/escola obra predio` levanta um prédio de
 3 andares (fundação, janelas, porta, telhado, jardim) e
 `/escola obra mundo` levanta um mundinho (praça com fonte, prédio, casa,
-torre, lago, árvores, postes). Cada **camada** da obra é de um agente
+torre, lago, árvores, postes) e `/escola obra monumento` levanta uma
+**biblioteca monumental feita de livros** (escadaria, paredes de estante,
+cúpula dourada e obelisco). Cada **camada** da obra é de um agente
 diferente, em rodízio entre as 11 salas: o agente vai até a obra, diz a
 camada dele e coloca os blocos um a um, com partículas e som. Camada
 pronta e obra pronta ganham **reforço positivo**; todo mundo ganha acerto
@@ -136,8 +138,11 @@ A obra fica **gravada como sessão** (bloco, camada, agente, tempo):
 
 **MP4 no seu computador:** baixe o `escola-sessao.json` do servidor, abra
 https://gucras0.github.io/sala-de-agentes/minecraft/replay.html , carregue o
-arquivo, aperte **Gravar MP4** — o replay roda com a câmera girando em volta
-da obra e o vídeo baixa pro seu computador. Se o navegador não fizer MP4,
+arquivo, aperte **Gravar MP4** — é um **timelapse em ritmo humano** (45s;
+15s rápido ou 90s bem humano) com **câmera cinematográfica**: dolly de
+entrada, órbita, grua subindo e reveal final, com letterbox. Também dá pra
+escolher órbita, grua, close na camada ou vista de cima. Dentro do jogo,
+`/escola camera cinema` faz os mesmos planos ao vivo em volta da obra. Se o navegador não fizer MP4,
 ele baixa WebM e diz isso na tela (o YouTube aceita os dois).
 
 **YouTube na sua conta:** a página do replay e o `escola-youtube.txt` trazem

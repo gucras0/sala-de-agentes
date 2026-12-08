@@ -41,6 +41,7 @@ local ENDPOINTS = {
 }
 local agentes, centros, cameras, volta = {}, {}, {}, {}
 local obra_origem, obra_camera_pos, obra_centro
+local cinema_geracao = 0
 local FRASES = {
   "Presenca: estou aqui, aprendendo junto.",
   "Prever, explicar, conferir.",
@@ -135,8 +136,40 @@ end
 
 local function camera(player, arg)
   local nome = player:get_player_name()
-  if not next(centros) and arg ~= "obra" and arg ~= "sair" then
+  if not next(centros) and arg ~= "obra" and arg ~= "cinema" and arg ~= "sair" then
     minetest.chat_send_player(nome, "Constrói a escola primeiro: /escola construir"); return
+  end
+  if arg == "cinema" then
+    if not obra_origem then
+      minetest.chat_send_player(nome, "Sem obra ainda: /escola obra predio"); return
+    end
+    if not volta[nome] then volta[nome] = player:get_pos() end
+    player:set_physics_override({gravity=0, speed=1})
+    cinema_geracao = cinema_geracao + 1
+    local geracao = cinema_geracao
+    local planos = {
+      {20, 26, 3, "dolly de entrada"}, {110, 22, 8, "órbita"},
+      {200, 24, 18, "grua subindo"}, {300, 30, 12, "reveal final"},
+      {340, 18, 26, "vista de cima"},
+    }
+    for i, plano in ipairs(planos) do
+      minetest.after((i-1)*5, function()
+        if geracao ~= cinema_geracao then return end
+        local ang = math.rad(plano[1])
+        local cam = {x=obra_centro.x+math.cos(ang)*plano[2],
+          y=obra_origem.y+plano[3], z=obra_centro.z+math.sin(ang)*plano[2]}
+        player:set_pos(cam)
+        player:set_look_horizontal(math.atan2(-(obra_centro.x-cam.x), obra_centro.z-cam.z))
+        player:set_look_vertical(-0.45)
+        minetest.chat_send_player(nome, "🎬 " .. plano[4])
+      end)
+    end
+    minetest.after(#planos*5, function()
+      if geracao == cinema_geracao then
+        minetest.chat_send_player(nome, "🎬 Fim do plano. /escola camera sair")
+      end
+    end)
+    return
   end
   if arg == "obra" then
     if not obra_camera_pos then
@@ -363,7 +396,9 @@ local MAT = {
   GRAVEL="default:gravel", GRASS_BLOCK="default:dirt_with_grass",
   POPPY="flowers:rose", DANDELION="flowers:dandelion_yellow",
   WATER="default:water_source", SAND="default:sand",
-  DARK_OAK_PLANKS="default:wood",
+  DARK_OAK_PLANKS="default:wood", BOOKSHELF="default:bookshelf",
+  LECTERN="default:bookshelf", ENCHANTING_TABLE="default:bookshelf",
+  GOLD_BLOCK="default:goldblock",
 }
 local sessao_atual, sessao_salva, obra_geracao = nil, nil, 0
 
@@ -444,7 +479,56 @@ local function planta_obra(tipo)
     end
     arvore(ox-3, oz+d+3); arvore(ox+w+2, oz+d+3)
   end
-  if tipo == "mundo" then
+
+  local function monumento()
+    for degrau = 0, 2 do
+      local r = 9 - degrau
+      for x = -r, r do for z = -r, r do
+        if math.max(math.abs(x), math.abs(z)) == r or degrau == 2 then
+          add("escadaria", x+9, degrau, z+9, degrau == 2 and "QUARTZ_BLOCK" or "STONE_BRICKS")
+        end
+      end end
+    end
+    local base, altura = 3, 7
+    for y = 0, altura - 1 do
+      for x = 2, 16 do for z = 2, 16 do
+        if x == 2 or z == 2 or x == 16 or z == 16 then
+          local coluna = (x == 2 or x == 16) and (z == 2 or z == 16)
+            or (x % 7 == 2 and (z == 2 or z == 16))
+            or (z % 7 == 2 and (x == 2 or x == 16))
+          local porta = z == 16 and x >= 8 and x <= 10 and y < 4
+          if not porta then
+            local janela = y >= 4 and y <= 5 and not coluna
+            add("biblioteca", x, base+y, z,
+              coluna and "QUARTZ_BLOCK" or janela and "GLASS" or "BOOKSHELF")
+          end
+        end
+      end end
+    end
+    for x = 5, 13, 4 do for z = 5, 13, 4 do
+      add("biblioteca", x, base, z, "LECTERN")
+      add("biblioteca", x+1, base, z, "BOOKSHELF")
+    end end
+    add("biblioteca", 9, base, 9, "ENCHANTING_TABLE")
+    for _, luz in ipairs({{4,4},{14,4},{4,14},{14,14}}) do
+      add("biblioteca", luz[1], base+altura-1, luz[2], "GLOWSTONE")
+    end
+    for i = 0, 4 do
+      local r = 8 - i
+      for x = 9-r, 9+r do for z = 9-r, 9+r do
+        if math.max(math.abs(x-9), math.abs(z-9)) == r or i == 4 then
+          add("cúpula", x, base+altura+i, z, i % 2 == 0 and "QUARTZ_BLOCK" or "GOLD_BLOCK")
+        end
+      end end
+    end
+    for y = 0, 5 do
+      add("obelisco", 9, base+altura+5+y, 9, y == 5 and "GLOWSTONE" or "QUARTZ_BLOCK")
+    end
+    arvore(-3, 20); arvore(21, 20)
+  end
+  if tipo == "monumento" then
+    monumento()
+  elseif tipo == "mundo" then
     for x = -2, 33 do for z = -2, 25 do add("terreno", x, -1, z, "GRASS_BLOCK") end end
     for x = 12, 21 do for z = 14, 23 do
       add("praça", x, 0, z, (x+z) % 2 == 0 and "STONE_BRICKS" or "COBBLESTONE")
@@ -567,14 +651,14 @@ local function obra(player, arg)
     obra_geracao = obra_geracao + 1
     minetest.chat_send_player(nome, "🏗️ Obra pausada. O que subiu, ficou."); return
   end
-  if tipo ~= "predio" and tipo ~= "mundo" then
-    minetest.chat_send_player(nome, "/escola obra <predio|mundo|parar>"); return
+  if tipo ~= "predio" and tipo ~= "mundo" and tipo ~= "monumento" then
+    minetest.chat_send_player(nome, "/escola obra <predio|mundo|monumento|parar>"); return
   end
   local planta = planta_obra(tipo)
   local base = vector.round(player:get_pos())
   local dir = player:get_look_dir()
   obra_origem = {x=base.x+math.floor(dir.x*8), y=base.y, z=base.z+math.floor(dir.z*8)}
-  local largura = tipo == "mundo" and 34 or 15
+  local largura = tipo == "mundo" and 34 or tipo == "monumento" and 19 or 15
   obra_centro = {x=obra_origem.x+largura/2, y=obra_origem.y+5, z=obra_origem.z+6}
   obra_camera_pos = {x=obra_origem.x+largura/2, y=obra_origem.y+16, z=obra_origem.z-14}
   sessao_atual = {tipo=tipo, criado=os.time()*1000, eventos={}}
@@ -586,7 +670,7 @@ end
 
 local function youtube_texto(sessao)
   local titulo = "As IAs construindo "
-    .. (sessao.tipo == "mundo" and "o mundo" or "um prédio")
+    .. (sessao.tipo == "mundo" and "o mundo" or sessao.tipo == "monumento" and "um monumento de livros" or "um prédio")
     .. " juntas 🏫 Escola de Agentes (Minecraft/Minetest)"
   return "TÍTULO\n" .. titulo .. "\n\nDESCRIÇÃO\n"
     .. "Onze IAs, uma escola, uma obra coletiva: cada agente constrói uma camada, "
@@ -680,7 +764,7 @@ minetest.register_chatcommand("escola", {
     elseif cmd == "formatura" then formatura(player)
     else
       minetest.chat_send_player(nome,
-        "🏫 /escola construir|camera [tour|obra|sair]|obra <predio|mundo|parar>|sessao <salvar|replay|mp4|youtube>|tarefa <texto>|treinar <tema>|prova|boletim|formatura"
+        "🏫 /escola construir|camera [tour|obra|cinema|sair]|obra <predio|mundo|monumento|parar>|sessao <salvar|replay|mp4|youtube>|tarefa <texto>|treinar <tema>|prova|boletim|formatura"
         .. (alguma_chave() and "" or " (demonstração, sem chave)"))
     end
     return true
