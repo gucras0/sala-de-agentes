@@ -15,10 +15,10 @@ Chave fica só na memória da aba: fechou, sumiu. A tarefa vai direto do seu nav
 Gemini, Claude, ChatGPT/OpenAI, DeepSeek, Mistral, Groq, NVIDIA, OpenRouter, xAI/Grok, IBM Watson (watsonx.ai, precisa Project ID) e qualquer API compatível com OpenAI (endereço + modelo). Modelo pode ser trocado em cada sala. Alguns provedores bloqueiam chamada direta do navegador (CORS); nesse caso a escola chama a próxima e o prompt continua copiável.
 
 ## Línguas
-34 línguas, português primeiro, guarani em segundo, inglês em terceiro. Hebraico, árabe e persa em RTL. Até o cara de Israel e um índio guarani na fronteira conseguem usar.
+37 línguas, português primeiro, guarani em segundo, inglês em terceiro. Hebraico, árabe e persa em RTL. Até o cara de Israel e um índio guarani na fronteira conseguem usar.
 
 ## Roadmap
-Feito: escola com roteamento barato→caro, escalada automática, estatísticas locais, biblioteca local, música da banda, 34 línguas, PWA.
+Feito: escola com roteamento barato→caro, escalada automática, estatísticas locais, biblioteca local, música da banda, 37 línguas, PWA.
 Próximo, se a comunidade pedir: revisão por segunda IA só quando a primeira discordar, histórico de respostas na biblioteca, mais provedores.
 
 ## Treinamento da escola
@@ -74,4 +74,4 @@ A escola inteira continua com o motor próprio de ~16 KB, 11 provedores com a ch
 - **XSS**: nenhum `innerHTML` no app; resposta de IA e texto da pessoa entram por `textContent`.
 - **Service worker**: só intercepta GET da própria origem e só cacheia HTTP 200. Chamada pra API de IA nunca passa pelo cache.
 - **Fallback**: timeout de 60s por tentativa; 401/403/429 aposenta aquela sala na tarefa; guardrail aceita resposta curta quando a pergunta é curta; se todas forem curtas, a melhor curta é entregue. Endpoint customizado só https (ou localhost).
-- **Higiene do repo**: backup compactado fora do Git (`.gitignore`); snapshot em GitHub Releases. Os 34 READMEs ficam na raiz de propósito: tradução total é regra do projeto, com guarani em segundo.
+- **Higiene do repo**: backup compactado fora do Git (`.gitignore`); snapshot em GitHub Releases. Os 37 READMEs ficam na raiz de propósito: tradução total é regra do projeto, com guarani em segundo.

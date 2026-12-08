@@ -74,10 +74,10 @@ for (const [id, key] of [['lang', 'language'], ['guideBar', 'progress'], ['diffi
 // app.js aplica a tradução no mesmo applyDict dos outros data-i18n-*
 assert.ok(app.includes("document.querySelectorAll('[data-i18n-aria]')"), 'applyDict varre data-i18n-aria');
 assert.ok(app.includes("setAttribute('aria-label',t(e.dataset.i18nAria))"), 'aria-label vem do dicionário');
-// 34 línguas (guarani 2ª): paridade de chaves e as três chaves aria
+// 37 línguas (guarani 2ª): paridade de chaves e as três chaves aria
 // preenchidas em todas; fallback inicial do HTML bate com o pt
-const langs = ['pt', 'gn', 'en', 'es', 'fr', 'ar', 'da', 'de', 'zh', 'ja', 'ru', 'sl', 'uk', 'az', 'it', 'rm', 'fa', 'af', 'zu', 'xh', 'id', 'eo', 'sv', 'ga', 'jv', 'zh-TW', 'hi', 'ko', 'tr', 'vi', 'th', 'pl', 'nl', 'he'];
-assert.equal(langs.length, 34); assert.equal(langs[1], 'gn');
+const langs = ['pt', 'gn', 'en', 'es', 'fr', 'ar', 'da', 'de', 'zh', 'ja', 'ru', 'sl', 'uk', 'az', 'it', 'rm', 'fa', 'af', 'zu', 'xh', 'id', 'eo', 'sv', 'ga', 'jv', 'zh-TW', 'hi', 'ko', 'tr', 'vi', 'th', 'pl', 'nl', 'he', 'tup', 'sux', 'ms'];
+assert.equal(langs.length, 37); assert.equal(langs[1], 'gn');
 const dicts = Object.fromEntries(langs.map(l =>
   [l, JSON.parse(fs.readFileSync(new URL(`../assets/i18n/${l}.json`, import.meta.url), 'utf8'))]));
 for (const l of langs) {
@@ -90,4 +90,4 @@ for (const [id, key] of [['lang', 'language'], ['guideBar', 'progress'], ['diffi
   const tag = html.match(new RegExp(`<[^>]*id="${id}"[^>]*>`))[0];
   assert.ok(tag.includes(`aria-label="${dicts.pt[key]}"`), `#${id} fallback inicial = pt.${key}`);
 }
-console.log('aria-i18n OK 34 línguas x', Object.keys(dicts.pt).length, 'chaves');
+console.log('aria-i18n OK 37 línguas x', Object.keys(dicts.pt).length, 'chaves');

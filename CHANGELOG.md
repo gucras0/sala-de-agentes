@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-07 — linguas37 (tupi, sumério e malaio)
+- **37 línguas:** tupi (tupinambá, `tup`), sumério (`sux`, transliteração latina) e malaio (`ms`) na interface inteira (110 chaves, guarani em segundo, inglês em terceiro) e nos READMEs (37, na raiz, regra do projeto).
+- Termos modernos em tupi/sumério são compostos descritivos das raízes das línguas, consistentes, sem fingir atestação antiga; nome próprio e formato ficam como são.
+- Detecção de idioma do sistema aceita código de três letras (`tup`, `sux`). Cache `linguas37`, SW v7.
+
 ## 2026-12-07 — rev2 (revisão Gemini)
 - Service worker: o fallback offline para `index.html` agora só vale para navegação (`mode==='navigate'`). Asset ou dicionário de língua sem cache e sem rede devolve erro de rede — nunca HTML no lugar do arquivo pedido. Cache hit continua servido; API de IA continua nunca interceptada nem cacheada.
 - Acessibilidade traduzida: `aria-label` de idioma, progresso e dificuldade saíram do texto fixo e entram pelo dicionário (`data-i18n-aria`), nas 34 línguas (110 chaves, guarani em segundo; chave nova `progress`).
