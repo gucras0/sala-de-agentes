@@ -4,7 +4,7 @@
 
 **Ĝeštug-kin é-dub-ba-a igi-šà-ta: kù-tur kin tur dù, á-gal kalla-zu dub-zu-ta zu-šúm. Fichinha-zu nu-šub.**
 
-MIT inim-dù · 37 inim · labs38 mu · inim-dù bad
+MIT inim-dù · 37 inim · labs39 mu · inim-dù bad
 
 ## [▶ Šu-ti an-na](https://gucras0.github.io/sala-de-agentes/)
 
@@ -63,7 +63,7 @@ Rubik's Cube Human Rights kin. Inim-dù bad.
 
 ## Mbovymi zi u3 a-na-gin7 igi-šúm
 
-Ki ?v=labs38, 37 inim. Kin-igi til, lú-šà igi-šúm-šè: paquete é-kin zi-a dù u3 Android-a šà-inim zi-da igi-šúm lú-šà kin-àm — hul-zu, dub-hul šúm, ĝeš-šu + har-ta gub-ba šar. Paquete sãso, APT/OBS é-dub nu, Windows/Apple mu-šid3 nu. Android/iOS: igi-šà-ta, é-dù nu. TempleOS bar-ta ĝál: har nu-ĝál.
+Ki ?v=labs39, 37 inim. Kin-igi til, lú-šà igi-šúm-šè: paquete é-kin zi-a dù u3 Android-a šà-inim zi-da igi-šúm lú-šà kin-àm — hul-zu, dub-hul šúm, ĝeš-šu + har-ta gub-ba šar. Paquete sãso, APT/OBS é-dub nu, Windows/Apple mu-šid3 nu. Android/iOS: igi-šà-ta, é-dù nu. TempleOS bar-ta ĝál: har nu-ĝál.
 
 ## Har-ĝen
 

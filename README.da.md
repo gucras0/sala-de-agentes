@@ -4,7 +4,7 @@
 
 **AI-skole i browseren: den billige klarer det enkle, den stærke træner den svage i dit indhold. Sparer dine tokens.**
 
-MIT-licens · 37 sprog · version labs38 · åben kildekode
+MIT-licens · 37 sprog · version labs39 · åben kildekode
 
 ## [▶ Brug den nu](https://gucras0.github.io/sala-de-agentes/)
 
@@ -63,7 +63,7 @@ Et projekt af Rubik's Cube Human Rights. Åben kildekode.
 
 ## Ærlige begrænsninger og sådan tester du
 
-Site ?v=labs38, 37 sprog. Færdig software, som fællesskabet kan teste: at installere pakkerne på en rigtig maskine og teste med en rigtig nøgle på Android er stadig fællesskabets test — går det i stykker, så åbn en ticket med enhed + trinnet, hvor den stoppede. Løse pakker, intet APT/OBS-arkiv og ingen Windows/Apple-signatur. Android/iOS: i browseren, ingen installation. TempleOS blev ude: det har intet netværk.
+Site ?v=labs39, 37 sprog. Færdig software, som fællesskabet kan teste: at installere pakkerne på en rigtig maskine og teste med en rigtig nøgle på Android er stadig fællesskabets test — går det i stykker, så åbn en ticket med enhed + trinnet, hvor den stoppede. Løse pakker, intet APT/OBS-arkiv og ingen Windows/Apple-signatur. Android/iOS: i browseren, ingen installation. TempleOS blev ude: det har intet netværk.
 
 ## Roadmap
 

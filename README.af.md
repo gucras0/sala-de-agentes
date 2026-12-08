@@ -4,7 +4,7 @@
 
 **KI-skool in die blaaier: die goedkope los die eenvoudige op, die sterk een oefen die swak een op jou inhoud. Spaar jou tokens.**
 
-MIT-lisensie · 37 tale · weergawe labs38 · oop bron
+MIT-lisensie · 37 tale · weergawe labs39 · oop bron
 
 ## [▶ Gebruik dit nou](https://gucras0.github.io/sala-de-agentes/)
 
@@ -63,7 +63,7 @@ Net een veld, een sleutel op 'n slag: die maatskappy word aan die sleutel se for
 
 ## Eerlike beperkings en hoe om te toets
 
-Webwerf ?v=labs38, 37 tale. Sagteware gereed vir die gemeenskap om te toets: om die pakkette op 'n regte masjien te installeer en met 'n regte sleutel op Android te toets is nog gemeenskapstoets — breek dit, maak 'n kaartjie oop met toestel + stap waar dit gestop het. Los pakkette, geen APT/OBS-bewaarplek en geen Windows/Apple-handtekening nie. Android/iOS: in die blaaier, sonder om te installeer. TempleOS het uitgebly: dit het geen netwerk nie.
+Webwerf ?v=labs39, 37 tale. Sagteware gereed vir die gemeenskap om te toets: om die pakkette op 'n regte masjien te installeer en met 'n regte sleutel op Android te toets is nog gemeenskapstoets — breek dit, maak 'n kaartjie oop met toestel + stap waar dit gestop het. Los pakkette, geen APT/OBS-bewaarplek en geen Windows/Apple-handtekening nie. Android/iOS: in die blaaier, sonder om te installeer. TempleOS het uitgebly: dit het geen netwerk nie.
 
 ## Roadmap
 

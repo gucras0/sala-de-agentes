@@ -4,7 +4,7 @@
 
 **Isikolo see-AI kwisikhangeli: esinexabiso eliphantsi sisombulula okulula, esomeleleyo siqeqesha esibuthathaka ngomxholo wakho. Sigcina ii-token zakho.**
 
-Ilayisensi ye-MIT · iilwimi ezingama-37 · inguqulelo labs38 · umthombo ovulekileyo
+Ilayisensi ye-MIT · iilwimi ezingama-37 · inguqulelo labs39 · umthombo ovulekileyo
 
 ## [▶ Sebenzisa ngoku](https://gucras0.github.io/sala-de-agentes/)
 
@@ -63,7 +63,7 @@ Iprojekthi ye-Rubik's Cube Human Rights. Ikhowudi evulekileyo.
 
 ## Imida enyanisekileyo nendlela yokuvavanya
 
-Isayithi ?v=labs38, iilwimi ezingama-37. Isoftware ilungile ukuba uluntu luyivavanye: ukufaka iipakethe kumatshini wokwenene nokuvavanya ngesitshixo sokwenene kwi-Android kuseluvavanyo loluntu — yaphuke, vula itikiti nesixhobo + inyathelo apho ime khona. Iipakethe ezikhululekileyo, akukho ndawo yokugcina ye-APT/OBS kwaye akukho tyikityo lwe-Windows/Apple. Android/iOS: kwisikhangeli, ngaphandle kokufaka. I-TempleOS yahlala ngaphandle: ayinayo inethiwekhi.
+Isayithi ?v=labs39, iilwimi ezingama-37. Isoftware ilungile ukuba uluntu luyivavanye: ukufaka iipakethe kumatshini wokwenene nokuvavanya ngesitshixo sokwenene kwi-Android kuseluvavanyo loluntu — yaphuke, vula itikiti nesixhobo + inyathelo apho ime khona. Iipakethe ezikhululekileyo, akukho ndawo yokugcina ye-APT/OBS kwaye akukho tyikityo lwe-Windows/Apple. Android/iOS: kwisikhangeli, ngaphandle kokufaka. I-TempleOS yahlala ngaphandle: ayinayo inethiwekhi.
 
 ## Roadmap
 

@@ -4,7 +4,7 @@
 
 **Isikole sama-AI esipheqululini: esishibhile sixazulula okulula, esiqinile siqeqesha esibuthakathaka ngokuqukethwe kwakho. Songa ama-token akho.**
 
-Ilayisensi ye-MIT · izilimi ezingu-37 · inguqulo labs38 · umthombo ovulekile
+Ilayisensi ye-MIT · izilimi ezingu-37 · inguqulo labs39 · umthombo ovulekile
 
 ## [▶ Sebenzisa manje](https://gucras0.github.io/sala-de-agentes/)
 
@@ -63,7 +63,7 @@ Iphrojekthi ye-Rubik's Cube Human Rights. Ikhodi evulekile.
 
 ## Imikhawulo eqotho nendlela yokuhlola
 
-Isayithi ?v=labs38, izilimi ezingu-37. Isoftware isilungile ukuthi umphakathi uyihlole: ukufaka amaphakheji emshinini wangempela nokuhlola ngokhiye wangempela ku-Android kuseyisivivinyo somphakathi — kuphuke, vula ithikithi nedivayisi + isinyathelo lapho ime khona. Amaphakheji axegayo, ayikho indawo yokugcina ye-APT/OBS futhi asikho isiginesha ye-Windows/Apple. Android/iOS: esipheqululini, ngaphandle kokufaka. I-TempleOS yahlala ngaphandle: ayinayo inethiwekhi.
+Isayithi ?v=labs39, izilimi ezingu-37. Isoftware isilungile ukuthi umphakathi uyihlole: ukufaka amaphakheji emshinini wangempela nokuhlola ngokhiye wangempela ku-Android kuseyisivivinyo somphakathi — kuphuke, vula ithikithi nedivayisi + isinyathelo lapho ime khona. Amaphakheji axegayo, ayikho indawo yokugcina ye-APT/OBS futhi asikho isiginesha ye-Windows/Apple. Android/iOS: esipheqululini, ngaphandle kokufaka. I-TempleOS yahlala ngaphandle: ayinayo inethiwekhi.
 
 ## Roadmap
 

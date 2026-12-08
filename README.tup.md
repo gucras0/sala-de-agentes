@@ -4,7 +4,7 @@
 
 **Akanga'anga morombo'etaba navegador pe: repy'í oapo mba'e mbyky, atãba ombo'e ikangýba nde mba'e rehe. Oñongatu nde fichinha.**
 
-Licença MIT · 37 nhe'enga · versión labs38 · apobaba kuatia îepe'aba
+Licença MIT · 37 nhe'enga · versión labs39 · apobaba kuatia îepe'aba
 
 ## [▶ Eiporu ko'ágã](https://gucras0.github.io/sala-de-agentes/)
 
@@ -63,7 +63,7 @@ Rubik's Cube Human Rights mba'e-apobaba. Apobaba kuatia îepe'aba.
 
 ## Mbobymi añetéba ha mba'éicha eha'ã
 
-Sitio ?v=labs38, 37 nhe'enga. Software oîma aty oha'ã hag̃ua: paquete ñemohenda máquina añetébape ha ñeha'ã mbokendaba añetéba ndive Android pe ha'e gueteri aty ñeha'ã — oñembyaípa, eipe'a peteĩ kuatia-mombe'u tembiporu + pyrõba moõpa opyta ndive. Paquete sãso, repositorio APT/OBS'ỹre ha firma Windows/Apple'ỹre. Android/iOS: navegador rupive, ñemohendá'ỹre. TempleOS opyta okápe: ndaipóri red.
+Sitio ?v=labs39, 37 nhe'enga. Software oîma aty oha'ã hag̃ua: paquete ñemohenda máquina añetébape ha ñeha'ã mbokendaba añetéba ndive Android pe ha'e gueteri aty ñeha'ã — oñembyaípa, eipe'a peteĩ kuatia-mombe'u tembiporu + pyrõba moõpa opyta ndive. Paquete sãso, repositorio APT/OBS'ỹre ha firma Windows/Apple'ỹre. Android/iOS: navegador rupive, ñemohendá'ỹre. TempleOS opyta okápe: ndaipóri red.
 
 ## Tape rechaukaba
 

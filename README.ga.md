@@ -4,7 +4,7 @@
 
 **Scoil AI sa bhrabhsálaí: réitíonn an ceann saor an rud simplí, traenálann an ceann láidir an ceann lag ar d'ábhar. Sábhálann sé do chomharthaí.**
 
-Ceadúnas MIT · 37 teanga · leagan labs38 · foinse oscailte
+Ceadúnas MIT · 37 teanga · leagan labs39 · foinse oscailte
 
 ## [▶ Úsáid anois](https://gucras0.github.io/sala-de-agentes/)
 
@@ -63,7 +63,7 @@ Tionscadal de chuid Rubik's Cube Human Rights. Foinse oscailte.
 
 ## Teorainneacha macánta agus conas tástáil a dhéanamh
 
-Láithreán ?v=labs38, 37 teanga. Bogearraí réidh don phobal le tástáil: is tástáil phobail fós é na pacáistí a shuiteáil ar fhíormheaisín agus tástáil le fíoreochair ar Android — bhris sé, oscail ticéad le gléas + an chéim ar stop sé. Pacáistí scaoilte, gan stór APT/OBS agus gan síniú Windows/Apple. Android/iOS: sa bhrabhsálaí, gan suiteáil. D'fhan TempleOS amuigh: níl líonra aige.
+Láithreán ?v=labs39, 37 teanga. Bogearraí réidh don phobal le tástáil: is tástáil phobail fós é na pacáistí a shuiteáil ar fhíormheaisín agus tástáil le fíoreochair ar Android — bhris sé, oscail ticéad le gléas + an chéim ar stop sé. Pacáistí scaoilte, gan stór APT/OBS agus gan síniú Windows/Apple. Android/iOS: sa bhrabhsálaí, gan suiteáil. D'fhan TempleOS amuigh: níl líonra aige.
 
 ## Roadmap
 

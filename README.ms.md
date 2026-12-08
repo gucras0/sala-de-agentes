@@ -4,7 +4,7 @@
 
 **Sekolah AI dalam pelayar: yang murah menyelesaikan yang mudah, yang kuat melatih yang lemah dengan kandungan anda. Menjimatkan token anda.**
 
-Lesen MIT · 37 bahasa · versi labs38 · sumber terbuka
+Lesen MIT · 37 bahasa · versi labs39 · sumber terbuka
 
 ## [▶ Guna sekarang](https://gucras0.github.io/sala-de-agentes/)
 
@@ -63,7 +63,7 @@ Projek Rubik's Cube Human Rights. Sumber terbuka.
 
 ## Had jujur dan cara menguji
 
-Tapak ?v=labs38, 37 bahasa. Perisian siap diuji komuniti: memasang pakej pada mesin sebenar dan menguji dengan kunci sebenar pada Android masih ujian komuniti — rosak, buka tiket dengan peranti + langkah tempat ia berhenti. Pakej berasingan, tanpa repositori APT/OBS dan tanpa tandatangan Windows/Apple. Android/iOS: dalam pelayar, tanpa memasang. TempleOS kekal di luar: tiada rangkaian.
+Tapak ?v=labs39, 37 bahasa. Perisian siap diuji komuniti: memasang pakej pada mesin sebenar dan menguji dengan kunci sebenar pada Android masih ujian komuniti — rosak, buka tiket dengan peranti + langkah tempat ia berhenti. Pakej berasingan, tanpa repositori APT/OBS dan tanpa tandatangan Windows/Apple. Android/iOS: dalam pelayar, tanpa memasang. TempleOS kekal di luar: tiada rangkaian.
 
 ## Roadmap
 

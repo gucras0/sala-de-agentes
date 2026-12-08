@@ -4,7 +4,7 @@
 
 **IA-kuéra mbo'ehao navegador-pe: ibaratóva ojapo mba'e hasý'ỹva, imbaretéva ombo'e ipy'ỹvape nde mba'e rehe. Oñongatu nde fichinha.**
 
-Licencia MIT · 37 ñe'ẽ · versión labs38 · código ojepe'áva
+Licencia MIT · 37 ñe'ẽ · versión labs39 · código ojepe'áva
 
 ## [▶ Eiporu ko'ágã](https://gucras0.github.io/sala-de-agentes/)
 
@@ -63,7 +63,7 @@ Rubik's Cube Human Rights rembiapo. Código ojepe'áva.
 
 ## Mbovymi añetéva ha mba'éichapa eha'ã
 
-Sitio ?v=labs38, 37 ñe'ẽ. Software oĩma aty oha'ã hag̃ua: paquete ñemohenda máquina añetévape ha ñeha'ã llave añetéva ndive Android-pe ha'e gueteri aty ñeha'ã — oñembyai ramo, eipe'a peteĩ ticket tembiporu + paso moõpa opyta ndive. Paquete sãso, repositorio APT/OBS'ỹre ha firma Windows/Apple'ỹre. Android/iOS: navegador rupive, ñemohenda'ỹre. TempleOS opyta okápe: ndaipóri red.
+Sitio ?v=labs39, 37 ñe'ẽ. Software oĩma aty oha'ã hag̃ua: paquete ñemohenda máquina añetévape ha ñeha'ã llave añetéva ndive Android-pe ha'e gueteri aty ñeha'ã — oñembyai ramo, eipe'a peteĩ ticket tembiporu + paso moõpa opyta ndive. Paquete sãso, repositorio APT/OBS'ỹre ha firma Windows/Apple'ỹre. Android/iOS: navegador rupive, ñemohenda'ỹre. TempleOS opyta okápe: ndaipóri red.
 
 ## Roadmap
 

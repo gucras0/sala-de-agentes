@@ -4,7 +4,7 @@
 
 **Szkoła SI w przeglądarce: tania rozwiązuje proste, silna trenuje słabą na twoich treściach. Oszczędza twoje tokeny.**
 
-Licencja MIT · 37 języków · wersja labs38 · otwarty kod
+Licencja MIT · 37 języków · wersja labs39 · otwarty kod
 
 ## [▶ Użyj teraz](https://gucras0.github.io/sala-de-agentes/)
 
@@ -63,7 +63,7 @@ Projekt Rubik's Cube Human Rights. Kod otwarty.
 
 ## Uczciwe ograniczenia i jak testować
 
-Strona ?v=labs38, 37 języków. Oprogramowanie gotowe do testów społeczności: instalowanie pakietów na prawdziwej maszynie i testowanie prawdziwym kluczem na Androidzie to wciąż test społeczności — zepsuło się, otwórz zgłoszenie z urządzeniem + krokiem, na którym stanęło. Pakiety osobno, bez repozytorium APT/OBS i bez podpisu Windows/Apple. Android/iOS: w przeglądarce, bez instalacji. TempleOS został na zewnątrz: nie ma sieci.
+Strona ?v=labs39, 37 języków. Oprogramowanie gotowe do testów społeczności: instalowanie pakietów na prawdziwej maszynie i testowanie prawdziwym kluczem na Androidzie to wciąż test społeczności — zepsuło się, otwórz zgłoszenie z urządzeniem + krokiem, na którym stanęło. Pakiety osobno, bez repozytorium APT/OBS i bez podpisu Windows/Apple. Android/iOS: w przeglądarce, bez instalacji. TempleOS został na zewnątrz: nie ma sieci.
 
 ## Roadmap
 

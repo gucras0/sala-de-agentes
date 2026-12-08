@@ -4,7 +4,7 @@
 
 **KI-Schule im Browser: Die günstige löst das Einfache, die starke trainiert die schwache mit deinem Inhalt. Spart deine Tokens.**
 
-MIT-Lizenz · 37 Sprachen · Version labs38 · Open Source
+MIT-Lizenz · 37 Sprachen · Version labs39 · Open Source
 
 ## [▶ Jetzt nutzen](https://gucras0.github.io/sala-de-agentes/)
 
@@ -63,7 +63,7 @@ Ein Projekt von Rubik's Cube Human Rights. Open Source.
 
 ## Ehrliche Einschränkungen und wie du testest
 
-Site ?v=labs38, 37 Sprachen. Fertige Software zum Testen durch die Community: Die Pakete auf einer echten Maschine zu installieren und mit echtem Schlüssel auf Android zu testen, ist noch Community-Test — geht etwas kaputt, öffne ein Ticket mit Gerät + Schritt, an dem es stehen blieb. Lose Pakete, kein APT/OBS-Repository und keine Windows/Apple-Signatur. Android/iOS: im Browser, nichts installieren. TempleOS blieb draußen: Es hat kein Netzwerk.
+Site ?v=labs39, 37 Sprachen. Fertige Software zum Testen durch die Community: Die Pakete auf einer echten Maschine zu installieren und mit echtem Schlüssel auf Android zu testen, ist noch Community-Test — geht etwas kaputt, öffne ein Ticket mit Gerät + Schritt, an dem es stehen blieb. Lose Pakete, kein APT/OBS-Repository und keine Windows/Apple-Signatur. Android/iOS: im Browser, nichts installieren. TempleOS blieb draußen: Es hat kein Netzwerk.
 
 ## Roadmap
 
