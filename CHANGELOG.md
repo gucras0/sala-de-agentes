@@ -1,3 +1,8 @@
+## ?v=labs17 — Experimental OFF ao abrir, música ON/OFF (08/12/2026)
+
+- IA Labs/voxel começa OFF a cada abertura; a tarefa funciona sem nada experimental ligado.
+- Música da banda com ON/OFF no rodapé (escolha guardada no aparelho); desligada, o player pausa e não retoma sozinho.
+
 # Changelog
 
 ## ?v=labs16 — Ollama local sem chave (08/12/2026)

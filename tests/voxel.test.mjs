@@ -107,7 +107,7 @@ assert.ok(idxS.includes('serverToggle')&&idxS.includes('Servidor Minecraft'));
 console.log('lateral-servidor-bots-golly.test OK');
 
 // experimental começa off
-assert.ok(app.includes("localStorage.getItem('sala-voxel-on')==='1'"),'experimental começa off');
+assert.ok(app.includes('let voxelOn=false'),'experimental OFF a cada abertura');
 assert.ok(!html.includes('id="iaLabsOn" checked')&&!html.includes('id="voxelOn" checked'),'checkboxes experimental desmarcados');
 
 // um campo só: empresa detectada pelo formato da chave
