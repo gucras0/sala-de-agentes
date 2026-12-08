@@ -39,6 +39,12 @@ Iprojekthi ye-Rubik's Cube Human Rights. Ikhowudi evulekileyo.
 
 ## Roadmap
 
+- [x] Fase 1/4 ✓ KISS · PDF/mangá/legenda · glossário
+- [x] Fase 2/4 ✓ diagramação/impressão · bulk · biblioteca
+- [x] Fase 3/4 ✓ escola de agentes · Aprender · SRD
+- [x] Fase 4/4 ✓ IA Labs voxel/Golly/Minetester · 37 línguas
+- [x] Fase 5 ✓ guerrilha: rodízio · patch · higiene · calibração
+
 - [x] EleutherAI Minetester (RL · Minetest): https://blog.eleuther.ai/minetester-intro/ — reward relay · lockstep · headless replay (IA Labs, OFF)
 
 - [x] Isikolo esikhokelwayo se-KISS: umsebenzi, isitshixo onokukhetha, impendulo; okunye ku-Ezinye iinketho

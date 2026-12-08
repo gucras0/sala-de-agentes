@@ -1,8 +1,13 @@
 # Changelog
 
-## 2026-12-08 — labs13: interface enxuta no Android
+## ?v=labs14 — Roadmap fases 1–5 (08/12/2026)
 
-Android enxuto: progresso do guia grudado no topo (sticky, barra fina), respiro menor no celular (padding/cartão/botões) e `details` recolhidos com toque de 44px. Versão `labs13`.
+- Roadmap fases 1–4 completo e fase 5 guerrilha (rodízio, patch, higiene, calibração) nos 37 READMEs.
+
+
+## 2026-12-08 — labs14: interface enxuta no Android
+
+Android enxuto: progresso do guia grudado no topo (sticky, barra fina), respiro menor no celular (padding/cartão/botões) e `details` recolhidos com toque de 44px. Versão `labs14`.
 
 ## 2026-12-08 — labs12: últimos 4 pontos da revisão Google
 
