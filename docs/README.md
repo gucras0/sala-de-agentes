@@ -47,6 +47,8 @@ Gemini, Claude, ChatGPT/OpenAI, DeepSeek, Mistral, Groq, NVIDIA, OpenRouter, xAI
 - [x] 37 línguas, guarani em segundo; música da banda; PWA offline
 - [x] 🧪 IA Labs — donate for more (canto superior direito) com experimental OFF em toda abertura; Saber mais na bolha com exemplos de APIs gratuitas (Gemini, Groq, OpenRouter, NVIDIA, Mistral — confira o limite, chave só na aba)
 - [x] Desktop: Linux `.deb` (Synaptic/apt), openSUSE/Fedora `.rpm`, Windows `.zip`, macOS `.app` em `desktop/README.md`; Android/iOS pelo navegador; TempleOS fora, sem rede
+- [x] Núcleo da página inicial (decisão do Gustavo, 08/12/2026): só tarefa/livros + chaves + um botão + resposta/progresso; todo o resto é supérfluo e mora só em Mais opções, recolhido, sem competir com o núcleo nem pesar na abertura
+- [x] Sem chave pública embutida: sem chave, tutorial de IA gratuita, exemplo sem chave, prompt pronto pra copiar e Ollama local; chave pública em site estático é legível por qualquer pessoa e abusável até queimar a cota (motivo completo no diário)
 - [ ] Instalar os pacotes numa máquina de verdade e testar com chave real no Android (teste da comunidade) e corrigir tickets — pacotes soltos, sem repositório APT/OBS e sem assinatura Windows/Apple
 - [ ] Só função nova se a comunidade pedir no teste
 

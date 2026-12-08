@@ -119,6 +119,8 @@ Site ?v=labs41, 37 línguas. Software pronto pra comunidade testar: instalar os 
 - [x] 🧪 IA Labs — donate for more · Fase Hospital de Saúde Mental das APIs (canto superior direito), experimental OFF em toda abertura; Saber mais na bolha com exemplos de APIs gratuitas (Gemini, Groq, OpenRouter, NVIDIA, Mistral — confira o limite, chave só na aba)
 - [x] Branches versão atual × Experimental e seção “Escolha sua versão” (pt/en), acompanhando a 1.1 em desenvolvimento do Tradutor; diário de desenvolvimento pt/en no repo do Tradutor
 - [x] Caixa de ferramentas de PDF no Tradutor (branch `experimental` dele, item do roadmap pt/en): juntar, comprimir, numerar e entregar sem mandar arquivo pra servidor de ninguém — valor para agência/editora; a Sala acompanha o registro, sem função nova aqui
+- [x] Núcleo da página inicial (decisão do Gustavo, 08/12/2026): só tarefa/livros + chaves + um botão + resposta/progresso; todo o resto é supérfluo e mora só em Mais opções, recolhido, sem competir com o núcleo nem pesar na abertura
+- [x] Sem chave pública embutida: sem chave, tutorial de IA gratuita, exemplo sem chave, prompt pronto pra copiar e Ollama local; chave pública em site estático é legível por qualquer pessoa e abusável até queimar a cota (motivo completo no diário)
 - [ ] Testar com chave real no Android da comunidade e corrigir tickets
 - [ ] Só função nova se a comunidade pedir no teste
 

@@ -1,3 +1,8 @@
+## Núcleo da página inicial e sem chave pública (08/12/2026)
+
+- Decisão do Gustavo registrada em README pt/en, roadmap, `docs/README.md` e diário: o núcleo da página inicial é só tarefa/livros + chaves + um botão + resposta/progresso. Todo o resto é supérfluo: mora só em Mais opções, recolhido, sem competir com o núcleo nem pesar na abertura (lazy, fora do caminho crítico). Só documentação; site continua `labs41`, nenhuma função mexida.
+- Sem chave pública embutida também: quem não tem chave usa o tutorial de IA gratuita, o exemplo sem chave, o prompt pronto pra copiar e colar ou o Ollama local. Chave pública em site estático (GitHub Pages, sem servidor) fica legível no código por qualquer pessoa: dá pra copiar, usar fora da Sala e abusar até queimar a cota — e quem paga a conta é o dono da chave. Motivo completo no diário.
+
 ## Separação: Minetest/voxel fora do Tradutor (08/12/2026)
 
 - Decisão registrada em README pt/en, roadmap, `docs/README.md` e diário: Minetest/voxel saem do Tradutor; Sala/Minecraft/Minetest continuam separados aqui, voxel opcional e desligado em toda abertura, sem travar o principal. Só documentação; site continua `labs41`.
