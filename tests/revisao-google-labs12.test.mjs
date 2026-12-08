@@ -15,4 +15,4 @@ await trainSchool({topic:'frações',keys:{groq:'x'},teacherParams:{temperature:
 assert.ok(bodies.length>=2);
 assert.equal(bodies[0].temperature,0.2,'aluna sem params do professor');
 assert.deepEqual([bodies.at(-1).temperature,bodies.at(-1).max_tokens],[0.3,222],'professora com params');
-console.log('sala revisao-google-labs18 ok');
+console.log('sala revisao-google-labs19 ok');

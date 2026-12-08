@@ -1,3 +1,8 @@
+## ?v=labs19 — Qualidade: CSP, testes, performance (08/12/2026)
+
+- CSP no HTML (object/base/form travados, script só do site + CDN/Google Tradutor, YouTube em frame, APIs/localhost em connect) e referrer enxuto.
+- Auditoria P0–P3 registrada; abertura leve e motores sob demanda mantidos.
+
 ## ?v=labs18 — noKey e URL local (08/12/2026)
 
 - Ollama/LM Studio/LAN no campo único: `ollama` ou URL local entra como sala sem chave, com o endereço colado preservado como endpoint e sem Authorization. Só entra na rota depois de colado.
