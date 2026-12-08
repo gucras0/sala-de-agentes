@@ -1,4 +1,4 @@
-import {PROVIDERS,detectProvider,stripProviderHint,localEndpoint,runSchool,classify,buildPrompt,trainSchool,memoryPrompt,examSchool,reportCard,notebookMarkdown,graduated,EXAMPLE_SCHOOL} from './escola.js?v=labs40';
+import {PROVIDERS,detectProvider,stripProviderHint,localEndpoint,runSchool,classify,buildPrompt,trainSchool,memoryPrompt,examSchool,reportCard,notebookMarkdown,graduated,EXAMPLE_SCHOOL} from './escola.js?v=labs41';
 // Leve na abertura (teste de campo: demora + complexidade): só a
 // escola entra no caminho crítico. Música, livros e fundo/voxel
 // carregam sob demanda — idle, interação ou uso de verdade — e
@@ -6,7 +6,7 @@ import {PROVIDERS,detectProvider,stripProviderHint,localEndpoint,runSchool,class
 const SPOTIFY_PLAYLIST_URL='https://open.spotify.com/playlist/4FcsvqnYYddP4p4T5T4K4C';
 let fundo=null,fundoP=null;
 function loadFundo(){if(fundo)return Promise.resolve(fundo);
- if(!fundoP)fundoP=import('./fundo.js?v=labs40').then(m=>fundo=m);
+ if(!fundoP)fundoP=import('./fundo.js?v=labs41').then(m=>fundo=m);
  return fundoP;}
 const idle=fn=>{if('requestIdleCallback'in window)requestIdleCallback(fn,{timeout:2500});
  else setTimeout(fn,1200);};
@@ -29,15 +29,47 @@ function applyDict(){
   renderRooms();renderStats();renderLibrary();renderSessionLibrary();renderMemory();renderVoxelSide();if($('#moreSchool')?.open)renderRoomCards();
 }
 let langToken=0;
-async function setLang(code){
+// Idioma escolhido fica (campo: "website muda idioma sozinho").
+// Causas corrigidas: fetch do dicionário que falhava/expirava
+// aplicava dicionário vazio (tela virava nome de chave) e ainda
+// gravava a preferência por cima; código salvo com região
+// (pt-BR, he-IL) caía pra pt e sobrescrevia a escolha; abrir o
+// site gravava o idioma do sistema como se fosse escolha.
+function normalizeLang(code){
+  const raw=String(code||'').trim();if(!raw)return null;
+  const exact=LANGS.find(l=>l[0]===raw);if(exact)return exact[0];
+  const lower=LANGS.find(l=>l[0].toLowerCase()===raw.toLowerCase());if(lower)return lower[0];
+  const base=raw.toLowerCase().split('-')[0];
+  const byBase=LANGS.find(l=>l[0]===base);return byBase?byBase[0]:null;
+}
+async function fetchDict(code){
+  for(let attempt=0;attempt<2;attempt++){
+    try{const ctl=new AbortController();const timer=setTimeout(()=>ctl.abort(),4000);
+     const r=await fetch(`assets/i18n/${code}.json?v=labs41`,{signal:ctl.signal});
+     clearTimeout(timer);
+     if(!r.ok)continue;
+     const loaded=await r.json();
+     if(loaded&&loaded.title&&loaded.send)return loaded;
+    }catch{/* tenta de novo; falhar não troca idioma nenhum */}
+  }
+  return null;
+}
+async function setLang(code,chosenByUser=false){
   const mine=++langToken; // troca rápida: só a última escolha aplica
-  const wanted=LANGS.some(l=>l[0]===code)?code:'pt';
-  let loaded={};
-  try{const ctl=new AbortController();const timer=setTimeout(()=>ctl.abort(),1500);
-   loaded=await(await fetch(`assets/i18n/${wanted}.json?v=labs40`,{signal:ctl.signal})).json();clearTimeout(timer);}catch{loaded={};}
-  if(mine!==langToken)return;
+  const wanted=normalizeLang(code);
+  if(!wanted)return; // código desconhecido: nada muda, nada grava
+  const loaded=await fetchDict(wanted);
+  if(mine!==langToken)return; // escolha mais nova venceu a corrida
+  if(!loaded){ // dicionário não veio: mantém idioma e preferência
+    const sel=$('#lang');if(sel)sel.value=lang;
+    const st=$('#status');
+    if(st)st.textContent=msg('Não consegui carregar o idioma escolhido; mantive o atual e sua preferência continua guardada.','Could not load the chosen language; I kept the current one and your preference stays saved.');
+    return;
+  }
   lang=wanted;dict=loaded;
-  saveLocal('sala-lang',lang);$('#lang').value=lang;applyDict();
+  if(chosenByUser)saveLocal('sala-lang',lang); // só escolha da pessoa grava
+  const sel=$('#lang');if(sel)sel.value=lang;
+  applyDict();
 }
 // chaves: só memória da aba, nunca localStorage
 const keys={},models={},endpoints={};let projectId='';let teacherParams={};
@@ -120,7 +152,7 @@ let lastAnswer='',lastPrompt='';
 let livros=[];
 async function addBooks(files){
  const status=$('#booksStatus');const falhas=[];
- const {extractBookText}=await import('./livros.js?v=labs40');
+ const {extractBookText}=await import('./livros.js?v=labs41');
  // Extração local em paralelo (ordem preservada): vários livros
  // não esperam um pelo outro; imagem sem texto falha sem fingir.
  const extracted=await Promise.all(files.map(async f=>{
@@ -295,13 +327,13 @@ function renderSessionLibrary(){
 async function init(){
   const sel=$('#lang');
   for(const[code,name]of LANGS){const o=document.createElement('option');o.value=code;o.textContent=name;sel.append(o);}
-  sel.onchange=()=>setLang(sel.value);
-  const sys=(navigator.language||'pt').toLowerCase().split('-')[0];
+  sel.onchange=()=>setLang(sel.value,true);
+  const sys=normalizeLang(navigator.language)||'pt';
   // Tela responde já: campo de chave e botões existem antes do
   // dicionário chegar. Antes, tudo esperava o fetch da língua
   // (até 1,5s de tela morta no Android = "não funciona").
   renderRooms();renderStats();renderLibrary();renderMemory();
-  void setLang((()=>{try{return localStorage.getItem('sala-lang')}catch{return null}})()||(LANGS.some(l=>l[0]===sys)?sys:'pt'));
+  void setLang(normalizeLang((()=>{try{return localStorage.getItem('sala-lang')}catch{return null}})())||sys);
   $('#send').onclick=send;
   $('#newTask').onclick=()=>{$('#task').value='';$('#code').value='';$('#answer').textContent='';$('#status').textContent='';$('#task').focus()};
   $('#seeMinecraft').onclick=e=>{let tem=livros.length>0;
@@ -385,7 +417,7 @@ $('#loadExample').onclick=()=>{renderSubjects();const topic=lang==='pt'?EXAMPLE_
   {const mt=$('#musicOn');try{mt.checked=localStorage.getItem('sala-musica-on')!=='0'}catch{}
    let music=null,musicP=null;
    const loadMusic=()=>{if(music||musicP||!mt.checked)return;
-     musicP=import('./musica.js?v=labs40').then(m=>{music=m.createMusic({bgMount:$('#music')});music.setEnabled(mt.checked);}).catch(()=>{});};
+     musicP=import('./musica.js?v=labs41').then(m=>{music=m.createMusic({bgMount:$('#music')});music.setEnabled(mt.checked);}).catch(()=>{});};
    mt.onchange=()=>{try{saveLocal('sala-musica-on',mt.checked?'1':'0')}catch{}
      if(mt.checked)loadMusic();else music?.setEnabled(false);};
    // Fora do caminho crítico: player do YouTube só no idle ou na
@@ -394,8 +426,8 @@ $('#loadExample').onclick=()=>{renderSubjects();const topic=lang==='pt'?EXAMPLE_
      const first=()=>{window.__interacted=true;loadMusic();
        for(const ev of['pointerdown','keydown'])window.removeEventListener(ev,first);};
      for(const ev of['pointerdown','keydown'])window.addEventListener(ev,first,{passive:true});}}
-  const rc=$('#repairCache');if(rc)rc.onclick=async()=>{const m=await import('./qualidade.js?v=labs40');await m.repairCache(window.caches,['sala-agentes-']);location.reload()};
-  if('serviceWorker'in navigator)idle(()=>navigator.serviceWorker.register('sw.js?v=labs40',{updateViaCache:'none'}).catch(()=>{}));
+  const rc=$('#repairCache');if(rc)rc.onclick=async()=>{const m=await import('./qualidade.js?v=labs41');await m.repairCache(window.caches,['sala-agentes-']);location.reload()};
+  if('serviceWorker'in navigator)idle(()=>navigator.serviceWorker.register('sw.js?v=labs41',{updateViaCache:'none'}).catch(()=>{}));
   {const fs=document.querySelector('#freeSearch');if(fs)fs.oninput=()=>{const q=fs.value.toLowerCase();document.querySelectorAll('#freeIndex li').forEach(li=>li.hidden=!li.dataset.free.includes(q));};}
   // Upload de parâmetros do professor: vale nas chamadas da
   // professora (treino/prova). Chave de API no arquivo é ignorada.

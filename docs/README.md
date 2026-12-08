@@ -18,7 +18,7 @@ Ninguém precisa usar a sala direto: o mesmo conector guiado mora dentro do [Tra
 
 **IA Labs começa desligado.** O experimental (partida de fundo, voxel, Golly) está OFF em toda abertura, mesmo colando a API. Quem quiser liga no ON/OFF; quem não quiser nem vê. Tarefa e treino funcionam igual sem ele.
 
-**Onde roda:** no navegador (Web, Android e iOS, sem instalar) ou no computador — Linux `.deb` (Synaptic/apt), openSUSE/Fedora `.rpm` (zypper), Windows `.zip` e macOS `.app`, detalhes em [`desktop/README.md`](../desktop/README.md). TempleOS ficou de fora: não tem rede. Site, pacotes desktop, plugin Minecraft, mod Minetest/Luanti e replay estão uniformes na versão `labs40` (site `?v=labs40`), sem snapshot antigo, 37 línguas (português primeiro, guarani em segundo, inglês em terceiro; hebraico, árabe e persa em RTL).
+**Onde roda:** no navegador (Web, Android e iOS, sem instalar) ou no computador — Linux `.deb` (Synaptic/apt), openSUSE/Fedora `.rpm` (zypper), Windows `.zip` e macOS `.app`, detalhes em [`desktop/README.md`](../desktop/README.md). TempleOS ficou de fora: não tem rede. Site, pacotes desktop, plugin Minecraft, mod Minetest/Luanti e replay estão uniformes na versão `labs41` (site `?v=labs41`), sem snapshot antigo, 37 línguas (português primeiro, guarani em segundo, inglês em terceiro; hebraico, árabe e persa em RTL).
 
 ## Chaves e privacidade
 Chave fica só na memória da aba: fechou, sumiu. A tarefa vai direto do seu navegador pra IA escolhida. Estatísticas (tarefas, chamadas, economia estimada) e biblioteca de tarefas ficam só no seu aparelho. Nada é enviado pra nós — não há servidor nosso, é GitHub Pages. Detalhe em [`privacidade-lgpd.md`](privacidade-lgpd.md).
@@ -31,7 +31,7 @@ Gemini, Claude, ChatGPT/OpenAI, DeepSeek, Mistral, Groq, NVIDIA, OpenRouter, xAI
 
 ## Roadmap
 - [x] Escola KISS em tela única: tarefa/livros, chave opcional ali mesmo, um botão, resposta; resto em Mais opções recolhido, rodapé recolhido
-- [x] Abertura leve medida (`labs40`): JS crítico 131.554 → 68.853 bytes, lazy de fundo/voxel/música/livros/qualidade, pré-cache só do crítico + pt/en, cache de resposta na aba e erro legível sem chave/matéria — diário em `diario-de-desenvolvimento.md`
+- [x] Abertura leve medida (`labs41`): JS crítico 131.554 → 68.853 bytes, lazy de fundo/voxel/música/livros/qualidade, pré-cache só do crítico + pt/en, cache de resposta na aba e erro legível sem chave/matéria — diário em `diario-de-desenvolvimento.md`
 - [x] APIs com a chave da pessoa, só na aba; simples pra barata, difícil pra forte, escalada automática
 - [x] Uma IA treina a outra no conteúdo da pessoa: boletim, prova, caderno, formatura, reforço positivo
 - [x] Playground pedagogia marista + construtivismo, templates de aula, fontes citadas (inclusive artigos coreanos)

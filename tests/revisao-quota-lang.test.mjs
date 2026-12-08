@@ -16,7 +16,7 @@ test('todo guardar passa pelo saveLocal com rede (quota)', () => {
 test('setLang: última escolha vence, fetch com teto, tela não espera', () => {
   assert.match(app, /let langToken=0/);
   assert.match(app, /if\(mine!==langToken\)return/);
-  assert.match(app, /setTimeout\(\(\)=>ctl\.abort\(\),1500\)/);
+  assert.match(app, /setTimeout\(\(\)=>ctl\.abort\(\),4000\)/);
   assert.match(app, /async function init\(\)/);
   assert.match(app, /void setLang\(/, 'tela responde antes do dicionário');
 });
