@@ -105,3 +105,7 @@ assert.equal(automatonVoxels(glider).length,5);
 console.log('golly-automato.test OK');
 assert.ok(idxS.includes('serverToggle')&&idxS.includes('Servidor Minecraft'));
 console.log('lateral-servidor-bots-golly.test OK');
+
+// experimental começa off
+assert.ok(app.includes("localStorage.getItem('sala-voxel-on')==='1'"),'experimental começa off');
+assert.ok(!html.includes('id="iaLabsOn" checked')&&!html.includes('id="voxelOn" checked'),'checkboxes experimental desmarcados');

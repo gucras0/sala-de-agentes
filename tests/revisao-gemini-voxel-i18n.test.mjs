@@ -134,7 +134,7 @@ for(const k of novas.filter(k=>k!=='streamingTitle'))
  assert.ok(html.includes(`>${dicts.pt[k]}<`),`fallback pt de ${k}`);
 // rótulo traduzido não é apagado pelo status dinâmico nem pelo input
 assert.ok(html.includes('<span data-i18n="minecraftServer">'),'rótulo do servidor em span próprio');
-assert.ok(html.includes('<span id="serverStatus">ON</span>'),'status dinâmico em span separado');
+assert.ok(html.includes('<span id="serverStatus">OFF</span>'),'status dinâmico em span separado');
 assert.ok(!app.includes("Servidor Minecraft: ${"),'app.js não sobrescreve o rótulo traduzido');
 assert.match(html,/<span data-i18n="teacherParams">[^<]*<\/span> <input id="teacherParamsFile"/,
  'teacherParams em span: applyDict não apaga o input');
