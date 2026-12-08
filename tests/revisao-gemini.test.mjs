@@ -91,3 +91,37 @@ for (const [id, key] of [['lang', 'language'], ['guideBar', 'progress'], ['diffi
   assert.ok(tag.includes(`aria-label="${dicts.pt[key]}"`), `#${id} fallback inicial = pt.${key}`);
 }
 console.log('aria-i18n OK 37 línguas x', Object.keys(dicts.pt).length, 'chaves');
+
+// --- (3) SW: put no cache dentro de waitUntil ---
+// Sem waitUntil o navegador pode suspender o SW logo após responder
+// e a gravação no cache nunca acontece.
+{
+  const handlers = {};
+  let waited = null, putDone = false;
+  const sandbox = {
+    console, URL, Response,
+    location: {origin: ORIGIN},
+    fetch: async () => new Response('novo', {status: 200}),
+    caches: {
+      open: async () => ({addAll: async () => {}, put: async () => { putDone = true; }}),
+      keys: async () => [], delete: async () => true,
+      match: async () => undefined,
+    },
+    self: {
+      addEventListener: (type, fn) => { handlers[type] = fn; },
+      skipWaiting: async () => {}, clients: {claim: async () => {}},
+    },
+  };
+  vm.createContext(sandbox);
+  vm.runInContext(swSrc, sandbox);
+  let promised;
+  handlers.fetch({request: req('/sala-agentes/assets/app.js', 'cors'),
+    respondWith: p => { promised = p; },
+    waitUntil: p => { waited = p; }});
+  const r = await promised;
+  assert.equal(await r.text(), 'novo');
+  assert.ok(waited, 'cache put registrado em waitUntil');
+  await waited;
+  assert.equal(putDone, true, 'put concluiu dentro do waitUntil');
+}
+console.log('sw-waituntil-cache OK');

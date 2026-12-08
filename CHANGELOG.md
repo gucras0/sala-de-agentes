@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-07 — rev3 (SW waitUntil)
+- Service worker: a gravação no cache entra no `waitUntil` do evento fetch. Sem isso o navegador podia suspender o SW logo após responder e o `put` nunca acontecer — cache furado sem erro nenhum. Cache `rev3`, SW v8, teste de comportamento novo em `revisao-gemini.test.mjs`.
+
 ## 2026-12-07 — linguas37 (tupi, sumério e malaio)
 - **37 línguas:** tupi (tupinambá, `tup`), sumério (`sux`, transliteração latina) e malaio (`ms`) na interface inteira (110 chaves, guarani em segundo, inglês em terceiro) e nos READMEs (37, na raiz, regra do projeto).
 - Termos modernos em tupi/sumério são compostos descritivos das raízes das línguas, consistentes, sem fingir atestação antiga; nome próprio e formato ficam como são.
