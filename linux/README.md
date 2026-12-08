@@ -16,18 +16,18 @@ O binário vai em base64 neste repositório (o envio por aqui só aceita texto).
 Baixe a pasta `linux/` (ou clone o repo) e decodifique:
 
 ```sh
-base64 -d sala-de-agentes_1.0.0+labs37_all.deb.b64 > sala-de-agentes_1.0.0+labs37_all.deb
+base64 -d sala-de-agentes_1.0.0+labs39_all.deb.b64 > sala-de-agentes_1.0.0+labs39_all.deb
 sha256sum -c SHA256SUMS
 ```
 
 Depois, um dos dois jeitos:
 
 - **Synaptic:** menu **Arquivo → Adicionar pacotes baixados**, escolher o `.deb`.
-- **Terminal:** `sudo apt install ./sala-de-agentes_1.0.0+labs37_all.deb`
+- **Terminal:** `sudo apt install ./sala-de-agentes_1.0.0+labs39_all.deb`
 
 Pra desinstalar: `sudo apt remove sala-de-agentes` (ou pelo Synaptic).
 
-**Versão honesta:** o pacote publicado é um snapshot `labs37`; o site já está em `labs38` (atualização de textos da interface nas 37 línguas). O pacote funciona igual, só com os textos da época. Pra conteúdo atual, remonte do código-fonte (abaixo) — o script já gera com nome `labs38`.
+**Versão uniforme `labs39`:** site, pacotes desktop, plugin Minecraft, mod Minetest/Luanti e replay estão todos na mesma versão `labs39` — o pacote publicado é o site atual, sem snapshot antigo.
 
 Honestidade: é um `.deb` solto — ainda não está num repositório APT nem no
 Debian, então ele não aparece na busca do Synaptic pra todo mundo; quem baixa
@@ -41,7 +41,7 @@ Na raiz do repositório clonado:
 python3 linux/build-deb.py
 ```
 
-Isso gera `sala-de-agentes_1.0.0+labs38_all.deb` na pasta `linux/`, a partir dos
+Isso gera `sala-de-agentes_1.0.0+labs39_all.deb` na pasta `linux/`, a partir dos
 arquivos atuais do repo (sem testes, sem `.github`, sem worker e sem os
 pacotes das outras plataformas). Precisa de
 `dpkg-deb` (pacote `dpkg-dev` ou o próprio `dpkg`).

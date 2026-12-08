@@ -1,6 +1,6 @@
 import pathlib, shutil, zipfile, base64, hashlib, os, stat
 HOME=pathlib.Path.home()
-APPS=[dict(repo=pathlib.Path(__file__).resolve().parent.parent, pkg="sala-de-agentes", name="Sala de Agentes", ver="1.0.0+labs38", port=8766)]
+APPS=[dict(repo=pathlib.Path(__file__).resolve().parent.parent, pkg="sala-de-agentes", name="Sala de Agentes", ver="1.0.0+labs39", port=8766)]
 SKIP={"tests",".github","ci-local.mjs","worker","linux","windows","macos","desktop","opensuse"}
 def site_files(src):
     for item in sorted(src.iterdir()):

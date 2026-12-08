@@ -18,7 +18,7 @@ Ninguém precisa usar a sala direto: o mesmo conector guiado mora dentro do [Tra
 
 **IA Labs começa desligado.** O experimental (partida de fundo, voxel, Golly) está OFF em toda abertura, mesmo colando a API. Quem quiser liga no ON/OFF; quem não quiser nem vê. Tarefa e treino funcionam igual sem ele.
 
-**Onde roda:** no navegador (Web, Android e iOS, sem instalar) ou no computador — Linux `.deb` (Synaptic/apt), openSUSE/Fedora `.rpm` (zypper), Windows `.zip` e macOS `.app`, detalhes em [`desktop/README.md`](../desktop/README.md). TempleOS ficou de fora: não tem rede. Os pacotes desktop publicados são snapshot `labs37`; o site já está em `labs38` (textos da interface atualizados) — remontar do código-fonte gera pacote `labs38`. Versão atual do site: `?v=labs38`, 37 línguas (português primeiro, guarani em segundo, inglês em terceiro; hebraico, árabe e persa em RTL).
+**Onde roda:** no navegador (Web, Android e iOS, sem instalar) ou no computador — Linux `.deb` (Synaptic/apt), openSUSE/Fedora `.rpm` (zypper), Windows `.zip` e macOS `.app`, detalhes em [`desktop/README.md`](../desktop/README.md). TempleOS ficou de fora: não tem rede. Site, pacotes desktop, plugin Minecraft, mod Minetest/Luanti e replay estão uniformes na versão `labs39` (site `?v=labs39`), sem snapshot antigo, 37 línguas (português primeiro, guarani em segundo, inglês em terceiro; hebraico, árabe e persa em RTL).
 
 ## Chaves e privacidade
 Chave fica só na memória da aba: fechou, sumiu. A tarefa vai direto do seu navegador pra IA escolhida. Estatísticas (tarefas, chamadas, economia estimada) e biblioteca de tarefas ficam só no seu aparelho. Nada é enviado pra nós — não há servidor nosso, é GitHub Pages. Detalhe em [`privacidade-lgpd.md`](privacidade-lgpd.md).
