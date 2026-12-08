@@ -4,7 +4,7 @@
 
 **Anon, ngqo ephuzwini:** vula [idemo ebukhoma](https://gucras0.github.io/sala-de-agentes/), yihlole ku-Android ngokhiye wakho wangempela — akukho ukubhalisa, akukho ukufaka, ukhiye uhlala kule thebhu kuphela. Yephukile? Vula ithikithi usho idivayisi nesinyathelo lapho ime khona.
 
-**Linux (.deb):** [sala-de-agentes](linux/README.md) — Debian/Ubuntu/Mint, Synaptic/apt.
+**Windows · macOS · Linux (.deb):** [sala-de-agentes](desktop/README.md) — offline no aparelho.
 
 [⛏️ Bona ama-AI ku-Minecraft](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1)
 

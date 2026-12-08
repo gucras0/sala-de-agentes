@@ -4,7 +4,7 @@
 
 **Anon, lige til sagen:** åbn [live-demoen](https://gucras0.github.io/sala-de-agentes/), test den på Android med din rigtige nøgle — ingen tilmelding, ingen installation, nøglen bliver kun i denne fane. Gik den i stykker? Åbn en sag med enheden og trinnet, hvor den stoppede.
 
-**Linux (.deb):** [sala-de-agentes](linux/README.md) — Debian/Ubuntu/Mint, Synaptic/apt.
+**Windows · macOS · Linux (.deb):** [sala-de-agentes](desktop/README.md) — offline no aparelho.
 
 [⛏️ Se AI'erne i Minecraft](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1)
 

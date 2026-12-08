@@ -4,7 +4,7 @@
 
 **Anon, nhe'enga añetépe:** eipe'a [a'anga oikobéba](https://gucras0.github.io/sala-de-agentes/), eha'ã Android-pe nde mbokendaba añetéba ndive — jehaí'ỹre, ñemohendá'ỹre, mbokendaba opyta ko kuatiápe añónte. Oñembyaípa? Eipe'a peteĩ kuatia emombe'úbo mba'e tembiporu ha moõpa opyta.
 
-**Linux (.deb):** [sala-de-agentes](linux/README.md) — Debian/Ubuntu/Mint, Synaptic/apt.
+**Windows · macOS · Linux (.deb):** [sala-de-agentes](desktop/README.md) — offline no aparelho.
 
 [⛏️ Ehecha akanga'anga-kuéra Minecraft-pe](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1)
 

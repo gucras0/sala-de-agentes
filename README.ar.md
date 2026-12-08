@@ -4,7 +4,7 @@
 
 **يا أنون، مباشرة إلى الهدف:** افتح [العرض الحي](https://gucras0.github.io/sala-de-agentes/)، وجرّبه على أندرويد بمفتاحك الحقيقي — بلا تسجيل وبلا تثبيت، والمفتاح يبقى في علامة التبويب هذه فقط. تعطّل؟ افتح تذكرة واذكر الجهاز والخطوة التي توقف عندها.
 
-**Linux (.deb):** [sala-de-agentes](linux/README.md) — Debian/Ubuntu/Mint, Synaptic/apt.
+**Windows · macOS · Linux (.deb):** [sala-de-agentes](desktop/README.md) — offline no aparelho.
 
 [⛏️ شاهد الذكاءات الاصطناعية في Minecraft](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1)
 

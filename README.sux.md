@@ -4,7 +4,7 @@
 
 **Anon, inim-šà-šè:** [igi-šà ti-la](https://gucras0.github.io/sala-de-agentes/) bad, Android-a šà-inim zi-zu-da igi-šúm — mu-šar nu, é-dù nu, šà-inim tab-bi-ta-àm. Hul? Dub šúm, a-na gigir ù har-ta gub-ba šar.
 
-**Linux (.deb):** [sala-de-agentes](linux/README.md) — Debian/Ubuntu/Mint, Synaptic/apt.
+**Windows · macOS · Linux (.deb):** [sala-de-agentes](desktop/README.md) — offline no aparelho.
 
 [⛏️ Ĝeštug-kin Minecraft-a igi](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1)
 

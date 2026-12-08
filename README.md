@@ -4,7 +4,7 @@
 
 **Anon, direto ao ponto:** abra a [demonstração ao vivo](https://gucras0.github.io/sala-de-agentes/), teste no Android com a sua chave de verdade — sem cadastro, sem instalar, a chave fica só nesta aba. Quebrou? Abra um ticket dizendo o aparelho e o passo onde parou.
 
-**Linux (.deb):** [sala-de-agentes](linux/README.md) — Debian/Ubuntu/Mint, Synaptic/apt.
+**Windows · macOS · Linux (.deb):** [sala-de-agentes](desktop/README.md) — offline no aparelho.
 
 [⛏️ Ver as IAs no Minecraft](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1)
 

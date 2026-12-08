@@ -4,7 +4,7 @@
 
 **Anon, straight to the point:** open the [live demo](https://gucras0.github.io/sala-de-agentes/), test it on Android with your real key — no sign-up, no install, the key stays only in this tab. Broke? Open an issue saying the device and the step where it stopped.
 
-**Linux (.deb):** [sala-de-agentes](linux/README.md) — Debian/Ubuntu/Mint, Synaptic/apt.
+**Windows · macOS · Linux (.deb):** [sala-de-agentes](desktop/README.md) — offline no aparelho.
 
 [⛏️ See the AIs in Minecraft](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1)
 
