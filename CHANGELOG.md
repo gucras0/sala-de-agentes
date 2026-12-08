@@ -1,3 +1,8 @@
+## ?v=labs23 — CI e documentação de qualidade (08/12/2026)
+
+- CI reforçado (`.github/workflows/ci.yml`): sintaxe de todos os módulos, 23 testes do `qualidade.js` (`node --test tests/qualidade.test.mjs`) e suíte completa a cada push/PR.
+- Documentação em `docs/README.md`: o `qualidade.js` é idêntico byte a byte na Sala e no Tradutor (md5 conferido) — mexeu num, copia para o outro.
+
 ## ?v=labs22 — qualidade.js novo + língua indígena (08/12/2026)
 
 - `assets/qualidade.js` substituído pela versão revisada enviada de fora (mesmo arquivo, byte a byte, nos dois sites — md5 conferido no teste): auditoria i18n sem falso positivo em ja/zh/th e com paridade de placeholders, reparo de cache só com prefixo do próprio app, cleanup aguardado, version skew só em arquivo local, axe-lite e RTL completos, storage sem prompt repetido e golden comparado pelo corpo inteiro.

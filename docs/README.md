@@ -122,3 +122,14 @@ A escola inteira continua com o motor próprio de ~16 KB, 11 provedores com a ch
 ## Referência: EleutherAI Minetester
 
 Ambiente de RL totalmente aberto sobre o Minetest (EleutherAI): https://blog.eleuther.ai/minetester-intro/ — pilha transparente e open-source, API de modding com recompensa relayada ao cliente, sincronização cliente-servidor em lockstep determinístico e operação headless, pensado para pesquisa de alinhamento e interação multi-agente/humano-agente. Aqui é referência, não dependência: o nosso `createMinetesterEnv` (assets/voxel.js, idêntico nos dois sites) implementa essas três ideias leve no navegador — recompensa por bloco/trecho do livro, mesma seed + mesmas ações = mesmo mundo, replay headless sem canvas. Experimental atrás do IA Labs, começando OFF; o site simples funciona primeiro.
+
+## CI e qualidade
+
+`.github/workflows/ci.yml` roda a cada push/PR: sintaxe de todos os
+módulos (`node --check assets/*.js`), os 23 testes do
+`assets/qualidade.js` (`node --test tests/qualidade.test.mjs` —
+revisão externa + língua indígena: NFC, puso, tofu, glossário
+aglutinante, procedência, soberania, TMX/CSV) e a suíte completa.
+O `qualidade.js` é idêntico, byte a byte, na Sala e no Tradutor de
+Livros (md5 conferido ao instalar): mexeu num, copia para o outro,
+senão os dois sites divergem em silêncio.
