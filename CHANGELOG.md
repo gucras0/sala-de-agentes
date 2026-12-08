@@ -1,3 +1,9 @@
+## ?v=labs22 — qualidade.js novo + língua indígena (08/12/2026)
+
+- `assets/qualidade.js` substituído pela versão revisada enviada de fora (mesmo arquivo, byte a byte, nos dois sites — md5 conferido no teste): auditoria i18n sem falso positivo em ja/zh/th e com paridade de placeholders, reparo de cache só com prefixo do próprio app, cleanup aguardado, version skew só em arquivo local, axe-lite e RTL completos, storage sem prompt repetido e golden comparado pelo corpo inteiro.
+- Língua indígena no mesmo módulo: `nfc`/`unicodeAudit` (NFC, apóstrofos/puso misturados só avisados, nunca convertidos; U+FFFD, mojibake, fonte legada de PDF, invisíveis, diacrítico solto), `missingGlyphs` (tofu, ex.: g̃), `tokenizeWords`/`wordCount` que não racham "mba'e", `glossaryConsistency` aglutinante (yvy → yvykuéra), `provenanceReport` (máquina/revisado/comunidade), retrotradução que só sinaliza pra falante revisar, soberania (`egressAllowed`: livro restrito/só local não sai do aparelho) e exportação aberta da memória em TMX/CSV.
+- 23 testes novos em `tests/qualidade.test.mjs` (exemplos em guarani), rodando com `node --test`. Adaptação mínima ao instalar: `repairCache` continua aceitando a lista de prefixos que os apps já chamavam (sem seletor, não apaga nada) e `outline:none` continua barrando mesmo com `:focus-visible` em outro lugar.
+
 ## ?v=labs21 — Qualidade revisada (08/12/2026)
 
 - Revisão externa do `qualidade.js` aplicada: ja/zh/th sem falso positivo de palavra gigante, placeholders conferidos entre línguas, reparo de cache só apaga o cache deste app (os dois sites dividem a origem do GitHub Pages), cleanup espera a Promise antes do destroy, version skew só em arquivo local, axe-lite sem falso positivo/negativo (data-alt, alt vazio, tabindex com aspas simples, comentário, outline apagado), RTL completo (text-align/float/border-left-width/cantos), storage sem prompt repetido e golden comparado pelo corpo inteiro.
