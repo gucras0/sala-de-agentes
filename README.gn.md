@@ -27,6 +27,22 @@ Software oĩma. Aty: peha'ã ha pemombe'u mba'épa oñembyai (tembiporu + paso m
 
 [Kuatiañe'ẽ ojeikuaavéva](docs/README.md) · [IA-kuéra ñembosarái jey Minecraft-pe](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1) · [Peme'ẽ Patreon-pe](https://www.patreon.com/c/rubikscubehumanrights) · [Rubik's Cube Human Rights](https://humanrights.bio.link/)
 
+## Pe ñemombe'u
+
+Kada ary, hetaiterei RPG aranduka, manga ha ñembosarái ndoguahéi araka'eve umi ohayhútavape — ndaha'éi avave ndoipotái haguére, ñembohasa mbegue, hepy ha oñembotypy editora-kuéra rapykuépe haguére katu. Peteĩ mitã Brasil-pe, peteĩ guarani ñe'ẽhára frontera-pe, peteĩ ohayhuva Taiwan-pe: oha'arõ ary-kuéra, térã opa ára.
+
+Ore rojapo pe osẽha. **Rubik's Cube Human Rights Translator** omba'apo paite nde navegador-pe — ñemohenda'ỹre, ñemboheraguapy'ỹre, servidor ndohechái nde aranduka. Emoinge pe PDF, emoinge nde IA llave, eiporavo oimeraẽ ñe'ẽ Yvy ári, eikutu peteĩ botón. Osẽ aranduka ambue ñe'ẽme, oñemohenda kuatiañe'ẽ kuatiañe'ẽ rehe, tuichakue ypy, ta'anga hendápe, oĩma oñembokuatia hag̃ua. Manga oguereko gueteri iñe'ẽ renda ha ipu ñe'ẽ. Ñe'ẽ jehai oguereko gueteri iñembohovái ára. Peteĩ biblioteca tuichakue oñembohasa peteĩ ñembohovái ryepýpe reke aja.
+
+Ha ndojapói mba'e pyahu: nde ñe'ẽ ryru ha nde aranduka referencia omboguata kada ñe'ẽ, ojehechauka apakua guive índice peve, ñemohenda ko'ápegua peteĩ IA ñemondo pyahu oñegasta mboyve. 37 ñe'ẽ interfaz-pe — guarani mokõiha, hebreo ha árabe akatúa guive asu peve, tupi ha sumerio oĩ avei. Android, iOS, Linux, Windows, macOS. Código ojepe'áva MIT.
+
+Iyke rehe, **Agente-kuéra Koty**: heta IA peteĩ kotýpe, ibaratóva ojapo tembiapo hasý'ỹva, imbaretéva ombo'e ipy'ỹvape nde mba'e rehe — boletín, ñeha'ã, mbo'ehao ñemohu'ã — Minecraft-pe oñembosarái aja tapykue, ojapo yvy-kuéra omombe'úva nde aranduka.
+
+Kóva ndaha'éi startup jehechauka. Oĩma, ojeha'ãma, oñembokuatiañe'ẽma ha oĩma aty pópe, Rubik's Cube Human Rights banda jazz ipu aja guype. Ñe'ẽ ha'e ñemombarete yma. PDF oiké, aranduka osẽ — oñembokuatia hag̃ua ha oñemoĩ colonialismo renondépe.
+
+IA repy mokõi piano peteĩ jasy. Eipytyvõ oréve ani hag̃ua opyta ipu'ỹre: https://www.patreon.com/c/rubikscubehumanrights
+
+Ajapo ko ñembohasaha ani hag̃ua avave ojejurujopy peteĩ aranduka ñembohasa rehe. Oiko chéve 2009-pe. Ikatu oiko ndéve.
+
 <details>
 <summary>Mba'e ojeikuaavéva: mba'éichapa omba'apo, ñembosarái tapykue, roadmap ha crédito-kuéra</summary>
 

@@ -27,6 +27,22 @@ Yazılım hazır. Topluluk: test edin ve neyin bozulduğunu anlatın (cihaz + du
 
 [Tam belgeler](docs/README.md) · [Yapay zekâları Minecraft'ta yeniden izle](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1) · [Patreon'da bağış yap](https://www.patreon.com/c/rubikscubehumanrights) · [Rubik's Cube Human Rights](https://humanrights.bio.link/)
 
+## Sunum
+
+Her yıl binlerce RPG kitabı, manga ve oyun, onları sevecek insanlara asla ulaşmıyor — kimse istemediği için değil, çeviri yavaş, pahalı ve yayıncıların arkasına kilitli olduğu için. Brezilya'da bir çocuk, sınırda Guarani konuşan biri, Tayvan'da bir hayran: yıllarca bekliyorlar, ya da sonsuza dek.
+
+Çıkışı biz inşa ettik. **Rubik's Cube Human Rights Translator** tamamen tarayıcınızda çalışır — kurulum yok, kayıt yok, kitabınızı okuyan bir sunucu yok. PDF'i yükleyin, kendi yapay zekâ anahtarınızı yapıştırın, Dünya'daki herhangi bir dili seçin, bir düğmeye basın. Kitap öteki dilde çıkar, sayfa sayfa dizilmiş, özgün boyutunda, resimler yerinde, basılmaya hazır. Manga konuşma balonlarını ve ses yansımalarını korur. Altyazılar zamanlamalarını korur. Bütün bir kütüphane siz uyurken bir kuyrukta çevrilir.
+
+Ve uydurmaz: sözlüğünüz ve başvuru kitaplarınız her terimi yönetir, kapaktan dizine kadar denetlenir, tek bir ek yapay zekâ çağrısı bile harcanmadan önce yerel düzeltmelerle. 37 arayüz dili — Guarani ikinci, İbranice ve Arapça sağdan sola, Tupi ve Sümerce dahil. Android, iOS, Linux, Windows, macOS. MIT açık kaynak.
+
+Yanında **Ajanlar Sınıfı**: bir odada birkaç yapay zekâ, ucuz olan basit işi yapıyor, güçlü olan zayıf olanı içeriğinizle eğitiyor — karne, sınav, mezuniyet — hatta arka planda Minecraft oynuyor, kitabınızdan alıntı yapan dünyalar inşa ediyor.
+
+Bu bir girişim demosu değil. Bitmiş, test edilmiş, yayımlanmış ve zaten topluluğun elinde, altında Rubik's Cube Human Rights grubunun cazı çalıyor. Dil eski bir egemenliktir. PDF girer, kitap çıkar — basmak ve sömürgecilikle yüzleşmek için.
+
+Yapay zekâ ayda iki piyanoya mal oluyor. Çalmaya devam etmesine yardım edin: https://www.patreon.com/c/rubikscubehumanrights
+
+Bu çevirmeni, kimse bir kitap çevirisi için boğulmak zorunda kalmasın diye yaptım. 2009'da bana oldu. Size de olabilir.
+
 <details>
 <summary>Ayrıntılar: nasıl çalışır, arka plan maçı, yol haritası ve teşekkürler</summary>
 

@@ -27,6 +27,22 @@ Hazır proqram. İcma: test edin və nəyin sındığını deyin (cihaz + dayand
 
 [Tam sənədlər](docs/README.md) · [Minecraft-da süni intellektləri yenidən izlə](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1) · [Patreonda ianə et](https://www.patreon.com/c/rubikscubehumanrights) · [Rubik's Cube Human Rights](https://humanrights.bio.link/)
 
+## Təqdimat
+
+Hər il minlərlə RPG kitabı, manqa və oyun onları sevəcək insanlara heç vaxt çatmır — heç kim istəmədiyi üçün deyil, tərcümə yavaş, bahalı və nəşriyyatların arxasında kilidli olduğu üçün. Braziliyada bir uşaq, sərhəddə quarani dilində danışan biri, Tayvanda bir pərəstişkar: illərlə, ya da əbədi gözləyirlər.
+
+Biz çıxışı qurduq. **Rubik's Cube Human Rights Translator** tamamilə brauzerinizdə işləyir — quraşdırma yoxdur, qeydiyyat yoxdur, kitabınızı oxuyan server yoxdur. PDF-i yükləyin, öz süni intellekt açarınızı yapışdırın, Yer üzündə istənilən dili seçin, bir düyməni basın. Kitab o biri dildə çıxır, səhifə-səhifə düzülmüş, orijinal ölçüdə, şəkillər yerində, çap üçün hazır. Manqa öz danışıq qabarcıqlarını və səs təqlidlərini saxlayır. Subtitrlar öz vaxtlarını saxlayır. Bütün kitabxana siz yatarkən növbədə tərcümə olunur.
+
+Və o uydurmur: lüğətiniz və istinad kitablarınız hər termini idarə edir, üz qabığından indeksə qədər yoxlanılır, bir dənə də əlavə süni intellekt çağırışı xərclənmədən əvvəl yerli düzəlişlərlə. 37 interfeys dili — quarani ikinci, ivrit və ərəb sağdan sola, tupi və şumer daxildir. Android, iOS, Linux, Windows, macOS. MIT açıq mənbə.
+
+Onun yanında **Agentlər sinfi**: bir otaqda bir neçə süni intellekt, ucuz olan sadə işi görür, güclü olan zəif olanı sizin məzmununuz üzərində məşq etdirir — qiymət cədvəli, imtahan, məzuniyyət — hətta arxa planda Minecraft oynayır, kitabınızdan sitat gətirən dünyalar qurur.
+
+Bu, startap nümayişi deyil. Bitmişdir, sınaqdan keçmişdir, nəşr olunmuşdur və artıq icmanın əlindədir, altında Rubik's Cube Human Rights qrupunun cazı çalınır. Dil köhnə hökmranlıqdır. PDF içəri, kitab çölə — çap etmək və müstəmləkəçiliklə üzləşmək üçün.
+
+Süni intellekt ayda iki pianoya başa gəlir. Onun çalmağa davam etməsinə kömək edin: https://www.patreon.com/c/rubikscubehumanrights
+
+Mən bu tərcüməçini ona görə düzəltdim ki, heç kim kitab tərcüməsinə görə boğulmasın. Mənim başıma 2009-cu ildə gəldi. Sizin də başınıza gələ bilər.
+
 <details>
 <summary>Təfərrüat: necə işləyir, arxa fonda oyun, yol xəritəsi və təşəkkürlər</summary>
 

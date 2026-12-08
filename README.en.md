@@ -27,6 +27,22 @@ Finished software. Community: test it and tell us what broke (device + the step 
 
 [Full documentation](docs/README.md) · [Watch the AIs replay in Minecraft](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1) · [Donate on Patreon](https://www.patreon.com/c/rubikscubehumanrights) · [Rubik's Cube Human Rights](https://humanrights.bio.link/)
 
+## The pitch
+
+Every year, thousands of RPG books, manga and games never reach the people who would love them — not because nobody wants them, but because translation is slow, expensive, and locked behind publishers. A kid in Brazil, a Guarani speaker at the border, a fan in Taiwan: they wait years, or forever.
+
+We built the way out. **Rubik's Cube Human Rights Translator** runs entirely in your browser — no install, no signup, no server reading your book. Upload the PDF, paste your own AI key, pick any language on Earth, press one button. Out comes the book in the other language, laid out page by page, original size, art in place, ready to print. Manga keeps its balloons and onomatopoeia. Subtitles keep their timings. A whole library translates in a queue while you sleep.
+
+And it doesn't invent: your glossary and reference books rule every term, audited from cover to index, with local fixes before a single extra AI call is spent. 37 interface languages — Guarani second, Hebrew and Arabic right-to-left, Tupi and Sumerian included. Android, iOS, Linux, Windows, macOS. MIT open source.
+
+Beside it, the **Agent Classroom**: several AIs in one room, the cheap one doing the simple work, the strong one training the weak one on your content — report card, exam, graduation — even playing Minecraft in the background, building worlds that cite your book.
+
+This is not a startup demo. It's finished, tested, published, and already in community hands, with jazz from the Rubik's Cube Human Rights band playing underneath. Language is old domination. PDF in, book out — to print, and face colonialism.
+
+The AI costs two pianos a month. Help us keep it playing: https://www.patreon.com/c/rubikscubehumanrights
+
+I made this translator so no one had to be strangled for a book translation. Happened to me in 2009. Can happen to you.
+
 <details>
 <summary>Details: how it works, the background match, roadmap and credits</summary>
 

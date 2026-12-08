@@ -27,6 +27,22 @@ Perangkat lunak siap. Komunitas: uji dan ceritakan apa yang rusak (perangkat + l
 
 [Dokumentasi lengkap](docs/README.md) · [Tonton ulang AI di Minecraft](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1) · [Donasi di Patreon](https://www.patreon.com/c/rubikscubehumanrights) · [Rubik's Cube Human Rights](https://humanrights.bio.link/)
 
+## Presentasi
+
+Setiap tahun, ribuan buku RPG, manga, dan game tidak pernah sampai ke orang-orang yang akan menyukainya — bukan karena tidak ada yang menginginkannya, tetapi karena terjemahan itu lambat, mahal, dan terkunci di belakang penerbit. Seorang anak di Brasil, penutur Guarani di perbatasan, penggemar di Taiwan: mereka menunggu bertahun-tahun, atau selamanya.
+
+Kami membangun jalan keluarnya. **Rubik's Cube Human Rights Translator** berjalan sepenuhnya di browser Anda — tanpa instalasi, tanpa pendaftaran, tanpa server yang membaca buku Anda. Unggah PDF, tempel kunci AI Anda sendiri, pilih bahasa apa pun di Bumi, tekan satu tombol. Keluarlah buku dalam bahasa lain, ditata halaman demi halaman, ukuran asli, gambar di tempatnya, siap dicetak. Manga mempertahankan balon kata dan onomatopeianya. Subtitle mempertahankan waktunya. Seluruh perpustakaan diterjemahkan dalam antrean selagi Anda tidur.
+
+Dan ia tidak mengarang: glosarium dan buku referensi Anda menguasai setiap istilah, diaudit dari sampul sampai indeks, dengan perbaikan lokal sebelum satu pun panggilan AI tambahan dibelanjakan. 37 bahasa antarmuka — Guarani kedua, Ibrani dan Arab dari kanan ke kiri, Tupi dan Sumeria termasuk. Android, iOS, Linux, Windows, macOS. Sumber terbuka MIT.
+
+Di sampingnya, **Ruang Agen**: beberapa AI dalam satu ruangan, yang murah mengerjakan pekerjaan sederhana, yang kuat melatih yang lemah dengan konten Anda — rapor, ujian, kelulusan — bahkan bermain Minecraft di latar belakang, membangun dunia yang mengutip buku Anda.
+
+Ini bukan demo startup. Ini selesai, teruji, terbit, dan sudah di tangan komunitas, dengan jazz dari band Rubik's Cube Human Rights bermain di bawahnya. Bahasa adalah dominasi lama. PDF masuk, buku keluar — untuk dicetak, dan menghadapi kolonialisme.
+
+AI itu berharga dua piano sebulan. Bantu kami menjaganya tetap bermain: https://www.patreon.com/c/rubikscubehumanrights
+
+Saya membuat penerjemah ini agar tidak ada yang harus dicekik karena terjemahan buku. Terjadi pada saya pada 2009. Bisa terjadi pada Anda.
+
 <details>
 <summary>Detail: cara kerjanya, pertandingan latar, roadmap, dan kredit</summary>
 

@@ -27,6 +27,22 @@ Programska oprema je pripravljena. Skupnost: preizkusite in povejte, kaj se je p
 
 [Celotna dokumentacija](docs/README.md) · [Znova poglej UI v Minecraftu](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1) · [Doniraj na Patreonu](https://www.patreon.com/c/rubikscubehumanrights) · [Rubik's Cube Human Rights](https://humanrights.bio.link/)
 
+## Predstavitev
+
+Vsako leto tisoče knjig RPG, mang in iger nikoli ne pride do ljudi, ki bi jih imeli radi — ne zato, ker jih nihče ne želi, ampak ker je prevajanje počasno, drago in zaklenjeno za založniki. Otrok v Braziliji, govorec guaranija na meji, oboževalec na Tajvanu: čakajo leta, ali za vedno.
+
+Zgradili smo izhod. **Rubik's Cube Human Rights Translator** deluje v celoti v vašem brskalniku — brez namestitve, brez prijave, brez strežnika, ki bi bral vašo knjigo. Naložite PDF, prilepite svoj ključ umetne inteligence, izberite kateri koli jezik na Zemlji, pritisnite en gumb. Ven pride knjiga v drugem jeziku, postavljena stran za stranjo, izvirne velikosti, slike na svojem mestu, pripravljena za tisk. Manga obdrži svoje oblačke in onomatopoje. Podnapisi obdržijo svoje čase. Cela knjižnica se prevaja v vrsti, medtem ko spite.
+
+In ne izmišljuje si: vaš glosar in referenčne knjige vladajo vsakemu izrazu, revidirani od platnice do kazala, z lokalnimi popravki, preden se porabi en sam dodatni klic umetne inteligence. 37 jezikov vmesnika — guarani drugi, hebrejščina in arabščina z desne proti levi, tupi in sumerščina vključena. Android, iOS, Linux, Windows, macOS. Odprta koda MIT.
+
+Poleg njega je **Učilnica agentov**: več umetnih inteligenc v eni sobi, poceni opravlja preprosto delo, močna trenira šibko na vaši vsebini — spričevalo, izpit, diploma — celo igra Minecraft v ozadju in gradi svetove, ki citirajo vašo knjigo.
+
+To ni predstavitev zagonskega podjetja. Končano je, preizkušeno, objavljeno in že v rokah skupnosti, spodaj pa igra jazz skupine Rubik's Cube Human Rights. Jezik je stara prevlada. PDF noter, knjiga ven — za tisk in soočenje s kolonializmom.
+
+Umetna inteligenca stane dva klavirja na mesec. Pomagajte nam, da igra naprej: https://www.patreon.com/c/rubikscubehumanrights
+
+Ta prevajalnik sem naredil, da nikogar ne bi bilo treba daviti zaradi prevoda knjige. Meni se je zgodilo leta 2009. Lahko se zgodi tudi vam.
+
 <details>
 <summary>Podrobnosti: kako deluje, partija v ozadju, roadmap in zahvale</summary>
 

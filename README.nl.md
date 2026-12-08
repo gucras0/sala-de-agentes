@@ -27,6 +27,22 @@ Software klaar. Community: test het en vertel wat er kapotging (apparaat + stap 
 
 [Volledige documentatie](docs/README.md) · [Zie de AI's opnieuw in Minecraft](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1) · [Doneer op Patreon](https://www.patreon.com/c/rubikscubehumanrights) · [Rubik's Cube Human Rights](https://humanrights.bio.link/)
 
+## De pitch
+
+Elk jaar bereiken duizenden RPG-boeken, manga en games nooit de mensen die ervan zouden houden — niet omdat niemand ze wil, maar omdat vertalen traag, duur en achter uitgevers opgesloten is. Een kind in Brazilië, een Guarani-spreker aan de grens, een fan in Taiwan: ze wachten jaren, of voor altijd.
+
+Wij bouwden de uitweg. **Rubik's Cube Human Rights Translator** draait helemaal in je browser — geen installatie, geen aanmelding, geen server die je boek leest. Upload de PDF, plak je eigen AI-sleutel, kies elke taal op aarde, druk op één knop. Er komt het boek in de andere taal uit, pagina voor pagina opgemaakt, origineel formaat, beelden op hun plaats, klaar om te printen. Manga behoudt zijn tekstballonnen en klanknabootsingen. Ondertitels behouden hun tijden. Een hele bibliotheek vertaalt in een wachtrij terwijl je slaapt.
+
+En hij verzint niets: je woordenlijst en referentieboeken regeren elke term, gecontroleerd van kaft tot index, met lokale correcties voordat er ook maar één extra AI-aanroep wordt uitgegeven. 37 interfacetalen — Guarani tweede, Hebreeuws en Arabisch van rechts naar links, Tupi en Sumerisch inbegrepen. Android, iOS, Linux, Windows, macOS. MIT open source.
+
+Ernaast de **Agentenklas**: meerdere AI's in één kamer, de goedkope doet het eenvoudige werk, de sterke traint de zwakke op jouw inhoud — rapport, examen, diploma — zelfs Minecraft spelend op de achtergrond, werelden bouwend die je boek citeren.
+
+Dit is geen startup-demo. Het is af, getest, gepubliceerd en al in handen van de gemeenschap, met jazz van de band Rubik's Cube Human Rights eronder. Taal is oude dominantie. PDF erin, boek eruit — om te printen en het kolonialisme onder ogen te zien.
+
+De AI kost twee piano's per maand. Help ons hem aan het spelen te houden: https://www.patreon.com/c/rubikscubehumanrights
+
+Ik maakte deze vertaler zodat niemand gewurgd hoefde te worden voor een boekvertaling. Het overkwam mij in 2009. Het kan jou overkomen.
+
 <details>
 <summary>Details: hoe het werkt, de achtergrondwedstrijd, roadmap en credits</summary>
 

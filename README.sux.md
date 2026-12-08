@@ -27,6 +27,22 @@ Kin-igi til. Lú-šà: igi-šúm, a-na hul šar (ĝeš-šu + har-ta gub-ba). Pat
 
 [Dub inim-tur dù-a](docs/README.md) · [Ĝeštug-kin Minecraft-a har-ĝen igi](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1) · [Patreon-ta kù šúm](https://www.patreon.com/c/rubikscubehumanrights) · [Rubik's Cube Human Rights](https://humanrights.bio.link/)
 
+## Inim-šúm-ba
+
+Mu diš-ta, dub RPG, manga u3 e-ne-sè ḫi-a lú šà-zu-šè nu-ĝen — lú nu-šà-zu-šè nu, inim-bal šà-ḫul, kù-gal, é-dub-sar bar-ta bad nu-ĝál-šè. Tur Brazil-a, lú inim-guarani har-ta, lú šà-zu Taiwan-a: mu ḫi-a ba-ši-in-ĝen, u3 ud ul-lí-a-šè.
+
+É-ta è-dè ba-dù. **Rubik's Cube Human Rights Translator** igi-šà-zu-ta kin-dù til — é-dù nu, mu-sar nu, é-kin dub-zu nu-igi. PDF šúm, ĝeštug-kin šà-inim-zu šub, inim ki-šà-ta diš šu-ti, ĝeš-šu diš šub. Dub inim-muru4-ta è, dub-tur dub-tur-ta dù, gal-zu zi, alam ki-zu-ta, sar-šè til. Manga inim-ki-zu u3 inim-zu-zu šu-ti. Inim-tur-šid ud-zu šu-ti. É-dub gal ḫi-a har-ta inim-bal, zu ù-zu-a.
+
+U3 nu-dù-šà: inim-ryru-zu u3 dub-zu inim diš-ta diš-ta šu-ti, apakua-ta inim-šid-šè igi-šúm, ki-a dù-šúm, ĝeštug-kin inim-šúm muru4 diš nu-šub-ta. 37 inim igi-šà-ta — guarani min-kam, hebreo u3 árabe á-zi-ta á-gùb-šè, tupi u3 sumerio ĝál. Android, iOS, Linux, Windows, macOS. Inim-dù bad MIT.
+
+Á-zu-ta, **Sala de Agentes**: ĝeštug-kin ḫi-a é diš-a, kù-tur kin tur dù, á-gal kalla-zu dub-zu-ta zu-šúm — dub-šid, kiĝ-zu, zu-til — Minecraft šà-kin-a e-ne-sè, ki-šà dub-zu inim-šúm dù.
+
+Diš startup igi-šúm nu. Til, kiĝ-zu, dub-sar, lú-šà šu-ta ĝál, Rubik's Cube Human Rights jazz gu-ta šúm. Inim á-gal ul. PDF šà, dub è — sar-šè, colonialismo igi-šè gub.
+
+Ĝeštug-kin iti diš piano min kù. Šu-zu šúm, šúm-zu nu-til-šè: https://www.patreon.com/c/rubikscubehumanrights
+
+Dub inim-bal-šè lú diš gú-šur nu-šè, inim-bal-šúm ba-dù. Mu 2009-a ma-a ĝen. Zu-a ĝen-šè.
+
 <details>
 <summary>Inim-tur: a-na-gin7 kin-dù, é-dub-ba-a šà-kin, har-ĝen u3 šu-gi4</summary>
 

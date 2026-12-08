@@ -27,6 +27,22 @@ Software pronto. Comunidade: testem e contem o que quebrou (aparelho + passo ond
 
 [Documentação completa](docs/README.md) · [Replay das IAs no Minecraft](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1) · [Doar no Patreon](https://www.patreon.com/c/rubikscubehumanrights) · [Rubik's Cube Human Rights](https://humanrights.bio.link/)
 
+## O pitch
+
+Todo ano, milhares de livros de RPG, mangás e jogos nunca chegam às pessoas que os amariam — não porque ninguém os queira, mas porque traduzir é lento, caro e trancado atrás das editoras. Uma criança no Brasil, um falante de guarani na fronteira, um fã em Taiwan: esperam anos, ou para sempre.
+
+A gente construiu a saída. O **Rubik's Cube Human Rights Translator** roda inteiramente no seu navegador — sem instalar, sem cadastro, sem servidor lendo seu livro. Suba o PDF, cole sua própria chave de IA, escolha qualquer língua da Terra, aperte um botão. Sai o livro na outra língua, diagramado página por página, tamanho original, arte no lugar, pronto para imprimir. Mangá mantém os balões e as onomatopeias. Legenda mantém os tempos. Uma biblioteca inteira traduz numa fila enquanto você dorme.
+
+E ele não inventa: seu glossário e seus livros de referência mandam em cada termo, auditados da capa ao índice, com correções locais antes de gastar uma única chamada extra de IA. 37 línguas de interface — guarani em segundo, hebraico e árabe da direita para a esquerda, tupi e sumério incluídos. Android, iOS, Linux, Windows, macOS. Código aberto MIT.
+
+Ao lado dele, a **Sala de Agentes**: várias IAs numa sala só, a barata fazendo o trabalho simples, a forte treinando a fraca no seu conteúdo — boletim, prova, formatura — até jogando Minecraft ao fundo, construindo mundos que citam seu livro.
+
+Isso não é demonstração de startup. Está pronto, testado, publicado e já nas mãos da comunidade, com jazz da banda Rubik's Cube Human Rights tocando por baixo. Língua é dominação antiga. PDF entra, livro sai — para imprimir e enfrentar o colonialismo.
+
+A IA custa dois pianos por mês. Ajude a gente a manter tocando: https://www.patreon.com/c/rubikscubehumanrights
+
+Eu fiz este tradutor para ninguém ser estrangulado por uma tradução de livro. Aconteceu comigo em 2009. Pode acontecer com você.
+
 <details>
 <summary>Detalhes: como funciona, partida de fundo, roadmap e créditos</summary>
 

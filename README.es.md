@@ -27,6 +27,22 @@ Software listo. Comunidad: pruébenlo y cuenten qué se rompió (aparato + paso 
 
 [Documentación completa](docs/README.md) · [Repetición de las IA en Minecraft](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1) · [Donar en Patreon](https://www.patreon.com/c/rubikscubehumanrights) · [Rubik's Cube Human Rights](https://humanrights.bio.link/)
 
+## La presentación
+
+Cada año, miles de libros de RPG, manga y juegos nunca llegan a las personas que los amarían — no porque nadie los quiera, sino porque traducir es lento, caro y está encerrado detrás de las editoriales. Un niño en Brasil, un hablante de guaraní en la frontera, un fan en Taiwán: esperan años, o para siempre.
+
+Construimos la salida. **Rubik's Cube Human Rights Translator** funciona entero en tu navegador — sin instalar, sin registro, sin un servidor leyendo tu libro. Sube el PDF, pega tu propia clave de IA, elige cualquier lengua de la Tierra, aprieta un botón. Sale el libro en la otra lengua, maquetado página por página, tamaño original, arte en su lugar, listo para imprimir. El manga conserva sus globos y onomatopeyas. Los subtítulos conservan sus tiempos. Una biblioteca entera se traduce en una cola mientras duermes.
+
+Y no inventa: tu glosario y tus libros de referencia mandan en cada término, auditados de la portada al índice, con correcciones locales antes de gastar una sola llamada extra de IA. 37 lenguas de interfaz — guaraní en segundo lugar, hebreo y árabe de derecha a izquierda, tupí y sumerio incluidos. Android, iOS, Linux, Windows, macOS. Código abierto MIT.
+
+A su lado, la **Sala de Agentes**: varias IA en una sola sala, la barata haciendo el trabajo simple, la fuerte entrenando a la débil en tu contenido — boletín, examen, graduación — incluso jugando Minecraft de fondo, construyendo mundos que citan tu libro.
+
+Esto no es una demo de startup. Está terminado, probado, publicado y ya en manos de la comunidad, con el jazz de la banda Rubik's Cube Human Rights sonando por debajo. La lengua es dominación antigua. PDF entra, libro sale — para imprimir y enfrentar el colonialismo.
+
+La IA cuesta dos pianos por mes. Ayúdanos a mantenerla sonando: https://www.patreon.com/c/rubikscubehumanrights
+
+Hice este traductor para que nadie tuviera que ser estrangulado por una traducción de un libro. Me pasó en 2009. Te puede pasar a ti.
+
 <details>
 <summary>Detalles: cómo funciona, partida de fondo, roadmap y créditos</summary>
 

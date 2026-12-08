@@ -27,6 +27,22 @@ MIT 授權 · 37 種語言 · 版本 labs39 · 開源
 
 [完整文件](docs/README.md) · [在 Minecraft 裡重看 AI 對局](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1) · [在 Patreon 捐助](https://www.patreon.com/c/rubikscubehumanrights) · [Rubik's Cube Human Rights](https://humanrights.bio.link/)
 
+## 介紹
+
+每年，成千上萬的 RPG 書籍、漫畫和遊戲永遠到不了會愛它們的人手裡——不是因為沒人想要，而是因為翻譯緩慢、昂貴，並被鎖在出版社後面。巴西的一個孩子、邊境上說瓜拉尼語的人、台灣的一個粉絲：他們等上好幾年，或者永遠等下去。
+
+我們建了出路。**Rubik's Cube Human Rights Translator** 完全在你的瀏覽器裡運行——不用安裝，不用註冊，沒有伺服器讀你的書。上傳 PDF，貼上你自己的 AI 金鑰，選擇地球上任何一種語言，按一個按鈕。出來的就是另一語言的書，逐頁排版，原始大小，圖畫在原位，準備好列印。漫畫保留它的氣泡和擬聲詞。字幕保留它的時間。整個圖書館在你睡覺時排隊翻譯。
+
+而且它不編造：你的詞彙表和參考書管著每一個術語，從封面到索引都審計過，在花掉哪怕一次額外 AI 呼叫之前先做本地修正。37 種介面語言——瓜拉尼語第二，希伯來語和阿拉伯語從右到左，包括圖皮語和蘇美語。Android、iOS、Linux、Windows、macOS。MIT 開源。
+
+它旁邊是**智慧體教室**：幾個 AI 在一個房間裡，便宜的做簡單的工作，強的用你的內容訓練弱的——成績單、考試、畢業——甚至在後台玩 Minecraft，建造引用你的書的世界。
+
+這不是新創演示。它已經完成、測試過、發布了，已經在社群手裡，下面放著 Rubik's Cube Human Rights 樂團的爵士樂。語言是古老的支配。PDF 進，書出——列印出來，面對殖民主義。
+
+AI 每月要花兩架鋼琴。幫我們讓它繼續演奏：https://www.patreon.com/c/rubikscubehumanrights
+
+我做這個翻譯器，是為了沒人必須為一本書的翻譯被掐脖子。2009 年發生在我身上。也可能發生在你身上。
+
 <details>
 <summary>詳情：它如何運作、背景對局、路線圖和致謝</summary>
 

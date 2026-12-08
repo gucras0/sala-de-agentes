@@ -27,6 +27,22 @@ Oprogramowanie gotowe. Społeczności: testujcie i opowiedzcie, co się zepsuło
 
 [Pełna dokumentacja](docs/README.md) · [Zobacz SI ponownie w Minecrafcie](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1) · [Wspieraj na Patreonie](https://www.patreon.com/c/rubikscubehumanrights) · [Rubik's Cube Human Rights](https://humanrights.bio.link/)
 
+## Prezentacja
+
+Co roku tysiące książek RPG, mangi i gier nigdy nie dociera do ludzi, którzy by je pokochali — nie dlatego, że nikt ich nie chce, ale dlatego, że tłumaczenie jest powolne, drogie i zamknięte za wydawcami. Dziecko w Brazylii, osoba mówiąca guarani na granicy, fan na Tajwanie: czekają latami, albo wiecznie.
+
+Zbudowaliśmy wyjście. **Rubik's Cube Human Rights Translator** działa w całości w twojej przeglądarce — bez instalacji, bez rejestracji, bez serwera czytającego twoją książkę. Wgraj PDF, wklej własny klucz AI, wybierz dowolny język na Ziemi, naciśnij jeden przycisk. Wychodzi książka w drugim języku, złożona strona po stronie, oryginalny rozmiar, grafika na miejscu, gotowa do druku. Manga zachowuje swoje dymki i onomatopeje. Napisy zachowują swoje czasy. Cała biblioteka tłumaczy się w kolejce, gdy śpisz.
+
+I nie wymyśla: twój glosariusz i książki referencyjne rządzą każdym terminem, sprawdzone od okładki po indeks, z lokalnymi poprawkami, zanim wydane zostanie choć jedno dodatkowe wywołanie AI. 37 języków interfejsu — guarani drugi, hebrajski i arabski od prawej do lewej, tupi i sumeryjski w zestawie. Android, iOS, Linux, Windows, macOS. Otwarty kod MIT.
+
+Obok niego **Sala agentów**: kilka AI w jednym pokoju, tania robi prostą pracę, silna trenuje słabą na twojej treści — świadectwo, egzamin, ukończenie — nawet grając w Minecraft w tle, budując światy cytujące twoją książkę.
+
+To nie jest demo startupu. To jest skończone, przetestowane, opublikowane i już w rękach społeczności, a pod spodem gra jazz zespołu Rubik's Cube Human Rights. Język to stara dominacja. PDF wchodzi, książka wychodzi — do druku i stawienia czoła kolonializmowi.
+
+AI kosztuje dwa fortepiany miesięcznie. Pomóż nam utrzymać ją grającą: https://www.patreon.com/c/rubikscubehumanrights
+
+Zrobiłem ten tłumacz, żeby nikt nie musiał być duszony za tłumaczenie książki. Mnie się to przydarzyło w 2009 roku. Może się przydarzyć tobie.
+
 <details>
 <summary>Szczegóły: jak to działa, mecz w tle, roadmap i podziękowania</summary>
 

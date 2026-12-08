@@ -27,6 +27,22 @@ Bogearraí réidh. Pobal: tástálaigí agus insígí cad a bhris (gléas + an c
 
 [Doiciméadú iomlán](docs/README.md) · [Féach ar na AI arís i Minecraft](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1) · [Tabhair síntiús ar Patreon](https://www.patreon.com/c/rubikscubehumanrights) · [Rubik's Cube Human Rights](https://humanrights.bio.link/)
 
+## An cur i láthair
+
+Gach bliain, ní shroicheann na mílte leabhar RPG, manga agus cluichí na daoine a thabharfadh grá dóibh riamh — ní toisc nach bhfuil aon duine á n-iarraidh, ach toisc go bhfuil an t-aistriúchán mall, costasach agus faoi ghlas taobh thiar d'fhoilsitheoirí. Leanbh sa Bhrasaíl, cainteoir Guaraní ag an teorainn, leanúna sa Téaváin: fanann siad blianta, nó go deo.
+
+Thógamar an bealach amach. Oibríonn **Rubik's Cube Human Rights Translator** go hiomlán i do bhrabhsálaí — gan suiteáil, gan clárú, gan freastalaí ag léamh do leabhair. Uaslódáil an PDF, greamaigh d'eochair AI féin, roghnaigh aon teanga ar domhan, brúigh cnaipe amháin. Tagann an leabhar amach sa teanga eile, leagtha amach leathanach ar leathanach, méid bunaidh, ealaín ina háit, réidh le priontáil. Coinníonn manga a boilgeoga cainte agus a onamataipé. Coinníonn fotheidil a gcuid amanna. Aistrítear leabharlann iomlán i scuaine agus tú i do chodladh.
+
+Agus ní chumann sé: rialaíonn do ghluais agus do leabhair thagartha gach téarma, iniúchta ón gclúdach go dtí an t-innéacs, le ceartúcháin áitiúla sula gcaitear glao breise AI amháin fiú. 37 teanga comhéadain — Guaraní sa dara háit, Eabhrais agus Araibis ó dheas go clé, Tupi agus Súiméiris san áireamh. Android, iOS, Linux, Windows, macOS. Foinse oscailte MIT.
+
+In aice leis, **Seomra na nGníomhairí**: roinnt AI i seomra amháin, an ceann saor ag déanamh na hoibre simplí, an ceann láidir ag traenáil an chinn lag ar d'ábhar — cárta tuairisce, scrúdú, céimniú — fiú ag imirt Minecraft sa chúlra, ag tógáil domhan a luann do leabhar.
+
+Ní taispeántas gnólachta nuathionscanta é seo. Tá sé críochnaithe, tástáilte, foilsithe agus cheana féin i lámha an phobail, le snagcheol ón mbanna Rubik's Cube Human Rights ag seinm faoi. Is sean-cheannas í an teanga. PDF isteach, leabhar amach — le priontáil, agus aghaidh a thabhairt ar an gcoilíneachas.
+
+Cosnaíonn an AI dhá phianó sa mhí. Cabhraigh linn é a choinneáil ag seinm: https://www.patreon.com/c/rubikscubehumanrights
+
+Rinne mé an t-aistritheoir seo ionas nach dtachtfaí aon duine mar gheall ar aistriúchán leabhair. Tharla sé domsa i 2009. D'fhéadfadh sé tarlú duitse.
+
 <details>
 <summary>Sonraí: conas a oibríonn sé, an cluiche cúlra, roadmap agus buíochas</summary>
 

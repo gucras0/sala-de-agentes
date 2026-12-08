@@ -1,3 +1,10 @@
+## O pitch nos READMEs, nas 37 línguas (08/12/2026)
+
+- **Seção nova “O pitch” nos 37 READMEs** (português primeiro, guarani em segundo, inglês em terceiro, como já era a ordem), logo depois da apresentação inicial e dos links, antes do `<details>` de detalhes/“Como funciona”: o botão “Usar agora”, os 3 passos e a tabela de plataformas continuam exatamente onde estavam, sem descer uma linha, e o pitch fica visível sem quebrar o KISS da primeira tela.
+- **Texto do autor:** o inglês é o texto exato dele, sem alteração; as outras 36 línguas são tradução fiel dele, incluindo a frase pessoal de 2009, sem suavizar nem dramatizar. Título da seção traduzido em cada língua; tupi e sumério com compostos descritivos transparentes, como já é o padrão do repo, sem fingir atestação antiga.
+- **Gramática revisada nas 37 línguas** (concordância, regência, pontuação e ordem natural da frase), corrigindo só o que estava errado, sem mudar sentido nem tom; língua que já estava certa não foi mexida.
+- **Nada mais mudou:** introdução/manifesto palavra por palavra intactos (conferido por hash da apresentação antes/depois), paridade de linhas mantida nos 37 arquivos, sem mudança no site nem no código: versão continua `labs39`, congelada.
+
 ## ?v=labs39 — Uniformização final: tudo na mesma versão, funcionando (08/12/2026)
 
 - **Uma versão só, sem snapshot antigo:** site `?v=labs39`, pacotes desktop remontados do site atual (Linux `.deb` `1.0.0+labs39`, openSUSE/Fedora `.rpm` `1.0.0-labs39`, Windows `.zip` `1.0.0+labs39`, macOS `.app` em `.zip` `1.0.0+labs39`, todos em base64 com `SHA256SUMS`), plugin Minecraft `1.0.0+labs39`, mod Minetest/Luanti `1.0.0+labs39` (zip pronto em base64, textura e som já decodificados dentro) e replay `labs39`. Scripts de build e `sala-de-agentes.spec` geram `labs39`; nenhum pacote embute o `.b64` de outra plataforma.

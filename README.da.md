@@ -27,6 +27,22 @@ Færdig software. Fællesskab: test den og fortæl, hvad der gik i stykker (enhe
 
 [Fuld dokumentation](docs/README.md) · [Se AI'erne igen i Minecraft](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1) · [Donér på Patreon](https://www.patreon.com/c/rubikscubehumanrights) · [Rubik's Cube Human Rights](https://humanrights.bio.link/)
 
+## Præsentationen
+
+Hvert år når tusindvis af RPG-bøger, manga og spil aldrig frem til de mennesker, der ville elske dem — ikke fordi ingen vil have dem, men fordi oversættelse er langsom, dyr og låst inde bag forlag. Et barn i Brasilien, en guarani-talende ved grænsen, en fan i Taiwan: de venter i årevis, eller for evigt.
+
+Vi byggede udvejen. **Rubik's Cube Human Rights Translator** kører helt i din browser — ingen installation, ingen tilmelding, ingen server, der læser din bog. Upload PDF'en, indsæt din egen AI-nøgle, vælg et hvilket som helst sprog på Jorden, tryk på én knap. Ud kommer bogen på det andet sprog, sat op side for side, original størrelse, billeder på plads, klar til at trykke. Manga beholder sine talebobler og lydeffekter. Undertekster beholder deres tider. Et helt bibliotek oversættes i en kø, mens du sover.
+
+Og den finder ikke på: din ordliste og dine opslagsbøger styrer hvert eneste begreb, revideret fra omslag til register, med lokale rettelser, før et eneste ekstra AI-kald bruges. 37 grænsefladesprog — guarani som nummer to, hebraisk og arabisk fra højre mod venstre, tupi og sumerisk med. Android, iOS, Linux, Windows, macOS. MIT open source.
+
+Ved siden af den, **Agenternes klasseværelse**: flere AI'er i ét rum, den billige laver det simple arbejde, den stærke træner den svage på dit indhold — karakterbog, eksamen, afslutning — endda mens den spiller Minecraft i baggrunden og bygger verdener, der citerer din bog.
+
+Dette er ikke en startup-demo. Det er færdigt, testet, udgivet og allerede i fællesskabets hænder, med jazz fra bandet Rubik's Cube Human Rights nedenunder. Sprog er gammel dominans. PDF ind, bog ud — til at trykke og møde kolonialismen.
+
+AI'en koster to klaverer om måneden. Hjælp os med at holde den spillende: https://www.patreon.com/c/rubikscubehumanrights
+
+Jeg lavede denne oversætter, så ingen skulle kvæles for en bogoversættelse. Det skete for mig i 2009. Det kan ske for dig.
+
 <details>
 <summary>Detaljer: sådan virker det, baggrundskampen, roadmap og kreditter</summary>
 

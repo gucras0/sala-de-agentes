@@ -27,6 +27,22 @@ Software pront. Cuminanza: testai e quintai tge ch'è rut (apparata + pass nua c
 
 [Documentaziun cumpletta](docs/README.md) · [Guardar puspè las IA en Minecraft](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1) · [Dunar sin Patreon](https://www.patreon.com/c/rubikscubehumanrights) · [Rubik's Cube Human Rights](https://humanrights.bio.link/)
 
+## La preschentaziun
+
+Mintga onn, millis da cudeschs RPG, manga e gieus n'arrivan mai tar las persunas che als amassan — betg perquai che nagin als vul, ma perquai che translatar è plaun, char e serrà davos las chasas edituras. In uffant en Brasil, in pledader guarani a la cunfin, in fan a Taiwan: els spetgan onns, u per adina.
+
+Nus avain construì la sortida. **Rubik's Cube Human Rights Translator** funcziuna dal tuttafatg en tes navigatur — nagina installaziun, nagina registraziun, nagin server che legia tes cudesch. Chargia il PDF, colla tia atgna clav IA, tscherna mintga lingua da la Terra, smatga in buttun. Ora vegn il cudesch en l'autra lingua, mess pagina per pagina, grondezza originala, maletgs a lur lieu, pront per stampar. Manga mantegn ses balluns e sias onomatopeias. Sut-titels mantegnan lur temps. Ina entira biblioteca vegn translatada en ina cua durant che ti dormas.
+
+Ed el n'inventa betg: tes glossari e tes cudeschs da referenza cumondan mintga term, verifitgads da la cuverta fin a l'index, cun correcturas localas avant che spender ina suletta clamada supplementara IA. 37 linguas da l'interfatscha — guarani segund, ebraic ed arab da dretg a sanester, tupi e sumer inclus. Android, iOS, Linux, Windows, macOS. Code avert MIT.
+
+Dasper el, la **Stanza dals agents**: pliras IA en ina stanza, la bunmartgada fa la lavur simpla, la ferma trenescha la flaivla sin tes cuntegn — bulletin, examen, diplom — schizunt giugond Minecraft en il fund, construind munds che citeschan tes cudesch.
+
+Quai n'è betg ina demo da startup. Igl è finì, testà, publitgà e gia en ils mauns da la cuminanza, cun jazz da la band Rubik's Cube Human Rights che suna sutvart. Lingua è domini vegl. PDF en, cudesch ora — per stampar e far frunt al colonialissem.
+
+L'IA custa dus pianos per mais. Gida nus che ella sunia vinavant: https://www.patreon.com/c/rubikscubehumanrights
+
+Jau hai fatg quest translatur per che nagin na stoppia vegnir strangulà per ina translaziun d'in cudesch. Igl è capità a mai il 2009. I po capitar a tai.
+
 <details>
 <summary>Detagls: co funcziuna quai, partida da fund, roadmap e credits</summary>
 

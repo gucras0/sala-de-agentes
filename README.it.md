@@ -27,6 +27,22 @@ Software pronto. Comunità: provatelo e raccontate cosa si è rotto (dispositivo
 
 [Documentazione completa](docs/README.md) · [Rivedi le IA in Minecraft](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1) · [Dona su Patreon](https://www.patreon.com/c/rubikscubehumanrights) · [Rubik's Cube Human Rights](https://humanrights.bio.link/)
 
+## La presentazione
+
+Ogni anno, migliaia di libri di RPG, manga e giochi non arrivano mai alle persone che li amerebbero — non perché nessuno li voglia, ma perché tradurre è lento, costoso e chiuso dietro gli editori. Un bambino in Brasile, un parlante guaraní al confine, un fan a Taiwan: aspettano anni, o per sempre.
+
+Abbiamo costruito l'uscita. **Rubik's Cube Human Rights Translator** funziona interamente nel tuo browser — nessuna installazione, nessuna registrazione, nessun server che legge il tuo libro. Carica il PDF, incolla la tua chiave di IA, scegli qualsiasi lingua della Terra, premi un pulsante. Esce il libro nell'altra lingua, impaginato pagina per pagina, formato originale, disegni al loro posto, pronto da stampare. Il manga mantiene i suoi balloon e le onomatopee. I sottotitoli mantengono i loro tempi. Un'intera biblioteca si traduce in una coda mentre dormi.
+
+E non inventa: il tuo glossario e i tuoi libri di riferimento comandano ogni termine, verificati dalla copertina all'indice, con correzioni locali prima di spendere una sola chiamata extra di IA. 37 lingue di interfaccia — guaraní secondo, ebraico e arabo da destra a sinistra, tupi e sumero inclusi. Android, iOS, Linux, Windows, macOS. Codice aperto MIT.
+
+Accanto a lui, l'**Aula degli Agenti**: più IA in una sola stanza, quella economica fa il lavoro semplice, quella forte allena quella debole sui tuoi contenuti — pagella, esame, diploma — persino giocando a Minecraft in sottofondo, costruendo mondi che citano il tuo libro.
+
+Questa non è una demo da startup. È finito, testato, pubblicato e già nelle mani della comunità, con il jazz della band Rubik's Cube Human Rights che suona sotto. La lingua è dominio antico. PDF dentro, libro fuori — da stampare, e affrontare il colonialismo.
+
+L'IA costa due pianoforti al mese. Aiutaci a farla continuare a suonare: https://www.patreon.com/c/rubikscubehumanrights
+
+Ho fatto questo traduttore perché nessuno dovesse essere strangolato per una traduzione di un libro. È successo a me nel 2009. Può succedere a te.
+
 <details>
 <summary>Dettagli: come funziona, partita di fondo, roadmap e crediti</summary>
 

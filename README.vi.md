@@ -27,6 +27,22 @@ Phần mềm đã sẵn sàng. Cộng đồng: hãy thử và kể xem cái gì 
 
 [Tài liệu đầy đủ](docs/README.md) · [Xem lại AI trong Minecraft](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1) · [Quyên góp trên Patreon](https://www.patreon.com/c/rubikscubehumanrights) · [Rubik's Cube Human Rights](https://humanrights.bio.link/)
 
+## Bài giới thiệu
+
+Mỗi năm, hàng nghìn cuốn sách RPG, manga và trò chơi không bao giờ đến được với những người sẽ yêu chúng — không phải vì không ai muốn chúng, mà vì dịch thuật chậm, đắt và bị khóa sau các nhà xuất bản. Một đứa trẻ ở Brazil, một người nói tiếng Guarani ở biên giới, một người hâm mộ ở Đài Loan: họ chờ nhiều năm, hoặc mãi mãi.
+
+Chúng tôi đã xây lối ra. **Rubik's Cube Human Rights Translator** chạy hoàn toàn trong trình duyệt của bạn — không cài đặt, không đăng ký, không máy chủ nào đọc sách của bạn. Tải PDF lên, dán khóa AI của riêng bạn, chọn bất kỳ ngôn ngữ nào trên Trái Đất, nhấn một nút. Cuốn sách bằng ngôn ngữ kia ra đời, trình bày từng trang, kích thước gốc, tranh ở đúng chỗ, sẵn sàng để in. Manga giữ bong bóng thoại và từ tượng thanh của nó. Phụ đề giữ thời gian của chúng. Cả một thư viện được dịch trong một hàng đợi trong khi bạn ngủ.
+
+Và nó không bịa: bảng thuật ngữ và sách tham khảo của bạn cai quản mọi thuật ngữ, được kiểm tra từ bìa đến mục lục, với các sửa chữa cục bộ trước khi một lần gọi AI bổ sung nào bị tiêu. 37 ngôn ngữ giao diện — Guarani thứ hai, tiếng Hebrew và tiếng Ả Rập từ phải sang trái, gồm cả tiếng Tupi và tiếng Sumer. Android, iOS, Linux, Windows, macOS. Mã nguồn mở MIT.
+
+Bên cạnh nó, **Phòng Tác nhân**: nhiều AI trong một phòng, con rẻ làm việc đơn giản, con mạnh huấn luyện con yếu bằng nội dung của bạn — bảng điểm, kỳ thi, tốt nghiệp — thậm chí chơi Minecraft ở nền, xây những thế giới trích dẫn sách của bạn.
+
+Đây không phải bản demo khởi nghiệp. Nó đã xong, đã kiểm tra, đã xuất bản và đã ở trong tay cộng đồng, với nhạc jazz của ban nhạc Rubik's Cube Human Rights chơi bên dưới. Ngôn ngữ là sự thống trị cũ. PDF vào, sách ra — để in, và đối mặt với chủ nghĩa thực dân.
+
+AI tốn hai cây đàn piano mỗi tháng. Hãy giúp chúng tôi giữ nó chơi tiếp: https://www.patreon.com/c/rubikscubehumanrights
+
+Tôi làm trình dịch này để không ai phải bị bóp cổ vì một bản dịch sách. Đã xảy ra với tôi vào năm 2009. Có thể xảy ra với bạn.
+
 <details>
 <summary>Chi tiết: cách hoạt động, trận đấu nền, lộ trình và lời cảm ơn</summary>
 

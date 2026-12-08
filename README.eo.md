@@ -27,6 +27,22 @@ Programaro preta. Komunumo: testu kaj rakontu kio rompiĝis (aparato + paŝo kie
 
 [Plena dokumentado](docs/README.md) · [Revidi la AI-ojn en Minecraft](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1) · [Donacu ĉe Patreon](https://www.patreon.com/c/rubikscubehumanrights) · [Rubik's Cube Human Rights](https://humanrights.bio.link/)
 
+## La prezento
+
+Ĉiujare, miloj da RPG-libroj, mangaoj kaj ludoj neniam atingas la homojn, kiuj ilin amus — ne ĉar neniu ilin volas, sed ĉar tradukado estas malrapida, multekosta kaj ŝlosita malantaŭ eldonistoj. Infano en Brazilo, gvarania parolanto ĉe la landlimo, adoranto en Tajvano: ili atendas jarojn, aŭ por ĉiam.
+
+Ni konstruis la eliron. **Rubik's Cube Human Rights Translator** funkcias tute en via retumilo — sen instalado, sen registriĝo, sen servilo leganta vian libron. Alŝutu la PDF, algluu vian propran AI-ŝlosilon, elektu ajnan lingvon sur la Tero, premu unu butonon. Eliras la libro en la alia lingvo, aranĝita paĝo post paĝo, originala grandeco, arto sur sia loko, preta por presi. Mangao konservas siajn parolvezikojn kaj onomatopeojn. Subtekstoj konservas siajn tempojn. Tuta biblioteko tradukiĝas en vico dum vi dormas.
+
+Kaj ĝi ne inventas: via glosaro kaj viaj referencaj libroj regas ĉiun terminon, reviziitaj de kovrilo ĝis indekso, kun lokaj riparoj antaŭ ol eĉ unu ekstra AI-voko estas elspezita. 37 interfacaj lingvoj — gvarania dua, hebrea kaj araba de dekstre maldekstren, tupi kaj sumera inkluzivitaj. Android, iOS, Linux, Windows, macOS. MIT malferma fonto.
+
+Apud ĝi, la **Ĉambro de Agentoj**: pluraj AI-oj en unu ĉambro, la malmultekosta faras la simplan laboron, la forta trejnas la malfortan sur via enhavo — atestilo, ekzameno, diplomiĝo — eĉ ludante Minecraft en la fono, konstruante mondojn, kiuj citas vian libron.
+
+Tio ne estas demo de ekfirmao. Ĝi estas finita, testita, publikigita kaj jam en la manoj de la komunumo, kun ĵazo de la bando Rubik's Cube Human Rights ludanta sube. Lingvo estas malnova dominado. PDF en, libro el — por presi, kaj alfronti koloniismon.
+
+La AI kostas du pianojn monate. Helpu nin teni ĝin ludanta: https://www.patreon.com/c/rubikscubehumanrights
+
+Mi faris ĉi tiun tradukilon, por ke neniu devu esti strangolita pro librotraduko. Okazis al mi en 2009. Povas okazi al vi.
+
 <details>
 <summary>Detaloj: kiel ĝi funkcias, la fona matĉo, roadmap kaj dankoj</summary>
 

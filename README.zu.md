@@ -27,6 +27,22 @@ Isoftware isilungile. Umphakathi: hlolani nisitshele okuphukile (idivayisi + isi
 
 [Imibhalo ephelele](docs/README.md) · [Buka futhi ama-AI ku-Minecraft](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1) · [Nikela ku-Patreon](https://www.patreon.com/c/rubikscubehumanrights) · [Rubik's Cube Human Rights](https://humanrights.bio.link/)
 
+## Isethulo
+
+Njalo ngonyaka, izinkulungwane zezincwadi ze-RPG, ama-manga nemidlalo azifiki neze kubantu abangazithanda — hhayi ngoba akekho ozifunayo, kodwa ngoba ukuhumusha kuhamba kancane, kubiza kakhulu, futhi kukhiyelwe ngemuva kwabashicileli. Ingane eBrazil, okhuluma isiGuarani emngceleni, umlandeli eTaiwan: balinda iminyaka, noma kuze kube phakade.
+
+Sakhe indlela yokuphuma. **Rubik's Cube Human Rights Translator** isebenza ngokuphelele kusiphequluli sakho — akukho ukufaka, akukho ukubhalisa, akukho iseva efunda incwadi yakho. Layisha i-PDF, namathisela ukhiye wakho we-AI, khetha noma yiluphi ulimi eMhlabeni, cindezela inkinobho eyodwa. Kuphuma incwadi ngolunye ulimi, ihlelwe ikhasi ngekhasi, usayizi wokuqala, ubuciko busendaweni yabo, ilungele ukuphrintwa. I-manga igcina amabhamuza ayo okukhuluma nemisindo elingisayo. Imibhalo engezansi igcina izikhathi zayo. Umtapo wonke uyahumushwa emgqeni ngesikhathi ulele.
+
+Futhi ayiqambi: uhlu lwakho lwamagama nezincwadi zakho eziyizinkomba zilawula igama ngalinye, zihlolwe kusukela kukhava kuze kube inkomba, nokulungiswa kwendawo ngaphambi kokuba kusetshenziswe ngisho ucingo olulodwa olwengeziwe lwe-AI. Izilimi ezingu-37 zesixhumi esibonakalayo — isiGuarani sesibili, isiHebheru nesi-Arabhu kusukela kwesokudla kuya kwesokunxele, isiTupi nesiSumeri kufakiwe. I-Android, i-iOS, i-Linux, i-Windows, i-macOS. Umthombo ovulekile we-MIT.
+
+Eceleni kwayo, **Igumbi Lama-ejenti**: ama-AI amaningana egumbini elilodwa, eshibhile enza umsebenzi olula, enamandla eqeqesha ebuthakathaka ngokuqukethwe kwakho — ikhadi lombiko, ukuhlolwa, ukuthweswa iziqu — ngisho edlala i-Minecraft ngemuva, akha imihlaba ecaphuna incwadi yakho.
+
+Lokhu akuyona idemo ye-startup. Kuqediwe, kuhloliwe, kushicilelwe, futhi sekusezandleni zomphakathi, nge-jazz yeqembu le-Rubik's Cube Human Rights edlala ngaphansi. Ulimi ukubusa okudala. I-PDF ingena, incwadi iphuma — ukuphrinta, nokubhekana nobukoloni.
+
+I-AI ibiza amapiyano amabili ngenyanga. Sisize siyigcine idlala: https://www.patreon.com/c/rubikscubehumanrights
+
+Ngenze lo mhunyushi ukuze kungabikho muntu okudingeka aklinywe ngenxa yokuhunyushwa kwencwadi. Kwenzeka kimi ngo-2009. Kungakwenzeka nawe.
+
 <details>
 <summary>Imininingwane: kusebenza kanjani, umdlalo wangemuva, i-roadmap nokubonga</summary>
 

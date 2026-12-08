@@ -27,6 +27,22 @@ Software oîma. Aty: peha'ã ha pemombe'u mba'épa oñembyai (tembiporu + pyrõb
 
 [Kuatiañe'enga oîepyrũba](docs/README.md) · [Ehecha jey akanga'anga Minecraft pe](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1) · [Peme'ẽ Patreon pe](https://www.patreon.com/c/rubikscubehumanrights) · [Rubik's Cube Human Rights](https://humanrights.bio.link/)
 
+## Ñemombe'uba
+
+Kada ary, hetaiterei RPG kuatia-aranduka, manga ha ñembosarái ndoguahéi araka'eve umi ohayhútabape — ndaha'éi avabe ndoipotái haguére, ñembohasaba mbegue, hepy ha oñembotypy editora-kuéra rapykuépe haguére katu. Peteĩ mitã Brasil pe, peteĩ guarani nhe'enga-ñe'ẽhára frontera pe, peteĩ ohayhúba Taiwan pe: oha'arõ ary-kuéra, térã opa ára.
+
+Ore rojapo pe osẽha. **Rubik's Cube Human Rights Translator** omba'apo paite nde navegador pe — ñemohenda'ỹre, ñemboheraguapy'ỹre, servidor ndohechái nde kuatia-aranduka. Emoinge pe PDF, emoinge nde akanga'anga mbokendaba, eiporabo oimeraẽ nhe'enga Yby ári, eikutu peteĩ botón. Osẽ kuatia-aranduka ambue nhe'enga pe, oñemohenda kuatia kuatia rehe, tuichakue ypy, ta'anga hendápe, oîma oñembokuatia hag̃ua. Manga oguereko gueteri iñe'ẽ renda ha ipu-nhe'enga. Ñe'ẽ jehai oguereko gueteri iñembohovái ára. Peteĩ biblioteca tuichakue oñembohasa peteĩ ñembohovái ryepýpe reke aja.
+
+Ha ndojapói mba'e pyahu: nde nhe'enga-ryru ha nde kuatia-aranduka referencia omboguata kada nhe'enga, ojehechauka apakua guive índice peve, ñemohenda ko'ápegua peteĩ akanga'anga ñemondo pyahu oñegasta mboyve. 37 nhe'enga interfaz pe — guarani mokõiha, hebreo ha árabe akatúa guive asu peve, tupi ha sumerio oî avei. Android, iOS, Linux, Windows, macOS. Apobaba kuatia îepe'aba MIT.
+
+Iyke rehe, **Sala de Agentes**: heta akanga'anga peteĩ oka'ípe, repy'í oapo tembiapo mbyky, atãba ombo'e ikangýba nde mba'e rehe — papaba-kuatia, ñeha'ã, morombo'etaba opa — Minecraft pe oñembosarái aja tapykue, ojapo yby-kuéra omombe'úba nde kuatia-aranduka.
+
+Kóba ndaha'éi startup jehechauka. Oîma, ojeha'ãma, oñembokuatiañe'ẽma ha oîma aty pópe, Rubik's Cube Human Rights banda jazz ipu aja guype. Nhe'enga ha'e ñemombarete yma. PDF oiké, kuatia-aranduka osẽ — oñembokuatia hag̃ua ha oñemoî colonialismo renondépe.
+
+Akanga'anga repy mokõi piano peteĩ jasy. Eipytybõ oréve ani hag̃ua opyta ipu'ỹre: https://www.patreon.com/c/rubikscubehumanrights
+
+Ajapo ko ñembohasaha ani hag̃ua avabe ojejurujopy peteĩ kuatia-aranduka ñembohasaba rehe. Oiko chéve 2009 pe. Ikatu oiko ndéve.
+
 <details>
 <summary>Mba'e ojeikuaabéba: mba'éicha oîeapo, kuatia-aranduka rapykue ñembosaraiba, tape rechaukaba ha crédito-kuéra</summary>
 

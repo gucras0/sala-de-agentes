@@ -27,6 +27,22 @@ Perangkat lunak wis siap. Komunitas: uji lan critakna apa sing rusak (piranti + 
 
 [Dokumentasi lengkap](docs/README.md) · [Deleng maneh AI ing Minecraft](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1) · [Donasi ing Patreon](https://www.patreon.com/c/rubikscubehumanrights) · [Rubik's Cube Human Rights](https://humanrights.bio.link/)
 
+## Presentasine
+
+Saben taun, ewonan buku RPG, manga lan game ora tau tekan wong-wong sing bakal tresna marang iku — dudu amarga ora ana sing pengin, nanging amarga terjemahan alon, larang, lan kekunci ing mburi penerbit. Bocah ing Brasil, sing ngomong Guarani ing tapel wates, penggemar ing Taiwan: dheweke ngenteni taunan, utawa salawase.
+
+Kita mbangun dalan metu. **Rubik's Cube Human Rights Translator** mlaku kabeh ing browser sampeyan — tanpa instal, tanpa daftar, tanpa server maca buku sampeyan. Unggah PDF, tempel kunci AI sampeyan dhewe, pilih basa apa wae ing Bumi, pencet siji tombol. Metu buku ing basa liyane, ditata kaca demi kaca, ukuran asli, gambar ing panggonane, siap dicetak. Manga njaga balon omongane lan onomatopeane. Subtitle njaga wektune. Perpustakaan sakabehe diterjemahake ing antrean nalika sampeyan turu.
+
+Lan ora ngarang: glosarium lan buku referensi sampeyan nguwasani saben istilah, diaudit saka sampul nganti indeks, kanthi ndandani lokal sadurunge siji panggilan AI tambahan wae dibuwang. 37 basa antarmuka — Guarani kapindho, Ibrani lan Arab saka tengen menyang kiwa, Tupi lan Sumeria kalebu. Android, iOS, Linux, Windows, macOS. Sumber terbuka MIT.
+
+Ing sandhinge, **Ruang Agen**: sawetara AI ing siji ruangan, sing murah nindakake pagawean prasaja, sing kuwat nglatih sing ringkih nganggo konten sampeyan — rapor, ujian, kelulusan — malah main Minecraft ing latar mburi, mbangun donya sing ngutip buku sampeyan.
+
+Iki dudu demo startup. Wis rampung, diuji, diterbitake, lan wis ana ing tangane komunitas, kanthi jazz saka band Rubik's Cube Human Rights main ing ngisor. Basa iku dominasi lawas. PDF mlebu, buku metu — kanggo dicetak, lan ngadhepi kolonialisme.
+
+AI regane piano loro saben sasi. Bantu kita njaga supaya tetep main: https://www.patreon.com/c/rubikscubehumanrights
+
+Aku nggawe penerjemah iki supaya ora ana wong sing kudu dicekik amarga terjemahan buku. Kedadeyan marang aku ing 2009. Bisa kedadeyan marang sampeyan.
+
 <details>
 <summary>Rincian: cara kerjane, tetandhingan ing latar mburi, roadmap, lan kredit</summary>
 

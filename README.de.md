@@ -27,6 +27,22 @@ Fertige Software. Community: testet sie und erzählt, was kaputtging (Gerät + S
 
 [Vollständige Dokumentation](docs/README.md) · [Die KIs in Minecraft wiedersehen](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1) · [Auf Patreon spenden](https://www.patreon.com/c/rubikscubehumanrights) · [Rubik's Cube Human Rights](https://humanrights.bio.link/)
 
+## Der Pitch
+
+Jedes Jahr erreichen Tausende von RPG-Büchern, Manga und Spielen nie die Menschen, die sie lieben würden — nicht, weil niemand sie will, sondern weil Übersetzung langsam, teuer und hinter Verlagen eingesperrt ist. Ein Kind in Brasilien, ein Guaraní-Sprecher an der Grenze, ein Fan in Taiwan: Sie warten Jahre, oder für immer.
+
+Wir haben den Ausweg gebaut. **Rubik's Cube Human Rights Translator** läuft ganz in deinem Browser — keine Installation, keine Anmeldung, kein Server, der dein Buch liest. Lade die PDF hoch, füge deinen eigenen KI-Schlüssel ein, wähle irgendeine Sprache der Erde, drücke einen Knopf. Heraus kommt das Buch in der anderen Sprache, Seite für Seite gesetzt, Originalgröße, Bilder an ihrem Platz, bereit zum Drucken. Manga behält seine Sprechblasen und Lautmalereien. Untertitel behalten ihre Zeiten. Eine ganze Bibliothek übersetzt sich in einer Warteschlange, während du schläfst.
+
+Und er erfindet nichts: Dein Glossar und deine Referenzbücher bestimmen jeden Begriff, geprüft vom Umschlag bis zum Index, mit lokalen Korrekturen, bevor ein einziger zusätzlicher KI-Aufruf ausgegeben wird. 37 Oberflächensprachen — Guaraní an zweiter Stelle, Hebräisch und Arabisch von rechts nach links, Tupi und Sumerisch dabei. Android, iOS, Linux, Windows, macOS. MIT Open Source.
+
+Daneben das **Agenten-Klassenzimmer**: mehrere KIs in einem Raum, die billige erledigt die einfache Arbeit, die starke trainiert die schwache an deinem Inhalt — Zeugnis, Prüfung, Abschluss — sogar Minecraft im Hintergrund spielend, Welten bauend, die dein Buch zitieren.
+
+Das ist keine Startup-Demo. Es ist fertig, getestet, veröffentlicht und schon in den Händen der Gemeinschaft, mit Jazz von der Band Rubik's Cube Human Rights darunter. Sprache ist alte Herrschaft. PDF rein, Buch raus — zum Drucken und dem Kolonialismus ins Gesicht.
+
+Die KI kostet zwei Klaviere im Monat. Hilf uns, sie am Spielen zu halten: https://www.patreon.com/c/rubikscubehumanrights
+
+Ich habe diesen Übersetzer gemacht, damit niemand für eine Buchübersetzung erwürgt werden musste. Mir ist es 2009 passiert. Es kann dir passieren.
+
 <details>
 <summary>Details: wie es funktioniert, das Hintergrundspiel, Roadmap und Credits</summary>
 
