@@ -2,23 +2,23 @@
 
 ## Como funciona
 
-Pensa numa escola de verdade, só que as alunas e professoras são IAs e a escola mora no seu navegador. Você não precisa entender de API pra usar: são três passos e pronto.
+Pensa numa escola de verdade, só que as alunas e professoras são IAs e a escola mora no seu navegador. Você não precisa entender de API pra usar: é uma tela só e pronto.
 
-**Passo 1 — o que você quer?** Escreva a tarefa com suas palavras, ou adicione seus livros (PDF, CBZ/ZIP, TXT, MD, JSON, CSV, legenda SRT/VTT/ASS) e peça em cima deles: treinar com os livros, perguntar sobre eles ou fazer prova deles. Código e dificuldade são opcionais e ficam recolhidos, pra não atrapalhar quem só quer pedir.
+**Na tela — o que você quer?** Escreva a tarefa com suas palavras, ou adicione seus livros (PDF, CBZ/ZIP, TXT, MD, JSON, CSV, legenda SRT/VTT/ASS) e peça em cima deles: treinar com os livros, perguntar sobre eles ou fazer prova deles. Código e dificuldade são opcionais e ficam recolhidos, pra não atrapalhar quem só quer pedir.
 
-**Passo 2 — sua chave (opcional).** É um campo só: você cola uma chave de IA por vez e a sala reconhece a empresa pelo formato da chave, sem você escolher nada em lista. Quer usar mais de uma empresa? Cole outra chave que ela entra também — a aluna pode ser de uma empresa e a professora de outra. Watson abre um campo Project ID e Cloudflare abre um Account ID, porque essas duas pedem isso. A chave fica só nesta aba: fechou a aba, sumiu. Nunca é guardada nem enviada pra nós — não há servidor nosso, o site é GitHub Pages e a tarefa vai direto do seu navegador pra IA que você escolheu.
+**Sua chave (opcional), ali mesmo.** É um campo só: você cola uma chave de IA por vez e a sala reconhece a empresa pelo formato da chave, sem você escolher nada em lista. Quer usar mais de uma empresa? Cole outra chave que ela entra também — a aluna pode ser de uma empresa e a professora de outra. Watson abre um campo Project ID e Cloudflare abre um Account ID, porque essas duas pedem isso. A chave fica só nesta aba: fechou a aba, sumiu. Nunca é guardada nem enviada pra nós — não há servidor nosso, o site é GitHub Pages e a tarefa vai direto do seu navegador pra IA que você escolheu.
 
-**Passo 3 — mandar e ver a resposta.** Antes de gastar qualquer fichinha, a sala olha o tamanho da tarefa aqui no seu aparelho: tarefa simples vai pra IA barata, tarefa difícil vai pra IA forte. Se a barata falhar ou responder curto demais, a próxima assume sozinha — você só paga pelo tamanho do problema. A estimativa de fichinha economizada compara com mandar tudo pra sala mais cara; é estimativa, não fatura.
+**Mandar e ver a resposta.** Antes de gastar qualquer fichinha, a sala olha o tamanho da tarefa aqui no seu aparelho: tarefa simples vai pra IA barata, tarefa difícil vai pra IA forte. Se a barata falhar ou responder curto demais, a próxima assume sozinha — você só paga pelo tamanho do problema. A estimativa de fichinha economizada compara com mandar tudo pra sala mais cara; é estimativa, não fatura.
 
 **Sem chave também funciona.** Se você não colar chave nenhuma, no fim sai um prompt pronto: você copia e cola na IA que quiser, onde quiser. A escola monta o pedido bem feito; quem responde é a IA da sua escolha.
 
-**A parte da escola mesmo** fica em **Mais opções**, sem competir com o caminho de três passos: uma IA treina a outra no seu conteúdo, com reforço positivo específico — a professora diz exatamente o que a aluna acertou, não elogio vazio, e mostra onde ela tropeçou. Boletim, prova, caderno, formatura, treinamento, estatísticas e biblioteca moram lá.
+**A parte da escola mesmo** fica em **Mais opções**, sem competir com a tela única: uma IA treina a outra no seu conteúdo, com reforço positivo específico — a professora diz exatamente o que a aluna acertou, não elogio vazio, e mostra onde ela tropeçou. Boletim, prova, caderno, formatura, treinamento, estatísticas e biblioteca moram lá.
 
 Ninguém precisa usar a sala direto: o mesmo conector guiado mora dentro do [Tradutor de Livros RPG](https://gucras0.github.io/Tradutor-ccxp-pax-tokyogameshow-vibecods/), na primeira página — ligue a escola, cole a segunda chave e a IA forte só corrige o que a auditoria apontar.
 
 **IA Labs começa desligado.** O experimental (partida de fundo, voxel, Golly) está OFF em toda abertura, mesmo colando a API. Quem quiser liga no ON/OFF; quem não quiser nem vê. Tarefa e treino funcionam igual sem ele.
 
-**Onde roda:** no navegador (Web, Android e iOS, sem instalar) ou no computador — Linux `.deb` (Synaptic/apt), openSUSE/Fedora `.rpm` (zypper), Windows `.zip` e macOS `.app`, detalhes em [`desktop/README.md`](../desktop/README.md). TempleOS ficou de fora: não tem rede. Site, pacotes desktop, plugin Minecraft, mod Minetest/Luanti e replay estão uniformes na versão `labs39` (site `?v=labs39`), sem snapshot antigo, 37 línguas (português primeiro, guarani em segundo, inglês em terceiro; hebraico, árabe e persa em RTL).
+**Onde roda:** no navegador (Web, Android e iOS, sem instalar) ou no computador — Linux `.deb` (Synaptic/apt), openSUSE/Fedora `.rpm` (zypper), Windows `.zip` e macOS `.app`, detalhes em [`desktop/README.md`](../desktop/README.md). TempleOS ficou de fora: não tem rede. Site, pacotes desktop, plugin Minecraft, mod Minetest/Luanti e replay estão uniformes na versão `labs40` (site `?v=labs40`), sem snapshot antigo, 37 línguas (português primeiro, guarani em segundo, inglês em terceiro; hebraico, árabe e persa em RTL).
 
 ## Chaves e privacidade
 Chave fica só na memória da aba: fechou, sumiu. A tarefa vai direto do seu navegador pra IA escolhida. Estatísticas (tarefas, chamadas, economia estimada) e biblioteca de tarefas ficam só no seu aparelho. Nada é enviado pra nós — não há servidor nosso, é GitHub Pages. Detalhe em [`privacidade-lgpd.md`](privacidade-lgpd.md).
@@ -30,7 +30,8 @@ Gemini, Claude, ChatGPT/OpenAI, DeepSeek, Mistral, Groq, NVIDIA, OpenRouter, xAI
 37 línguas, português primeiro, guarani em segundo, inglês em terceiro. Hebraico, árabe e persa em RTL. Até o cara de Israel e um índio guarani na fronteira conseguem usar. Os 37 READMEs da raiz têm a mesma estrutura: bloco KISS, tabela de plataformas, detalhes recolhidos e agradecimentos visíveis.
 
 ## Roadmap
-- [x] Escola guiada KISS: tarefa, chave opcional, resposta; resto em Mais opções
+- [x] Escola KISS em tela única: tarefa/livros, chave opcional ali mesmo, um botão, resposta; resto em Mais opções recolhido, rodapé recolhido
+- [x] Abertura leve medida (`labs40`): JS crítico 131.554 → 68.853 bytes, lazy de fundo/voxel/música/livros/qualidade, pré-cache só do crítico + pt/en, cache de resposta na aba e erro legível sem chave/matéria — diário em `diario-de-desenvolvimento.md`
 - [x] APIs com a chave da pessoa, só na aba; simples pra barata, difícil pra forte, escalada automática
 - [x] Uma IA treina a outra no conteúdo da pessoa: boletim, prova, caderno, formatura, reforço positivo
 - [x] Playground pedagogia marista + construtivismo, templates de aula, fontes citadas (inclusive artigos coreanos)

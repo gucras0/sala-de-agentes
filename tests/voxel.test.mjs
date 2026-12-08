@@ -53,7 +53,8 @@ const sw=fs.readFileSync(new URL('../sw.js',import.meta.url),'utf8');
 assert.ok(html.includes('id="voxelOn"')&&html.includes('id="voxelSide"'),'on/off + lateral');
 assert.ok(app.includes('apiJoin(id)')&&app.includes('onpaste'),'colar API começa a partida');
 assert.ok(app.includes('sala-voxel-on'));
-assert.ok(sw.includes('assets/voxel.js'),'voxel no pré-cache offline');
+assert.ok(!sw.includes('assets/voxel.js'),'voxel fora do pré-cache (lazy, cache ao usar)');
+assert.ok(app.includes("import('./fundo.js"),'fundo/voxel lazy');
 console.log('voxel.test OK',bp.length,'voxels na planta');
 // diárias: tempo de partida por API + personalidade, soma por dia
 import {createApiMatch as mkApi,joinApiPlayer as joinApi,attachBook as attach,bgEvent as ev,bgIdle as idle,dailyDiaryEntry,mergeDailyDiary,formatPlayTime} from '../assets/fundo.js';

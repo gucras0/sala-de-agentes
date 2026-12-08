@@ -1,5 +1,8 @@
 // Escola das IAs — roteamento que economiza fichinha.
-import {assertEgressUrl,egressAllowed,egressDestination} from './qualidade.js?v=labs39';
+// qualidade.js (23,9 KB, mesmo arquivo nos dois repos) só entra
+// quando há chamada de verdade — fora do caminho da abertura.
+let qualidadeP=null;
+function loadQualidade(){if(!qualidadeP)qualidadeP=import('./qualidade.js?v=labs40');return qualidadeP;}
 // Tarefa simples vai pra IA barata; difícil, pra forte. Se a barata
 // falhar ou responder curto demais, a próxima sala assume.
 export const PROVIDERS = {
@@ -206,6 +209,7 @@ async function browserCall(name,F,url,opts){
   }
 }
 export async function callProvider({provider,apiKey,model,endpoint,projectId,prompt,temperature,maxTokens,params,restricted,localOnly,egressMeta,fetchImpl=fetch}){
+  const {assertEgressUrl}=await loadQualidade();
   const egress=egressMeta||{restricted,localOnly};
   const F=(url,opts)=>withTimeout(fetchImpl,url,opts);
   const p=PROVIDERS[provider]; if(!p)throw new Error('IA desconhecida: '+provider);
@@ -281,8 +285,40 @@ export function boardState(attempts=[],chosen=null){
   }
   return board;
 }
+// Cache de resposta SÓ na memória da aba (nunca storage, nunca a
+// chave na assinatura): mesma tarefa+mesmas salas em 10 min volta
+// sem chamar a IA de novo nem gastar fichinha. Teto de 20 entradas.
+const answerCache=new Map();const inFlight=new Map();
+export function clearSchoolCache(){answerCache.clear();inFlight.clear();}
+export function schoolCacheSize(){return answerCache.size;}
+const CACHE_TTL_MS=10*60*1000,CACHE_MAX=20;
+function cacheKey(prompt,candidates,params){
+  return [prompt,candidates.map(c=>c.provider+':'+c.model).join('|'),
+    params?.model||'',params?.temperature??'',params?.maxTokens??''].join('\u0000');}
 // Roda a fila da escola: tenta na ordem, sobe de sala se falhar/curto.
-export async function runSchool({task,code='',difficulty,keys={},models={},endpoints={},projectId='',fetchImpl=fetch,onEvent=()=>{},override=null,prices=MODEL_PRICES,params=null,restricted,localOnly,egressMeta}){
+// Clique duplicado na mesma tarefa reaproveita a chamada em andamento
+// (uma chamada só); resposta boa repetida vem do cache da aba.
+export async function runSchool(args){
+  const {task,code='',difficulty,keys={},models={},endpoints={},override=null,params=null}=args;
+  const diff0=difficulty&&difficulty!=='auto'?difficulty:classify(task,code);
+  const cands0=routeDecision({difficulty:diff0,keys,models,endpoints,override}).candidates;
+  const key=cands0.length?cacheKey(buildPrompt(task,code),cands0,params):null;
+  if(key){
+    const hit=answerCache.get(key);
+    if(hit&&Date.now()-hit.at<CACHE_TTL_MS)
+      return {...hit.result,cached:true,attempts:[],elapsedMs:0};
+    if(hit)answerCache.delete(key);
+    if(inFlight.has(key))return inFlight.get(key);
+  }
+  const run=runSchoolInner(args);
+  if(key){inFlight.set(key,run);
+    run.then(r=>{inFlight.delete(key);
+      if(r.answer&&!r.short){answerCache.set(key,{at:Date.now(),result:r});
+        while(answerCache.size>CACHE_MAX)answerCache.delete(answerCache.keys().next().value);}
+    },()=>inFlight.delete(key));}
+  return run;
+}
+async function runSchoolInner({task,code='',difficulty,keys={},models={},endpoints={},projectId='',fetchImpl=fetch,onEvent=()=>{},override=null,prices=MODEL_PRICES,params=null,restricted,localOnly,egressMeta}){
   const classified=classifyWithReason(task,code);
   const diff=difficulty&&difficulty!=='auto'?difficulty:classified.difficulty;
   const decision=routeDecision({difficulty:diff,keys,models,endpoints,override});
@@ -291,38 +327,48 @@ export async function runSchool({task,code='',difficulty,keys={},models={},endpo
   const routing={...decision,candidates:undefined,factors:classified.factors,
     difficultySource:difficulty&&difficulty!=='auto'?'pessoa':'classificação automática'};
   const estimate=estimateCost({prompt,provider:candidates[0]?.provider||'',model:candidates[0]?.model||'',prices});
-  const attempts=[];const trace=['classify','route'];const dead=new Set();let bestShort=null;
+  const attempts=[];const trace=['classify','route'];const dead=new Set();let bestShort=null;const t0=Date.now();const shortModels=new Set();
   // Soberania antes da fila: restrito só tenta destino no aparelho;
   // sem candidato local, para aqui — erro não vira "prompt pra colar".
+  const {assertEgressUrl,egressAllowed,egressDestination}=await loadQualidade();
   const egress=egressMeta||{restricted,localOnly};
   const allowed=candidates.filter(c=>egressAllowed(egress,
     egressDestination(endpoints[c.provider]||PROVIDERS[c.provider]?.endpoint||'https://api.invalid')).allowed);
   if(candidates.length&&!allowed.length)assertEgressUrl(egress,'https://api.invalid');
   candidates.splice(0,candidates.length,...allowed);
-  for(let i=0;i<candidates.length;i++){const c=candidates[i];if(dead.has(c.provider))continue;trace.push('attempt');
+  for(let i=0;i<candidates.length;i++){const c=candidates[i];if(dead.has(c.provider))continue;
+    // Mesmo modelo já respondeu curto: repetir noutra empresa não
+    // melhora, só gasta tempo e fichinha — pula pra sala maior.
+    if(shortModels.has(c.model))continue;
+    trace.push('attempt');
     onEvent({type:'start',...c,difficulty:diff});
+    const attemptT0=Date.now();
     try{
       const answer=await callProvider({provider:c.provider,apiKey:keys[c.provider],model:(params?.model&&(!params.provider||params.provider===c.provider))?params.model:c.model,endpoint:endpoints[c.provider],projectId,prompt,temperature:params?.temperature,maxTokens:params?.maxTokens,params,restricted,localOnly,egressMeta,fetchImpl});
       trace.push('guardrail');const ok=guardrailAnswer(answer,task).ok;
-      attempts.push({...c,ok,chars:answer.length});if(!ok&&answer.trim()&&(!bestShort||answer.length>bestShort.answer.length))bestShort={answer,c};
+      attempts.push({...c,ok,chars:answer.length,ms:Date.now()-attemptT0});if(!ok&&answer.trim()&&(!bestShort||answer.length>bestShort.answer.length))bestShort={answer,c};
       onEvent({type:ok?'done':'short',...c,chars:answer.length});
       if(ok){
         const tokens=estTokens(prompt)+estTokens(answer);
         const strongCost=Math.max(...Object.values(PROVIDERS).map(p=>p.cost.strong));
         const saved=Math.max(0,Math.round(tokens*(strongCost-c.cost)/1000));
         trace.push('done');
-        return {answer,difficulty:diff,chosen:c,attempts,tokens,saved,escalated:attempts.length>1,trace,board:boardState(attempts,c),routing,estimate};
+        return {answer,difficulty:diff,chosen:c,attempts,tokens,saved,escalated:attempts.length>1,trace,board:boardState(attempts,c),routing,estimate,elapsedMs:Date.now()-t0,cached:false};
       }
-    }catch(e){attempts.push({...c,ok:false,error:String(e.message||e),status:e.status||null});
+      // Curta na sala mais forte: não há pra onde escalar — aceita
+      // a melhor curta em vez de varrer o resto da fila gastando.
+      if(answer.trim()){shortModels.add(c.model);
+        if(c.tier==='strong')break;}
+    }catch(e){attempts.push({...c,ok:false,error:String(e.message||e),status:e.status||null,ms:Date.now()-attemptT0});
       // chave recusada (401/403) ou limite (429): não tentar a mesma sala nos outros níveis
       if([401,403,429].includes(e.status))dead.add(c.provider);
       onEvent({type:'error',...c,error:String(e.message||e)});}
     if(i+1<candidates.length){trace.push('handoff');onEvent({type:'handoff',from:c,to:candidates[i+1],difficulty:diff});}
   }
   if(bestShort){trace.push('done');const tokens=estTokens(prompt)+estTokens(bestShort.answer);
-    return {answer:bestShort.answer,difficulty:diff,chosen:bestShort.c,attempts,tokens,saved:0,escalated:attempts.length>1,short:true,trace,board:boardState(attempts,bestShort.c),routing,estimate};}
+    return {answer:bestShort.answer,difficulty:diff,chosen:bestShort.c,attempts,tokens,saved:0,escalated:attempts.length>1,short:true,trace,board:boardState(attempts,bestShort.c),routing,estimate,elapsedMs:Date.now()-t0,cached:false};}
   trace.push('prompt');
-  return {answer:'',difficulty:diff,chosen:null,attempts,prompt,tokens:estTokens(prompt),saved:0,escalated:attempts.length>1,trace,board:boardState(attempts,null),routing,estimate};
+  return {answer:'',difficulty:diff,chosen:null,attempts,prompt,tokens:estTokens(prompt),saved:0,escalated:attempts.length>1,trace,board:boardState(attempts,null),routing,estimate,elapsedMs:Date.now()-t0,cached:false};
 }
 
 // Treinamento: a professora (forte) corrige a aluna (barata);

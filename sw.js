@@ -2,11 +2,12 @@
 // a mesma do index/imports. Trocar num lugar só renova tudo.
 const VERSION=new URL(location.href).searchParams.get('v')||'dev';
 const V=`sala-agentes-${VERSION}`;
-const LANGUAGES=['af', 'ar', 'az', 'da', 'de', 'en', 'eo', 'es', 'fa', 'fr', 'ga', 'gn', 'he', 'hi', 'id', 'it', 'ja', 'jv', 'ko', 'ms', 'nl', 'pl', 'pt', 'rm', 'ru', 'sl', 'sux', 'sv', 'th', 'tr', 'tup', 'uk', 'vi', 'xh', 'zh', 'zh-TW', 'zu'];
-const CORE=['./','index.html','manifest.webmanifest',`assets/app.css?v=${VERSION}`,`assets/app.js?v=${VERSION}`,`assets/fundo.js?v=${VERSION}`,`assets/voxel.js?v=${VERSION}`,`assets/escola.js?v=${VERSION}`,`assets/musica.js?v=${VERSION}`,`assets/qualidade.js?v=${VERSION}`,`assets/avaliacao.js?v=${VERSION}`,`assets/livros.js?v=${VERSION}`,
-  // Dicionários das 37 línguas na instalação: offline na língua da
-  // pessoa sem precisar ter aberto nela antes com rede.
-  ...LANGUAGES.map(code=>`assets/i18n/${code}.json?v=${VERSION}`)];
+// Pré-cache só do caminho crítico da tela única. Antes eram os 37
+// dicionários (~400 KB) + todos os módulos na instalação, competindo
+// com a primeira abertura no celular. Módulo/dicionário fora daqui
+// entra no cache ao ser usado (handler de fetch abaixo guarda GET da
+// própria origem): offline depois de aberto uma vez naquela língua.
+const CORE=['./','index.html','manifest.webmanifest',`assets/app.css?v=${VERSION}`,`assets/app.js?v=${VERSION}`,`assets/escola.js?v=${VERSION}`,`assets/i18n/pt.json?v=${VERSION}`,`assets/i18n/en.json?v=${VERSION}`];
 // allSettled + cache.add por arquivo: um 404 não derruba a instalação
 // inteira (addAll é tudo ou nada).
 self.addEventListener('install',e=>{e.waitUntil?.(caches.open(V).then(c=>Promise.allSettled(CORE.map(url=>c.add(url)))).then(()=>self.skipWaiting()));});
