@@ -1,7 +1,7 @@
-import {PROVIDERS,detectProvider,stripProviderHint,localEndpoint,runSchool,classify,buildPrompt,trainSchool,memoryPrompt,examSchool,reportCard,notebookMarkdown,graduated,EXAMPLE_SCHOOL} from './escola.js?v=labs28';
-import {createMusic,SPOTIFY_PLAYLIST_URL} from './musica.js?v=labs28';
-import {extractBookText} from './livros.js?v=labs28';
-import {startBackgroundMatch,bgEvent,bgIdle,bgSession,drawBackground,recordTimelapse,saveSessionToLibrary,sessionLibrarySummary,setBackgroundEnabled,createApiMatch,joinApiPlayer,attachBook,mergeDailyDiary,formatPlayTime,streamerChannels,ADAMASTOR_EXAMPLE,parseTeacherParams} from './fundo.js?v=labs28';
+import {PROVIDERS,detectProvider,stripProviderHint,localEndpoint,runSchool,classify,buildPrompt,trainSchool,memoryPrompt,examSchool,reportCard,notebookMarkdown,graduated,EXAMPLE_SCHOOL} from './escola.js?v=labs29';
+import {createMusic,SPOTIFY_PLAYLIST_URL} from './musica.js?v=labs29';
+import {extractBookText} from './livros.js?v=labs29';
+import {startBackgroundMatch,bgEvent,bgIdle,bgSession,drawBackground,recordTimelapse,saveSessionToLibrary,sessionLibrarySummary,setBackgroundEnabled,createApiMatch,joinApiPlayer,attachBook,mergeDailyDiary,formatPlayTime,streamerChannels,ADAMASTOR_EXAMPLE,parseTeacherParams} from './fundo.js?v=labs29';
 // português, guarani em segundo, inglês em terceiro
 export const LANGS=[['pt','Português'],['gn',"Avañe'ẽ (guarani)"],['en','English'],['es','Español'],['fr','Français'],['ar','العربية'],['da','Dansk'],['de','Deutsch'],['zh','中文'],['ja','日本語'],['ru','Русский'],['sl','Slovenščina'],['uk','Українська'],['az','Azərbaycan'],['it','Italiano'],['rm','Rumantsch'],['fa','فارسی'],['af','Afrikaans'],['zu','isiZulu'],['xh','isiXhosa'],['id','Bahasa Indonesia'],['eo','Esperanto'],['sv','Svenska'],['ga','Gaeilge'],['jv','Basa Jawa'],['zh-TW','繁體中文'],['hi','हिन्दी'],['ko','한국어'],['tr','Türkçe'],['vi','Tiếng Việt'],['th','ไทย'],['pl','Polski'],['nl','Nederlands'],['he','עברית'],['tup','Tupi (tupinambá)'],['sux','Eme-ĝir15 (sumério)'],['ms','Bahasa Melayu']];
 const RTL=new Set(['ar','fa','he']);
@@ -19,11 +19,23 @@ function applyDict(){
 }
 async function setLang(code){
   lang=LANGS.some(l=>l[0]===code)?code:'pt';
-  try{dict=await(await fetch(`assets/i18n/${lang}.json?v=labs28`)).json();}catch{dict={};}
+  try{dict=await(await fetch(`assets/i18n/${lang}.json?v=labs29`)).json();}catch{dict={};}
   localStorage.setItem('sala-lang',lang);$('#lang').value=lang;applyDict();
 }
 // chaves: só memória da aba, nunca localStorage
 const keys={},models={},endpoints={};let projectId='';let teacherParams={};
+// localStorage corrompido não pode derrubar a abertura: lê com rede.
+function storedList(key){try{const v=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(v)?v:[];}catch{return[];}}
+// Download: revogar a URL na hora cancela em Safari/mobile; espera.
+function downloadBlob(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download=name;document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
+// Copiar: clipboard pode faltar/falhar (http, permissão); tenta o
+// caminho antigo e devolve false em vez de quebrar o clique.
+async function copyText(text){
+  try{await navigator.clipboard.writeText(text);return true;}catch{}
+  try{const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+    document.body.append(ta);ta.select();const ok=document.execCommand('copy');ta.remove();return ok;}catch{return false;}}
 function renderRooms(){
   const box=$('#rooms');if(!box)return;box.replaceChildren();
   // Um campo só de API: colou a chave, a empresa é detectada pelo
@@ -34,17 +46,24 @@ function renderRooms(){
   const status=document.createElement('p');status.className='status';status.setAttribute('aria-live','polite');
   const added=Object.keys(keys).filter(id=>keys[id]||endpoints[id]).map(id=>'✓ '+PROVIDERS[id].name);
   status.textContent=added.length?added.join(' · '):t('waiting');
+  const projectField=id=>{if(!PROVIDERS[id]?.needsProjectId||box.querySelector('#watsonProject'))return;
+    const e=document.createElement('input');e.id='watsonProject';
+    e.placeholder=PROVIDERS[id].projectLabel||t('projectId');e.setAttribute('aria-label',e.placeholder);
+    e.value=projectId;e.oninput=()=>projectId=e.value.trim();box.append(e);};
   const sync=()=>{const raw=k.value.trim(),id=detectProvider(raw),v=stripProviderHint(raw).key;
     if(!raw)return;
     if(!id){status.textContent='API ?';return;}
     const ep=localEndpoint(raw);if(ep)endpoints[id]=ep;const key=PROVIDERS[id].noKey?'':v;if(keys[id]!==key||ep){keys[id]=key;apiJoin(id);}
     status.textContent=Object.keys(keys).filter(x=>keys[x]||endpoints[x]).map(x=>'✓ '+PROVIDERS[x].name).join(' · ');
-    if(PROVIDERS[id].needsProjectId&&!box.querySelector('#watsonProject')){const e=document.createElement('input');
-      e.id='watsonProject';e.placeholder=PROVIDERS[id].projectLabel||t('projectId');e.setAttribute('aria-label',e.placeholder);e.value=projectId;
-      e.oninput=()=>projectId=e.value.trim();box.append(e);}};
+    projectField(id);};
   // Colar já dispara input: sem onpaste duplicado.
   k.oninput=sync;
   box.append(k,status);
+  // Trocar de idioma recria os campos: o Project/Account ID já
+  // digitado (Watson/Cloudflare) volta com o valor, sem sumir.
+  for(const id of Object.keys(keys))if(keys[id]||endpoints[id])projectField(id);
+  if(projectId&&!box.querySelector('#watsonProject'))
+    for(const[id,p]of Object.entries(PROVIDERS))if(p.needsProjectId){projectField(id);break;}
   // salas só como quadro de status (sem campo por empresa)
   for(const[id,p]of Object.entries(PROVIDERS)){
     if(id==='custom')continue;
@@ -83,7 +102,7 @@ function showStep(n,focus=true){
  if(back)back.hidden=guideStep===1;
  if(next)next.hidden=guideStep===3;
  if(focus)document.querySelector(`.step[data-step="${guideStep}"] h2`)?.focus({preventScroll:true});
- $('#guide')?.scrollIntoView({block:'start'});
+ if(focus)$('#guide')?.scrollIntoView({block:'start'}); // applyDict (focus=false) não rola a abertura
 }
 // Livros da pessoa na primeira página: texto fica no aparelho, vira
 // contexto da tarefa e matéria do treino/prova. Sem upload pra nós.
@@ -119,10 +138,10 @@ function renderSubjects(){const e=$('#subjects');if(!e)return;e.replaceChildren(
   b.onclick=()=>{const topic=lang==='pt'?sub.topic:t(sub.key);$('#topic').value=topic;$('#task').value=topic;$('#moreSchool').open=true;$('#topic').scrollIntoView({behavior:'smooth'});};
   e.append(b);}}
 function memory(){try{return JSON.parse(localStorage.getItem('sala-memory')||'{"examples":[],"glossary":[]}');}catch{return{examples:[],glossary:[]};}}
-function recordAttempts(list=[]){const a=JSON.parse(localStorage.getItem('sala-attempts')||'[]');
+function recordAttempts(list=[]){const a=storedList('sala-attempts');
  a.push(...list.map(x=>({provider:x.provider,name:x.name,ok:!!x.ok,score:x.score})));localStorage.setItem('sala-attempts',JSON.stringify(a.slice(-500)));renderReport();}
 function exams(){try{return JSON.parse(localStorage.getItem('sala-exams')||'[]');}catch{return[];}}
-function renderReport(){const e=$('#report');if(!e)return;const a=JSON.parse(localStorage.getItem('sala-attempts')||'[]');
+function renderReport(){const e=$('#report');if(!e)return;const a=storedList('sala-attempts');
  const r=reportCard(a);e.textContent=r.length?r.map(x=>`${x.name}: ${x.ok}/${x.tries} (${x.rate}%)${x.avg!=null?` · ${t('score')} ${x.avg}`:''}`).join('\n'):t('empty');
  const g=$('#graduation');if(g)g.textContent=graduated({memory:memory(),exams:exams()})?`🎓 ${t('passed')} ${t('certificate')}: Sala de Agentes — ${exams().filter(x=>x.score>=7).map(x=>x.topic).join(', ')}`:t('notYet');}
 function renderMemory(){const e=$('#memory');if(!e)return;const m=memory();
@@ -238,8 +257,7 @@ function renderSessionLibrary(){
   sp.textContent=`🎬 ${item.title} · ${item.blocks} · ${String(item.exportedAt).slice(0,10)}`;
   const b=document.createElement('button');b.className='secondary';b.textContent='JSON';
   b.onclick=()=>{const s=list.find(x=>x.title===item.title&&x.exportedAt===item.exportedAt);
-   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(s,null,2)],{type:'application/json'}));
-   a.download='escola-partida-sessao.json';a.click();URL.revokeObjectURL(a.href);};
+   downloadBlob('escola-partida-sessao.json',new Blob([JSON.stringify(s,null,2)],{type:'application/json'}));};
   d.append(sp,b);box.append(d);}
 }
 function init(){
@@ -283,8 +301,8 @@ const iaLabsOn=$('#iaLabsOn');if(iaLabsOn){iaLabsOn.checked=voxelOn;iaLabsOn.onc
   $('#optAskBooks').onclick=()=>{$('#task').value=t('askBooks')+': '+booksTopic();showStep(2);};
   $('#optExamBooks').onclick=()=>{$('#topic').value=booksTopic();$('#moreSchool').open=true;$('#exam').scrollIntoView({behavior:'smooth'});$('#exam').click();};
   $('#example').onclick=()=>{$('#task').value=t('exampleTask');$('#code').value='function soma(a,b){return a+b}';showStep(3);send();};
-  $('#copy').onclick=async()=>{await navigator.clipboard.writeText(lastAnswer||$('#answer').textContent);$('#status').textContent=t('copied');};
-  $('#copyPrompt').onclick=async()=>{await navigator.clipboard.writeText(lastPrompt||buildPrompt($('#task').value,$('#code').value));$('#status').textContent=t('copied');};
+  $('#copy').onclick=async()=>{$('#status').textContent=await copyText(lastAnswer||$('#answer').textContent)?t('copied'):t('error');};
+  $('#copyPrompt').onclick=async()=>{$('#status').textContent=await copyText(lastPrompt||buildPrompt($('#task').value,$('#code').value))?t('copied'):t('error');};
   $('#saveTask').onclick=()=>{const a=library();a.unshift({task:$('#task').value,code:$('#code').value,at:Date.now()});localStorage.setItem('sala-library',JSON.stringify(a.slice(0,200)));renderLibrary();};
   $('#train').onclick=async()=>{const topic=$('#topic').value.trim();if(!topic){$('#topic').focus();return;}
   $('#train').disabled=true;$('#trainStatus').textContent=t('working');
@@ -311,14 +329,14 @@ $('#loadExample').onclick=()=>{renderSubjects();const topic=lang==='pt'?EXAMPLE_
    $('#examStatus').textContent=r.score!=null?`${t('score')}: ${r.score}/10 ${r.score>=7?'· '+t('passed'):''}`:t('noKey');renderReport();
   }catch(e){$('#examStatus').textContent=`${t('error')}: ${e.message||e}`;}
   $('#exam').disabled=false;};
-  $('#downloadNotebook').onclick=()=>{const md=notebookMarkdown({memory:memory(),exams:exams(),report:reportCard(JSON.parse(localStorage.getItem('sala-attempts')||'[]'))});
-   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([md],{type:'text/markdown'}));a.download='caderno-sala-de-agentes.md';a.click();URL.revokeObjectURL(a.href);};
+  $('#downloadNotebook').onclick=()=>{const md=notebookMarkdown({memory:memory(),exams:exams(),report:reportCard(storedList('sala-attempts'))});
+   downloadBlob('caderno-sala-de-agentes.md',new Blob([md],{type:'text/markdown'}));};
   $('#clearMemory').onclick=()=>{localStorage.removeItem('sala-memory');renderMemory();};
   $('#clearStats').onclick=()=>{localStorage.removeItem('sala-stats');renderStats();};
   $('#spotify').href=SPOTIFY_PLAYLIST_URL;
   try{const music=createMusic({bgMount:$('#music')});const mt=$('#musicOn');try{mt.checked=localStorage.getItem('sala-musica-on')!=='0'}catch{}const apply=()=>music.setEnabled(mt.checked);mt.onchange=()=>{try{localStorage.setItem('sala-musica-on',mt.checked?'1':'0')}catch{}apply()};apply();}catch{}
-  const rc=$('#repairCache');if(rc)rc.onclick=async()=>{const m=await import('./qualidade.js?v=labs28');await m.repairCache(window.caches,['sala-agentes-']);location.reload()};
-  if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js?v=labs28',{updateViaCache:'none'}).catch(()=>{});
+  const rc=$('#repairCache');if(rc)rc.onclick=async()=>{const m=await import('./qualidade.js?v=labs29');await m.repairCache(window.caches,['sala-agentes-']);location.reload()};
+  if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js?v=labs29',{updateViaCache:'none'}).catch(()=>{});
 }
 init();
 

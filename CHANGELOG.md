@@ -1,3 +1,13 @@
+## ?v=labs29 — Robustez do app.js (revisão externa) (08/12/2026)
+
+- **Versão e livros:** index e imports numa versão só (`labs29`); o accept de livros já cobria PDF/CBZ/ZIP/legenda desde labs28, confirmado em teste.
+- **Abertura sem rolagem:** `applyDict()` chamava `showStep(guideStep,false)` e o `scrollIntoView` escondia o cabeçalho ao abrir; agora só rola quando a pessoa navega de passo.
+- **JSON corrompido:** boletim, registro de tentativas e caderno liam `sala-attempts` sem try/catch; leitura com rede (`storedList`), valor que não é lista vira lista vazia.
+- **Watson/Cloudflare:** trocar de idioma recriava os campos e o Project/Account ID sumia; o campo volta com o valor digitado.
+- **Download no mobile:** revogar a URL logo após o clique podia cancelar o download do caderno/sessão em Safari/mobile; agora espera 4 s (`downloadBlob`).
+- **Copiar:** `navigator.clipboard` sem try/catch quebrava o clique onde não há permissão; agora tenta o caminho antigo e avisa erro sem quebrar.
+- **Testes:** `tests/revisao-app-robustez.test.mjs` (6 testes) trava as seis correções.
+
 ## ?v=labs28 — CSP frame, livros PDF/CBZ/legenda (08/12/2026)
 
 - **CSP `frame-src 'self' https://www.youtube.com`**: iframe da própria origem (Sala × Tradutor, mesmo GitHub Pages) não é mais barrado; Spotify segue só link, sem embed.
