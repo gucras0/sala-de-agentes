@@ -2,6 +2,8 @@
 
 [pt](README.md) · [gn](README.gn.md) · [en](README.en.md) · [es](README.es.md) · [fr](README.fr.md) · [ar](README.ar.md) · [da](README.da.md) · [de](README.de.md) · [zh](README.zh.md) · [ja](README.ja.md) · [ru](README.ru.md) · [sl](README.sl.md) · [uk](README.uk.md) · [az](README.az.md) · [it](README.it.md) · [rm](README.rm.md) · [fa](README.fa.md) · [af](README.af.md) · [zu](README.zu.md) · [xh](README.xh.md) · [id](README.id.md) · [eo](README.eo.md) · [sv](README.sv.md) · [ga](README.ga.md) · [jv](README.jv.md) · [zh-TW](README.zh-TW.md) · [hi](README.hi.md) · [ko](README.ko.md) · [tr](README.tr.md) · [vi](README.vi.md) · [th](README.th.md) · [pl](README.pl.md) · [nl](README.nl.md) · [he](README.he.md) · [tup](README.tup.md) · [sux](README.sux.md) · [ms](README.ms.md)
 
+**Anon、要点だけ：**[ライブデモ](https://gucras0.github.io/sala-de-agentes/)を開き、本物のキーで Android で試して——登録なし、インストールなし、キーはこのタブだけ。壊れた？端末と止まった手順を書いてチケットを開いて。
+
 KISSガイド画面：一つの道だけ、ステップごとに — タスク、任意のキー、送って答えを見る。残りは「その他のオプション」にあります。
 「その他のオプション」のAIプレイグラウンド：マリスト教育学（寄り添い、シンプルさ、家族の精神、仕事への愛）と構成主義（実践して学ぶ、予測-説明-確認、間違いがレッスンになる）の実験。マリストの機関とは関係ありません。
 AIの学校：それぞれ教室にいて、あなたが課題を送ると、解決できる一番安いAIが引き受けます。

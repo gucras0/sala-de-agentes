@@ -2,6 +2,8 @@
 
 [pt](README.md) · [gn](README.gn.md) · [en](README.en.md) · [es](README.es.md) · [fr](README.fr.md) · [ar](README.ar.md) · [da](README.da.md) · [de](README.de.md) · [zh](README.zh.md) · [ja](README.ja.md) · [ru](README.ru.md) · [sl](README.sl.md) · [uk](README.uk.md) · [az](README.az.md) · [it](README.it.md) · [rm](README.rm.md) · [fa](README.fa.md) · [af](README.af.md) · [zu](README.zu.md) · [xh](README.xh.md) · [id](README.id.md) · [eo](README.eo.md) · [sv](README.sv.md) · [ga](README.ga.md) · [jv](README.jv.md) · [zh-TW](README.zh-TW.md) · [hi](README.hi.md) · [ko](README.ko.md) · [tr](README.tr.md) · [vi](README.vi.md) · [th](README.th.md) · [pl](README.pl.md) · [nl](README.nl.md) · [he](README.he.md) · [tup](README.tup.md) · [sux](README.sux.md) · [ms](README.ms.md)
 
+**Anon, direto ao ponto:** abra a [demonstração ao vivo](https://gucras0.github.io/sala-de-agentes/), teste no Android com a sua chave de verdade — sem cadastro, sem instalar, a chave fica só nesta aba. Quebrou? Abra um ticket dizendo o aparelho e o passo onde parou.
+
 Interface guiada KISS: um caminho só, passo a passo — tarefa, chave opcional, mandar e ver a resposta; o resto fica em Mais opções.
 Playground das IAs em Mais opções: experimentos de pedagogia marista (presença, simplicidade, espírito de família, amor ao trabalho) e construtivismo (aprender fazendo, prever-explicar-conferir, erro vira lição), sem vínculo com instituição marista.
 A escola das IAs: cada uma numa sala, você manda a tarefa e a mais barata que resolve pega.

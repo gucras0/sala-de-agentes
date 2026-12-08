@@ -2,6 +2,8 @@
 
 [pt](README.md) · [gn](README.gn.md) · [en](README.en.md) · [es](README.es.md) · [fr](README.fr.md) · [ar](README.ar.md) · [da](README.da.md) · [de](README.de.md) · [zh](README.zh.md) · [ja](README.ja.md) · [ru](README.ru.md) · [sl](README.sl.md) · [uk](README.uk.md) · [az](README.az.md) · [it](README.it.md) · [rm](README.rm.md) · [fa](README.fa.md) · [af](README.af.md) · [zu](README.zu.md) · [xh](README.xh.md) · [id](README.id.md) · [eo](README.eo.md) · [sv](README.sv.md) · [ga](README.ga.md) · [jv](README.jv.md) · [zh-TW](README.zh-TW.md) · [hi](README.hi.md) · [ko](README.ko.md) · [tr](README.tr.md) · [vi](README.vi.md) · [th](README.th.md) · [pl](README.pl.md) · [nl](README.nl.md) · [he](README.he.md) · [tup](README.tup.md) · [sux](README.sux.md) · [ms](README.ms.md)
 
+**Anon, straight to the point:** open the [live demo](https://gucras0.github.io/sala-de-agentes/), test it on Android with your real key — no sign-up, no install, the key stays only in this tab. Broke? Open an issue saying the device and the step where it stopped.
+
 KISS guided interface: one path only, step by step — task, optional key, send and see the answer; the rest stays in More options.
 AI Playground in More options: experiments in Marist pedagogy (presence, simplicity, family spirit, love of work) and constructivism (learning by doing, predict-explain-check, error becomes a lesson), with no connection to a Marist institution.
 The AI school: each one in a classroom, you send the task and the cheapest one that can solve it takes it.

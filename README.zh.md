@@ -2,6 +2,8 @@
 
 [pt](README.md) · [gn](README.gn.md) · [en](README.en.md) · [es](README.es.md) · [fr](README.fr.md) · [ar](README.ar.md) · [da](README.da.md) · [de](README.de.md) · [zh](README.zh.md) · [ja](README.ja.md) · [ru](README.ru.md) · [sl](README.sl.md) · [uk](README.uk.md) · [az](README.az.md) · [it](README.it.md) · [rm](README.rm.md) · [fa](README.fa.md) · [af](README.af.md) · [zu](README.zu.md) · [xh](README.xh.md) · [id](README.id.md) · [eo](README.eo.md) · [sv](README.sv.md) · [ga](README.ga.md) · [jv](README.jv.md) · [zh-TW](README.zh-TW.md) · [hi](README.hi.md) · [ko](README.ko.md) · [tr](README.tr.md) · [vi](README.vi.md) · [th](README.th.md) · [pl](README.pl.md) · [nl](README.nl.md) · [he](README.he.md) · [tup](README.tup.md) · [sux](README.sux.md) · [ms](README.ms.md)
 
+**Anon，直说重点：**打开[在线演示](https://gucras0.github.io/sala-de-agentes/)，用你的真密钥在 Android 上测试——无需注册、无需安装，密钥只留在这个标签页。坏了？开一个工单，写明设备和卡住的步骤。
+
 KISS 引导界面：只有一条路，一步一步 — 任务、可选密钥、发送并查看回答；其余在“更多选项”里。
 “更多选项”中的 AI 游乐场：圣母会教育学（在场、简单、家庭精神、热爱工作）和建构主义（做中学、预测-解释-检查、错误变成一课）的实验，与任何圣母会机构无关。
 AI的学校：每个AI都在一间教室里，你发送任务，能解决的最便宜的那个来接。

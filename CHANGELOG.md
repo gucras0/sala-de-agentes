@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-07 — README direto pro anon (live demo no topo)
+- Os 37 READMEs ganham, logo abaixo da navegação de línguas (português, guarani em segundo, inglês em terceiro), o convite direto e sem ofensa pra quem chega de fórum: abrir a demonstração ao vivo (https://gucras0.github.io/sala-de-agentes/), testar no Android com a chave de verdade — sem cadastro, sem instalar, chave só nesta aba — e, se quebrar, abrir ticket dizendo o aparelho e o passo onde parou.
+- Traduzido nas 37 línguas (paridade 32 linhas); tupi/sumério em compostos descritivos, sem fingir atestação antiga. Só README e changelog: código, cache e manifesto intactos.
+
 ## 2026-12-07 — rev5 (custo em faixa, roteamento com motivo, SW robusto)
 - **Estimativa de custo em faixa:** tokens estimados como faixa (min /5, aprox /4, max /3 caracteres), nunca número exato fingido; a tela mostra a faixa. Preço vem de tabela datada (`PRICE_TABLE_AS_OF`); sem preço conhecido o custo é `null` e dito desconhecido — o campo `cost` dos provedores é peso relativo de roteamento, não dinheiro. Preço real entra por `prices` injetado por quem sabe o próprio plano.
 - **Roteamento com motivo:** `classifyWithReason` registra os fatores da dificuldade (texto longo, tema difícil, pedido simples…), `routeDecision` diz por que começa naquela sala, e sobrescrita da pessoa (`override`) vai pra frente da fila registrada com de quem pra quem, motivo e data — inclusive quando não aplicada (sem chave/candidata).

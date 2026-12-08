@@ -2,6 +2,8 @@
 
 [pt](README.md) · [gn](README.gn.md) · [en](README.en.md) · [es](README.es.md) · [fr](README.fr.md) · [ar](README.ar.md) · [da](README.da.md) · [de](README.de.md) · [zh](README.zh.md) · [ja](README.ja.md) · [ru](README.ru.md) · [sl](README.sl.md) · [uk](README.uk.md) · [az](README.az.md) · [it](README.it.md) · [rm](README.rm.md) · [fa](README.fa.md) · [af](README.af.md) · [zu](README.zu.md) · [xh](README.xh.md) · [id](README.id.md) · [eo](README.eo.md) · [sv](README.sv.md) · [ga](README.ga.md) · [jv](README.jv.md) · [zh-TW](README.zh-TW.md) · [hi](README.hi.md) · [ko](README.ko.md) · [tr](README.tr.md) · [vi](README.vi.md) · [th](README.th.md) · [pl](README.pl.md) · [nl](README.nl.md) · [he](README.he.md) · [tup](README.tup.md) · [sux](README.sux.md) · [ms](README.ms.md)
 
+**Anon, सीधे मुद्दे पर:** [लाइव डेमो](https://gucras0.github.io/sala-de-agentes/) खोलो, अपनी असली कुंजी से Android पर परखो — कोई पंजीकरण नहीं, कोई इंस्टॉल नहीं, कुंजी सिर्फ़ इसी टैब में रहती है। टूटा? डिवाइस और वह कदम लिखकर टिकट खोलो जहाँ रुका।
+
 निर्देशित KISS इंटरफ़ेस: सिर्फ़ एक रास्ता, चरण-दर-चरण — काम, वैकल्पिक कुंजी, भेजें और उत्तर देखें; बाकी अधिक विकल्पों में है।
 अधिक विकल्पों में AI का खेल-मैदान: मारिस्ट शिक्षाशास्त्र (उपस्थिति, सादगी, पारिवारिक भावना, काम से प्रेम) और रचनावाद (करके सीखना, भविष्यवाणी-समझाना-जाँचना, गलती सबक बन जाती है) के प्रयोग, किसी मारिस्ट संस्था से कोई संबंध नहीं।
 AI का स्कूल: हर एक अपनी कक्षा में, आप काम भेजते हैं और सबसे सस्ता जो हल कर सके वह ले लेता है।
