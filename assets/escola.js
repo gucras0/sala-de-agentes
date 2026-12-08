@@ -3,7 +3,7 @@
 // falhar ou responder curto demais, a próxima sala assume.
 export const PROVIDERS = {
   gemini:{name:'Google Gemini',api:'gemini',chatUrl:'https://gemini.google.com/app',tiers:{cheap:'gemini-2.5-flash-lite',mid:'gemini-2.5-flash',strong:'gemini-2.5-pro'},cost:{cheap:1,mid:3,strong:12}},
-  claude:{name:'Claude',api:'anthropic',chatUrl:'https://claude.ai/new',tiers:{cheap:'claude-haiku-4-5',mid:'claude-sonnet-4-5',strong:'claude-opus-4-5'},cost:{cheap:4,mid:12,strong:60}},
+  claude:{name:'Claude',api:'anthropic',maxTokens:8192,chatUrl:'https://claude.ai/new',tiers:{cheap:'claude-haiku-4-5',mid:'claude-sonnet-4-5',strong:'claude-opus-4-5'},cost:{cheap:4,mid:12,strong:60}},
   chatgpt:{name:'ChatGPT / OpenAI',api:'openai-compatible',endpoint:'https://api.openai.com/v1/chat/completions',chatUrl:'https://chatgpt.com/',tiers:{cheap:'gpt-4.1-nano',mid:'gpt-4.1-mini',strong:'gpt-4.1'},cost:{cheap:1,mid:2,strong:8}},
   deepseek:{name:'DeepSeek',api:'openai-compatible',endpoint:'https://api.deepseek.com/chat/completions',chatUrl:'https://chat.deepseek.com/',tiers:{cheap:'deepseek-chat',mid:'deepseek-chat',strong:'deepseek-reasoner'},cost:{cheap:1,mid:1,strong:2}},
   mistral:{name:'Mistral',api:'openai-compatible',endpoint:'https://api.mistral.ai/v1/chat/completions',chatUrl:'https://chat.mistral.ai/chat',tiers:{cheap:'mistral-small-latest',mid:'mistral-medium-latest',strong:'mistral-large-latest'},cost:{cheap:1,mid:3,strong:8}},
@@ -11,7 +11,7 @@ export const PROVIDERS = {
   nvidia:{name:'NVIDIA',api:'openai-compatible',endpoint:'https://integrate.api.nvidia.com/v1/chat/completions',chatUrl:'https://build.nvidia.com/',tiers:{cheap:'meta/llama-3.1-8b-instruct',mid:'meta/llama-3.3-70b-instruct',strong:'meta/llama-3.1-405b-instruct'},cost:{cheap:1,mid:2,strong:6},maxTokens:8192},
   openrouter:{name:'OpenRouter',api:'openai-compatible',endpoint:'https://openrouter.ai/api/v1/chat/completions',chatUrl:'https://openrouter.ai/chat',tiers:{cheap:'openai/gpt-4.1-nano',mid:'openai/gpt-4.1-mini',strong:'anthropic/claude-sonnet-4.5'},cost:{cheap:1,mid:2,strong:12}},
   xai:{name:'xAI / Grok',api:'openai-compatible',endpoint:'https://api.x.ai/v1/chat/completions',chatUrl:'https://grok.com/',tiers:{cheap:'grok-4-fast',mid:'grok-4-fast',strong:'grok-4'},cost:{cheap:2,mid:2,strong:12}},
-  watson:{name:'IBM Watson (watsonx.ai)',api:'watsonx',endpoint:'https://us-south.ml.cloud.ibm.com',chatUrl:'https://dataplatform.cloud.ibm.com/',tiers:{cheap:'ibm/granite-3-3-8b-instruct',mid:'ibm/granite-3-3-8b-instruct',strong:'ibm/granite-3-3-8b-instruct'},cost:{cheap:1,mid:1,strong:1},needsProjectId:true,projectLabel:'Project ID do IBM Watson (watsonx.ai)'},
+  watson:{name:'IBM Watson (watsonx.ai)',api:'watsonx',maxTokens:8192,endpoint:'https://us-south.ml.cloud.ibm.com',chatUrl:'https://dataplatform.cloud.ibm.com/',tiers:{cheap:'ibm/granite-3-3-8b-instruct',mid:'ibm/granite-3-3-8b-instruct',strong:'ibm/granite-3-3-8b-instruct'},cost:{cheap:1,mid:1,strong:1},needsProjectId:true,projectLabel:'Project ID do IBM Watson (watsonx.ai)'},
   cerebras:{name:'Cerebras',api:'openai-compatible',endpoint:'https://api.cerebras.ai/v1/chat/completions',chatUrl:'https://cloud.cerebras.ai/',tiers:{cheap:'llama3.1-8b',mid:'llama-3.3-70b',strong:'llama-3.3-70b'},cost:{cheap:1,mid:1,strong:1}},
   sambanova:{name:'SambaNova',api:'openai-compatible',endpoint:'https://api.sambanova.ai/v1/chat/completions',chatUrl:'https://cloud.sambanova.ai/',tiers:{cheap:'Meta-Llama-3.1-8B-Instruct',mid:'Meta-Llama-3.3-70B-Instruct',strong:'Meta-Llama-3.3-70B-Instruct'},cost:{cheap:1,mid:1,strong:1}},
   github:{name:'GitHub Models',api:'openai-compatible',endpoint:'https://models.github.ai/inference/chat/completions',chatUrl:'https://github.com/marketplace/models',tiers:{cheap:'openai/gpt-4.1-nano',mid:'openai/gpt-4.1-mini',strong:'openai/gpt-4.1'},cost:{cheap:1,mid:1,strong:2}},
@@ -175,6 +175,23 @@ function withTimeout(fetchImpl,url,opts){
     throw e;});
 }
 function httpError(msg,status){const e=new Error(msg);e.status=status;return e;}
+// Adaptador: content string ou lista de partes — sempre texto.
+export function textFromContent(content){
+  if(typeof content==='string')return content;
+  if(Array.isArray(content))return content.map(part=>typeof part==='string'?part:part?.text||'').join('');
+  return content?.text||'';
+}
+// Rede/CORS no navegador vira mensagem acionável em todo formato
+// (antes só o compatível com OpenAI explicava; Gemini/Claude/Watson
+// vazavam o "Failed to fetch" cru).
+async function browserCall(name,F,url,opts){
+  try{return await F(url,opts);}
+  catch(e){
+    if(/timeout|demorou/i.test(e?.message||''))throw e;
+    const lan=/^http:\/\/(192\.168\.|10\.|172\.(1[6-9]|2\d|3[01])\.)/.test(url);
+    throw new Error(`${name} não respondeu do navegador (conexão ou bloqueio CORS).${lan?' Endereço http na rede local a partir de página https é bloqueado pelo navegador (conteúdo misto): use localhost neste aparelho ou https no servidor local.':''}`);
+  }
+}
 export async function callProvider({provider,apiKey,model,endpoint,projectId,prompt,temperature,maxTokens,params,fetchImpl=fetch}){
   const F=(url,opts)=>withTimeout(fetchImpl,url,opts);
   const p=PROVIDERS[provider]; if(!p)throw new Error('IA desconhecida: '+provider);
@@ -182,33 +199,33 @@ export async function callProvider({provider,apiKey,model,endpoint,projectId,pro
   model=model||params?.model;
   const tRaw=temperature??params?.temperature, mRaw=maxTokens??params?.maxTokens;
   const effTemp=tRaw!=null&&Number.isFinite(Number(tRaw))?Math.min(2,Math.max(0,Number(tRaw))):0.2;
-  const effMax=mRaw!=null&&Number(mRaw)>0?Math.min(200000,Math.floor(Number(mRaw))):p.maxTokens;
+  const effMax=mRaw!=null&&Number(mRaw)>0?Math.min(p.maxTokens||200000,Math.floor(Number(mRaw))):p.maxTokens;
   if(!apiKey&&!p.noKey)throw new Error('Falta a chave de '+p.name);
   let r;
   if(p.api==='gemini'){
-    r=await F(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':apiKey},body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{temperature:effTemp,...(effMax?{maxOutputTokens:effMax}:{})}})});
+    r=await browserCall(p.name,F,`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':apiKey},body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{temperature:effTemp,...(effMax?{maxOutputTokens:effMax}:{})}})});
     const d=await r.json().catch(()=>({})); if(!r.ok)throw httpError(d.error?.message||`Gemini respondeu ${r.status}.`,r.status);
     return d.candidates?.[0]?.content?.parts?.map(x=>x.text||'').join('')||'';
   }
   if(p.api==='anthropic'){
-    r=await F('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json','x-api-key':apiKey,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model,max_tokens:effMax||8192,temperature:effTemp,messages:[{role:'user',content:prompt}]})});
+    r=await browserCall(p.name,F,'https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json','x-api-key':apiKey,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model,max_tokens:effMax||8192,temperature:effTemp,messages:[{role:'user',content:prompt}]})});
     const d=await r.json().catch(()=>({})); if(!r.ok)throw httpError(d.error?.message||`Claude respondeu ${r.status}.`,r.status);
     return d.content?.filter(b=>b.type==='text').map(b=>b.text).join('')||'';
   }
   if(p.api==='watsonx'){
     if(!projectId)throw new Error('Falta o Project ID do IBM Watson.');
     const token=await watsonIam(apiKey,F);
-    r=await F(`${p.endpoint}/ml/v1/text/chat?version=2024-03-14`,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json',Authorization:`Bearer ${token}`},body:JSON.stringify({model_id:model,project_id:projectId,messages:[{role:'user',content:prompt}],max_tokens:effMax||8192,temperature:effTemp})});
+    r=await browserCall(p.name,F,`${p.endpoint}/ml/v1/text/chat?version=2024-03-14`,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json',Authorization:`Bearer ${token}`},body:JSON.stringify({model_id:model,project_id:projectId,messages:[{role:'user',content:prompt}],max_tokens:effMax||8192,temperature:effTemp})});
     const d=await r.json().catch(()=>({})); if(!r.ok)throw httpError(d.errors?.[0]?.message||d.message||`IBM Watson respondeu ${r.status}.`,r.status);
-    return d.choices?.[0]?.message?.content||'';
+    return textFromContent(d.choices?.[0]?.message?.content);
   }
   let url=endpoint||p.endpoint; if(!url)throw new Error('Falta o endereço da API.');
   if(url.includes('{accountId}')){if(!projectId)throw new Error('Falta o '+(p.projectLabel||'Account ID')+': cole no campo que abriu abaixo da chave.');url=url.replace('{accountId}',encodeURIComponent(projectId));}
   if(!/^https:\/\//i.test(url)&&!/^http:\/\/(localhost|127\.0\.0\.1|192\.168\.|10\.|172\.(1[6-9]|2\d|3[01])\.)/i.test(url))throw new Error('O endereço da API precisa ser https, pra chave não viajar aberta.');
-  try{r=await F(url,{method:'POST',headers:{'Content-Type':'application/json',...(apiKey?{Authorization:`Bearer ${apiKey}`}:{})},body:JSON.stringify({model,messages:[{role:'user',content:prompt}],temperature:effTemp,...(effMax?{max_tokens:effMax}:{})})});}
-  catch{throw new Error(`${p.name} não respondeu do navegador (conexão ou bloqueio CORS).`);}
+  const reasoning=/^(o\d|gpt-5)/i.test(model||'');
+  r=await browserCall(p.name,F,url,{method:'POST',headers:{'Content-Type':'application/json',...(apiKey?{Authorization:`Bearer ${apiKey}`}:{})},body:JSON.stringify({model,messages:[{role:'user',content:prompt}],...(reasoning?{}:{temperature:effTemp}),...(effMax?{[reasoning?'max_completion_tokens':'max_tokens']:effMax}:{})})});
   const d=await r.json().catch(()=>({})); if(!r.ok)throw httpError(d.error?.message||d.detail||`${p.name} respondeu ${r.status}. Confira a chave e os créditos.`,r.status);
-  return d.choices?.[0]?.message?.content||'';
+  return textFromContent(d.choices?.[0]?.message?.content);
 }
 // Conceitos aproveitados de frameworks FOSS avaliados (ver docs/README.md),
 // reimplementados aqui em código nosso, sem dependência nem bundler:

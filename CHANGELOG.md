@@ -1,3 +1,9 @@
+## ?v=labs24 — CI, adaptador de API e navegador
+
+- **CI que roda na mão e no GitHub igual:** `node ci-local.mjs` (sintaxe, 23 testes do `qualidade.js`, suíte, versão única, CSP). Workflow Node 22 chama o mesmo roteiro; o arquivo do workflow ainda sobe pela interface do GitHub (conector recebe 403 em workflow), o roteiro já vai no repo.
+- **Adaptador em paridade com o Tradutor:** `content` em lista vira texto; Gemini/Claude/Watson sem rede agora explicam conexão/CORS (antes vazava "Failed to fetch" cru); LAN http diz conteúdo misto; teto de tokens por empresa (Claude/Watson/NVIDIA 8192) pra parâmetro gigante não virar 400; modelo de raciocínio (o/gpt-5) sem `temperature` e com `max_completion_tokens`.
+- **CSP:** `'wasm-unsafe-eval'` e worker do CDN liberados; object/base/form trancados.
+
 ## ?v=labs23 — CI e documentação de qualidade (08/12/2026)
 
 - CI reforçado (`.github/workflows/ci.yml`): sintaxe de todos os módulos, 23 testes do `qualidade.js` (`node --test tests/qualidade.test.mjs`) e suíte completa a cada push/PR.
