@@ -52,5 +52,6 @@
 - [x] Плаваюча бульбашка 💬 зі стримінгом суб'єктивуючих ШІ; наукові посилання та FOSS пояснено в дорожній карті
 - [x] API як стримери в Minecraft, кнопка вимкнення стриму, приклад Adamastor (Камоенс, суспільне надбання)
 - [x] Хеш API створює світ (провайдер+код, ніколи ключ) · завантаження параметрів учителя (JSON/ключ=значення)
+- [x] 🧪 IA Labs — donate for more (top right) with experimental ON/OFF for the light Golly, on by default; Learn more in the bubble with free API examples (Gemini, Groq, OpenRouter, NVIDIA, Mistral — check limits, key only in this tab)
 - [ ] Протестувати зі справжнім ключем на Android спільноти й виправити тікети
 - [ ] Нова функція — лише якщо спільнота попросить під час тестування

@@ -52,5 +52,6 @@ Projekt Rubik's Cube Human Rights. Kod otwarty.
 - [x] Pływająca bańka 💬 ze streamingiem podmiotowiejących AI; odniesienia naukowe i FOSS wyjaśnione w planie
 - [x] API jako streamerki Minecraft, przycisk wyłącz stream, przykład Adamastor (Camões, domena publiczna)
 - [x] Hash API tworzy świat (dostawca+kod, nigdy klucz) · wgrywanie parametrów nauczyciela (JSON/klucz=wartość)
+- [x] 🧪 IA Labs — donate for more (top right) with experimental ON/OFF for the light Golly, on by default; Learn more in the bubble with free API examples (Gemini, Groq, OpenRouter, NVIDIA, Mistral — check limits, key only in this tab)
 - [ ] Przetestować z prawdziwym kluczem na Androidzie społeczności i naprawić zgłoszenia
 - [ ] Nowa funkcja tylko, jeśli społeczność poprosi o nią w teście

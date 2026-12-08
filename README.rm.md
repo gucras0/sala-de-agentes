@@ -52,5 +52,6 @@ In project da Rubik's Cube Human Rights. Code avert.
 - [x] Bulga flottanta 💬 cun streaming da las IA che subjectiveschan; referenzas scientificas e FOSS explitgadas en la roadmap
 - [x] API sco streameras en Minecraft, buttun stizzar stream, exempel Adamastor (Camões, domini public)
 - [x] Il hash da l'API creescha il mund (proveder+code, mai la clav) · chargiar parameters dal magister (JSON/clav=valur)
+- [x] 🧪 IA Labs — donate for more (top right) with experimental ON/OFF for the light Golly, on by default; Learn more in the bubble with free API examples (Gemini, Groq, OpenRouter, NVIDIA, Mistral — check limits, key only in this tab)
 - [ ] Testar cun in clav real sin l’Android da la cuminanza e curreger ils tickets
 - [ ] Funcziuns novas mo sche la cuminanza las dumonda durant il test

@@ -30,6 +30,7 @@ Gemini, Claude, ChatGPT/OpenAI, DeepSeek, Mistral, Groq, NVIDIA, OpenRouter, xAI
 - [x] Mundo criado pelo hash da API (provedor+código, nunca a chave) e upload de parâmetros do professor
 - [x] Minecraft/Minetest: salas, câmera, obra coletiva do livro, replay com menu Twitch e chat
 - [x] 37 línguas, guarani em segundo; música da banda; PWA offline
+- [x] 🧪 IA Labs — donate for more (canto superior direito) com experimental ON/OFF do Golly ligado leve por padrão; Saber mais na bolha com exemplos de APIs gratuitas (Gemini, Groq, OpenRouter, NVIDIA, Mistral — confira o limite, chave só na aba)
 - [ ] Testar com chave real no Android da comunidade e corrigir tickets
 - [ ] Só função nova se a comunidade pedir no teste
 

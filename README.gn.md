@@ -52,5 +52,6 @@ Rubik's Cube Human Rights rembiapo. Código ojepe'áva.
 - [x] Bolha ovevéva 💬 streaming IA-kuéra oñe'ẽhápe; ciencia rehegua ha FOSS oñemyesakã roadmap-pe
 - [x] API-kuéra streamer Minecraft-pe, botón stream ñembogue, techapyrã Adamastor (Camões, dominio público)
 - [x] API hash ojapo yvy (provedor+kódi, araka'eve chave) · profesor parámetro ñemoĩ (JSON/chave=valor)
+- [x] 🧪 IA Labs — donate for more (yvape akatúa) experimental ON/OFF Golly vevúi hendýva ñepyrũme; Eikuaa hetave bolha-pe API gratis techapyrã (Gemini, Groq, OpenRouter, NVIDIA, Mistral — ema'ẽ límite, clave pestaña-pe añónte)
 - [ ] Eha'ã llave añetéva ndive aty Android-pe ha emohenda ticket-kuéra
 - [ ] Mba'e pyahu aty ojerure ramo añónte ñeha'ãme

@@ -52,5 +52,6 @@ Rubik's Cube Human Rights का एक प्रोजेक्ट। ओपन
 - [x] तैरता बुलबुला 💬 विषय बनते AI की स्ट्रीमिंग; वैज्ञानिक संदर्भ और FOSS रोडमैप में समझाए गए
 - [x] Minecraft स्ट्रीमर के रूप में API, स्ट्रीम बंद बटन, Adamastor उदाहरण (कामोएस, सार्वजनिक डोमेन)
 - [x] API हैश दुनिया बनाता है (प्रदाता+कोड, कभी कुंजी नहीं) · शिक्षक पैरामीटर अपलोड (JSON/कुंजी=मान)
+- [x] 🧪 IA Labs — donate for more (top right) with experimental ON/OFF for the light Golly, on by default; Learn more in the bubble with free API examples (Gemini, Groq, OpenRouter, NVIDIA, Mistral — check limits, key only in this tab)
 - [ ] समुदाय के Android पर असली कुंजी से परीक्षण करें और टिकट ठीक करें
 - [ ] नई सुविधा सिर्फ़ तभी, जब समुदाय परीक्षण में माँगे

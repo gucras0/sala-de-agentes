@@ -52,5 +52,6 @@
 - [x] فقاعة عائمة 💬 لبث الذكاءات وهي تُذوّت؛ المراجع العلمية وFOSS مشروحة في خارطة الطريق
 - [x] واجهات API كمذيعات في Minecraft، زر إطفاء البث، مثال Adamastor (كامويش، ملكية عامة)
 - [x] هاش API يخلق العالم (المزود+الرمز، أبدًا المفتاح) · رفع معلمات الأستاذ (JSON/مفتاح=قيمة)
+- [x] 🧪 IA Labs — donate for more (top right) with experimental ON/OFF for the light Golly, on by default; Learn more in the bubble with free API examples (Gemini, Groq, OpenRouter, NVIDIA, Mistral — check limits, key only in this tab)
 - [ ] الاختبار بمفتاح حقيقي على أندرويد المجتمع وإصلاح التذاكر
 - [ ] ميزة جديدة فقط إذا طلبها المجتمع في الاختبار

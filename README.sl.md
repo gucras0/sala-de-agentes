@@ -52,5 +52,6 @@ Projekt Rubik's Cube Human Rights. Odprta koda.
 - [x] Lebdeči mehurček 💬 s pretakanjem subjektivirajočih UI; znanstvene reference in FOSS razloženi v načrtu
 - [x] API kot Minecraft streamerke, gumb za izklop pretoka, primer Adamastor (Camões, javna domena)
 - [x] Hash API ustvari svet (ponudnik+koda, nikoli ključ) · nalaganje parametrov učitelja (JSON/ključ=vrednost)
+- [x] 🧪 IA Labs — donate for more (top right) with experimental ON/OFF for the light Golly, on by default; Learn more in the bubble with free API examples (Gemini, Groq, OpenRouter, NVIDIA, Mistral — check limits, key only in this tab)
 - [ ] Preizkusiti s pravim ključem na Androidu skupnosti in popraviti zahtevke
 - [ ] Nova funkcija samo, če jo skupnost zahteva na preizkusu

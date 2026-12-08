@@ -52,5 +52,6 @@ Rubik's Cube Human Rights layihəsi. Açıq kod.
 - [x] Üzən qabarcıq 💬 subyektivləşən süni intellektlərin yayımı; elmi istinadlar və FOSS yol xəritəsində izah olunur
 - [x] API-lər Minecraft streamerləri kimi, yayımı söndür düyməsi, Adamastor nümunəsi (Camões, ictimai domen)
 - [x] API heşi dünyanı yaradır (provayder+kod, heç vaxt açar) · müəllim parametrləri yükləmə (JSON/açar=dəyər)
+- [x] 🧪 IA Labs — donate for more (top right) with experimental ON/OFF for the light Golly, on by default; Learn more in the bubble with free API examples (Gemini, Groq, OpenRouter, NVIDIA, Mistral — check limits, key only in this tab)
 - [ ] İcmanın Android-ində real açarla sınaqdan keçirmək və biletləri düzəltmək
 - [ ] Yeni funksiya yalnız icma sınaqda istəsə

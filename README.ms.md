@@ -52,5 +52,6 @@ Projek Rubik's Cube Human Rights. Sumber terbuka.
 - [x] Gelembung terapung 💬 penstriman AI yang mensubjektivasi; rujukan saintifik dan FOSS diterangkan dalam peta jalan
 - [x] API sebagai penstrim Minecraft, butang matikan strim, contoh Adamastor (Camões, domain awam)
 - [x] Hash API mencipta dunia (penyedia+kod, tidak sekali-kali kunci) · muat naik parameter guru (JSON/kunci=nilai)
+- [x] 🧪 IA Labs — donate for more (top right) with experimental ON/OFF for the light Golly, on by default; Learn more in the bubble with free API examples (Gemini, Groq, OpenRouter, NVIDIA, Mistral — check limits, key only in this tab)
 - [ ] Uji dengan kunci sebenar pada Android komuniti dan betulkan tiket
 - [ ] Ciri baharu hanya jika komuniti memintanya dalam ujian

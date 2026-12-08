@@ -52,5 +52,6 @@ Tionscadal de chuid Rubik's Cube Human Rights. Foinse oscailte.
 - [x] Mboilgeog ar snámh 💬 ag sruthú na n-AI ag suibiachtú; tagairtí eolaíocha agus FOSS mínithe sa treochlár
 - [x] API mar shruthaithe Minecraft, cnaipe múch sruth, sampla Adamastor (Camões, fearann poiblí)
 - [x] Cruthaíonn hash API an domhan (soláthraí+cód, go deo an eochair) · uaslódáil paraiméadair múinteora (JSON/eochair=luach)
+- [x] 🧪 IA Labs — donate for more (top right) with experimental ON/OFF for the light Golly, on by default; Learn more in the bubble with free API examples (Gemini, Groq, OpenRouter, NVIDIA, Mistral — check limits, key only in this tab)
 - [ ] Tástáil le heochair fhíor ar Android an phobail agus ticéid a cheartú
 - [ ] Feidhm nua amháin má iarrann an pobal í sa tástáil

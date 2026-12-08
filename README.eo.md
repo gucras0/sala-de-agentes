@@ -52,5 +52,6 @@ Projekto de Rubik's Cube Human Rights. Malferma kodo.
 - [x] Flosanta veziko 💬 kun fluado de la subjektiviĝantaj AI; sciencaj referencoj kaj FOSS klarigitaj en la vojmapo
 - [x] API kiel Minecraft-fluigantoj, butono malŝalti fluon, ekzemplo Adamastor (Camões, publika havaĵo)
 - [x] API-haŝo kreas la mondon (provizanto+kodo, neniam la ŝlosilo) · alŝuto de instruistaj parametroj (JSON/ŝlosilo=valoro)
+- [x] 🧪 IA Labs — donate for more (top right) with experimental ON/OFF for the light Golly, on by default; Learn more in the bubble with free API examples (Gemini, Groq, OpenRouter, NVIDIA, Mistral — check limits, key only in this tab)
 - [ ] Testi kun reala ŝlosilo en la Android de la komunumo kaj korekti tikedojn
 - [ ] Nova funkcio nur se la komunumo petas ĝin en la testo

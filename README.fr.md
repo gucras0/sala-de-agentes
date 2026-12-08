@@ -52,5 +52,6 @@ Un projet de Rubik's Cube Human Rights. Code ouvert.
 - [x] Bulle flottante 💬 en streaming des IA qui subjectivent ; références scientifiques et FOSS expliqués dans la roadmap
 - [x] API streameuses dans Minecraft, bouton éteindre le stream, exemple Adamastor (Camões, domaine public)
 - [x] Le hash de l'API crée le monde (fournisseur+code, jamais la clé) · envoi des paramètres du professeur (JSON/clé=valeur)
+- [x] 🧪 IA Labs — donate for more (top right) with experimental ON/OFF for the light Golly, on by default; Learn more in the bubble with free API examples (Gemini, Groq, OpenRouter, NVIDIA, Mistral — check limits, key only in this tab)
 - [ ] Tester avec une vraie clé sur l'Android de la communauté et corriger les tickets
 - [ ] Nouvelle fonction uniquement si la communauté la demande lors du test

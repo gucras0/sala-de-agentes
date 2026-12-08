@@ -52,5 +52,6 @@ Rubik's Cube Human Rights projesi. Açık kaynak.
 - [x] Yüzen baloncuk 💬 özneleşen yapay zekâların yayını; bilimsel referanslar ve FOSS yol haritasında açıklanır
 - [x] Minecraft yayıncıları olarak API'ler, yayını kapat düğmesi, Adamastor örneği (Camões, kamu malı)
 - [x] API karması dünyayı yaratır (sağlayıcı+kod, asla anahtar) · öğretmen parametreleri yükleme (JSON/anahtar=değer)
+- [x] 🧪 IA Labs — donate for more (top right) with experimental ON/OFF for the light Golly, on by default; Learn more in the bubble with free API examples (Gemini, Groq, OpenRouter, NVIDIA, Mistral — check limits, key only in this tab)
 - [ ] Topluluğun Android'inde gerçek anahtarla test edip biletleri düzeltmek
 - [ ] Yeni özellik yalnızca topluluk testte isterse
