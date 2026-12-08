@@ -28,6 +28,15 @@ Privacy: chiavi solo nella scheda; il compito va diretto dal tuo browser all'IA 
 
 Un progetto di Rubik's Cube Human Rights. Codice aperto.
 
+## La partita di fondo, spiegata
+
+- **Automatica, senza pulsante extra:** quando aggiungi un libro (o riapri con un libro salvato sul dispositivo), la partita si accende da sola dietro l'interfaccia; il progresso reale dell'attività fa salire l'opera, strato dopo strato.
+- **Libro obbligatorio:** senza libro, la partita non inizia. Ogni strato è costruito da una delle 11 agenti della scuola e cita un brano del libro, così chi guarda vede che cosa ne hanno capito.
+- **Costruiscono e chiacchierano:** edificio, mondo o monumento sale con un rinforzo positivo a ogni strato; tra una parte e l'altra chiacchierano con umorismo leggero. È una messa in scena locale: nessuna chiamata extra all'IA e nessuna spesa della tua chiave.
+- **Telecamera e feedback:** inquadrature da cinema, orbita, gru, primo piano, vista dall'alto, panoramica isometrica e mosca; chi guarda dà 💚/👎 e l'inquadratura rinforzata compare di più nelle prossime repliche, solo su questo dispositivo.
+- **Repliche salvate:** fino a 20 sessioni precedenti restano sul dispositivo, senza duplicati, per scaricare di nuovo il JSON; cancellare i dati del sito elimina le repliche.
+- **MP4 e YouTube:** al termine, scarica da sola la sessione in JSON e il timelapse in MP4 (se il browser conosce solo WebM, il nome del file dice WebM), con titolo, descrizione e tag pronti; caricare su YouTube avviene solo sul tuo account, la chiave non va mai nel file, e controlla i brani del libro nella sessione prima di condividere.
+
 ## Roadmap
 
 - [x] Manda alla scuola — economica → media → forte

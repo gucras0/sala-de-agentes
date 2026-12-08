@@ -28,6 +28,15 @@ Integritet: nycklar bara i fliken; uppgiften går direkt från din webbläsare t
 
 Ett projekt av Rubik's Cube Human Rights. Öppen källkod.
 
+## Bakgrundsmatchen, förklarad
+
+- **Automatisk, utan extra knapp:** när du lägger till en bok (eller öppnar igen med en bok som sparats på enheten) startar matchen av sig själv bakom gränssnittet; uppgiftens verkliga framsteg reser verket, lager för lager.
+- **Bok krävs:** utan bok börjar matchen inte. Varje lager byggs av en av skolans 11 agenter och citerar ett utdrag ur boken, så att den som tittar ser vad de har förstått av den.
+- **De bygger och pratar:** en byggnad, värld eller ett monument reser sig med positiv förstärkning för varje lager; mellan delarna pratar de med lätt humor. Det är en lokal iscensättning: inget extra AI-anrop och ingen förbrukning av din nyckel.
+- **Kamera och feedback:** filmiska bildutsnitt, omloppsbana, kran, närbild, vy ovanifrån, isometrisk översikt och fluga; den som tittar ger 💚/👎 och det förstärkta bildutsnittet dyker upp oftare i kommande repriser, bara på den här enheten.
+- **Sparade repriser:** upp till 20 tidigare sessioner finns kvar på enheten, utan dubbletter, så att du kan ladda ned JSON igen; att rensa webbplatsens data raderar repriserna.
+- **MP4 och YouTube:** när det är klart laddas sessionen automatiskt ned som JSON och timelapsen som MP4 (om webbläsaren bara kan WebM säger filnamnet WebM), med titel, beskrivning och taggar klara; uppladdning till YouTube sker bara på ditt konto, nyckeln hamnar aldrig i filen, och kontrollera bokutdragen i sessionen innan du delar.
+
 ## Roadmap
 
 - [x] Skicka till skolan — billig → medel → stark

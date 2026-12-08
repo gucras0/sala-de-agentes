@@ -28,6 +28,15 @@ Ubumfihlo: okhiye basethebhu kuphela; umsebenzi uya ngqo kusiphequluli sakho uye
 
 Iphrojekthi ye-Rubik's Cube Human Rights. Ikhodi evulekile.
 
+## Umdlalo wangemuva, uchaziwe
+
+- **Ozenzakalelayo, ngaphandle kwenkinobho eyengeziwe:** uma ufaka incwadi (noma uvula futhi unencwadi egcinwe kudivayisi), umdlalo uyazivula wodwa ngemuva kwesixhumi; inqubekelaphambili yangempela yomsebenzi iphakamisa isakhiwo, ungqimba ngongqimba.
+- **Incwadi iyadingeka:** ngaphandle kwencwadi, umdlalo awuqali. Ungqimba ngalunye lwakhiwa ngomunye wama-ejenti ayi-11 esikole futhi lucaphuna isiqephu sencwadi, ukuze obukele abone ukuthi baqonde ini kuyo.
+- **Bayakha futhi bayaxoxa:** isakhiwo, umhlaba noma isikhumbuzo sikhuphuka ngokuqiniswa okuhle kungqimba ngalunye; phakathi kwezingxenye baxoxa ngamahlaya alula. Kuyisiteji sasendaweni: akukho kholi eyengeziwe ye-AI futhi akukho ukusetshenziswa kokhiye wakho.
+- **Ikhamera nempendulo:** izithombe zesinema, ukuzungeza, i-crane, ukusondela, ukubuka kusuka phezulu, ukubuka okuphelele kwe-isometric nempukane; obukele unikeza 💚/👎 futhi isithombe esiqinisiwe sivela kakhulu ekuphindweni okulandelayo, kule divayisi kuphela.
+- **Ukuphindwa okugcinwe:** izikhathi ezedlule ezifika ku-20 zihlala kudivayisi, ngaphandle kokuphindaphinda, ukuze ulande i-JSON futhi; ukusula idatha yesayithi kusula ukuphindwa.
+- **MP4 ne-YouTube:** ekupheleni, izilanda yona isikhathi ku-JSON ne-timelapse ku-MP4 (uma isiphequluli sazi i-WebM kuphela, igama lefayela lithi WebM), nesihloko, incazelo namathegi sekulungile; ukulayisha ku-YouTube kuse-akhawuntini yakho kuphela, ukhiye awulokothi ungene efayeleni, futhi hlola iziqephu zencwadi esikhathini ngaphambi kokwabelana.
+
 ## Roadmap
 
 - [x] Thumela esikoleni — eshibhile → ephakathi → enamandla

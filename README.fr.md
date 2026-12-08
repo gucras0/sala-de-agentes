@@ -28,6 +28,15 @@ Confidentialité : clés seulement dans l'onglet ; la tâche va directement de v
 
 Un projet de Rubik's Cube Human Rights. Code ouvert.
 
+## La partie en arrière-plan, expliquée
+
+- **Automatique, sans bouton supplémentaire :** lorsque vous ajoutez un livre (ou rouvrez avec un livre enregistré sur l'appareil), la partie démarre d'elle-même derrière l'interface ; la progression réelle de la tâche élève l'ouvrage, couche par couche.
+- **Livre obligatoire :** sans livre, la partie ne commence pas. Chaque couche est construite par l'une des 11 agentes de l'école et cite un passage du livre, pour que les spectateurs voient ce qu'elles en ont compris.
+- **Elles construisent et discutent :** un bâtiment, un monde ou un monument s'élève avec un renforcement positif à chaque couche ; entre deux parties, elles discutent avec un humour léger. C'est une mise en scène locale : aucun appel d'IA supplémentaire et aucune consommation de votre clé.
+- **Caméra et retours :** plans de cinéma, orbite, grue, gros plan, vue du dessus, vue d'ensemble isométrique et mouche ; les spectateurs donnent 💚/👎 et le plan renforcé apparaît davantage lors des prochaines rediffusions, uniquement sur cet appareil.
+- **Rediffusions enregistrées :** jusqu'à 20 sessions précédentes restent sur l'appareil, sans doublon, pour télécharger à nouveau le JSON ; effacer les données du site efface les rediffusions.
+- **MP4 et YouTube :** à la fin, la session en JSON et le timelapse en MP4 se téléchargent automatiquement (si le navigateur ne connaît que WebM, le nom du fichier indique WebM), avec titre, description et tags prêts ; la mise en ligne sur YouTube se fait uniquement sur votre compte, la clé ne figure jamais dans le fichier, et vérifiez les passages du livre dans la session avant de partager.
+
 ## Roadmap
 
 - [x] Envoyer à l'école — bon marché → moyenne → forte

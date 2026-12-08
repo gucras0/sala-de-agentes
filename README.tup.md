@@ -28,6 +28,15 @@ Nhemimbaba: mbokendaba obá'ípe añó; mba'e-apobaba oho nde rechaukahaba gui a
 
 Rubik's Cube Human Rights mba'e-apobaba. Apobaba kuatia îepe'aba.
 
+## Kuatia-aranduka rapykue ñembosaraiba, oîemombe'uba
+
+- **Ijehegui, mba'e-pokoba ambué'ỹre:** remoinge jave peteĩ kuatia-aranduka (térã reipe'a jey kuatia-aranduka oîeñongatúba mbokendaba pe ndive), ñembosaraiba oîepyrũ ijehegui tobá'anga rapykue; mba'e-apo jehechakuaa añetéba omopu'ã mba'e-apopyra, pehẽngue pehẽnguépe.
+- **Kuatia-aranduka tekotevẽba:** kuatia-aranduká'ỹre, ñembosaraiba ndoîepyrũi. Peteĩteĩ pehẽngue ojapo peteĩ 11 akanga'anga morombo'etaba peguába ha omombe'u peteĩ kuatia-aranduka pehẽngue, ohechába ohecha hag̃ua mba'épa oikuaa chugui.
+- **Ojapo ha oñe'ẽ:** óga, ybóra térã mba'e tuichába opu'ã mbarete porã ndive peteĩteĩ pehẽnguépe; peteĩ bore ha ambue mbytépe oñe'ẽ pukaby michĩba ndive. Ko'ápe oîejapo añónte: ndaipóri akanga'anga ñehenói ambuéba ha ndaipóri nde mbokendaba rehegua ñegasta.
+- **A'anga-mohendaba ha ñembohobái:** a'anga cine pegua, jeréba, mba'e-mopu'ãba, hi'aguĩba, ybate guibe jehecha, jehecha isométrico ha mberu; ohechába ome'ẽ 💚/👎 ha a'anga omombaretéba oîehecha hetabe ñembosaraiba jey oúbape, ko mbokendaba pe añónte.
+- **Ñembosaraiba jey oîeñongatúba:** 20 ñembosaraiba ymaguare peve opyta mbokendaba pe, oîembojojá'ỹre, JSON remboguejy jey hag̃ua; remopotĩ jave kuatia mba'ekuaa, oîembogue ñembosaraiba jey.
+- **MP4 ha YouTube:** opa jave, omboguejy ijehegui ñembosaraiba JSON ramo ha a'anga-ñembopya'eba MP4 ramo (tobá'anga oikuaa ramo WebM añónte, kuatia réra he'i WebM), téra, ñemombe'u ha mba'e-mbojoaba oîma; remoinge YouTube-pe nde réra-pe añónte, mbokendaba araka'eve ndoikéi kuatia-pe, ha rehecha kuatia-aranduka pehẽngue ñembosaraiba pe remboja'o mboybe.
+
 ## Tape rechaukaba
 
 - [x] Emondó morombo'etaba pe — repy'í → mbytegua → atã

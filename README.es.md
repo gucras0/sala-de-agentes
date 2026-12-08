@@ -28,6 +28,15 @@ Privacidad: claves solo en la pestaña; la tarea va directo de tu navegador a la
 
 Un proyecto de Rubik's Cube Human Rights. Código abierto.
 
+## La partida de fondo, explicada
+
+- **Automática, sin botón extra:** al añadir un libro (o reabrir con un libro guardado en el dispositivo), la partida se enciende sola detrás de la interfaz; el progreso real de la tarea levanta la obra, capa a capa.
+- **Libro obligatorio:** sin libro, la partida no empieza. Cada capa la construye una de las 11 agentes de la escuela y cita un fragmento del libro, para que quien mira vea lo que entendieron de él.
+- **Construyen y conversan:** el edificio, el mundo o el monumento sube con refuerzo positivo en cada capa; entre una parte y otra conversan con un humor ligero. Es una puesta en escena local: ninguna llamada de IA extra ni ningún gasto de tu clave.
+- **Cámara y valoración:** planos de cine, órbita, grúa, primer plano, vista desde arriba, vista general isométrica y mosca; quien mira da 💚/👎 y el plano reforzado aparece más en las próximas repeticiones, solo en este dispositivo.
+- **Repeticiones guardadas:** hasta 20 sesiones anteriores quedan en el dispositivo, sin duplicar, para descargar el JSON de nuevo; borrar los datos del sitio borra las repeticiones.
+- **MP4 y YouTube:** al terminar, descarga sola la sesión en JSON y el timelapse en MP4 (si el navegador solo sabe WebM, el nombre del archivo dice WebM), con título, descripción y etiquetas listos; subirlo a YouTube es solo en tu cuenta, la clave nunca va en el archivo, y revisa los fragmentos del libro en la sesión antes de compartir.
+
 ## Roadmap
 
 - [x] Mandar a la escuela — barata → media → fuerte

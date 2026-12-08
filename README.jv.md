@@ -28,6 +28,15 @@ Privasi: kunci mung ing tab; tugas langsung saka browser sampeyan menyang AI sin
 
 Proyek Rubik's Cube Human Rights. Kode terbuka.
 
+## Tetandhingan ing latar mburi, diterangake
+
+- **Otomatis, tanpa tombol tambahan:** nalika nambahake buku (utawa mbukak maneh kanthi buku sing disimpen ing piranti), tetandhingan urip dhewe ing mburi antarmuka; kemajuan nyata tugas ngangkat karya kasebut, lapisan demi lapisan.
+- **Buku wajib:** tanpa buku, tetandhingan ora diwiwiti. Saben lapisan dibangun dening salah siji saka 11 agen sekolah lan ngutip cuplikan saka buku, supaya sing nonton bisa ndeleng apa sing padha dingerteni saka buku kasebut.
+- **Padha mbangun lan ngobrol:** bangunan, donya utawa monumen munggah kanthi penguatan positif ing saben lapisan; ing antarane siji bagean lan bagean sabanjure padha ngobrol kanthi humor entheng. Iki pagelaran lokal: ora ana panggilan AI tambahan lan ora ana panggunaan kunci sampeyan.
+- **Kamera lan umpan balik:** shot sinematik, orbit, derek kamera, close-up, tampilan saka ndhuwur, overview isometrik lan laler; sing nonton menehi 💚/👎 lan shot sing dikuatake katon luwih kerep ing puteran ulang sabanjure, mung ing piranti iki.
+- **Puteran ulang sing disimpen:** nganti 20 sesi sadurunge tetep ana ing piranti, tanpa duplikat, kanggo ngundhuh JSON maneh; mbusak data situs bakal mbusak puteran ulang kasebut.
+- **MP4 lan YouTube:** nalika rampung, sesi kasebut kanthi otomatis diundhuh minangka JSON lan timelapse minangka MP4 (yen browser mung bisa WebM, jeneng berkas nyebut WebM), kanthi judhul, katrangan lan tag sing wis siap; ngunggah menyang YouTube mung ing akun sampeyan, kunci ora tau mlebu berkas, lan priksa cuplikan buku ing sesi sadurunge nuduhake.
+
 ## Roadmap
 
 - [x] Kirim menyang sekolah — murah → sedheng → kuwat

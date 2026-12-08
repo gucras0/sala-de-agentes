@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-07 — README explica a partida de fundo
+- Seção nova nos 37 READMEs (guarani em segundo, manifesto intacto): partida automática atrás da interface, livro obrigatório com trecho citado por camada, construção e conversa das 11 agentes sem gasto extra da chave, câmera e feedback de quem assiste, reprises guardadas no aparelho (até 20) e download automático da sessão JSON + timelapse MP4 (WebM dito pelo nome) com texto de YouTube pronto.
+
 ## 2026-12-07 — fundo1 (partida automática de pano de fundo + artigos coreanos)
 - **Automatizado, sem botão extra:** livro adicionado — ou restaurado do aparelho ao abrir — liga sozinho a partida de pano de fundo (`assets/fundo.js`, canvas fixo atrás da interface, intocável). **Livro obrigatório:** sem livro a partida não começa; cada camada cita um trecho do livro. Progresso real da tarefa levanta a obra; espera conversa sem fingir bloco.
 - **Termina sozinha:** sessão salva no aparelho e baixada (`escola-partida-sessao.json`), timelapse gravado do canvas e baixado como `escola-partida-replay.mp4` (WebM dito pelo nome se o navegador não souber MP4), texto de YouTube dentro da sessão pra pessoa subir na conta dela.

@@ -28,6 +28,15 @@ Privateco: ŝlosiloj nur en la langeto; la tasko iras rekte de via retumilo al l
 
 Projekto de Rubik's Cube Human Rights. Malferma kodo.
 
+## La fona matĉo, klarigita
+
+- **Aŭtomata, sen ekstra butono:** kiam vi aldonas libron (aŭ remalfermas kun libro konservita en la aparato), la matĉo ŝaltiĝas mem malantaŭ la interfaco; la reala progreso de la tasko levigas la verkon, tavolo post tavolo.
+- **Libro deviga:** sen libro, la matĉo ne komenciĝas. Ĉiu tavolo estas konstruita de unu el la 11 agentinoj de la lernejo kaj citas eltiraĵon el la libro, por ke la spektantoj vidu, kion ili komprenis el ĝi.
+- **Ili konstruas kaj babilas:** konstruaĵo, mondo aŭ monumento leviĝas kun pozitiva plifortigo ĉe ĉiu tavolo; inter unu parto kaj la sekva ili babilas kun malpeza humuro. Ĝi estas loka enscenigo: neniu ekstra AI-voko kaj neniu elspezo de via ŝlosilo.
+- **Kamerao kaj reago:** kinoplanoj, orbito, gruo, proksima plano, vido de supre, izometria superrigardo kaj muŝo; spektantoj donas 💚/👎 kaj la plifortigita plano aperas pli ofte en la sekvaj ripetoj, nur en ĉi tiu aparato.
+- **Konservitaj ripetoj:** ĝis 20 antaŭaj sesioj restas en la aparato, sen duobliĝo, por denove elŝuti la JSON; forviŝi la datumojn de la retejo forviŝas la ripetojn.
+- **MP4 kaj YouTube:** ĉe la fino, ĝi mem elŝutas la sesion en JSON kaj la tempopaŝan filmon en MP4 (se la retumilo konas nur WebM, la dosiernomo diras WebM), kun titolo, priskribo kaj etikedoj pretaj; alŝuti al YouTube okazas nur en via konto, la ŝlosilo neniam iras en la dosieron, kaj kontrolu la eltiraĵojn el la libro en la sesio antaŭ ol dividi.
+
 ## Roadmap
 
 - [x] Sendi al la lernejo — malmultekosta → meza → forta

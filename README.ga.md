@@ -28,6 +28,15 @@ Príobháideachas: eochracha sa chluaisín amháin; téann an tasc díreach ó d
 
 Tionscadal de chuid Rubik's Cube Human Rights. Foinse oscailte.
 
+## An cluiche cúlra, mínithe
+
+- **Uathoibríoch, gan cnaipe breise:** nuair a chuireann tú leabhar leis (nó nuair a athosclaíonn tú le leabhar atá sábháilte ar an ngléas), tosaíonn an cluiche leis féin taobh thiar den chomhéadan; ardaíonn fíordhul chun cinn na tasc an saothar, ciseal ar chiseal.
+- **Leabhar éigeantach:** gan leabhar, ní thosaíonn an cluiche. Tógann duine de 11 ghníomhaire na scoile gach ciseal agus luann sí sliocht as an leabhar, ionas go bhfeiceann an lucht féachana cad a thuig siad uaidh.
+- **Tógann siad agus labhraíonn siad:** ardaíonn foirgneamh, domhan nó séadchomhartha le treisiú dearfach ag gach ciseal; idir cuid amháin agus an chéad chuid eile labhraíonn siad le greann éadrom. Is stáitsiú áitiúil é: gan glao breise ar AI agus gan aon chostas ar d'eochair.
+- **Ceamara agus aiseolas:** seatanna scannánaíochta, fithis, craein, dlúthseat, radharc ó thuas, forbhreathnú isiméadrach agus cuileog; tugann an lucht féachana 💚/👎 agus feictear an seat treisithe níos minice sna hathsheinmacha ina dhiaidh sin, ar an ngléas seo amháin.
+- **Athsheinmacha sábháilte:** fanann suas le 20 seisiún roimhe seo ar an ngléas, gan dúbailt, chun an JSON a íoslódáil arís; scriosann glanadh sonraí an tsuímh na hathsheinmacha.
+- **MP4 agus YouTube:** ag an deireadh, íoslódálann sé an seisiún mar JSON agus an timelapse mar MP4 leis féin (mura bhfuil ach WebM ar eolas ag an mbrabhsálaí, deir ainm an chomhaid WebM), le teideal, cur síos agus clibeanna réidh; ní dhéantar uaslódáil chuig YouTube ach i do chuntas féin, ní théann an eochair isteach sa chomhad riamh, agus seiceáil sleachta an leabhair sa seisiún sula roinneann tú é.
+
 ## Roadmap
 
 - [x] Seol chuig an scoil — saor → meánach → láidir

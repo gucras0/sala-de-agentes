@@ -28,6 +28,15 @@ Quyền riêng tư: khóa chỉ ở trong tab; nhiệm vụ đi thẳng từ tr�
 
 Một dự án của Rubik's Cube Human Rights. Mã nguồn mở.
 
+## Trận đấu nền, được giải thích
+
+- **Tự động, không cần nút phụ:** khi thêm một cuốn sách (hoặc mở lại với cuốn sách đã lưu trên thiết bị), trận đấu tự bật phía sau giao diện; tiến độ thật của nhiệm vụ nâng tác phẩm lên, từng lớp một.
+- **Bắt buộc có sách:** không có sách, trận đấu không bắt đầu. Mỗi lớp do một trong 11 tác nhân của trường xây dựng và trích một đoạn trong sách, để người xem thấy họ đã hiểu gì từ cuốn sách.
+- **Họ xây dựng và trò chuyện:** tòa nhà, thế giới hoặc đài tưởng niệm vươn lên với củng cố tích cực ở mỗi lớp; giữa phần này và phần tiếp theo, họ trò chuyện với chút hài hước nhẹ nhàng. Đây là dàn dựng cục bộ: không có lệnh gọi AI phụ và không tốn khóa của bạn.
+- **Máy quay và phản hồi:** các góc máy điện ảnh, quỹ đạo, cần cẩu, cận cảnh, nhìn từ trên xuống, tổng quan đẳng cự và ruồi; người xem cho 💚/👎 và góc máy được củng cố xuất hiện nhiều hơn trong các lần phát lại tiếp theo, chỉ trên thiết bị này.
+- **Các lần phát lại đã lưu:** tối đa 20 phiên trước vẫn ở trên thiết bị, không trùng lặp, để tải lại JSON; xóa dữ liệu trang web sẽ xóa các lần phát lại.
+- **MP4 và YouTube:** khi kết thúc, phiên tự tải xuống dưới dạng JSON và timelapse dưới dạng MP4 (nếu trình duyệt chỉ biết WebM, tên tệp sẽ ghi WebM), kèm tiêu đề, mô tả và thẻ đã sẵn sàng; tải lên YouTube chỉ trong tài khoản của bạn, khóa không bao giờ vào tệp, và hãy kiểm tra các đoạn sách trong phiên trước khi chia sẻ.
+
 ## Roadmap
 
 - [x] Gửi đến trường — rẻ → trung bình → mạnh
