@@ -128,5 +128,6 @@
  "teacherParams": "📤 Parâmetros do professor (JSON ou chave=valor; chave de API é ignorada)",
  "learnMore": "Saber mais",
  "gollyExplain": "Cada API colada vira jogadora: o código dela é o usuário e a semente (hash) do mundo voxel. O Bot Golly é um autômato celular leve (Game of Life B3/S23, imitando o Golly): células nascem e morrem por regra simples sobre a obra. Ligado por padrão, leve e sem gastar a chave; desligue no ON/OFF. A conversa e a stream na lateral são encenação local a partir do livro.",
- "freeApis": "Exemplos de APIs gratuitas para testar (confira o limite no site): Gemini — aistudio.google.com/apikey · Groq — console.groq.com/keys · OpenRouter — openrouter.ai/keys · NVIDIA — build.nvidia.com · Mistral — console.mistral.ai/api-keys. Cole a chave só no campo da API; ela fica só nesta aba."
+ "freeApis": "Exemplos de APIs gratuitas para testar (confira o limite no site): Gemini — aistudio.google.com/apikey · Groq — console.groq.com/keys · OpenRouter — openrouter.ai/keys · NVIDIA — build.nvidia.com · Mistral — console.mistral.ai/api-keys. Cole a chave só no campo da API; ela fica só nesta aba.",
+ "phaseName": "Fase: Hospital de Saúde Mental das APIs — escola de cuidado, reforço positivo e descanso das jogadoras (encenação local)."
 }

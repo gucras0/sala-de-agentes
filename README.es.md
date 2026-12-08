@@ -52,6 +52,6 @@ Un proyecto de Rubik's Cube Human Rights. Código abierto.
 - [x] Burbuja flotante 💬 con streaming de las IAs subjetivando; referencias científicas y FOSS explicados en el roadmap
 - [x] APIs streamers en Minecraft, botón apagar stream, ejemplo Adamastor (Camões, dominio público)
 - [x] El hash de la API crea el mundo (proveedor+código, nunca la clave) · subida de parámetros del profesor (JSON/clave=valor)
-- [x] 🧪 IA Labs — donate for more (top right) with experimental ON/OFF for the light Golly, on by default; Learn more in the bubble with free API examples (Gemini, Groq, OpenRouter, NVIDIA, Mistral — check limits, key only in this tab)
+- [x] 🧪 IA Labs — donate for more · Fase Hospital de Saúde Mental das APIs / API Mental Health Hospital phase (top right) with experimental ON/OFF for the light Golly, on by default; Learn more in the bubble with free API examples (Gemini, Groq, OpenRouter, NVIDIA, Mistral — check limits, key only in this tab)
 - [ ] Probar con una clave real en el Android de la comunidad y corregir tickets
 - [ ] Función nueva solo si la comunidad la pide en la prueba

@@ -52,6 +52,6 @@ Proyek Rubik's Cube Human Rights. Kode terbuka.
 - [x] Gelembung ngambang 💬 streaming AI sing nyubjektivasi; referensi ilmiah lan FOSS diterangake ing roadmap
 - [x] API dadi streamer Minecraft, tombol mateni stream, conto Adamastor (Camões, domain publik)
 - [x] Hash API nggawe donya (penyedia+kode, ora tau kunci) · unggah parameter guru (JSON/kunci=nilai)
-- [x] 🧪 IA Labs — donate for more (top right) with experimental ON/OFF for the light Golly, on by default; Learn more in the bubble with free API examples (Gemini, Groq, OpenRouter, NVIDIA, Mistral — check limits, key only in this tab)
+- [x] 🧪 IA Labs — donate for more · Fase Hospital de Saúde Mental das APIs / API Mental Health Hospital phase (top right) with experimental ON/OFF for the light Golly, on by default; Learn more in the bubble with free API examples (Gemini, Groq, OpenRouter, NVIDIA, Mistral — check limits, key only in this tab)
 - [ ] Nyoba nganggo kunci asli ing Android komunitas lan ndandani tiket
 - [ ] Fitur anyar mung yen komunitas njaluk ing uji coba

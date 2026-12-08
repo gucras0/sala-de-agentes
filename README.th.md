@@ -52,6 +52,6 @@
 - [x] ฟองลอย 💬 สตรีม AI ที่กำลังเป็นประธาน; เอกสารวิทยาศาสตร์และ FOSS อธิบายในแผนงาน
 - [x] API เป็นสตรีมเมอร์ Minecraft ปุ่มปิดสตรีม ตัวอย่าง Adamastor (กามอยส์ สาธารณสมบัติ)
 - [x] แฮช API สร้างโลก (ผู้ให้บริการ+รหัส ไม่ใช้คีย์) · อัปโหลดพารามิเตอร์ครู (JSON/คีย์=ค่า)
-- [x] 🧪 IA Labs — donate for more (top right) with experimental ON/OFF for the light Golly, on by default; Learn more in the bubble with free API examples (Gemini, Groq, OpenRouter, NVIDIA, Mistral — check limits, key only in this tab)
+- [x] 🧪 IA Labs — donate for more · Fase Hospital de Saúde Mental das APIs / API Mental Health Hospital phase (top right) with experimental ON/OFF for the light Golly, on by default; Learn more in the bubble with free API examples (Gemini, Groq, OpenRouter, NVIDIA, Mistral — check limits, key only in this tab)
 - [ ] ทดสอบด้วยคีย์จริงบน Android ของชุมชนและแก้ไขตั๋วปัญหา
 - [ ] ฟีเจอร์ใหม่เฉพาะเมื่อชุมชนขอในการทดสอบ

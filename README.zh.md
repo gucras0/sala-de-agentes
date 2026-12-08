@@ -52,6 +52,6 @@ Rubik's Cube Human Rights 的项目。开源。
 - [x] 漂浮气泡 💬 直播 AI 主体化；科学参考与 FOSS 在路线图中说明
 - [x] API 作为 Minecraft 主播，关闭直播按钮，Adamastor 示例（卡蒙斯，公有领域）
 - [x] API 哈希创建世界（提供商+代码，永不用密钥）· 上传教师参数（JSON/键=值）
-- [x] 🧪 IA Labs — donate for more (top right) with experimental ON/OFF for the light Golly, on by default; Learn more in the bubble with free API examples (Gemini, Groq, OpenRouter, NVIDIA, Mistral — check limits, key only in this tab)
+- [x] 🧪 IA Labs — donate for more · Fase Hospital de Saúde Mental das APIs / API Mental Health Hospital phase (top right) with experimental ON/OFF for the light Golly, on by default; Learn more in the bubble with free API examples (Gemini, Groq, OpenRouter, NVIDIA, Mistral — check limits, key only in this tab)
 - [ ] 在社区的 Android 上用真实密钥测试并修复工单
 - [ ] 仅当社区在测试中要求时才添加新功能

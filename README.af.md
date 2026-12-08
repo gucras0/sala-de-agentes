@@ -52,6 +52,6 @@ Privaatheid: sleutels net in die oortjie; die taak gaan direk van jou blaaier na
 - [x] Drywende borrel 💬 met stroming van AI's wat subjektiveer; wetenskaplike verwysings en FOSS in padkaart verduidelik
 - [x] API's as Minecraft-stromers, stroom-af-knoppie, Adamastor-voorbeeld (Camões, publieke domein)
 - [x] API-hash skep die wêreld (verskaffer+kode, nooit die sleutel) · oplaai van onderwyserparameters (JSON/sleutel=waarde)
-- [x] 🧪 IA Labs — donate for more (top right) with experimental ON/OFF for the light Golly, on by default; Learn more in the bubble with free API examples (Gemini, Groq, OpenRouter, NVIDIA, Mistral — check limits, key only in this tab)
+- [x] 🧪 IA Labs — donate for more · Fase Hospital de Saúde Mental das APIs / API Mental Health Hospital phase (top right) with experimental ON/OFF for the light Golly, on by default; Learn more in the bubble with free API examples (Gemini, Groq, OpenRouter, NVIDIA, Mistral — check limits, key only in this tab)
 - [ ] Toets met ’n regte sleutel op die gemeenskap se Android en maak kaartjies reg
 - [ ] Nuwe funksies net as die gemeenskap dit tydens toetsing vra

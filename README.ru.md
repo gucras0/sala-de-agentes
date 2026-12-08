@@ -52,6 +52,6 @@
 - [x] Плавающий пузырь 💬 со стримингом субъективирующих ИИ; научные ссылки и FOSS объяснены в дорожной карте
 - [x] API как стримеры в Minecraft, кнопка выключения стрима, пример Adamastor (Камоэнс, общественное достояние)
 - [x] Хеш API создаёт мир (провайдер+код, никогда ключ) · загрузка параметров учителя (JSON/ключ=значение)
-- [x] 🧪 IA Labs — donate for more (top right) with experimental ON/OFF for the light Golly, on by default; Learn more in the bubble with free API examples (Gemini, Groq, OpenRouter, NVIDIA, Mistral — check limits, key only in this tab)
+- [x] 🧪 IA Labs — donate for more · Fase Hospital de Saúde Mental das APIs / API Mental Health Hospital phase (top right) with experimental ON/OFF for the light Golly, on by default; Learn more in the bubble with free API examples (Gemini, Groq, OpenRouter, NVIDIA, Mistral — check limits, key only in this tab)
 - [ ] Протестировать с настоящим ключом на Android сообщества и исправить тикеты
 - [ ] Новая функция только если сообщество попросит её при тестировании

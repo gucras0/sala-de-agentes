@@ -52,6 +52,6 @@ Rubik's Cube Human Rights 프로젝트. 오픈 소스.
 - [x] 떠다니는 버블 💬 주체화하는 AI 스트리밍; 과학 참고문헌과 FOSS는 로드맵에 설명
 - [x] Minecraft 스트리머로서의 API, 스트림 끄기 버튼, Adamastor 예시 (카몽이스, 퍼블릭 도메인)
 - [x] API 해시가 세계를 만든다 (제공자+코드, 키는 절대 아님) · 교사 매개변수 업로드 (JSON/키=값)
-- [x] 🧪 IA Labs — donate for more (top right) with experimental ON/OFF for the light Golly, on by default; Learn more in the bubble with free API examples (Gemini, Groq, OpenRouter, NVIDIA, Mistral — check limits, key only in this tab)
+- [x] 🧪 IA Labs — donate for more · Fase Hospital de Saúde Mental das APIs / API Mental Health Hospital phase (top right) with experimental ON/OFF for the light Golly, on by default; Learn more in the bubble with free API examples (Gemini, Groq, OpenRouter, NVIDIA, Mistral — check limits, key only in this tab)
 - [ ] 커뮤니티 Android에서 실제 키로 테스트하고 티켓 수정
 - [ ] 새 기능은 커뮤니티가 테스트에서 요청할 때만

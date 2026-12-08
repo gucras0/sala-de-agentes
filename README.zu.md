@@ -52,6 +52,6 @@ Iphrojekthi ye-Rubik's Cube Human Rights. Ikhodi evulekile.
 - [x] Ibhamuza elintantayo 💬 elisakaza ama-AI e-subjectivating; izinkomba zesayensi ne-FOSS kuchazwe ku-roadmap
 - [x] Ama-API njengabasakazi be-Minecraft, inkinobho yokucima ukusakaza, isibonelo sika-Adamastor (Camões, isizinda somphakathi)
 - [x] I-hash ye-API idala umhlaba (umhlinzeki+ikhodi, akukaze kube ukhiye) · ukulayisha amapharamitha kathisha (JSON/ukhiye=inani)
-- [x] 🧪 IA Labs — donate for more (top right) with experimental ON/OFF for the light Golly, on by default; Learn more in the bubble with free API examples (Gemini, Groq, OpenRouter, NVIDIA, Mistral — check limits, key only in this tab)
+- [x] 🧪 IA Labs — donate for more · Fase Hospital de Saúde Mental das APIs / API Mental Health Hospital phase (top right) with experimental ON/OFF for the light Golly, on by default; Learn more in the bubble with free API examples (Gemini, Groq, OpenRouter, NVIDIA, Mistral — check limits, key only in this tab)
 - [ ] Hlola ngokhiye wangempela ku-Android yomphakathi futhi ulungise amathikithi
 - [ ] Isici esisha kuphela uma umphakathi usicela ekuhlolweni

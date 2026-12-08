@@ -52,6 +52,6 @@ Et projekt af Rubik's Cube Human Rights. Åben kildekode.
 - [x] Svævende boble 💬 med streaming af AI'erne der subjektiverer; videnskabelige referencer og FOSS forklaret i roadmap
 - [x] API'er som Minecraft-streamere, sluk-stream-knap, Adamastor-eksempel (Camões, public domain)
 - [x] API-hash skaber verden (udbyder+kode, aldrig nøglen) · upload af lærerparametre (JSON/nøgle=værdi)
-- [x] 🧪 IA Labs — donate for more (top right) with experimental ON/OFF for the light Golly, on by default; Learn more in the bubble with free API examples (Gemini, Groq, OpenRouter, NVIDIA, Mistral — check limits, key only in this tab)
+- [x] 🧪 IA Labs — donate for more · Fase Hospital de Saúde Mental das APIs / API Mental Health Hospital phase (top right) with experimental ON/OFF for the light Golly, on by default; Learn more in the bubble with free API examples (Gemini, Groq, OpenRouter, NVIDIA, Mistral — check limits, key only in this tab)
 - [ ] Test med en rigtig nøgle på fællesskabets Android og ret tickets
 - [ ] Ny funktion kun hvis fællesskabet beder om den i testen
