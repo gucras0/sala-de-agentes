@@ -43,7 +43,7 @@ console.log('botao-minecraft.test OK');
 for(const id of ['books','booksStatus','nextOptions','optTrainBooks','optAskBooks','optExamBooks'])
   assert.ok(html.includes(`id="${id}"`),id);
 assert.ok(html.indexOf('id="books"')<html.indexOf('id="moreSchool"'),'livros na primeira página, fora de Mais opções');
-assert.ok(html.includes('accept=".txt,.md'),'livro em texto/markdown, sem fingir PDF');
+assert.ok(html.includes('accept=".txt,.md')&&html.includes('.pdf')&&html.includes('.cbz'),'livro texto/PDF/CBZ com leitor de verdade');
 assert.ok(app.includes('addBooks')&&app.includes("t('booksAdded')"),'livro lido no aparelho');
 assert.ok(app.includes("$('#nextOptions').hidden=false"),'opções guiadas aparecem depois do livro');
 assert.ok(css.includes('.file-btn'),'botão de adicionar livros com toque grande');

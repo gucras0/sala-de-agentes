@@ -1,3 +1,9 @@
+## ?v=labs28 — CSP frame, livros PDF/CBZ/legenda (08/12/2026)
+
+- **CSP `frame-src 'self' https://www.youtube.com`**: iframe da própria origem (Sala × Tradutor, mesmo GitHub Pages) não é mais barrado; Spotify segue só link, sem embed.
+- **Adicionar livros de verdade**: accept agora cobre `.pdf,.cbz,.zip,.srt,.vtt,.ass` além de texto/markdown, e o leitor (`assets/livros.js`, no precache offline) extrai o texto no aparelho — PDF página a página com pdf.js preguiçoso do CDN (mesma versão do Tradutor), ZIP/CBZ lê as entradas de texto/legenda em ordem, legenda vira só a fala. CBZ de mangá só com imagem recusa sem fingir leitura (OCR é no Tradutor); falha de um arquivo não derruba os outros. Teto: 2 MB texto/legenda, 30 MB PDF/ZIP, só o texto extraído fica (60 mil caracteres).
+- **Testes:** `tests/csp-frame-livros.test.mjs` (frame-src, accept = módulo, legenda srt/vtt/ass, PDF e ZIP com motor injetado sem rede, CBZ sem texto recusado).
+
 ## ?v=labs27 — Privacidade, CSP, Spotify, Marista, aria e idioma (08/12/2026)
 
 - **Privacidade (LGPD):** documento próprio (`docs/privacidade-lgpd.md`) ligado no rodapé nas 37 línguas — chave só na aba, restrito/só local não sai nem pra LAN, estatísticas no aparelho.

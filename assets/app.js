@@ -1,6 +1,7 @@
-import {PROVIDERS,detectProvider,stripProviderHint,localEndpoint,runSchool,classify,buildPrompt,trainSchool,memoryPrompt,examSchool,reportCard,notebookMarkdown,graduated,EXAMPLE_SCHOOL} from './escola.js?v=labs27';
-import {createMusic,SPOTIFY_PLAYLIST_URL} from './musica.js?v=labs27';
-import {startBackgroundMatch,bgEvent,bgIdle,bgSession,drawBackground,recordTimelapse,saveSessionToLibrary,sessionLibrarySummary,setBackgroundEnabled,createApiMatch,joinApiPlayer,attachBook,mergeDailyDiary,formatPlayTime,streamerChannels,ADAMASTOR_EXAMPLE,parseTeacherParams} from './fundo.js?v=labs27';
+import {PROVIDERS,detectProvider,stripProviderHint,localEndpoint,runSchool,classify,buildPrompt,trainSchool,memoryPrompt,examSchool,reportCard,notebookMarkdown,graduated,EXAMPLE_SCHOOL} from './escola.js?v=labs28';
+import {createMusic,SPOTIFY_PLAYLIST_URL} from './musica.js?v=labs28';
+import {extractBookText} from './livros.js?v=labs28';
+import {startBackgroundMatch,bgEvent,bgIdle,bgSession,drawBackground,recordTimelapse,saveSessionToLibrary,sessionLibrarySummary,setBackgroundEnabled,createApiMatch,joinApiPlayer,attachBook,mergeDailyDiary,formatPlayTime,streamerChannels,ADAMASTOR_EXAMPLE,parseTeacherParams} from './fundo.js?v=labs28';
 // português, guarani em segundo, inglês em terceiro
 export const LANGS=[['pt','Português'],['gn',"Avañe'ẽ (guarani)"],['en','English'],['es','Español'],['fr','Français'],['ar','العربية'],['da','Dansk'],['de','Deutsch'],['zh','中文'],['ja','日本語'],['ru','Русский'],['sl','Slovenščina'],['uk','Українська'],['az','Azərbaycan'],['it','Italiano'],['rm','Rumantsch'],['fa','فارسی'],['af','Afrikaans'],['zu','isiZulu'],['xh','isiXhosa'],['id','Bahasa Indonesia'],['eo','Esperanto'],['sv','Svenska'],['ga','Gaeilge'],['jv','Basa Jawa'],['zh-TW','繁體中文'],['hi','हिन्दी'],['ko','한국어'],['tr','Türkçe'],['vi','Tiếng Việt'],['th','ไทย'],['pl','Polski'],['nl','Nederlands'],['he','עברית'],['tup','Tupi (tupinambá)'],['sux','Eme-ĝir15 (sumério)'],['ms','Bahasa Melayu']];
 const RTL=new Set(['ar','fa','he']);
@@ -18,7 +19,7 @@ function applyDict(){
 }
 async function setLang(code){
   lang=LANGS.some(l=>l[0]===code)?code:'pt';
-  try{dict=await(await fetch(`assets/i18n/${lang}.json?v=labs27`)).json();}catch{dict={};}
+  try{dict=await(await fetch(`assets/i18n/${lang}.json?v=labs28`)).json();}catch{dict={};}
   localStorage.setItem('sala-lang',lang);$('#lang').value=lang;applyDict();
 }
 // chaves: só memória da aba, nunca localStorage
@@ -88,19 +89,21 @@ function showStep(n,focus=true){
 // contexto da tarefa e matéria do treino/prova. Sem upload pra nós.
 let livros=[];
 async function addBooks(files){
- const status=$('#booksStatus');
+ const status=$('#booksStatus');const falhas=[];
  for(const f of files){
-  if(f.size>2*1024*1024){status.textContent=f.name+': >2 MB';continue;}
-  try{const texto=(await f.text()).replace(/\u0000/g,'').slice(0,60000);
+  // texto/legenda/PDF/ZIP-CBZ com texto: extrai no aparelho
+  // (assets/livros.js); imagem sem texto falha sem fingir leitura.
+  try{const texto=await extractBookText(f);
    livros=livros.filter(l=>l.nome!==f.name);livros.push({nome:f.name,texto});}
-  catch{status.textContent=f.name+': '+t('error');}}
+  catch{falhas.push(f.name);}}
  livros=livros.slice(-10);
  try{localStorage.setItem('sala-livros',JSON.stringify(livros.map(l=>({nome:l.nome,texto:l.texto.slice(0,20000)}))));}catch{}
- if(!livros.length)return;
+ if(!livros.length){if(falhas.length)status.textContent=falhas.join(', ')+': '+t('error');return;}
  $('#code').value=livros.map(l=>'📚 '+l.nome+'\n'+l.texto).join('\n\n').slice(0,30000);
  $('#topic').value=livros[0].nome.replace(/\.[^.]+$/,'');
  status.textContent=t('booksAdded').replace('{0}',livros.length)
    .replace('{1}',livros.map(l=>l.nome).join(', '));
+ if(falhas.length)status.textContent+=' · '+falhas.join(', ')+': '+t('error');
  $('#nextOptions').hidden=false;
  bgStart(livros[0]); // pano de fundo liga sozinho, sem botão
 }
@@ -314,8 +317,8 @@ $('#loadExample').onclick=()=>{renderSubjects();const topic=lang==='pt'?EXAMPLE_
   $('#clearStats').onclick=()=>{localStorage.removeItem('sala-stats');renderStats();};
   $('#spotify').href=SPOTIFY_PLAYLIST_URL;
   try{const music=createMusic({bgMount:$('#music')});const mt=$('#musicOn');try{mt.checked=localStorage.getItem('sala-musica-on')!=='0'}catch{}const apply=()=>music.setEnabled(mt.checked);mt.onchange=()=>{try{localStorage.setItem('sala-musica-on',mt.checked?'1':'0')}catch{}apply()};apply();}catch{}
-  const rc=$('#repairCache');if(rc)rc.onclick=async()=>{const m=await import('./qualidade.js?v=labs27');await m.repairCache(window.caches,['sala-agentes-']);location.reload()};
-  if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js?v=labs27',{updateViaCache:'none'}).catch(()=>{});
+  const rc=$('#repairCache');if(rc)rc.onclick=async()=>{const m=await import('./qualidade.js?v=labs28');await m.repairCache(window.caches,['sala-agentes-']);location.reload()};
+  if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js?v=labs28',{updateViaCache:'none'}).catch(()=>{});
 }
 init();
 
