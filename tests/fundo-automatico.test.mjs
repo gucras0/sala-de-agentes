@@ -1,5 +1,5 @@
 import assert from 'node:assert';import fs from 'node:fs';
-import {startBackgroundMatch,bgEvent,bgIdle,bgSession,pickVideoMime,timelapsePlan,bookExcerpts,scaleProof} from '../assets/fundo.js';
+import {startBackgroundMatch,bgEvent,bgIdle,bgSession,pickVideoMime,timelapsePlan,bookExcerpts,scaleProof,saveSessionToLibrary,sessionLibrarySummary} from '../assets/fundo.js';
 // livro obrigatório: sem livro, partida não começa
 assert.equal(startBackgroundMatch(null),null);
 assert.equal(startBackgroundMatch({nome:'x.txt',texto:'  '}),null);
@@ -27,5 +27,6 @@ assert.ok(app.includes("sw.js?v=fundo1"));
 const docs=fs.readFileSync(new URL('../docs/README.md',import.meta.url),'utf8');
 for(const cite of ['LIM','PARK','10.22804/kjep.2015.12.2.004','10.1080/03050068.2022.2147633','10.1080/03050068.2020.1812233'])
  assert.ok(docs.includes(cite),cite);
+let lib=saveSessionToLibrary([],{title:'a',exportedAt:'2026-12-07',blocks:[1,2],done:true});lib=saveSessionToLibrary(lib,{title:'a',exportedAt:'2026-12-07',blocks:[1,2],done:true});assert.equal(lib.length,1,'sem duplicar reprise');lib=saveSessionToLibrary(lib,{title:'b',exportedAt:'2026-12-08',blocks:96,done:true});assert.equal(sessionLibrarySummary(lib)[0].blocks,96);
 const proof=scaleProof();assert.ok(proof.ok&&proof.blocks>=9000&&proof.agents===11,JSON.stringify(proof));
 console.log('fundo-automatico.test OK',proof);

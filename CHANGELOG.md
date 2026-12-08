@@ -4,6 +4,7 @@
 - **Automatizado, sem botão extra:** livro adicionado — ou restaurado do aparelho ao abrir — liga sozinho a partida de pano de fundo (`assets/fundo.js`, canvas fixo atrás da interface, intocável). **Livro obrigatório:** sem livro a partida não começa; cada camada cita um trecho do livro. Progresso real da tarefa levanta a obra; espera conversa sem fingir bloco.
 - **Termina sozinha:** sessão salva no aparelho e baixada (`escola-partida-sessao.json`), timelapse gravado do canvas e baixado como `escola-partida-replay.mp4` (WebM dito pelo nome se o navegador não souber MP4), texto de YouTube dentro da sessão pra pessoa subir na conta dela.
 - **Artigos científicos coreanos** sobre o sistema educacional citados em `docs/README.md`: Lim & Park (2022), Lee (2015, KEDI, DOI 10.22804/kjep.2015.12.2.004), Kim (2022, DOI 10.1080/03050068.2022.2147633), Kim & Kim (2020, DOI 10.1080/03050068.2020.1812233) e Lee Eun-ju (NRF, 2017–2018) — diferenciar sem deixar ninguém pra trás.
+- **Biblioteca de sessões:** reprises anteriores guardadas no aparelho (teto 20, sem duplicar), listadas pra baixar o JSON de novo.
 - Versão única `fundo1`, teste novo `fundo-automatico.test.mjs`.
 
 ## 2026-12-07 — menu Twitch no replay (acompanhar IAs + chat dos espectadores)

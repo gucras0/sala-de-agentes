@@ -1,6 +1,6 @@
 import {PROVIDERS,runSchool,classify,buildPrompt,trainSchool,memoryPrompt,examSchool,reportCard,notebookMarkdown,graduated,EXAMPLE_SCHOOL} from './escola.js?v=fundo1';
 import {createMusic,SPOTIFY_PLAYLIST_URL} from './musica.js?v=fundo1';
-import {startBackgroundMatch,bgEvent,bgIdle,bgSession,drawBackground,recordTimelapse} from './fundo.js?v=fundo1';
+import {startBackgroundMatch,bgEvent,bgIdle,bgSession,drawBackground,recordTimelapse,saveSessionToLibrary,sessionLibrarySummary} from './fundo.js?v=fundo1';
 // português, guarani em segundo, inglês em terceiro
 export const LANGS=[['pt','Português'],['gn',"Avañe'ẽ (guarani)"],['en','English'],['es','Español'],['fr','Français'],['ar','العربية'],['da','Dansk'],['de','Deutsch'],['zh','中文'],['ja','日本語'],['ru','Русский'],['sl','Slovenščina'],['uk','Українська'],['az','Azərbaycan'],['it','Italiano'],['rm','Rumantsch'],['fa','فارسی'],['af','Afrikaans'],['zu','isiZulu'],['xh','isiXhosa'],['id','Bahasa Indonesia'],['eo','Esperanto'],['sv','Svenska'],['ga','Gaeilge'],['jv','Basa Jawa'],['zh-TW','繁體中文'],['hi','हिन्दी'],['ko','한국어'],['tr','Türkçe'],['vi','Tiếng Việt'],['th','ไทย'],['pl','Polski'],['nl','Nederlands'],['he','עברית'],['tup','Tupi (tupinambá)'],['sux','Eme-ĝir15 (sumério)'],['ms','Bahasa Melayu']];
 const RTL=new Set(['ar','fa','he']);
@@ -13,7 +13,7 @@ function applyDict(){
   document.querySelectorAll('[data-i18n]').forEach(e=>e.textContent=t(e.dataset.i18n));
   document.querySelectorAll('[data-i18n-ph]').forEach(e=>e.placeholder=t(e.dataset.i18nPh));
   document.querySelectorAll('[data-i18n-aria]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.i18nAria)));
-  renderRooms();renderStats();renderLibrary();renderMemory();showStep(guideStep,false);
+  renderRooms();renderStats();renderLibrary();renderSessionLibrary();renderMemory();showStep(guideStep,false);
 }
 async function setLang(code){
   lang=LANGS.some(l=>l[0]===code)?code:'pt';
@@ -154,12 +154,29 @@ function bgProgress(phase,progress){if(!bgMatch)return;bgEvent(bgMatch,{phase,pr
 async function bgFinish(){
  if(bgSaved||!bgMatch?.done)return;bgSaved=true;clearInterval(bgTimer);
  const session=bgSession(bgMatch);
- try{localStorage.setItem('sala-partida-sessao',JSON.stringify(session));}catch{}
+ try{localStorage.setItem('sala-partida-sessao',JSON.stringify(session));
+  const lib=saveSessionToLibrary(JSON.parse(localStorage.getItem('sala-partida-biblioteca')||'[]'),session);
+  localStorage.setItem('sala-partida-biblioteca',JSON.stringify(lib));renderSessionLibrary();}catch{}
  const dl=(name,blob)=>{const a=document.createElement('a');a.href=URL.createObjectURL(blob);
   a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);};
  dl('escola-partida-sessao.json',new Blob([JSON.stringify(session,null,2)],{type:'application/json'}));
  try{const video=await recordTimelapse(bgCanvas,bgMatch,{seconds:8});
   if(video)dl('escola-partida-replay.'+video.ext,video.blob);}catch{}
+}
+
+function renderSessionLibrary(){
+ const box=$('#library');if(!box)return;
+ let list=[];try{list=JSON.parse(localStorage.getItem('sala-partida-biblioteca')||'[]');}catch{}
+ document.querySelectorAll('.session-lib').forEach(e=>e.remove());
+ for(const item of sessionLibrarySummary(list)){
+  const d=document.createElement('div');d.className='lib-item session-lib';
+  const sp=document.createElement('span');
+  sp.textContent=`🎬 ${item.title} · ${item.blocks} · ${String(item.exportedAt).slice(0,10)}`;
+  const b=document.createElement('button');b.className='secondary';b.textContent='JSON';
+  b.onclick=()=>{const s=list.find(x=>x.title===item.title&&x.exportedAt===item.exportedAt);
+   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(s,null,2)],{type:'application/json'}));
+   a.download='escola-partida-sessao.json';a.click();URL.revokeObjectURL(a.href);};
+  d.append(sp,b);box.append(d);}
 }
 function init(){
   const sel=$('#lang');
