@@ -1,3 +1,8 @@
+## ?v=labs25 — Soberania no ponto único + CI (08/12/2026)
+
+- `callProvider`/`runSchool`/`trainSchool`/`examSchool` respeitam restrito/só local pelo endereço real (`assertEgressUrl`): sem candidato no aparelho, para antes da fila e não devolve prompt pra colar. LAN sai do aparelho e é barrada igual à internet.
+- **CI:** auditoria de egress (fetch novo fora da lista justificada barra), `qualidade.js` com sha256 esperado igual nos dois repos, script axe/Playwright pronto (sem dependência instalada, diz que não rodou).
+
 ## ?v=labs24 — CI, adaptador de API e navegador
 
 - **CI que roda na mão e no GitHub igual:** `node ci-local.mjs` (sintaxe, 23 testes do `qualidade.js`, suíte, versão única, CSP). Workflow Node 22 chama o mesmo roteiro; o arquivo do workflow ainda sobe pela interface do GitHub (conector recebe 403 em workflow), o roteiro já vai no repo.
