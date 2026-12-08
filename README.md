@@ -66,3 +66,11 @@ Um projeto da Rubik's Cube Human Rights. Código aberto.
 - [x] 🧪 IA Labs — donate for more · Fase Hospital de Saúde Mental das APIs / API Mental Health Hospital phase (canto superior direito) com experimental ON/OFF do Golly ligado leve por padrão; Saber mais na bolha com exemplos de APIs gratuitas (Gemini, Groq, OpenRouter, NVIDIA, Mistral — confira o limite, chave só na aba)
 - [ ] Testar com chave real no Android da comunidade e corrigir tickets
 - [ ] Só função nova se a comunidade pedir no teste
+
+## 🙏 Agradecimentos às IAs consultadas
+
+- Muse (Meta)
+- Gemini · Google AI (Google)
+- Claude (Anthropic)
+- ChatGPT (OpenAI)
+- NVIDIA AI (NVIDIA)

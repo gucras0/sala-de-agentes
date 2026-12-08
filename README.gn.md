@@ -66,3 +66,11 @@ Rubik's Cube Human Rights rembiapo. Código ojepe'áva.
 - [x] 🧪 IA Labs — donate for more · Fase Hospital de Saúde Mental das APIs / API Mental Health Hospital phase (yvape akatúa) experimental ON/OFF Golly vevúi hendýva ñepyrũme; Eikuaa hetave bolha-pe API gratis techapyrã (Gemini, Groq, OpenRouter, NVIDIA, Mistral — ema'ẽ límite, clave pestaña-pe añónte)
 - [ ] Eha'ã llave añetéva ndive aty Android-pe ha emohenda ticket-kuéra
 - [ ] Mba'e pyahu aty ojerure ramo añónte ñeha'ãme
+
+## 🙏 Aguyje IA oñeporandúvape
+
+- Muse (Meta)
+- Gemini · Google AI (Google)
+- Claude (Anthropic)
+- ChatGPT (OpenAI)
+- NVIDIA AI (NVIDIA)

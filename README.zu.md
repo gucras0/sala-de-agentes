@@ -66,3 +66,11 @@ Iphrojekthi ye-Rubik's Cube Human Rights. Ikhodi evulekile.
 - [x] 🧪 IA Labs — donate for more · Fase Hospital de Saúde Mental das APIs / API Mental Health Hospital phase (top right) with experimental ON/OFF for the light Golly, on by default; Learn more in the bubble with free API examples (Gemini, Groq, OpenRouter, NVIDIA, Mistral — check limits, key only in this tab)
 - [ ] Hlola ngokhiye wangempela ku-Android yomphakathi futhi ulungise amathikithi
 - [ ] Isici esisha kuphela uma umphakathi usicela ekuhlolweni
+
+## 🙏 Ukubonga kuma-AI okuxoxiwe nawo
+
+- Muse (Meta)
+- Gemini · Google AI (Google)
+- Claude (Anthropic)
+- ChatGPT (OpenAI)
+- NVIDIA AI (NVIDIA)

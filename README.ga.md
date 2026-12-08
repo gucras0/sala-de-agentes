@@ -66,3 +66,11 @@ Tionscadal de chuid Rubik's Cube Human Rights. Foinse oscailte.
 - [x] 🧪 IA Labs — donate for more · Fase Hospital de Saúde Mental das APIs / API Mental Health Hospital phase (top right) with experimental ON/OFF for the light Golly, on by default; Learn more in the bubble with free API examples (Gemini, Groq, OpenRouter, NVIDIA, Mistral — check limits, key only in this tab)
 - [ ] Tástáil le heochair fhíor ar Android an phobail agus ticéid a cheartú
 - [ ] Feidhm nua amháin má iarrann an pobal í sa tástáil
+
+## 🙏 Buíochas leis na hintleachtaí saorga a ndeachthas i gcomhairle leo
+
+- Muse (Meta)
+- Gemini · Google AI (Google)
+- Claude (Anthropic)
+- ChatGPT (OpenAI)
+- NVIDIA AI (NVIDIA)

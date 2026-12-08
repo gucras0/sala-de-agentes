@@ -66,3 +66,11 @@ Rubik's Cube Human Rights 的專案。開放原始碼。
 - [x] 🧪 IA Labs — donate for more · Fase Hospital de Saúde Mental das APIs / API Mental Health Hospital phase (top right) with experimental ON/OFF for the light Golly, on by default; Learn more in the bubble with free API examples (Gemini, Groq, OpenRouter, NVIDIA, Mistral — check limits, key only in this tab)
 - [ ] 在社群的 Android 上用真實金鑰測試並修正工單
 - [ ] 只有社群在測試中要求，才新增功能
+
+## 🙏 致謝所諮詢的人工智慧
+
+- Muse (Meta)
+- Gemini · Google AI (Google)
+- Claude (Anthropic)
+- ChatGPT (OpenAI)
+- NVIDIA AI (NVIDIA)
