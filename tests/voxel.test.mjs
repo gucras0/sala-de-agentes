@@ -1,0 +1,72 @@
+import assert from 'node:assert';import fs from 'node:fs';
+import {createVoxelWorld,setVoxel,getVoxel,applyVoxelOps,voxelBox,voxelSphere,voxelGear,voxelBlueprint,personalityFor,deliriumLine,playersFromCodes,drawVoxels} from '../assets/voxel.js';
+import {createApiMatch,joinApiPlayer,attachBook,bgEvent,bgIdle,setBackgroundEnabled,bgSession,BG_AGENTS} from '../assets/fundo.js';
+// primitivas tipo Forma, mundo esparso e limites
+const w=createVoxelWorld({width:10,height:10,depth:10});
+assert.equal(applyVoxelOps(w,voxelBox(0,0,0,2,2,2,'stone'),{username:'A-1',placed:0,position:{}}),8);
+assert.equal(getVoxel(w,1,1,1).material,'stone');
+assert.equal(setVoxel(w,99,0,0,'stone'),false,'fora do mundo recusado');
+assert.ok(voxelSphere(5,5,5,2,'leaves').length>20);
+assert.ok(voxelGear(5,5,0,2,'gold').length>10,'engrenagem do reel');
+const bp=voxelBlueprint();assert.ok(bp.length>500&&bp.length<900,'planta leve: '+bp.length);
+assert.equal(new Set(bp.map(o=>`${o.x},${o.y},${o.z}`)).size,bp.length,'sem voxel duplicado');
+// personalidade única por código, determinística
+const p1=personalityFor('Gemini','GEM-AAAAAA'),p2=personalityFor('Gemini','GEM-AAAAAA');
+assert.deepEqual(p1,p2);
+const players=playersFromCodes(BG_AGENTS,BG_AGENTS.map((a,i)=>'COD-'+i));
+assert.equal(new Set(players.map(p=>p.personality.signature)).size,11,'personalidade única');
+// colou a API, a partida começa: cada API é uma jogadora
+const m=createApiMatch('sessao-teste');
+const mistral=joinApiPlayer(m,'mistral');
+assert.ok(mistral.username.startsWith('MIS-')&&mistral.online&&mistral.joined);
+assert.equal(m.players.filter(p=>p.online).length,1,'só quem colou joga');
+assert.match(m.chat[0].text,/Entrei no mundo/);
+const gemini=joinApiPlayer(m,'gemini');
+assert.equal(m.players.filter(p=>p.online).length,2);
+bgIdle(m);assert.match(m.chat[0].text,/personalidade:/,'lateral delirando');
+// obra só com livro; com livro, só as jogadoras que colaram constroem
+bgEvent(m,{progress:100});assert.equal(m.blocks.length,0,'sem livro, sem obra');
+attachBook(m,{nome:'livro.txt',texto:'A escola constrói o mundo com informação do livro. Cada camada cita um trecho obrigatoriamente sempre.'});
+bgEvent(m,{progress:100});
+assert.equal(m.blocks.length,bp.length);
+assert.deepEqual([...new Set(m.blocks.map(b=>b.username))].sort(),[gemini.username,mistral.username].sort());
+assert.ok(m.blocks.every(b=>b.excerpt&&b.personality));
+assert.match(m.chat[0].text,/O livro diz/);
+// on/off: desligada não constrói, não fala, jogadoras saem
+const m2=createApiMatch('off');joinApiPlayer(m2,'claude');
+attachBook(m2,{nome:'l.txt',texto:'A escola constrói o mundo com informação do livro. Cada camada cita um trecho obrigatoriamente sempre.'});
+setBackgroundEnabled(m2,false);
+bgEvent(m2,{progress:100});bgIdle(m2);
+assert.equal(m2.blocks.length,0);assert.ok(m2.players.every(p=>!p.online));
+setBackgroundEnabled(m2,true);bgEvent(m2,{progress:100});
+assert.equal(m2.blocks.length,bp.length,'ligou de novo, joga');
+// desenho voxel com ctx falso + sessão com jogadores/personalidade
+const calls=[];const ctx=new Proxy({},{get:(t,k)=>k in t?t[k]:(...a)=>calls.push(k),set:(t,k,v)=>(t[k]=v,true)});
+assert.ok(drawVoxels(ctx,m.world,m.players,{})>50);
+const s=bgSession(m);assert.equal(s.engine,'voxel-leve');
+assert.ok(s.players.every(p=>p.username&&p.personality.signature));
+assert.equal(s.voxel.cells.length,bp.length);
+// ligação na tela: toggle, lateral, colar chave entra, SW pré-cacheia
+const app=fs.readFileSync(new URL('../assets/app.js',import.meta.url),'utf8');
+const html=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
+const sw=fs.readFileSync(new URL('../sw.js',import.meta.url),'utf8');
+assert.ok(html.includes('id="voxelOn"')&&html.includes('id="voxelSide"'),'on/off + lateral');
+assert.ok(app.includes('apiJoin(id)')&&app.includes('onpaste'),'colar API começa a partida');
+assert.ok(app.includes('sala-voxel-on'));
+assert.ok(sw.includes('assets/voxel.js'),'voxel no pré-cache offline');
+console.log('voxel.test OK',bp.length,'voxels na planta');
+// diárias: tempo de partida por API + personalidade, soma por dia
+import {createApiMatch as mkApi,joinApiPlayer as joinApi,attachBook as attach,bgEvent as ev,bgIdle as idle,dailyDiaryEntry,mergeDailyDiary,formatPlayTime} from '../assets/fundo.js';
+const dm=mkApi('diario');const dp=joinApi(dm,'qwen',1000);
+attach(dm,{nome:'l.txt',texto:'A escola constrói o mundo com informação do livro. Cada camada cita um trecho obrigatoriamente sempre.'});
+ev(dm,{progress:50,now:11000});idle(dm,21000);
+assert.equal(dp.playSeconds,20);assert.equal(formatPlayTime(125),'2min 05s');
+const dia=dailyDiaryEntry(dm,new Date('2026-12-07T12:00:00Z'));
+assert.equal(dia[0].date,'2026-12-07');assert.equal(dia[0].seconds,20);
+assert.ok(dia[0].personality.includes('arquiteta'));
+const somado=mergeDailyDiary(dia,dia);
+assert.equal(somado.length,1);assert.equal(somado[0].seconds,40);assert.equal(somado[0].sessions,2);
+console.log('diarias.test OK');
+const idxS=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
+assert.ok(idxS.includes('voxelBubble')&&idxS.includes('subjetivando'));
+console.log('bolha.test OK');

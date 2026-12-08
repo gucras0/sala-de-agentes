@@ -47,5 +47,8 @@ Rubik's Cube Human Rights projesi. Açık kaynak.
 - [x] Zorunlu kitapla otomatik arka plan maçı, oturumda her yapay zekâya benzersiz kod, tekrarlar ve MP4
 - [x] Minecraft/Minetest: odalar, kamera, kitaptan ortak eser, Twitch menüsü ve sohbetle tekrar
 - [x] 37 dil, Guarani ikinci; grubun müziği; PWA çevrimdışı
+- [x] Hafif Forma tarzı voksel ON/OFF: API yapıştırmak maçı başlatır, her API kullanıcı-kodu ve benzersiz kişiliği olan oyuncu, yan panel kitaptan sayıklar
+- [x] Maç günlükleri: API başına oyun süresi ve kişiliği, güne göre toplanır ve yalnızca cihazda saklanır
+- [x] Yüzen baloncuk 💬 özneleşen yapay zekâların yayını; bilimsel referanslar ve FOSS yol haritasında açıklanır
 - [ ] Topluluğun Android'inde gerçek anahtarla test edip biletleri düzeltmek
 - [ ] Yeni özellik yalnızca topluluk testte isterse

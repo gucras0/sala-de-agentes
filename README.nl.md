@@ -47,5 +47,8 @@ Een project van Rubik's Cube Human Rights. Open source.
 - [x] Automatische achtergrondwedstrijd met verplicht boek, unieke code per AI in de sessie, herhalingen en MP4
 - [x] Minecraft/Minetest: kamers, camera, gezamenlijk boekwerk, herhaling met Twitch-menu en chat
 - [x] 37 talen, Guarani als tweede; bandmuziek; offline PWA
+- [x] Lichte Forma-achtige voxel ON/OFF: API plakken start de wedstrijd, elke API is speler met gebruikerscode en unieke persoonlijkheid, zijpaneel ijlt uit het boek
+- [x] Wedstrijddagboeken: speeltijd per API en haar persoonlijkheid, per dag opgeteld en alleen op apparaat bewaard
+- [x] Zwevende bel 💬 met streaming van subjectiverende AI's; wetenschappelijke referenties en FOSS uitgelegd in roadmap
 - [ ] Testen met een echte sleutel op de Android van de community en tickets oplossen
 - [ ] Nieuwe functie alleen als de community er in de test om vraagt

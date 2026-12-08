@@ -47,5 +47,8 @@ Tionscadal de chuid Rubik's Cube Human Rights. Foinse oscailte.
 - [x] Cluiche cúlra uathoibríoch le leabhar éigeantach, cód uathúil in aghaidh gach AI sa seisiún, athimirteanna agus MP4
 - [x] Minecraft/Minetest: seomraí, ceamara, saothar comhchoiteann ón leabhar, athimirt le roghchlár Twitch agus comhrá
 - [x] 37 teanga, Guaráinis sa dara háit; ceol an bhanna; PWA as líne
+- [x] Voxel éadrom cosúil le Forma ON/OFF: tosaíonn greamú API an cluiche, is imreoir gach API le cód-úsáideora agus pearsantacht uathúil, painéal taobh ag rabhcán ón leabhar
+- [x] Dialanna cluiche: am imeartha in aghaidh API agus a pearsantacht, suimithe in aghaidh an lae agus stóráilte ar an ngléas amháin
+- [x] Mboilgeog ar snámh 💬 ag sruthú na n-AI ag suibiachtú; tagairtí eolaíocha agus FOSS mínithe sa treochlár
 - [ ] Tástáil le heochair fhíor ar Android an phobail agus ticéid a cheartú
 - [ ] Feidhm nua amháin má iarrann an pobal í sa tástáil

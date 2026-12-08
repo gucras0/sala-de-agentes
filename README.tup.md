@@ -47,5 +47,8 @@ Rubik's Cube Human Rights mba'e-apobaba. Apobaba kuatia îepe'aba.
 - [x] Ñembosaraiba rapykue ijehegui kuatia-aranduka tekotevẽba ndive, papaba-ñemi peteĩ añóba peteĩteĩ akanga'anga pe ko ñembosaraiba pe, ñembosaraiba jey ha MP4
 - [x] Minecraft/Minetest: oka'í, a'anga-mohendaba, kuatia-aranduka mba'e-apo ño ndive, ñembosaraiba jey Twitch porabopyra ha nhe'enga-mbojoaba ndive
 - [x] 37 nhe'enga, guarani mokõiha; mboraheí aty rehegua; PWA nhe'enga-mbojoaba'ỹre
+- [x] Voxel ibi'eté Forma-ramo ON/OFF: API moĩme oñepyrũ ñembosarái, API peteĩ-teĩ ha'e ñembosaráiha kódi-usuário ha tekove peteĩva, ykére oñe'ẽ kuatiágui
+- [x] Ñembosarái ára rehegua: API ñembosarái ára ha itekove, oñembojoapy ára reheve ha oñongatu aparakápe añónte
+- [x] Bolha ovevéva 💬 streaming IA-kuéra oñe'ẽhápe; ciencia rehegua ha FOSS oñemyesakã roadmap-pe
 - [ ] Ehecha mbokendaba añetéba ndive aty Android pe ha emohenda kuatia-mombe'u
 - [ ] Mba'e-apopyra pyahu aty ojeruréba ramo añó ñeha'ã pe

@@ -47,5 +47,8 @@ Proyek Rubik's Cube Human Rights. Kode terbuka.
 - [x] Pertandingan latar otomatis dengan buku wajib, kode unik per AI dalam sesi, tayangan ulang, dan MP4
 - [x] Minecraft/Minetest: ruangan, kamera, karya kolektif buku, putar ulang dengan menu Twitch dan obrolan
 - [x] 37 bahasa, Guarani di urutan kedua; musik band; PWA offline
+- [x] Voxel ringan ala Forma ON/OFF: menempel API memulai pertandingan, tiap API pemain berkode-pengguna dan kepribadian unik, panel samping mengigau dari buku
+- [x] Harian pertandingan: waktu bermain per API dan kepribadiannya, dijumlah per hari dan disimpan hanya di perangkat
+- [x] Gelembung melayang 💬 streaming AI yang mensubjektivasi; referensi ilmiah dan FOSS dijelaskan di roadmap
 - [ ] Uji dengan kunci asli di Android komunitas dan perbaiki tiket
 - [ ] Fitur baru hanya jika komunitas memintanya saat pengujian

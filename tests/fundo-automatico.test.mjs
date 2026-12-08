@@ -7,7 +7,7 @@ const book={nome:'livro.txt',texto:'A escola constrói o mundo com informação.
 const m=startBackgroundMatch(book);assert.ok(m&&m.auto);
 bgEvent(m,{phase:'traduzir',progress:50});
 assert.ok(m.blocks.length>0&&m.blocks[0].excerpt,'camada cita trecho do livro');
-assert.match(m.chat[0].text,/do livro/);
+assert.match(m.chat[0].text,/O livro diz/);
 const b=m.blocks.length;bgIdle(m);assert.equal(m.blocks.length,b,'espera não finge progresso');
 bgEvent(m,{phase:'pronto',progress:100});assert.equal(m.done,true);
 assert.equal(new Set(m.codes).size,11,'código único por IA');assert.ok(m.chat.every(c=>c.text.includes(`[${c.code}]`)),'cada IA diz seu código');assert.notDeepEqual(startBackgroundMatch(book,'sessao-a').codes,startBackgroundMatch(book,'sessao-b').codes,'outra sessão, outro código');
@@ -23,7 +23,7 @@ assert.ok(app.includes('bgStart(livros[0])'),'livro adicionado liga sozinho');
 assert.ok(app.includes("localStorage.getItem('sala-livros')"),'restaura e liga ao abrir');
 assert.ok(app.includes('recordTimelapse')&&app.includes('escola-partida-replay.'));
 assert.ok(css.includes('#bg-match')&&css.includes('pointer-events:none'));
-assert.ok(app.includes("sw.js?v=codigo1"));
+assert.ok(app.includes("sw.js?v=voxel1"));
 // artigos coreanos citados na documentação
 const docs=fs.readFileSync(new URL('../docs/README.md',import.meta.url),'utf8');
 for(const cite of ['LIM','PARK','10.22804/kjep.2015.12.2.004','10.1080/03050068.2022.2147633','10.1080/03050068.2020.1812233'])

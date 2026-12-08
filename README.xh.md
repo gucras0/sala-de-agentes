@@ -47,5 +47,8 @@ Iprojekthi ye-Rubik's Cube Human Rights. Ikhowudi evulekileyo.
 - [x] Umdlalo wangasemva ozenzekelayo nencwadi enyanzelekileyo, ikhowudi eyodwa nge-AI nganye kwiseshoni, ukuphindwa kunye ne-MP4
 - [x] Minecraft/Minetest: amagumbi, ikhamera, umsebenzi odibeneyo wencwadi, ukudlala kwakhona ngemenyu ye-Twitch kunye nengxoxo
 - [x] Iilwimi ezingama-37, isiGuarani sesibini; umculo weqela; i-PWA engaxhunyiwe kwi-intanethi
+- [x] I-voxel elula efana ne-Forma ON/OFF: ukuncamathisela i-API kuqala umdlalo, i-API nganye ngumdlali onekhowudi-yomsebenzisi nobuntu obahlukileyo, iphaneli esecaleni iyaphupha ngencwadi
+- [x] Iintsuku zomdlalo: ixesha elidlaliweyo nge-API nobuntu bayo, lidibene ngemini kwaye ligcinwe kwisixhobo kuphela
+- [x] Iqamza elidadayo 💬 elisasaza ii-AI ezizenza izifundo; iimbekiselo zenzululwazi ne-FOSS zichazwe kwi-roadmap
 - [ ] Vavanya ngesitshixo sokwenyani kwi-Android yoluntu kwaye ulungise amatikiti
 - [ ] Inqaku elitsha kuphela ukuba uluntu liyalucela kuvavanyo

@@ -54,6 +54,7 @@ Sem arquivo, o botão de exemplo mostra um prédio subindo.</p>
 <p>Acompanhar uma IA:</p>
 <div id="menuIAs"></div>
 <label><input type="checkbox" id="chatOverlay" checked style="width:auto;min-height:0"> Chat dentro do vídeo (overlay)</label>
+<label><input type="checkbox" id="voxelOn" checked style="width:auto;min-height:0"> ⛏️ Obra voxel ON/OFF</label>
 <h2>💬 Chat dos espectadores</h2>
 <ul id="chatLista" aria-live="polite"></ul>
 <input id="chatNome" maxlength="24" placeholder="Seu nome no chat" aria-label="Seu nome no chat">
@@ -274,15 +275,25 @@ function corAgente(nome){
   let h=0;for(const c of String(nome||""))h=(h*31+c.codePointAt(0))>>>0;
   return CORES_CHAT[h%CORES_CHAT.length];
 }
+const PERSONALIDADES={Gemini:'curiosa de duas cabeças',ChatGPT:'explicadora paciente',
+NVIDIA:'engenheira de GPU',Claude:'poeta cuidadosa',Grok:'sarcástica do foguete',
+DeepSeek:'mergulhadora profunda',Qwen:'arquiteta de pontes',Kimi:'guardiã da memória longa',
+GLM:'lógica de cristal',Breeze:'brisa de Taiwan',TAIDE:'bibliotecária da ilha',
+Mistral:'vento do sul',Watson:'arquivista da IBM'};
+function personalidade(nome){
+  for(const k of Object.keys(PERSONALIDADES))if(String(nome||'').includes(k))return PERSONALIDADES[k];
+  return 'construtora da escola';
+}
 function agentesDaSessao(){
-  return sessao?[...new Set(sessao.blocos.map(b=>b.agente).filter(Boolean))]:[];
+  return sessao?[...new Set(sessao.blocos.map(b=>b.username||b.agente).filter(Boolean))]:[];
 }
 function mensagensChat(visiveis){
   const msgs=[],vistas=new Set();
   for(const b of (sessao?sessao.blocos.slice(0,visiveis):[])){
     if(vistas.has(b.camada))continue;vistas.add(b.camada);
-    msgs.push({nome:b.agente||"IA",cor:corAgente(b.agente),camada:b.camada,
-      texto:b.fala||`Minha camada: ${b.fase} · 📚 ${trechoLivro(b)}`});
+    const nome=b.username||b.agente||"IA";
+    msgs.push({nome,cor:corAgente(nome),camada:b.camada,
+      texto:(b.fala||b.line||`Delirei construindo ${b.fase||'a obra'} — personalidade: ${b.personality||personalidade(b.agente)}. 📚 ${trechoLivro(b)}`)});
   }
   return [...msgs,...chatEspectadores].sort((a,b)=>(a.camada??1e9)-(b.camada??1e9)).slice(-30);
 }
@@ -363,7 +374,7 @@ function desenhar(){
     const centroX=document.getElementById("chatOverlay")?.checked?(W-324)/2:W/2;
     return [centroX+rx*escala,H*cam.cy-(y*0.92+rz*cam.tilt)*escala,rz];
   };
-  const lista=sessao.blocos.slice(0,visiveis).map(b=>({b,p:proj(b.x,b.y,b.z)}));
+  const lista=document.getElementById("voxelOn")?.checked===false?[]:sessao.blocos.slice(0,visiveis).map(b=>({b,p:proj(b.x,b.y,b.z)}));
   lista.sort((a,b)=>a.p[2]-b.p[2]||a.b.y-b.b.y);
   const s=escala*0.98;
   for(const {b,p} of lista){
@@ -422,6 +433,7 @@ document.getElementById("play").onclick=()=>{
   if(tocando){tocando=false;document.getElementById("play").textContent="▶ Replay";}
   else tocar();};
 document.getElementById("camera").onchange=()=>desenhar();
+document.getElementById("voxelOn").onchange=()=>desenhar();
 document.getElementById("duracao").onchange=e=>{DURACAO=parseInt(e.target.value);};
 document.getElementById("tempo").oninput=e=>{progresso=e.target.value/1000;desenhar();};
 document.getElementById("exemplo").onclick=()=>{

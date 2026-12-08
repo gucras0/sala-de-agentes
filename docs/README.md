@@ -24,10 +24,21 @@ Gemini, Claude, ChatGPT/OpenAI, DeepSeek, Mistral, Groq, NVIDIA, OpenRouter, xAI
 - [x] Playground pedagogia marista + construtivismo, templates de aula, fontes citadas (inclusive artigos coreanos)
 - [x] Livros guiados: adicionar, treinar, perguntar, prova; biblioteca e estatísticas só no aparelho
 - [x] Partida de fundo automática com livro obrigatório, código único por IA na sessão, reprises e MP4
+- [x] Voxel leve tipo Forma ON/OFF: colar a API começa a partida, cada API jogadora com personalidade única, lateral delirando
+- [x] Diárias da partida: tempo jogado por API e personalidade, somado por dia no aparelho
+- [x] Bolha flutuante 💬 streaming das IAs subjetivando; referências científicas e FOSS explicados
 - [x] Minecraft/Minetest: salas, câmera, obra coletiva do livro, replay com menu Twitch e chat
 - [x] 37 línguas, guarani em segundo; música da banda; PWA offline
 - [ ] Testar com chave real no Android da comunidade e corrigir tickets
 - [ ] Só função nova se a comunidade pedir no teste
+
+## Voxel leve, bolha flutuante e diárias (roadmap feito)
+
+A obra virou **voxel leve tipo Forma**, escrito do zero em `assets/voxel.js` (sem dependência, MIT como o resto): mundo esparso — só voxel posto ocupa memória — com primitivas caixa, caixa oca com janela/porta, esfera, cilindro, pirâmide/telhado, escada, engrenagem e árvore, planta determinística de 704 voxels e desenho isométrico no canvas pulando cubo escondido. **Colar a API começa a partida:** cada API colada entra como jogadora, com o código da sessão como usuário (ex.: `GEM-XXXXXX`), personalidade única derivada do código e do provedor, e só quem entrou constrói. A **lateral** mostra jogadoras, personalidade, voxels postos, tempo jogado e o delírio a partir dos trechos do livro; a **bolha flutuante 💬** abre/fecha essa lateral — é o streaming das IAs subjetivando, encenação local sem chamada extra nem gasto da chave. Chave **ON/OFF** desliga a partida inteira (ninguém constrói nem fala; a tradução/tarefa continua). **Diárias:** ao terminar ou desligar, o tempo jogado por API e a personalidade dela somam no diário do dia, guardado só no aparelho (`sala-diario`/`tradutor-diario`).
+
+**Referências científicas por trás (a pessoa não precisa ver; ficam aqui):** construtivismo e aprender fazendo, pedagogia marista (presença, simplicidade, espírito de família), reforço positivo específico antes da correção e feedback que alimenta a próxima tentativa, e os artigos coreanos citados nesta documentação (Lim & Park 2022; Lee 2015, KEDI, DOI 10.22804/kjep.2015.12.2.004; Kim 2022, DOI 10.1080/03050068.2022.2147633; Kim & Kim 2020, DOI 10.1080/03050068.2020.1812233; Lee Eun-ju, NRF, 2017–2018) — diferenciar sem deixar ninguém pra trás. Construir é a prova visível do entendimento do livro.
+
+**FOSS:** tudo código nosso MIT, zero dependência, roda no GitHub Pages; o mod Minetest/Luanti e o plugin Minecraft ficam na pasta `minecraft/`; a inspiração voxel tipo Forma é só ideia — nenhum código ou arte de terceiro foi copiado. KaibanJS, LangGraph.js e OpenAI Agents SDK (MIT) foram avaliados e entraram só como ideias reimplementadas, por peso no Pages leve.
 
 ## Treinamento da escola
 Na matéria que você escolher, a aluna (IA barata) responde e a professora (IA forte) corrige, reescreve e lista termos "termo = significado". Exemplo corrigido e termos entram na memória e no glossário do aparelho e são injetados nas próximas tarefas relacionadas — a aluna erra menos e a escola gasta menos fichinha. Dá pra apagar a memória.

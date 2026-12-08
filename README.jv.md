@@ -47,5 +47,8 @@ Proyek Rubik's Cube Human Rights. Kode terbuka.
 - [x] Pertandingan latar otomatis kanthi buku wajib, kode unik saben AI ing sesi, tayangan ulang lan MP4
 - [x] Minecraft/Minetest: kamar, kamera, karya bebarengan saka buku, replay nganggo menu Twitch lan obrolan
 - [x] 37 basa, Guarani nomer loro; musik band; PWA offline
+- [x] Voxel entheng kaya Forma ON/OFF: nempel API miwiti tetandhingan, saben API pamain kanthi kode-panganggo lan kapribaden unik, panel sisih nglindur saka buku
+- [x] Dina tetandhingan: wektu main saben API lan kapribadene, dijumlah saben dina lan disimpen mung ing piranti
+- [x] Gelembung ngambang 💬 streaming AI sing nyubjektivasi; referensi ilmiah lan FOSS diterangake ing roadmap
 - [ ] Nyoba nganggo kunci asli ing Android komunitas lan ndandani tiket
 - [ ] Fitur anyar mung yen komunitas njaluk ing uji coba

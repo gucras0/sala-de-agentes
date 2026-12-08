@@ -47,5 +47,8 @@ Iphrojekthi ye-Rubik's Cube Human Rights. Ikhodi evulekile.
 - [x] Umdlalo wangemuva ozenzakalelayo nencwadi ephoqelekile, ikhodi eyingqayizivele nge-AI ngayinye eseshini, ukuphindwa kanye ne-MP4
 - [x] Minecraft/Minetest: amagumbi, ikhamera, umsebenzi ohlangene wencwadi, ukudlala kabusha ngemenyu ye-Twitch nengxoxo
 - [x] Izilimi ezingu-37, isiGuarani sesibili; umculo weqembu; i-PWA engaxhunyiwe ku-inthanethi
+- [x] I-voxel elula efana ne-Forma ON/OFF: ukunamathisela i-API kuqala umdlalo, i-API ngayinye ingumdlali enekhodi-yomsebenzisi nobuntu obuhlukile, iphaneli eseceleni iyaphupha ngencwadi
+- [x] Izinsuku zomdlalo: isikhathi esidlaliwe nge-API nobuntu bayo, kuhlanganiswa ngosuku futhi kugcinwa kudivayisi kuphela
+- [x] Ibhamuza elintantayo 💬 elisakaza ama-AI e-subjectivating; izinkomba zesayensi ne-FOSS kuchazwe ku-roadmap
 - [ ] Hlola ngokhiye wangempela ku-Android yomphakathi futhi ulungise amathikithi
 - [ ] Isici esisha kuphela uma umphakathi usicela ekuhlolweni

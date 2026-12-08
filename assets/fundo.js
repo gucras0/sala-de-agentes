@@ -1,6 +1,7 @@
 // Partida automática de pano de fundo: sem botão extra. Livro é
 // obrigatório — cada camada cita um trecho do livro da pessoa.
 // Encenação local, sem chamada de IA extra e sem gastar chave.
+import {createVoxelWorld,voxelBlueprint,applyVoxelOps,playersFromCodes,deliriumLine,drawVoxels,serializeVoxelWorld,apiPlayerCode,personalityFor,trackPlayTime,dailyDiaryEntry,mergeDailyDiary,formatPlayTime} from './voxel.js?v=voxel1';
 export const BG_AGENTS=[['Gemini','#4285f4'],['ChatGPT','#10a37f'],['NVIDIA','#76b900'],['Claude','#d97757'],['Grok','#8e9aaf'],['DeepSeek','#4d6bfe'],['Qwen','#6c3ce9'],['Kimi','#00b4a2'],['GLM','#3859ff'],['Breeze','#e8590c'],['TAIDE','#c2255c']];
 // Cada IA tem um código único nesta sessão e diz o código sempre
 // que fala: prefixo do nome + sufixo da semente da sessão. Outra
@@ -27,50 +28,118 @@ export function startBackgroundMatch(book,seed){
  if(!book?.nome||!String(book.texto||'').trim())return null;
  const excerpts=bookExcerpts(book.texto);
  if(!excerpts.length)return null;
- return {book:{title:book.nome,excerpts},codes:sessionCodes(seed),blocks:[],chat:[],events:[],tick:0,layer:0,agent:0,done:false,auto:true};
+ const codes=sessionCodes(seed);
+ return {seed:seed||'sessao',book:{title:book.nome,excerpts},codes,players:playersFromCodes(BG_AGENTS,codes),
+  world:createVoxelWorld(),blueprint:voxelBlueprint(),enabled:true,
+  blocks:[],chat:[],events:[],tick:0,layer:0,agent:0,done:false,auto:true,startedAt:Date.now(),lastAt:Date.now()};
 }
-export function bgEvent(m,{phase='traduzir',progress=0}={}){
- if(!m?.book)return null; // livro obrigatório, sempre
+// Partida começa ao colar a API: lobby voxel sem livro (obra só com
+// livro, obrigatoriamente) e cada API colada entra como jogadora.
+export const API_PLAYERS={gemini:'Gemini',chatgpt:'ChatGPT',nvidia:'NVIDIA',
+ claude:'Claude',xai:'Grok',deepseek:'DeepSeek',qwen:'Qwen',kimi:'Kimi',
+ glm:'GLM',breeze:'Breeze',taide:'TAIDE',mistral:'Mistral',groq:'Groq',
+ openrouter:'OpenRouter',watson:'Watson',muse:'Muse',custom:'Custom'};
+export function createApiMatch(seed){
+ const codes=sessionCodes(seed);
+ const players=playersFromCodes(BG_AGENTS,codes);
+ for(const pl of players){pl.joined=false;pl.online=false;}
+ return {seed:seed||'sessao',book:null,codes,players,world:createVoxelWorld(),
+  blueprint:voxelBlueprint(),enabled:true,apiMode:true,
+  blocks:[],chat:[],events:[],tick:0,layer:0,agent:0,done:false,auto:true,startedAt:Date.now(),lastAt:Date.now()};
+}
+export function joinApiPlayer(m,provider,now=Date.now()){
+ if(!m||m.enabled===false)return null;
+ const name=API_PLAYERS[provider]||provider;
+ let player=m.players.find(pl=>pl.name===name);const wasJoined=!!(player?.joined&&player?.online);
+ if(!player){
+  const code=apiPlayerCode(name,m.seed);
+  player={username:code,code,name,color:'#f4c542',online:true,joined:true,placed:0,
+   position:{x:2+m.players.length*2,y:1,z:19},personality:personalityFor(name,code)};
+  m.players.push(player);m.codes.push(code);
+ }
+ const wasApi=!!m.apiMode;
+ if(!m.apiMode){ // primeira API colada: só quem colou joga
+  m.apiMode=true;
+  for(const pl of m.players)if(pl!==player){pl.joined=false;pl.online=false;}
+ }
+ if(wasJoined&&wasApi)return player;
+ player.joined=true;player.online=true;player.joinedAt=now;player.playSeconds=player.playSeconds||0;m.lastAt=now;
+ const excerpt=m.book?.excerpts?.[0]||'';
+ m.chat=[{agent:player.name,code:player.code,username:player.username,color:player.color,
+  personality:player.personality.signature,
+  text:`[${player.username}] Entrei no mundo! ${deliriumLine(player,excerpt,m.tick).replace(/^\[[^\]]+\] /,'')}`},
+  ...m.chat].slice(0,6);
+ m.events.push({t:Date.now(),phase:'entrou',progress:0,blocks:m.blocks.length,
+  agent:player.name,code:player.code,username:player.username,line:m.chat[0].text,excerpt});
+ return player;
+}
+export function attachBook(m,book){
+ if(!m||!book?.nome||!String(book.texto||'').trim())return null;
+ const excerpts=bookExcerpts(book.texto);if(!excerpts.length)return null;
+ m.book={title:book.nome,excerpts};return m;
+}
+// On/off da partida: desligada, nenhum bloco, fala ou download;
+// os jogadores saem do mundo. Ligada, voltam a jogar.
+export {dailyDiaryEntry,mergeDailyDiary,formatPlayTime};
+export function setBackgroundEnabled(m,on){
+ if(!m)return m;m.enabled=!!on;
+ for(const p of m.players||[])p.online=!!on&&p.joined!==false;
+ return m;
+}
+export function bgEvent(m,{phase='traduzir',progress=0,now=Date.now()}={}){
+ if(!m?.book||m.enabled===false)return m; // livro obrigatório; off = parada
+ trackPlayTime(m.players,now,m.lastAt);m.lastAt=now;
  m.tick++;
- const target=Math.max(m.blocks.length,Math.round(Math.min(100,progress)/100*96));
- while(m.blocks.length<target){const i=m.blocks.length;
-  m.blocks.push({x:i%8,y:Math.floor(i/8),agent:Math.floor(i/8)%BG_AGENTS.length,layer:Math.floor(i/8),
-   code:m.codes[Math.floor(i/8)%BG_AGENTS.length],excerpt:m.book.excerpts[Math.floor(i/8)%m.book.excerpts.length]});}
+ const total=m.blueprint.length;
+ const target=Math.max(m.blocks.length,Math.round(Math.min(100,progress)/100*total));
+ while(m.blocks.length<target){
+  const i=m.blocks.length,op=m.blueprint[i];
+  const layer=Math.floor(i/Math.ceil(total/11));
+  const joined=m.players.filter(pl=>pl.joined&&pl.online);
+  if(!joined.length)break;
+  const player=joined[layer%joined.length],agent=m.players.indexOf(player);
+  const excerpt=m.book.excerpts[layer%m.book.excerpts.length];
+  const block={...op,agent,layer,code:player.code,username:player.username,
+   personality:player.personality.signature,excerpt};
+  applyVoxelOps(m.world,[block],player);
+  m.blocks.push(block);
+ }
  m.layer=m.blocks.length?m.blocks[m.blocks.length-1].layer:0;
- m.agent=m.layer%BG_AGENTS.length;
- const [name,color]=BG_AGENTS[m.agent];
+ const joinedNow=m.players.filter(pl=>pl.joined&&pl.online);
+ if(!joinedNow.length)return m;
+ const player=joinedNow[m.layer%joinedNow.length];m.agent=m.players.indexOf(player);
  const excerpt=m.book.excerpts[m.layer%m.book.excerpts.length];
- const code=m.codes[m.agent];const line=`[${code}] Minha camada, do livro: “${excerpt}”`;
- m.chat=[{agent:name,code,color,text:line},...m.chat].slice(0,6);
- m.events.push({t:Date.now(),phase,progress:Math.round(progress),blocks:m.blocks.length,agent:name,code,line,excerpt});
+ const line=deliriumLine(player,excerpt,m.tick);
+ m.chat=[{agent:player.name,code:player.code,username:player.username,color:player.color,
+  personality:player.personality.signature,text:line},...m.chat].slice(0,6);
+ m.events.push({t:Date.now(),phase,progress:Math.round(progress),blocks:m.blocks.length,
+  agent:player.name,code:player.code,username:player.username,line,excerpt});
  if(phase==='pronto'||progress>=100)m.done=true;
  return m;
 }
-export function bgIdle(m){
- if(!m?.book||m.done)return m;m.tick++;m.agent=m.tick%BG_AGENTS.length;
- const [name,color]=BG_AGENTS[m.agent];
- m.chat=[{agent:name,code:m.codes[m.agent],color,text:`[${m.codes[m.agent]}] Construindo do livro, sem pressa e sem câimbra. Reforço positivo pra quem acertou.`},...m.chat].slice(0,6);
+export function bgIdle(m,now=Date.now()){
+ if(!m||m.done||m.enabled===false)return m;
+ const joined=m.players.filter(pl=>pl.joined&&pl.online);if(!joined.length)return m;
+ trackPlayTime(m.players,now,m.lastAt);m.lastAt=now;
+ m.tick++;const idlePlayer=joined[m.tick%joined.length];m.agent=m.players.indexOf(idlePlayer);
+ const player=idlePlayer;
+ m.chat=[{agent:player.name,code:player.code,username:player.username,color:player.color,
+  personality:player.personality.signature,text:deliriumLine(player,m.book?m.book.excerpts[m.tick%m.book.excerpts.length]:'',m.tick)},...m.chat].slice(0,6);
  return m;
 }
 export function bgSession(m){
- return {kind:'escola-partida-fundo',version:1,auto:true,title:m.book.title,
-  exportedAt:new Date().toISOString(),agents:BG_AGENTS.map((a,i)=>({name:a[0],code:m.codes[i]})),codes:m.codes,
+ return {kind:'escola-partida-fundo',version:2,auto:true,engine:'voxel-leve',enabled:m.enabled!==false,title:m.book?.title||'sem livro ainda',
+  exportedAt:new Date().toISOString(),agents:m.players.map(p=>({name:p.name,code:p.code,username:p.username,personality:p.personality,placed:p.placed})),
+  players:m.players,codes:m.codes,diary:dailyDiaryEntry(m),voxel:serializeVoxelWorld(m.world),
   events:m.events,blocks:m.blocks,done:m.done,
   youtube:`Título: As IAs construindo o mundo de “${m.book.title}” — partida automática da Escola de Agentes\n\nDescrição: Timelapse gravado no aparelho da pessoa. Cada camada cita um trecho do livro. Suba na sua conta em youtube.com/upload.\n\nEscola de Agentes: https://gucras0.github.io/sala-de-agentes/\nTags: escola de agentes, minetest, livro, IA, timelapse, Rubik's Cube Human Rights\n`};
 }
 export function drawBackground(ctx,m,{width=640,height=360,tick=0}={}){
- ctx.fillStyle='#17243d';ctx.fillRect(0,0,width,height);
- ctx.fillStyle='#22345c';ctx.fillRect(0,height*.78,width,height*.22);
- const bw=34,bh=20,ox=width/2-4*bw,oy=height*.78;
- for(const b of m.blocks){ctx.fillStyle=BG_AGENTS[b.agent][1];
-  ctx.fillRect(ox+b.x*bw+1,oy-(b.y+1)*bh+1,bw-2,bh-2);}
- BG_AGENTS.forEach(([name,color],i)=>{
-  const x=width*.08+i*(width*.84/(BG_AGENTS.length-1)),y=height*.86+(i===m.agent?-6:0);
-  ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,9,0,Math.PI*2);ctx.fill();
-  ctx.fillStyle='#fff';ctx.font='10px system-ui';ctx.textAlign='center';ctx.fillText(name.slice(0,7),x,y+24);
-  if(i===m.agent){ctx.fillStyle='#ff6b9d';ctx.font='14px system-ui';ctx.fillText('♥',x,y-16)}});
- ctx.fillStyle='#f4c542';ctx.font='bold 13px system-ui';ctx.textAlign='left';
- ctx.fillText(`${m.book.title.slice(0,40)} · ${m.blocks.length} blocos`,12,20);
+ ctx.fillStyle='#87b5d9';ctx.fillRect(0,0,width,height);
+ ctx.fillStyle='#5da24a';ctx.fillRect(0,height*.78,width,height*.22);
+ if(m.enabled!==false)drawVoxels(ctx,m.world,m.players,{width,height,tick,camera:'mosca'});
+ ctx.fillStyle='#17243d';ctx.font='bold 13px system-ui';ctx.textAlign='left';
+ ctx.fillText(`${(m.book?.title||'Minecraft / Minetest').slice(0,40)} · ${m.blocks.length} voxels`,12,20);
  return true;
 }
 export function pickVideoMime(isSupported){
@@ -93,7 +162,7 @@ export async function recordTimelapse(canvas,m,{seconds=8,draw=drawBackground,Re
  rec.ondataavailable=e=>e.data?.size&&chunks.push(e.data);
  const stopped=new Promise(r=>rec.onstop=r);
  const plan=timelapsePlan(m.events,{seconds});
- const replay={...m,blocks:[],tick:0};
+ const replay={...m,blocks:[],tick:0,world:createVoxelWorld(),players:m.players.map(p=>({...p,placed:0,online:true}))};
  rec.start(200);
  const t0=Date.now();
  for(const step of plan){

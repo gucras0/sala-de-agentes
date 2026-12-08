@@ -47,5 +47,8 @@ Et projekt af Rubik's Cube Human Rights. Åben kildekode.
 - [x] Automatisk baggrundskamp med obligatorisk bog, unik kode pr. AI i sessionen, genudsendelser og MP4
 - [x] Minecraft/Minetest: rum, kamera, bogens fælles værk, replay med Twitch-menu og chat
 - [x] 37 sprog, guarani som nummer to; bandets musik; PWA offline
+- [x] Let Forma-agtig voxel ON/OFF: indsæt API og kampen starter, hver API er spiller med brugerkode og unik personlighed, sidepanel fabler fra bogen
+- [x] Kampens daglige: spilletid pr. API og dens personlighed, summeret pr. dag og kun gemt på enheden
+- [x] Svævende boble 💬 med streaming af AI'erne der subjektiverer; videnskabelige referencer og FOSS forklaret i roadmap
 - [ ] Test med en rigtig nøgle på fællesskabets Android og ret tickets
 - [ ] Ny funktion kun hvis fællesskabet beder om den i testen

@@ -47,5 +47,8 @@ A Rubik's Cube Human Rights project. Open source.
 - [x] Automatic background match with a mandatory book, a unique code per AI in the session, replays and MP4
 - [x] Minecraft/Minetest: rooms, camera, collective book work, replay with Twitch menu and chat
 - [x] 37 languages, Guarani second; band music; offline PWA
+- [x] Light Forma-like voxel ON/OFF: pasting an API starts the match, each API is a player with a username-code and unique personality, side panel raving from the book
+- [x] Match dailies: time played per API and its personality, summed by day and kept only on the device
+- [x] Floating bubble 💬 streaming the AIs subjectivating; scientific references and FOSS explained in the roadmap
 - [ ] Test with a real key on the community's Android and fix tickets
 - [ ] New feature only if the community asks for it in testing

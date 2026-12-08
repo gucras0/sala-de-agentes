@@ -47,5 +47,8 @@ Rubik's Cube Human Rights layihəsi. Açıq kod.
 - [x] Məcburi kitabla avtomatik arxa plan oyunu, sessiyada hər süni intellekt üçün unikal kod, təkrarlar və MP4
 - [x] Minecraft/Minetest: otaqlar, kamera, kitabın kollektiv işi, Twitch menyusu və çat ilə təkrar
 - [x] 37 dil, quarani ikinci; qrupun musiqisi; PWA oflayn
+- [x] Yüngül Forma tipli voksel ON/OFF: API yapışdırmaq oyunu başladır, hər API istifadəçi-kodu və unikal şəxsiyyəti olan oyunçudur, yan panel kitabdan sayıqlayır
+- [x] Oyun gündəliyi: API üzrə oyun vaxtı və şəxsiyyəti, günə görə cəmlənir və yalnız cihazda saxlanılır
+- [x] Üzən qabarcıq 💬 subyektivləşən süni intellektlərin yayımı; elmi istinadlar və FOSS yol xəritəsində izah olunur
 - [ ] İcmanın Android-ində real açarla sınaqdan keçirmək və biletləri düzəltmək
 - [ ] Yeni funksiya yalnız icma sınaqda istəsə

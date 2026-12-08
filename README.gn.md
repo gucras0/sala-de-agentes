@@ -47,5 +47,8 @@ Rubik's Cube Human Rights rembiapo. Código ojepe'áva.
 - [x] Ñembosarái tapykue ijehegui aranduka tekotevẽva ndive, código peteĩ añóva peteĩteĩ IA-pe sesión-pe, ñembosarái jey ha MP4
 - [x] Minecraft/Minetest: koty, kámara, aranduka rembiapo ñondive, ñembosarái jey Twitch menú ha ñomongeta ndive
 - [x] 37 ñe'ẽ, guarani mokõiha; aty purahéi; PWA offline
+- [x] Voxel michĩ Forma-icha ON/OFF: API ñemoĩme oñepyrũ ñembosarái, API peteĩ-teĩ ha'e ñembosaráiha kódi-usuário ha tekove peteĩva, ykére oñe'ẽ kuatiágui
+- [x] Ñembosarái ára rehegua: API ñembosarái ára ha itekove, oñembojoapy ára reheve ha oñongatu aparakápe añónte
+- [x] Bolha ovevéva 💬 streaming IA-kuéra oñe'ẽhápe; ciencia rehegua ha FOSS oñemyesakã roadmap-pe
 - [ ] Eha'ã llave añetéva ndive aty Android-pe ha emohenda ticket-kuéra
 - [ ] Mba'e pyahu aty ojerure ramo añónte ñeha'ãme

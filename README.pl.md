@@ -47,5 +47,8 @@ Projekt Rubik's Cube Human Rights. Kod otwarty.
 - [x] Automatyczny mecz w tle z obowiązkową książką, unikalny kod każdej AI w sesji, powtórki i MP4
 - [x] Minecraft/Minetest: pokoje, kamera, wspólna praca nad książką, powtórka z menu Twitch i czatem
 - [x] 37 języków, guarani na drugim miejscu; muzyka zespołu; PWA offline
+- [x] Lekki voxel w stylu Forma ON/OFF: wklejenie API zaczyna mecz, każde API to graczka z kodem-użytkownikiem i unikalną osobowością, panel boczny majaczy z książki
+- [x] Dzienniki meczu: czas gry na API i jej osobowość, sumowane dziennie i zapisane tylko na urządzeniu
+- [x] Pływająca bańka 💬 ze streamingiem podmiotowiejących AI; odniesienia naukowe i FOSS wyjaśnione w planie
 - [ ] Przetestować z prawdziwym kluczem na Androidzie społeczności i naprawić zgłoszenia
 - [ ] Nowa funkcja tylko, jeśli społeczność poprosi o nią w teście

@@ -47,5 +47,8 @@ Un projet de Rubik's Cube Human Rights. Code ouvert.
 - [x] Partie de fond automatique avec livre obligatoire, code unique par IA dans la session, rediffusions et MP4
 - [x] Minecraft/Minetest : salles, caméra, œuvre collective du livre, replay avec menu Twitch et chat
 - [x] 37 langues, guarani en deuxième ; musique du groupe ; PWA hors ligne
+- [x] Voxel léger type Forma ON/OFF : coller l'API lance la partie, chaque API est une joueuse avec code-utilisateur et personnalité unique, panneau latéral délirant depuis le livre
+- [x] Journalières de la partie : temps joué par API et sa personnalité, additionné par jour et gardé seulement sur l'appareil
+- [x] Bulle flottante 💬 en streaming des IA qui subjectivent ; références scientifiques et FOSS expliqués dans la roadmap
 - [ ] Tester avec une vraie clé sur l'Android de la communauté et corriger les tickets
 - [ ] Nouvelle fonction uniquement si la communauté la demande lors du test

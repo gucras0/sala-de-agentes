@@ -47,5 +47,8 @@ Một dự án của Rubik's Cube Human Rights. Mã nguồn mở.
 - [x] Trận nền tự động với sách bắt buộc, mã duy nhất cho mỗi AI trong phiên, phát lại và MP4
 - [x] Minecraft/Minetest: phòng, máy quay, tác phẩm tập thể từ sách, phát lại với menu Twitch và trò chuyện
 - [x] 37 ngôn ngữ, tiếng Guarani thứ hai; nhạc của ban nhạc; PWA ngoại tuyến
+- [x] Voxel nhẹ kiểu Forma ON/OFF: dán API là bắt đầu trận, mỗi API là người chơi có mã-người dùng và cá tính riêng, bảng bên mê sảng từ sách
+- [x] Nhật ký trận: thời gian chơi theo API và cá tính của nó, cộng theo ngày và chỉ lưu trên thiết bị
+- [x] Bong bóng nổi 💬 phát trực tiếp các AI đang chủ thể hóa; tài liệu khoa học và FOSS giải thích trong lộ trình
 - [ ] Thử bằng khóa thật trên Android của cộng đồng và sửa các phiếu
 - [ ] Tính năng mới chỉ khi cộng đồng yêu cầu trong lúc thử nghiệm

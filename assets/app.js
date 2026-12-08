@@ -1,6 +1,6 @@
-import {PROVIDERS,runSchool,classify,buildPrompt,trainSchool,memoryPrompt,examSchool,reportCard,notebookMarkdown,graduated,EXAMPLE_SCHOOL} from './escola.js?v=codigo1';
-import {createMusic,SPOTIFY_PLAYLIST_URL} from './musica.js?v=codigo1';
-import {startBackgroundMatch,bgEvent,bgIdle,bgSession,drawBackground,recordTimelapse,saveSessionToLibrary,sessionLibrarySummary} from './fundo.js?v=codigo1';
+import {PROVIDERS,runSchool,classify,buildPrompt,trainSchool,memoryPrompt,examSchool,reportCard,notebookMarkdown,graduated,EXAMPLE_SCHOOL} from './escola.js?v=voxel1';
+import {createMusic,SPOTIFY_PLAYLIST_URL} from './musica.js?v=voxel1';
+import {startBackgroundMatch,bgEvent,bgIdle,bgSession,drawBackground,recordTimelapse,saveSessionToLibrary,sessionLibrarySummary,setBackgroundEnabled,createApiMatch,joinApiPlayer,attachBook,mergeDailyDiary,formatPlayTime} from './fundo.js?v=voxel1';
 // português, guarani em segundo, inglês em terceiro
 export const LANGS=[['pt','Português'],['gn',"Avañe'ẽ (guarani)"],['en','English'],['es','Español'],['fr','Français'],['ar','العربية'],['da','Dansk'],['de','Deutsch'],['zh','中文'],['ja','日本語'],['ru','Русский'],['sl','Slovenščina'],['uk','Українська'],['az','Azərbaycan'],['it','Italiano'],['rm','Rumantsch'],['fa','فارسی'],['af','Afrikaans'],['zu','isiZulu'],['xh','isiXhosa'],['id','Bahasa Indonesia'],['eo','Esperanto'],['sv','Svenska'],['ga','Gaeilge'],['jv','Basa Jawa'],['zh-TW','繁體中文'],['hi','हिन्दी'],['ko','한국어'],['tr','Türkçe'],['vi','Tiếng Việt'],['th','ไทย'],['pl','Polski'],['nl','Nederlands'],['he','עברית'],['tup','Tupi (tupinambá)'],['sux','Eme-ĝir15 (sumério)'],['ms','Bahasa Melayu']];
 const RTL=new Set(['ar','fa','he']);
@@ -17,7 +17,7 @@ function applyDict(){
 }
 async function setLang(code){
   lang=LANGS.some(l=>l[0]===code)?code:'pt';
-  try{dict=await(await fetch(`assets/i18n/${lang}.json?v=codigo1`)).json();}catch{dict={};}
+  try{dict=await(await fetch(`assets/i18n/${lang}.json?v=voxel1`)).json();}catch{dict={};}
   localStorage.setItem('sala-lang',lang);$('#lang').value=lang;applyDict();
 }
 // chaves: só memória da aba, nunca localStorage
@@ -35,7 +35,7 @@ function renderRooms(){
     const st=document.createElement('p');st.className='status';st.setAttribute('aria-live','polite');
     st.textContent=t('waiting');card.append(st);
     const k=document.createElement('input');k.type='password';k.autocomplete='off';k.placeholder=t('keys')+' — '+p.name;k.setAttribute('aria-label',t('keys')+' '+p.name);
-    k.value=keys[id]||'';k.oninput=()=>keys[id]=k.value.trim();card.append(k);
+    k.value=keys[id]||'';k.oninput=()=>{keys[id]=k.value.trim();if(keys[id].length>=8)apiJoin(id);};k.onpaste=()=>setTimeout(()=>{keys[id]=k.value.trim();if(keys[id])apiJoin(id);},0);card.append(k);
     const m=document.createElement('input');m.placeholder=t('model');m.setAttribute('aria-label',t('model')+' '+p.name);
     m.value=models[id]||'';m.oninput=()=>models[id]=m.value.trim();card.append(m);
     if(id==='custom'){const e=document.createElement('input');e.placeholder='https://…/v1/chat/completions';e.oninput=()=>endpoints[id]=e.value.trim();card.append(e);}
@@ -137,23 +137,66 @@ async function send(){
 // do aparelho) liga sozinha, sem botão extra. Sem livro, não começa.
 // Termina salvando a sessão e baixando replay JSON + vídeo sozinha.
 let bgMatch=null,bgCanvas=null,bgTimer=null,bgSaved=false;
-function bgDraw(){if(bgCanvas&&bgMatch)drawBackground(bgCanvas.getContext('2d'),bgMatch,{width:bgCanvas.width,height:bgCanvas.height,tick:bgMatch.tick});}
-function bgStart(book){
- const m=startBackgroundMatch(book);if(!m)return false;
- bgMatch=m;bgSaved=false;
+let voxelOn=true;try{voxelOn=localStorage.getItem('sala-voxel-on')!=='0';}catch{}
+// Lateral do delírio: cada código API é um usuário jogando, com
+// personalidade única, falando a partir do livro. Só texto, sem HTML.
+let voxelSideOpen=true;
+function renderVoxelSide(){
+ const side=$('#voxelSide');if(!side)return;
+ side.hidden=!voxelOn||!bgMatch||!voxelSideOpen;
+ const bubble=$('#voxelBubble');if(bubble){bubble.hidden=!voxelOn||!bgMatch;
+  bubble.setAttribute('aria-expanded',String(voxelSideOpen&&!side.hidden));
+  const bc=$('#voxelBubbleCount');if(bc)bc.textContent=bgMatch?.chat?.length?String(bgMatch.chat.length):'';}
+ if(side.hidden)return;
+ const players=$('#voxelPlayers'),chat=$('#voxelChat');
+ players.replaceChildren(...bgMatch.players.filter(pl=>pl.joined).map(pl=>{
+  const li=document.createElement('li');
+  const who=document.createElement('span');who.className='who';who.style.color=pl.color;
+  who.textContent=`${pl.username} · ${pl.name}`;
+  li.append(who,document.createTextNode(` — ${pl.personality.signature} · ${pl.placed} voxels · ⏱ ${formatPlayTime(pl.playSeconds||0)}`));
+  return li;}));
+ chat.replaceChildren(...bgMatch.chat.map(line=>{
+  const li=document.createElement('li');
+  const who=document.createElement('span');who.className='who';who.style.color=line.color;
+  who.textContent=line.username+': ';
+  li.append(who,document.createTextNode(line.text));return li;}));
+}
+function bgDraw(){if(bgCanvas&&bgMatch)drawBackground(bgCanvas.getContext('2d'),bgMatch,{width:bgCanvas.width,height:bgCanvas.height,tick:bgMatch.tick});renderVoxelSide();}
+function bgCanvasEnsure(){
  if(!bgCanvas){bgCanvas=document.createElement('canvas');bgCanvas.id='bg-match';
   bgCanvas.width=640;bgCanvas.height=360;bgCanvas.setAttribute('aria-hidden','true');
   document.body.prepend(bgCanvas);}
- bgEvent(bgMatch,{phase:'planejar',progress:5});bgDraw();
+ bgCanvas.hidden=!voxelOn;
+}
+function bgTimerStart(){
  clearInterval(bgTimer);
- bgTimer=setInterval(()=>{if(document.hidden||!bgMatch||bgMatch.done)return;bgIdle(bgMatch);bgDraw();},9000);
+ bgTimer=setInterval(()=>{if(document.hidden||!bgMatch||bgMatch.done||!voxelOn)return;bgIdle(bgMatch);bgDraw();},9000);
+}
+// Colou a API, a partida começa: cada API é uma jogadora no mundo.
+function apiJoin(provider){
+ if(!voxelOn)return;
+ if(!bgMatch){bgMatch=createApiMatch();bgSaved=false;
+  if(livros.length)attachBook(bgMatch,livros[0]);}
+ bgCanvasEnsure();
+ joinApiPlayer(bgMatch,provider);bgDraw();bgTimerStart();
+}
+function bgStart(book){
+ if(!voxelOn)return false;
+ if(bgMatch){if(!attachBook(bgMatch,book))return false;bgCanvasEnsure();
+  bgEvent(bgMatch,{phase:'planejar',progress:5});bgDraw();bgTimerStart();return true;}
+ const m=startBackgroundMatch(book);if(!m)return false;
+ bgMatch=m;bgSaved=false;
+ bgCanvasEnsure();
+ bgEvent(bgMatch,{phase:'planejar',progress:5});bgDraw();bgTimerStart();
  return true;
 }
-function bgProgress(phase,progress){if(!bgMatch)return;bgEvent(bgMatch,{phase,progress});bgDraw();
+function bgProgress(phase,progress){if(!bgMatch||!voxelOn)return;bgEvent(bgMatch,{phase,progress});bgDraw();
  if(bgMatch.done)bgFinish();}
 async function bgFinish(){
- if(bgSaved||!bgMatch?.done)return;bgSaved=true;clearInterval(bgTimer);
+ if(bgSaved||!bgMatch?.done||!voxelOn)return;bgSaved=true;clearInterval(bgTimer);
  const session=bgSession(bgMatch);
+ try{const diario=mergeDailyDiary(JSON.parse(localStorage.getItem('sala-diario')||'[]'),session.diary);
+  localStorage.setItem('sala-diario',JSON.stringify(diario));}catch{}
  try{localStorage.setItem('sala-partida-sessao',JSON.stringify(session));
   const lib=saveSessionToLibrary(JSON.parse(localStorage.getItem('sala-partida-biblioteca')||'[]'),session);
   localStorage.setItem('sala-partida-biblioteca',JSON.stringify(lib));renderSessionLibrary();}catch{}
@@ -189,6 +232,19 @@ function init(){
   $('#seeMinecraft').onclick=e=>{let tem=livros.length>0;
   try{tem=tem||JSON.parse(localStorage.getItem('sala-livros')||'[]').length>0;}catch{}
   if(!tem){e.preventDefault();showStep(1);$('#booksStatus').textContent=t('bookRequired');$('#books').focus();}};
+  $('#voxelBubble')?.addEventListener('click',()=>{voxelSideOpen=!voxelSideOpen;renderVoxelSide();});
+const voxelToggle=$('#voxelOn');voxelToggle.checked=voxelOn;
+  voxelToggle.onchange=()=>{voxelOn=voxelToggle.checked;
+   try{localStorage.setItem('sala-voxel-on',voxelOn?'1':'0');}catch{}
+   if(bgMatch)setBackgroundEnabled(bgMatch,voxelOn);
+   if(!voxelOn){clearInterval(bgTimer);if(bgCanvas)bgCanvas.hidden=true;
+    if(bgMatch)try{const diario=mergeDailyDiary(JSON.parse(localStorage.getItem('sala-diario')||'[]'),bgSession(bgMatch).diary);
+     localStorage.setItem('sala-diario',JSON.stringify(diario));}catch{}
+    renderVoxelSide();}
+   else{if(bgCanvas)bgCanvas.hidden=false;
+    if(bgMatch){bgDraw();clearInterval(bgTimer);
+     bgTimer=setInterval(()=>{if(document.hidden||!bgMatch||bgMatch.done||!voxelOn)return;bgIdle(bgMatch);bgDraw();},9000);}
+    else if(livros.length)bgStart(livros[0]);}};
   $('#books').onchange=e=>addBooks([...e.target.files]);
  try{livros=JSON.parse(localStorage.getItem('sala-livros')||'[]');
   if(livros.length){$('#nextOptions').hidden=false;bgStart(livros[0]);}}catch{}
@@ -230,6 +286,6 @@ $('#loadExample').onclick=()=>{renderSubjects();$('#topic').value=EXAMPLE_SCHOOL
   $('#clearStats').onclick=()=>{localStorage.removeItem('sala-stats');renderStats();};
   $('#spotify').href=SPOTIFY_PLAYLIST_URL;
   try{createMusic({bgMount:$('#music')});}catch{}
-  if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js?v=codigo1',{updateViaCache:'none'}).catch(()=>{});
+  if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js?v=voxel1',{updateViaCache:'none'}).catch(()=>{});
 }
 init();

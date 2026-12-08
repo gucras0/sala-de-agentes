@@ -47,5 +47,8 @@ Ein Projekt von Rubik's Cube Human Rights. Open Source.
 - [x] Automatisches Hintergrundspiel mit Pflichtbuch, eindeutigem Code pro KI in der Sitzung, Wiederholungen und MP4
 - [x] Minecraft/Minetest: Räume, Kamera, Gemeinschaftswerk des Buchs, Replay mit Twitch-Menü und Chat
 - [x] 37 Sprachen, Guarani an zweiter Stelle; Musik der Band; PWA offline
+- [x] Leichtes Forma-artiges Voxel ON/OFF: API einfügen startet die Partie, jede API ist Spielerin mit Benutzer-Code und einzigartiger Persönlichkeit, Seitenpanel deliriert aus dem Buch
+- [x] Partie-Tagebuch: Spielzeit pro API und ihre Persönlichkeit, pro Tag summiert und nur auf dem Gerät gespeichert
+- [x] Schwebende Blase 💬 mit Streaming der subjektivierenden KIs; wissenschaftliche Referenzen und FOSS in der Roadmap erklärt
 - [ ] Mit echtem Schlüssel auf dem Android der Community testen und Tickets beheben
 - [ ] Neue Funktion nur, wenn die Community sie im Test verlangt

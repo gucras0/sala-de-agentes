@@ -47,5 +47,8 @@ Projekt Rubik's Cube Human Rights. Odprta koda.
 - [x] Samodejna tekma v ozadju z obvezno knjigo, edinstvena koda za vsako UI v seji, ponovitve in MP4
 - [x] Minecraft/Minetest: sobe, kamera, skupno delo knjige, ponovitev z menijem Twitch in klepetom
 - [x] 37 jezikov, gvaranščina na drugem mestu; glasba benda; PWA brez povezave
+- [x] Lahek voxel v slogu Forma ON/OFF: lepljenje API začne tekmo, vsak API je igralka z uporabniško kodo in edinstveno osebnostjo, stranska plošča blodi iz knjige
+- [x] Dnevni zapisi tekme: čas igranja na API in njena osebnost, sešteto po dnevih in shranjeno le na napravi
+- [x] Lebdeči mehurček 💬 s pretakanjem subjektivirajočih UI; znanstvene reference in FOSS razloženi v načrtu
 - [ ] Preizkusiti s pravim ključem na Androidu skupnosti in popraviti zahtevke
 - [ ] Nova funkcija samo, če jo skupnost zahteva na preizkusu
