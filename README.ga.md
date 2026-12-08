@@ -51,5 +51,6 @@ Tionscadal de chuid Rubik's Cube Human Rights. Foinse oscailte.
 - [x] Dialanna cluiche: am imeartha in aghaidh API agus a pearsantacht, suimithe in aghaidh an lae agus stóráilte ar an ngléas amháin
 - [x] Mboilgeog ar snámh 💬 ag sruthú na n-AI ag suibiachtú; tagairtí eolaíocha agus FOSS mínithe sa treochlár
 - [x] API mar shruthaithe Minecraft, cnaipe múch sruth, sampla Adamastor (Camões, fearann poiblí)
+- [x] Cruthaíonn hash API an domhan (soláthraí+cód, go deo an eochair) · uaslódáil paraiméadair múinteora (JSON/eochair=luach)
 - [ ] Tástáil le heochair fhíor ar Android an phobail agus ticéid a cheartú
 - [ ] Feidhm nua amháin má iarrann an pobal í sa tástáil

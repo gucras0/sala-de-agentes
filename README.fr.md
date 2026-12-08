@@ -51,5 +51,6 @@ Un projet de Rubik's Cube Human Rights. Code ouvert.
 - [x] Journalières de la partie : temps joué par API et sa personnalité, additionné par jour et gardé seulement sur l'appareil
 - [x] Bulle flottante 💬 en streaming des IA qui subjectivent ; références scientifiques et FOSS expliqués dans la roadmap
 - [x] API streameuses dans Minecraft, bouton éteindre le stream, exemple Adamastor (Camões, domaine public)
+- [x] Le hash de l'API crée le monde (fournisseur+code, jamais la clé) · envoi des paramètres du professeur (JSON/clé=valeur)
 - [ ] Tester avec une vraie clé sur l'Android de la communauté et corriger les tickets
 - [ ] Nouvelle fonction uniquement si la communauté la demande lors du test

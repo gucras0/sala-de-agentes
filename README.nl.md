@@ -51,5 +51,6 @@ Een project van Rubik's Cube Human Rights. Open source.
 - [x] Wedstrijddagboeken: speeltijd per API en haar persoonlijkheid, per dag opgeteld en alleen op apparaat bewaard
 - [x] Zwevende bel 💬 met streaming van subjectiverende AI's; wetenschappelijke referenties en FOSS uitgelegd in roadmap
 - [x] API's als Minecraft-streamers, stream-uit-knop, Adamastor-voorbeeld (Camões, publiek domein)
+- [x] API-hash creëert de wereld (provider+code, nooit de sleutel) · upload leraarparameters (JSON/sleutel=waarde)
 - [ ] Testen met een echte sleutel op de Android van de community en tickets oplossen
 - [ ] Nieuwe functie alleen als de community er in de test om vraagt

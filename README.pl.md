@@ -51,5 +51,6 @@ Projekt Rubik's Cube Human Rights. Kod otwarty.
 - [x] Dzienniki meczu: czas gry na API i jej osobowość, sumowane dziennie i zapisane tylko na urządzeniu
 - [x] Pływająca bańka 💬 ze streamingiem podmiotowiejących AI; odniesienia naukowe i FOSS wyjaśnione w planie
 - [x] API jako streamerki Minecraft, przycisk wyłącz stream, przykład Adamastor (Camões, domena publiczna)
+- [x] Hash API tworzy świat (dostawca+kod, nigdy klucz) · wgrywanie parametrów nauczyciela (JSON/klucz=wartość)
 - [ ] Przetestować z prawdziwym kluczem na Androidzie społeczności i naprawić zgłoszenia
 - [ ] Nowa funkcja tylko, jeśli społeczność poprosi o nią w teście

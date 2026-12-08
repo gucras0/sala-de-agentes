@@ -51,5 +51,6 @@ Iprojekthi ye-Rubik's Cube Human Rights. Ikhowudi evulekileyo.
 - [x] Iintsuku zomdlalo: ixesha elidlaliweyo nge-API nobuntu bayo, lidibene ngemini kwaye ligcinwe kwisixhobo kuphela
 - [x] Iqamza elidadayo 💬 elisasaza ii-AI ezizenza izifundo; iimbekiselo zenzululwazi ne-FOSS zichazwe kwi-roadmap
 - [x] Ii-API njengabasasazi be-Minecraft, iqhosha lokucima usasazo, umzekelo we-Adamastor (Camões, indawo yoluntu)
+- [x] I-hash ye-API idala ihlabathi (umboneleli+ikhowudi, zange isitshixo) · ukulayisha iiparamitha zotitshala (JSON/isitshixo=ixabiso)
 - [ ] Vavanya ngesitshixo sokwenyani kwi-Android yoluntu kwaye ulungise amatikiti
 - [ ] Inqaku elitsha kuphela ukuba uluntu liyalucela kuvavanyo

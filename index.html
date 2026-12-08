@@ -72,6 +72,7 @@
 </div></section>
 <section><h2 data-i18n="training">Treinamento da escola</h2><p data-i18n="multiApiHelp">Mais de uma API treinando o seu conteúdo: a aluna barata (ex.: Gemini Flash-Lite, DeepSeek, NVIDIA) tenta primeiro; a professora forte de outra API (ex.: Claude, ChatGPT, Watson) corrige, dá nota e lista termos. O que ela ensina vira memória e glossário no seu aparelho — na próxima, a barata já acerta sozinha e você não paga a forte de novo. Pode misturar: quem ensina não precisa ser da mesma empresa de quem aprende.</p>
 <label for="topic" data-i18n="topic">Matéria / assunto</label><input id="topic" data-i18n-ph="topicPh">
+<label>📤 Parâmetros do professor (JSON ou chave=valor; chave de API é ignorada) <input id="teacherParamsFile" type="file" accept=".json,.txt,.md"></label><p id="teacherParamsStatus" aria-live="polite"></p>
 <button id="train" data-i18n="train">Treinar: uma IA ensina a outra</button><p id="trainStatus" aria-live="polite"></p>
 <h3 data-i18n="student">Aluna (IA barata)</h3><pre id="studentOut"></pre>
 <h3 data-i18n="teacher">Professora (IA forte)</h3><pre id="teacherOut"></pre>

@@ -51,5 +51,6 @@ Một dự án của Rubik's Cube Human Rights. Mã nguồn mở.
 - [x] Nhật ký trận: thời gian chơi theo API và cá tính của nó, cộng theo ngày và chỉ lưu trên thiết bị
 - [x] Bong bóng nổi 💬 phát trực tiếp các AI đang chủ thể hóa; tài liệu khoa học và FOSS giải thích trong lộ trình
 - [x] API là streamer Minecraft, nút tắt stream, ví dụ Adamastor (Camões, phạm vi công cộng)
+- [x] Hash API tạo thế giới (nhà cung cấp+mã, không bao giờ khóa) · tải tham số giáo viên (JSON/khóa=giá trị)
 - [ ] Thử bằng khóa thật trên Android của cộng đồng và sửa các phiếu
 - [ ] Tính năng mới chỉ khi cộng đồng yêu cầu trong lúc thử nghiệm

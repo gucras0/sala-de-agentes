@@ -51,5 +51,6 @@ Projekto de Rubik's Cube Human Rights. Malferma kodo.
 - [x] Matĉaj taglibroj: ludtempo po API kaj ĝia personeco, sumita po tago kaj konservita nur sur la aparato
 - [x] Flosanta veziko 💬 kun fluado de la subjektiviĝantaj AI; sciencaj referencoj kaj FOSS klarigitaj en la vojmapo
 - [x] API kiel Minecraft-fluigantoj, butono malŝalti fluon, ekzemplo Adamastor (Camões, publika havaĵo)
+- [x] API-haŝo kreas la mondon (provizanto+kodo, neniam la ŝlosilo) · alŝuto de instruistaj parametroj (JSON/ŝlosilo=valoro)
 - [ ] Testi kun reala ŝlosilo en la Android de la komunumo kaj korekti tikedojn
 - [ ] Nova funkcio nur se la komunumo petas ĝin en la testo

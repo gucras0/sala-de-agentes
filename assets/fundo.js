@@ -1,7 +1,7 @@
 // Partida automática de pano de fundo: sem botão extra. Livro é
 // obrigatório — cada camada cita um trecho do livro da pessoa.
 // Encenação local, sem chamada de IA extra e sem gastar chave.
-import {createVoxelWorld,voxelBlueprint,applyVoxelOps,playersFromCodes,deliriumLine,drawVoxels,serializeVoxelWorld,apiPlayerCode,personalityFor,trackPlayTime,dailyDiaryEntry,mergeDailyDiary,formatPlayTime,streamerChannels,ADAMASTOR_EXAMPLE} from './voxel.js?v=voxel1';
+import {createVoxelWorld,voxelBlueprint,applyVoxelOps,playersFromCodes,deliriumLine,drawVoxels,serializeVoxelWorld,apiPlayerCode,personalityFor,trackPlayTime,dailyDiaryEntry,mergeDailyDiary,formatPlayTime,streamerChannels,ADAMASTOR_EXAMPLE,worldFromApiHash,parseTeacherParams} from './voxel.js?v=voxel1';
 export const BG_AGENTS=[['Gemini','#4285f4'],['ChatGPT','#10a37f'],['NVIDIA','#76b900'],['Claude','#d97757'],['Grok','#8e9aaf'],['DeepSeek','#4d6bfe'],['Qwen','#6c3ce9'],['Kimi','#00b4a2'],['GLM','#3859ff'],['Breeze','#e8590c'],['TAIDE','#c2255c']];
 // Cada IA tem um código único nesta sessão e diz o código sempre
 // que fala: prefixo do nome + sufixo da semente da sessão. Outra
@@ -64,6 +64,8 @@ export function joinApiPlayer(m,provider,now=Date.now()){
  }
  if(wasJoined&&wasApi)return player;
  player.joined=true;player.online=true;player.joinedAt=now;player.playSeconds=player.playSeconds||0;m.lastAt=now;
+ if(!m.blocks.length){const w=worldFromApiHash(provider,player.code);
+  m.blueprint=w.blueprint;m.worldHash=w.hash;m.worldPalette=w.palette;}
  const excerpt=m.book?.excerpts?.[0]||'';
  m.chat=[{agent:player.name,code:player.code,username:player.username,color:player.color,
   personality:player.personality.signature,
@@ -80,7 +82,7 @@ export function attachBook(m,book){
 }
 // On/off da partida: desligada, nenhum bloco, fala ou download;
 // os jogadores saem do mundo. Ligada, voltam a jogar.
-export {dailyDiaryEntry,mergeDailyDiary,formatPlayTime,streamerChannels,ADAMASTOR_EXAMPLE};
+export {dailyDiaryEntry,mergeDailyDiary,formatPlayTime,streamerChannels,ADAMASTOR_EXAMPLE,worldFromApiHash,parseTeacherParams};
 export function setBackgroundEnabled(m,on){
  if(!m)return m;m.enabled=!!on;
  for(const p of m.players||[])p.online=!!on&&p.joined!==false;
@@ -130,7 +132,7 @@ export function bgIdle(m,now=Date.now()){
 export function bgSession(m){
  return {kind:'escola-partida-fundo',version:2,auto:true,engine:'voxel-leve',enabled:m.enabled!==false,title:m.book?.title||'sem livro ainda',
   exportedAt:new Date().toISOString(),agents:m.players.map(p=>({name:p.name,code:p.code,username:p.username,personality:p.personality,placed:p.placed})),
-  players:m.players,codes:m.codes,diary:dailyDiaryEntry(m),voxel:serializeVoxelWorld(m.world),
+  players:m.players,codes:m.codes,diary:dailyDiaryEntry(m),worldHash:m.worldHash||null,voxel:serializeVoxelWorld(m.world),
   events:m.events,blocks:m.blocks,done:m.done,
   youtube:`Título: As IAs construindo o mundo de “${m.book.title}” — partida automática da Escola de Agentes\n\nDescrição: Timelapse gravado no aparelho da pessoa. Cada camada cita um trecho do livro. Suba na sua conta em youtube.com/upload.\n\nEscola de Agentes: https://gucras0.github.io/sala-de-agentes/\nTags: escola de agentes, minetest, livro, IA, timelapse, Rubik's Cube Human Rights\n`};
 }

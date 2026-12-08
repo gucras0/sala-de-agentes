@@ -51,5 +51,6 @@ Projek Rubik's Cube Human Rights. Sumber terbuka.
 - [x] Harian perlawanan: masa bermain setiap API dan personalitinya, dijumlah mengikut hari dan disimpan hanya pada peranti
 - [x] Gelembung terapung 💬 penstriman AI yang mensubjektivasi; rujukan saintifik dan FOSS diterangkan dalam peta jalan
 - [x] API sebagai penstrim Minecraft, butang matikan strim, contoh Adamastor (Camões, domain awam)
+- [x] Hash API mencipta dunia (penyedia+kod, tidak sekali-kali kunci) · muat naik parameter guru (JSON/kunci=nilai)
 - [ ] Uji dengan kunci sebenar pada Android komuniti dan betulkan tiket
 - [ ] Ciri baharu hanya jika komuniti memintanya dalam ujian

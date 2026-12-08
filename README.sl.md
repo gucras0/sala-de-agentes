@@ -51,5 +51,6 @@ Projekt Rubik's Cube Human Rights. Odprta koda.
 - [x] Dnevni zapisi tekme: čas igranja na API in njena osebnost, sešteto po dnevih in shranjeno le na napravi
 - [x] Lebdeči mehurček 💬 s pretakanjem subjektivirajočih UI; znanstvene reference in FOSS razloženi v načrtu
 - [x] API kot Minecraft streamerke, gumb za izklop pretoka, primer Adamastor (Camões, javna domena)
+- [x] Hash API ustvari svet (ponudnik+koda, nikoli ključ) · nalaganje parametrov učitelja (JSON/ključ=vrednost)
 - [ ] Preizkusiti s pravim ključem na Androidu skupnosti in popraviti zahtevke
 - [ ] Nova funkcija samo, če jo skupnost zahteva na preizkusu

@@ -51,5 +51,6 @@ Rubik's Cube Human Rights projesi. Açık kaynak.
 - [x] Maç günlükleri: API başına oyun süresi ve kişiliği, güne göre toplanır ve yalnızca cihazda saklanır
 - [x] Yüzen baloncuk 💬 özneleşen yapay zekâların yayını; bilimsel referanslar ve FOSS yol haritasında açıklanır
 - [x] Minecraft yayıncıları olarak API'ler, yayını kapat düğmesi, Adamastor örneği (Camões, kamu malı)
+- [x] API karması dünyayı yaratır (sağlayıcı+kod, asla anahtar) · öğretmen parametreleri yükleme (JSON/anahtar=değer)
 - [ ] Topluluğun Android'inde gerçek anahtarla test edip biletleri düzeltmek
 - [ ] Yeni özellik yalnızca topluluk testte isterse

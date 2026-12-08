@@ -51,5 +51,6 @@ A Rubik's Cube Human Rights project. Open source.
 - [x] Match dailies: time played per API and its personality, summed by day and kept only on the device
 - [x] Floating bubble 💬 streaming the AIs subjectivating; scientific references and FOSS explained in the roadmap
 - [x] APIs as Minecraft streamers, stream-off button, Adamastor example (Camões, public domain)
+- [x] API hash creates the world (provider+code, never the key) · teacher parameters upload (JSON/key=value)
 - [ ] Test with a real key on the community's Android and fix tickets
 - [ ] New feature only if the community asks for it in testing

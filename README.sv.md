@@ -51,5 +51,6 @@ Ett projekt av Rubik's Cube Human Rights. Öppen källkod.
 - [x] Matchdagböcker: speltid per API och dess personlighet, summerad per dag och sparad bara på enheten
 - [x] Svävande bubbla 💬 med streaming av AI:er som subjektiverar; vetenskapliga referenser och FOSS förklarade i färdplanen
 - [x] API:er som Minecraft-streamers, stäng-av-stream-knapp, Adamastor-exempel (Camões, public domain)
+- [x] API-hash skapar världen (leverantör+kod, aldrig nyckeln) · uppladdning av lärarparametrar (JSON/nyckel=värde)
 - [ ] Testa med riktig nyckel på communityns Android och åtgärda ärenden
 - [ ] Ny funktion bara om communityn ber om den i testet

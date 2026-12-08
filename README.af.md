@@ -51,5 +51,6 @@ Privaatheid: sleutels net in die oortjie; die taak gaan direk van jou blaaier na
 - [x] Wedstryd-dagboeke: speeltyd per API en sy persoonlikheid, per dag opgetel en net op toestel gestoor
 - [x] Drywende borrel 💬 met stroming van AI's wat subjektiveer; wetenskaplike verwysings en FOSS in padkaart verduidelik
 - [x] API's as Minecraft-stromers, stroom-af-knoppie, Adamastor-voorbeeld (Camões, publieke domein)
+- [x] API-hash skep die wêreld (verskaffer+kode, nooit die sleutel) · oplaai van onderwyserparameters (JSON/sleutel=waarde)
 - [ ] Toets met ’n regte sleutel op die gemeenskap se Android en maak kaartjies reg
 - [ ] Nuwe funksies net as die gemeenskap dit tydens toetsing vra

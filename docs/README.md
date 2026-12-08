@@ -27,6 +27,7 @@ Gemini, Claude, ChatGPT/OpenAI, DeepSeek, Mistral, Groq, NVIDIA, OpenRouter, xAI
 - [x] Voxel leve tipo Forma ON/OFF: colar a API começa a partida, cada API jogadora com personalidade única, lateral delirando
 - [x] Diárias da partida: tempo jogado por API e personalidade, somado por dia no aparelho
 - [x] Bolha flutuante 💬 streaming das IAs subjetivando; referências científicas e FOSS explicados
+- [x] Mundo criado pelo hash da API (provedor+código, nunca a chave) e upload de parâmetros do professor
 - [x] Minecraft/Minetest: salas, câmera, obra coletiva do livro, replay com menu Twitch e chat
 - [x] 37 línguas, guarani em segundo; música da banda; PWA offline
 - [ ] Testar com chave real no Android da comunidade e corrigir tickets
@@ -111,3 +112,5 @@ A escola inteira continua com o motor próprio de ~16 KB, 11 provedores com a ch
 - **Service worker**: só intercepta GET da própria origem e só cacheia HTTP 200. Chamada pra API de IA nunca passa pelo cache.
 - **Fallback**: timeout de 60s por tentativa; 401/403/429 aposenta aquela sala na tarefa; guardrail aceita resposta curta quando a pergunta é curta; se todas forem curtas, a melhor curta é entregue. Endpoint customizado só https (ou localhost).
 - **Higiene do repo**: backup compactado fora do Git (`.gitignore`); snapshot em GitHub Releases. Os 37 READMEs ficam na raiz de propósito: tradução total é regra do projeto, com guarani em segundo.
+
+**Hash da API cria o mundo:** ao colar a primeira API, a planta voxel nasce do hash de provedor+código-usuário da sessão (a chave nunca é lida nem hasheada) — mesmo código, mesmo mundo e mesma paleta; outra API, outro mundo. O hash vai na sessão. **Parâmetros do professor por upload:** arquivo JSON ou `chave=valor` (provedor, modelo, temperatura, matéria, estilo, idioma, reforço) na tela da escola/conector; campo de chave de API no arquivo é ignorado e dito na tela.

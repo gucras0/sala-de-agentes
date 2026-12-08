@@ -51,5 +51,6 @@ Proyek Rubik's Cube Human Rights. Kode terbuka.
 - [x] Harian pertandingan: waktu bermain per API dan kepribadiannya, dijumlah per hari dan disimpan hanya di perangkat
 - [x] Gelembung melayang 💬 streaming AI yang mensubjektivasi; referensi ilmiah dan FOSS dijelaskan di roadmap
 - [x] API sebagai streamer Minecraft, tombol matikan stream, contoh Adamastor (Camões, domain publik)
+- [x] Hash API menciptakan dunia (penyedia+kode, tak pernah kunci) · unggah parameter guru (JSON/kunci=nilai)
 - [ ] Uji dengan kunci asli di Android komunitas dan perbaiki tiket
 - [ ] Fitur baru hanya jika komunitas memintanya saat pengujian

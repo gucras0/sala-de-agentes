@@ -51,5 +51,6 @@ Un progetto di Rubik's Cube Human Rights. Codice aperto.
 - [x] Diari della partita: tempo giocato per API e sua personalità, sommato per giorno e salvato solo sul dispositivo
 - [x] Bolla fluttuante 💬 con streaming delle IA che soggettivano; riferimenti scientifici e FOSS spiegati nella roadmap
 - [x] API streamer in Minecraft, pulsante spegni stream, esempio Adamastor (Camões, pubblico dominio)
+- [x] L'hash dell'API crea il mondo (fornitore+codice, mai la chiave) · caricamento parametri del professore (JSON/chiave=valore)
 - [ ] Testare con una chiave vera sull’Android della comunità e correggere i ticket
 - [ ] Nuove funzioni solo se la comunità le chiede durante i test
