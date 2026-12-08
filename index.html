@@ -4,9 +4,9 @@
 <link rel="stylesheet" href="assets/app.css?v=voxel1"></head><body>
 <header class="card"><h1 data-i18n="title">Sala de Agentes</h1><p data-i18n="subtitle">A escola das IAs: cada uma numa sala, você manda a tarefa e a mais barata que resolve pega.</p>
 <p><a id="seeMinecraft" class="minecraft-btn" href="minecraft/replay.html?play=1" data-i18n="seeMinecraft">⛏️ Ver as IAs no Minecraft</a></p>
-<label class="voxel-toggle"><input type="checkbox" id="voxelOn" checked> <span data-i18n="seeMinecraft">⛏️ Ver as IAs no Minecraft</span> <strong>ON/OFF</strong></label>
+<label class="voxel-toggle"><input type="checkbox" id="voxelOn" checked> <span data-i18n="seeMinecraft">⛏️ Ver as IAs no Minecraft</span> <strong>ON/OFF</strong></label> <button id="adamastorExample" type="button">📖 Exemplo: Adamastor</button>
 <button id="voxelBubble" type="button" aria-expanded="false" aria-controls="voxelSide" title="Streaming das IAs subjetivando">💬<span id="voxelBubbleCount"></span></button>
-<aside id="voxelSide" hidden aria-live="polite"><h2>⛏️ Minecraft / Minetest</h2><ul id="voxelPlayers"></ul><ul id="voxelChat"></ul></aside>
+<aside id="voxelSide" hidden aria-live="polite"><h2>🔴 APIs streamers — Minecraft / Minetest</h2><p><button id="streamOff" type="button">⏻ Desligar stream</button></p><ul id="voxelPlayers"></ul><ul id="voxelChat"></ul></aside>
 <label><span data-i18n="language">Selecione seu idioma</span> <select id="lang" data-i18n-aria="language" aria-label="Selecione seu idioma"></select></label></header>
 <main>
 <!-- Interface guiada KISS: um caminho só, passo a passo. Um passo por

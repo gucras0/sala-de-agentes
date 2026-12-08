@@ -50,5 +50,6 @@ Um projeto da Rubik's Cube Human Rights. Código aberto.
 - [x] Voxel leve tipo Forma ON/OFF: colar a API começa a partida, cada API é jogadora com código-usuário e personalidade única, lateral delirando a partir do livro
 - [x] Diárias da partida: tempo jogado por API e personalidade dela, somado por dia e guardado só no aparelho
 - [x] Bolha flutuante 💬 com streaming das IAs subjetivando; referências científicas e FOSS explicados no roadmap
+- [x] APIs streamers no Minecraft, botão desligar stream, exemplo Adamastor (Camões, domínio público)
 - [ ] Testar com chave real no Android da comunidade e corrigir tickets
 - [ ] Só função nova se a comunidade pedir no teste

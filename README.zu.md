@@ -50,5 +50,6 @@ Iphrojekthi ye-Rubik's Cube Human Rights. Ikhodi evulekile.
 - [x] I-voxel elula efana ne-Forma ON/OFF: ukunamathisela i-API kuqala umdlalo, i-API ngayinye ingumdlali enekhodi-yomsebenzisi nobuntu obuhlukile, iphaneli eseceleni iyaphupha ngencwadi
 - [x] Izinsuku zomdlalo: isikhathi esidlaliwe nge-API nobuntu bayo, kuhlanganiswa ngosuku futhi kugcinwa kudivayisi kuphela
 - [x] Ibhamuza elintantayo 💬 elisakaza ama-AI e-subjectivating; izinkomba zesayensi ne-FOSS kuchazwe ku-roadmap
+- [x] Ama-API njengabasakazi be-Minecraft, inkinobho yokucima ukusakaza, isibonelo sika-Adamastor (Camões, isizinda somphakathi)
 - [ ] Hlola ngokhiye wangempela ku-Android yomphakathi futhi ulungise amathikithi
 - [ ] Isici esisha kuphela uma umphakathi usicela ekuhlolweni

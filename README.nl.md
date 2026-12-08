@@ -50,5 +50,6 @@ Een project van Rubik's Cube Human Rights. Open source.
 - [x] Lichte Forma-achtige voxel ON/OFF: API plakken start de wedstrijd, elke API is speler met gebruikerscode en unieke persoonlijkheid, zijpaneel ijlt uit het boek
 - [x] Wedstrijddagboeken: speeltijd per API en haar persoonlijkheid, per dag opgeteld en alleen op apparaat bewaard
 - [x] Zwevende bel 💬 met streaming van subjectiverende AI's; wetenschappelijke referenties en FOSS uitgelegd in roadmap
+- [x] API's als Minecraft-streamers, stream-uit-knop, Adamastor-voorbeeld (Camões, publiek domein)
 - [ ] Testen met een echte sleutel op de Android van de community en tickets oplossen
 - [ ] Nieuwe functie alleen als de community er in de test om vraagt

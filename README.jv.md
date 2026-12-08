@@ -50,5 +50,6 @@ Proyek Rubik's Cube Human Rights. Kode terbuka.
 - [x] Voxel entheng kaya Forma ON/OFF: nempel API miwiti tetandhingan, saben API pamain kanthi kode-panganggo lan kapribaden unik, panel sisih nglindur saka buku
 - [x] Dina tetandhingan: wektu main saben API lan kapribadene, dijumlah saben dina lan disimpen mung ing piranti
 - [x] Gelembung ngambang 💬 streaming AI sing nyubjektivasi; referensi ilmiah lan FOSS diterangake ing roadmap
+- [x] API dadi streamer Minecraft, tombol mateni stream, conto Adamastor (Camões, domain publik)
 - [ ] Nyoba nganggo kunci asli ing Android komunitas lan ndandani tiket
 - [ ] Fitur anyar mung yen komunitas njaluk ing uji coba

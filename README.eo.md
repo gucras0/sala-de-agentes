@@ -50,5 +50,6 @@ Projekto de Rubik's Cube Human Rights. Malferma kodo.
 - [x] Malpeza Forma-simila voksel ON/OFF: alglui API komencas la matĉon, ĉiu API estas ludanto kun uzantokodo kaj unika personeco, flanka panelo deliras el la libro
 - [x] Matĉaj taglibroj: ludtempo po API kaj ĝia personeco, sumita po tago kaj konservita nur sur la aparato
 - [x] Flosanta veziko 💬 kun fluado de la subjektiviĝantaj AI; sciencaj referencoj kaj FOSS klarigitaj en la vojmapo
+- [x] API kiel Minecraft-fluigantoj, butono malŝalti fluon, ekzemplo Adamastor (Camões, publika havaĵo)
 - [ ] Testi kun reala ŝlosilo en la Android de la komunumo kaj korekti tikedojn
 - [ ] Nova funkcio nur se la komunumo petas ĝin en la testo

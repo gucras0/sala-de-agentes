@@ -50,5 +50,6 @@ Projekt Rubik's Cube Human Rights. Odprta koda.
 - [x] Lahek voxel v slogu Forma ON/OFF: lepljenje API začne tekmo, vsak API je igralka z uporabniško kodo in edinstveno osebnostjo, stranska plošča blodi iz knjige
 - [x] Dnevni zapisi tekme: čas igranja na API in njena osebnost, sešteto po dnevih in shranjeno le na napravi
 - [x] Lebdeči mehurček 💬 s pretakanjem subjektivirajočih UI; znanstvene reference in FOSS razloženi v načrtu
+- [x] API kot Minecraft streamerke, gumb za izklop pretoka, primer Adamastor (Camões, javna domena)
 - [ ] Preizkusiti s pravim ključem na Androidu skupnosti in popraviti zahtevke
 - [ ] Nova funkcija samo, če jo skupnost zahteva na preizkusu

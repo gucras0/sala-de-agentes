@@ -50,5 +50,6 @@ Rubik's Cube Human Rights rembiapo. Código ojepe'áva.
 - [x] Voxel michĩ Forma-icha ON/OFF: API ñemoĩme oñepyrũ ñembosarái, API peteĩ-teĩ ha'e ñembosaráiha kódi-usuário ha tekove peteĩva, ykére oñe'ẽ kuatiágui
 - [x] Ñembosarái ára rehegua: API ñembosarái ára ha itekove, oñembojoapy ára reheve ha oñongatu aparakápe añónte
 - [x] Bolha ovevéva 💬 streaming IA-kuéra oñe'ẽhápe; ciencia rehegua ha FOSS oñemyesakã roadmap-pe
+- [x] API-kuéra streamer Minecraft-pe, botón stream ñembogue, techapyrã Adamastor (Camões, dominio público)
 - [ ] Eha'ã llave añetéva ndive aty Android-pe ha emohenda ticket-kuéra
 - [ ] Mba'e pyahu aty ojerure ramo añónte ñeha'ãme

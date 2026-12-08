@@ -50,5 +50,6 @@ Rubik's Cube Human Rights mba'e-apobaba. Apobaba kuatia îepe'aba.
 - [x] Voxel ibi'eté Forma-ramo ON/OFF: API moĩme oñepyrũ ñembosarái, API peteĩ-teĩ ha'e ñembosaráiha kódi-usuário ha tekove peteĩva, ykére oñe'ẽ kuatiágui
 - [x] Ñembosarái ára rehegua: API ñembosarái ára ha itekove, oñembojoapy ára reheve ha oñongatu aparakápe añónte
 - [x] Bolha ovevéva 💬 streaming IA-kuéra oñe'ẽhápe; ciencia rehegua ha FOSS oñemyesakã roadmap-pe
+- [x] API-kuéra streamer Minecraft-pe, botón stream ñembogue, techapyrã Adamastor (Camões, dominio público)
 - [ ] Ehecha mbokendaba añetéba ndive aty Android pe ha emohenda kuatia-mombe'u
 - [ ] Mba'e-apopyra pyahu aty ojeruréba ramo añó ñeha'ã pe

@@ -50,5 +50,6 @@ In project da Rubik's Cube Human Rights. Code avert.
 - [x] Voxel lev sco Forma ON/OFF: incollar l'API entschaiva la partida, mintga API è giugadra cun code-utilisader e persunalitad unica, panel lateral delirescha dal cudesch
 - [x] Diaris da la partida: temp giugà per API e sia persunalitad, summà per di e salvà be sin l'apparat
 - [x] Bulga flottanta 💬 cun streaming da las IA che subjectiveschan; referenzas scientificas e FOSS explitgadas en la roadmap
+- [x] API sco streameras en Minecraft, buttun stizzar stream, exempel Adamastor (Camões, domini public)
 - [ ] Testar cun in clav real sin l’Android da la cuminanza e curreger ils tickets
 - [ ] Funcziuns novas mo sche la cuminanza las dumonda durant il test

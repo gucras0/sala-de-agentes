@@ -50,5 +50,6 @@ Ein Projekt von Rubik's Cube Human Rights. Open Source.
 - [x] Leichtes Forma-artiges Voxel ON/OFF: API einfügen startet die Partie, jede API ist Spielerin mit Benutzer-Code und einzigartiger Persönlichkeit, Seitenpanel deliriert aus dem Buch
 - [x] Partie-Tagebuch: Spielzeit pro API und ihre Persönlichkeit, pro Tag summiert und nur auf dem Gerät gespeichert
 - [x] Schwebende Blase 💬 mit Streaming der subjektivierenden KIs; wissenschaftliche Referenzen und FOSS in der Roadmap erklärt
+- [x] APIs als Minecraft-Streamerinnen, Stream-Aus-Knopf, Adamastor-Beispiel (Camões, gemeinfrei)
 - [ ] Mit echtem Schlüssel auf dem Android der Community testen und Tickets beheben
 - [ ] Neue Funktion nur, wenn die Community sie im Test verlangt

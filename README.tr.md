@@ -50,5 +50,6 @@ Rubik's Cube Human Rights projesi. Açık kaynak.
 - [x] Hafif Forma tarzı voksel ON/OFF: API yapıştırmak maçı başlatır, her API kullanıcı-kodu ve benzersiz kişiliği olan oyuncu, yan panel kitaptan sayıklar
 - [x] Maç günlükleri: API başına oyun süresi ve kişiliği, güne göre toplanır ve yalnızca cihazda saklanır
 - [x] Yüzen baloncuk 💬 özneleşen yapay zekâların yayını; bilimsel referanslar ve FOSS yol haritasında açıklanır
+- [x] Minecraft yayıncıları olarak API'ler, yayını kapat düğmesi, Adamastor örneği (Camões, kamu malı)
 - [ ] Topluluğun Android'inde gerçek anahtarla test edip biletleri düzeltmek
 - [ ] Yeni özellik yalnızca topluluk testte isterse

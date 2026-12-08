@@ -50,5 +50,6 @@ Proyek Rubik's Cube Human Rights. Kode terbuka.
 - [x] Voxel ringan ala Forma ON/OFF: menempel API memulai pertandingan, tiap API pemain berkode-pengguna dan kepribadian unik, panel samping mengigau dari buku
 - [x] Harian pertandingan: waktu bermain per API dan kepribadiannya, dijumlah per hari dan disimpan hanya di perangkat
 - [x] Gelembung melayang 💬 streaming AI yang mensubjektivasi; referensi ilmiah dan FOSS dijelaskan di roadmap
+- [x] API sebagai streamer Minecraft, tombol matikan stream, contoh Adamastor (Camões, domain publik)
 - [ ] Uji dengan kunci asli di Android komunitas dan perbaiki tiket
 - [ ] Fitur baru hanya jika komunitas memintanya saat pengujian

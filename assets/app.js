@@ -1,6 +1,6 @@
 import {PROVIDERS,runSchool,classify,buildPrompt,trainSchool,memoryPrompt,examSchool,reportCard,notebookMarkdown,graduated,EXAMPLE_SCHOOL} from './escola.js?v=voxel1';
 import {createMusic,SPOTIFY_PLAYLIST_URL} from './musica.js?v=voxel1';
-import {startBackgroundMatch,bgEvent,bgIdle,bgSession,drawBackground,recordTimelapse,saveSessionToLibrary,sessionLibrarySummary,setBackgroundEnabled,createApiMatch,joinApiPlayer,attachBook,mergeDailyDiary,formatPlayTime} from './fundo.js?v=voxel1';
+import {startBackgroundMatch,bgEvent,bgIdle,bgSession,drawBackground,recordTimelapse,saveSessionToLibrary,sessionLibrarySummary,setBackgroundEnabled,createApiMatch,joinApiPlayer,attachBook,mergeDailyDiary,formatPlayTime,streamerChannels,ADAMASTOR_EXAMPLE} from './fundo.js?v=voxel1';
 // português, guarani em segundo, inglês em terceiro
 export const LANGS=[['pt','Português'],['gn',"Avañe'ẽ (guarani)"],['en','English'],['es','Español'],['fr','Français'],['ar','العربية'],['da','Dansk'],['de','Deutsch'],['zh','中文'],['ja','日本語'],['ru','Русский'],['sl','Slovenščina'],['uk','Українська'],['az','Azərbaycan'],['it','Italiano'],['rm','Rumantsch'],['fa','فارسی'],['af','Afrikaans'],['zu','isiZulu'],['xh','isiXhosa'],['id','Bahasa Indonesia'],['eo','Esperanto'],['sv','Svenska'],['ga','Gaeilge'],['jv','Basa Jawa'],['zh-TW','繁體中文'],['hi','हिन्दी'],['ko','한국어'],['tr','Türkçe'],['vi','Tiếng Việt'],['th','ไทย'],['pl','Polski'],['nl','Nederlands'],['he','עברית'],['tup','Tupi (tupinambá)'],['sux','Eme-ĝir15 (sumério)'],['ms','Bahasa Melayu']];
 const RTL=new Set(['ar','fa','he']);
@@ -153,7 +153,7 @@ function renderVoxelSide(){
   const li=document.createElement('li');
   const who=document.createElement('span');who.className='who';who.style.color=pl.color;
   who.textContent=`${pl.username} · ${pl.name}`;
-  li.append(who,document.createTextNode(` — ${pl.personality.signature} · ${pl.placed} voxels · ⏱ ${formatPlayTime(pl.playSeconds||0)}`));
+  li.append(who,document.createTextNode(` — ${pl.personality.signature} · ${pl.placed} voxels · ⏱ ${formatPlayTime(pl.playSeconds||0)} · 🔴 ${streamerChannels(bgMatch.players,bgMatch.tick).find(c=>c.username===pl.username)?.viewers||0} assistindo (encenação)`));
   return li;}));
  chat.replaceChildren(...bgMatch.chat.map(line=>{
   const li=document.createElement('li');
@@ -232,7 +232,14 @@ function init(){
   $('#seeMinecraft').onclick=e=>{let tem=livros.length>0;
   try{tem=tem||JSON.parse(localStorage.getItem('sala-livros')||'[]').length>0;}catch{}
   if(!tem){e.preventDefault();showStep(1);$('#booksStatus').textContent=t('bookRequired');$('#books').focus();}};
-  $('#voxelBubble')?.addEventListener('click',()=>{voxelSideOpen=!voxelSideOpen;renderVoxelSide();});
+  $('#streamOff')?.addEventListener('click',()=>{const t=$('#voxelOn');if(t){t.checked=false;t.dispatchEvent(new Event('change'));}});
+$('#adamastorExample')?.addEventListener('click',()=>{
+ if(!bgMatch)bgMatch=createApiMatch();
+ if(!bgMatch.players.some(pl=>pl.joined&&pl.online))joinApiPlayer(bgMatch,'gemini');
+ attachBook(bgMatch,{nome:ADAMASTOR_EXAMPLE.title,texto:ADAMASTOR_EXAMPLE.text});
+ voxelOn=true;const t=$('#voxelOn');if(t)t.checked=true;setBackgroundEnabled(bgMatch,true);
+ bgEvent(bgMatch,{progress:15});startBg();renderVoxelSide();drawBg();});
+$('#voxelBubble')?.addEventListener('click',()=>{voxelSideOpen=!voxelSideOpen;renderVoxelSide();});
 const voxelToggle=$('#voxelOn');voxelToggle.checked=voxelOn;
   voxelToggle.onchange=()=>{voxelOn=voxelToggle.checked;
    try{localStorage.setItem('sala-voxel-on',voxelOn?'1':'0');}catch{}

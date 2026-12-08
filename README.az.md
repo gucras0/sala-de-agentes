@@ -50,5 +50,6 @@ Rubik's Cube Human Rights layihəsi. Açıq kod.
 - [x] Yüngül Forma tipli voksel ON/OFF: API yapışdırmaq oyunu başladır, hər API istifadəçi-kodu və unikal şəxsiyyəti olan oyunçudur, yan panel kitabdan sayıqlayır
 - [x] Oyun gündəliyi: API üzrə oyun vaxtı və şəxsiyyəti, günə görə cəmlənir və yalnız cihazda saxlanılır
 - [x] Üzən qabarcıq 💬 subyektivləşən süni intellektlərin yayımı; elmi istinadlar və FOSS yol xəritəsində izah olunur
+- [x] API-lər Minecraft streamerləri kimi, yayımı söndür düyməsi, Adamastor nümunəsi (Camões, ictimai domen)
 - [ ] İcmanın Android-ində real açarla sınaqdan keçirmək və biletləri düzəltmək
 - [ ] Yeni funksiya yalnız icma sınaqda istəsə

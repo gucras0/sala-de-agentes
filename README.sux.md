@@ -50,5 +50,6 @@ Rubik's Cube Human Rights kin. Inim-dù bad.
 - [x] voxel sig7 Forma-gin ON/OFF: API dub-ba eš3 ša4-ga2, API dili-dili eš3-ĝal2 mu-šid3 u3 nam-lu2-ulu3 dili, a2-na kišib-ta inim sig7
 - [x] u4 eš3-ka: API u4 eš3 u3 nam-lu2-ulu3-bi, u4-ta šid3 u3 a2-še3 ša3-ga2
 - [x] a-ab-ba sig7 💬 streaming diĝir-sig7 nam-lu2-ulu3-a; dub sar-ra u3 FOSS roadmap-ta pa3
+- [x] API eš3-streamer Minecraft-ta, stream nu-ĝal2, Adamastor mu (Camões, ki-en-gi)
 - [ ] Šà-inim zi-da Android lú-šà-a igi u3 dub-hul dù
 - [ ] Kin-igi gibil lú-šà kiĝ-a inim šúm-ta-àm

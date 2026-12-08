@@ -50,5 +50,6 @@ Projek Rubik's Cube Human Rights. Sumber terbuka.
 - [x] Voxel ringan ala Forma ON/OFF: tampal API memulakan perlawanan, setiap API pemain berkod-pengguna dan personaliti unik, panel sisi meracau dari buku
 - [x] Harian perlawanan: masa bermain setiap API dan personalitinya, dijumlah mengikut hari dan disimpan hanya pada peranti
 - [x] Gelembung terapung 💬 penstriman AI yang mensubjektivasi; rujukan saintifik dan FOSS diterangkan dalam peta jalan
+- [x] API sebagai penstrim Minecraft, butang matikan strim, contoh Adamastor (Camões, domain awam)
 - [ ] Uji dengan kunci sebenar pada Android komuniti dan betulkan tiket
 - [ ] Ciri baharu hanya jika komuniti memintanya dalam ujian

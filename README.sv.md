@@ -50,5 +50,6 @@ Ett projekt av Rubik's Cube Human Rights. Öppen källkod.
 - [x] Lätt Forma-lik voxel ON/OFF: klistra in API så startar matchen, varje API är spelare med användarkod och unik personlighet, sidopanelen yrar ur boken
 - [x] Matchdagböcker: speltid per API och dess personlighet, summerad per dag och sparad bara på enheten
 - [x] Svävande bubbla 💬 med streaming av AI:er som subjektiverar; vetenskapliga referenser och FOSS förklarade i färdplanen
+- [x] API:er som Minecraft-streamers, stäng-av-stream-knapp, Adamastor-exempel (Camões, public domain)
 - [ ] Testa med riktig nyckel på communityns Android och åtgärda ärenden
 - [ ] Ny funktion bara om communityn ber om den i testet

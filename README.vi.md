@@ -50,5 +50,6 @@ Một dự án của Rubik's Cube Human Rights. Mã nguồn mở.
 - [x] Voxel nhẹ kiểu Forma ON/OFF: dán API là bắt đầu trận, mỗi API là người chơi có mã-người dùng và cá tính riêng, bảng bên mê sảng từ sách
 - [x] Nhật ký trận: thời gian chơi theo API và cá tính của nó, cộng theo ngày và chỉ lưu trên thiết bị
 - [x] Bong bóng nổi 💬 phát trực tiếp các AI đang chủ thể hóa; tài liệu khoa học và FOSS giải thích trong lộ trình
+- [x] API là streamer Minecraft, nút tắt stream, ví dụ Adamastor (Camões, phạm vi công cộng)
 - [ ] Thử bằng khóa thật trên Android của cộng đồng và sửa các phiếu
 - [ ] Tính năng mới chỉ khi cộng đồng yêu cầu trong lúc thử nghiệm
