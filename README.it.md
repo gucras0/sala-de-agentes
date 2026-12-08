@@ -4,6 +4,8 @@
 
 **Anon, dritto al punto:** apri la [demo dal vivo](https://gucras0.github.io/sala-de-agentes/), provala su Android con la tua chiave vera — niente registrazione, niente installazione, la chiave resta solo in questa scheda. Si è rotto? Apri un ticket con dispositivo e passaggio in cui si è fermato.
 
+**Linux (.deb):** [sala-de-agentes](linux/README.md) — Debian/Ubuntu/Mint, Synaptic/apt.
+
 [⛏️ Guarda le IA in Minecraft](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1)
 
 📚 Aggiungi libri · Prossime opzioni guidate: 🎓 Allenati con questi libri · ❓ Chiedi sui libri · 📝 Esame sui libri

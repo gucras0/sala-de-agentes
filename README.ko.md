@@ -4,6 +4,8 @@
 
 **Anon, 바로 본론으로:** [라이브 데모](https://gucras0.github.io/sala-de-agentes/)를 열고 진짜 키로 Android에서 테스트해 — 가입 없음, 설치 없음, 키는 이 탭에만 남아. 깨졌어? 기기와 멈춘 단계를 적어 티켓을 열어.
 
+**Linux (.deb):** [sala-de-agentes](linux/README.md) — Debian/Ubuntu/Mint, Synaptic/apt.
+
 [⛏️ Minecraft에서 AI 보기](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1)
 
 📚 책 추가 · 다음 안내 옵션: 🎓 이 책으로 훈련하기 · ❓ 책에 대해 질문하기 · 📝 책 시험

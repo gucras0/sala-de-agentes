@@ -4,6 +4,8 @@
 
 **Anon, od razu do rzeczy:** otwórz [demo na żywo](https://gucras0.github.io/sala-de-agentes/), przetestuj na Androidzie swoim prawdziwym kluczem — bez rejestracji, bez instalacji, klucz zostaje tylko w tej karcie. Zepsuło się? Otwórz zgłoszenie z urządzeniem i krokiem, na którym stanęło.
 
+**Linux (.deb):** [sala-de-agentes](linux/README.md) — Debian/Ubuntu/Mint, Synaptic/apt.
+
 [⛏️ Zobacz AI w Minecraft](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1)
 
 📚 Dodaj książki · Kolejne opcje z przewodnikiem: 🎓 Ćwicz z tymi książkami · ❓ Zapytaj o książki · 📝 Egzamin z książek

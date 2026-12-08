@@ -4,6 +4,8 @@
 
 **Anon、要点だけ：**[ライブデモ](https://gucras0.github.io/sala-de-agentes/)を開き、本物のキーで Android で試して——登録なし、インストールなし、キーはこのタブだけ。壊れた？端末と止まった手順を書いてチケットを開いて。
 
+**Linux (.deb):** [sala-de-agentes](linux/README.md) — Debian/Ubuntu/Mint, Synaptic/apt.
+
 [⛏️ MinecraftでAIたちを見る](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1)
 
 📚 本を追加 · 次のガイド付き選択肢: 🎓 この本で訓練する · ❓ 本について質問する · 📝 本の試験

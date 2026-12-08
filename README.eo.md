@@ -4,6 +4,8 @@
 
 **Anon, rekte al la afero:** malfermu la [vivantan demonstraĵon](https://gucras0.github.io/sala-de-agentes/), provu ĝin en Android per via vera ŝlosilo — sen registrado, sen instalado, la ŝlosilo restas nur en ĉi tiu langeto. Rompiĝis? Malfermu bileton kun aparato kaj paŝo, kie ĝi haltis.
 
+**Linux (.deb):** [sala-de-agentes](linux/README.md) — Debian/Ubuntu/Mint, Synaptic/apt.
+
 [⛏️ Vidu la AI-ojn en Minecraft](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1)
 
 📚 Aldoni librojn · Gvidataj sekvaj opcioj: 🎓 Trejni per ĉi tiuj libroj · ❓ Demandi pri la libroj · 📝 Ekzameno pri la libroj

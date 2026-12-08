@@ -4,6 +4,8 @@
 
 **Анон, одразу до справи:** відкрий [живу демку](https://gucras0.github.io/sala-de-agentes/), перевір на Android зі своїм справжнім ключем — без реєстрації та встановлення, ключ лишається тільки в цій вкладці. Зламалося? Відкрий тікет із пристроєм і кроком, де зупинилося.
 
+**Linux (.deb):** [sala-de-agentes](linux/README.md) — Debian/Ubuntu/Mint, Synaptic/apt.
+
 [⛏️ Дивитися ШІ у Minecraft](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1)
 
 📚 Додати книги · Наступні підказки: 🎓 Навчатися за цими книгами · ❓ Запитати про книги · 📝 Іспит за книгами

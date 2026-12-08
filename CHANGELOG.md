@@ -1,3 +1,10 @@
+## Linux (.deb) — suporte a Linux (08/12/2026)
+
+- **Pacote .deb publicado no GitHub** em `linux/`: `sala-de-agentes_1.0.0+labs37_all.deb` (em base64, com `SHA256SUMS`), instalável pelo Synaptic (Arquivo → Adicionar pacotes baixados) ou `sudo apt install ./...deb` em Debian/Ubuntu/Mint.
+- Instala o site inteiro no aparelho, com ícone no menu; abrir sobe servidor só local (`127.0.0.1`) e abre no navegador — offline, sem depender do GitHub Pages. Dependências: só `python3` e `xdg-utils`.
+- `linux/build-deb.py` remonta o pacote do código-fonte; `linux/README.md` explica instalar, desinstalar e montar. Honestidade: `.deb` solto, ainda sem repositório APT nem entrada no Debian.
+- Sem mudança no site: versão continua `labs37`.
+
 ## ?v=labs37 — Quota, idioma sem corrida e listeners no init (08/12/2026)
 
 - **Quota não derruba clique:** todo guardar no aparelho passa pelo `saveLocal` com rede — armazenamento cheio não quebra mais salvar tarefa, boletim, estatísticas, memória, prova nem a escolha de idioma. Guardar virou best-effort, como já era nos livros.

@@ -4,6 +4,8 @@
 
 **Anon ตรงประเด็นเลย:** เปิด[เดโมสด](https://gucras0.github.io/sala-de-agentes/) ทดสอบบน Android ด้วยคีย์จริงของคุณ — ไม่ต้องสมัคร ไม่ต้องติดตั้ง คีย์อยู่แค่ในแท็บนี้ พังเหรอ? เปิดตั๋วบอกอุปกรณ์และขั้นตอนที่หยุด
 
+**Linux (.deb):** [sala-de-agentes](linux/README.md) — Debian/Ubuntu/Mint, Synaptic/apt.
+
 [⛏️ ดู AI ใน Minecraft](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1)
 
 📚 เพิ่มหนังสือ · ตัวเลือกแนะนำถัดไป: 🎓 ฝึกด้วยหนังสือเหล่านี้ · ❓ ถามเกี่ยวกับหนังสือ · 📝 สอบหนังสือ

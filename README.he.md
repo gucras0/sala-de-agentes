@@ -4,6 +4,8 @@
 
 **אנון, ישר לעניין:** פתח את [ההדגמה החיה](https://gucras0.github.io/sala-de-agentes/), בדוק באנדרואיד עם המפתח האמיתי שלך — בלי הרשמה, בלי התקנה, המפתח נשאר רק בלשונית הזו. נשבר? פתח כרטיס עם המכשיר והשלב שבו נעצר.
 
+**Linux (.deb):** [sala-de-agentes](linux/README.md) — Debian/Ubuntu/Mint, Synaptic/apt.
+
 [⛏️ לראות את הבינות המלאכותיות ב-Minecraft](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1)
 
 📚 הוספת ספרים · אפשרויות מודרכות הבאות: 🎓 להתאמן עם הספרים האלה · ❓ לשאול על הספרים · 📝 מבחן על הספרים

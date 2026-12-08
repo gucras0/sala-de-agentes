@@ -4,6 +4,8 @@
 
 **Anon，直说重点：**打开[在线演示](https://gucras0.github.io/sala-de-agentes/)，用你的真密钥在 Android 上测试——无需注册、无需安装，密钥只留在这个标签页。坏了？开一个工单，写明设备和卡住的步骤。
 
+**Linux (.deb):** [sala-de-agentes](linux/README.md) — Debian/Ubuntu/Mint, Synaptic/apt.
+
 [⛏️ 在 Minecraft 里看 AI 们](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1)
 
 📚 添加书籍 · 下一步引导选项: 🎓 用这些书训练 · ❓ 询问这些书 · 📝 书籍考试

@@ -4,6 +4,8 @@
 
 **Anon, langsung ke intinya:** buka [demo langsung](https://gucras0.github.io/sala-de-agentes/), uji di Android dengan kunci aslimu — tanpa daftar, tanpa instal, kunci hanya tinggal di tab ini. Rusak? Buka tiket dan sebutkan perangkat serta langkah berhentinya.
 
+**Linux (.deb):** [sala-de-agentes](linux/README.md) — Debian/Ubuntu/Mint, Synaptic/apt.
+
 [⛏️ Lihat AI di Minecraft](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1)
 
 📚 Tambah buku · Pilihan terpandu berikutnya: 🎓 Latihan dengan buku ini · ❓ Tanya tentang buku · 📝 Ujian buku

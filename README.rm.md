@@ -4,6 +4,8 @@
 
 **Anon, direct al punct:** avra la [demo en direct](https://gucras0.github.io/sala-de-agentes/), emprova sin Android cun tia clav reala — senza registraziun, senza installaziun, la clav resta mo en questa scheda. Rut? Avra in ticket cun apparat ed il pass nua ch'igl è sa fermà.
 
+**Linux (.deb):** [sala-de-agentes](linux/README.md) — Debian/Ubuntu/Mint, Synaptic/apt.
+
 [⛏️ Guardar las IA en Minecraft](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1)
 
 📚 Agiuntar cudeschs · Proximas opziuns guidada: 🎓 Trenar cun quests cudeschs · ❓ Dumandar davart ils cudeschs · 📝 Examen dals cudeschs

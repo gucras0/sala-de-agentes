@@ -4,6 +4,8 @@
 
 **Anon, doğrudan konuya:** [canlı demoyu](https://gucras0.github.io/sala-de-agentes/) aç, gerçek anahtarınla Android'de dene — kayıt yok, kurulum yok, anahtar yalnızca bu sekmede kalır. Bozuldu mu? Cihazı ve takıldığı adımı yazıp bilet aç.
 
+**Linux (.deb):** [sala-de-agentes](linux/README.md) — Debian/Ubuntu/Mint, Synaptic/apt.
+
 [⛏️ Minecraft'ta yapay zekâları gör](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1)
 
 📚 Kitap ekle · Yönlendirilmiş sonraki seçenekler: 🎓 Bu kitaplarla çalış · ❓ Kitaplar hakkında sor · 📝 Kitap sınavı

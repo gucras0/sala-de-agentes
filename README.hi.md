@@ -4,6 +4,8 @@
 
 **Anon, सीधे मुद्दे पर:** [लाइव डेमो](https://gucras0.github.io/sala-de-agentes/) खोलो, अपनी असली कुंजी से Android पर परखो — कोई पंजीकरण नहीं, कोई इंस्टॉल नहीं, कुंजी सिर्फ़ इसी टैब में रहती है। टूटा? डिवाइस और वह कदम लिखकर टिकट खोलो जहाँ रुका।
 
+**Linux (.deb):** [sala-de-agentes](linux/README.md) — Debian/Ubuntu/Mint, Synaptic/apt.
+
 [⛏️ Minecraft में AI देखें](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1)
 
 📚 किताबें जोड़ें · अगले निर्देशित विकल्प: 🎓 इन किताबों से प्रशिक्षण · ❓ किताबों के बारे में पूछें · 📝 किताबों की परीक्षा

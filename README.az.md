@@ -4,6 +4,8 @@
 
 **Anon, birbaşa mətləbə:** [canlı demonu](https://gucras0.github.io/sala-de-agentes/) aç, Android-də əsl açarınla yoxla — qeydiyyatsız, quraşdırmasız, açar yalnız bu tabda qalır. Sındı? Cihazı və dayandığı addımı yazıb bilet aç.
 
+**Linux (.deb):** [sala-de-agentes](linux/README.md) — Debian/Ubuntu/Mint, Synaptic/apt.
+
 [⛏️ Minecraft-da süni intellektlərə bax](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1)
 
 📚 Kitab əlavə et · Növbəti yönləndirilən seçimlər: 🎓 Bu kitablarla məşq et · ❓ Kitablar haqqında soruş · 📝 Kitab imtahanı

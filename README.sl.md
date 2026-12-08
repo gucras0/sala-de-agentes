@@ -4,6 +4,8 @@
 
 **Anon, naravnost k bistvu:** odpri [predstavitev v živo](https://gucras0.github.io/sala-de-agentes/), preizkusi na Androidu s svojim pravim ključem — brez prijave, brez namestitve, ključ ostane samo v tem zavihku. Se je pokvarilo? Odpri zahtevek z napravo in korakom, kjer se je ustavilo.
 
+**Linux (.deb):** [sala-de-agentes](linux/README.md) — Debian/Ubuntu/Mint, Synaptic/apt.
+
 [⛏️ Poglej AI-je v Minecraftu](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1)
 
 📚 Dodaj knjige · Vodene naslednje možnosti: 🎓 Vadi s temi knjigami · ❓ Vprašaj o knjigah · 📝 Izpit iz knjig

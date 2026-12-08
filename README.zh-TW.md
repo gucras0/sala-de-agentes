@@ -4,6 +4,8 @@
 
 **Anon，直接講重點：**打開[線上示範](https://gucras0.github.io/sala-de-agentes/)，用你的真金鑰在 Android 上測試——免註冊、免安裝，金鑰只留在這個分頁。壞了？開一張工單，寫明裝置和卡住的步驟。
 
+**Linux (.deb):** [sala-de-agentes](linux/README.md) — Debian/Ubuntu/Mint, Synaptic/apt.
+
 [⛏️ 在 Minecraft 裡看 AI 們](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1)
 
 📚 加入書籍 · 下一步引導選項: 🎓 用這些書訓練 · ❓ 詢問這些書 · 📝 書籍考試

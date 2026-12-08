@@ -4,6 +4,8 @@
 
 **Anon, añetehápe:** eipe'a [ñembosarái oikovéva](https://gucras0.github.io/sala-de-agentes/), eha'ã Android-pe nde llave añetéva ndive — jehai'ỹre, ñemohenda'ỹre, llave opyta ko kuatiápe añónte. Oñembyaipa? Eipe'a peteĩ ticket emombe'úvo mba'e tembiporu ha moõpa opyta.
 
+**Linux (.deb):** [sala-de-agentes](linux/README.md) — Debian/Ubuntu/Mint, Synaptic/apt.
+
 [⛏️ Ehecha IA-kuéra Minecraft-pe](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1)
 
 📚 Emoinge aranduka · Tape oúva ñembojoja: 🎓 Eñembokatupyry ko aranduka ndive · ❓ Eporandu aranduka rehe · 📝 Aranduka ñeha'ã

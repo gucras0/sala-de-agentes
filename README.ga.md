@@ -4,6 +4,8 @@
 
 **A Anon, díreach chuig an bpointe:** oscail an [taispeántas beo](https://gucras0.github.io/sala-de-agentes/), déan tástáil air ar Android le d'eochair fhíor — gan chlárú, gan shuiteáil, fanann an eochair sa chluaisín seo amháin. Bhris sé? Oscail ticéad leis an ngléas agus an chéim ar stad sé.
 
+**Linux (.deb):** [sala-de-agentes](linux/README.md) — Debian/Ubuntu/Mint, Synaptic/apt.
+
 [⛏️ Féach ar an intleacht shaorga i Minecraft](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1)
 
 📚 Cuir leabhair leis · Na roghanna treoraithe seo chugainn: 🎓 Traenáil leis na leabhair seo · ❓ Fiafraigh faoi na leabhair · 📝 Scrúdú ar na leabhair

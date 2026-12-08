@@ -4,6 +4,8 @@
 
 **Anon, direkt zur Sache:** Öffne die [Live-Demo](https://gucras0.github.io/sala-de-agentes/), teste sie auf Android mit deinem echten Schlüssel — keine Anmeldung, keine Installation, der Schlüssel bleibt nur in diesem Tab. Kaputt? Öffne ein Ticket mit Gerät und dem Schritt, an dem es hing.
 
+**Linux (.deb):** [sala-de-agentes](linux/README.md) — Debian/Ubuntu/Mint, Synaptic/apt.
+
 [⛏️ Die KIs in Minecraft ansehen](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1)
 
 📚 Bücher hinzufügen · Geführte nächste Optionen: 🎓 Mit diesen Büchern trainieren · ❓ Zu den Büchern fragen · 📝 Prüfung zu den Büchern

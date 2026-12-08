@@ -4,6 +4,8 @@
 
 **Anon, reguit na die punt:** maak die [lewende demo](https://gucras0.github.io/sala-de-agentes/) oop, toets dit op Android met jou regte sleutel — geen registrasie, geen installasie nie, die sleutel bly net in hierdie oortjie. Gebreek? Maak 'n kaartjie oop met die toestel en die stap waar dit vasgehaak het.
 
+**Linux (.deb):** [sala-de-agentes](linux/README.md) — Debian/Ubuntu/Mint, Synaptic/apt.
+
 [⛏️ Sien die KI's in Minecraft](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1)
 
 📚 Voeg boeke by · Begeleide volgende opsies: 🎓 Oefen met hierdie boeke · ❓ Vra oor die boeke · 📝 Toets oor die boeke
