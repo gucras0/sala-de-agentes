@@ -1,5 +1,6 @@
-import {PROVIDERS,runSchool,classify,buildPrompt,trainSchool,memoryPrompt,examSchool,reportCard,notebookMarkdown,graduated,EXAMPLE_SCHOOL} from './escola.js?v=rev8';
-import {createMusic,SPOTIFY_PLAYLIST_URL} from './musica.js?v=rev8';
+import {PROVIDERS,runSchool,classify,buildPrompt,trainSchool,memoryPrompt,examSchool,reportCard,notebookMarkdown,graduated,EXAMPLE_SCHOOL} from './escola.js?v=fundo1';
+import {createMusic,SPOTIFY_PLAYLIST_URL} from './musica.js?v=fundo1';
+import {startBackgroundMatch,bgEvent,bgIdle,bgSession,drawBackground,recordTimelapse} from './fundo.js?v=fundo1';
 // português, guarani em segundo, inglês em terceiro
 export const LANGS=[['pt','Português'],['gn',"Avañe'ẽ (guarani)"],['en','English'],['es','Español'],['fr','Français'],['ar','العربية'],['da','Dansk'],['de','Deutsch'],['zh','中文'],['ja','日本語'],['ru','Русский'],['sl','Slovenščina'],['uk','Українська'],['az','Azərbaycan'],['it','Italiano'],['rm','Rumantsch'],['fa','فارسی'],['af','Afrikaans'],['zu','isiZulu'],['xh','isiXhosa'],['id','Bahasa Indonesia'],['eo','Esperanto'],['sv','Svenska'],['ga','Gaeilge'],['jv','Basa Jawa'],['zh-TW','繁體中文'],['hi','हिन्दी'],['ko','한국어'],['tr','Türkçe'],['vi','Tiếng Việt'],['th','ไทย'],['pl','Polski'],['nl','Nederlands'],['he','עברית'],['tup','Tupi (tupinambá)'],['sux','Eme-ĝir15 (sumério)'],['ms','Bahasa Melayu']];
 const RTL=new Set(['ar','fa','he']);
@@ -16,7 +17,7 @@ function applyDict(){
 }
 async function setLang(code){
   lang=LANGS.some(l=>l[0]===code)?code:'pt';
-  try{dict=await(await fetch(`assets/i18n/${lang}.json?v=rev8`)).json();}catch{dict={};}
+  try{dict=await(await fetch(`assets/i18n/${lang}.json?v=fundo1`)).json();}catch{dict={};}
   localStorage.setItem('sala-lang',lang);$('#lang').value=lang;applyDict();
 }
 // chaves: só memória da aba, nunca localStorage
@@ -85,6 +86,7 @@ async function addBooks(files){
  status.textContent=t('booksAdded').replace('{0}',livros.length)
    .replace('{1}',livros.map(l=>l.nome).join(', '));
  $('#nextOptions').hidden=false;
+ bgStart(livros[0]); // pano de fundo liga sozinho, sem botão
 }
 function booksTopic(){return livros.map(l=>l.nome.replace(/\.[^.]+$/,'')).join(', ');}
 function guideNext(){
@@ -114,14 +116,14 @@ async function send(){
   document.querySelectorAll('.room .status').forEach(e=>e.textContent=t('waiting'));
   try{
     const res=await runSchool({task:task+memoryPrompt(memory(),task),code,difficulty:$('#difficulty').value,keys,models,endpoints,projectId,
-      onEvent:ev=>{const el=document.querySelector(`#room-${ev.provider} .status`);if(!el)return;
+      onEvent:ev=>{bgProgress(ev.type==='done'?'pronto':'traduzir',ev.type==='done'?90:45);const el=document.querySelector(`#room-${ev.provider} .status`);if(!el)return;
         el.textContent=ev.type==='start'?`${t('working')} ${ev.model}`:ev.type==='done'?`${t('done')} · ${ev.model}`:`${t('failed')} (${ev.error||t('answer')})`;
         document.querySelector(`#room-${ev.provider}`)?.classList.toggle('active',ev.type==='start');}});
     lastPrompt=buildPrompt(task,code);
     if(res.answer){
       lastAnswer=res.answer;out.textContent=res.answer;
       status.textContent=`${t('route')}: ${res.chosen.name} · ${res.chosen.model} (${t(res.chosen.tier)}) · ${res.estimate?res.estimate.tokens.total.min+'–'+res.estimate.tokens.total.max:res.tokens} ${t('estTokens')} · ${res.escalated?t('escalated'):t('firstTry')}`;
-      recordAttempts(res.attempts);const s=stats();s.tasks++;s.calls+=res.attempts.length;s.saved+=res.saved;
+      bgProgress('pronto',100);recordAttempts(res.attempts);const s=stats();s.tasks++;s.calls+=res.attempts.length;s.saved+=res.saved;
       localStorage.setItem('sala-stats',JSON.stringify(s));renderStats();
     }else{
       out.textContent=lastPrompt;
@@ -129,6 +131,35 @@ async function send(){
     }
   }catch(e){status.textContent=`${t('error')}: ${e.message||e}`;}
   $('#send').disabled=false;
+}
+
+// Partida automática de pano de fundo: livro adicionado (ou restaurado
+// do aparelho) liga sozinha, sem botão extra. Sem livro, não começa.
+// Termina salvando a sessão e baixando replay JSON + vídeo sozinha.
+let bgMatch=null,bgCanvas=null,bgTimer=null,bgSaved=false;
+function bgDraw(){if(bgCanvas&&bgMatch)drawBackground(bgCanvas.getContext('2d'),bgMatch,{width:bgCanvas.width,height:bgCanvas.height,tick:bgMatch.tick});}
+function bgStart(book){
+ const m=startBackgroundMatch(book);if(!m)return false;
+ bgMatch=m;bgSaved=false;
+ if(!bgCanvas){bgCanvas=document.createElement('canvas');bgCanvas.id='bg-match';
+  bgCanvas.width=640;bgCanvas.height=360;bgCanvas.setAttribute('aria-hidden','true');
+  document.body.prepend(bgCanvas);}
+ bgEvent(bgMatch,{phase:'planejar',progress:5});bgDraw();
+ clearInterval(bgTimer);
+ bgTimer=setInterval(()=>{if(document.hidden||!bgMatch||bgMatch.done)return;bgIdle(bgMatch);bgDraw();},9000);
+ return true;
+}
+function bgProgress(phase,progress){if(!bgMatch)return;bgEvent(bgMatch,{phase,progress});bgDraw();
+ if(bgMatch.done)bgFinish();}
+async function bgFinish(){
+ if(bgSaved||!bgMatch?.done)return;bgSaved=true;clearInterval(bgTimer);
+ const session=bgSession(bgMatch);
+ try{localStorage.setItem('sala-partida-sessao',JSON.stringify(session));}catch{}
+ const dl=(name,blob)=>{const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);};
+ dl('escola-partida-sessao.json',new Blob([JSON.stringify(session,null,2)],{type:'application/json'}));
+ try{const video=await recordTimelapse(bgCanvas,bgMatch,{seconds:8});
+  if(video)dl('escola-partida-replay.'+video.ext,video.blob);}catch{}
 }
 function init(){
   const sel=$('#lang');
@@ -142,6 +173,8 @@ function init(){
   try{tem=tem||JSON.parse(localStorage.getItem('sala-livros')||'[]').length>0;}catch{}
   if(!tem){e.preventDefault();showStep(1);$('#booksStatus').textContent=t('bookRequired');$('#books').focus();}};
   $('#books').onchange=e=>addBooks([...e.target.files]);
+ try{livros=JSON.parse(localStorage.getItem('sala-livros')||'[]');
+  if(livros.length){$('#nextOptions').hidden=false;bgStart(livros[0]);}}catch{}
   $('#optTrainBooks').onclick=()=>{$('#topic').value=booksTopic();$('#moreSchool').open=true;$('#train').scrollIntoView({behavior:'smooth'});$('#train').click();};
   $('#optAskBooks').onclick=()=>{$('#task').value=t('askBooks')+': '+booksTopic();showStep(2);};
   $('#optExamBooks').onclick=()=>{$('#topic').value=booksTopic();$('#moreSchool').open=true;$('#exam').scrollIntoView({behavior:'smooth'});$('#exam').click();};
@@ -180,6 +213,6 @@ $('#loadExample').onclick=()=>{renderSubjects();$('#topic').value=EXAMPLE_SCHOOL
   $('#clearStats').onclick=()=>{localStorage.removeItem('sala-stats');renderStats();};
   $('#spotify').href=SPOTIFY_PLAYLIST_URL;
   try{createMusic({bgMount:$('#music')});}catch{}
-  if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js?v=rev8',{updateViaCache:'none'}).catch(()=>{});
+  if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js?v=fundo1',{updateViaCache:'none'}).catch(()=>{});
 }
 init();

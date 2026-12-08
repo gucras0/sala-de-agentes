@@ -18,3 +18,5 @@ details summary{min-height:48px;display:flex;align-items:center;cursor:pointer;f
 .room summary{font-size:1.05rem}
 .minecraft-btn{display:flex;align-items:center;justify-content:center;min-height:52px;border:2px solid #17243d;border-radius:14px;padding:12px;background:#fff;color:#17243d;font-weight:700;text-decoration:none;margin:6px 0}
 .file-btn{display:flex;align-items:center;justify-content:center;min-height:52px;border:2px solid #17243d;border-radius:14px;padding:12px;background:#fff;color:#17243d;font-weight:700;cursor:pointer;margin:6px 0;text-align:center}
+
+#bg-match{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;opacity:.32;pointer-events:none}
