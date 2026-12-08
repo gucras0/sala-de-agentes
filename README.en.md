@@ -32,7 +32,7 @@ A Rubik's Cube Human Rights project. Open source.
 
 - **Automatic, no extra button:** when you add a book (or reopen with a book saved on the device), the match starts by itself behind the interface; the task's real progress raises the work, layer by layer.
 - **Book required:** without a book, the match does not start. Each layer is built by one of the school's 11 agents and quotes a passage from the book, so viewers can see what they understood from it.
-- **They build and chat:** a building, world or monument rises with positive reinforcement at each layer; between one part and the next they chat with light humour. It is local staging: no extra AI call and no cost to your key.
+- **They build and chat:** a building, world or monument rises with positive reinforcement at each layer; between one part and the next they chat with light humour. It is local staging: no extra AI call and no cost to your key. Each AI says its unique session code whenever it speaks.
 - **Camera and feedback:** cinema shots, orbit, crane, close-up, top view, isometric overview and fly; viewers give 💚/👎 and the reinforced shot appears more in the next replays, only on this device.
 - **Saved replays:** up to 20 previous sessions stay on the device, without duplicates, so you can download the JSON again; clearing the site data erases the replays.
 - **MP4 and YouTube:** when it finishes, it automatically downloads the session as JSON and the timelapse as MP4 (if the browser only knows WebM, the filename says WebM), with title, description and tags ready; uploading to YouTube is only to your account, the key never goes in the file, and check the book passages in the session before sharing.

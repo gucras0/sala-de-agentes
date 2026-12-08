@@ -2,6 +2,18 @@
 // obrigatório — cada camada cita um trecho do livro da pessoa.
 // Encenação local, sem chamada de IA extra e sem gastar chave.
 export const BG_AGENTS=[['Gemini','#4285f4'],['ChatGPT','#10a37f'],['NVIDIA','#76b900'],['Claude','#d97757'],['Grok','#8e9aaf'],['DeepSeek','#4d6bfe'],['Qwen','#6c3ce9'],['Kimi','#00b4a2'],['GLM','#3859ff'],['Breeze','#e8590c'],['TAIDE','#c2255c']];
+// Cada IA tem um código único nesta sessão e diz o código sempre
+// que fala: prefixo do nome + sufixo da semente da sessão. Outra
+// sessão, outro código; nenhuma IA repete o código da outra.
+export function sessionCodes(seed=`${Date.now()}-${Math.random()}`){
+ const seen=new Set();
+ return BG_AGENTS.map(([name],i)=>{
+  let h=2166136261;const s=`${seed}|${name}`;
+  for(let j=0;j<s.length;j++){h^=s.charCodeAt(j);h=Math.imul(h,16777619)}
+  let code;do{h=Math.imul(h^h>>>15,2246822519);h^=h>>>13;
+   code=`${name.replace(/[^A-Za-z]/g,'').slice(0,3).toUpperCase()}-${(h>>>0).toString(36).toUpperCase().padStart(6,'0').slice(-6)}`;
+  }while(seen.has(code));seen.add(code);return code;});
+}
 export function bookExcerpts(text='',max=24){
  const clean=String(text).replace(/\s+/g,' ').trim();
  if(!clean)return[];
@@ -11,11 +23,11 @@ export function bookExcerpts(text='',max=24){
  return out.length?out:[clean.slice(0,160)];
 }
 // Sem livro (título + texto), não há partida: retorna null.
-export function startBackgroundMatch(book){
+export function startBackgroundMatch(book,seed){
  if(!book?.nome||!String(book.texto||'').trim())return null;
  const excerpts=bookExcerpts(book.texto);
  if(!excerpts.length)return null;
- return {book:{title:book.nome,excerpts},blocks:[],chat:[],events:[],tick:0,layer:0,agent:0,done:false,auto:true};
+ return {book:{title:book.nome,excerpts},codes:sessionCodes(seed),blocks:[],chat:[],events:[],tick:0,layer:0,agent:0,done:false,auto:true};
 }
 export function bgEvent(m,{phase='traduzir',progress=0}={}){
  if(!m?.book)return null; // livro obrigatório, sempre
@@ -23,26 +35,26 @@ export function bgEvent(m,{phase='traduzir',progress=0}={}){
  const target=Math.max(m.blocks.length,Math.round(Math.min(100,progress)/100*96));
  while(m.blocks.length<target){const i=m.blocks.length;
   m.blocks.push({x:i%8,y:Math.floor(i/8),agent:Math.floor(i/8)%BG_AGENTS.length,layer:Math.floor(i/8),
-   excerpt:m.book.excerpts[Math.floor(i/8)%m.book.excerpts.length]});}
+   code:m.codes[Math.floor(i/8)%BG_AGENTS.length],excerpt:m.book.excerpts[Math.floor(i/8)%m.book.excerpts.length]});}
  m.layer=m.blocks.length?m.blocks[m.blocks.length-1].layer:0;
  m.agent=m.layer%BG_AGENTS.length;
  const [name,color]=BG_AGENTS[m.agent];
  const excerpt=m.book.excerpts[m.layer%m.book.excerpts.length];
- const line=`Minha camada, do livro: “${excerpt}”`;
- m.chat=[{agent:name,color,text:line},...m.chat].slice(0,6);
- m.events.push({t:Date.now(),phase,progress:Math.round(progress),blocks:m.blocks.length,agent:name,line,excerpt});
+ const code=m.codes[m.agent];const line=`[${code}] Minha camada, do livro: “${excerpt}”`;
+ m.chat=[{agent:name,code,color,text:line},...m.chat].slice(0,6);
+ m.events.push({t:Date.now(),phase,progress:Math.round(progress),blocks:m.blocks.length,agent:name,code,line,excerpt});
  if(phase==='pronto'||progress>=100)m.done=true;
  return m;
 }
 export function bgIdle(m){
  if(!m?.book||m.done)return m;m.tick++;m.agent=m.tick%BG_AGENTS.length;
  const [name,color]=BG_AGENTS[m.agent];
- m.chat=[{agent:name,color,text:'Construindo do livro, sem pressa e sem câimbra. Reforço positivo pra quem acertou.'},...m.chat].slice(0,6);
+ m.chat=[{agent:name,code:m.codes[m.agent],color,text:`[${m.codes[m.agent]}] Construindo do livro, sem pressa e sem câimbra. Reforço positivo pra quem acertou.`},...m.chat].slice(0,6);
  return m;
 }
 export function bgSession(m){
  return {kind:'escola-partida-fundo',version:1,auto:true,title:m.book.title,
-  exportedAt:new Date().toISOString(),agents:BG_AGENTS.map(a=>a[0]),
+  exportedAt:new Date().toISOString(),agents:BG_AGENTS.map((a,i)=>({name:a[0],code:m.codes[i]})),codes:m.codes,
   events:m.events,blocks:m.blocks,done:m.done,
   youtube:`Título: As IAs construindo o mundo de “${m.book.title}” — partida automática da Escola de Agentes\n\nDescrição: Timelapse gravado no aparelho da pessoa. Cada camada cita um trecho do livro. Suba na sua conta em youtube.com/upload.\n\nEscola de Agentes: https://gucras0.github.io/sala-de-agentes/\nTags: escola de agentes, minetest, livro, IA, timelapse, Rubik's Cube Human Rights\n`};
 }

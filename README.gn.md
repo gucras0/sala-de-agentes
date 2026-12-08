@@ -32,7 +32,7 @@ Rubik's Cube Human Rights rembiapo. Código ojepe'áva.
 
 - **Ijehegui, votõ ambué'ỹre:** remoinge jave peteĩ aranduka (térã reipe'a jey aranduka oñeñongatúva tembiporúpe ndive), ñembosarái oñepyrũ ijehegui ñembojoja tapykue; tembiapo jehechakuaa añetéva omopu'ã mba'e apo, pehẽngue pehẽnguépe.
 - **Aranduka tekotevẽ:** aranduká'ỹre, ñembosarái ndoñepyrũi. Peteĩteĩ pehẽngue ojapo peteĩ 11 agente mbo'ehao peguáva ha omombe'u peteĩ aranduka pehẽngue, ohecháva ohecha hag̃ua mba'épa oikuaa chugui.
-- **Ojapo ha oñe'ẽ:** óga, yvóra térã mba'e tuicháva opu'ã mbarete porã ndive peteĩteĩ pehẽnguépe; peteĩ vore ha ambue mbytépe oñe'ẽ pukavýre michĩva. Ko'ápe ojejapo: ndaipóri IA ñehenói ambuéva ha ndaipóri nde llave rehegua ñegasta.
+- **Ojapo ha oñe'ẽ:** óga, yvóra térã mba'e tuicháva opu'ã mbarete porã ndive peteĩteĩ pehẽnguépe; peteĩ vore ha ambue mbytépe oñe'ẽ pukavýre michĩva. Ko'ápe ojejapo: ndaipóri IA ñehenói ambuéva ha ndaipóri nde llave rehegua ñegasta. Peteĩteĩ IA oñe'ẽ vove, he'i ikódigo de sesión peteĩ añóva.
 - **Kámara ha ñembohovái:** ta'anga cine pegua, jeréva, grua, hi'aguĩva, yvate guive jehecha, jehecha isométrico ha mberu; ohecháva ome'ẽ 💚/👎 ha ta'anga omombaretéva ojehecha hetave ñembosarái jey oúvape, ko tembiporúpe añónte.
 - **Ñembosarái jey oñeñongatúva:** 20 ñembosarái ymaguare peve opyta tembiporúpe, oñembojojá'ỹre, JSON remboguejy jey hag̃ua; remopotĩ jave sitio mba'ekuaa, oñembogue ñembosarái jey.
 - **MP4 ha YouTube:** opa jave, omboguejy ijehegui ñembosarái JSON ramo ha timelapse MP4 ramo (navegador oikuaa ramo WebM añónte, archivo réra he'i WebM), téra, ñemombe'u ha etiqueta oĩma; remoinge YouTube-pe nde cuenta-pe añónte, llave araka'eve ndoikéi archivo-pe, ha rehecha aranduka pehẽngue ñembosaráipe remboja'o mboyve.

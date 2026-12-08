@@ -32,7 +32,7 @@ Rubik's Cube Human Rights projesi. Açık kaynak.
 
 - **Otomatik, ekstra düğme yok:** bir kitap eklediğinizde (veya cihazda kayıtlı bir kitapla yeniden açtığınızda), maç arayüzün arkasında kendiliğinden başlar; görevin gerçek ilerlemesi eseri katman katman yükseltir.
 - **Kitap zorunlu:** kitap olmadan maç başlamaz. Her katmanı okulun 11 ajanından biri inşa eder ve kitaptan bir alıntı yapar; böylece izleyenler onların kitaptan ne anladığını görür.
-- **İnşa eder ve sohbet ederler:** bina, dünya ya da anıt her katmanda olumlu pekiştirmeyle yükselir; bölümler arasında hafif mizahla sohbet ederler. Bu yerel bir sahnelemedir: ekstra AI çağrısı yok ve anahtarınızdan harcama yok.
+- **İnşa eder ve sohbet ederler:** bina, dünya ya da anıt her katmanda olumlu pekiştirmeyle yükselir; bölümler arasında hafif mizahla sohbet ederler. Bu yerel bir sahnelemedir: ekstra AI çağrısı yok ve anahtarınızdan harcama yok. Her yapay zekâ, her konuştuğunda benzersiz oturum kodunu söyler.
 - **Kamera ve geri bildirim:** sinema çekimleri, yörünge, vinç, yakın çekim, yukarıdan görünüm, izometrik genel bakış ve sinek; izleyenler 💚/👎 verir ve pekiştirilen çekim sonraki tekrarlarda daha sık görünür, yalnızca bu cihazda.
 - **Kayıtlı tekrarlar:** önceki en fazla 20 oturum, yinelenmeden cihazda kalır, böylece JSON yeniden indirilebilir; site verilerini temizlemek tekrarları siler.
 - **MP4 ve YouTube:** bitince oturum JSON, hızlandırılmış çekim MP4 olarak kendiliğinden indirilir (tarayıcı yalnızca WebM biliyorsa dosya adı WebM der), başlık, açıklama ve etiketler hazırdır; YouTube'a yükleme yalnızca kendi hesabınızda olur, anahtar asla dosyaya girmez ve paylaşmadan önce oturumdaki kitap alıntılarını kontrol edin.

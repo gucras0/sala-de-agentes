@@ -10,7 +10,8 @@ assert.ok(m.blocks.length>0&&m.blocks[0].excerpt,'camada cita trecho do livro');
 assert.match(m.chat[0].text,/do livro/);
 const b=m.blocks.length;bgIdle(m);assert.equal(m.blocks.length,b,'espera não finge progresso');
 bgEvent(m,{phase:'pronto',progress:100});assert.equal(m.done,true);
-const s=bgSession(m);assert.equal(s.auto,true);assert.match(s.youtube,/youtube\.com\/upload/);
+assert.equal(new Set(m.codes).size,11,'código único por IA');assert.ok(m.chat.every(c=>c.text.includes(`[${c.code}]`)),'cada IA diz seu código');assert.notDeepEqual(startBackgroundMatch(book,'sessao-a').codes,startBackgroundMatch(book,'sessao-b').codes,'outra sessão, outro código');
+const s=bgSession(m);assert.equal(s.auto,true);assert.deepEqual(s.codes,m.codes);assert.ok(s.agents.every(a=>a.name&&a.code));assert.match(s.youtube,/youtube\.com\/upload/);
 assert.equal(pickVideoMime(t=>t==='video/mp4'),'video/mp4');
 assert.equal(pickVideoMime(t=>t.includes('webm')),'video/webm;codecs=vp9');
 assert.equal(timelapsePlan(m.events).length,m.events.length);
@@ -22,7 +23,7 @@ assert.ok(app.includes('bgStart(livros[0])'),'livro adicionado liga sozinho');
 assert.ok(app.includes("localStorage.getItem('sala-livros')"),'restaura e liga ao abrir');
 assert.ok(app.includes('recordTimelapse')&&app.includes('escola-partida-replay.'));
 assert.ok(css.includes('#bg-match')&&css.includes('pointer-events:none'));
-assert.ok(app.includes("sw.js?v=fundo1"));
+assert.ok(app.includes("sw.js?v=codigo1"));
 // artigos coreanos citados na documentação
 const docs=fs.readFileSync(new URL('../docs/README.md',import.meta.url),'utf8');
 for(const cite of ['LIM','PARK','10.22804/kjep.2015.12.2.004','10.1080/03050068.2022.2147633','10.1080/03050068.2020.1812233'])

@@ -32,7 +32,7 @@ Rubik's Cube Human Rights kin. Inim-dù bad.
 
 - **Igi-šà-ta, šu-tur nu:** dub šúm-zu (u3 dub ĝeš-šu-a ĝál bad-zu), é-dub-ba-a kin igi-šà-ta i-zi; kin zi-zu-da dù-zu, muru4 muru4-ta íl.
 - **Dub a-na:** dub nu-ĝál, kin nu-i-zi. Muru4 diš-diš é-dub-ba-a 11 ĝeštug-kin diš dù, u3 dub inim-tur šar, igi-du8-zu a-na zu-zu igi-šúm.
-- **Dù u3 inim:** é, ki u3 é-gal muru4-ta hul šà-šúm-ta íl; kin-kin mûru-a inim hul-tur dù. Ki-a kin: ĝeštug-kin šu-tur nu, šà-inim-zu kù nu-šub.
+- **Dù u3 inim:** é, ki u3 é-gal muru4-ta hul šà-šúm-ta íl; kin-kin mûru-a inim hul-tur dù. Ki-a kin: ĝeštug-kin šu-tur nu, šà-inim-zu kù nu-šub. ĝeštug-kin diš-diš inim šúm-ta, kin-igi-a mu-šid diš-àm inim-šà šúm.
 - **Igi-šà u3 šà-šúm:** igi-šà gal, har-ĝen, ĝeš-íl, igi-tur, an-ta igi, igi-šà dù-a u3 mušen-tur; igi-du8 💚/👎 šúm, u3 igi šà-šúm-ta ĝen-a har-ĝen-a gal, ĝeš-šu ki-a-àm.
 - **Har-ĝen ĝál-a:** 20 kin har-ta ĝeš-šu-a ĝál, tab nu, JSON šu-ti jey-šè; ki-šà inim-tur šub-zu, har-ĝen šub.
 - **MP4 u3 YouTube:** kin til-zu, kin JSON-ta u3 a-na-tur MP4-ta i-šub (igi-šà WebM-àm zu, dub mu WebM šar), mu, inim u3 mu-tur ĝál; YouTube-šè za-e ki-zu-àm, šà-inim dub-šà nu-ĝen, u3 dub inim-tur kin-a igi-šúm šar mboyve.

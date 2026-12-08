@@ -32,7 +32,7 @@ Projekt Rubik's Cube Human Rights. Odprta koda.
 
 - **Samodejno, brez dodatnega gumba:** ko dodate knjigo (ali znova odprete s knjigo, shranjeno v napravi), se partija sama zažene za vmesnikom; dejanski napredek naloge dviga delo plast za plastjo.
 - **Knjiga je obvezna:** brez knjige se partija ne začne. Vsako plast zgradi ena od 11 agentk šole in navede odlomek iz knjige, da gledalci vidijo, kaj so iz nje razumele.
-- **Gradijo in se pogovarjajo:** stavba, svet ali spomenik se dviga s pozitivno okrepitvijo pri vsaki plasti; med deli se pogovarjajo z lahkotnim humorjem. To je lokalna uprizoritev: brez dodatnega klica umetne inteligence in brez porabe vašega ključa.
+- **Gradijo in se pogovarjajo:** stavba, svet ali spomenik se dviga s pozitivno okrepitvijo pri vsaki plasti; med deli se pogovarjajo z lahkotnim humorjem. To je lokalna uprizoritev: brez dodatnega klica umetne inteligence in brez porabe vašega ključa. Vsaka UI vedno, ko govori, pove svojo edinstveno kodo seje.
 - **Kamera in povratne informacije:** filmski posnetki, orbita, žerjav, bližnji posnetek, pogled od zgoraj, izometrični pregled in muha; gledalci dajo 💚/👎 in okrepljeni posnetek se v naslednjih ponovitvah pojavi pogosteje, samo v tej napravi.
 - **Shranjene ponovitve:** do 20 prejšnjih sej ostane v napravi, brez podvajanja, za ponovni prenos JSON; brisanje podatkov spletnega mesta izbriše ponovitve.
 - **MP4 in YouTube:** ob koncu se seja v JSON in časovni posnetek v MP4 samodejno preneseta (če brskalnik pozna samo WebM, ime datoteke pove WebM), s pripravljenim naslovom, opisom in oznakami; nalaganje na YouTube je samo na vaš račun, ključ nikoli ne gre v datoteko, in pred deljenjem preverite odlomke iz knjige v seji.

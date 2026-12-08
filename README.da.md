@@ -32,7 +32,7 @@ Et projekt af Rubik's Cube Human Rights. Åben kildekode.
 
 - **Automatisk, uden ekstra knap:** når du tilføjer en bog (eller genåbner med en bog gemt på enheden), starter kampen af sig selv bag grænsefladen; opgavens virkelige fremskridt rejser værket, lag for lag.
 - **Bog påkrævet:** uden bog starter kampen ikke. Hvert lag bygges af en af skolens 11 agenter og citerer et uddrag fra bogen, så seerne kan se, hvad de forstod af den.
-- **De bygger og taler sammen:** bygningen, verdenen eller monumentet rejser sig med positiv forstærkning ved hvert lag; mellem delene taler de sammen med let humor. Det er en lokal iscenesættelse: intet ekstra AI-kald og intet forbrug af din nøgle.
+- **De bygger og taler sammen:** bygningen, verdenen eller monumentet rejser sig med positiv forstærkning ved hvert lag; mellem delene taler de sammen med let humor. Det er en lokal iscenesættelse: intet ekstra AI-kald og intet forbrug af din nøgle. Hver AI siger sin unikke sessionskode, hver gang den taler.
 - **Kamera og feedback:** filmindstillinger, kredsløb, kran, nærbillede, udsigt oppefra, isometrisk overblik og flue; seerne giver 💚/👎, og den forstærkede indstilling dukker mere op i de næste genafspilninger, kun på denne enhed.
 - **Gemte genafspilninger:** op til 20 tidligere sessioner bliver på enheden, uden dubletter, så du kan downloade JSON igen; sletter du webstedets data, slettes genafspilningerne.
 - **MP4 og YouTube:** når det er færdigt, downloades sessionen automatisk som JSON og timelapsen som MP4 (hvis browseren kun kan WebM, siger filnavnet WebM), med titel, beskrivelse og tags klar; upload til YouTube sker kun på din konto, nøglen kommer aldrig med i filen, og tjek boguddragene i sessionen, før du deler.

@@ -32,7 +32,7 @@ Projekt Rubik's Cube Human Rights. Kod otwarty.
 
 - **Automatycznie, bez dodatkowego przycisku:** po dodaniu książki (lub ponownym otwarciu z książką zapisaną na urządzeniu) mecz sam uruchamia się za interfejsem; rzeczywisty postęp zadania wznosi dzieło, warstwa po warstwie.
 - **Książka wymagana:** bez książki mecz się nie rozpoczyna. Każdą warstwę buduje jedna z 11 agentek szkoły i cytuje fragment książki, aby widzowie mogli zobaczyć, co z niej zrozumiały.
-- **Budują i rozmawiają:** budynek, świat lub pomnik rośnie przy pozytywnym wzmocnieniu na każdej warstwie; między jedną częścią a drugą rozmawiają z lekkim humorem. To lokalna inscenizacja: żadne dodatkowe wywołanie AI i żaden koszt z Twojego klucza.
+- **Budują i rozmawiają:** budynek, świat lub pomnik rośnie przy pozytywnym wzmocnieniu na każdej warstwie; między jedną częścią a drugą rozmawiają z lekkim humorem. To lokalna inscenizacja: żadne dodatkowe wywołanie AI i żaden koszt z Twojego klucza. Każda AI za każdym razem, gdy mówi, podaje swój unikalny kod sesji.
 - **Kamera i opinie:** ujęcia filmowe, orbita, dźwig, zbliżenie, widok z góry, przegląd izometryczny i mucha; widzowie dają 💚/👎, a wzmocnione ujęcie pojawia się częściej w kolejnych powtórkach, tylko na tym urządzeniu.
 - **Zapisane powtórki:** do 20 poprzednich sesji zostaje na urządzeniu, bez duplikatów, aby ponownie pobrać JSON; wyczyszczenie danych witryny usuwa powtórki.
 - **MP4 i YouTube:** po zakończeniu automatycznie pobiera sesję jako JSON i timelapse jako MP4 (jeśli przeglądarka zna tylko WebM, nazwa pliku mówi WebM), z gotowym tytułem, opisem i tagami; przesyłanie na YouTube odbywa się tylko na Twoje konto, klucz nigdy nie trafia do pliku, a przed udostępnieniem sprawdź fragmenty książki w sesji.
