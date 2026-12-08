@@ -14,7 +14,7 @@ Pensa numa escola de verdade, só que as alunas e professoras são IAs e a escol
 
 **A parte da escola mesmo** fica em **Mais opções**, sem competir com a tela única: uma IA treina a outra no seu conteúdo, com reforço positivo específico — a professora diz exatamente o que a aluna acertou, não elogio vazio, e mostra onde ela tropeçou. Boletim, prova, caderno, formatura, treinamento, estatísticas e biblioteca moram lá.
 
-Ninguém precisa usar a sala direto: o mesmo conector guiado mora dentro do [Tradutor de Livros RPG](https://gucras0.github.io/Tradutor-ccxp-pax-tokyogameshow-vibecods/), na primeira página — ligue a escola, cole a segunda chave e a IA forte só corrige o que a auditoria apontar.
+**Separação (decisão de 08/12/2026): a escola saiu do Tradutor e a Sala continua separada, com a escola dela aqui.** Treino, prova, boletim, caderno e formatura moram neste site; o [Tradutor de Livros RPG](https://github.com/gucras0/Tradutor-ccxp-pax-tokyogameshow-vibecods) traduz livros, sem escola embutida. O histórico de quando os dois andavam juntos (conector guiado, `qualidade.js` idêntico nos dois repos, revisões conjuntas) fica registrado no changelog e no diário, sem apagar.
 
 **IA Labs começa desligado.** O experimental (partida de fundo, voxel, Golly) está OFF em toda abertura, mesmo colando a API. Quem quiser liga no ON/OFF; quem não quiser nem vê. Tarefa e treino funcionam igual sem ele.
 
@@ -31,6 +31,7 @@ Gemini, Claude, ChatGPT/OpenAI, DeepSeek, Mistral, Groq, NVIDIA, OpenRouter, xAI
 
 ## Roadmap
 - [x] Escola KISS em tela única: tarefa/livros, chave opcional ali mesmo, um botão, resposta; resto em Mais opções recolhido, rodapé recolhido
+- [x] Separação: escola fora do Tradutor, Sala separada com a escola dela (08/12/2026, histórico preservado)
 - [x] Abertura leve medida (`labs41`): JS crítico 131.554 → 68.853 bytes, lazy de fundo/voxel/música/livros/qualidade, pré-cache só do crítico + pt/en, cache de resposta na aba e erro legível sem chave/matéria — diário em `diario-de-desenvolvimento.md`
 - [x] APIs com a chave da pessoa, só na aba; simples pra barata, difícil pra forte, escalada automática
 - [x] Uma IA treina a outra no conteúdo da pessoa: boletim, prova, caderno, formatura, reforço positivo
