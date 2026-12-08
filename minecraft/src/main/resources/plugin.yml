@@ -1,0 +1,18 @@
+name: EscolaDeAgentes
+version: 1.0.0
+main: br.rubikscube.escola.EscolaPlugin
+api-version: '1.21'
+author: guca0, Rubik's Cube Human Rights
+description: A escola das IAs no Minecraft - salas, camera, boletim, prova e formatura.
+commands:
+  escola:
+    description: Escola de agentes de IA
+    usage: /escola <construir|camera|tarefa|treinar|prova|boletim|formatura|ajuda>
+    aliases: [agentes]
+permissions:
+  escola.usar:
+    description: Usar a escola de agentes
+    default: true
+  escola.admin:
+    description: Construir a escola e gastar as chaves do servidor
+    default: op

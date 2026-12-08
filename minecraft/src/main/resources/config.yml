@@ -1,0 +1,53 @@
+# Escola de Agentes — Minecraft (Paper 1.21)
+# As chaves ficam SÓ no servidor, neste arquivo. Nunca peça chave no chat.
+# Sem nenhuma chave, a escola roda em modo demonstração (respostas simuladas,
+# ditas como simuladas) pra você ver as salas, a câmera e a interação.
+#
+# Cada sala é um agente: a barata resolve o simples, a forte pega o difícil
+# e treina a fraca. Ordem da lista = da mais barata pra mais forte.
+salas:
+  - nome: "Matemática"
+    agente: "Aluna"
+    provedor: gemini
+    modelo: "gemini-2.5-flash-lite"
+    nivel: barata
+  - nome: "Português"
+    agente: "Aluna de Línguas"
+    provedor: chatgpt
+    modelo: "gpt-4.1-nano"
+    nivel: barata
+  - nome: "Ciências"
+    agente: "Monitora"
+    provedor: nvidia
+    modelo: "meta/llama-3.3-70b-instruct"
+    nivel: media
+  - nome: "Sala da Professora"
+    agente: "Professora"
+    provedor: claude
+    modelo: "claude-sonnet-4-5"
+    nivel: forte
+
+# tipo: openai (compatível: OpenAI, NVIDIA, DeepSeek, Mistral, Groq, OpenRouter, xAI)
+#       anthropic (Claude) | gemini (Google)
+provedores:
+  gemini:
+    tipo: gemini
+    endpoint: "https://generativelanguage.googleapis.com/v1beta/models"
+    chave: ""
+  chatgpt:
+    tipo: openai
+    endpoint: "https://api.openai.com/v1/chat/completions"
+    chave: ""
+  nvidia:
+    tipo: openai
+    endpoint: "https://integrate.api.nvidia.com/v1/chat/completions"
+    chave: ""
+  claude:
+    tipo: anthropic
+    endpoint: "https://api.anthropic.com/v1/messages"
+    chave: ""
+
+# Pedagogia: presença, simplicidade, espírito de família (marista) +
+# aprender fazendo, erro como material (construtivismo). Inspiração declarada,
+# sem vínculo com o Colégio Marista Arquidiocesano nem com a Rede Marista.
+interacao-automatica: true

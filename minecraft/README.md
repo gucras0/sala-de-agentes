@@ -1,0 +1,117 @@
+# Escola de Agentes no Minecraft e no Minetest 🏫⛏️
+
+Anon, direto ao ponto: é a escola das IAs dentro do jogo. Quatro salas,
+uma IA em cada uma. A barata resolve o simples, a forte pega o difícil e
+treina a fraca. Tem **câmera** pra você ver elas interagindo, **reforço
+positivo** (corações, notas musicais e som) quando acertam, **boletim,
+prova e formatura** com diploma em livro.
+
+Sem chave nenhuma já roda em **modo demonstração** — respostas simuladas,
+ditas como simuladas — pra você ver a escola antes de gastar fichinha.
+Com chave, a chave é **do servidor**, fica no arquivo de config, nunca
+no chat. Não cole chave no chat do jogo. Nunca.
+
+Versão web da mesma escola: https://gucras0.github.io/sala-de-agentes/
+
+---
+
+## Minecraft (Paper 1.21) — 2 minutos
+
+Você precisa de um servidor **Paper 1.21** (não é plugin de Bukkit velho,
+não é mod de Forge/Fabric). Java 21.
+
+1. Pegue o jar. Dois jeitos:
+   - **Compilar (recomendado):** `mvn package` nesta pasta → sai
+     `target/escola-de-agentes-1.0.0.jar`.
+   - **Sem compilar:** o jar pronto está em
+     `escola-de-agentes-1.0.0.jar.b64` (o GitHub aqui só aceita texto,
+     então ele vai em base64). Decodifique:
+     `base64 -d escola-de-agentes-1.0.0.jar.b64 > escola-de-agentes-1.0.0.jar`
+     No Windows PowerShell:
+     `[IO.File]::WriteAllBytes("escola-de-agentes-1.0.0.jar",[Convert]::FromBase64String((Get-Content -Raw escola-de-agentes-1.0.0.jar.b64)))`
+2. Jogue o `.jar` na pasta `plugins/` do servidor e reinicie.
+3. Abra `plugins/EscolaDeAgentes/config.yml` e cole as chaves que você
+   tiver (Gemini, ChatGPT, NVIDIA, Claude). Sem chave = demonstração.
+4. Entre no jogo, fique num lugar plano e digite:
+
+```
+/escola construir
+```
+
+Pronto, a escola sobe onde você está: Matemática, Português, Ciências e
+a Sala da Professora, com quadro, carteiras, estante e um agente em cada.
+
+## Minetest / Luanti — 2 minutos
+
+Grátis, FOSS, roda até no Android. Precisa de um jogo com `default`
+(Minetest Game / Luanti padrão).
+
+1. Copie a pasta `minetest/escola_agentes` pra `mods/` do seu mundo.
+2. A textura e o som vão em base64 pelo mesmo motivo. Decodifique dentro
+   da pasta do mod:
+   `base64 -d textures/escola_agente.png.b64 > textures/escola_agente.png`
+   `base64 -d sounds/escola_reforco.ogg.b64 > sounds/escola_reforco.ogg`
+3. Ative o mod no mundo.
+4. Pra usar IA de verdade, no `minetest.conf` libere o HTTP e cole as
+   chaves do servidor:
+
+```
+secure.http_mods = escola_agentes
+escola_chave_gemini = ...
+escola_chave_chatgpt = ...
+escola_chave_nvidia = ...
+escola_chave_claude = ...
+```
+
+5. No jogo: `/escola construir`. Mesmos comandos do Minecraft.
+
+---
+
+## Comandos (os dois jogos)
+
+| Comando | O que faz |
+|---|---|
+| `/escola construir` | levanta as 4 salas onde você está |
+| `/escola camera tour` | a câmera passeia pelas salas vendo elas interagindo |
+| `/escola camera <sala>` | câmera fixa numa sala |
+| `/escola camera sair` | volta pro seu corpo |
+| `/escola tarefa <texto>` | manda uma tarefa: a barata tenta primeiro, se falhar ou responder curto a próxima assume sozinha |
+| `/escola treinar <tema>` | a aluna tenta, a professora corrige começando pelo que ela acertou, e o termo vai pro caderno |
+| `/escola prova [tema]` | a professora pergunta, a aluna responde, nota de 0 a 10 |
+| `/escola boletim` | acertos por sala + média das provas |
+| `/escola formatura` | média ≥ 7 ou 3 acertos: diploma em livro + fogos |
+
+Exemplo rápido pra testar sem chave:
+
+```
+/escola construir
+/escola camera tour
+/escola tarefa quanto é 2+2?
+/escola treinar frações
+/escola prova
+/escola boletim
+```
+
+## Como a escola pensa
+
+Não é preço, é **treinamento**: cada IA é treinada numa matéria, uma
+treina a outra com o conteúdo que você coloca, e o que ela aprende fica
+no caderno pra reusar sem pagar a professora de novo. Acerto ganha
+**reforço positivo específico** — corações, notas, som alegre e elogio do
+que acertou no processo, não elogio vazio. Erro ganha correção gentil,
+sem punição. Pedagogia marista (presença, simplicidade, espírito de
+família, amor ao trabalho) + construtivismo (aprender fazendo, erro como
+material). Inspiração declarada: sem vínculo com o Colégio Marista
+Arquidiocesano nem com a Rede Marista.
+
+## Quebrou?
+
+Abra um ticket dizendo: Minecraft ou Minetest, versão do servidor, o
+comando que você digitou e o erro do console. Sem chave no ticket,
+obviamente.
+
+## Licença
+
+MIT. Feito por guca0, Rubik's Cube Human Rights.
+Patreon: https://www.patreon.com/c/rubikscubehumanrights ·
+https://humanrights.bio.link/
