@@ -1,7 +1,7 @@
 // Partida automática de pano de fundo: sem botão extra. Livro é
 // obrigatório — cada camada cita um trecho do livro da pessoa.
 // Encenação local, sem chamada de IA extra e sem gastar chave.
-import {createVoxelWorld,voxelBlueprint,applyVoxelOps,playersFromCodes,deliriumLine,drawVoxels,serializeVoxelWorld,apiPlayerCode,personalityFor,trackPlayTime,dailyDiaryEntry,mergeDailyDiary,formatPlayTime,streamerChannels,ADAMASTOR_EXAMPLE,worldFromApiHash,parseTeacherParams,createAutomaton,stepAutomaton,automatonVoxels} from './voxel.js?v=labs26';
+import {createVoxelWorld,voxelBlueprint,applyVoxelOps,playersFromCodes,deliriumLine,drawVoxels,serializeVoxelWorld,apiPlayerCode,personalityFor,trackPlayTime,dailyDiaryEntry,mergeDailyDiary,formatPlayTime,streamerChannels,ADAMASTOR_EXAMPLE,worldFromApiHash,parseTeacherParams,createAutomaton,stepAutomaton,automatonVoxels} from './voxel.js?v=labs27';
 export const BG_AGENTS=[['Gemini','#4285f4'],['ChatGPT','#10a37f'],['NVIDIA','#76b900'],['Claude','#d97757'],['Grok','#8e9aaf'],['DeepSeek','#4d6bfe'],['Qwen','#6c3ce9'],['Kimi','#00b4a2'],['GLM','#3859ff'],['Breeze','#e8590c'],['TAIDE','#c2255c']];
 // Cada IA tem um código único nesta sessão e diz o código sempre
 // que fala: prefixo do nome + sufixo da semente da sessão. Outra

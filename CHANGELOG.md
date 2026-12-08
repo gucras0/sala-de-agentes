@@ -1,3 +1,10 @@
+## ?v=labs27 — Privacidade, CSP, Spotify, Marista, aria e idioma (08/12/2026)
+
+- **Privacidade (LGPD):** documento próprio (`docs/privacidade-lgpd.md`) ligado no rodapé nas 37 línguas — chave só na aba, restrito/só local não sai nem pra LAN, estatísticas no aparelho.
+- **CSP** apertada: `connect-src` sem `ws:`/`wss:` (sem WebSocket no app); **Spotify** segue só link, sem player.
+- **Marista:** exemplo e matérias traduzidos, sem vínculo dito na tela e no doc; clicar numa matéria preenche o tema na língua da interface, não em português.
+- **Aria/idioma:** botão Reparar cache traduzido nas 37 línguas (paridade em teste).
+
 ## ?v=labs26 — Avaliação da tradução corrigida (08/12/2026)
 
 - **`assets/avaliacao.js`** (idêntico nos dois repos, ao lado do `qualidade.js`): conjunto fixo de casos revisados por falante, chrF + exato + glossário + Unicode, relatório por língua e comparação com linha de base. Caso sem `revisadoPor` é rascunho e fica fora da nota; `from`/`to` vazios caem no padrão gn→pt.

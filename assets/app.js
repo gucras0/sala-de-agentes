@@ -1,6 +1,6 @@
-import {PROVIDERS,detectProvider,stripProviderHint,localEndpoint,runSchool,classify,buildPrompt,trainSchool,memoryPrompt,examSchool,reportCard,notebookMarkdown,graduated,EXAMPLE_SCHOOL} from './escola.js?v=labs26';
-import {createMusic,SPOTIFY_PLAYLIST_URL} from './musica.js?v=labs26';
-import {startBackgroundMatch,bgEvent,bgIdle,bgSession,drawBackground,recordTimelapse,saveSessionToLibrary,sessionLibrarySummary,setBackgroundEnabled,createApiMatch,joinApiPlayer,attachBook,mergeDailyDiary,formatPlayTime,streamerChannels,ADAMASTOR_EXAMPLE,parseTeacherParams} from './fundo.js?v=labs26';
+import {PROVIDERS,detectProvider,stripProviderHint,localEndpoint,runSchool,classify,buildPrompt,trainSchool,memoryPrompt,examSchool,reportCard,notebookMarkdown,graduated,EXAMPLE_SCHOOL} from './escola.js?v=labs27';
+import {createMusic,SPOTIFY_PLAYLIST_URL} from './musica.js?v=labs27';
+import {startBackgroundMatch,bgEvent,bgIdle,bgSession,drawBackground,recordTimelapse,saveSessionToLibrary,sessionLibrarySummary,setBackgroundEnabled,createApiMatch,joinApiPlayer,attachBook,mergeDailyDiary,formatPlayTime,streamerChannels,ADAMASTOR_EXAMPLE,parseTeacherParams} from './fundo.js?v=labs27';
 // português, guarani em segundo, inglês em terceiro
 export const LANGS=[['pt','Português'],['gn',"Avañe'ẽ (guarani)"],['en','English'],['es','Español'],['fr','Français'],['ar','العربية'],['da','Dansk'],['de','Deutsch'],['zh','中文'],['ja','日本語'],['ru','Русский'],['sl','Slovenščina'],['uk','Українська'],['az','Azərbaycan'],['it','Italiano'],['rm','Rumantsch'],['fa','فارسی'],['af','Afrikaans'],['zu','isiZulu'],['xh','isiXhosa'],['id','Bahasa Indonesia'],['eo','Esperanto'],['sv','Svenska'],['ga','Gaeilge'],['jv','Basa Jawa'],['zh-TW','繁體中文'],['hi','हिन्दी'],['ko','한국어'],['tr','Türkçe'],['vi','Tiếng Việt'],['th','ไทย'],['pl','Polski'],['nl','Nederlands'],['he','עברית'],['tup','Tupi (tupinambá)'],['sux','Eme-ĝir15 (sumério)'],['ms','Bahasa Melayu']];
 const RTL=new Set(['ar','fa','he']);
@@ -18,7 +18,7 @@ function applyDict(){
 }
 async function setLang(code){
   lang=LANGS.some(l=>l[0]===code)?code:'pt';
-  try{dict=await(await fetch(`assets/i18n/${lang}.json?v=labs26`)).json();}catch{dict={};}
+  try{dict=await(await fetch(`assets/i18n/${lang}.json?v=labs27`)).json();}catch{dict={};}
   localStorage.setItem('sala-lang',lang);$('#lang').value=lang;applyDict();
 }
 // chaves: só memória da aba, nunca localStorage
@@ -113,7 +113,7 @@ function guideNext(){
 function renderSubjects(){const e=$('#subjects');if(!e)return;e.replaceChildren();
  for(const sub of EXAMPLE_SCHOOL.subjects){const b=document.createElement('button');b.className='secondary';
   b.textContent=`${t(sub.key)} · ${t(sub.tier)}`;
-  b.onclick=()=>{$('#topic').value=sub.topic;$('#task').value=sub.topic;$('#moreSchool').open=true;$('#topic').scrollIntoView({behavior:'smooth'});};
+  b.onclick=()=>{const topic=lang==='pt'?sub.topic:t(sub.key);$('#topic').value=topic;$('#task').value=topic;$('#moreSchool').open=true;$('#topic').scrollIntoView({behavior:'smooth'});};
   e.append(b);}}
 function memory(){try{return JSON.parse(localStorage.getItem('sala-memory')||'{"examples":[],"glossary":[]}');}catch{return{examples:[],glossary:[]};}}
 function recordAttempts(list=[]){const a=JSON.parse(localStorage.getItem('sala-attempts')||'[]');
@@ -297,7 +297,7 @@ const iaLabsOn=$('#iaLabsOn');if(iaLabsOn){iaLabsOn.checked=voxelOn;iaLabsOn.onc
   }catch(e){$('#trainStatus').textContent=`${t('error')}: ${e.message||e}`;}
   $('#train').disabled=false;};
   document.querySelectorAll('[data-pg]').forEach(b=>b.onclick=()=>{const n=b.dataset.pg;$('#task').value=t('pg'+n+'Task');$('#topic').value=t('pg'+n);showStep(1);$('#task').focus();});
-$('#loadExample').onclick=()=>{renderSubjects();$('#topic').value=EXAMPLE_SCHOOL.subjects[0].topic;$('#task').value=EXAMPLE_SCHOOL.subjects[0].topic;};
+$('#loadExample').onclick=()=>{renderSubjects();const topic=lang==='pt'?EXAMPLE_SCHOOL.subjects[0].topic:t(EXAMPLE_SCHOOL.subjects[0].key);$('#topic').value=topic;$('#task').value=topic;};
   $('#exam').onclick=async()=>{const topic=$('#topic').value.trim();if(!topic){$('#topic').focus();return;}
   $('#exam').disabled=true;$('#examStatus').textContent=t('working');
   const ev=ev=>{const el=document.querySelector(`#room-${ev.provider} .status`);if(el)el.textContent=ev.type==='start'?`${t('working')} ${ev.model}`:ev.type==='done'?t('done'):t('failed');};
@@ -314,8 +314,8 @@ $('#loadExample').onclick=()=>{renderSubjects();$('#topic').value=EXAMPLE_SCHOOL
   $('#clearStats').onclick=()=>{localStorage.removeItem('sala-stats');renderStats();};
   $('#spotify').href=SPOTIFY_PLAYLIST_URL;
   try{const music=createMusic({bgMount:$('#music')});const mt=$('#musicOn');try{mt.checked=localStorage.getItem('sala-musica-on')!=='0'}catch{}const apply=()=>music.setEnabled(mt.checked);mt.onchange=()=>{try{localStorage.setItem('sala-musica-on',mt.checked?'1':'0')}catch{}apply()};apply();}catch{}
-  const rc=$('#repairCache');if(rc)rc.onclick=async()=>{const m=await import('./qualidade.js?v=labs26');await m.repairCache(window.caches,['sala-agentes-']);location.reload()};
-  if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js?v=labs26',{updateViaCache:'none'}).catch(()=>{});
+  const rc=$('#repairCache');if(rc)rc.onclick=async()=>{const m=await import('./qualidade.js?v=labs27');await m.repairCache(window.caches,['sala-agentes-']);location.reload()};
+  if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js?v=labs27',{updateViaCache:'none'}).catch(()=>{});
 }
 init();
 
