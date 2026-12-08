@@ -1,3 +1,7 @@
+## Separação: escola fora do Tradutor, Sala separada (08/12/2026)
+
+- Decisão do Gustavo registrada em README pt/en, roadmap, `docs/README.md` e diário: a escola sai do Tradutor e a Sala continua separada, com a escola dela (treino, prova, boletim, caderno, formatura aqui). Histórico da fase conjunta preservado, sem apagar. Só documentação nesta rodada; site continua `labs41`.
+
 ## ?v=labs41 — Idioma escolhido fica (08/12/2026)
 
 - Campo: “website muda idioma sozinho”. Causas: dicionário que falhava/expirava aplicava vazio e gravava a preferência por cima; código com região (`pt-BR`, `he-IL`) caía pra pt sobrescrevendo a escolha; abrir o site gravava o idioma do sistema como escolha. Correção: normalizar código, validar dicionário com nova tentativa, falha mantém idioma e preferência com aviso na tela, preferência só grava em escolha da pessoa. Diário pt/en atualizado.
