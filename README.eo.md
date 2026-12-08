@@ -39,6 +39,8 @@ Projekto de Rubik's Cube Human Rights. Malferma kodo.
 
 ## Roadmap
 
+- [x] EleutherAI Minetester (RL · Minetest): https://blog.eleuther.ai/minetester-intro/ — reward relay · lockstep · headless replay (IA Labs, OFF)
+
 - [x] Gvidata lernejo KISS: tasko, laŭvola ŝlosilo, respondo; la resto en Pli da opcioj
 - [x] 11 API-oj kun la ŝlosilo de la persono, nur en la langeto; simpla por la malforta, malfacila por la forta, aŭtomata eskalado
 - [x] Unu IA trejnas la alian pri la enhavo de la persono: atestilo, ekzameno, kajero, diplomiĝo, pozitiva plifortigo

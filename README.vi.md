@@ -39,6 +39,8 @@ Một dự án của Rubik's Cube Human Rights. Mã nguồn mở.
 
 ## Roadmap
 
+- [x] EleutherAI Minetester (RL · Minetest): https://blog.eleuther.ai/minetester-intro/ — reward relay · lockstep · headless replay (IA Labs, OFF)
+
 - [x] Trường hướng dẫn KISS: nhiệm vụ, khóa tùy chọn, câu trả lời; phần còn lại trong Thêm tùy chọn
 - [x] 11 API bằng khóa của chính người dùng, chỉ trong tab; dễ cho bên yếu, khó cho bên mạnh, tự động leo thang
 - [x] Một AI huấn luyện AI còn lại bằng nội dung của người dùng: bảng điểm, bài kiểm tra, vở ghi, tốt nghiệp, củng cố tích cực

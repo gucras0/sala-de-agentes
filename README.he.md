@@ -39,6 +39,8 @@
 
 ## Roadmap
 
+- [x] EleutherAI Minetester (RL · Minetest): https://blog.eleuther.ai/minetester-intro/ — reward relay · lockstep · headless replay (IA Labs, OFF)
+
 - [x] בית ספר מודרך KISS: משימה, מפתח אופציונלי, תשובה; השאר באפשרויות נוספות
 - [x] 11 APIs עם המפתח של האדם, רק בלשונית; קל לזול, קשה לחזק, הסלמה אוטומטית
 - [x] AI אחד מאמן אחר בתוכן של האדם: תעודה, מבחן, מחברת, סיום לימודים, חיזוק חיובי

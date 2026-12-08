@@ -39,6 +39,8 @@ Iphrojekthi ye-Rubik's Cube Human Rights. Ikhodi evulekile.
 
 ## Roadmap
 
+- [x] EleutherAI Minetester (RL · Minetest): https://blog.eleuther.ai/minetester-intro/ — reward relay · lockstep · headless replay (IA Labs, OFF)
+
 - [x] Isikole esiqondisiwe se-KISS: umsebenzi, ukhiye ongakhethwa, impendulo; okunye ku-Ezinye izinketho
 - [x] Ama-API angu-11 ngokhiye womuntu, kuthebhu kuphela; okulula kweshibhile, okunzima kwenamandla, ukukhuphuka okuzenzakalelayo
 - [x] I-AI eyodwa iqeqesha enye ngokuqukethwe komuntu: umbiko, ukuhlolwa, incwadi yokusebenza, ukuthweswa iziqu, ukuqinisa okuhle

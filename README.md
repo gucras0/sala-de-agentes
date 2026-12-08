@@ -39,6 +39,8 @@ Um projeto da Rubik's Cube Human Rights. Código aberto.
 
 ## Roadmap
 
+- [x] EleutherAI Minetester (RL · Minetest): https://blog.eleuther.ai/minetester-intro/ — reward relay · lockstep · headless replay (IA Labs, OFF)
+
 - [x] Escola guiada KISS: tarefa, chave opcional, resposta; resto em Mais opções
 - [x] 11 APIs com a chave da pessoa, só na aba; simples pra barata, difícil pra forte, escalada automática
 - [x] Uma IA treina a outra no conteúdo da pessoa: boletim, prova, caderno, formatura, reforço positivo

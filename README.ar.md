@@ -39,6 +39,8 @@
 
 ## Roadmap
 
+- [x] EleutherAI Minetester (RL · Minetest): https://blog.eleuther.ai/minetester-intro/ — reward relay · lockstep · headless replay (IA Labs, OFF)
+
 - [x] مدرسة موجّهة KISS: مهمة، مفتاح اختياري، إجابة؛ والباقي في مزيد من الخيارات
 - [x] 11 واجهة APIs بمفتاح الشخص، في علامة التبويب فقط؛ بسيط للرخيصة، صعب للقوية، تصعيد تلقائي
 - [x] ذكاء اصطناعي يدرّب الآخر على محتوى الشخص: كشف درجات، اختبار، دفتر، تخرّج، تعزيز إيجابي

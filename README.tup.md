@@ -55,3 +55,7 @@ Rubik's Cube Human Rights mba'e-apobaba. Apobaba kuatia îepe'aba.
 - [x] 🧪 IA Labs — donate for more · Fase Hospital de Saúde Mental das APIs / API Mental Health Hospital phase (top right) with experimental ON/OFF for the light Golly, on by default; Learn more in the bubble with free API examples (Gemini, Groq, OpenRouter, NVIDIA, Mistral — check limits, key only in this tab)
 - [ ] Ehecha mbokendaba añetéba ndive aty Android pe ha emohenda kuatia-mombe'u
 - [ ] Mba'e-apopyra pyahu aty ojeruréba ramo añó ñeha'ã pe
+
+## Roadmap
+
+- [x] EleutherAI Minetester (RL · Minetest): https://blog.eleuther.ai/minetester-intro/ — reward relay · lockstep · headless replay (IA Labs, OFF)

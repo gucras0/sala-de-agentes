@@ -39,6 +39,8 @@ In project da Rubik's Cube Human Rights. Code avert.
 
 ## Roadmap
 
+- [x] EleutherAI Minetester (RL · Minetest): https://blog.eleuther.ai/minetester-intro/ — reward relay · lockstep · headless replay (IA Labs, OFF)
+
 - [x] Scola guidada KISS: incaric, clav facultativ, resposta; il rest en Ulteriuras opziuns
 - [x] 11 API cun il clav da la persuna, mo en il tab; simpel per la bunmaritada, grev per la ferma, escalaziun automatica
 - [x] In’IA trenescha in’autra cun il cuntegn da la persuna: attest, examen, quadern, diplom, rinforz positiv

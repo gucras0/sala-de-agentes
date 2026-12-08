@@ -39,6 +39,8 @@ Rubik's Cube Human Rights layihəsi. Açıq kod.
 
 ## Roadmap
 
+- [x] EleutherAI Minetester (RL · Minetest): https://blog.eleuther.ai/minetester-intro/ — reward relay · lockstep · headless replay (IA Labs, OFF)
+
 - [x] KISS bələdçili məktəb: tapşırıq, istəyə bağlı açar, cavab; qalanı Əlavə seçimlərdə
 - [x] İstifadəçinin açarı ilə 11 API, yalnız nişanda; sadə ucuzuna, çətin güclüsünə, avtomatik yüksəliş
 - [x] Bir süni intellekt digərini istifadəçinin məzmunu ilə öyrədir: qiymət cədvəli, imtahan, dəftər, məzuniyyət, müsbət möhkəmləndirmə

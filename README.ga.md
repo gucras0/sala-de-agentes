@@ -39,6 +39,8 @@ Tionscadal de chuid Rubik's Cube Human Rights. Foinse oscailte.
 
 ## Roadmap
 
+- [x] EleutherAI Minetester (RL · Minetest): https://blog.eleuther.ai/minetester-intro/ — reward relay · lockstep · headless replay (IA Labs, OFF)
+
 - [x] Scoil threoraithe KISS: tasc, eochair roghnach, freagra; an chuid eile i Tuilleadh roghanna
 - [x] 11 API le heochair an duine féin, sa chluaisín amháin; éasca don cheann lag, deacair don cheann láidir, géarú uathoibríoch
 - [x] Traenálann AI amháin an ceann eile ar ábhar an duine: cárta tuairisce, scrúdú, cóipleabhar, bronnadh céime, treisiú dearfach

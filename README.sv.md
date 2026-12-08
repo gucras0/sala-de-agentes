@@ -39,6 +39,8 @@ Ett projekt av Rubik's Cube Human Rights. Öppen källkod.
 
 ## Roadmap
 
+- [x] EleutherAI Minetester (RL · Minetest): https://blog.eleuther.ai/minetester-intro/ — reward relay · lockstep · headless replay (IA Labs, OFF)
+
 - [x] Guidad skola KISS: uppgift, valfri nyckel, svar; resten under Fler alternativ
 - [x] 11 API:er med personens egen nyckel, bara i fliken; enkelt för den svaga, svårt för den starka, automatisk upptrappning
 - [x] En AI tränar den andra på personens innehåll: betyg, prov, anteckningsbok, examen, positiv förstärkning

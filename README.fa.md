@@ -39,6 +39,8 @@
 
 ## Roadmap
 
+- [x] EleutherAI Minetester (RL · Minetest): https://blog.eleuther.ai/minetester-intro/ — reward relay · lockstep · headless replay (IA Labs, OFF)
+
 - [x] مدرسه هدایت‌شده KISS: تکلیف، کلید اختیاری، پاسخ؛ بقیه در گزینه‌های بیشتر
 - [x] 11 API با کلید خود شخص، فقط در زبانه؛ ساده برای ارزان، دشوار برای قوی، ارتقای خودکار
 - [x] یک هوش مصنوعی دیگری را با محتوای شخص آموزش می‌دهد: کارنامه، امتحان، دفتر، فارغ‌التحصیلی، تقویت مثبت

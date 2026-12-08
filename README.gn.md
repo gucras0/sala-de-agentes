@@ -39,6 +39,8 @@ Rubik's Cube Human Rights rembiapo. Código ojepe'áva.
 
 ## Roadmap
 
+- [x] EleutherAI Minetester (RL · Minetest): https://blog.eleuther.ai/minetester-intro/ — reward relay · lockstep · headless replay (IA Labs, OFF)
+
 - [x] Mbo'ehao oñemotenondéva KISS: tembiaporã, llave ikatúva ndaipóri, mbohovái; ambue Hetave mba'épe
 - [x] 11 APIs llave nde mba'éva ndive, pestaña-pe añónte; hasý'ỹva ibaratóvape, hasýva imbaretévape, ojeupi ijehegui
 - [x] Peteĩ IA ombo'e ambue nde mba'e rehe: boletín, ñeha'ã, kuatiañe'ẽ, mbo'ehao ñemohu'ã, ñemombarete porã

@@ -39,6 +39,8 @@ Rubik's Cube Human Rights projesi. Açık kaynak.
 
 ## Roadmap
 
+- [x] EleutherAI Minetester (RL · Minetest): https://blog.eleuther.ai/minetester-intro/ — reward relay · lockstep · headless replay (IA Labs, OFF)
+
 - [x] KISS rehberli okul: görev, isteğe bağlı anahtar, yanıt; gerisi Daha fazla seçenek içinde
 - [x] Kişinin kendi anahtarıyla 11 API, yalnızca sekmede; zayıfa kolay, güçlüye zor, otomatik yükseltme
 - [x] Bir yapay zekâ, kişinin içeriğiyle diğerini eğitir: karne, sınav, defter, mezuniyet, olumlu pekiştirme

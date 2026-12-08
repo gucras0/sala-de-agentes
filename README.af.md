@@ -39,6 +39,8 @@ Privaatheid: sleutels net in die oortjie; die taak gaan direk van jou blaaier na
 
 ## Roadmap
 
+- [x] EleutherAI Minetester (RL · Minetest): https://blog.eleuther.ai/minetester-intro/ — reward relay · lockstep · headless replay (IA Labs, OFF)
+
 - [x] KISS-begeleide skool: taak, opsionele sleutel, antwoord; die res onder Meer opsies
 - [x] 11 API’s met die persoon se sleutel, net in die oortjie; eenvoudig vir die goedkoop een, moeilik vir die sterk een, outomatiese eskalasie
 - [x] Een KI lei ’n ander op die persoon se inhoud op: rapport, eksamen, werkboek, graduering, positiewe versterking
