@@ -4,7 +4,7 @@
 
 **Anon, rakt på sak:** öppna [live-demon](https://gucras0.github.io/sala-de-agentes/), testa på Android med din riktiga nyckel — ingen registrering, ingen installation, nyckeln stannar bara i den här fliken. Gick det sönder? Öppna ett ärende med enheten och steget där det fastnade.
 
-**Windows · macOS · Linux (.deb):** [sala-de-agentes](desktop/README.md) — offline no aparelho.
+**Windows · macOS · Linux (.deb) · openSUSE (.rpm):** [sala-de-agentes](desktop/README.md) — offline no aparelho.
 
 [⛏️ Se AI:erna i Minecraft](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1)
 

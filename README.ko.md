@@ -4,7 +4,7 @@
 
 **Anon, 바로 본론으로:** [라이브 데모](https://gucras0.github.io/sala-de-agentes/)를 열고 진짜 키로 Android에서 테스트해 — 가입 없음, 설치 없음, 키는 이 탭에만 남아. 깨졌어? 기기와 멈춘 단계를 적어 티켓을 열어.
 
-**Windows · macOS · Linux (.deb):** [sala-de-agentes](desktop/README.md) — offline no aparelho.
+**Windows · macOS · Linux (.deb) · openSUSE (.rpm):** [sala-de-agentes](desktop/README.md) — offline no aparelho.
 
 [⛏️ Minecraft에서 AI 보기](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1)
 

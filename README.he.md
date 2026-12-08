@@ -4,7 +4,7 @@
 
 **אנון, ישר לעניין:** פתח את [ההדגמה החיה](https://gucras0.github.io/sala-de-agentes/), בדוק באנדרואיד עם המפתח האמיתי שלך — בלי הרשמה, בלי התקנה, המפתח נשאר רק בלשונית הזו. נשבר? פתח כרטיס עם המכשיר והשלב שבו נעצר.
 
-**Windows · macOS · Linux (.deb):** [sala-de-agentes](desktop/README.md) — offline no aparelho.
+**Windows · macOS · Linux (.deb) · openSUSE (.rpm):** [sala-de-agentes](desktop/README.md) — offline no aparelho.
 
 [⛏️ לראות את הבינות המלאכותיות ב-Minecraft](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1)
 

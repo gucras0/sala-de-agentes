@@ -4,7 +4,7 @@
 
 **Anon, dritto al punto:** apri la [demo dal vivo](https://gucras0.github.io/sala-de-agentes/), provala su Android con la tua chiave vera — niente registrazione, niente installazione, la chiave resta solo in questa scheda. Si è rotto? Apri un ticket con dispositivo e passaggio in cui si è fermato.
 
-**Windows · macOS · Linux (.deb):** [sala-de-agentes](desktop/README.md) — offline no aparelho.
+**Windows · macOS · Linux (.deb) · openSUSE (.rpm):** [sala-de-agentes](desktop/README.md) — offline no aparelho.
 
 [⛏️ Guarda le IA in Minecraft](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1)
 

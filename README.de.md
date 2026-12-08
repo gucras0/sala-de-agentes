@@ -4,7 +4,7 @@
 
 **Anon, direkt zur Sache:** Öffne die [Live-Demo](https://gucras0.github.io/sala-de-agentes/), teste sie auf Android mit deinem echten Schlüssel — keine Anmeldung, keine Installation, der Schlüssel bleibt nur in diesem Tab. Kaputt? Öffne ein Ticket mit Gerät und dem Schritt, an dem es hing.
 
-**Windows · macOS · Linux (.deb):** [sala-de-agentes](desktop/README.md) — offline no aparelho.
+**Windows · macOS · Linux (.deb) · openSUSE (.rpm):** [sala-de-agentes](desktop/README.md) — offline no aparelho.
 
 [⛏️ Die KIs in Minecraft ansehen](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1)
 

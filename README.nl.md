@@ -4,7 +4,7 @@
 
 **Anon, meteen ter zake:** open de [live demo](https://gucras0.github.io/sala-de-agentes/), test op Android met je echte sleutel — geen registratie, geen installatie, de sleutel blijft alleen in dit tabblad. Kapot? Open een ticket met het apparaat en de stap waar het vastliep.
 
-**Windows · macOS · Linux (.deb):** [sala-de-agentes](desktop/README.md) — offline no aparelho.
+**Windows · macOS · Linux (.deb) · openSUSE (.rpm):** [sala-de-agentes](desktop/README.md) — offline no aparelho.
 
 [⛏️ Bekijk de AI's in Minecraft](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1)
 

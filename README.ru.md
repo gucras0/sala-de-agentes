@@ -4,7 +4,7 @@
 
 **Анон, сразу к делу:** открой [живую демку](https://gucras0.github.io/sala-de-agentes/), проверь на Android со своим настоящим ключом — без регистрации и установки, ключ остаётся только в этой вкладке. Сломалось? Открой тикет с устройством и шагом, где остановилось.
 
-**Windows · macOS · Linux (.deb):** [sala-de-agentes](desktop/README.md) — offline no aparelho.
+**Windows · macOS · Linux (.deb) · openSUSE (.rpm):** [sala-de-agentes](desktop/README.md) — offline no aparelho.
 
 [⛏️ Смотреть ИИ в Minecraft](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1)
 

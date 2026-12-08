@@ -4,7 +4,7 @@
 
 **Anon, naravnost k bistvu:** odpri [predstavitev v živo](https://gucras0.github.io/sala-de-agentes/), preizkusi na Androidu s svojim pravim ključem — brez prijave, brez namestitve, ključ ostane samo v tem zavihku. Se je pokvarilo? Odpri zahtevek z napravo in korakom, kjer se je ustavilo.
 
-**Windows · macOS · Linux (.deb):** [sala-de-agentes](desktop/README.md) — offline no aparelho.
+**Windows · macOS · Linux (.deb) · openSUSE (.rpm):** [sala-de-agentes](desktop/README.md) — offline no aparelho.
 
 [⛏️ Poglej AI-je v Minecraftu](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1)
 

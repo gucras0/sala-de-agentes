@@ -6,6 +6,7 @@
 - **Versão Windows** em `windows/`: `sala-de-agentes_1.0.0+labs37_windows.zip` (base64 + `SHA256SUMS`), extrair e clicar em `Iniciar-sala-de-agentes.bat` (precisa do Python; sem instalador assinado).
 - **Versão macOS** em `macos/`: `sala-de-agentes_1.0.0+labs37_macos.zip` com `Sala de Agentes.app` (base64 + `SHA256SUMS`); 1ª vez botão direito > Abrir, sem assinatura da Apple.
 - `desktop/README.md` junta os três; `desktop/build-desktop.py` remonta Windows/macOS do código-fonte.
+- **Versão openSUSE (.rpm)** em `opensuse/`: `sala-de-agentes-1.0.0-labs37.noarch.rpm` (base64 + `SHA256SUMS`), `sudo zypper install` — serve também pra Fedora. Montado em Python puro, conferido com leitor de RPM; instalar num openSUSE de verdade fica pra comunidade.
 - Sem mudança no site: versão continua `labs37`.
 
 ## ?v=labs37 — Quota, idioma sem corrida e listeners no init (08/12/2026)

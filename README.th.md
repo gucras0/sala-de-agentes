@@ -4,7 +4,7 @@
 
 **Anon ตรงประเด็นเลย:** เปิด[เดโมสด](https://gucras0.github.io/sala-de-agentes/) ทดสอบบน Android ด้วยคีย์จริงของคุณ — ไม่ต้องสมัคร ไม่ต้องติดตั้ง คีย์อยู่แค่ในแท็บนี้ พังเหรอ? เปิดตั๋วบอกอุปกรณ์และขั้นตอนที่หยุด
 
-**Windows · macOS · Linux (.deb):** [sala-de-agentes](desktop/README.md) — offline no aparelho.
+**Windows · macOS · Linux (.deb) · openSUSE (.rpm):** [sala-de-agentes](desktop/README.md) — offline no aparelho.
 
 [⛏️ ดู AI ใน Minecraft](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1)
 

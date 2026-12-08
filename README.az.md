@@ -4,7 +4,7 @@
 
 **Anon, birbaşa mətləbə:** [canlı demonu](https://gucras0.github.io/sala-de-agentes/) aç, Android-də əsl açarınla yoxla — qeydiyyatsız, quraşdırmasız, açar yalnız bu tabda qalır. Sındı? Cihazı və dayandığı addımı yazıb bilet aç.
 
-**Windows · macOS · Linux (.deb):** [sala-de-agentes](desktop/README.md) — offline no aparelho.
+**Windows · macOS · Linux (.deb) · openSUSE (.rpm):** [sala-de-agentes](desktop/README.md) — offline no aparelho.
 
 [⛏️ Minecraft-da süni intellektlərə bax](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1)
 

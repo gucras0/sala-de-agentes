@@ -4,7 +4,7 @@
 
 **Anon, सीधे मुद्दे पर:** [लाइव डेमो](https://gucras0.github.io/sala-de-agentes/) खोलो, अपनी असली कुंजी से Android पर परखो — कोई पंजीकरण नहीं, कोई इंस्टॉल नहीं, कुंजी सिर्फ़ इसी टैब में रहती है। टूटा? डिवाइस और वह कदम लिखकर टिकट खोलो जहाँ रुका।
 
-**Windows · macOS · Linux (.deb):** [sala-de-agentes](desktop/README.md) — offline no aparelho.
+**Windows · macOS · Linux (.deb) · openSUSE (.rpm):** [sala-de-agentes](desktop/README.md) — offline no aparelho.
 
 [⛏️ Minecraft में AI देखें](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1)
 

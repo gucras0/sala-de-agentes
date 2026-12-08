@@ -4,7 +4,7 @@
 
 **Anon, direct al punct:** avra la [demo en direct](https://gucras0.github.io/sala-de-agentes/), emprova sin Android cun tia clav reala — senza registraziun, senza installaziun, la clav resta mo en questa scheda. Rut? Avra in ticket cun apparat ed il pass nua ch'igl è sa fermà.
 
-**Windows · macOS · Linux (.deb):** [sala-de-agentes](desktop/README.md) — offline no aparelho.
+**Windows · macOS · Linux (.deb) · openSUSE (.rpm):** [sala-de-agentes](desktop/README.md) — offline no aparelho.
 
 [⛏️ Guardar las IA en Minecraft](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1)
 

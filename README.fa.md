@@ -4,7 +4,7 @@
 
 **انون، مستقیم سر اصل مطلب:** [دموی زنده](https://gucras0.github.io/sala-de-agentes/) را باز کن، با کلید واقعی‌ات روی اندروید آزمایشش کن — بدون ثبت‌نام، بدون نصب، کلید فقط در همین زبانه می‌ماند. خراب شد؟ تیکتی باز کن و دستگاه و مرحله‌ای را که در آن ایستاد بنویس.
 
-**Windows · macOS · Linux (.deb):** [sala-de-agentes](desktop/README.md) — offline no aparelho.
+**Windows · macOS · Linux (.deb) · openSUSE (.rpm):** [sala-de-agentes](desktop/README.md) — offline no aparelho.
 
 [⛏️ هوش‌های مصنوعی را در Minecraft ببینید](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1)
 

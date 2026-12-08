@@ -4,7 +4,7 @@
 
 **A Anon, díreach chuig an bpointe:** oscail an [taispeántas beo](https://gucras0.github.io/sala-de-agentes/), déan tástáil air ar Android le d'eochair fhíor — gan chlárú, gan shuiteáil, fanann an eochair sa chluaisín seo amháin. Bhris sé? Oscail ticéad leis an ngléas agus an chéim ar stad sé.
 
-**Windows · macOS · Linux (.deb):** [sala-de-agentes](desktop/README.md) — offline no aparelho.
+**Windows · macOS · Linux (.deb) · openSUSE (.rpm):** [sala-de-agentes](desktop/README.md) — offline no aparelho.
 
 [⛏️ Féach ar an intleacht shaorga i Minecraft](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1)
 

@@ -4,7 +4,7 @@
 
 **Anon, thẳng vào việc:** mở [bản demo trực tiếp](https://gucras0.github.io/sala-de-agentes/), thử trên Android bằng khóa thật của bạn — không đăng ký, không cài đặt, khóa chỉ ở trong tab này. Hỏng? Mở phiếu ghi thiết bị và bước bị dừng.
 
-**Windows · macOS · Linux (.deb):** [sala-de-agentes](desktop/README.md) — offline no aparelho.
+**Windows · macOS · Linux (.deb) · openSUSE (.rpm):** [sala-de-agentes](desktop/README.md) — offline no aparelho.
 
 [⛏️ Xem các AI trong Minecraft](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1)
 

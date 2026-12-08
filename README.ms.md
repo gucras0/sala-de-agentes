@@ -4,7 +4,7 @@
 
 **Anon, terus ke isi:** buka [demo langsung](https://gucras0.github.io/sala-de-agentes/), uji pada Android dengan kunci sebenar anda — tiada pendaftaran, tiada pemasangan, kunci kekal dalam tab ini sahaja. Rosak? Buka tiket dan nyatakan peranti serta langkah ia terhenti.
 
-**Windows · macOS · Linux (.deb):** [sala-de-agentes](desktop/README.md) — offline no aparelho.
+**Windows · macOS · Linux (.deb) · openSUSE (.rpm):** [sala-de-agentes](desktop/README.md) — offline no aparelho.
 
 [⛏️ Lihat AI dalam Minecraft](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1)
 

@@ -4,7 +4,7 @@
 
 **Anon, od razu do rzeczy:** otwórz [demo na żywo](https://gucras0.github.io/sala-de-agentes/), przetestuj na Androidzie swoim prawdziwym kluczem — bez rejestracji, bez instalacji, klucz zostaje tylko w tej karcie. Zepsuło się? Otwórz zgłoszenie z urządzeniem i krokiem, na którym stanęło.
 
-**Windows · macOS · Linux (.deb):** [sala-de-agentes](desktop/README.md) — offline no aparelho.
+**Windows · macOS · Linux (.deb) · openSUSE (.rpm):** [sala-de-agentes](desktop/README.md) — offline no aparelho.
 
 [⛏️ Zobacz AI w Minecraft](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1)
 
