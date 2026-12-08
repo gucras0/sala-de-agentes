@@ -1,4 +1,4 @@
-// Revisão externa (labs37): quota do localStorage não derruba clique,
+// Revisão externa : quota do localStorage não derruba clique,
 // idioma aplica só a última escolha e listeners moram no init().
 import test from 'node:test';
 import assert from 'node:assert/strict';
