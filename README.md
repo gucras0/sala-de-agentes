@@ -118,6 +118,7 @@ Site ?v=labs39, 37 línguas. Software pronto pra comunidade testar: instalar os 
 - [x] Hash da API cria o mundo (provedor+código, nunca a chave) · upload de parâmetros do professor (JSON/chave=valor)
 - [x] 🧪 IA Labs — donate for more · Fase Hospital de Saúde Mental das APIs (canto superior direito), experimental OFF em toda abertura; Saber mais na bolha com exemplos de APIs gratuitas (Gemini, Groq, OpenRouter, NVIDIA, Mistral — confira o limite, chave só na aba)
 - [x] Branches versão atual × Experimental e seção “Escolha sua versão” (pt/en), acompanhando a 1.1 em desenvolvimento do Tradutor; diário de desenvolvimento pt/en no repo do Tradutor
+- [x] Caixa de ferramentas de PDF no Tradutor (branch `experimental` dele, item do roadmap pt/en): juntar, comprimir, numerar e entregar sem mandar arquivo pra servidor de ninguém — valor para agência/editora; a Sala acompanha o registro, sem função nova aqui
 - [ ] Testar com chave real no Android da comunidade e corrigir tickets
 - [ ] Só função nova se a comunidade pedir no teste
 

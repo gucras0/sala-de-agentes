@@ -1,3 +1,7 @@
+## Roadmap: caixa de ferramentas de PDF do Tradutor (08/12/2026)
+
+- Item novo no roadmap pt/en dos dois repos: a caixa de ferramentas de PDF nasce no branch `experimental` do Tradutor (juntar, dividir, comprimir, girar, organizar, recortar, marca d'água, numeração, PDF↔imagem, comparar, redigir removendo o conteúdo, reparar, metadados, desbloquear o próprio PDF), tudo local e sem chave de IA — valor para agência/editora: traduzir, juntar, comprimir, numerar e entregar sem mandar arquivo pra servidor de ninguém. A Sala não ganha função nova; só acompanha o registro. Diário completo no repo do Tradutor, branch experimental. Textos pt/en; tradução total no fechamento “fechamos o produto”.
+
 ## O pitch nos READMEs, nas 37 línguas (08/12/2026)
 
 - **Seção nova “O pitch” nos 37 READMEs** (português primeiro, guarani em segundo, inglês em terceiro, como já era a ordem), logo depois da apresentação inicial e dos links, antes do `<details>` de detalhes/“Como funciona”: o botão “Usar agora”, os 3 passos e a tabela de plataformas continuam exatamente onde estavam, sem descer uma linha, e o pitch fica visível sem quebrar o KISS da primeira tela.

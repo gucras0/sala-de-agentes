@@ -118,6 +118,7 @@ Site ?v=labs39, 37 languages. Finished software for the community to test: insta
 - [x] API hash creates the world (provider+code, never the key) · teacher parameters upload (JSON/key=value)
 - [x] 🧪 IA Labs — donate for more · API Mental Health Hospital phase (top right corner), experimental OFF on every opening; Learn more in the bubble with free API examples (Gemini, Groq, OpenRouter, NVIDIA, Mistral — check the limit, key only in the tab)
 - [x] Current version × Experimental branches and a “Choose your version” section (pt/en), following the Translator's 1.1 in development; pt/en development diary in the Translator repo
+- [x] PDF toolbox in the Translator (its `experimental` branch, PT/EN roadmap item): merge, compress, number and deliver without sending files to anyone's server — value for agencies/publishers; the Classroom follows the record, no new feature here
 - [ ] Test with a real key on the community's Android and fix tickets
 - [ ] New feature only if the community asks for it in testing
 
