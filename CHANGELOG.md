@@ -1,3 +1,8 @@
+## ?v=labs21 — Qualidade revisada (08/12/2026)
+
+- Revisão externa do `qualidade.js` aplicada: ja/zh/th sem falso positivo de palavra gigante, placeholders conferidos entre línguas, reparo de cache só apaga o cache deste app (os dois sites dividem a origem do GitHub Pages), cleanup espera a Promise antes do destroy, version skew só em arquivo local, axe-lite sem falso positivo/negativo (data-alt, alt vazio, tabindex com aspas simples, comentário, outline apagado), RTL completo (text-align/float/border-left-width/cantos), storage sem prompt repetido e golden comparado pelo corpo inteiro.
+- Foco visível de verdade no passo do guia (outline apagado removido) e `overflow-wrap:anywhere` pra língua sem espaço não vazar no celular.
+
 ## ?v=labs19 — Qualidade: CSP, testes, performance (08/12/2026)
 
 - CSP no HTML (object/base/form travados, script só do site + CDN/Google Tradutor, YouTube em frame, APIs/localhost em connect) e referrer enxuto.
