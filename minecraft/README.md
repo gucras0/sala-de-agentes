@@ -29,6 +29,9 @@ não é mod de Forge/Fabric). Java 21.
      `base64 -d escola-de-agentes-1.0.0.jar.b64 > escola-de-agentes-1.0.0.jar`
      No Windows PowerShell:
      `[IO.File]::WriteAllBytes("escola-de-agentes-1.0.0.jar",[Convert]::FromBase64String((Get-Content -Raw escola-de-agentes-1.0.0.jar.b64)))`
+   > ⚠️ O jar em base64 é da versão anterior (sem a obra coletiva).
+   > Pra obra/sessão/MP4, compile com `mvn package` — ou use o Minetest,
+   > que já vem completo no mod.
 2. Jogue o `.jar` na pasta `plugins/` do servidor e reinicie.
 3. Abra `plugins/EscolaDeAgentes/config.yml` e cole as chaves que você
    tiver (Gemini, ChatGPT, NVIDIA, Claude, Grok/xAI, DeepSeek, Qwen,
@@ -89,6 +92,13 @@ escola_chave_glm = ...
 | `/escola prova [tema]` | a professora pergunta, a aluna responde, nota de 0 a 10 |
 | `/escola boletim` | acertos por sala + média das provas |
 | `/escola formatura` | média ≥ 7 ou 3 acertos: diploma em livro + fogos |
+| `/escola obra predio` / `mundo` | **elas construindo o mundo**: prédio de 3 andares ou mundinho com praça, casa, torre e lago — cada camada é de uma IA, em rodízio |
+| `/escola camera obra` | câmera vendo a obra subir, bloco a bloco |
+| `/escola obra parar` | pausa a obra (o que subiu, ficou) |
+| `/escola sessao salvar` | salva a sessão gravada (`escola-sessao.json`) + título/descrição do YouTube |
+| `/escola sessao replay` | a obra sobe de novo no jogo |
+| `/escola sessao mp4` | como baixar o MP4 pro seu computador |
+| `/escola sessao youtube` | título, descrição e tags prontos pra sua conta |
 
 Exemplo rápido pra testar sem chave:
 
@@ -100,6 +110,40 @@ Exemplo rápido pra testar sem chave:
 /escola prova
 /escola boletim
 ```
+
+
+## Obra coletiva, sessão, MP4 e YouTube 🏗️🎬
+
+Elas construindo o mundo: `/escola obra predio` levanta um prédio de
+3 andares (fundação, janelas, porta, telhado, jardim) e
+`/escola obra mundo` levanta um mundinho (praça com fonte, prédio, casa,
+torre, lago, árvores, postes). Cada **camada** da obra é de um agente
+diferente, em rodízio entre as 11 salas: o agente vai até a obra, diz a
+camada dele e coloca os blocos um a um, com partículas e som. Camada
+pronta e obra pronta ganham **reforço positivo**; todo mundo ganha acerto
+no boletim e o termo vai pro caderno. `/escola camera obra` é a câmera
+vendo a obra subir; `/escola obra parar` pausa. Cuidado: a obra
+sobrescreve a área (no Minecraft só operador; no Minetest, priv `server`).
+
+A obra fica **gravada como sessão** (bloco, camada, agente, tempo):
+
+| Comando | O que faz |
+|---|---|
+| `/escola sessao salvar` | salva `escola-sessao.json` + `escola-youtube.txt` (servidor: `plugins/EscolaDeAgentes/`; Minetest: pasta do mundo) |
+| `/escola sessao replay` | a obra sobe de novo no jogo, camada por camada |
+| `/escola sessao mp4` | salva e explica como baixar o MP4 |
+| `/escola sessao youtube` | salva título/descrição/tags prontos |
+
+**MP4 no seu computador:** baixe o `escola-sessao.json` do servidor, abra
+https://gucras0.github.io/sala-de-agentes/minecraft/replay.html , carregue o
+arquivo, aperte **Gravar MP4** — o replay roda com a câmera girando em volta
+da obra e o vídeo baixa pro seu computador. Se o navegador não fizer MP4,
+ele baixa WebM e diz isso na tela (o YouTube aceita os dois).
+
+**YouTube na sua conta:** a página do replay e o `escola-youtube.txt` trazem
+título, descrição e tags prontos pra copiar. Abra youtube.com/upload, suba o
+MP4 na **sua** conta e cole. Ninguém sobe por você; chave do servidor nunca
+vai no vídeo nem na descrição.
 
 ## Todas as IAs (inclusive China e Taiwan)
 

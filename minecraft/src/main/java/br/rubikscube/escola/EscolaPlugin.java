@@ -31,6 +31,8 @@ import org.bukkit.scoreboard.Objective;
 import org.bukkit.scoreboard.Scoreboard;
 
 import java.io.File;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -62,6 +64,11 @@ public final class EscolaPlugin extends JavaPlugin {
     private Location schoolOrigin;
     private BukkitTask idleTask;
     private BukkitTask tourTask;
+    private BukkitTask obraTask;
+    private Location obraOrigin;
+    private Location obraCamera;
+    private Sessao sessaoAtual;
+    private Sessao sessaoSalva;
     private YamlConfiguration data;
     private File dataFile;
 
@@ -88,6 +95,7 @@ public final class EscolaPlugin extends JavaPlugin {
     @Override public void onDisable() {
         if (idleTask != null) idleTask.cancel();
         if (tourTask != null) tourTask.cancel();
+        if (obraTask != null) obraTask.cancel();
         saveData();
     }
 
@@ -123,6 +131,8 @@ public final class EscolaPlugin extends JavaPlugin {
             case "tarefa" -> { if (admin(player)) task(player, rest); }
             case "treinar" -> { if (admin(player)) train(player, rest); }
             case "prova" -> { if (admin(player)) exam(player, rest); }
+            case "obra" -> { if (admin(player)) obra(player, rest); }
+            case "sessao", "sessão" -> sessaoCmd(player, rest);
             case "boletim" -> reportCard(player);
             case "formatura" -> graduation(player);
             default -> help(player);
@@ -143,6 +153,9 @@ public final class EscolaPlugin extends JavaPlugin {
         p.sendMessage("§f/escola tarefa <texto> §7- barata resolve, forte só se precisar");
         p.sendMessage("§f/escola treinar <tema> §7- aluna tenta, professora reforça");
         p.sendMessage("§f/escola prova [tema] §7- professora pergunta, aluna responde, nota 0-10");
+        p.sendMessage("§f/escola obra <predio|mundo|parar> §7- as IAs constroem juntas, camada por camada");
+        p.sendMessage("§f/escola camera obra §7- câmera vendo a obra subir");
+        p.sendMessage("§f/escola sessao <salvar|replay|mp4|youtube> §7- salva a sessão, replay e MP4 no seu computador");
         p.sendMessage("§f/escola boletim §7- notas por sala   §f/escola formatura §7- diploma + fogos");
         if (!anyKey()) p.sendMessage("§7Modo demonstração: sem chave no config.yml, respostas simuladas.");
     }
@@ -261,6 +274,17 @@ public final class EscolaPlugin extends JavaPlugin {
 
     // ---------- câmera ----------
     private void camera(Player player, String arg) {
+        if (arg.equalsIgnoreCase("obra")) {
+            if (obraCamera == null) { player.sendMessage("§cSem obra ainda: /escola obra predio"); return; }
+            if (!cameraReturn.containsKey(player.getUniqueId())) {
+                cameraReturn.put(player.getUniqueId(), player.getLocation().clone());
+                cameraMode.put(player.getUniqueId(), player.getGameMode());
+            }
+            player.setGameMode(GameMode.SPECTATOR);
+            player.teleport(obraCamera);
+            player.sendMessage("§e🎥 Câmera na obra, vendo elas construírem. /escola camera sair pra voltar.");
+            return;
+        }
         if (roomCenters.isEmpty()) { player.sendMessage("§cConstrói a escola primeiro: /escola construir"); return; }
         if (arg.equalsIgnoreCase("sair")) { exitCamera(player); return; }
         if (!cameraReturn.containsKey(player.getUniqueId())) {
@@ -476,6 +500,230 @@ public final class EscolaPlugin extends JavaPlugin {
         return ProviderClient.trim(String.valueOf(t.getMessage()), 160);
     }
 
+
+    // ---------- construção coletiva: elas construindo o mundo ----------
+    /** Sessão gravada da obra: blocos, agentes e tempos, pra salvar/replay/MP4. */
+    record EventoSessao(long t, int camada, String fase, String agente,
+                        int x, int y, int z, String material) {}
+    static final class Sessao {
+        final String tipo;
+        final long inicio = System.currentTimeMillis();
+        final List<EventoSessao> eventos = new ArrayList<>();
+        Sessao(String tipo) { this.tipo = tipo; }
+    }
+
+    private void obra(Player player, String arg) {
+        String tipo = arg.toLowerCase().replace("prédio", "predio").trim();
+        if (tipo.equals("parar")) {
+            if (obraTask != null) { obraTask.cancel(); obraTask = null; }
+            player.sendMessage("§e🏗️ Obra pausada. O que subiu, ficou.");
+            return;
+        }
+        if (!Obra.tipoValido(tipo)) {
+            player.sendMessage("§c/escola obra <predio|mundo|parar>");
+            return;
+        }
+        if (obraTask != null) obraTask.cancel();
+        List<Obra.Bloco> planta = Obra.planta(tipo);
+        // obra nasce 8 blocos na frente de quem chamou, pra ninguém ficar dentro da parede
+        org.bukkit.util.Vector dir = player.getLocation().getDirection().setY(0);
+        if (dir.lengthSquared() < 0.01) dir = new org.bukkit.util.Vector(0, 0, 1);
+        Location base = player.getLocation().getBlock().getLocation()
+                .add(dir.normalize().multiply(8));
+        obraOrigin = base.clone();
+        int largura = tipo.equals("mundo") ? 34 : 15;
+        obraCamera = base.clone().add(largura / 2.0, 16, -14);
+        obraCamera.setDirection(base.clone().add(largura / 2.0, 4, 8)
+                .subtract(obraCamera).toVector());
+        sessaoAtual = new Sessao(tipo);
+        long camadas = planta.stream().mapToInt(Obra.Bloco::camada).distinct().count();
+        player.sendMessage("§e🏗️ Obra coletiva: " + tipo + ", " + planta.size() + " blocos, "
+                + camadas + " camadas, uma IA por camada em rodízio. "
+                + "Cuidado: a obra sobrescreve a área. /escola camera obra pra ver subindo.");
+        hologram(base.clone().add(largura / 2.0, 18, 6),
+                "§e🏗️ " + (tipo.equals("mundo") ? "Elas construindo o mundo" : "Prédio da escola"));
+        animarObra(player, planta, sessaoAtual, true);
+    }
+
+    /** Anima a planta camada por camada; cada camada tem um agente dono. */
+    private void animarObra(Player player, List<Obra.Bloco> planta, Sessao sessao, boolean gravar) {
+        World w = obraOrigin.getWorld();
+        int[] idx = {0};
+        int[] camadaAtual = {-1};
+        long inicio = System.currentTimeMillis();
+        BossBar bar = Bukkit.createBossBar("Obra coletiva…", BarColor.GREEN, BarStyle.SEGMENTED_10);
+        bar.addPlayer(player);
+        obraTask = Bukkit.getScheduler().runTaskTimer(this, () -> {
+            if (idx[0] >= planta.size()) {
+                obraTask.cancel(); obraTask = null;
+                bar.removeAll();
+                fimDaObra(player, sessao, gravar);
+                return;
+            }
+            for (int n = 0; n < 24 && idx[0] < planta.size(); n++) {
+                Obra.Bloco b = planta.get(idx[0]++);
+                Room room = rooms.get(Obra.agenteDaCamada(b.camada(), rooms.size()));
+                if (b.camada() != camadaAtual[0]) {
+                    camadaAtual[0] = b.camada();
+                    bar.setTitle("🏗️ " + b.fase() + " · " + room.agente() + " (" + room.nome() + ")");
+                    say(room, "Minha camada: " + b.fase());
+                    Villager v = agents.get(room.nome());
+                    if (v != null) {
+                        v.teleport(obraOrigin.clone().add(b.x() + 2.5, Math.max(1, b.y()), b.z() + 2.5));
+                        v.lookAt(obraOrigin.clone().add(b.x(), b.y(), b.z()));
+                    }
+                    player.sendMessage("§7🏗️ Camada " + (b.camada() + 1) + " (" + b.fase()
+                            + "): §f" + room.agente());
+                }
+                Material m;
+                try { m = Material.valueOf(b.material()); }
+                catch (IllegalArgumentException e) { m = Material.STONE; }
+                Location at = obraOrigin.clone().add(b.x(), b.y(), b.z());
+                at.getBlock().setType(m, false);
+                if (gravar) sessao.eventos.add(new EventoSessao(
+                        System.currentTimeMillis() - inicio, b.camada(), b.fase(),
+                        room.agente(), b.x(), b.y(), b.z(), b.material()));
+                if (idx[0] % 12 == 0) {
+                    w.spawnParticle(Particle.HAPPY_VILLAGER, at.clone().add(0.5, 0.8, 0.5),
+                            3, 0.3, 0.3, 0.3, 0.02);
+                    w.playSound(at, Sound.BLOCK_STONE_PLACE, 0.35f, 1.1f);
+                }
+            }
+            bar.setProgress(Math.min(1.0, (double) idx[0] / planta.size()));
+        }, 0L, 2L);
+    }
+
+    private void fimDaObra(Player player, Sessao sessao, boolean gravar) {
+        if (gravar) {
+            sessaoSalva = sessao;
+            for (Room r : rooms) bump(r, true);
+            List<String> mem = new ArrayList<>(data.getStringList("memoria"));
+            String termo = "obra coletiva = cada IA faz uma camada, ninguém constrói sozinho";
+            if (!mem.contains(termo)) mem.add(termo);
+            data.set("memoria", mem);
+            saveData();
+        }
+        Room prof = rooms.get(rooms.size() - 1);
+        say(prof, "Obra pronta. Construir juntas também ensina.");
+        reinforce(obraOrigin.clone().add(7, 6, 6),
+                "Obra coletiva pronta — cada IA colocou sua camada, o mundo subiu junto.");
+        player.sendMessage("§a🏗️ Obra pronta! Sessão gravada: /escola sessao salvar · "
+                + "/escola sessao replay · /escola sessao mp4");
+        if (gravar) askRoom(prof, "Você é a professora da Escola de Agentes. A turma acabou de "
+                + "construir junta (" + sessao.tipo + ", " + sessao.eventos.size()
+                + " blocos, uma camada por IA). Comente em 2 frases, começando pelo reforço "
+                + "positivo específico do que elas fizeram construindo.")
+            .whenComplete((txt, err) -> Bukkit.getScheduler().runTask(this, () -> {
+                if (err == null && txt != null) {
+                    say(prof, txt);
+                    player.sendMessage("§d" + prof.agente() + ": §f" + txt);
+                }
+            }));
+    }
+
+    // ---------- sessão: salvar, baixar, replay, MP4, YouTube ----------
+    private void sessaoCmd(Player player, String arg) {
+        switch (arg.toLowerCase().trim()) {
+            case "salvar" -> salvarSessao(player);
+            case "replay" -> replaySessao(player);
+            case "mp4", "baixar" -> {
+                salvarSessao(player);
+                player.sendMessage("§e🎬 Pra virar MP4 no seu computador: abra "
+                        + "https://gucras0.github.io/sala-de-agentes/minecraft/replay.html , "
+                        + "carregue o arquivo escola-sessao.json que o servidor salvou "
+                        + "(pasta plugins/EscolaDeAgentes/), aperte Gravar MP4 e baixe. "
+                        + "A câmera do replay gira sozinha; se o navegador não fizer MP4, "
+                        + "ele baixa WebM e diz isso na tela.");
+            }
+            case "youtube" -> {
+                salvarSessao(player);
+                player.sendMessage("§e▶️ Título e descrição prontos estão em "
+                        + "plugins/EscolaDeAgentes/escola-youtube.txt e na página do replay "
+                        + "(botões copiar). Suba o MP4 na SUA conta: youtube.com/upload");
+            }
+            default -> player.sendMessage("§c/escola sessao <salvar|replay|mp4|youtube>");
+        }
+    }
+
+    private void salvarSessao(Player player) {
+        Sessao s = sessaoSalva != null ? sessaoSalva : sessaoAtual;
+        if (s == null || s.eventos.isEmpty()) {
+            player.sendMessage("§cNenhuma sessão gravada ainda: /escola obra predio");
+            return;
+        }
+        try {
+            Files.createDirectories(getDataFolder().toPath());
+            File json = new File(getDataFolder(), "escola-sessao.json");
+            Files.writeString(json.toPath(), sessaoJson(s), StandardCharsets.UTF_8);
+            File yt = new File(getDataFolder(), "escola-youtube.txt");
+            Files.writeString(yt.toPath(), youtubeTexto(s), StandardCharsets.UTF_8);
+            player.sendMessage("§a💾 Sessão salva no servidor: " + json.getPath()
+                    + " (" + s.eventos.size() + " blocos). Baixe esse arquivo pro seu "
+                    + "computador e abra no replay pra gerar o MP4.");
+        } catch (Exception e) {
+            player.sendMessage("§cNão salvou a sessão: " + e.getMessage());
+        }
+    }
+
+    private void replaySessao(Player player) {
+        Sessao s = sessaoSalva != null ? sessaoSalva : sessaoAtual;
+        if (s == null || s.eventos.isEmpty() || obraOrigin == null) {
+            player.sendMessage("§cSem sessão pra replay: /escola obra predio primeiro.");
+            return;
+        }
+        if (obraTask != null) obraTask.cancel();
+        List<Obra.Bloco> planta = s.eventos.stream()
+                .map(e -> new Obra.Bloco(e.camada(), e.fase(), e.x(), e.y(), e.z(), e.material()))
+                .toList();
+        player.sendMessage("§e🎥 Replay da sessão (" + s.tipo + "): câmera em /escola camera obra");
+        animarObra(player, planta, s, false);
+    }
+
+    static String escJson(String t) {
+        return t.replace("\\", "\\\\").replace("\"", "\\\"")
+                .replace("\n", "\\n").replace("\r", "\\r");
+    }
+
+    static String sessaoJson(Sessao s) {
+        StringBuilder b = new StringBuilder();
+        b.append("{\"versao\":1,\"tipo\":\"").append(escJson(s.tipo))
+         .append("\",\"criado\":").append(s.inicio)
+         .append(",\"escola\":\"Escola de Agentes\",\"blocos\":[");
+        for (int i = 0; i < s.eventos.size(); i++) {
+            EventoSessao e = s.eventos.get(i);
+            if (i > 0) b.append(',');
+            b.append("{\"t\":").append(e.t())
+             .append(",\"camada\":").append(e.camada())
+             .append(",\"fase\":\"").append(escJson(e.fase())).append('"')
+             .append(",\"agente\":\"").append(escJson(e.agente())).append('"')
+             .append(",\"x\":").append(e.x()).append(",\"y\":").append(e.y())
+             .append(",\"z\":").append(e.z())
+             .append(",\"material\":\"").append(escJson(e.material())).append("\"}");
+        }
+        return b.append("]}").toString();
+    }
+
+    static String youtubeTexto(Sessao s) {
+        String titulo = "As IAs construindo " + (s.tipo.equals("mundo") ? "o mundo" : "um prédio")
+                + " juntas 🏫 Escola de Agentes (Minecraft/Minetest)";
+        return "TÍTULO\n" + titulo + "\n\nDESCRIÇÃO\n"
+                + "Onze IAs, uma escola, uma obra coletiva: cada agente constrói uma camada, "
+                + "ninguém constrói sozinho. Acerto ganha reforço positivo — corações, notas "
+                + "musicais e elogio do que acertou no processo.\n\n"
+                + "Sessão gravada no jogo (" + s.eventos.size() + " blocos) e virada MP4 "
+                + "pela página de replay, no computador da pessoa.\n\n"
+                + "Escola de Agentes (open-source, MIT):\n"
+                + "https://github.com/gucras0/sala-de-agentes/tree/main/minecraft\n"
+                + "Versão web: https://gucras0.github.io/sala-de-agentes/\n"
+                + "Replay/MP4: https://gucras0.github.io/sala-de-agentes/minecraft/replay.html\n\n"
+                + "Rubik's Cube Human Rights · Patreon: "
+                + "https://www.patreon.com/c/rubikscubehumanrights\n"
+                + "https://humanrights.bio.link/\n\n"
+                + "TAGS\nescola de agentes, minecraft, minetest, luanti, ia, agentes de ia, "
+                + "construção coletiva, reforço positivo, pedagogia marista, construtivismo, "
+                + "open source, rubik's cube human rights\n";
+    }
+
     // ---------- boletim e formatura ----------
     private void reportCard(Player player) {
         Scoreboard board = Bukkit.getScoreboardManager().getNewScoreboard();
@@ -540,10 +788,14 @@ public final class EscolaPlugin extends JavaPlugin {
 
     @Override public List<String> onTabComplete(CommandSender sender, Command cmd, String alias, String[] args) {
         if (args.length == 1)
-            return List.of("construir", "camera", "tarefa", "treinar", "prova", "boletim", "formatura", "ajuda")
+            return List.of("construir", "camera", "obra", "sessao", "tarefa", "treinar", "prova", "boletim", "formatura", "ajuda")
                     .stream().filter(s -> s.startsWith(args[0].toLowerCase())).toList();
+        if (args.length == 2 && args[0].equalsIgnoreCase("obra"))
+            return List.of("predio", "mundo", "parar");
+        if (args.length == 2 && args[0].equalsIgnoreCase("sessao"))
+            return List.of("salvar", "replay", "mp4", "youtube");
         if (args.length == 2 && args[0].equalsIgnoreCase("camera")) {
-            List<String> out = new ArrayList<>(List.of("tour", "sair"));
+            List<String> out = new ArrayList<>(List.of("tour", "sair", "obra"));
             out.addAll(roomCenters.keySet());
             return out;
         }

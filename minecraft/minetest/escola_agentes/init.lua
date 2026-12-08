@@ -40,6 +40,7 @@ local ENDPOINTS = {
   sinica = "http://localhost:11434/v1/chat/completions",
 }
 local agentes, centros, cameras, volta = {}, {}, {}, {}
+local obra_origem, obra_camera_pos, obra_centro
 local FRASES = {
   "Presenca: estou aqui, aprendendo junto.",
   "Prever, explicar, conferir.",
@@ -134,8 +135,21 @@ end
 
 local function camera(player, arg)
   local nome = player:get_player_name()
-  if not next(centros) then
+  if not next(centros) and arg ~= "obra" and arg ~= "sair" then
     minetest.chat_send_player(nome, "Constrói a escola primeiro: /escola construir"); return
+  end
+  if arg == "obra" then
+    if not obra_camera_pos then
+      minetest.chat_send_player(nome, "Sem obra ainda: /escola obra predio"); return
+    end
+    if not volta[nome] then volta[nome] = player:get_pos() end
+    player:set_physics_override({gravity=0, speed=1})
+    player:set_pos(obra_camera_pos)
+    player:set_look_horizontal(math.atan2(-(obra_centro.x-obra_camera_pos.x),
+      obra_centro.z-obra_camera_pos.z))
+    player:set_look_vertical(-0.6)
+    minetest.chat_send_player(nome, "🎥 Câmera na obra. /escola camera sair")
+    return
   end
   if arg == "sair" then
     if volta[nome] then player:set_pos(volta[nome]); volta[nome] = nil end
@@ -335,8 +349,317 @@ local function formatura(player)
   minetest.chat_send_all("🎓 " .. SALAS[1].agente .. " se formou na Escola de Agentes!")
 end
 
+
+-- Construção coletiva: elas construindo o mundo, camada por camada.
+-- Cada camada é de um agente (rodízio). Sessão gravada pra salvar,
+-- baixar pro computador, replay e MP4 na página de replay.
+local MAT = {
+  STONE_BRICKS="default:stonebrick", COBBLESTONE="default:cobble",
+  QUARTZ_BLOCK="default:stonebrick", BRICKS="default:brick",
+  SANDSTONE="default:sandstone", GLASS="default:glass",
+  OAK_PLANKS="default:wood", OAK_LOG="default:tree", OAK_LEAVES="default:leaves",
+  GLOWSTONE="default:meselamp", DARK_OAK_SLAB="default:wood",
+  DARK_OAK_FENCE="default:fence_wood", OAK_FENCE="default:fence_wood",
+  GRAVEL="default:gravel", GRASS_BLOCK="default:dirt_with_grass",
+  POPPY="flowers:rose", DANDELION="flowers:dandelion_yellow",
+  WATER="default:water_source", SAND="default:sand",
+  DARK_OAK_PLANKS="default:wood",
+}
+local sessao_atual, sessao_salva, obra_geracao = nil, nil, 0
+
+local function planta_obra(tipo)
+  local blocos, camadas, vistos = {}, {}, {}
+  local function add(fase, x, y, z, material)
+    local chave = fase .. "@" .. y
+    if not camadas[chave] then
+      local n = 0; for _ in pairs(camadas) do n = n + 1 end
+      camadas[chave] = n
+    end
+    local pos = x .. "," .. y .. "," .. z
+    if vistos[pos] then
+      local antigo = vistos[pos]  -- mesma posição: último bloco vence
+      antigo.camada, antigo.fase, antigo.material = camadas[chave], fase, material
+    else
+      local bloco = {camada=camadas[chave], fase=fase, x=x, y=y, z=z, material=material}
+      blocos[#blocos + 1] = bloco
+      vistos[pos] = bloco
+    end
+  end
+  local function arvore(ox, oz)
+    for y = 0, 3 do add("natureza", ox, y, oz, "OAK_LOG") end
+    for x = -2, 2 do for z = -2, 2 do for y = 4, 5 do
+      if math.abs(x) + math.abs(z) < 4 then add("natureza", ox+x, y, oz+z, "OAK_LEAVES") end
+    end end end
+    add("natureza", ox, 6, oz, "OAK_LEAVES")
+  end
+  local function predio(ox, oz)
+    local w, d, andares, pe = 13, 11, 3, 4
+    for x = -1, w do for z = -1, d do
+      add("fundação", ox+x, 0, oz+z,
+        (x >= 0 and x < w and z >= 0 and z < d) and "STONE_BRICKS" or "COBBLESTONE")
+    end end
+    local paredes = {"QUARTZ_BLOCK", "BRICKS", "SANDSTONE"}
+    for andar = 0, andares - 1 do
+      local base, fase = 1 + andar * pe, (andar + 1) .. "º andar"
+      if andar > 0 then
+        for x = 1, w-2 do for z = 1, d-2 do add(fase, ox+x, base-1, oz+z, "OAK_PLANKS") end end
+      end
+      for y = 0, pe - 1 do
+        for x = 0, w - 1 do for z = 0, d - 1 do
+          local parede = x == 0 or z == 0 or x == w-1 or z == d-1
+          if parede then
+            local canto = (x == 0 or x == w-1) and (z == 0 or z == d-1)
+            local porta = andar == 0 and z == d-1 and x == math.floor(w/2) and y < 2
+            if not porta then
+              local janela = (y == 1 or y == 2) and not canto
+                and ((z == 0 or z == d-1) and x % 3 == 1 or z % 3 == 1)
+              add(fase, ox+x, base+y, oz+z,
+                canto and "STONE_BRICKS" or janela and "GLASS" or paredes[andar+1])
+            end
+          end
+        end end
+        add(fase, ox+math.floor(w/2), base+y, oz+math.floor(d/2), "OAK_LOG")
+      end
+      add(fase, ox+math.floor(w/2), base+pe-1, oz+math.floor(d/2)-2, "GLOWSTONE")
+      add(fase, ox+math.floor(w/2), base+pe-1, oz+math.floor(d/2)+2, "GLOWSTONE")
+    end
+    local topo = 1 + andares * pe
+    for x = -1, w do for z = -1, d do
+      local beiral = x == -1 or z == -1 or x == w or z == d
+      add("telhado", ox+x, topo, oz+z, beiral and "DARK_OAK_SLAB" or "QUARTZ_BLOCK")
+    end end
+    for x = 0, w-1 do for z = 0, d-1 do
+      if x == 0 or z == 0 or x == w-1 or z == d-1 then
+        add("telhado", ox+x, topo+1, oz+z, "DARK_OAK_FENCE")
+      end
+    end end
+    for z = d+1, d+5 do
+      add("jardim", ox+math.floor(w/2), 0, oz+z, "GRAVEL")
+      add("jardim", ox+math.floor(w/2)-2, 0, oz+z, "GRASS_BLOCK")
+      add("jardim", ox+math.floor(w/2)+2, 0, oz+z, "GRASS_BLOCK")
+      if z % 2 == 0 then
+        add("jardim", ox+math.floor(w/2)-2, 1, oz+z, "POPPY")
+        add("jardim", ox+math.floor(w/2)+2, 1, oz+z, "DANDELION")
+      end
+    end
+    arvore(ox-3, oz+d+3); arvore(ox+w+2, oz+d+3)
+  end
+  if tipo == "mundo" then
+    for x = -2, 33 do for z = -2, 25 do add("terreno", x, -1, z, "GRASS_BLOCK") end end
+    for x = 12, 21 do for z = 14, 23 do
+      add("praça", x, 0, z, (x+z) % 2 == 0 and "STONE_BRICKS" or "COBBLESTONE")
+    end end
+    for x = 15, 18 do for z = 17, 20 do
+      local borda = x == 15 or x == 18 or z == 17 or z == 20
+      add("praça", x, 1, z, borda and "STONE_BRICKS" or "WATER")
+    end end
+    add("praça", 16, 2, 18, "STONE_BRICKS"); add("praça", 16, 3, 18, "WATER")
+    predio(0, 0)
+    -- casa
+    local ox, oz, w, d = 24, 2, 7, 6
+    for x = 0, w-1 do for z = 0, d-1 do add("casa", ox+x, 0, oz+z, "COBBLESTONE") end end
+    for y = 1, 3 do for x = 0, w-1 do for z = 0, d-1 do
+      if x == 0 or z == 0 or x == w-1 or z == d-1 then
+        local porta = z == d-1 and x == math.floor(w/2) and y < 3
+        if not porta then
+          local janela = y == 2 and (x == 1 or x == w-2) and (z == 0 or z == d-1)
+          add("casa", ox+x, y, oz+z, janela and "GLASS" or "OAK_PLANKS")
+        end
+      end
+    end end end
+    for i = 0, 3 do for x = -1+i, w-i do for z = -1, d do
+      add("casa", ox+x, 4+i, oz+z, "DARK_OAK_PLANKS")
+    end end end
+    add("casa", ox+math.floor(w/2), 3, oz+math.floor(d/2), "GLOWSTONE")
+    -- torre
+    local tx, tz, r, altura = 26, 16, 3, 14
+    for y = 0, altura do for x = -r, r do for z = -r, r do
+      local dist2 = x*x + z*z
+      if y == 0 and dist2 <= r*r then
+        add("torre", tx+x, y, tz+z, "STONE_BRICKS")
+      elseif dist2 <= r*r and dist2 > (r-1)*(r-1) then
+        local porta = y >= 1 and y <= 2 and x == 0 and z == r
+        local janela = y % 4 == 2 and x == 0 and (z == r or z == -r)
+        if not porta then add("torre", tx+x, y, tz+z, janela and "GLASS" or "STONE_BRICKS") end
+      end
+    end end end
+    for x = -r-1, r+1 do for z = -r-1, r+1 do
+      if x*x + z*z <= (r+1)*(r+1) then add("torre", tx+x, altura+1, tz+z, "DARK_OAK_SLAB") end
+    end end
+    add("torre", tx, altura+2, tz, "GLOWSTONE")
+    for x = 2, 8 do for z = 18, 23 do
+      local borda = x == 2 or x == 8 or z == 18 or z == 23
+      add("lago", x, 0, z, borda and "SAND" or "WATER")
+    end end
+    for _, poste in ipairs({{12,14},{21,14},{12,23},{21,23}}) do
+      for y = 1, 3 do add("acabamento", poste[1], y, poste[2], "OAK_FENCE") end
+      add("acabamento", poste[1], 4, poste[2], "GLOWSTONE")
+    end
+    arvore(10, 20); arvore(23, 12); arvore(4, 14)
+  else
+    predio(0, 0)
+  end
+  local lista = {}
+  for _, b in pairs(blocos) do lista[#lista+1] = b end
+  table.sort(lista, function(a, b)
+    if a.camada ~= b.camada then return a.camada < b.camada end
+    if a.y ~= b.y then return a.y < b.y end
+    if a.x ~= b.x then return a.x < b.x end
+    return a.z < b.z
+  end)
+  return lista
+end
+
+local function fim_da_obra(player, sessao, gravar)
+  local nome = player:get_player_name()
+  if gravar then
+    sessao_salva = sessao
+    for _, sala in ipairs(SALAS) do bump(sala, true) end
+    local mem = storage:get_string("memoria")
+    local termo = "obra coletiva = cada IA faz uma camada, ninguém constrói sozinho"
+    if not mem:find(termo, 1, true) then storage:set_string("memoria", mem .. "\n- " .. termo) end
+  end
+  dizer(SALAS[#SALAS], "Obra pronta. Construir juntas também ensina.")
+  reforco(obra_centro or player:get_pos(),
+    "Obra coletiva pronta — cada IA colocou sua camada, o mundo subiu junto.")
+  minetest.chat_send_player(nome,
+    "🏗️ Obra pronta! /escola sessao salvar · /escola sessao replay · /escola sessao mp4")
+end
+
+local function animar_obra(player, planta, sessao, gravar)
+  obra_geracao = obra_geracao + 1
+  local geracao, idx, camada_atual = obra_geracao, 1, -1
+  local inicio = minetest.get_us_time()
+  local function passo()
+    if geracao ~= obra_geracao then return end
+    if idx > #planta then fim_da_obra(player, sessao, gravar); return end
+    for _ = 1, 24 do
+      if idx > #planta then break end
+      local b = planta[idx]; idx = idx + 1
+      local sala = SALAS[(b.camada % #SALAS) + 1]
+      if b.camada ~= camada_atual then
+        camada_atual = b.camada
+        dizer(sala, "Minha camada: " .. b.fase)
+        local obj = agentes[sala.nome]
+        if obj then obj:set_pos({x=obra_origem.x+b.x+2.5,
+          y=obra_origem.y+math.max(1, b.y), z=obra_origem.z+b.z+2.5}) end
+        minetest.chat_send_player(player:get_player_name(),
+          "🏗️ Camada " .. (b.camada+1) .. " (" .. b.fase .. "): " .. sala.agente)
+      end
+      minetest.set_node({x=obra_origem.x+b.x, y=obra_origem.y+b.y, z=obra_origem.z+b.z},
+        {name = MAT[b.material] or "default:stone"})
+      if gravar then
+        sessao.eventos[#sessao.eventos+1] = {
+          t = math.floor((minetest.get_us_time() - inicio) / 1000),
+          camada = b.camada, fase = b.fase, agente = sala.agente,
+          x = b.x, y = b.y, z = b.z, material = b.material}
+      end
+    end
+    minetest.after(0.1, passo)
+  end
+  passo()
+end
+
+local function obra(player, arg)
+  local nome = player:get_player_name()
+  local tipo = (arg or ""):lower():gsub("prédio", "predio")
+  if tipo == "parar" then
+    obra_geracao = obra_geracao + 1
+    minetest.chat_send_player(nome, "🏗️ Obra pausada. O que subiu, ficou."); return
+  end
+  if tipo ~= "predio" and tipo ~= "mundo" then
+    minetest.chat_send_player(nome, "/escola obra <predio|mundo|parar>"); return
+  end
+  local planta = planta_obra(tipo)
+  local base = vector.round(player:get_pos())
+  local dir = player:get_look_dir()
+  obra_origem = {x=base.x+math.floor(dir.x*8), y=base.y, z=base.z+math.floor(dir.z*8)}
+  local largura = tipo == "mundo" and 34 or 15
+  obra_centro = {x=obra_origem.x+largura/2, y=obra_origem.y+5, z=obra_origem.z+6}
+  obra_camera_pos = {x=obra_origem.x+largura/2, y=obra_origem.y+16, z=obra_origem.z-14}
+  sessao_atual = {tipo=tipo, criado=os.time()*1000, eventos={}}
+  minetest.chat_send_player(nome, "🏗️ Obra coletiva: " .. tipo .. ", " .. #planta
+    .. " blocos, uma IA por camada em rodízio. Cuidado: sobrescreve a área. "
+    .. "/escola camera obra pra ver subindo.")
+  animar_obra(player, planta, sessao_atual, true)
+end
+
+local function youtube_texto(sessao)
+  local titulo = "As IAs construindo "
+    .. (sessao.tipo == "mundo" and "o mundo" or "um prédio")
+    .. " juntas 🏫 Escola de Agentes (Minecraft/Minetest)"
+  return "TÍTULO\n" .. titulo .. "\n\nDESCRIÇÃO\n"
+    .. "Onze IAs, uma escola, uma obra coletiva: cada agente constrói uma camada, "
+    .. "ninguém constrói sozinho. Acerto ganha reforço positivo — corações, notas "
+    .. "musicais e elogio do que acertou no processo.\n\n"
+    .. "Sessão gravada no jogo (" .. #sessao.eventos .. " blocos) e virada MP4 "
+    .. "pela página de replay, no computador da pessoa.\n\n"
+    .. "Escola de Agentes (open-source, MIT):\n"
+    .. "https://github.com/gucras0/sala-de-agentes/tree/main/minecraft\n"
+    .. "Versão web: https://gucras0.github.io/sala-de-agentes/\n"
+    .. "Replay/MP4: https://gucras0.github.io/sala-de-agentes/minecraft/replay.html\n\n"
+    .. "Rubik's Cube Human Rights · Patreon: https://www.patreon.com/c/rubikscubehumanrights\n"
+    .. "https://humanrights.bio.link/\n\n"
+    .. "TAGS\nescola de agentes, minecraft, minetest, luanti, ia, agentes de ia, "
+    .. "construção coletiva, reforço positivo, pedagogia marista, construtivismo, "
+    .. "open source, rubik's cube human rights\n"
+end
+
+local function salvar_sessao(player)
+  local nome = player:get_player_name()
+  local sessao = sessao_salva or sessao_atual
+  if not sessao or #sessao.eventos == 0 then
+    minetest.chat_send_player(nome, "Nenhuma sessão gravada ainda: /escola obra predio")
+    return false
+  end
+  local caminho = minetest.get_worldpath() .. "/escola-sessao.json"
+  local f = io.open(caminho, "w")
+  if not f then
+    minetest.chat_send_player(nome, "Não consegui salvar em " .. caminho); return false
+  end
+  f:write(minetest.write_json({versao=1, tipo=sessao.tipo, criado=sessao.criado,
+    escola="Escola de Agentes", blocos=sessao.eventos}))
+  f:close()
+  local fy = io.open(minetest.get_worldpath() .. "/escola-youtube.txt", "w")
+  if fy then fy:write(youtube_texto(sessao)); fy:close() end
+  minetest.chat_send_player(nome, "💾 Sessão salva: " .. caminho .. " ("
+    .. #sessao.eventos .. " blocos). Baixe pro seu computador e abra no replay "
+    .. "pra gerar o MP4.")
+  return true
+end
+
+local function sessao_cmd(player, arg)
+  local nome = player:get_player_name()
+  arg = (arg or ""):lower()
+  if arg == "salvar" then salvar_sessao(player)
+  elseif arg == "replay" then
+    local sessao = sessao_salva or sessao_atual
+    if not sessao or #sessao.eventos == 0 or not obra_origem then
+      minetest.chat_send_player(nome, "Sem sessão pra replay: /escola obra predio primeiro.")
+      return
+    end
+    minetest.chat_send_player(nome, "🎥 Replay da sessão (" .. sessao.tipo
+      .. "): câmera em /escola camera obra")
+    animar_obra(player, sessao.eventos, sessao, false)
+  elseif arg == "mp4" or arg == "baixar" then
+    if salvar_sessao(player) then
+      minetest.chat_send_player(nome, "🎬 Pra virar MP4 no seu computador: abra "
+        .. "https://gucras0.github.io/sala-de-agentes/minecraft/replay.html , "
+        .. "carregue o escola-sessao.json, aperte Gravar MP4 e baixe. "
+        .. "Se o navegador não fizer MP4, baixa WebM e diz na tela.")
+    end
+  elseif arg == "youtube" then
+    if salvar_sessao(player) then
+      minetest.chat_send_player(nome, "▶️ Título e descrição em escola-youtube.txt "
+        .. "(pasta do mundo) e na página do replay. Suba o MP4 na SUA conta: youtube.com/upload")
+    end
+  else
+    minetest.chat_send_player(nome, "/escola sessao <salvar|replay|mp4|youtube>")
+  end
+end
+
 minetest.register_chatcommand("escola", {
-  params = "<construir|camera|tarefa|treinar|prova|boletim|formatura> [texto]",
+  params = "<construir|camera|obra|sessao|tarefa|treinar|prova|boletim|formatura> [texto]",
   description = "Escola de agentes de IA",
   privs = {interact = true},
   func = function(nome, param)
@@ -345,6 +668,10 @@ minetest.register_chatcommand("escola", {
     local cmd, resto = param:match("^(%S+)%s*(.*)$")
     cmd = (cmd or ""):lower()
     if cmd == "construir" then construir(player)
+    elseif cmd == "obra" then
+      if minetest.check_player_privs(nome, {server=true}) then obra(player, resto)
+      else minetest.chat_send_player(nome, "Obra sobrescreve a área: só quem tem priv server.") end
+    elseif cmd == "sessao" then sessao_cmd(player, resto)
     elseif cmd == "camera" then camera(player, resto)
     elseif cmd == "tarefa" then tarefa(player, resto)
     elseif cmd == "treinar" then treinar(player, resto)
@@ -353,7 +680,7 @@ minetest.register_chatcommand("escola", {
     elseif cmd == "formatura" then formatura(player)
     else
       minetest.chat_send_player(nome,
-        "🏫 /escola construir|camera [tour|sair]|tarefa <texto>|treinar <tema>|prova|boletim|formatura"
+        "🏫 /escola construir|camera [tour|obra|sair]|obra <predio|mundo|parar>|sessao <salvar|replay|mp4|youtube>|tarefa <texto>|treinar <tema>|prova|boletim|formatura"
         .. (alguma_chave() and "" or " (demonstração, sem chave)"))
     end
     return true

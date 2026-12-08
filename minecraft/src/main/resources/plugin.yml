@@ -3,11 +3,11 @@ version: 1.0.0
 main: br.rubikscube.escola.EscolaPlugin
 api-version: '1.21'
 author: guca0, Rubik's Cube Human Rights
-description: A escola das IAs no Minecraft - salas, camera, boletim, prova e formatura.
+description: A escola das IAs no Minecraft - salas, camera, obra coletiva, sessao/replay/MP4, boletim, prova e formatura.
 commands:
   escola:
     description: Escola de agentes de IA
-    usage: /escola <construir|camera|tarefa|treinar|prova|boletim|formatura|ajuda>
+    usage: /escola <construir|camera|obra|sessao|tarefa|treinar|prova|boletim|formatura|ajuda>
     aliases: [agentes]
 permissions:
   escola.usar:

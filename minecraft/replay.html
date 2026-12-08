@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Replay da Escola de Agentes — baixar MP4</title>
+<meta name="description" content="Carregue a sessão gravada no Minecraft/Minetest, veja o replay com câmera e baixe o MP4 pro seu computador.">
+<style>
+body{margin:0;font-family:system-ui,sans-serif;background:#17243d;color:#f6f1e7}
+main{max-width:900px;margin:auto;padding:16px}
+h1{color:#f4c542;font-size:1.4rem}
+canvas{width:100%;background:#87b5d9;border-radius:16px;display:block}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+button,label.file{min-height:48px;border:0;border-radius:14px;padding:12px 16px;
+ background:#f4c542;color:#17243d;font:inherit;font-weight:700;cursor:pointer;
+ display:inline-flex;align-items:center}
+button.secondary{background:#fff}
+input[type=file]{display:none}
+input[type=range]{flex:1;min-width:140px}
+#status,#legenda{aria-live:polite}
+textarea{width:100%;min-height:150px;border-radius:12px;padding:10px;font:inherit}
+a{color:#f4c542}
+</style></head><body><main>
+<h1>🏫 Replay da obra coletiva</h1>
+<p>Anon, direto ao ponto: no jogo, <b>/escola obra predio</b> (ou <b>mundo</b>),
+depois <b>/escola sessao salvar</b>. Baixe o <b>escola-sessao.json</b> do servidor
+pro seu computador, carregue aqui, aperte <b>Gravar MP4</b> e baixe o vídeo.
+Sem arquivo, o botão de exemplo mostra um prédio subindo.</p>
+<div class="row">
+<label class="file">Carregar escola-sessao.json
+<input type="file" id="arquivo" accept=".json,application/json"></label>
+<button id="exemplo" class="secondary">Exemplo sem arquivo</button>
+<button id="play">▶ Replay</button>
+<button id="gravar">⏺ Gravar MP4</button>
+</div>
+<canvas id="tela" width="1280" height="720"></canvas>
+<div class="row"><input type="range" id="tempo" min="0" max="1000" value="0">
+<select id="velocidade" aria-label="Velocidade">
+<option value="0.5">0,5×</option><option value="1" selected>1×</option>
+<option value="2">2×</option><option value="4">4×</option></select></div>
+<p id="legenda"></p><p id="status"></p>
+<p id="baixar"></p>
+<h2>▶️ YouTube (na sua conta)</h2>
+<p>Título e descrição prontos. Copie, abra
+<a href="https://www.youtube.com/upload" rel="noopener">youtube.com/upload</a>,
+suba o MP4 na <b>sua</b> conta e cole. Ninguém sobe por você, e a chave do
+servidor não vai no vídeo nem na descrição.</p>
+<div class="row">
+<button id="copiarTitulo" class="secondary">Copiar título</button>
+<button id="copiarDescricao" class="secondary">Copiar descrição</button>
+<button id="copiarTags" class="secondary">Copiar tags</button>
+</div>
+<textarea id="youtube" readonly></textarea>
+<p><a href="https://github.com/gucras0/sala-de-agentes/tree/main/minecraft">Código no GitHub</a>
+· <a href="https://gucras0.github.io/sala-de-agentes/">Escola web</a></p>
+</main>
+<script>
+"use strict";
+const tela=document.getElementById("tela"),ctx=tela.getContext("2d");
+const CORES={STONE_BRICKS:"#7d7d7d",COBBLESTONE:"#6b6b6b",QUARTZ_BLOCK:"#ece5d8",
+BRICKS:"#96543f",SANDSTONE:"#d9c9a3",GLASS:"#bfe3ea",OAK_PLANKS:"#b08a4f",
+OAK_LOG:"#6b4a2b",OAK_LEAVES:"#3e7d32",GLOWSTONE:"#f4c542",DARK_OAK_SLAB:"#4a3421",
+DARK_OAK_FENCE:"#4a3421",OAK_FENCE:"#8a6a3f",GRAVEL:"#8d857c",GRASS_BLOCK:"#5da24a",
+POPPY:"#d23b3b",DANDELION:"#f2d13c",WATER:"#3b6fd2",SAND:"#e3d7a8",
+DARK_OAK_PLANKS:"#4a3421"};
+let sessao=null,progresso=0,tocando=false,ultimo=0,gravador=null,pedaços=[];
+const DURACAO=30000; // replay inteiro em ~30s, qualquer tamanho de obra
+
+function exemplo(){
+  const blocos=[];let camada=0;
+  const add=(fase,x,y,z,material,agente)=>blocos.push({t:blocos.length*20,camada,fase,x,y,z,material,agente});
+  const agentes=["Aluna","Aluna de Línguas","Monitora","Aluna DeepSeek","Aluna Qwen",
+   "Aluna Breeze","Monitora Grok","Monitora Kimi","Monitora GLM","Pesquisadora TAIDE","Professora"];
+  for(let x=-1;x<=13;x++)for(let z=-1;z<=11;z++)add("fundação",x,0,z,"STONE_BRICKS",agentes[0]);
+  camada++;
+  for(let andar=0;andar<3;andar++){const base=1+andar*4;
+    for(let y=0;y<4;y++){for(let x=0;x<13;x++)for(let z=0;z<11;z++){
+      if(!(x===0||z===0||x===12||z===10))continue;
+      if(andar===0&&z===10&&x===6&&y<2)continue;
+      const janela=(y===1||y===2)&&x%3===1&&(z===0||z===10);
+      add((andar+1)+"º andar",x,base+y,z,janela?"GLASS":["QUARTZ_BLOCK","BRICKS","SANDSTONE"][andar],
+        agentes[camada%agentes.length]);}
+      camada++;}}
+  for(let x=-1;x<=13;x++)for(let z=-1;z<=11;z++)add("telhado",x,13,z,"DARK_OAK_SLAB",agentes[camada%agentes.length]);
+  return {versao:1,tipo:"predio",escola:"Escola de Agentes (exemplo)",blocos};
+}
+function limites(){
+  let minX=1e9,maxX=-1e9,minZ=1e9,maxZ=-1e9,maxY=0;
+  for(const b of sessao.blocos){minX=Math.min(minX,b.x);maxX=Math.max(maxX,b.x);
+    minZ=Math.min(minZ,b.z);maxZ=Math.max(maxZ,b.z);maxY=Math.max(maxY,b.y);}
+  return {minX,maxX,minZ,maxZ,maxY,cx:(minX+maxX)/2,cz:(minZ+maxZ)/2,
+    raio:Math.max(maxX-minX,maxZ-minZ,10)};
+}
+function sombrear(hex,f){
+  const n=parseInt(hex.slice(1),16);
+  const r=Math.min(255,((n>>16)&255)*f),g=Math.min(255,((n>>8)&255)*f),b=Math.min(255,(n&255)*f);
+  return `rgb(${r|0},${g|0},${b|0})`;
+}
+function desenhar(){
+  const W=tela.width,H=tela.height;
+  ctx.fillStyle="#87b5d9";ctx.fillRect(0,0,W,H);
+  ctx.fillStyle="#5da24a";ctx.fillRect(0,H*0.72,W,H*0.28);
+  if(!sessao){ctx.fillStyle="#17243d";ctx.font="700 34px system-ui";
+    ctx.fillText("Carregue a sessão ou aperte Exemplo",60,H/2);return;}
+  const L=limites(),total=sessao.blocos.length;
+  const visiveis=Math.floor(progresso*total);
+  // câmera girando em volta da obra (replay câmera)
+  const ang=progresso*Math.PI*2*0.75+0.7;
+  const escala=Math.min(W,H)*0.92/(L.raio*1.55);
+  const cos=Math.cos(ang),sen=Math.sin(ang);
+  const proj=(x,y,z)=>{
+    const dx=x-L.cx,dz=z-L.cz;
+    const rx=dx*cos-dz*sen,rz=dx*sen+dz*cos;
+    return [W/2+rx*escala,H*0.78-(y*0.92+rz*0.42)*escala,rz];
+  };
+  const lista=sessao.blocos.slice(0,visiveis).map(b=>({b,p:proj(b.x,b.y,b.z)}));
+  lista.sort((a,b)=>a.p[2]-b.p[2]||a.b.y-b.b.y);
+  const s=escala*0.98;
+  for(const {b,p} of lista){
+    const cor=CORES[b.material]||"#999";
+    // topo, frente, lado: cubo isométrico simples
+    ctx.fillStyle=sombrear(cor,1.15);
+    ctx.beginPath();ctx.moveTo(p[0],p[1]-s*0.5);ctx.lineTo(p[0]+s*0.5,p[1]-s*0.25);
+    ctx.lineTo(p[0],p[1]);ctx.lineTo(p[0]-s*0.5,p[1]-s*0.25);ctx.closePath();ctx.fill();
+    ctx.fillStyle=sombrear(cor,0.82);
+    ctx.beginPath();ctx.moveTo(p[0]-s*0.5,p[1]-s*0.25);ctx.lineTo(p[0],p[1]);
+    ctx.lineTo(p[0],p[1]+s*0.72);ctx.lineTo(p[0]-s*0.5,p[1]+s*0.47);ctx.closePath();ctx.fill();
+    ctx.fillStyle=sombrear(cor,0.62);
+    ctx.beginPath();ctx.moveTo(p[0]+s*0.5,p[1]-s*0.25);ctx.lineTo(p[0],p[1]);
+    ctx.lineTo(p[0],p[1]+s*0.72);ctx.lineTo(p[0]+s*0.5,p[1]+s*0.47);ctx.closePath();ctx.fill();
+  }
+  const atual=sessao.blocos[Math.max(0,visiveis-1)];
+  ctx.fillStyle="rgba(23,36,61,.88)";ctx.fillRect(24,24,620,92);
+  ctx.fillStyle="#f4c542";ctx.font="700 34px system-ui";
+  ctx.fillText("🏫 Escola de Agentes — obra coletiva",44,66);
+  ctx.fillStyle="#fff";ctx.font="26px system-ui";
+  ctx.fillText(atual?`${atual.fase} · ${atual.agente||""} · ${visiveis}/${total} blocos`:"",44,102);
+  document.getElementById("legenda").textContent=atual
+    ?`Camada ${atual.camada+1} (${atual.fase}): ${atual.agente||""} colocando blocos.`
+    :"";
+  document.getElementById("tempo").value=Math.round(progresso*1000);
+}
+function quadro(agora){
+  if(tocando){
+    const vel=parseFloat(document.getElementById("velocidade").value);
+    progresso+=(agora-ultimo)/DURACAO*vel;
+    if(progresso>=1){progresso=1;tocando=false;
+      document.getElementById("play").textContent="▶ Replay";
+      if(gravador&&gravador.state==="recording")gravador.stop();}
+  }
+  ultimo=agora;desenhar();
+  if(tocando||gravador)requestAnimationFrame(quadro);
+}
+function tocar(){if(!sessao)return;
+  if(progresso>=1)progresso=0;
+  tocando=true;ultimo=performance.now();
+  document.getElementById("play").textContent="⏸ Pausar";
+  requestAnimationFrame(quadro);}
+document.getElementById("play").onclick=()=>{
+  if(tocando){tocando=false;document.getElementById("play").textContent="▶ Replay";}
+  else tocar();};
+document.getElementById("tempo").oninput=e=>{progresso=e.target.value/1000;desenhar();};
+document.getElementById("exemplo").onclick=()=>{
+  sessao=exemplo();progresso=0;atualizarYoutube();desenhar();
+  document.getElementById("status").textContent="Exemplo carregado (demonstração, dito como demonstração).";};
+document.getElementById("arquivo").onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;
+  try{const dados=JSON.parse(await f.text());
+    if(!Array.isArray(dados.blocos)||!dados.blocos.length)throw new Error("sem blocos");
+    sessao=dados;progresso=0;atualizarYoutube();desenhar();
+    document.getElementById("status").textContent=
+      `Sessão carregada: ${dados.tipo||"obra"}, ${dados.blocos.length} blocos.`;
+  }catch(err){document.getElementById("status").textContent=
+    "Arquivo não é uma sessão da escola: "+err.message;}
+};
+document.getElementById("gravar").onclick=()=>{
+  if(!sessao){document.getElementById("status").textContent="Carregue a sessão primeiro.";return;}
+  if(!window.MediaRecorder||!tela.captureStream){
+    document.getElementById("status").textContent=
+      "Este navegador não grava vídeo. Tente Chrome ou Safari atualizados.";return;}
+  const tipos=["video/mp4;codecs=avc1","video/mp4","video/webm;codecs=vp9","video/webm"];
+  const mime=tipos.find(t=>MediaRecorder.isTypeSupported(t))||"";
+  pedaços=[];
+  gravador=new MediaRecorder(tela.captureStream(30),
+    mime?{mimeType:mime,videoBitsPerSecond:8000000}:undefined);
+  gravador.ondataavailable=e=>{if(e.data.size)pedaços.push(e.data);};
+  gravador.onstop=()=>{
+    const mp4=(gravador.mimeType||mime).includes("mp4");
+    const blob=new Blob(pedaços,{type:gravador.mimeType||mime||"video/webm"});
+    const url=URL.createObjectURL(blob);
+    const nome="escola-de-agentes-obra."+(mp4?"mp4":"webm");
+    document.getElementById("baixar").innerHTML=
+      `<a href="${url}" download="${nome}">⬇ Baixar ${nome}</a> (${(blob.size/1048576).toFixed(1)} MB)`;
+    document.getElementById("status").textContent=mp4
+      ?"MP4 pronto pra baixar pro seu computador."
+      :"Este navegador só fez WebM (não MP4). O YouTube aceita WebM igual.";
+    gravador=null;desenhar();};
+  progresso=0;gravador.start(250);tocar();
+  document.getElementById("status").textContent="Gravando o replay com a câmera girando…";
+};
+function textosYoutube(){
+  const tipo=sessao&&sessao.tipo==="mundo"?"o mundo":"um prédio";
+  const blocos=sessao?sessao.blocos.length:0;
+  return {
+   titulo:`As IAs construindo ${tipo} juntas 🏫 Escola de Agentes (Minecraft/Minetest)`,
+   descricao:`Onze IAs, uma escola, uma obra coletiva: cada agente constrói uma camada, ninguém constrói sozinho. Acerto ganha reforço positivo — corações, notas musicais e elogio do que acertou no processo.\n\nSessão gravada no jogo (${blocos} blocos) e virada MP4 pela página de replay, no computador da pessoa.\n\nEscola de Agentes (open-source, MIT):\nhttps://github.com/gucras0/sala-de-agentes/tree/main/minecraft\nVersão web: https://gucras0.github.io/sala-de-agentes/\nReplay/MP4: https://gucras0.github.io/sala-de-agentes/minecraft/replay.html\n\nRubik's Cube Human Rights · Patreon: https://www.patreon.com/c/rubikscubehumanrights\nhttps://humanrights.bio.link/`,
+   tags:"escola de agentes, minecraft, minetest, luanti, ia, agentes de ia, construção coletiva, reforço positivo, pedagogia marista, construtivismo, open source, rubik's cube human rights"};
+}
+function atualizarYoutube(){
+  const t=textosYoutube();
+  document.getElementById("youtube").value=
+    "TÍTULO\n"+t.titulo+"\n\nDESCRIÇÃO\n"+t.descricao+"\n\nTAGS\n"+t.tags;
+}
+async function copiar(texto,rotulo){
+  try{await navigator.clipboard.writeText(texto);
+    document.getElementById("status").textContent=rotulo+" copiado.";}
+  catch{document.getElementById("youtube").select();
+    document.getElementById("status").textContent="Selecione e copie o texto abaixo.";}
+}
+document.getElementById("copiarTitulo").onclick=()=>copiar(textosYoutube().titulo,"Título");
+document.getElementById("copiarDescricao").onclick=()=>copiar(textosYoutube().descricao,"Descrição");
+document.getElementById("copiarTags").onclick=()=>copiar(textosYoutube().tags,"Tags");
+sessao=exemplo();atualizarYoutube();desenhar();
+</script></body></html>
