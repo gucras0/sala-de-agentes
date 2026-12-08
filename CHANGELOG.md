@@ -1,3 +1,7 @@
+## ?v=labs41 — Idioma escolhido fica (08/12/2026)
+
+- Campo: “website muda idioma sozinho”. Causas: dicionário que falhava/expirava aplicava vazio e gravava a preferência por cima; código com região (`pt-BR`, `he-IL`) caía pra pt sobrescrevendo a escolha; abrir o site gravava o idioma do sistema como escolha. Correção: normalizar código, validar dicionário com nova tentativa, falha mantém idioma e preferência com aviso na tela, preferência só grava em escolha da pessoa. Diário pt/en atualizado.
+
 ## ?v=labs40 — Tela única, leve e rápida: escola primeiro (08/12/2026)
 
 - Teste de campo: demora, complexidade, “escola das IAs não funciona”, “só barra IAs delirando funciona”. Agora é **uma tela só**: tarefa/livros, chaves ali mesmo (uma ou várias, empresa detectada, só na aba), um botão principal, resposta — sem etapa intermediária. Minecraft, voxel, Adamastor, stream, exemplo, treino, prova, boletim e o resto atrás de “Mais opções” recolhido; rodapé recolhido; explicação de uma frase. Nada apagado.
