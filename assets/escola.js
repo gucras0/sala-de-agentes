@@ -29,9 +29,23 @@ export function stripProviderHint(raw=''){
   const m=k.match(/^(cerebras|sambanova|github|cloudflare|huggingface|mistral|watson):(.+)$/i);
   return m?{provider:m[1].toLowerCase(),key:m[2].trim()}:{provider:null,key:k};
 }
+
+// Servidor local colado no campo (Ollama, LM Studio, LAN): a URL é
+// o endpoint, não uma chave. Normaliza pra /v1/chat/completions
+// quando a pessoa cola só a raiz ou /v1. '' = padrão do provedor.
+export function localEndpoint(raw=''){
+  const k=String(raw||'').trim();
+  if(!/^https?:\/\/(localhost|127\.0\.0\.1|192\.168\.|10\.|172\.(1[6-9]|2\d|3[01])\.)/i.test(k))return '';
+  const base=k.replace(/\/+$/,'');
+  if(/\/chat\/completions$/i.test(base))return base;
+  if(/\/v1$/i.test(base))return base+'/chat/completions';
+  return base+'/v1/chat/completions';
+}
+
 export function detectProvider(raw=''){
   const {provider:hint,key:k}=stripProviderHint(raw);
   if(hint)return hint;
+  if(/^ollama$/i.test(k)||localEndpoint(k))return 'ollama';
   if(k.length<8)return null;
   if(/^AIza[\w-]{20,}$/.test(k))return 'gemini';
   if(/^sk-ant-/.test(k))return 'claude';
@@ -75,7 +89,7 @@ export function route({difficulty='simple',keys={},models={},endpoints={}}={}){
   for(let t=start;t<ORDER.length;t++){
     const tier=ORDER[t];
     const cands=Object.entries(PROVIDERS)
-      .filter(([id,p])=>keys[id]&&(models[id]||p.tiers[tier])&&(id!=='custom'||endpoints[id]))
+      .filter(([id,p])=>(keys[id]||(p.noKey&&id in keys))&&(models[id]||p.tiers[tier])&&(id!=='custom'||endpoints[id]))
       .map(([id,p])=>({provider:id,name:p.name,tier,model:models[id]||p.tiers[tier],cost:p.cost[tier]}))
       .sort((a,b)=>a.cost-b.cost);
     // uma candidata por provedor na primeira sala; nas seguintes, só quem ainda não tentou no mesmo modelo
@@ -190,7 +204,7 @@ export async function callProvider({provider,apiKey,model,endpoint,projectId,pro
   }
   let url=endpoint||p.endpoint; if(!url)throw new Error('Falta o endereço da API.');
   if(url.includes('{accountId}')){if(!projectId)throw new Error('Falta o '+(p.projectLabel||'Account ID')+': cole no campo que abriu abaixo da chave.');url=url.replace('{accountId}',encodeURIComponent(projectId));}
-  if(!/^https:\/\//i.test(url)&&!/^http:\/\/(localhost|127\.0\.0\.1)([:/]|$)/i.test(url))throw new Error('O endereço da API precisa ser https, pra chave não viajar aberta.');
+  if(!/^https:\/\//i.test(url)&&!/^http:\/\/(localhost|127\.0\.0\.1|192\.168\.|10\.|172\.(1[6-9]|2\d|3[01])\.)/i.test(url))throw new Error('O endereço da API precisa ser https, pra chave não viajar aberta.');
   try{r=await F(url,{method:'POST',headers:{'Content-Type':'application/json',...(apiKey?{Authorization:`Bearer ${apiKey}`}:{})},body:JSON.stringify({model,messages:[{role:'user',content:prompt}],temperature:effTemp,...(effMax?{max_tokens:effMax}:{})})});}
   catch{throw new Error(`${p.name} não respondeu do navegador (conexão ou bloqueio CORS).`);}
   const d=await r.json().catch(()=>({})); if(!r.ok)throw httpError(d.error?.message||d.detail||`${p.name} respondeu ${r.status}. Confira a chave e os créditos.`,r.status);

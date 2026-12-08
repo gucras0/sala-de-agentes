@@ -1,4 +1,8 @@
-## ?v=labs17 — Experimental OFF ao abrir, música ON/OFF (08/12/2026)
+## ?v=labs18 — noKey e URL local (08/12/2026)
+
+- Ollama/LM Studio/LAN no campo único: `ollama` ou URL local entra como sala sem chave, com o endereço colado preservado como endpoint e sem Authorization. Só entra na rota depois de colado.
+
+## ?v=labs18 — Experimental OFF ao abrir, música ON/OFF (08/12/2026)
 
 - IA Labs/voxel começa OFF a cada abertura; a tarefa funciona sem nada experimental ligado.
 - Música da banda com ON/OFF no rodapé (escolha guardada no aparelho); desligada, o player pausa e não retoma sozinho.

@@ -1,6 +1,6 @@
-import {PROVIDERS,detectProvider,stripProviderHint,runSchool,classify,buildPrompt,trainSchool,memoryPrompt,examSchool,reportCard,notebookMarkdown,graduated,EXAMPLE_SCHOOL} from './escola.js?v=labs17';
-import {createMusic,SPOTIFY_PLAYLIST_URL} from './musica.js?v=labs17';
-import {startBackgroundMatch,bgEvent,bgIdle,bgSession,drawBackground,recordTimelapse,saveSessionToLibrary,sessionLibrarySummary,setBackgroundEnabled,createApiMatch,joinApiPlayer,attachBook,mergeDailyDiary,formatPlayTime,streamerChannels,ADAMASTOR_EXAMPLE,parseTeacherParams} from './fundo.js?v=labs17';
+import {PROVIDERS,detectProvider,stripProviderHint,localEndpoint,runSchool,classify,buildPrompt,trainSchool,memoryPrompt,examSchool,reportCard,notebookMarkdown,graduated,EXAMPLE_SCHOOL} from './escola.js?v=labs18';
+import {createMusic,SPOTIFY_PLAYLIST_URL} from './musica.js?v=labs18';
+import {startBackgroundMatch,bgEvent,bgIdle,bgSession,drawBackground,recordTimelapse,saveSessionToLibrary,sessionLibrarySummary,setBackgroundEnabled,createApiMatch,joinApiPlayer,attachBook,mergeDailyDiary,formatPlayTime,streamerChannels,ADAMASTOR_EXAMPLE,parseTeacherParams} from './fundo.js?v=labs18';
 // português, guarani em segundo, inglês em terceiro
 export const LANGS=[['pt','Português'],['gn',"Avañe'ẽ (guarani)"],['en','English'],['es','Español'],['fr','Français'],['ar','العربية'],['da','Dansk'],['de','Deutsch'],['zh','中文'],['ja','日本語'],['ru','Русский'],['sl','Slovenščina'],['uk','Українська'],['az','Azərbaycan'],['it','Italiano'],['rm','Rumantsch'],['fa','فارسی'],['af','Afrikaans'],['zu','isiZulu'],['xh','isiXhosa'],['id','Bahasa Indonesia'],['eo','Esperanto'],['sv','Svenska'],['ga','Gaeilge'],['jv','Basa Jawa'],['zh-TW','繁體中文'],['hi','हिन्दी'],['ko','한국어'],['tr','Türkçe'],['vi','Tiếng Việt'],['th','ไทย'],['pl','Polski'],['nl','Nederlands'],['he','עברית'],['tup','Tupi (tupinambá)'],['sux','Eme-ĝir15 (sumério)'],['ms','Bahasa Melayu']];
 const RTL=new Set(['ar','fa','he']);
@@ -18,7 +18,7 @@ function applyDict(){
 }
 async function setLang(code){
   lang=LANGS.some(l=>l[0]===code)?code:'pt';
-  try{dict=await(await fetch(`assets/i18n/${lang}.json?v=labs17`)).json();}catch{dict={};}
+  try{dict=await(await fetch(`assets/i18n/${lang}.json?v=labs18`)).json();}catch{dict={};}
   localStorage.setItem('sala-lang',lang);$('#lang').value=lang;applyDict();
 }
 // chaves: só memória da aba, nunca localStorage
@@ -31,13 +31,13 @@ function renderRooms(){
   const k=document.createElement('input');k.type='password';k.autocomplete='off';k.spellcheck=false;
   k.placeholder=t('keys');k.setAttribute('aria-label',t('keys'));
   const status=document.createElement('p');status.className='status';status.setAttribute('aria-live','polite');
-  const added=Object.keys(keys).filter(id=>keys[id]).map(id=>'✓ '+PROVIDERS[id].name);
+  const added=Object.keys(keys).filter(id=>keys[id]||endpoints[id]).map(id=>'✓ '+PROVIDERS[id].name);
   status.textContent=added.length?added.join(' · '):t('waiting');
   const sync=()=>{const raw=k.value.trim(),id=detectProvider(raw),v=stripProviderHint(raw).key;
     if(!raw)return;
     if(!id){status.textContent='API ?';return;}
-    if(keys[id]!==v){keys[id]=v;apiJoin(id);}
-    status.textContent=Object.keys(keys).filter(x=>keys[x]).map(x=>'✓ '+PROVIDERS[x].name).join(' · ');
+    const ep=localEndpoint(raw);if(ep)endpoints[id]=ep;const key=PROVIDERS[id].noKey?'':v;if(keys[id]!==key||ep){keys[id]=key;apiJoin(id);}
+    status.textContent=Object.keys(keys).filter(x=>keys[x]||endpoints[x]).map(x=>'✓ '+PROVIDERS[x].name).join(' · ');
     if(PROVIDERS[id].needsProjectId&&!box.querySelector('#watsonProject')){const e=document.createElement('input');
       e.id='watsonProject';e.placeholder=PROVIDERS[id].projectLabel||t('projectId');e.setAttribute('aria-label',e.placeholder);e.value=projectId;
       e.oninput=()=>projectId=e.value.trim();box.append(e);}};
@@ -49,7 +49,7 @@ function renderRooms(){
     if(id==='custom')continue;
     const card=document.createElement('details');card.className='room';card.id='room-'+id;
     const sum=document.createElement('summary'),strong=document.createElement('strong');
-    strong.textContent=(keys[id]?'✓ ':'')+p.name;sum.append(strong);card.append(sum);
+    strong.textContent=(keys[id]||endpoints[id]?'✓ ':'')+p.name;sum.append(strong);card.append(sum);
     const tiers=document.createElement('p');tiers.className='tiers';
     for(const tier of['cheap','mid','strong']){const sp=document.createElement('span');
       sp.textContent=`${t(tier)}: ${p.tiers[tier]||'—'}`;tiers.append(sp);}
@@ -314,7 +314,7 @@ $('#loadExample').onclick=()=>{renderSubjects();$('#topic').value=EXAMPLE_SCHOOL
   $('#clearStats').onclick=()=>{localStorage.removeItem('sala-stats');renderStats();};
   $('#spotify').href=SPOTIFY_PLAYLIST_URL;
   try{const music=createMusic({bgMount:$('#music')});const mt=$('#musicOn');try{mt.checked=localStorage.getItem('sala-musica-on')!=='0'}catch{}const apply=()=>music.setEnabled(mt.checked);mt.onchange=()=>{try{localStorage.setItem('sala-musica-on',mt.checked?'1':'0')}catch{}apply()};apply();}catch{}
-  if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js?v=labs17',{updateViaCache:'none'}).catch(()=>{});
+  if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js?v=labs18',{updateViaCache:'none'}).catch(()=>{});
 }
 init();
 
