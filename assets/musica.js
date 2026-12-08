@@ -24,6 +24,8 @@ export function createMusic({ doc = document, win = window, rng = Math.random, b
   const bg = doc.createElement('div'); bg.id = 'music-bg';
   bg.style.pointerEvents = 'none'; // toque passa à página: só desmuta, nunca pausa o player
   bg.title = "Rubik's Cube Human Rights — música de fundo";
+  bg.setAttribute?.('role','region');
+  bg.setAttribute?.('aria-label',"Música de fundo: Rubik's Cube Human Rights");
   (bgMount || doc.getElementById('credits-end') || doc.body)?.append(bg); // rodapé persistente fora do diálogo re-renderizado
   let player = null, ready = false, playing = false, skips = 0, loaded = false;
   let wantSound = interacted, soundOn = false, watchdog = null;
@@ -68,7 +70,7 @@ export function createMusic({ doc = document, win = window, rng = Math.random, b
         events: {
           onReady: e => {
             ready = true;
-            const fr = e?.target?.getIframe?.(); if (fr) { fr.style.pointerEvents = 'none'; fr.setAttribute?.('allow','autoplay; encrypted-media; picture-in-picture'); fr.setAttribute?.('playsinline',''); }
+            const fr = e?.target?.getIframe?.(); if (fr) { fr.style.pointerEvents = 'none'; fr.setAttribute?.('allow','autoplay; encrypted-media; picture-in-picture'); fr.setAttribute?.('playsinline',''); fr.title="Rubik's Cube Human Rights — música de fundo"; fr.tabIndex=-1; fr.setAttribute?.('aria-hidden','true'); }
             player.setShuffle?.(true); player.setLoop?.(true);
             if (wantSound) unmute();
             else { player.mute?.(); player.playVideo(); }

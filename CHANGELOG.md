@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-07 — rev4 (versão única, português padrão, aria da música)
+- **Versão única:** index, imports, dicionários e service worker usam o mesmo token (`rev4`); o SW lê a versão do registro (`sw.js?v=rev4`) em vez de ter número próprio (`v8`) pra lembrar de trocar junto.
+- **Português padrão nas tags:** toda tag `data-i18n` já nasce com o texto português do dicionário (e placeholder idem) — sem JS, sem rede ou antes do dicionário chegar, a página não fica em branco; a tradução troca por cima.
+- **Aria da música:** o player vira região nomeada (`role="region"`, `aria-label` traduzido pela chave `music`), iframe com título, fora da tabulação e da árvore de acessibilidade (fundo intocável não rouba foco).
+
 ## 2026-12-07 — rev3 (SW waitUntil)
 - Service worker: a gravação no cache entra no `waitUntil` do evento fetch. Sem isso o navegador podia suspender o SW logo após responder e o `put` nunca acontecer — cache furado sem erro nenhum. Cache `rev3`, SW v8, teste de comportamento novo em `revisao-gemini.test.mjs`.
 

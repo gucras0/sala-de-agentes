@@ -1,9 +1,9 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Sala de Agentes</title><meta name="description" content="A escola das IAs: tarefa simples pra IA barata, difícil pra forte. Economiza fichinha, no navegador.">
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#17243d">
-<link rel="stylesheet" href="assets/app.css?v=rev3"></head><body>
-<header class="card"><h1 data-i18n="title">Sala de Agentes</h1><p data-i18n="subtitle"></p>
-<label><span data-i18n="language"></span> <select id="lang" data-i18n-aria="language" aria-label="Selecione seu idioma"></select></label></header>
+<link rel="stylesheet" href="assets/app.css?v=rev4"></head><body>
+<header class="card"><h1 data-i18n="title">Sala de Agentes</h1><p data-i18n="subtitle">A escola das IAs: cada uma numa sala, você manda a tarefa e a mais barata que resolve pega.</p>
+<label><span data-i18n="language">Selecione seu idioma</span> <select id="lang" data-i18n-aria="language" aria-label="Selecione seu idioma"></select></label></header>
 <main>
 <!-- Interface guiada KISS: um caminho só, passo a passo. Um passo por
      tela, um botão amarelo pra continuar; treinamento, prova, boletim
@@ -13,73 +13,73 @@
 <progress id="guideBar" max="3" value="1" data-i18n-aria="progress" aria-label="Progresso"></progress>
 
 <div class="step" data-step="1">
-<h2 data-i18n="guide1Title" tabindex="-1"></h2><p data-i18n="guide1Help"></p>
-<label for="task" data-i18n="task"></label>
-<textarea id="task" rows="3" data-i18n-ph="taskPh"></textarea>
-<details><summary data-i18n="code"></summary>
-<textarea id="code" rows="5" data-i18n-ph="codePh" spellcheck="false"></textarea></details>
-<details><summary data-i18n="difficulty"></summary>
+<h2 data-i18n="guide1Title" tabindex="-1">1. O que você quer?</h2><p data-i18n="guide1Help">Escreva a tarefa em uma frase. Código é opcional.</p>
+<label for="task" data-i18n="task">Sua tarefa de código</label>
+<textarea id="task" rows="3" data-i18n-ph="taskPh" placeholder="Ex.: corrija esta função, explique este erro, escreva um teste…"></textarea>
+<details><summary data-i18n="code">Código ou contexto (opcional)</summary>
+<textarea id="code" rows="5" data-i18n-ph="codePh" spellcheck="false" placeholder="Cole só o trecho necessário — contexto curto economiza fichinha."></textarea></details>
+<details><summary data-i18n="difficulty">Dificuldade</summary>
 <select id="difficulty" data-i18n-aria="difficulty" aria-label="Dificuldade">
-<option value="auto" data-i18n="auto"></option><option value="simple" data-i18n="simple"></option>
-<option value="medium" data-i18n="medium"></option><option value="hard" data-i18n="hard"></option></select></details>
-<button id="example" class="secondary" data-i18n="example"></button>
+<option value="auto" data-i18n="auto">Automática</option><option value="simple" data-i18n="simple">Simples</option>
+<option value="medium" data-i18n="medium">Média</option><option value="hard" data-i18n="hard">Difícil</option></select></details>
+<button id="example" class="secondary" data-i18n="example">Ver exemplo sem chave</button>
 <p id="guideStatus" aria-live="polite"></p>
 </div>
 
 <div class="step" data-step="2" hidden>
-<h2 data-i18n="guide2Title" tabindex="-1"></h2><p data-i18n="guide2Help"></p>
-<p data-i18n="keysHelp"></p><div id="rooms"></div>
+<h2 data-i18n="guide2Title" tabindex="-1">2. Sua chave (opcional)</h2><p data-i18n="guide2Help">Cole uma ou mais chaves: a escola usa a mais barata que resolve. Sem chave, ela monta o prompt pra você colar.</p>
+<p data-i18n="keysHelp">Ficam só nesta aba, nunca são guardadas nem enviadas pra nós. Sem chave, a sala monta o prompt pra você colar na IA.</p><div id="rooms"></div>
 </div>
 
 <div class="step" data-step="3" hidden>
-<h2 data-i18n="guide3Title" tabindex="-1"></h2><p data-i18n="guide3Help"></p>
-<button id="send" data-i18n="send"></button>
+<h2 data-i18n="guide3Title" tabindex="-1">3. Mandar e ver a resposta</h2><p data-i18n="guide3Help">Um toque. Se a IA barata falhar, a próxima sala assume sozinha.</p>
+<button id="send" data-i18n="send">Mandar pra escola</button>
 <p id="status" aria-live="polite"></p>
-<h3 data-i18n="answer"></h3><pre id="answer" tabindex="0"></pre>
-<div class="row"><button id="copy" class="secondary" data-i18n="copy"></button>
-<button id="copyPrompt" class="secondary" data-i18n="copyPrompt"></button>
-<button id="saveTask" class="secondary" data-i18n="saveTask"></button></div>
-<button id="newTask" class="secondary" data-i18n="newTask"></button>
+<h3 data-i18n="answer">Resposta</h3><pre id="answer" tabindex="0"></pre>
+<div class="row"><button id="copy" class="secondary" data-i18n="copy">Copiar</button>
+<button id="copyPrompt" class="secondary" data-i18n="copyPrompt">Copiar prompt</button>
+<button id="saveTask" class="secondary" data-i18n="saveTask">Guardar tarefa</button></div>
+<button id="newTask" class="secondary" data-i18n="newTask">Nova tarefa</button>
 </div>
 
 <nav class="row guide-nav">
-<button id="guideBack" class="secondary" data-i18n="back" hidden></button>
-<button id="guideNext" data-i18n="next"></button>
+<button id="guideBack" class="secondary" data-i18n="back" hidden>Voltar</button>
+<button id="guideNext" data-i18n="next">Continuar</button>
 </nav>
 </section>
 
-<details class="card" id="moreSchool"><summary data-i18n="more"></summary>
-<section><h2 data-i18n="playground"></h2><p data-i18n="playgroundHelp"></p>
+<details class="card" id="moreSchool"><summary data-i18n="more">Mais opções</summary>
+<section><h2 data-i18n="playground">Playground das IAs</h2><p data-i18n="playgroundHelp">Brinque de aprender: toque num experimento e ele preenche a tarefa. Presença, simplicidade, espírito de família e amor ao trabalho — pedagogia marista; aprender fazendo, prever, explicar e conferir — construtivismo. Exemplo de inspiração, sem vínculo com instituição marista.</p>
 <div class="row" id="playgroundBtns">
-<button class="secondary" data-pg="1" data-i18n="pg1"></button>
-<button class="secondary" data-pg="2" data-i18n="pg2"></button>
-<button class="secondary" data-pg="3" data-i18n="pg3"></button>
-<button class="secondary" data-pg="4" data-i18n="pg4"></button>
+<button class="secondary" data-pg="1" data-i18n="pg1">Prever → explicar → conferir</button>
+<button class="secondary" data-pg="2" data-i18n="pg2">Aluna tenta, professora reforça</button>
+<button class="secondary" data-pg="3" data-i18n="pg3">Aprender fazendo</button>
+<button class="secondary" data-pg="4" data-i18n="pg4">Erro vira lição</button>
 </div></section>
-<section><h2 data-i18n="training"></h2><p data-i18n="multiApiHelp"></p>
-<label for="topic" data-i18n="topic"></label><input id="topic" data-i18n-ph="topicPh">
-<button id="train" data-i18n="train"></button><p id="trainStatus" aria-live="polite"></p>
-<h3 data-i18n="student"></h3><pre id="studentOut"></pre>
-<h3 data-i18n="teacher"></h3><pre id="teacherOut"></pre>
-<h3 data-i18n="learned"></h3><pre id="learned"></pre>
-<h3 data-i18n="memory"></h3><p data-i18n="memoryHelp"></p><pre id="memory"></pre>
-<button id="clearMemory" class="secondary" data-i18n="clearMemory"></button></section>
-<section><h2 data-i18n="exampleSchool"></h2><h3 data-i18n="subjects"></h3>
-<div id="subjects" class="row"></div><button id="loadExample" class="secondary" data-i18n="loadExample"></button></section>
-<section><h2 data-i18n="exam"></h2><p data-i18n="examHelp"></p>
-<button id="exam" data-i18n="takeExam"></button><p id="examStatus" aria-live="polite"></p><pre id="examOut"></pre>
-<h2 data-i18n="reportCard"></h2><p data-i18n="reportHelp"></p><pre id="report"></pre>
-<h2 data-i18n="notebook"></h2><button id="downloadNotebook" class="secondary" data-i18n="downloadNotebook"></button>
-<h2 data-i18n="graduation"></h2><p id="graduation" aria-live="polite"></p></section>
-<section><h2 data-i18n="how"></h2><p data-i18n="howText"></p><p data-i18n="privacy"></p>
-<h2 data-i18n="stats"></h2><p id="stats"></p><button id="clearStats" class="secondary" data-i18n="clearStats"></button>
-<h2 data-i18n="library"></h2><p data-i18n="libraryHelp"></p><div id="library"></div></section>
+<section><h2 data-i18n="training">Treinamento da escola</h2><p data-i18n="multiApiHelp">Mais de uma API treinando o seu conteúdo: a aluna barata (ex.: Gemini Flash-Lite, DeepSeek, NVIDIA) tenta primeiro; a professora forte de outra API (ex.: Claude, ChatGPT, Watson) corrige, dá nota e lista termos. O que ela ensina vira memória e glossário no seu aparelho — na próxima, a barata já acerta sozinha e você não paga a forte de novo. Pode misturar: quem ensina não precisa ser da mesma empresa de quem aprende.</p>
+<label for="topic" data-i18n="topic">Matéria / assunto</label><input id="topic" data-i18n-ph="topicPh">
+<button id="train" data-i18n="train">Treinar: uma IA ensina a outra</button><p id="trainStatus" aria-live="polite"></p>
+<h3 data-i18n="student">Aluna (IA barata)</h3><pre id="studentOut"></pre>
+<h3 data-i18n="teacher">Professora (IA forte)</h3><pre id="teacherOut"></pre>
+<h3 data-i18n="learned">O que entrou na memória e no glossário</h3><pre id="learned"></pre>
+<h3 data-i18n="memory">Memória da escola</h3><p data-i18n="memoryHelp">Exemplos corrigidos e termos aprendidos ficam neste aparelho e entram nas próximas tarefas, pra aluna errar menos e gastar menos.</p><pre id="memory"></pre>
+<button id="clearMemory" class="secondary" data-i18n="clearMemory">Apagar memória</button></section>
+<section><h2 data-i18n="exampleSchool">Exemplo: Colégio Marista Arquidiocesano</h2><h3 data-i18n="subjects">Matérias e salas</h3>
+<div id="subjects" class="row"></div><button id="loadExample" class="secondary" data-i18n="loadExample">Carregar exemplo da escola</button></section>
+<section><h2 data-i18n="exam">Prova</h2><p data-i18n="examHelp">A professora faz as perguntas, a aluna responde, a professora dá nota de 0 a 10. Nota 7 ou mais: formatura.</p>
+<button id="exam" data-i18n="takeExam">Fazer prova da matéria</button><p id="examStatus" aria-live="polite"></p><pre id="examOut"></pre>
+<h2 data-i18n="reportCard">Boletim da escola</h2><p data-i18n="reportHelp">Cada sala: tentativas, acertos e nota média das provas.</p><pre id="report"></pre>
+<h2 data-i18n="notebook">Caderno</h2><button id="downloadNotebook" class="secondary" data-i18n="downloadNotebook">Baixar caderno (.md)</button>
+<h2 data-i18n="graduation">Formatura</h2><p id="graduation" aria-live="polite"></p></section>
+<section><h2 data-i18n="how">Como funciona</h2><p data-i18n="howText">1. Você escreve a tarefa. 2. A escola mede a dificuldade no seu aparelho, sem gastar IA. 3. Tarefa simples vai pra IA barata; difícil, pra forte. 4. Se a barata falhar ou responder curto demais, a próxima assume — você só paga pelo que precisou.</p><p data-i18n="privacy">Privacidade: chaves só na aba; tarefa vai direto do seu navegador pra IA que você escolheu; estatísticas ficam no aparelho.</p>
+<h2 data-i18n="stats">Estatísticas neste aparelho</h2><p id="stats"></p><button id="clearStats" class="secondary" data-i18n="clearStats">Apagar estatísticas</button>
+<h2 data-i18n="library">Biblioteca local</h2><p data-i18n="libraryHelp">Tarefas guardadas só neste aparelho.</p><div id="library"></div></section>
 </details>
 </main>
-<footer class="card"><p data-i18n="credits"></p>
-<p><span data-i18n="music"></span> · <a id="spotify" href="#" rel="noopener">Spotify</a> ·
+<footer class="card"><p data-i18n="credits">Um projeto da Rubik's Cube Human Rights. Código aberto.</p>
+<p><span data-i18n="music">Música: Rubik's Cube Human Rights</span> · <a id="spotify" href="#" rel="noopener">Spotify</a> ·
 <a href="https://www.patreon.com/c/rubikscubehumanrights" rel="noopener">Patreon</a> ·
 <a href="https://humanrights.bio.link/" rel="noopener">humanrights.bio.link</a></p>
-<div id="music" aria-hidden="true"></div></footer>
+<div id="music" role="region" data-i18n-aria="music" aria-label="Música: Rubik's Cube Human Rights"></div></footer>
 <noscript><p>Precisa de JavaScript ligado.</p></noscript>
-<script type="module" src="assets/app.js?v=rev3"></script></body></html>
+<script type="module" src="assets/app.js?v=rev4"></script></body></html>

@@ -12,7 +12,7 @@ function loadSw(cacheEntries) {
   const handlers = {};
   const sandbox = {
     console, URL, Response,
-    location: {origin: ORIGIN},
+    location: {origin: ORIGIN, href: ORIGIN + '/sala-agentes/sw.js?v=rev4'},
     fetch: async () => { throw new TypeError('offline'); },
     caches: {
       open: async () => ({addAll: async () => {}, put: async () => {}}),
@@ -66,7 +66,7 @@ for (const fixed of ['aria-label="language"', 'aria-label="difficulty"', 'aria-l
 // os três controles declaram a chave; language/difficulty reaproveitam
 // chaves existentes, progress é a chave nova
 const ariaKeys = [...html.matchAll(/data-i18n-aria="([^"]+)"/g)].map(m => m[1]);
-assert.deepEqual(ariaKeys.sort(), ['difficulty', 'language', 'progress']);
+assert.deepEqual(ariaKeys.sort(), ['difficulty', 'language', 'music', 'progress']);
 for (const [id, key] of [['lang', 'language'], ['guideBar', 'progress'], ['difficulty', 'difficulty']]) {
   const tag = html.match(new RegExp(`<[^>]*id="${id}"[^>]*>`))[0];
   assert.ok(tag.includes(`data-i18n-aria="${key}"`), `#${id} usa data-i18n-aria="${key}"`);
@@ -100,7 +100,7 @@ console.log('aria-i18n OK 37 línguas x', Object.keys(dicts.pt).length, 'chaves'
   let waited = null, putDone = false;
   const sandbox = {
     console, URL, Response,
-    location: {origin: ORIGIN},
+    location: {origin: ORIGIN, href: ORIGIN + '/sala-agentes/sw.js?v=rev4'},
     fetch: async () => new Response('novo', {status: 200}),
     caches: {
       open: async () => ({addAll: async () => {}, put: async () => { putDone = true; }}),
@@ -125,3 +125,28 @@ console.log('aria-i18n OK 37 línguas x', Object.keys(dicts.pt).length, 'chaves'
   assert.equal(putDone, true, 'put concluiu dentro do waitUntil');
 }
 console.log('sw-waituntil-cache OK');
+
+// --- (4) versão única index/SW, PT padrão nas tags, aria da música ---
+{
+  const appSrc = fs.readFileSync(new URL('../assets/app.js', import.meta.url), 'utf8');
+  const versions = new Set([...(html + appSrc).matchAll(/\?v=([a-z0-9-]+)/g)].map(m => m[1]));
+  assert.deepEqual([...versions], ['rev4'], 'uma versão só em index e imports');
+  assert.match(appSrc, /register\('sw\.js\?v=rev4'/, 'SW registrado com a mesma versão');
+  assert.match(swSrc, /searchParams\.get\('v'\)/, 'SW lê a versão do registro');
+  assert.ok(!/sala-agentes-v\d/.test(swSrc), 'sem número de versão separado no SW');
+  // toda tag data-i18n já nasce com o texto português (sem JS/sem rede
+  // a página não fica em branco); placeholder idem
+  const pt = JSON.parse(fs.readFileSync(new URL('../assets/i18n/pt.json', import.meta.url), 'utf8'));
+  const esc = t => t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  for (const m of html.matchAll(/<(\w+)[^>]*data-i18n="([^"]+)"[^>]*>([^<]*)<\/\1>/g))
+    assert.equal(m[3], esc(pt[m[2]]), `texto padrão pt em data-i18n=${m[2]}`);
+  for (const m of html.matchAll(/data-i18n-ph="([^"]+)"[^>]*placeholder="([^"]*)"/g))
+    assert.equal(m[2], esc(pt[m[1]]).replace(/"/g,'&quot;'), `placeholder padrão pt ${m[1]}`);
+  // música: região nomeada, iframe fora da tabulação/árvore com título
+  assert.match(html, /id="music" role="region" data-i18n-aria="music" aria-label="Música: Rubik's Cube Human Rights"/);
+  const musica = fs.readFileSync(new URL('../assets/musica.js', import.meta.url), 'utf8');
+  assert.match(musica, /aria-label.*Música de fundo: Rubik's Cube Human Rights/);
+  assert.match(musica, /fr\.tabIndex=-1/);
+  assert.match(musica, /fr\.title=/);
+}
+console.log('versao-unica-pt-padrao-musica-aria OK');
