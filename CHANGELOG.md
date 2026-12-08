@@ -1,3 +1,10 @@
+## ?v=labs31 — Watson endpoint, modelo e teto de tokens (08/12/2026)
+
+- **Watson:** endpoint/região da pessoa agora vence o padrão `us-south` (antes era ignorado e a chamada ia sempre pra região padrão).
+- **Modelo:** chamada sem modelo cai no nível médio/barato da própria empresa, nunca `undefined`; modelo do professor de outra empresa (`params.provider`) não vaza pra fila de outra.
+- **Teto de tokens:** `maxTokens` gigante corta no teto da empresa — Gemini 65536, sem teto próprio 32768 seguro — em vez de virar 400.
+- **Testes:** `tests/revisao-watson-endpoint-modelo-max.test.mjs` (4 testes) trava as correções.
+
 ## ?v=labs30 — escola.js: Watson, Ollama, HARD e glossário (revisão externa) (08/12/2026)
 
 - **Watson:** `watsonIam` usava `F`, que não existia no escopo dela — IBM Watson no navegador quebrava com `ReferenceError`. Agora usa o `fetchImpl` recebido (o mesmo com timeout do chamador).

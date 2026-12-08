@@ -1,5 +1,5 @@
 // Escola das IAs — roteamento que economiza fichinha.
-import {assertEgressUrl,egressAllowed,egressDestination} from './qualidade.js?v=labs30';
+import {assertEgressUrl,egressAllowed,egressDestination} from './qualidade.js?v=labs31';
 // Tarefa simples vai pra IA barata; difícil, pra forte. Se a barata
 // falhar ou responder curto demais, a próxima sala assume.
 export const PROVIDERS = {
@@ -210,10 +210,17 @@ export async function callProvider({provider,apiKey,model,endpoint,projectId,pro
   const F=(url,opts)=>withTimeout(fetchImpl,url,opts);
   const p=PROVIDERS[provider]; if(!p)throw new Error('IA desconhecida: '+provider);
   // Parâmetros do professor valem: topo ou params, vencem o padrão.
-  model=model||params?.model;
+  // Modelo de outra empresa (params.provider) não vaza pra esta:
+  // sem modelo, cai no nível médio/barato da própria empresa.
+  const paramsModel=(!params?.provider||params.provider===provider)?params?.model:undefined;
+  model=model||paramsModel||p.tiers?.mid||p.tiers?.cheap;
+  if(!model)throw new Error('Falta o modelo de '+p.name+'.');
   const tRaw=temperature??params?.temperature, mRaw=maxTokens??params?.maxTokens;
   const effTemp=tRaw!=null&&Number.isFinite(Number(tRaw))?Math.min(2,Math.max(0,Number(tRaw))):0.2;
-  const effMax=mRaw!=null&&Number(mRaw)>0?Math.min(p.maxTokens||200000,Math.floor(Number(mRaw))):p.maxTokens;
+  // Teto por empresa: maxTokens gigante vira 400, não resposta.
+  // Gemini aceita até 65536 de saída; sem teto próprio, 32768 seguro.
+  const maxCap=p.api==='gemini'?65536:(p.maxTokens||32768);
+  const effMax=mRaw!=null&&Number(mRaw)>0?Math.min(maxCap,Math.floor(Number(mRaw))):p.maxTokens;
   if(!apiKey&&!p.noKey)throw new Error('Falta a chave de '+p.name);
   let r;
   if(p.api==='gemini'){
@@ -232,7 +239,10 @@ export async function callProvider({provider,apiKey,model,endpoint,projectId,pro
     assertEgressUrl(egress,'https://iam.cloud.ibm.com/identity/token');
     if(!projectId)throw new Error('Falta o Project ID do IBM Watson.');
     const token=await watsonIam(apiKey,F);
-    r=await browserCall(p.name,F,`${p.endpoint}/ml/v1/text/chat?version=2024-03-14`,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json',Authorization:`Bearer ${token}`},body:JSON.stringify({model_id:model,project_id:projectId,messages:[{role:'user',content:prompt}],max_tokens:effMax||8192,temperature:effTemp})});
+    // Endpoint/região da pessoa vence o padrão (us-south).
+    const base=(endpoint||p.endpoint).replace(/\/+$/,'');
+    assertEgressUrl(egress,base);
+    r=await browserCall(p.name,F,`${base}/ml/v1/text/chat?version=2024-03-14`,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json',Authorization:`Bearer ${token}`},body:JSON.stringify({model_id:model,project_id:projectId,messages:[{role:'user',content:prompt}],max_tokens:effMax||8192,temperature:effTemp})});
     const d=await r.json().catch(()=>({})); if(!r.ok)throw httpError(d.errors?.[0]?.message||d.message||`IBM Watson respondeu ${r.status}.`,r.status);
     return textFromContent(d.choices?.[0]?.message?.content);
   }
@@ -292,7 +302,7 @@ export async function runSchool({task,code='',difficulty,keys={},models={},endpo
   for(let i=0;i<candidates.length;i++){const c=candidates[i];if(dead.has(c.provider))continue;trace.push('attempt');
     onEvent({type:'start',...c,difficulty:diff});
     try{
-      const answer=await callProvider({provider:c.provider,apiKey:keys[c.provider],model:params?.model||c.model,endpoint:endpoints[c.provider],projectId,prompt,temperature:params?.temperature,maxTokens:params?.maxTokens,params,restricted,localOnly,egressMeta,fetchImpl});
+      const answer=await callProvider({provider:c.provider,apiKey:keys[c.provider],model:(params?.model&&(!params.provider||params.provider===c.provider))?params.model:c.model,endpoint:endpoints[c.provider],projectId,prompt,temperature:params?.temperature,maxTokens:params?.maxTokens,params,restricted,localOnly,egressMeta,fetchImpl});
       trace.push('guardrail');const ok=guardrailAnswer(answer,task).ok;
       attempts.push({...c,ok,chars:answer.length});if(!ok&&answer.trim()&&(!bestShort||answer.length>bestShort.answer.length))bestShort={answer,c};
       onEvent({type:ok?'done':'short',...c,chars:answer.length});
