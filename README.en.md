@@ -6,6 +6,8 @@
 
 [⛏️ See the AIs in Minecraft](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1)
 
+📚 Add books · Guided next options: 🎓 Train with these books · ❓ Ask about the books · 📝 Exam on the books
+
 KISS guided interface: one path only, step by step — task, optional key, send and see the answer; the rest stays in More options.
 AI Playground in More options: experiments in Marist pedagogy (presence, simplicity, family spirit, love of work) and constructivism (learning by doing, predict-explain-check, error becomes a lesson), with no connection to a Marist institution.
 The AI school: each one in a classroom, you send the task and the cheapest one that can solve it takes it.

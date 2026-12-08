@@ -109,5 +109,11 @@
  "pg3Task": "Buat proyek mini praktis selama 15 menit untuk belajar sambil melakukan, dengan bahan sederhana, langkah demi langkah, dan cara memeriksa hasilnya.",
  "pg4": "Kesalahan menjadi pelajaran",
  "pg4Task": "Ambil kesalahan umum dalam topik ini, tunjukkan mengapa itu terjadi, ubah menjadi pelajaran singkat, dan akhiri dengan latihan penguatan.",
- "seeMinecraft": "⛏️ Lihat AI di Minecraft"
+ "seeMinecraft": "⛏️ Lihat AI di Minecraft",
+ "addBooks": "📚 Tambah buku",
+ "booksAdded": "{0} buku di sekolah: {1}. Hanya tersimpan di perangkat ini.",
+ "nextOptions": "Pilihan terpandu berikutnya",
+ "trainWithBooks": "🎓 Latihan dengan buku ini",
+ "askBooks": "❓ Tanya tentang buku",
+ "examBooks": "📝 Ujian buku"
 }

@@ -109,5 +109,11 @@
  "pg3Task": "Tạo một dự án thực hành nhỏ 15 phút để học bằng làm, với vật liệu đơn giản, từng bước và cách kiểm tra kết quả.",
  "pg4": "Lỗi thành bài học",
  "pg4Task": "Lấy một lỗi phổ biến trong chủ đề này, cho thấy vì sao xảy ra, biến thành bài học ngắn và kết thúc bằng bài tập củng cố.",
- "seeMinecraft": "⛏️ Xem các AI trong Minecraft"
+ "seeMinecraft": "⛏️ Xem các AI trong Minecraft",
+ "addBooks": "📚 Thêm sách",
+ "booksAdded": "{0} cuốn sách trong trường: {1}. Chỉ ở trên thiết bị này.",
+ "nextOptions": "Lựa chọn hướng dẫn tiếp theo",
+ "trainWithBooks": "🎓 Luyện với những cuốn sách này",
+ "askBooks": "❓ Hỏi về sách",
+ "examBooks": "📝 Kiểm tra sách"
 }

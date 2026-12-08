@@ -109,5 +109,11 @@
  "pg3Task": "Stelle ein praktisches Mini-Projekt von 15 Minuten zum Lernen durch Tun zusammen, mit einfachem Material, Schritt für Schritt und einer Möglichkeit, das Ergebnis zu überprüfen.",
  "pg4": "Fehler wird zur Lektion",
  "pg4Task": "Nimm einen häufigen Fehler bei diesem Thema, zeige, warum er geschieht, verwandle ihn in eine kurze Lektion und schließe mit einer Festigungsübung ab.",
- "seeMinecraft": "⛏️ Die KIs in Minecraft ansehen"
+ "seeMinecraft": "⛏️ Die KIs in Minecraft ansehen",
+ "addBooks": "📚 Bücher hinzufügen",
+ "booksAdded": "{0} Buch/Bücher in der Schule: {1}. Sie bleiben nur auf diesem Gerät.",
+ "nextOptions": "Geführte nächste Optionen",
+ "trainWithBooks": "🎓 Mit diesen Büchern trainieren",
+ "askBooks": "❓ Zu den Büchern fragen",
+ "examBooks": "📝 Prüfung zu den Büchern"
 }

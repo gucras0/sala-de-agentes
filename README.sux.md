@@ -6,6 +6,8 @@
 
 [⛏️ Ĝeštug-kin Minecraft-a igi](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1)
 
+📚 Dub šúm · Ĝeštug-kin ki-e-ne-sè: 🎓 Dub-šè zu · ❓ Dub-šè inim · 📝 Dub-šè kiĝ
+
 Igi-šà har šà-šúm KISS: diš har-šè, har-har — kin, šà-inim šà-zu-šè, šúm, inim-šub igi; muru4 Šà-šúm šu-ti-a ĝál.
 Ĝeštug-kin ki-e-ne-sè Šà-šúm šu-ti-a: kin-igi zu-šúm Marista (igi-ĝál, tur-šà, é-lú-šà, kin šà-zu), dù-zu-šà (dù-zu, igi-šúm-inim-šúm-igi-zu, hul zu-tur dù), é Marista nu-šà-šúm.
 É-dub-ba-a ĝeštug-kin: diš-diš é-šè, za-e kin šúm, kù-tur a-na zu-šub igi-šúm.

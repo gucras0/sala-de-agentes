@@ -109,5 +109,11 @@
  "pg3Task": "Lav et praktisk miniprojekt på 15 minutter til læring gennem handling, med enkle materialer, trin for trin og en måde at tjekke resultatet på.",
  "pg4": "Fejl bliver til en lektion",
  "pg4Task": "Tag en almindelig fejl i dette emne, vis hvorfor den sker, gør den til en kort lektion, og afslut med en øvelse til at befæste læringen.",
- "seeMinecraft": "⛏️ Se AI'erne i Minecraft"
+ "seeMinecraft": "⛏️ Se AI'erne i Minecraft",
+ "addBooks": "📚 Tilføj bøger",
+ "booksAdded": "{0} bog/bøger i skolen: {1}. De bliver kun på denne enhed.",
+ "nextOptions": "Guidede næste valg",
+ "trainWithBooks": "🎓 Træn med disse bøger",
+ "askBooks": "❓ Spørg om bøgerne",
+ "examBooks": "📝 Prøve i bøgerne"
 }

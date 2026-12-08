@@ -109,5 +109,11 @@
  "pg3Task": "간단한 재료, 단계별 과정, 결과를 확인하는 방법으로, 하면서 배우기 위한 15분 실습 미니 프로젝트를 만드세요.",
  "pg4": "실수가 수업이 된다",
  "pg4Task": "이 주제에서 흔한 실수를 하나 골라 왜 일어나는지 보여 주고, 짧은 수업으로 바꾼 뒤, 다지기 연습으로 마무리하세요.",
- "seeMinecraft": "⛏️ Minecraft에서 AI 보기"
+ "seeMinecraft": "⛏️ Minecraft에서 AI 보기",
+ "addBooks": "📚 책 추가",
+ "booksAdded": "학교에 책 {0}권: {1}. 이 기기에만 남습니다.",
+ "nextOptions": "다음 안내 옵션",
+ "trainWithBooks": "🎓 이 책으로 훈련하기",
+ "askBooks": "❓ 책에 대해 질문하기",
+ "examBooks": "📝 책 시험"
 }

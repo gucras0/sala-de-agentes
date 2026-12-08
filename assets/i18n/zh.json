@@ -109,5 +109,11 @@
  "pg3Task": "设计一个 15 分钟的实践小项目来做中学，使用简单的材料，一步一步进行，并有一种检查结果的方法。",
  "pg4": "错误变成一课",
  "pg4Task": "选取这个主题中一个常见错误，说明它为什么发生，把它变成简短的一课，最后以一个巩固练习结束。",
- "seeMinecraft": "⛏️ 在 Minecraft 里看 AI 们"
+ "seeMinecraft": "⛏️ 在 Minecraft 里看 AI 们",
+ "addBooks": "📚 添加书籍",
+ "booksAdded": "学校里有 {0} 本书：{1}。只留在这台设备上。",
+ "nextOptions": "下一步引导选项",
+ "trainWithBooks": "🎓 用这些书训练",
+ "askBooks": "❓ 询问这些书",
+ "examBooks": "📝 书籍考试"
 }

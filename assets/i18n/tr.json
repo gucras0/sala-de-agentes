@@ -109,5 +109,11 @@
  "pg3Task": "Yaparak öğrenmek için basit malzemeyle, adım adım ve sonucu kontrol etme yoluyla 15 dakikalık mini bir pratik proje oluşturun.",
  "pg4": "Hata derse dönüşür",
  "pg4Task": "Bu konudaki yaygın bir hatayı alın, neden olduğunu gösterin, kısa bir derse dönüştürün ve pekiştirme alıştırmasıyla bitirin.",
- "seeMinecraft": "⛏️ Minecraft'ta yapay zekâları gör"
+ "seeMinecraft": "⛏️ Minecraft'ta yapay zekâları gör",
+ "addBooks": "📚 Kitap ekle",
+ "booksAdded": "Okulda {0} kitap: {1}. Yalnızca bu cihazda kalırlar.",
+ "nextOptions": "Yönlendirilmiş sonraki seçenekler",
+ "trainWithBooks": "🎓 Bu kitaplarla çalış",
+ "askBooks": "❓ Kitaplar hakkında sor",
+ "examBooks": "📝 Kitap sınavı"
 }

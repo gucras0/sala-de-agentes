@@ -6,6 +6,8 @@
 
 [⛏️ Zobacz AI w Minecraft](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1)
 
+📚 Dodaj książki · Kolejne opcje z przewodnikiem: 🎓 Ćwicz z tymi książkami · ❓ Zapytaj o książki · 📝 Egzamin z książek
+
 Interfejs z przewodnikiem KISS: jedna ścieżka, krok po kroku — zadanie, opcjonalny klucz, wyślij i zobacz odpowiedź; reszta jest w Więcej opcji.
 Plac zabaw AI w Więcej opcji: eksperymenty pedagogiki marystowskiej (obecność, prostota, duch rodziny, miłość do pracy) i konstruktywizmu (uczenie przez działanie, przewidywanie-wyjaśnianie-sprawdzanie, błąd staje się lekcją), bez związku z instytucją marystowską.
 Szkoła AI: każda w swojej sali, podajesz zadanie, a bierze je najtańsza, która da radę.

@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-07 — rev7 (primeira página: ver as IAs, adicionar livros, opções guiadas)
+- GUI da primeira página em um caminho só: **“⛏️ Ver as IAs no Minecraft”** no topo, guia em 3 passos e, no passo 1, **“📚 Adicionar livros”** (.txt/.md/.json/.csv, até 2 MB por arquivo, texto lido e guardado só no aparelho — sem upload pra nós; PDF não é fingido).
+- Livro adicionado vira contexto da tarefa e matéria do treino/prova, e aparecem as **próximas opções guiadas**: treinar com esses livros, perguntar sobre os livros ou fazer prova dos livros — um toque cada, sem botão extra competindo com o amarelo.
+- Textos novos nas 37 línguas (117 chaves; guarani em segundo; tupi/sumério em compostos descritivos) e linha nos 37 READMEs, paridade mantida. Versão única `rev7`.
+
 ## 2026-12-07 — rev6 (botão Ver as IAs no Minecraft na primeira página)
 - Primeira página ganha, no topo e sem competir com o botão amarelo do guia, o botão secundário **“⛏️ Ver as IAs no Minecraft”**: um toque abre `minecraft/replay.html?play=1`, o replay já tocando o timelapse delas construindo juntas (exemplo dito como demonstração; sessão real carregando o `escola-sessao.json`). Não é bolha de fala: é o botão pra ver a partida.
 - Texto do botão nas 37 línguas (111 chaves; guarani em segundo; tupi/sumério em compostos descritivos, sem fingir atestação antiga) e linha com o mesmo link nos 37 READMEs, paridade mantida.

@@ -6,6 +6,8 @@
 
 [⛏️ Ver las IA en Minecraft](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1)
 
+📚 Añadir libros · Próximas opciones guiadas: 🎓 Entrenar con estos libros · ❓ Preguntar sobre los libros · 📝 Examen de los libros
+
 Interfaz guiada KISS: un solo camino, paso a paso — tarea, clave opcional, enviar y ver la respuesta; el resto queda en Más opciones.
 Playground de las IA en Más opciones: experimentos de pedagogía marista (presencia, sencillez, espíritu de familia, amor al trabajo) y constructivismo (aprender haciendo, predecir-explicar-comprobar, el error se convierte en lección), sin vínculo con una institución marista.
 La escuela de las IA: cada una en un aula, tú mandas la tarea y la más barata que la resuelve la toma.

@@ -109,5 +109,11 @@
  "pg3Task": "Eapo mba'e-apobaba'í mba'e apobaba rehegua 15 ara'í peg̃uarã, mba'e mbyky ndive, pyrõba pyrõba ha peteĩ tape ehesa'ỹijo hag̃ua mba'e oîkóba.",
  "pg4": "Îaby oiko nhembo'e",
  "pg4Task": "Eîpysy peteĩ îaby mba'e rehegua pe oîkóba, ehechauka mba'ére oiko, emoingo nhembo'e mbyky pe ha emohu'ã a'angaba mongatu rehegua ndive.",
- "seeMinecraft": "⛏️ Ehecha akanga'anga-kuéra Minecraft-pe"
+ "seeMinecraft": "⛏️ Ehecha akanga'anga-kuéra Minecraft-pe",
+ "addBooks": "📚 Emoinge kuatia-aranduka",
+ "booksAdded": "{0} kuatia-aranduka morombo'etápe: {1}. Opyta ko mba'epe añónte.",
+ "nextOptions": "Tape oúva ñembojoja",
+ "trainWithBooks": "🎓 Eñembokatupyry ko kuatia ndive",
+ "askBooks": "❓ Eporandu kuatia rehe",
+ "examBooks": "📝 Kuatia ñeha'ã"
 }

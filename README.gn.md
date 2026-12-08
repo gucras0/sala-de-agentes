@@ -6,6 +6,8 @@
 
 [⛏️ Ehecha IA-kuéra Minecraft-pe](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1)
 
+📚 Emoinge aranduka · Tape oúva ñembojoja: 🎓 Eñembokatupyry ko aranduka ndive · ❓ Eporandu aranduka rehe · 📝 Aranduka ñeha'ã
+
 Ñembojoja KISS: peteĩ tape añó, paso paso — tembiaporã, llave ikatúva ndaipóri, emondo ha ehecha mbohovái; ambue oĩ Hetave mba'épe.
 IA-kuéra Ñembosarái Renda Opciónguéra Ambuépe: marista ñembo'e mba'e'ã (ñaimemé, jeikuaa'ỹre ñeñemomba'eguasu, ogaygua pytu, tembiapo rayhu) ha construtivismo (ñeikuaa jejapóvo, ñemoñe'ẽ tenonde-ñemyesakã-ñema'ẽ, jejavy oiko mbo'e), marista aty ndive jejokuaa'ỹre.
 IA-kuéra mbo'ehao: peteĩ-teĩ peteĩ kotýpe, nde remondo ne mba'apo ha pe ibaratovéva ikatúva ojapo ojapyhy.

@@ -109,5 +109,11 @@
  "pg3Task": "Gawe proyek mini praktis 15 menit kanggo sinau kanthi nindakake, kanthi bahan prasaja, langkah demi langkah lan cara mriksa asile.",
  "pg4": "Kaluputan dadi piwulang",
  "pg4Task": "Jupuk kaluputan umum ing topik iki, tuduhake kenapa kedadeyan, owahana dadi piwulang cendhak lan pungkasana nganggo latihan penguatan.",
- "seeMinecraft": "⛏️ Deleng AI ing Minecraft"
+ "seeMinecraft": "⛏️ Deleng AI ing Minecraft",
+ "addBooks": "📚 Tambah buku",
+ "booksAdded": "{0} buku ing sekolah: {1}. Mung ana ing piranti iki.",
+ "nextOptions": "Pilihan tuntunan sabanjure",
+ "trainWithBooks": "🎓 Latihan nganggo buku iki",
+ "askBooks": "❓ Takon bab buku",
+ "examBooks": "📝 Ujian buku"
 }

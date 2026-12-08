@@ -109,5 +109,11 @@
  "pg3Task": "安排一個 15 分鐘的實作迷你專案來做中學，使用簡單材料、逐步進行，並有查核結果的方法。",
  "pg4": "錯誤變成課程",
  "pg4Task": "舉出這個主題中一個常見錯誤，說明它為何發生，將它變成一堂簡短的課，並以鞏固練習作結。",
- "seeMinecraft": "⛏️ 在 Minecraft 裡看 AI 們"
+ "seeMinecraft": "⛏️ 在 Minecraft 裡看 AI 們",
+ "addBooks": "📚 加入書籍",
+ "booksAdded": "學校裡有 {0} 本書：{1}。只留在這台裝置上。",
+ "nextOptions": "下一步引導選項",
+ "trainWithBooks": "🎓 用這些書訓練",
+ "askBooks": "❓ 詢問這些書",
+ "examBooks": "📝 書籍考試"
 }

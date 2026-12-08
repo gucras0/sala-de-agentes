@@ -109,5 +109,11 @@
  "pg3Task": "Kin-tur 15 šid-ud dù-zu-šè dù, ĝeš tur, har-har, inim-šub igi-zu har.",
  "pg4": "Hul inim-zu dù",
  "pg4Task": "Hul kin-šà inim-zu-a šu-ti, a-na-šè è igi-šúm, zu-tur-šè šub, kin-igi šà-ĝál-a til.",
- "seeMinecraft": "⛏️ Ĝeštug-kin Minecraft-a igi"
+ "seeMinecraft": "⛏️ Ĝeštug-kin Minecraft-a igi",
+ "addBooks": "📚 Dub šúm",
+ "booksAdded": "{0} dub é-dub-ba-a: {1}. Á-šè šu-šè ì-ĝál.",
+ "nextOptions": "Ĝeštug-kin ki-e-ne-sè",
+ "trainWithBooks": "🎓 Dub-šè zu",
+ "askBooks": "❓ Dub-šè inim",
+ "examBooks": "📝 Dub-šè kiĝ"
 }

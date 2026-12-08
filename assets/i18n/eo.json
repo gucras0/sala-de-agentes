@@ -109,5 +109,11 @@
  "pg3Task": "Starigu praktikan mini-projekton de 15 minutoj por lerni farante, kun simpla materialo, paŝon post paŝo kaj maniero kontroli la rezulton.",
  "pg4": "Eraro fariĝas leciono",
  "pg4Task": "Prenu oftan eraron en ĉi tiu temo, montru kial ĝi okazas, transformu ĝin en mallongan lecionon kaj finu per ekzerco por fiksi la lernon.",
- "seeMinecraft": "⛏️ Vidu la AI-ojn en Minecraft"
+ "seeMinecraft": "⛏️ Vidu la AI-ojn en Minecraft",
+ "addBooks": "📚 Aldoni librojn",
+ "booksAdded": "{0} libro(j) en la lernejo: {1}. Ili restas nur en ĉi tiu aparato.",
+ "nextOptions": "Gvidataj sekvaj opcioj",
+ "trainWithBooks": "🎓 Trejni per ĉi tiuj libroj",
+ "askBooks": "❓ Demandi pri la libroj",
+ "examBooks": "📝 Ekzameno pri la libroj"
 }

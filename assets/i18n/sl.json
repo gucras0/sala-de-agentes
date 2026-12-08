@@ -109,5 +109,11 @@
  "pg3Task": "Sestavi praktični 15-minutni mini projekt za učenje z delom, s preprostim materialom, navodili po korakih in načinom za preverjanje rezultata.",
  "pg4": "Napaka postane lekcija",
  "pg4Task": "Vzemi pogosto napako pri tej temi, pokaži, zakaj se zgodi, spremeni jo v kratko lekcijo in zaključi z vajo za utrjevanje.",
- "seeMinecraft": "⛏️ Poglej AI-je v Minecraftu"
+ "seeMinecraft": "⛏️ Poglej AI-je v Minecraftu",
+ "addBooks": "📚 Dodaj knjige",
+ "booksAdded": "{0} knjig v šoli: {1}. Ostanejo samo na tej napravi.",
+ "nextOptions": "Vodene naslednje možnosti",
+ "trainWithBooks": "🎓 Vadi s temi knjigami",
+ "askBooks": "❓ Vprašaj o knjigah",
+ "examBooks": "📝 Izpit iz knjig"
 }

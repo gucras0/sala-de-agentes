@@ -6,6 +6,8 @@
 
 [⛏️ Bona ii-AI ku-Minecraft](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1)
 
+📚 Yongeza iincwadi · Iinketho ezilandelayo ezikhokelwayo: 🎓 Qeqesha ngezi ncwadi · ❓ Buza ngeencwadi · 📝 Uvavanyo lweencwadi
+
 Ujongano olukhokelwayo lwe-KISS: indlela enye kuphela, inyathelo ngenyathelo — umsebenzi, isitshixo okukhethwa, thumela ubone impendulo; okuseleyo kuhlala kuKhetho olungakumbi.
 Indawo yokudlala yee-AI kwiinketho ezongezelelweyo: iimvavanyo zemfundiso yamaMarist (ubukho, ukulula, umoya wosapho, uthando lomsebenzi) kunye ne-constructivism (ukufunda ngokwenza, ukuqikelela-ukucacisa-ukuqinisekisa, impazamo iba sisifundo), ngaphandle konxibelelwano neziko lamaMarist.
 Isikolo see-AI: nganye kwigumbi layo, uthumela umsebenzi kwaye eyona inexabiso eliphantsi enokuwenza iyawuthatha.

@@ -6,6 +6,8 @@
 
 [⛏️ Lihat AI dalam Minecraft](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1)
 
+📚 Tambah buku · Pilihan berpandu seterusnya: 🎓 Latih dengan buku ini · ❓ Tanya tentang buku · 📝 Peperiksaan buku
+
 Antara muka berpandu KISS: satu laluan sahaja, langkah demi langkah — tugas, kunci pilihan, hantar dan lihat jawapan; selebihnya kekal dalam Pilihan lain.
 Taman permainan AI dalam Pilihan lain: eksperimen pedagogi Marist (kehadiran, kesederhanaan, semangat kekeluargaan, cinta kepada kerja) dan konstruktivisme (belajar sambil membuat, ramal-terang-semak, kesilapan menjadi pelajaran), tiada kaitan dengan institusi Marist.
 Sekolah AI: setiap satu dalam bilik darjahnya sendiri, anda hantar tugas dan yang paling murah yang mampu menyelesaikannya akan mengambilnya.

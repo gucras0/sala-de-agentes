@@ -109,5 +109,11 @@
  "pg3Task": "Sätt ihop ett praktiskt miniprojekt på 15 minuter för att lära genom att göra, med enkelt material, steg för steg och ett sätt att kontrollera resultatet.",
  "pg4": "Misstag blir en lektion",
  "pg4Task": "Ta ett vanligt misstag i det här ämnet, visa varför det händer, gör om det till en kort lektion och avsluta med en övning för att befästa kunskapen.",
- "seeMinecraft": "⛏️ Se AI:erna i Minecraft"
+ "seeMinecraft": "⛏️ Se AI:erna i Minecraft",
+ "addBooks": "📚 Lägg till böcker",
+ "booksAdded": "{0} bok/böcker i skolan: {1}. De stannar bara på den här enheten.",
+ "nextOptions": "Guidade nästa val",
+ "trainWithBooks": "🎓 Träna med de här böckerna",
+ "askBooks": "❓ Fråga om böckerna",
+ "examBooks": "📝 Prov på böckerna"
 }

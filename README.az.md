@@ -6,6 +6,8 @@
 
 [⛏️ Minecraft-da süni intellektlərə bax](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1)
 
+📚 Kitab əlavə et · Növbəti yönləndirilən seçimlər: 🎓 Bu kitablarla məşq et · ❓ Kitablar haqqında soruş · 📝 Kitab imtahanı
+
 KISS yönləndirilən interfeys: tək yol, addım-addım — tapşırıq, istəyə bağlı açar, göndər və cavabı gör; qalanı Əlavə seçimlərdədir.
 Daha çox seçimdə Süni intellektlərin oyun meydançası: marist pedaqogikası (varlıq, sadəlik, ailə ruhu, əməyə sevgi) və konstruktivizm (edərək öyrənmək, proqnozlaşdır-izah et-yoxla, səhv dərsə çevrilir) eksperimentləri, marist qurumu ilə əlaqəsi yoxdur.
 Süni intellekt məktəbi: hər biri öz sinfində, tapşırığı siz verirsiniz, bacaran ən ucuzu götürür.

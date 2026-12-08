@@ -109,5 +109,11 @@
  "pg3Task": "Yakha iphrojekthi encane esebenzayo yemizuzu engu-15 yokufunda ngokwenza, ngezinto ezilula, isinyathelo ngesinyathelo nendlela yokuhlola umphumela.",
  "pg4": "Iphutha liba isifundo",
  "pg4Task": "Thatha iphutha elivamile kulesi sihloko, khombisa ukuthi kungani lenzeka, uliguqule libe isifundo esifushane bese uqeda ngokuzivocavoca kokuqinisa.",
- "seeMinecraft": "⛏️ Bona ama-AI ku-Minecraft"
+ "seeMinecraft": "⛏️ Bona ama-AI ku-Minecraft",
+ "addBooks": "📚 Faka izincwadi",
+ "booksAdded": "Izincwadi ezingu-{0} esikoleni: {1}. Zihlala kule divayisi kuphela.",
+ "nextOptions": "Izinketho ezilandelayo eziqondisiwe",
+ "trainWithBooks": "🎓 Qeqesha ngalezi zincwadi",
+ "askBooks": "❓ Buza ngezincwadi",
+ "examBooks": "📝 Ukuhlolwa kwezincwadi"
 }

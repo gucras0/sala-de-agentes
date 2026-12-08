@@ -1,5 +1,5 @@
-import {PROVIDERS,runSchool,classify,buildPrompt,trainSchool,memoryPrompt,examSchool,reportCard,notebookMarkdown,graduated,EXAMPLE_SCHOOL} from './escola.js?v=rev6';
-import {createMusic,SPOTIFY_PLAYLIST_URL} from './musica.js?v=rev6';
+import {PROVIDERS,runSchool,classify,buildPrompt,trainSchool,memoryPrompt,examSchool,reportCard,notebookMarkdown,graduated,EXAMPLE_SCHOOL} from './escola.js?v=rev7';
+import {createMusic,SPOTIFY_PLAYLIST_URL} from './musica.js?v=rev7';
 // português, guarani em segundo, inglês em terceiro
 export const LANGS=[['pt','Português'],['gn',"Avañe'ẽ (guarani)"],['en','English'],['es','Español'],['fr','Français'],['ar','العربية'],['da','Dansk'],['de','Deutsch'],['zh','中文'],['ja','日本語'],['ru','Русский'],['sl','Slovenščina'],['uk','Українська'],['az','Azərbaycan'],['it','Italiano'],['rm','Rumantsch'],['fa','فارسی'],['af','Afrikaans'],['zu','isiZulu'],['xh','isiXhosa'],['id','Bahasa Indonesia'],['eo','Esperanto'],['sv','Svenska'],['ga','Gaeilge'],['jv','Basa Jawa'],['zh-TW','繁體中文'],['hi','हिन्दी'],['ko','한국어'],['tr','Türkçe'],['vi','Tiếng Việt'],['th','ไทย'],['pl','Polski'],['nl','Nederlands'],['he','עברית'],['tup','Tupi (tupinambá)'],['sux','Eme-ĝir15 (sumério)'],['ms','Bahasa Melayu']];
 const RTL=new Set(['ar','fa','he']);
@@ -16,7 +16,7 @@ function applyDict(){
 }
 async function setLang(code){
   lang=LANGS.some(l=>l[0]===code)?code:'pt';
-  try{dict=await(await fetch(`assets/i18n/${lang}.json?v=rev6`)).json();}catch{dict={};}
+  try{dict=await(await fetch(`assets/i18n/${lang}.json?v=rev7`)).json();}catch{dict={};}
   localStorage.setItem('sala-lang',lang);$('#lang').value=lang;applyDict();
 }
 // chaves: só memória da aba, nunca localStorage
@@ -67,7 +67,27 @@ function showStep(n,focus=true){
  if(focus)document.querySelector(`.step[data-step="${guideStep}"] h2`)?.focus({preventScroll:true});
  $('#guide')?.scrollIntoView({block:'start'});
 }
+// Livros da pessoa na primeira página: texto fica no aparelho, vira
+// contexto da tarefa e matéria do treino/prova. Sem upload pra nós.
+let livros=[];
+async function addBooks(files){
+ const status=$('#booksStatus');
+ for(const f of files){
+  if(f.size>2*1024*1024){status.textContent=f.name+': >2 MB';continue;}
+  try{const texto=(await f.text()).replace(/\u0000/g,'').slice(0,60000);
+   livros=livros.filter(l=>l.nome!==f.name);livros.push({nome:f.name,texto});}
+  catch{status.textContent=f.name+': '+t('error');}}
+ livros=livros.slice(-10);
+ if(!livros.length)return;
+ $('#code').value=livros.map(l=>'📚 '+l.nome+'\n'+l.texto).join('\n\n').slice(0,30000);
+ $('#topic').value=livros[0].nome.replace(/\.[^.]+$/,'');
+ status.textContent=t('booksAdded').replace('{0}',livros.length)
+   .replace('{1}',livros.map(l=>l.nome).join(', '));
+ $('#nextOptions').hidden=false;
+}
+function booksTopic(){return livros.map(l=>l.nome.replace(/\.[^.]+$/,'')).join(', ');}
 function guideNext(){
+ if(guideStep===1&&!$('#task').value.trim()&&livros.length)$('#task').value=t('askBooks')+': '+booksTopic();
  if(guideStep===1&&!$('#task').value.trim()){$('#guideStatus').textContent=t('guideNeedTask');$('#task').focus();return;}
  $('#guideStatus').textContent='';showStep(guideStep+1);
 }
@@ -117,6 +137,10 @@ function init(){
   setLang(localStorage.getItem('sala-lang')||(LANGS.some(l=>l[0]===sys)?sys:'pt'));
   $('#send').onclick=send;$('#guideNext').onclick=guideNext;$('#guideBack').onclick=()=>showStep(guideStep-1);
   $('#newTask').onclick=()=>{$('#task').value='';$('#code').value='';$('#answer').textContent='';$('#status').textContent='';showStep(1);$('#task').focus()};
+  $('#books').onchange=e=>addBooks([...e.target.files]);
+  $('#optTrainBooks').onclick=()=>{$('#topic').value=booksTopic();$('#moreSchool').open=true;$('#train').scrollIntoView({behavior:'smooth'});$('#train').click();};
+  $('#optAskBooks').onclick=()=>{$('#task').value=t('askBooks')+': '+booksTopic();showStep(2);};
+  $('#optExamBooks').onclick=()=>{$('#topic').value=booksTopic();$('#moreSchool').open=true;$('#exam').scrollIntoView({behavior:'smooth'});$('#exam').click();};
   $('#example').onclick=()=>{$('#task').value=t('exampleTask');$('#code').value='function soma(a,b){return a+b}';showStep(3);send();};
   $('#copy').onclick=async()=>{await navigator.clipboard.writeText(lastAnswer||$('#answer').textContent);$('#status').textContent=t('copied');};
   $('#copyPrompt').onclick=async()=>{await navigator.clipboard.writeText(lastPrompt||buildPrompt($('#task').value,$('#code').value));$('#status').textContent=t('copied');};
@@ -152,6 +176,6 @@ $('#loadExample').onclick=()=>{renderSubjects();$('#topic').value=EXAMPLE_SCHOOL
   $('#clearStats').onclick=()=>{localStorage.removeItem('sala-stats');renderStats();};
   $('#spotify').href=SPOTIFY_PLAYLIST_URL;
   try{createMusic({bgMount:$('#music')});}catch{}
-  if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js?v=rev6',{updateViaCache:'none'}).catch(()=>{});
+  if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js?v=rev7',{updateViaCache:'none'}).catch(()=>{});
 }
 init();

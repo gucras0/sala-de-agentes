@@ -6,6 +6,8 @@
 
 [⛏️ Poglej AI-je v Minecraftu](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1)
 
+📚 Dodaj knjige · Vodene naslednje možnosti: 🎓 Vadi s temi knjigami · ❓ Vprašaj o knjigah · 📝 Izpit iz knjig
+
 Voden vmesnik KISS: ena pot, korak za korakom — naloga, neobvezen ključ, pošlji in poglej odgovor; ostalo je v Več možnosti.
 Igralnica umetnih inteligenc v Več možnosti: poskusi maristične pedagogike (prisotnost, preprostost, družinski duh, ljubezen do dela) in konstruktivizma (učenje z delom, napovej-razloži-preveri, napaka postane lekcija), brez povezave z maristično ustanovo.
 Šola UI: vsaka v svoji učilnici, ti daš nalogo, prevzame pa jo najcenejša, ki jo zmore.

@@ -6,6 +6,8 @@
 
 [⛏️ Xem các AI trong Minecraft](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1)
 
+📚 Thêm sách · Lựa chọn hướng dẫn tiếp theo: 🎓 Luyện với những cuốn sách này · ❓ Hỏi về sách · 📝 Kiểm tra sách
+
 Giao diện hướng dẫn KISS: một đường duy nhất, từng bước — nhiệm vụ, khóa tùy chọn, gửi và xem câu trả lời; phần còn lại ở Tùy chọn khác.
 Sân chơi AI trong Thêm tùy chọn: các thí nghiệm sư phạm Marist (hiện diện, đơn giản, tinh thần gia đình, yêu lao động) và kiến tạo (học bằng làm, dự đoán-giải thích-kiểm tra, lỗi thành bài học), không liên kết với tổ chức Marist.
 Trường học của các AI: mỗi AI một phòng, bạn gửi nhiệm vụ và AI rẻ nhất có thể giải quyết sẽ nhận.

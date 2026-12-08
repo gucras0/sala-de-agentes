@@ -6,6 +6,8 @@
 
 [⛏️ Ehecha akanga'anga-kuéra Minecraft-pe](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1)
 
+📚 Emoinge kuatia-aranduka · Tape oúva ñembojoja: 🎓 Eñembokatupyry ko kuatia ndive · ❓ Eporandu kuatia rehe · 📝 Kuatia ñeha'ã
+
 Tobá'anga oîembo'eba KISS: peteĩ tape añó, pyrõba pyrõba — mba'e-apobaba, mbokendaba nde porabopyra, emondó ha ehecha nhe'enga mboîebyra; ambue opyta Porabopyra ambue pe.
 Akanga'anga ñembosaraiba renda Porabopyra ambue pe: a'angaba marista morombo'e reko rehegua (oîba, mba'e'í reko, ogaygua reko, mba'e-apobaba rayhuba) ha construtivismo (eîkuaa eapóbo, emombe'u tenondé-emombe'u-ehesa'ỹijo, îaby oiko nhembo'e), marista renda ndive îoapyté'ỹme.
 Akanga'anga morombo'etaba: peteĩteĩ oka'ípe, eremondó mba'e-apobaba ha repy'í oapóba oîpysy.

@@ -6,6 +6,8 @@
 
 [⛏️ Sien die KI's in Minecraft](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1)
 
+📚 Voeg boeke by · Begeleide volgende opsies: 🎓 Oefen met hierdie boeke · ❓ Vra oor die boeke · 📝 Toets oor die boeke
+
 KISS-begeleide koppelvlak: een pad, stap vir stap — taak, opsionele sleutel, stuur en sien die antwoord; die res is in Meer opsies.
 Speelgrond van die KI's in Meer opsies: eksperimente van Maristiese pedagogiek (teenwoordigheid, eenvoud, familiegees, liefde vir werk) en konstruktivisme (leer deur te doen, voorspel-verduidelik-kontroleer, fout word 'n les), sonder verbintenis met 'n Maristiese instelling.
 Die skool vir KI's: elkeen in sy eie kamer; jy stuur die taak en die goedkoopste een wat dit kan doen, neem dit.

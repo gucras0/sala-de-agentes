@@ -109,5 +109,11 @@
  "pg3Task": "Bouw een praktisch miniproject van 15 minuten om te leren door te doen, met eenvoudig materiaal, stap voor stap en een manier om het resultaat te controleren.",
  "pg4": "Fout wordt les",
  "pg4Task": "Neem een veelgemaakte fout in dit onderwerp, toon waarom die gebeurt, maak er een korte les van en eindig met een oefening ter versteviging.",
- "seeMinecraft": "⛏️ Bekijk de AI's in Minecraft"
+ "seeMinecraft": "⛏️ Bekijk de AI's in Minecraft",
+ "addBooks": "📚 Boeken toevoegen",
+ "booksAdded": "{0} boek(en) in de school: {1}. Ze blijven alleen op dit apparaat.",
+ "nextOptions": "Begeleide volgende opties",
+ "trainWithBooks": "🎓 Oefen met deze boeken",
+ "askBooks": "❓ Vraag over de boeken",
+ "examBooks": "📝 Toets over de boeken"
 }

@@ -6,6 +6,8 @@
 
 [⛏️ Se AI:erna i Minecraft](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1)
 
+📚 Lägg till böcker · Guidade nästa val: 🎓 Träna med de här böckerna · ❓ Fråga om böckerna · 📝 Prov på böckerna
+
 Guidad KISS-gränssnitt: bara en väg, steg för steg — uppgift, valfri nyckel, skicka och se svaret; resten finns i Fler alternativ.
 AI:ernas lekplats i Fler alternativ: experiment i maristisk pedagogik (närvaro, enkelhet, familjeanda, kärlek till arbetet) och konstruktivism (lära genom att göra, förutsäg-förklara-kontrollera, misstag blir en lektion), utan koppling till någon maristisk institution.
 AI-skolan: var och en i sitt klassrum, du ger uppgiften och den billigaste som klarar den tar den.

@@ -109,5 +109,11 @@
  "pg3Task": "Fa in mini-project pratic da 15 minutas per emprender cun far, cun material simpel, pass per pass ed ina moda da controllar il resultat.",
  "pg4": "Il sbagl daventa lecziun",
  "pg4Task": "Prenda in sbagl cumun en quest tema, mussa pertge ch'el capita, transfurma el en ina curta lecziun e finescha cun in exercizi da consolidaziun.",
- "seeMinecraft": "⛏️ Guardar las IA en Minecraft"
+ "seeMinecraft": "⛏️ Guardar las IA en Minecraft",
+ "addBooks": "📚 Agiuntar cudeschs",
+ "booksAdded": "{0} cudesch(s) en scola: {1}. Els restan be sin quest apparat.",
+ "nextOptions": "Proximas opziuns guidada",
+ "trainWithBooks": "🎓 Trenar cun quests cudeschs",
+ "askBooks": "❓ Dumandar davart ils cudeschs",
+ "examBooks": "📝 Examen dals cudeschs"
 }

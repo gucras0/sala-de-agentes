@@ -6,6 +6,8 @@
 
 [⛏️ Guardar las IA en Minecraft](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1)
 
+📚 Agiuntar cudeschs · Proximas opziuns guidada: 🎓 Trenar cun quests cudeschs · ❓ Dumandar davart ils cudeschs · 📝 Examen dals cudeschs
+
 Interfatscha guidada KISS: ina via, pass per pass — incumbensa, clav facultativa, trametter e vesair la resposta; il rest è en Ulteriuras opziuns.
 Plazza da gieus da las intelligientschas artifizialas en Ulteriuras opziuns: experiments da pedagogia marista (preschientscha, simplicitad, spiert da famiglia, amur per la lavur) e constructivissem (emprender cun far, prevair-declerar-controllar, il sbagl daventa lecziun), senza colliaziun cun in'instituziun marista.
 La scola da las IA: mintgina en sia stanza, ti tramettas l'incumbensa e la pli favuraivla che la po schliar la prenda.

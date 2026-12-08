@@ -39,3 +39,12 @@ assert.ok(css.includes('.minecraft-btn'),'botão com cara de botão, toque grand
 const replay=fs.readFileSync(new URL('../minecraft/replay.html',import.meta.url),'utf8');
 assert.ok(replay.includes('URLSearchParams')&&replay.includes('has("play")'),'replay ?play=1 toca sozinho');
 console.log('botao-minecraft.test OK');
+// Primeira página: adicionar livros + próximas opções guiadas
+for(const id of ['books','booksStatus','nextOptions','optTrainBooks','optAskBooks','optExamBooks'])
+  assert.ok(html.includes(`id="${id}"`),id);
+assert.ok(html.indexOf('id="books"')<html.indexOf('id="moreSchool"'),'livros na primeira página, fora de Mais opções');
+assert.ok(html.includes('accept=".txt,.md'),'livro em texto/markdown, sem fingir PDF');
+assert.ok(app.includes('addBooks')&&app.includes("t('booksAdded')"),'livro lido no aparelho');
+assert.ok(app.includes("$('#nextOptions').hidden=false"),'opções guiadas aparecem depois do livro');
+assert.ok(css.includes('.file-btn'),'botão de adicionar livros com toque grande');
+console.log('livros-guiado.test OK');

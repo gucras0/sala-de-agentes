@@ -109,5 +109,11 @@
  "pg3Task": "Edərək öyrənmək üçün sadə materiallar, addım-addım təlimat və nəticəni yoxlamaq üsulu ilə 15 dəqiqəlik praktik mini-layihə hazırlayın.",
  "pg4": "Səhv dərsə çevrilir",
  "pg4Task": "Bu mövzuda ümumi bir səhvi götürün, niyə baş verdiyini göstərin, onu qısa dərsə çevirin və möhkəmləndirmə məşqi ilə bitirin.",
- "seeMinecraft": "⛏️ Minecraft-da süni intellektlərə bax"
+ "seeMinecraft": "⛏️ Minecraft-da süni intellektlərə bax",
+ "addBooks": "📚 Kitab əlavə et",
+ "booksAdded": "Məktəbdə {0} kitab: {1}. Yalnız bu cihazda qalır.",
+ "nextOptions": "Növbəti yönləndirilən seçimlər",
+ "trainWithBooks": "🎓 Bu kitablarla məşq et",
+ "askBooks": "❓ Kitablar haqqında soruş",
+ "examBooks": "📝 Kitab imtahanı"
 }

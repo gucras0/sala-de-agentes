@@ -6,6 +6,8 @@
 
 [⛏️ Vidu la AI-ojn en Minecraft](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1)
 
+📚 Aldoni librojn · Gvidataj sekvaj opcioj: 🎓 Trejni per ĉi tiuj libroj · ❓ Demandi pri la libroj · 📝 Ekzameno pri la libroj
+
 Gvidata KISS-interfaco: nur unu vojo, paŝo post paŝo — tasko, laŭvola ŝlosilo, sendu kaj vidu la respondon; la resto restas en Pliaj opcioj.
 Ludejo de la AI-oj en Pliaj opcioj: eksperimentoj de marista pedagogio (ĉeesto, simpleco, familia spirito, amo al laboro) kaj konstruismo (lerni farante, antaŭdiri-klarigi-kontroli, eraro fariĝas leciono), sen ligo al marista institucio.
 La lernejo de la AI-oj: ĉiu en sia ĉambro, vi sendas la taskon kaj la plej malmultekosta, kiu solvas ĝin, prenas ĝin.

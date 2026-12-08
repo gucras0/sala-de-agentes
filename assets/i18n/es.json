@@ -109,5 +109,11 @@
  "pg3Task": "Arma un miniproyecto práctico de 15 minutos para aprender haciendo, con material sencillo, paso a paso y una forma de comprobar el resultado.",
  "pg4": "El error se convierte en lección",
  "pg4Task": "Toma un error común en este tema, muestra por qué ocurre, conviértelo en una lección corta y termina con un ejercicio de fijación.",
- "seeMinecraft": "⛏️ Ver las IA en Minecraft"
+ "seeMinecraft": "⛏️ Ver las IA en Minecraft",
+ "addBooks": "📚 Añadir libros",
+ "booksAdded": "{0} libro(s) en la escuela: {1}. Quedan solo en este aparato.",
+ "nextOptions": "Próximas opciones guiadas",
+ "trainWithBooks": "🎓 Entrenar con estos libros",
+ "askBooks": "❓ Preguntar sobre los libros",
+ "examBooks": "📝 Examen de los libros"
 }

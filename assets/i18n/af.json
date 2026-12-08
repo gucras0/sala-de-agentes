@@ -109,5 +109,11 @@
  "pg3Task": "Stel 'n praktiese mini-projek van 15 minute saam om deur te doen te leer, met eenvoudige materiaal, stap vir stap en 'n manier om die resultaat te kontroleer.",
  "pg4": "Fout word 'n les",
  "pg4Task": "Neem 'n algemene fout in hierdie onderwerp, wys waarom dit gebeur, verander dit in 'n kort les en eindig met 'n vasleggingsoefening.",
- "seeMinecraft": "⛏️ Sien die KI's in Minecraft"
+ "seeMinecraft": "⛏️ Sien die KI's in Minecraft",
+ "addBooks": "📚 Voeg boeke by",
+ "booksAdded": "{0} boek(e) in die skool: {1}. Hulle bly net op hierdie toestel.",
+ "nextOptions": "Begeleide volgende opsies",
+ "trainWithBooks": "🎓 Oefen met hierdie boeke",
+ "askBooks": "❓ Vra oor die boeke",
+ "examBooks": "📝 Toets oor die boeke"
 }

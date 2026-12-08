@@ -6,6 +6,8 @@
 
 [⛏️ Bona ama-AI ku-Minecraft](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1)
 
+📚 Faka izincwadi · Izinketho ezilandelayo eziqondisiwe: 🎓 Qeqesha ngalezi zincwadi · ❓ Buza ngezincwadi · 📝 Ukuhlolwa kwezincwadi
+
 Isixhumi esiqondisiwe se-KISS: indlela eyodwa, isinyathelo ngesinyathelo — umsebenzi, ukhiye ongakhetha, thumela ubone impendulo; okunye kusezinkethweni eziningi.
 Indawo yokudlala yama-AI ku-Izinketho eziningi: izilingo ze-pedagogy yama-Marist (ukuba khona, ukulula, umoya womndeni, uthando lomsebenzi) ne-constructivism (ukufunda ngokwenza, bikezela-chaza-hlola, iphutha liba isifundo), ngaphandle kokuxhumana nesikhungo sama-Marist.
 Isikole sama-AI: ngalinye ekamelweni lalo, uthumela umsebenzi bese elishibhe kakhulu elikwazi ukuwenza liyawuthatha.

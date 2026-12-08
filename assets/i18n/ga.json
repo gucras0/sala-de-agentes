@@ -109,5 +109,11 @@
  "pg3Task": "Cuir miontionscadal praiticiúil 15 nóiméad le chéile chun foghlaim trí dhéanamh, le hábhar simplí, céim ar chéim agus bealach chun an toradh a sheiceáil.",
  "pg4": "Iompaíonn botún ina cheacht",
  "pg4Task": "Tóg botún coitianta san ábhar seo, taispeáin cén fáth a dtarlaíonn sé, iompaigh ina cheacht ghearr é agus críochnaigh le cleachtadh daingnithe.",
- "seeMinecraft": "⛏️ Féach ar an intleacht shaorga i Minecraft"
+ "seeMinecraft": "⛏️ Féach ar an intleacht shaorga i Minecraft",
+ "addBooks": "📚 Cuir leabhair leis",
+ "booksAdded": "{0} leabhar sa scoil: {1}. Fanann siad ar an ngléas seo amháin.",
+ "nextOptions": "Na roghanna treoraithe seo chugainn",
+ "trainWithBooks": "🎓 Traenáil leis na leabhair seo",
+ "askBooks": "❓ Fiafraigh faoi na leabhair",
+ "examBooks": "📝 Scrúdú ar na leabhair"
 }

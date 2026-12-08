@@ -6,6 +6,8 @@
 
 [⛏️ Bekijk de AI's in Minecraft](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1)
 
+📚 Boeken toevoegen · Begeleide volgende opties: 🎓 Oefen met deze boeken · ❓ Vraag over de boeken · 📝 Toets over de boeken
+
 KISS-begeleide interface: één pad, stap voor stap — taak, optionele sleutel, verzenden en antwoord zien; de rest staat bij Meer opties.
 AI-speeltuin in Meer opties: experimenten van maristenpedagogiek (aanwezigheid, eenvoud, familiegeest, liefde voor werk) en constructivisme (leren door te doen, voorspellen-uitleggen-controleren, fout wordt les), zonder band met een maristeninstelling.
 De AI-school: elk in een lokaal, jij stuurt de taak en de goedkoopste die haar oplost, neemt haar.

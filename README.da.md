@@ -6,6 +6,8 @@
 
 [⛏️ Se AI'erne i Minecraft](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1)
 
+📚 Tilføj bøger · Guidede næste valg: 🎓 Træn med disse bøger · ❓ Spørg om bøgerne · 📝 Prøve i bøgerne
+
 KISS-guidet grænseflade: kun én vej, trin for trin — opgave, valgfri nøgle, send og se svaret; resten er i Flere indstillinger.
 AI-legeplads i Flere muligheder: eksperimenter med maristisk pædagogik (nærvær, enkelhed, familieånd, kærlighed til arbejdet) og konstruktivisme (læring gennem handling, forudsig-forklar-tjek, fejl bliver til en lektion), uden tilknytning til en maristisk institution.
 AI-skolen: hver i sit eget lokale, du giver opgaven, og den billigste, der kan løse den, tager den.

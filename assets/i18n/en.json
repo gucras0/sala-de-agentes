@@ -109,5 +109,11 @@
  "pg3Task": "Put together a 15-minute practical mini-project for learning by doing, with simple materials, step by step and a way to check the result.",
  "pg4": "Error becomes a lesson",
  "pg4Task": "Take a common error in this subject, show why it happens, turn it into a short lesson and finish with a reinforcement exercise.",
- "seeMinecraft": "⛏️ See the AIs in Minecraft"
+ "seeMinecraft": "⛏️ See the AIs in Minecraft",
+ "addBooks": "📚 Add books",
+ "booksAdded": "{0} book(s) in the school: {1}. They stay only on this device.",
+ "nextOptions": "Guided next options",
+ "trainWithBooks": "🎓 Train with these books",
+ "askBooks": "❓ Ask about the books",
+ "examBooks": "📝 Exam on the books"
 }

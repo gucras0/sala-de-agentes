@@ -109,5 +109,11 @@
  "pg3Task": "Zbuduj 15-minutowy mini-projekt praktyczny, aby uczyć się przez działanie, z prostym materiałem, krok po kroku i sposobem sprawdzenia wyniku.",
  "pg4": "Błąd staje się lekcją",
  "pg4Task": "Weź częsty błąd w tym temacie, pokaż, dlaczego występuje, zamień go w krótką lekcję i zakończ ćwiczeniem utrwalającym.",
- "seeMinecraft": "⛏️ Zobacz AI w Minecraft"
+ "seeMinecraft": "⛏️ Zobacz AI w Minecraft",
+ "addBooks": "📚 Dodaj książki",
+ "booksAdded": "{0} książek/książki w szkole: {1}. Zostają tylko na tym urządzeniu.",
+ "nextOptions": "Kolejne opcje z przewodnikiem",
+ "trainWithBooks": "🎓 Ćwicz z tymi książkami",
+ "askBooks": "❓ Zapytaj o książki",
+ "examBooks": "📝 Egzamin z książek"
 }
