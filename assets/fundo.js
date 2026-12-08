@@ -143,9 +143,9 @@ export function bgSession(m){
 export function drawBackground(ctx,m,{width=640,height=360,tick=0}={}){
  ctx.fillStyle='#87b5d9';ctx.fillRect(0,0,width,height);
  ctx.fillStyle='#5da24a';ctx.fillRect(0,height*.78,width,height*.22);
- if(m.enabled!==false){const w2=new Map(m.world);
+ if(m.enabled!==false){const w2={...m.world,cells:new Map(m.world.cells)};
    for(const v of automatonVoxels(m.automaton||createAutomaton({}),{origin:{x:0,y:11,z:0}}))
-    w2.set(`${v.x},${v.y},${v.z}`,v);
+    w2.cells.set(`${v.x},${v.y},${v.z}`,v);
    drawVoxels(ctx,w2,m.players,{width,height,tick,camera:'mosca'});}
  ctx.fillStyle='#17243d';ctx.font='bold 13px system-ui';ctx.textAlign='left';
  ctx.fillText(`${(m.book?.title||'Minecraft / Minetest').slice(0,40)} · ${m.blocks.length} voxels`,12,20);

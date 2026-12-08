@@ -155,6 +155,8 @@ function renderVoxelSide(){
   who.textContent=`${pl.username} · ${pl.name}`;
   li.append(who,document.createTextNode(` — ${pl.personality.signature} · ${pl.placed} voxels · ⏱ ${formatPlayTime(pl.playSeconds||0)} · 🔴 ${streamerChannels(bgMatch.players,bgMatch.tick).find(c=>c.username===pl.username)?.viewers||0} assistindo (encenação)`));
   return li;}));
+ const ss=$('#serverStatus');if(ss)ss.textContent=`🖥️ Servidor Minecraft: ${voxelOn?'ON':'OFF'} · bots: ${bgMatch.players.filter(pl=>pl.joined&&pl.online).length}`;
+ const gb=$('#gollyBot');if(gb)gb.textContent=bgMatch.automaton?`🤖 Bot Golly (B3/S23): geração ${bgMatch.automaton.generation} · ${bgMatch.automaton.cells.size} células vivas`:'';
  chat.replaceChildren(...bgMatch.chat.map(line=>{
   const li=document.createElement('li');
   const who=document.createElement('span');who.className='who';who.style.color=line.color;
@@ -232,7 +234,8 @@ function init(){
   $('#seeMinecraft').onclick=e=>{let tem=livros.length>0;
   try{tem=tem||JSON.parse(localStorage.getItem('sala-livros')||'[]').length>0;}catch{}
   if(!tem){e.preventDefault();showStep(1);$('#booksStatus').textContent=t('bookRequired');$('#books').focus();}};
-  $('#streamOff')?.addEventListener('click',()=>{const t=$('#voxelOn');if(t){t.checked=false;t.dispatchEvent(new Event('change'));}});
+  $('#serverToggle')?.addEventListener('click',()=>{const t=$('#voxelOn');if(t){t.checked=!t.checked;t.dispatchEvent(new Event('change'));}});
+$('#streamOff')?.addEventListener('click',()=>{const t=$('#voxelOn');if(t){t.checked=false;t.dispatchEvent(new Event('change'));}});
 $('#adamastorExample')?.addEventListener('click',()=>{
  if(!bgMatch)bgMatch=createApiMatch();
  if(!bgMatch.players.some(pl=>pl.joined&&pl.online))joinApiPlayer(bgMatch,'gemini');

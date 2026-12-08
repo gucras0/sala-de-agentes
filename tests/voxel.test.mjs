@@ -103,3 +103,5 @@ const sopa=createAutomaton({seed:42});stepAutomaton(sopa);
 assert.ok(sopa.cells.size>0&&sopa.cells.size<=400);
 assert.equal(automatonVoxels(glider).length,5);
 console.log('golly-automato.test OK');
+assert.ok(idxS.includes('serverToggle')&&idxS.includes('Servidor Minecraft'));
+console.log('lateral-servidor-bots-golly.test OK');
