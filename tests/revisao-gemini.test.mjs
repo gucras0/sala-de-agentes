@@ -12,7 +12,7 @@ function loadSw(cacheEntries) {
   const handlers = {};
   const sandbox = {
     console, URL, Response, setTimeout, clearTimeout,
-    location: {origin: ORIGIN, href: ORIGIN + '/sala-agentes/sw.js?v=voxel1'},
+    location: {origin: ORIGIN, href: ORIGIN + '/sala-agentes/sw.js?v=labs1'},
     fetch: async () => { throw new TypeError('offline'); },
     caches: {
       open: async () => ({add: async () => {}, put: async () => {}}),
@@ -66,7 +66,7 @@ for (const fixed of ['aria-label="language"', 'aria-label="difficulty"', 'aria-l
 // os três controles declaram a chave; language/difficulty reaproveitam
 // chaves existentes, progress é a chave nova
 const ariaKeys = [...html.matchAll(/data-i18n-aria="([^"]+)"/g)].map(m => m[1]);
-assert.deepEqual(ariaKeys.sort(), ['difficulty', 'language', 'music', 'progress']);
+assert.deepEqual(ariaKeys.sort(), ['difficulty', 'language', 'music', 'progress', 'streamingTitle']);
 for (const [id, key] of [['lang', 'language'], ['guideBar', 'progress'], ['difficulty', 'difficulty']]) {
   const tag = html.match(new RegExp(`<[^>]*id="${id}"[^>]*>`))[0];
   assert.ok(tag.includes(`data-i18n-aria="${key}"`), `#${id} usa data-i18n-aria="${key}"`);
@@ -100,7 +100,7 @@ console.log('aria-i18n OK 37 línguas x', Object.keys(dicts.pt).length, 'chaves'
   let waited = null, putDone = false;
   const sandbox = {
     console, URL, Response, setTimeout, clearTimeout,
-    location: {origin: ORIGIN, href: ORIGIN + '/sala-agentes/sw.js?v=voxel1'},
+    location: {origin: ORIGIN, href: ORIGIN + '/sala-agentes/sw.js?v=labs1'},
     fetch: async () => new Response('novo', {status: 200}),
     caches: {
       open: async () => ({add: async () => {}, put: async () => { putDone = true; }}),
@@ -130,8 +130,8 @@ console.log('sw-waituntil-cache OK');
 {
   const appSrc = fs.readFileSync(new URL('../assets/app.js', import.meta.url), 'utf8');
   const versions = new Set([...(html + appSrc).matchAll(/\?v=([a-z0-9-]+)/g)].map(m => m[1]));
-  assert.deepEqual([...versions], ['voxel1'], 'uma versão só em index e imports');
-  assert.match(appSrc, /register\('sw\.js\?v=voxel1'/, 'SW registrado com a mesma versão');
+  assert.deepEqual([...versions], ['labs1'], 'uma versão só em index e imports');
+  assert.match(appSrc, /register\('sw\.js\?v=labs1'/, 'SW registrado com a mesma versão');
   assert.match(swSrc, /searchParams\.get\('v'\)/, 'SW lê a versão do registro');
   assert.ok(!/sala-agentes-v\d/.test(swSrc), 'sem número de versão separado no SW');
   // toda tag data-i18n já nasce com o texto português (sem JS/sem rede
