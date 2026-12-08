@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-08 — labs13: interface enxuta no Android
+
+Android enxuto: progresso do guia grudado no topo (sticky, barra fina), respiro menor no celular (padding/cartão/botões) e `details` recolhidos com toque de 44px. Versão `labs13`.
+
 ## 2026-12-08 — labs12: últimos 4 pontos da revisão Google
 
 Parâmetros do professor agora valem de verdade: `model`, `temperature` e `maxTokens` do arquivo de upload chegam na chamada da professora (no topo e dentro de `params`, sem vazar os da aluna), nos dois sites — na Sala o upload foi ligado ao treino/prova. Prefixo forçado (`cloudflare:CHAVE`, `mistral:CHAVE`) não some mais na re-renderização: o texto bruto fica guardado só pra exibição na aba, a chave enviada continua limpa. Salvamento sem engasgar: o Tradutor só grava no IndexedDB com parte pronta (ou na concordância) e re-renderiza no máximo 1x a cada 800ms durante a tradução; e traduz com pool de 2 partes em paralelo por padrão (`concurrency: 1` pra chave gratuita com limite baixo, teto 3), mantendo a ordem final. PDF de referência cheio de tabelas curtas não pula mais a geração do glossário: PDF só é glossário pronto com cabeçalho explícito de glossário; arquivo tabular (.csv/.tsv/.md/.txt) segue direto. Experimental continua OFF, site simples primeiro. Versão única `labs12` nos dois sites.
