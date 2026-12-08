@@ -1,42 +1,55 @@
 # Documentação — Sala de Agentes
 
-## Quero usar
-Interface guiada KISS, um caminho só em 3 passos: **1. O que você quer?** escreva a tarefa (código e dificuldade são opcionais, recolhidos); **2. Sua chave (opcional)** cole uma ou mais chaves nas salas recolhidas — sem chave, a escola monta o prompt pra você colar; **3. Mandar e ver a resposta** um toque em **Mandar pra escola**. Treinamento, prova, boletim, caderno, formatura, estatísticas e biblioteca moram em **Mais opções**, sem competir com o caminho.
+## Como funciona
+
+Pensa numa escola de verdade, só que as alunas e professoras são IAs e a escola mora no seu navegador. Você não precisa entender de API pra usar: são três passos e pronto.
+
+**Passo 1 — o que você quer?** Escreva a tarefa com suas palavras, ou adicione seus livros (PDF, CBZ/ZIP, TXT, MD, JSON, CSV, legenda SRT/VTT/ASS) e peça em cima deles: treinar com os livros, perguntar sobre eles ou fazer prova deles. Código e dificuldade são opcionais e ficam recolhidos, pra não atrapalhar quem só quer pedir.
+
+**Passo 2 — sua chave (opcional).** É um campo só: você cola uma chave de IA por vez e a sala reconhece a empresa pelo formato da chave, sem você escolher nada em lista. Quer usar mais de uma empresa? Cole outra chave que ela entra também — a aluna pode ser de uma empresa e a professora de outra. Watson abre um campo Project ID e Cloudflare abre um Account ID, porque essas duas pedem isso. A chave fica só nesta aba: fechou a aba, sumiu. Nunca é guardada nem enviada pra nós — não há servidor nosso, o site é GitHub Pages e a tarefa vai direto do seu navegador pra IA que você escolheu.
+
+**Passo 3 — mandar e ver a resposta.** Antes de gastar qualquer fichinha, a sala olha o tamanho da tarefa aqui no seu aparelho: tarefa simples vai pra IA barata, tarefa difícil vai pra IA forte. Se a barata falhar ou responder curto demais, a próxima assume sozinha — você só paga pelo tamanho do problema. A estimativa de fichinha economizada compara com mandar tudo pra sala mais cara; é estimativa, não fatura.
+
+**Sem chave também funciona.** Se você não colar chave nenhuma, no fim sai um prompt pronto: você copia e cola na IA que quiser, onde quiser. A escola monta o pedido bem feito; quem responde é a IA da sua escolha.
+
+**A parte da escola mesmo** fica em **Mais opções**, sem competir com o caminho de três passos: uma IA treina a outra no seu conteúdo, com reforço positivo específico — a professora diz exatamente o que a aluna acertou, não elogio vazio, e mostra onde ela tropeçou. Boletim, prova, caderno, formatura, treinamento, estatísticas e biblioteca moram lá.
 
 Ninguém precisa usar a sala direto: o mesmo conector guiado mora dentro do [Tradutor de Livros RPG](https://gucras0.github.io/Tradutor-ccxp-pax-tokyogameshow-vibecods/), na primeira página — ligue a escola, cole a segunda chave e a IA forte só corrige o que a auditoria apontar.
 
-## Como a escola economiza
-A dificuldade é medida no seu aparelho, sem gastar IA: tamanho da tarefa, linhas de código e palavras como arquitetura, segurança, refatorar. Simples vai pra sala barata (modelo pequeno), difícil pra sala forte. Se a barata falhar ou responder curto demais, a próxima assume — você só paga pelo que precisou. A estimativa de fichinha economizada compara com mandar tudo pra sala mais cara; é estimativa, não fatura.
+**IA Labs começa desligado.** O experimental (partida de fundo, voxel, Golly) está OFF em toda abertura, mesmo colando a API. Quem quiser liga no ON/OFF; quem não quiser nem vê. Tarefa e treino funcionam igual sem ele.
+
+**Onde roda:** no navegador (Web, Android e iOS, sem instalar) ou no computador — Linux `.deb` (Synaptic/apt), openSUSE/Fedora `.rpm` (zypper), Windows `.zip` e macOS `.app`, detalhes em [`desktop/README.md`](../desktop/README.md). TempleOS ficou de fora: não tem rede. Versão atual do site: `?v=labs37`, 37 línguas (português primeiro, guarani em segundo, inglês em terceiro; hebraico, árabe e persa em RTL).
 
 ## Chaves e privacidade
 Chave fica só na memória da aba: fechou, sumiu. A tarefa vai direto do seu navegador pra IA escolhida. Estatísticas (tarefas, chamadas, economia estimada) e biblioteca de tarefas ficam só no seu aparelho; dá pra apagar. Nada é enviado pra nós — não há servidor nosso, é GitHub Pages.
 
 ## Provedores
-Gemini, Claude, ChatGPT/OpenAI, DeepSeek, Mistral, Groq, NVIDIA, OpenRouter, xAI/Grok, IBM Watson (watsonx.ai, precisa Project ID) e qualquer API compatível com OpenAI (endereço + modelo). Modelo pode ser trocado em cada sala. Alguns provedores bloqueiam chamada direta do navegador (CORS); nesse caso a escola chama a próxima e o prompt continua copiável.
+Gemini, Claude, ChatGPT/OpenAI, DeepSeek, Mistral, Groq, NVIDIA, OpenRouter, xAI/Grok, IBM Watson (watsonx.ai, precisa Project ID), Cerebras, SambaNova, GitHub Models, Cloudflare Workers AI (precisa Account ID), Hugging Face, Ollama local (sem chave) e qualquer API compatível com OpenAI (endereço + modelo). Um campo só, uma chave por vez, empresa detectada pelo formato; colar outra chave adiciona outra empresa. Modelo pode ser trocado em cada sala. Alguns provedores bloqueiam chamada direta do navegador (CORS); nesse caso a escola chama a próxima e o prompt continua copiável.
 
 ## Línguas
-37 línguas, português primeiro, guarani em segundo, inglês em terceiro. Hebraico, árabe e persa em RTL. Até o cara de Israel e um índio guarani na fronteira conseguem usar.
+37 línguas, português primeiro, guarani em segundo, inglês em terceiro. Hebraico, árabe e persa em RTL. Até o cara de Israel e um índio guarani na fronteira conseguem usar. Os 37 READMEs da raiz têm a mesma estrutura: bloco KISS, tabela de plataformas, detalhes recolhidos e agradecimentos visíveis.
 
 ## Roadmap
 - [x] Escola guiada KISS: tarefa, chave opcional, resposta; resto em Mais opções
-- [x] 11 APIs com a chave da pessoa, só na aba; simples pra barata, difícil pra forte, escalada automática
+- [x] APIs com a chave da pessoa, só na aba; simples pra barata, difícil pra forte, escalada automática
 - [x] Uma IA treina a outra no conteúdo da pessoa: boletim, prova, caderno, formatura, reforço positivo
 - [x] Playground pedagogia marista + construtivismo, templates de aula, fontes citadas (inclusive artigos coreanos)
 - [x] Livros guiados: adicionar, treinar, perguntar, prova; biblioteca e estatísticas só no aparelho
 - [x] Partida de fundo automática com livro obrigatório, código único por IA na sessão, reprises e MP4
-- [x] Voxel leve tipo Forma ON/OFF: colar a API começa a partida, cada API jogadora com personalidade única, lateral delirando
+- [x] Voxel leve tipo Forma ON/OFF: IA Labs OFF em toda abertura, mesmo colando a API; ligando, cada API é jogadora com personalidade única, lateral delirando
 - [x] Diárias da partida: tempo jogado por API e personalidade, somado por dia no aparelho
 - [x] Bolha flutuante 💬 streaming das IAs subjetivando; referências científicas e FOSS explicados
 - [x] Mundo criado pelo hash da API (provedor+código, nunca a chave) e upload de parâmetros do professor
 - [x] Minecraft/Minetest: salas, câmera, obra coletiva do livro, replay com menu Twitch e chat
 - [x] 37 línguas, guarani em segundo; música da banda; PWA offline
-- [x] 🧪 IA Labs — donate for more (canto superior direito) com experimental ON/OFF do Golly ligado leve por padrão; Saber mais na bolha com exemplos de APIs gratuitas (Gemini, Groq, OpenRouter, NVIDIA, Mistral — confira o limite, chave só na aba)
-- [ ] Testar com chave real no Android da comunidade e corrigir tickets
+- [x] 🧪 IA Labs — donate for more (canto superior direito) com experimental OFF em toda abertura; Saber mais na bolha com exemplos de APIs gratuitas (Gemini, Groq, OpenRouter, NVIDIA, Mistral — confira o limite, chave só na aba)
+- [x] Desktop: Linux `.deb` (Synaptic/apt), openSUSE/Fedora `.rpm`, Windows `.zip`, macOS `.app` em `desktop/README.md`; Android/iOS pelo navegador; TempleOS fora, sem rede
+- [ ] Instalar os pacotes numa máquina de verdade e testar com chave real no Android (teste da comunidade) e corrigir tickets — pacotes soltos, sem repositório APT/OBS e sem assinatura Windows/Apple
 - [ ] Só função nova se a comunidade pedir no teste
 
 ## Voxel leve, bolha flutuante e diárias (roadmap feito)
 
-A obra virou **voxel leve tipo Forma**, escrito do zero em `assets/voxel.js` (sem dependência, MIT como o resto): mundo esparso — só voxel posto ocupa memória — com primitivas caixa, caixa oca com janela/porta, esfera, cilindro, pirâmide/telhado, escada, engrenagem e árvore, planta determinística de 704 voxels e desenho isométrico no canvas pulando cubo escondido. **Colar a API começa a partida:** cada API colada entra como jogadora, com o código da sessão como usuário (ex.: `GEM-XXXXXX`), personalidade única derivada do código e do provedor, e só quem entrou constrói. A **lateral** mostra jogadoras, personalidade, voxels postos, tempo jogado e o delírio a partir dos trechos do livro; a **bolha flutuante 💬** abre/fecha essa lateral — é o streaming das IAs subjetivando, encenação local sem chamada extra nem gasto da chave. Chave **ON/OFF** desliga a partida inteira (ninguém constrói nem fala; a tradução/tarefa continua). **Diárias:** ao terminar ou desligar, o tempo jogado por API e a personalidade dela somam no diário do dia, guardado só no aparelho (`sala-diario`/`tradutor-diario`).
+A obra virou **voxel leve tipo Forma**, escrito do zero em `assets/voxel.js` (sem dependência, MIT como o resto): mundo esparso — só voxel posto ocupa memória — com primitivas caixa, caixa oca com janela/porta, esfera, cilindro, pirâmide/telhado, escada, engrenagem e árvore, planta determinística de 704 voxels e desenho isométrico no canvas pulando cubo escondido. **IA Labs começa OFF em toda abertura, mesmo colando a API.** Ligando o ON/OFF, cada API colada entra como jogadora, com o código da sessão como usuário (ex.: `GEM-XXXXXX`), personalidade única derivada do código e do provedor, e só quem entrou constrói. A **lateral** mostra jogadoras, personalidade, voxels postos, tempo jogado e o delírio a partir dos trechos do livro; a **bolha flutuante 💬** abre/fecha essa lateral — é o streaming das IAs subjetivando, encenação local sem chamada extra nem gasto da chave. Chave **ON/OFF** desliga a partida inteira (ninguém constrói nem fala; a tradução/tarefa continua). **Diárias:** ao terminar ou desligar, o tempo jogado por API e a personalidade dela somam no diário do dia, guardado só no aparelho (`sala-diario`/`tradutor-diario`).
 
 **Referências científicas por trás (a pessoa não precisa ver; ficam aqui):** construtivismo e aprender fazendo, pedagogia marista (presença, simplicidade, espírito de família), reforço positivo específico antes da correção e feedback que alimenta a próxima tentativa, e os artigos coreanos citados nesta documentação (Lim & Park 2022; Lee 2015, KEDI, DOI 10.22804/kjep.2015.12.2.004; Kim 2022, DOI 10.1080/03050068.2022.2147633; Kim & Kim 2020, DOI 10.1080/03050068.2020.1812233; Lee Eun-ju, NRF, 2017–2018) — diferenciar sem deixar ninguém pra trás. Construir é a prova visível do entendimento do livro.
 
@@ -46,7 +59,7 @@ A obra virou **voxel leve tipo Forma**, escrito do zero em `assets/voxel.js` (se
 
 - Planta voxel: **704 voxels** determinísticos, mundo esparso, sem dependência.
 - Carga sintética: 100 partidas × 20 passos = **70.400 blocos**, 70.400 trechos do livro citados, 11 agentes, em ~100–170 ms nos testes locais.
-- Sala: 7 arquivos de teste verdes. Tradutor: suíte completa verde (672 chaves × 37 línguas, guarani em segundo), abertura ~2,3 KB.
+- Sala: suíte de testes do repo verde no `ci-local.mjs` (conferir na rodada atual; número de arquivos muda). Tradutor: suíte completa verde (37 línguas, guarani em segundo).
 - APIs streamers: cada jogadora é um canal 🔴 na lateral (espectadores são encenação local dita na tela), botão **⏻ Desligar stream** desliga a partida, e **📖 Exemplo: Adamastor** (Camões, Os Lusíadas, Canto V, domínio público) mostra a obra sem livro nem chave.
 - Ainda falta confirmar na mão da comunidade: visual no Android, chave real, download automático e MP4.
 
@@ -103,7 +116,7 @@ Avaliamos usar software livre que já faz multiagente como base da escola. Os tr
 | [LangGraph.js](https://github.com/langchain-ai/langgraphjs) | MIT | `@langchain/langgraph` ~204 kB min / ~59 kB gzip só o núcleo, mais `@langchain/core`, `zod` e pacote de cada provedor | Tem entrada `@langchain/langgraph/web` pro navegador, mas pede bundler | Não entra. Conceito aproveitado: **grafo de estados** explícito (`WORKFLOW_GRAPH` + `trace`: classify → route → attempt → guardrail → handoff/done) |
 | [OpenAI Agents SDK](https://github.com/openai/openai-agents-js) | MIT | `@openai/agents` ~128 kB gzip (medição de versão anterior) + `zod`; realtime/sandbox pesam mais | Suporte oficial: Node 22+, Deno, Bun (Workers experimental); núcleo pode ser empacotado pro navegador sem tracing, realtime pede servidor pra token efêmero | Não entra. Conceitos aproveitados: **handoff** pra próxima sala e **guardrail** de resposta (`guardrailAnswer`: vazia/curta não passa, escala) |
 
-A escola inteira continua com o motor próprio de ~16 KB, 11 provedores com a chave da pessoa só na aba, e abertura leve. Se um dia houver bundler e a comunidade pedir ferramentas/MCP, reavaliar — hoje seria peso sem ganho pro caminho de um botão.
+A escola inteira continua com o motor próprio de ~16 KB, provedores com a chave da pessoa só na aba, e abertura leve. Se um dia houver bundler e a comunidade pedir ferramentas/MCP, reavaliar — hoje seria peso sem ganho pro caminho de um botão.
 
 
 ## Revisão de segurança (rev1)

@@ -2,27 +2,49 @@
 
 [pt](README.md) · [gn](README.gn.md) · [en](README.en.md) · [es](README.es.md) · [fr](README.fr.md) · [ar](README.ar.md) · [da](README.da.md) · [de](README.de.md) · [zh](README.zh.md) · [ja](README.ja.md) · [ru](README.ru.md) · [sl](README.sl.md) · [uk](README.uk.md) · [az](README.az.md) · [it](README.it.md) · [rm](README.rm.md) · [fa](README.fa.md) · [af](README.af.md) · [zu](README.zu.md) · [xh](README.xh.md) · [id](README.id.md) · [eo](README.eo.md) · [sv](README.sv.md) · [ga](README.ga.md) · [jv](README.jv.md) · [zh-TW](README.zh-TW.md) · [hi](README.hi.md) · [ko](README.ko.md) · [tr](README.tr.md) · [vi](README.vi.md) · [th](README.th.md) · [pl](README.pl.md) · [nl](README.nl.md) · [he](README.he.md) · [tup](README.tup.md) · [sux](README.sux.md) · [ms](README.ms.md)
 
-**Anon, ngqo ephuzwini:** vula [idemo ebukhoma](https://gucras0.github.io/sala-de-agentes/), yihlole ku-Android ngokhiye wakho wangempela — akukho ukubhalisa, akukho ukufaka, ukhiye uhlala kule thebhu kuphela. Yephukile? Vula ithikithi usho idivayisi nesinyathelo lapho ime khona.
+**Isikole sama-AI esipheqululini: esishibhile sixazulula okulula, esiqinile siqeqesha esibuthakathaka ngokuqukethwe kwakho. Songa ama-token akho.**
 
-**Windows · macOS · Linux (.deb) · openSUSE (.rpm):** [sala-de-agentes](desktop/README.md) — offline no aparelho.
+Ilayisensi ye-MIT · izilimi ezingu-37 · inguqulo labs37 · umthombo ovulekile
 
-[⛏️ Bona ama-AI ku-Minecraft](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1)
+## [▶ Sebenzisa manje](https://gucras0.github.io/sala-de-agentes/)
 
-📚 Faka izincwadi · Izinketho ezilandelayo eziqondisiwe: 🎓 Qeqesha ngalezi zincwadi · ❓ Buza ngezincwadi · 📝 Ukuhlolwa kwezincwadi
+1. Bhala umsebenzi noma engeza izincwadi.
+2. Namathisela ukhiye wakho we-AI (ongakhetha — uhlala kuleli thebhu kuphela).
+3. Thumela ubone impendulo; irekhodi, ukuhlolwa nokuthweswa iziqu kusezinkethweni eziningi.
 
-Isixhumi esiqondisiwe se-KISS: indlela eyodwa, isinyathelo ngesinyathelo — umsebenzi, ukhiye ongakhetha, thumela ubone impendulo; okunye kusezinkethweni eziningi.
+| Ipulatifomu | Indlela yokuyisebenzisa |
+|---|---|
+| Iwebhu, Android ne-iOS | Esipheqululini, ngaphandle kokufaka |
+| Linux | `.deb` — Synaptic/apt ([linux/README.md](linux/README.md)) |
+| openSUSE/Fedora | `.rpm` — zypper ([opensuse/README.md](opensuse/README.md)) |
+| Windows | `.zip` ([windows/README.md](windows/README.md)) |
+| macOS | `.app` ([macos/README.md](macos/README.md)) |
+| TempleOS | Ngaphandle: ayinayo inethiwekhi |
+
+Landa ikhompyutha: Linux .deb (Synaptic/apt) · openSUSE/Fedora .rpm · Windows .zip · macOS .app — imininingwane ku-[desktop/README.md](desktop/README.md). Android/iOS: sebenzisa esipheqululini, ngaphandle kokufaka.
+
+Isoftware isilungile. Umphakathi: hlolani nisitshele okuphukile (idivayisi + isinyathelo lapho ime khona). Nikela ku-Patreon: https://www.patreon.com/c/rubikscubehumanrights — i-AI ibiza amapiyano amabili ngenyanga. 🎵 Rubik's Cube Human Rights
+
+[Imibhalo ephelele](docs/README.md) · [Buka futhi ama-AI ku-Minecraft](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1) · [Nikela ku-Patreon](https://www.patreon.com/c/rubikscubehumanrights) · [Rubik's Cube Human Rights](https://humanrights.bio.link/)
+
+<details>
+<summary>Imininingwane: kusebenza kanjani, umdlalo wangemuva, i-roadmap nokubonga</summary>
+
+📚 Faka izincwadi · Izinketho ezilandelayo eziqondisiwe: 🎓 Qeqesha ngalezi zincwadi · ❓ Buza ngezincwadi · 📝 Ukuhlolwa kwezincwadi (PDF · CBZ/ZIP · TXT · MD · JSON · CSV · SRT/VTT/ASS)
+
 Indawo yokudlala yama-AI ku-Izinketho eziningi: izilingo ze-pedagogy yama-Marist (ukuba khona, ukulula, umoya womndeni, uthando lomsebenzi) ne-constructivism (ukufunda ngokwenza, bikezela-chaza-hlola, iphutha liba isifundo), ngaphandle kokuxhumana nesikhungo sama-Marist.
-Isikole sama-AI: ngalinye ekamelweni lalo, uthumela umsebenzi bese elishibhe kakhulu elikwazi ukuwenza liyawuthatha.
 
 ## Kusebenza kanjani
 
-1. Ubhala umsebenzi. 2. Isikole silinganisa ubunzima kudivayisi yakho, ngaphandle kokusebenzisa i-AI. 3. Umsebenzi olula uya ku-AI eshibhile; onzima uya kwenamandla. 4. Uma eshibhile yehluleka noma iphendula kafushane kakhulu, elandelayo iyathatha — ukhokhela kuphela okudingekile.
+Namathisela ukhiye owodwa noma ngaphezulu we-AI, wezinkampani ezahlukene uma uthanda. Igumbi libona inkampani ngohlobo lokhiye, futhi ukhiye uhlala kuleli thebhu kuphela — ulivale, unyamalale. Ngaphandle kokhiye kuyasebenza futhi: uthola i-prompt esilungile ongayikopisha uyinamathisele kunoma iyiphi i-AI oyifunayo.
+
+Bhala umsebenzi, noma layisha izincwadi zakho ubuze ngazo. Igumbi likala ubunzima lapha kudivayisi yakho, ngaphandle kokusebenzisa i-AI: okulula kuya kwesishibhile, okunzima kwesiqinile. Uma eyodwa yehluleka noma iphendula kafushane kakhulu, elandelayo iyazithathela — ukhokhela kuphela okwakudingeka.
+
+Esikoleni, i-AI eyodwa iqeqesha enye ngokuqukethwe kwakho: esiqinile silungisa esibuthakathaka, sisho ngqo ukuthi yini esiyenze kahle (ukuqiniswa okuhle okuqondile, hhayi ukuncoma okungenalutho) nokuthi sikhubeke kuphi. Esibuthakathaka sifunda isihloko sakho siqale ukuxazulula sodwa. Irekhodi libonisa ukuthi ubani olungile kakhulu, ukuhlolwa kuyahlola, incwadi igcina okufundiwe, futhi amamaki amahle aba ukuthweswa iziqu.
 
 ## Okhiye bakho be-API
 
-Bahlala kuleli thebhu kuphela, abagcinwa noma bathunyelwe kithi. Ngaphandle kokhiye, igumbi lakha i-prompt ozoyinamathisela ku-AI.
-
-Ubumfihlo: okhiye basethebhu kuphela; umsebenzi uya ngqo kusiphequluli sakho uye ku-AI oyikhethile; izibalo zihlala kudivayisi.
+Inkambu eyodwa kuphela, ukhiye owodwa ngesikhathi: inkampani ibonwa ngohlobo lokhiye. Ukunamathisela omunye ukhiye kwengeza enye inkampani. I-Watson ivula inkambu ye-Project ID; i-Cloudflare ivula i-Account ID. Ukhiye uhlala kuleli thebhu kuphela, awulondolozwa futhi awuthunyelwa kithi; umsebenzi uya ngqo esipheqululini sakho uye ku-AI ekhethiwe kanti izibalo zihlala kudivayisi.
 
 - Umculo: Rubik's Cube Human Rights
 - Patreon: https://www.patreon.com/c/rubikscubehumanrights
@@ -32,21 +54,25 @@ Iphrojekthi ye-Rubik's Cube Human Rights. Ikhodi evulekile.
 
 ## Umdlalo wangemuva, uchaziwe
 
-- **Ozenzakalelayo, ngaphandle kwenkinobho eyengeziwe:** uma ufaka incwadi (noma uvula futhi unencwadi egcinwe kudivayisi), umdlalo uyazivula wodwa ngemuva kwesixhumi; inqubekelaphambili yangempela yomsebenzi iphakamisa isakhiwo, ungqimba ngongqimba.
-- **Incwadi iyadingeka:** ngaphandle kwencwadi, umdlalo awuqali. Ungqimba ngalunye lwakhiwa ngomunye wama-ejenti ayi-11 esikole futhi lucaphuna isiqephu sencwadi, ukuze obukele abone ukuthi baqonde ini kuyo.
+- **I-IA Labs iqala i-OFF:** ekulivuleni ngakunye okokuhlola kucishiwe, ngisho unamathisela i-API. Uvula i-ON/OFF, umdlalo ugijima ngemuva kwesixhumi futhi inqubekela yomsebenzi iphakamisa umsebenzi ungqimba ngongqimba.
+- **Incwadi emdlalweni:** ngencwadi engeziwe (noma egcinwe kudivayisi), ungqimba ngalunye lucaphuna isiqephu sayo, ukuze ababukeli babone ukuthi ama-ejenti aqonde ini. Ngaphandle kwencwadi, umhlaba uvuleka ngokukhululeka nangokucotha.
 - **Bayakha futhi bayaxoxa:** isakhiwo, umhlaba noma isikhumbuzo sikhuphuka ngokuqiniswa okuhle kungqimba ngalunye; phakathi kwezingxenye baxoxa ngamahlaya alula. Kuyisiteji sasendaweni: akukho kholi eyengeziwe ye-AI futhi akukho ukusetshenziswa kokhiye wakho. I-AI ngayinye isho ikhodi yayo eyingqayizivele yeseshini njalo uma ikhuluma.
 - **Ikhamera nempendulo:** izithombe zesinema, ukuzungeza, i-crane, ukusondela, ukubuka kusuka phezulu, ukubuka okuphelele kwe-isometric nempukane; obukele unikeza 💚/👎 futhi isithombe esiqinisiwe sivela kakhulu ekuphindweni okulandelayo, kule divayisi kuphela.
 - **Ukuphindwa okugcinwe:** izikhathi ezedlule ezifika ku-20 zihlala kudivayisi, ngaphandle kokuphindaphinda, ukuze ulande i-JSON futhi; ukusula idatha yesayithi kusula ukuphindwa.
 - **MP4 ne-YouTube:** ekupheleni, izilanda yona isikhathi ku-JSON ne-timelapse ku-MP4 (uma isiphequluli sazi i-WebM kuphela, igama lefayela lithi WebM), nesihloko, incazelo namathegi sekulungile; ukulayisha ku-YouTube kuse-akhawuntini yakho kuphela, ukhiye awulokothi ungene efayeleni, futhi hlola iziqephu zencwadi esikhathini ngaphambi kokwabelana.
 
+## Imikhawulo eqotho nendlela yokuhlola
+
+Isayithi ?v=labs37, izilimi ezingu-37. Isoftware isilungile ukuthi umphakathi uyihlole: ukufaka amaphakheji emshinini wangempela nokuhlola ngokhiye wangempela ku-Android kuseyisivivinyo somphakathi — kuphuke, vula ithikithi nedivayisi + isinyathelo lapho ime khona. Amaphakheji axegayo, ayikho indawo yokugcina ye-APT/OBS futhi asikho isiginesha ye-Windows/Apple. Android/iOS: esipheqululini, ngaphandle kokufaka. I-TempleOS yahlala ngaphandle: ayinayo inethiwekhi.
+
 ## Roadmap
 
-- [x] Fase 1/4 ✓ KISS · PDF/mangá/legenda · glossário
-- [x] Fase 2/4 ✓ diagramação/impressão · bulk · biblioteca
-- [x] Fase 3/4 ✓ escola de agentes · Aprender · SRD
-- [x] Fase 4/4 ✓ IA Labs voxel/Golly/Minetester · 37 línguas
-- [x] Fase 5 ✓ guerrilha: rodízio · patch · higiene · calibração
-- [x] Fase 6 ✓ offline · tabelas · miolo · capa · revisor · cognatos
+- [x] Isigaba 1/4 ✓ KISS · PDF/manga/imibhalo engezansi · uhlu lwamagama
+- [x] Isigaba 2/4 ✓ ukuhlela/ukuphrinta · bulk · umtapo
+- [x] Isigaba 3/4 ✓ isikole sama-ejenti · Funda · SRD
+- [x] Isigaba 4/4 ✓ IA Labs voxel/Golly/Minetester · izilimi ezingu-37
+- [x] Isigaba 5 ✓ i-guerrilla: ukushintshana · patch · inhlanzeko · ukulinganisa
+- [x] Isigaba 6 ✓ ungaxhunyiwe · amathebula · ingqikithi · ikhava · umbuyekezi · amagama ahlobene
 
 - [x] EleutherAI Minetester (RL · Minetest): https://blog.eleuther.ai/minetester-intro/ — reward relay · lockstep · headless replay (IA Labs, OFF)
 
@@ -55,17 +81,19 @@ Iphrojekthi ye-Rubik's Cube Human Rights. Ikhodi evulekile.
 - [x] I-AI eyodwa iqeqesha enye ngokuqukethwe komuntu: umbiko, ukuhlolwa, incwadi yokusebenza, ukuthweswa iziqu, ukuqinisa okuhle
 - [x] I-Playground enezindlela zokufundisa zama-Marist + i-constructivism, izifanekiso zezifundo, imithombo ecashunwe (kufaka phakathi izindatshana zaseKorea)
 - [x] Izincwadi eziqondisiwe: engeza, qeqesha, buza, ukuhlolwa; umtapo wolwazi nezibalo kudivayisi kuphela
-- [x] Umdlalo wangemuva ozenzakalelayo nencwadi ephoqelekile, ikhodi eyingqayizivele nge-AI ngayinye eseshini, ukuphindwa kanye ne-MP4
+- [x] **I-IA Labs iqala i-OFF:** ekulivuleni ngakunye okokuhlola kucishiwe, ngisho unamathisela i-API. Uvula i-ON/OFF, umdlalo ugijima ngemuva kwesixhumi futhi inqubekela yomsebenzi iphakamisa umsebenzi ungqimba ngongqimba. · MP4
 - [x] Minecraft/Minetest: amagumbi, ikhamera, umsebenzi ohlangene wencwadi, ukudlala kabusha ngemenyu ye-Twitch nengxoxo
 - [x] Izilimi ezingu-37, isiGuarani sesibili; umculo weqembu; i-PWA engaxhunyiwe ku-inthanethi
-- [x] I-voxel elula efana ne-Forma ON/OFF: ukunamathisela i-API kuqala umdlalo, i-API ngayinye ingumdlali enekhodi-yomsebenzisi nobuntu obuhlukile, iphaneli eseceleni iyaphupha ngencwadi
+- [x] I-voxel elula yesitayela se-Forma ON/OFF: I-IA Labs i-OFF ekulivuleni ngakunye; ivuliwe, i-API ngayinye ingumdlali enekhodi yomsebenzisi nobuntu obuhlukile, iphaneli eseceleni iyaphupha isuka encwadini
 - [x] Izinsuku zomdlalo: isikhathi esidlaliwe nge-API nobuntu bayo, kuhlanganiswa ngosuku futhi kugcinwa kudivayisi kuphela
 - [x] Ibhamuza elintantayo 💬 elisakaza ama-AI e-subjectivating; izinkomba zesayensi ne-FOSS kuchazwe ku-roadmap
 - [x] Ama-API njengabasakazi be-Minecraft, inkinobho yokucima ukusakaza, isibonelo sika-Adamastor (Camões, isizinda somphakathi)
 - [x] I-hash ye-API idala umhlaba (umhlinzeki+ikhodi, akukaze kube ukhiye) · ukulayisha amapharamitha kathisha (JSON/ukhiye=inani)
-- [x] 🧪 IA Labs — donate for more · Fase Hospital de Saúde Mental das APIs / API Mental Health Hospital phase (top right) with experimental ON/OFF for the light Golly, on by default; Learn more in the bubble with free API examples (Gemini, Groq, OpenRouter, NVIDIA, Mistral — check limits, key only in this tab)
+- [x] 🧪 IA Labs — donate for more · Isigaba Sesibhedlela Sezempilo Yengqondo sama-API (ekhoneni eliphezulu kwesokudla), okokuhlola i-OFF ekulivuleni ngakunye; Funda kabanzi ebhamuzeni ngezibonelo zama-API amahhala (Gemini, Groq, OpenRouter, NVIDIA, Mistral — hlola umkhawulo, ukhiye usethebhwini kuphela)
 - [ ] Hlola ngokhiye wangempela ku-Android yomphakathi futhi ulungise amathikithi
 - [ ] Isici esisha kuphela uma umphakathi usicela ekuhlolweni
+
+</details>
 
 ## 🙏 Ukubonga kuma-AI okuxoxiwe nawo
 

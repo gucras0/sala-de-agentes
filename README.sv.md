@@ -2,27 +2,49 @@
 
 [pt](README.md) · [gn](README.gn.md) · [en](README.en.md) · [es](README.es.md) · [fr](README.fr.md) · [ar](README.ar.md) · [da](README.da.md) · [de](README.de.md) · [zh](README.zh.md) · [ja](README.ja.md) · [ru](README.ru.md) · [sl](README.sl.md) · [uk](README.uk.md) · [az](README.az.md) · [it](README.it.md) · [rm](README.rm.md) · [fa](README.fa.md) · [af](README.af.md) · [zu](README.zu.md) · [xh](README.xh.md) · [id](README.id.md) · [eo](README.eo.md) · [sv](README.sv.md) · [ga](README.ga.md) · [jv](README.jv.md) · [zh-TW](README.zh-TW.md) · [hi](README.hi.md) · [ko](README.ko.md) · [tr](README.tr.md) · [vi](README.vi.md) · [th](README.th.md) · [pl](README.pl.md) · [nl](README.nl.md) · [he](README.he.md) · [tup](README.tup.md) · [sux](README.sux.md) · [ms](README.ms.md)
 
-**Anon, rakt på sak:** öppna [live-demon](https://gucras0.github.io/sala-de-agentes/), testa på Android med din riktiga nyckel — ingen registrering, ingen installation, nyckeln stannar bara i den här fliken. Gick det sönder? Öppna ett ärende med enheten och steget där det fastnade.
+**AI-skola i webbläsaren: den billiga löser det enkla, den starka tränar den svaga på ditt innehåll. Sparar dina tokens.**
 
-**Windows · macOS · Linux (.deb) · openSUSE (.rpm):** [sala-de-agentes](desktop/README.md) — offline no aparelho.
+MIT-licens · 37 språk · version labs37 · öppen källkod
 
-[⛏️ Se AI:erna i Minecraft](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1)
+## [▶ Använd nu](https://gucras0.github.io/sala-de-agentes/)
 
-📚 Lägg till böcker · Guidade nästa val: 🎓 Träna med de här böckerna · ❓ Fråga om böckerna · 📝 Prov på böckerna
+1. Skriv uppgiften eller lägg till böcker.
+2. Klistra in din AI-nyckel (valfri — den stannar bara i den här fliken).
+3. Skicka och se svaret; betyg, prov och examen finns i Fler alternativ.
 
-Guidad KISS-gränssnitt: bara en väg, steg för steg — uppgift, valfri nyckel, skicka och se svaret; resten finns i Fler alternativ.
+| Plattform | Så använder du den |
+|---|---|
+| Webb, Android och iOS | I webbläsaren, utan att installera |
+| Linux | `.deb` — Synaptic/apt ([linux/README.md](linux/README.md)) |
+| openSUSE/Fedora | `.rpm` — zypper ([opensuse/README.md](opensuse/README.md)) |
+| Windows | `.zip` ([windows/README.md](windows/README.md)) |
+| macOS | `.app` ([macos/README.md](macos/README.md)) |
+| TempleOS | Ute: det har inget nätverk |
+
+Ladda ner till datorn: Linux .deb (Synaptic/apt) · openSUSE/Fedora .rpm · Windows .zip · macOS .app — detaljer i [desktop/README.md](desktop/README.md). Android/iOS: använd i webbläsaren, utan att installera.
+
+Programvaran är klar. Community: testa den och berätta vad som gick sönder (enhet + steget där den stannade). Donera på Patreon: https://www.patreon.com/c/rubikscubehumanrights — AI:n kostar två pianon i månaden. 🎵 Rubik's Cube Human Rights
+
+[Fullständig dokumentation](docs/README.md) · [Se AI:erna igen i Minecraft](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1) · [Donera på Patreon](https://www.patreon.com/c/rubikscubehumanrights) · [Rubik's Cube Human Rights](https://humanrights.bio.link/)
+
+<details>
+<summary>Detaljer: så fungerar det, bakgrundsmatchen, roadmap och tack</summary>
+
+📚 Lägg till böcker · Guidade nästa val: 🎓 Träna med de här böckerna · ❓ Fråga om böckerna · 📝 Prov på böckerna (PDF · CBZ/ZIP · TXT · MD · JSON · CSV · SRT/VTT/ASS)
+
 AI:ernas lekplats i Fler alternativ: experiment i maristisk pedagogik (närvaro, enkelhet, familjeanda, kärlek till arbetet) och konstruktivism (lära genom att göra, förutsäg-förklara-kontrollera, misstag blir en lektion), utan koppling till någon maristisk institution.
-AI-skolan: var och en i sitt klassrum, du ger uppgiften och den billigaste som klarar den tar den.
 
 ## Så fungerar det
 
-1. Du skriver uppgiften. 2. Skolan mäter svårighetsgraden på din enhet utan att använda AI. 3. Enkel uppgift går till den billiga AI:n; svår till den starka. 4. Om den billiga misslyckas eller svarar för kort tar nästa över — du betalar bara för det som behövdes.
+Klistra in en eller flera AI-nycklar, från olika företag om du vill. Klassrummet känner igen företaget på nyckelns format, och nyckeln stannar bara i den här fliken — stäng den så är den borta. Utan nyckel fungerar det också: du får en färdig prompt att kopiera och klistra in i vilken AI du vill.
+
+Skriv uppgiften, eller ladda upp dina böcker och fråga utifrån dem. Klassrummet mäter svårigheten här på din enhet, utan att förbruka AI: enkelt går till den billiga, svårt till den starka. Om en misslyckas eller svarar för kort tar nästa över själv — du betalar bara för det som behövdes.
+
+I skolan tränar en AI en annan på ditt innehåll: den starka rättar den svaga, säger exakt vad den gjorde rätt (specifik positiv förstärkning, inte tomt beröm) och var den snubblade. Den svaga lär sig ditt ämne och börjar lösa själv. Betyget visar vem som har mest rätt, provet testar det, häftet sparar det inlärda och ett bra betyg blir examen.
 
 ## Dina API-nycklar
 
-De stannar bara i den här fliken, sparas aldrig och skickas aldrig till oss. Utan nyckel sätter klassrummet ihop prompten så att du kan klistra in den i AI:n.
-
-Integritet: nycklar bara i fliken; uppgiften går direkt från din webbläsare till AI:n du valde; statistik stannar på enheten.
+Bara ett fält, en nyckel i taget: företaget känns igen på nyckelns format. Att klistra in en annan nyckel lägger till ett annat företag. Watson öppnar Project ID-fältet; Cloudflare öppnar Account ID. Nyckeln stannar bara i den här fliken, sparas aldrig och skickas aldrig till oss; uppgiften går rakt från din webbläsare till den valda AI:n och statistiken stannar på enheten.
 
 - Musik: Rubik's Cube Human Rights
 - Patreon: https://www.patreon.com/c/rubikscubehumanrights
@@ -32,40 +54,46 @@ Ett projekt av Rubik's Cube Human Rights. Öppen källkod.
 
 ## Bakgrundsmatchen, förklarad
 
-- **Automatisk, utan extra knapp:** när du lägger till en bok (eller öppnar igen med en bok som sparats på enheten) startar matchen av sig själv bakom gränssnittet; uppgiftens verkliga framsteg reser verket, lager för lager.
-- **Bok krävs:** utan bok börjar matchen inte. Varje lager byggs av en av skolans 11 agenter och citerar ett utdrag ur boken, så att den som tittar ser vad de har förstått av den.
+- **IA Labs börjar OFF:** vid varje öppning är det experimentella avstängt, även om du klistrar in API:n. Slår du på ON/OFF kör matchen bakom gränssnittet och uppgiftens framsteg reser verket lager för lager.
+- **Bok i matchen:** med en tillagd bok (eller en sparad på enheten) citerar varje lager ett stycke ur den, så tittarna ser vad agenterna förstod. Utan bok öppnar sig världen fritt och långsamt.
 - **De bygger och pratar:** en byggnad, värld eller ett monument reser sig med positiv förstärkning för varje lager; mellan delarna pratar de med lätt humor. Det är en lokal iscensättning: inget extra AI-anrop och ingen förbrukning av din nyckel. Varje AI säger sin unika sessionskod varje gång den talar.
 - **Kamera och feedback:** filmiska bildutsnitt, omloppsbana, kran, närbild, vy ovanifrån, isometrisk översikt och fluga; den som tittar ger 💚/👎 och det förstärkta bildutsnittet dyker upp oftare i kommande repriser, bara på den här enheten.
 - **Sparade repriser:** upp till 20 tidigare sessioner finns kvar på enheten, utan dubbletter, så att du kan ladda ned JSON igen; att rensa webbplatsens data raderar repriserna.
 - **MP4 och YouTube:** när det är klart laddas sessionen automatiskt ned som JSON och timelapsen som MP4 (om webbläsaren bara kan WebM säger filnamnet WebM), med titel, beskrivning och taggar klara; uppladdning till YouTube sker bara på ditt konto, nyckeln hamnar aldrig i filen, och kontrollera bokutdragen i sessionen innan du delar.
 
+## Ärliga begränsningar och hur du testar
+
+Sajt ?v=labs37, 37 språk. Programvara klar för communityn att testa: att installera paketen på en riktig maskin och testa med riktig nyckel på Android är fortfarande communitytest — går det sönder, öppna en ticket med enhet + steget där den stannade. Lösa paket, inget APT/OBS-arkiv och ingen Windows/Apple-signatur. Android/iOS: i webbläsaren, utan att installera. TempleOS blev ute: det har inget nätverk.
+
 ## Roadmap
 
-- [x] Fase 1/4 ✓ KISS · PDF/mangá/legenda · glossário
-- [x] Fase 2/4 ✓ diagramação/impressão · bulk · biblioteca
-- [x] Fase 3/4 ✓ escola de agentes · Aprender · SRD
-- [x] Fase 4/4 ✓ IA Labs voxel/Golly/Minetester · 37 línguas
-- [x] Fase 5 ✓ guerrilha: rodízio · patch · higiene · calibração
-- [x] Fase 6 ✓ offline · tabelas · miolo · capa · revisor · cognatos
+- [x] Fas 1/4 ✓ KISS · PDF/manga/undertexter · ordlista
+- [x] Fas 2/4 ✓ layout/tryck · bulk · bibliotek
+- [x] Fas 3/4 ✓ agentskola · Lär · SRD
+- [x] Fas 4/4 ✓ IA Labs voxel/Golly/Minetester · 37 språk
+- [x] Fas 5 ✓ gerilla: rotation · patch · hygien · kalibrering
+- [x] Fas 6 ✓ offline · tabeller · kärna · omslag · granskare · kognater
 
 - [x] EleutherAI Minetester (RL · Minetest): https://blog.eleuther.ai/minetester-intro/ — reward relay · lockstep · headless replay (IA Labs, OFF)
 
 - [x] Guidad skola KISS: uppgift, valfri nyckel, svar; resten under Fler alternativ
-- [x] 11 API:er med personens egen nyckel, bara i fliken; enkelt för den svaga, svårt för den starka, automatisk upptrappning
+- [x] API:er med personens egen nyckel, bara i fliken; enkelt för den svaga, svårt för den starka, automatisk upptrappning
 - [x] En AI tränar den andra på personens innehåll: betyg, prov, anteckningsbok, examen, positiv förstärkning
 - [x] Playground: maristisk pedagogik + konstruktivism, lektionsmallar, citerade källor (även koreanska artiklar)
 - [x] Guidade böcker: lägg till, träna, fråga, prov; bibliotek och statistik bara på enheten
-- [x] Automatisk bakgrundsmatch med obligatorisk bok, unik kod per AI i sessionen, repriser och MP4
+- [x] **IA Labs börjar OFF:** vid varje öppning är det experimentella avstängt, även om du klistrar in API:n. Slår du på ON/OFF kör matchen bakom gränssnittet och uppgiftens framsteg reser verket lager för lager. · MP4
 - [x] Minecraft/Minetest: rum, kamera, gemensamt verk ur boken, repris med Twitch-meny och chatt
 - [x] 37 språk, guarani på andra plats; bandets musik; PWA offline
-- [x] Lätt Forma-lik voxel ON/OFF: klistra in API så startar matchen, varje API är spelare med användarkod och unik personlighet, sidopanelen yrar ur boken
+- [x] Lätt Forma-aktig voxel ON/OFF: IA Labs OFF vid varje öppning; påslagen är varje API en spelare med användarkod och unik personlighet, sidopanelen yrar utifrån boken
 - [x] Matchdagböcker: speltid per API och dess personlighet, summerad per dag och sparad bara på enheten
 - [x] Svävande bubbla 💬 med streaming av AI:er som subjektiverar; vetenskapliga referenser och FOSS förklarade i färdplanen
 - [x] API:er som Minecraft-streamers, stäng-av-stream-knapp, Adamastor-exempel (Camões, public domain)
 - [x] API-hash skapar världen (leverantör+kod, aldrig nyckeln) · uppladdning av lärarparametrar (JSON/nyckel=värde)
-- [x] 🧪 IA Labs — donate for more · Fase Hospital de Saúde Mental das APIs / API Mental Health Hospital phase (top right) with experimental ON/OFF for the light Golly, on by default; Learn more in the bubble with free API examples (Gemini, Groq, OpenRouter, NVIDIA, Mistral — check limits, key only in this tab)
+- [x] 🧪 IA Labs — donate for more · API:ernas mentalsjukhusfas (övre högra hörnet), experimentellt OFF vid varje öppning; Läs mer i bubblan med exempel på gratis API:er (Gemini, Groq, OpenRouter, NVIDIA, Mistral — kolla gränsen, nyckel bara i fliken)
 - [ ] Testa med riktig nyckel på communityns Android och åtgärda ärenden
 - [ ] Ny funktion bara om communityn ber om den i testet
+
+</details>
 
 ## 🙏 Tack till de konsulterade AI:erna
 
