@@ -109,3 +109,15 @@ console.log('lateral-servidor-bots-golly.test OK');
 // experimental começa off
 assert.ok(app.includes("localStorage.getItem('sala-voxel-on')==='1'"),'experimental começa off');
 assert.ok(!html.includes('id="iaLabsOn" checked')&&!html.includes('id="voxelOn" checked'),'checkboxes experimental desmarcados');
+
+// um campo só: empresa detectada pelo formato da chave
+import {detectProvider} from '../assets/escola.js';
+assert.equal(detectProvider('AIza'+'x'.repeat(35)),'gemini');
+assert.equal(detectProvider('sk-ant-abc12345'),'claude');
+assert.equal(detectProvider('nvapi-abc12345'),'nvidia');
+assert.equal(detectProvider('gsk_abc12345'),'groq');
+assert.equal(detectProvider('sk-or-abc12345'),'openrouter');
+assert.equal(detectProvider('sk-proj-abc123456789'),'chatgpt');
+assert.equal(detectProvider('lixo'),'null'.length?null:null);
+assert.ok(app.includes('detectProvider')&&!app.includes("k.placeholder=t('keys')+' — '"),'um campo só, sem campo por empresa');
+console.log('detecta-empresa.test OK');

@@ -14,6 +14,25 @@ export const PROVIDERS = {
   watson:{name:'IBM Watson (watsonx.ai)',api:'watsonx',endpoint:'https://us-south.ml.cloud.ibm.com',chatUrl:'https://dataplatform.cloud.ibm.com/',tiers:{cheap:'ibm/granite-3-3-8b-instruct',mid:'ibm/granite-3-3-8b-instruct',strong:'ibm/granite-3-3-8b-instruct'},cost:{cheap:1,mid:1,strong:1},needsProjectId:true},
   custom:{name:'API compatível com OpenAI',api:'openai-compatible',endpoint:'',chatUrl:'',tiers:{cheap:'',mid:'',strong:''},cost:{cheap:2,mid:2,strong:2}},
 };
+// Um campo só: a empresa é detectada pelo formato/prefixo da chave.
+// Sem seletor. Chave nunca sai da aba; detecção é local, sem sondar
+// empresa nenhuma com a chave da pessoa. Desconhecida = null (dito
+// na tela), nunca chutada pra outra empresa.
+export function detectProvider(raw=''){
+  const k=String(raw||'').trim().replace(/^Bearer\s+/i,'');
+  if(k.length<8)return null;
+  if(/^AIza[\w-]{20,}$/.test(k))return 'gemini';
+  if(/^sk-ant-/.test(k))return 'claude';
+  if(/^sk-or-/.test(k))return 'openrouter';
+  if(/^nvapi-/.test(k))return 'nvidia';
+  if(/^gsk_/.test(k))return 'groq';
+  if(/^xai-/.test(k))return 'xai';
+  if(/^sk-[0-9a-f]{32}$/i.test(k))return 'deepseek';
+  if(/^sk-(proj|svcacct)-/.test(k)||/^sk-[\w-]{40,}$/.test(k))return 'chatgpt';
+  if(/^[A-Za-z0-9]{32}$/.test(k))return 'mistral';
+  if(/^[\w-]{44}$/.test(k)&&/[_-]/.test(k))return 'watson';
+  return null;
+}
 const HARD=/arquitet|refator|seguran|concorr|race condition|deadlock|otimiz|performance|escalab|migra|debug|vulnerab|criptograf|distribu|consenso|algoritmo|complex|architecture|refactor|security|optimi[sz]|scalab|migrat/i;
 const SIMPLE=/explique|resuma|traduza|o que (é|faz)|liste|nomeie|explain|summari[sz]e|translate|what (is|does)|list\b/i;
 export function classify(task='',code=''){
