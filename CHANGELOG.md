@@ -1,3 +1,8 @@
+## ?v=labs26 — Avaliação da tradução corrigida (08/12/2026)
+
+- **`assets/avaliacao.js`** (idêntico nos dois repos, ao lado do `qualidade.js`): conjunto fixo de casos revisados por falante, chrF + exato + glossário + Unicode, relatório por língua e comparação com linha de base. Caso sem `revisadoPor` é rascunho e fica fora da nota; `from`/`to` vazios caem no padrão gn→pt.
+- **Testes:** `tests/avaliacao.test.mjs` (8 testes) entra na suíte e no `ci-local.mjs`.
+
 ## ?v=labs25 — Soberania no ponto único + CI (08/12/2026)
 
 - `callProvider`/`runSchool`/`trainSchool`/`examSchool` respeitam restrito/só local pelo endereço real (`assertEgressUrl`): sem candidato no aparelho, para antes da fila e não devolve prompt pra colar. LAN sai do aparelho e é barrada igual à internet.

@@ -1,4 +1,4 @@
-// Adaptador de API no navegador + CSP (labs25): paridade com o Tradutor.
+// Adaptador de API no navegador + CSP (labs26): paridade com o Tradutor.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { callProvider, textFromContent } from '../assets/escola.js';
