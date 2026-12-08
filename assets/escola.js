@@ -1,5 +1,5 @@
 // Escola das IAs — roteamento que economiza fichinha.
-import {assertEgressUrl,egressAllowed,egressDestination} from './qualidade.js?v=labs29';
+import {assertEgressUrl,egressAllowed,egressDestination} from './qualidade.js?v=labs30';
 // Tarefa simples vai pra IA barata; difícil, pra forte. Se a barata
 // falhar ou responder curto demais, a próxima sala assume.
 export const PROVIDERS = {
@@ -71,15 +71,20 @@ export function detectProvider(raw=''){
   if(/^[\w-]{44}$/.test(k)&&/[_-]/.test(k))return 'watson';
   return null;
 }
-const HARD=/arquitet|refator|seguran|concorr|race condition|deadlock|otimiz|performance|escalab|migra|debug|vulnerab|criptograf|distribu|consenso|algoritmo|complex|architecture|refactor|security|optimi[sz]|scalab|migrat/i;
+// Fronteira à esquerda: "imigração" não é "migração", "debug" não
+// casa dentro de outra palavra. Radical continua valendo (arquitet-).
+const HARD=/(?<![\p{L}])(?:arquitet|refator|seguran|concorr|race condition|deadlock|otimiz|performance|escalab|migra|debug|vulnerab|criptograf|distribu|consenso|algoritmo|complex|architecture|refactor|security|optimi[sz]|scalab|migrat)/iu;
 const SIMPLE=/explique|resuma|traduza|o que (é|faz)|liste|nomeie|explain|summari[sz]e|translate|what (is|does)|list\b/i;
 export function classify(task='',code=''){
   const text=task+'\n'+code, lines=code?code.split('\n').length:0;
   let score=0;
   if(text.length>4000)score+=3; else if(text.length>1500)score+=2; else if(text.length>600)score+=1;
   if(lines>120)score+=2; else if(lines>40)score+=1;
-  if(HARD.test(text))score+=2;
-  if(SIMPLE.test(task)&&text.length<800)score-=2;
+  const hard=HARD.test(text);
+  if(hard)score+=2;
+  // Pedido simples não desconta tema difícil: "Explique a arquitetura
+  // distribuída" continua difícil mesmo curto.
+  if(!hard&&SIMPLE.test(task)&&text.length<800)score-=2;
   return score<=0?'simple':score<=2?'medium':'hard';
 }
 export const TIER_FOR={simple:'cheap',medium:'mid',hard:'strong'};
@@ -90,7 +95,7 @@ export function route({difficulty='simple',keys={},models={},endpoints={}}={}){
   for(let t=start;t<ORDER.length;t++){
     const tier=ORDER[t];
     const cands=Object.entries(PROVIDERS)
-      .filter(([id,p])=>(keys[id]||(p.noKey&&id in keys))&&(models[id]||p.tiers[tier])&&(id!=='custom'||endpoints[id]))
+      .filter(([id,p])=>(keys[id]||(p.noKey&&(id in keys||endpoints[id])))&&(models[id]||p.tiers[tier])&&(id!=='custom'||endpoints[id]))
       .map(([id,p])=>({provider:id,name:p.name,tier,model:models[id]||p.tiers[tier],cost:p.cost[tier]}))
       .sort((a,b)=>a.cost-b.cost);
     // uma candidata por provedor na primeira sala; nas seguintes, só quem ainda não tentou no mesmo modelo
@@ -133,7 +138,7 @@ export function classifyWithReason(task='',code=''){
   if(text.length>4000)factors.push('texto longo');else if(text.length>1500)factors.push('texto médio');else if(text.length>600)factors.push('texto curto-médio');
   if(lines>120)factors.push('muito código');else if(lines>40)factors.push('código considerável');
   if(HARD.test(text))factors.push('tema difícil');
-  if(SIMPLE.test(task)&&text.length<800)factors.push('pedido simples e curto');
+  else if(SIMPLE.test(task)&&text.length<800)factors.push('pedido simples e curto');
   return{difficulty:classify(task,code),factors};
 }
 // Decisão de roteamento registrada. override da pessoa
@@ -147,20 +152,27 @@ export function routeDecision({difficulty='simple',keys={},models={},endpoints={
     const idx=candidates.findIndex(c=>(!override.provider||c.provider===override.provider)
       &&(!override.tier||c.tier===override.tier)&&(!override.model||c.model===override.model));
     if(idx>0){const[chosen]=candidates.splice(idx,1);candidates.unshift(chosen);}
+    else if(idx<0&&override.model&&override.provider){
+      // Modelo digitado pela pessoa que não está na tabela: aplica no
+      // candidato daquela empresa em vez de ignorar em silêncio.
+      const j=candidates.findIndex(c=>c.provider===override.provider);
+      if(j>=0){const[base]=candidates.splice(j,1);
+        candidates.unshift({...base,model:override.model,tier:override.tier||base.tier});}
+    }
     record={at:new Date().toISOString(),by:'pessoa',
       reason:override.reason||'sobrescrita manual da pessoa',
       from:auto?{provider:auto.provider,tier:auto.tier,model:auto.model}:null,
       to:candidates[0]?{provider:candidates[0].provider,tier:candidates[0].tier,model:candidates[0].model}:null,
-      applied:idx>=0};
+      applied:idx>=0||(!!override.model&&!!override.provider&&candidates[0]?.provider===override.provider&&candidates[0]?.model===override.model)};
   }
   return{candidates,difficulty,tier:TIER_FOR[difficulty]||'cheap',
     reason:`dificuldade ${difficulty} começa na sala ${TIER_FOR[difficulty]||'cheap'}; falha ou resposta curta sobe de sala`,
     override:record};
 }
 let watsonToken={key:'',token:'',exp:0};
-async function watsonIam(apiKey,fetchImpl){
+async function watsonIam(apiKey,fetchImpl=fetch){
   if(watsonToken.key===apiKey&&watsonToken.token&&Date.now()<watsonToken.exp-300000)return watsonToken.token;
-  const r=await F('https://iam.cloud.ibm.com/identity/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded',Accept:'application/json'},body:new URLSearchParams({grant_type:'urn:ibm:params:oauth:grant-type:apikey',apikey:apiKey}).toString()});
+  const r=await fetchImpl('https://iam.cloud.ibm.com/identity/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded',Accept:'application/json'},body:new URLSearchParams({grant_type:'urn:ibm:params:oauth:grant-type:apikey',apikey:apiKey}).toString()});
   const d=await r.json().catch(()=>({}));
   if(!r.ok||!d.access_token)throw new Error(d.errorMessage||`IBM Watson recusou a chave (${r.status}).`);
   watsonToken={key:apiKey,token:d.access_token,exp:d.expiration?d.expiration*1000:Date.now()+(d.expires_in||3600)*1000};
@@ -229,7 +241,8 @@ export async function callProvider({provider,apiKey,model,endpoint,projectId,pro
   assertEgressUrl(egress,url);
   if(!/^https:\/\//i.test(url)&&!/^http:\/\/(localhost|127\.0\.0\.1|192\.168\.|10\.|172\.(1[6-9]|2\d|3[01])\.)/i.test(url))throw new Error('O endereço da API precisa ser https, pra chave não viajar aberta.');
   const reasoning=/^(o\d|gpt-5)/i.test(model||'');
-  r=await browserCall(p.name,F,url,{method:'POST',headers:{'Content-Type':'application/json',...(apiKey?{Authorization:`Bearer ${apiKey}`}:{})},body:JSON.stringify({model,messages:[{role:'user',content:prompt}],...(reasoning?{}:{temperature:effTemp}),...(effMax?{[reasoning?'max_completion_tokens':'max_tokens']:effMax}:{})})});
+  const noTemp=reasoning||/reasoner/i.test(model||'');
+  r=await browserCall(p.name,F,url,{method:'POST',headers:{'Content-Type':'application/json',...(apiKey?{Authorization:`Bearer ${apiKey}`}:{})},body:JSON.stringify({model,messages:[{role:'user',content:prompt}],...(noTemp?{}:{temperature:effTemp}),...(effMax?{[reasoning?'max_completion_tokens':'max_tokens']:effMax}:{})})});
   const d=await r.json().catch(()=>({})); if(!r.ok)throw httpError(d.error?.message||d.detail||`${p.name} respondeu ${r.status}. Confira a chave e os créditos.`,r.status);
   return textFromContent(d.choices?.[0]?.message?.content);
 }
@@ -305,8 +318,12 @@ export async function runSchool({task,code='',difficulty,keys={},models={},endpo
 // Treinamento: a professora (forte) corrige a aluna (barata);
 // exemplos corrigidos e termos viram memória+glossário no aparelho,
 // injetados nas próximas tarefas pra errar menos e gastar menos.
+const escRe=s=>String(s).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 export function memoryPrompt(memory={examples:[],glossary:[]},task=''){
-  const terms=(memory.glossary||[]).filter(g=>task.toLowerCase().includes(g.term.toLowerCase())).slice(0,20);
+  // Termo curto ("ia", "api") só entra como palavra inteira, não como
+  // pedaço de outra palavra da tarefa.
+  const terms=(memory.glossary||[]).filter(g=>g?.term&&
+    new RegExp(`(?<![\\p{L}\\p{N}_])${escRe(g.term)}(?![\\p{L}\\p{N}_])`,'iu').test(task)).slice(0,20);
   const ex=(memory.examples||[]).slice(-3);
   if(!terms.length&&!ex.length)return'';
   return ['','## Memória da escola (aprendido em treinamento)',
@@ -316,8 +333,16 @@ export function memoryPrompt(memory={examples:[],glossary:[]},task=''){
 export function parseLearned(text=''){
   const glossary=[];
   for(const line of String(text).split('\n')){
-    const m=line.match(/^\s*[-*]?\s*([^=:\n]{2,60})\s*=\s*(.{2,160})$/);
-    if(m&&!/^https?:/i.test(m[1]))glossary.push({term:m[1].trim(),meaning:m[2].trim()});
+    const m=line.match(/^\s*([-**])?\s*([^=:\n]{2,60})\s*=\s*(.{2,160})$/);
+    if(!m)continue;
+    const term=m[2].trim(),meaning=m[3].trim();
+    // Linha explicativa não é glossário: "Nota final = 8/10", fórmula
+    // com dígito ou frase longa fora de lista ficam fora.
+    if(/^https?:/i.test(term))continue;
+    if(/^(nota( final)?|score|resultado( final)?|total|média|media)$/i.test(term))continue;
+    if(/\d/.test(term)||/^[\d.,/\s]+$/.test(meaning))continue;
+    if(!m[1]&&term.split(/\s+/).length>4)continue;
+    glossary.push({term,meaning});
   }
   return glossary.slice(0,30);
 }

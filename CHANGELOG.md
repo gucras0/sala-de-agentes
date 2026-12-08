@@ -1,3 +1,13 @@
+## ?v=labs30 — escola.js: Watson, Ollama, HARD e glossário (revisão externa) (08/12/2026)
+
+- **Watson:** `watsonIam` usava `F`, que não existia no escopo dela — IBM Watson no navegador quebrava com `ReferenceError`. Agora usa o `fetchImpl` recebido (o mesmo com timeout do chamador).
+- **Ollama:** endpoint local sozinho já entra na rota (`endpoints.ollama` sem `keys.ollama`); sem colar nada, continua fora.
+- **Dificuldade:** `HARD` ganhou fronteira à esquerda ("imigração" não é "migração") e pedido simples não desconta tema difícil ("Explique a arquitetura distribuída" não cai em simples).
+- **Glossário:** termo curto ("ia", "api") só entra na memória como palavra inteira; `parseLearned` não captura mais "Nota final = 8/10", fórmula com dígito nem frase longa fora de lista.
+- **Override:** modelo digitado pela pessoa que não está na tabela agora aplica no candidato da empresa, em vez de ser ignorado em silêncio.
+- **Reasoner:** `deepseek-reasoner` vai sem `temperature` (mantém `max_tokens`, que é o formato dele).
+- **Testes:** `tests/revisao-escola-watson-ollama.test.mjs` (7 testes) trava as correções.
+
 ## ?v=labs29 — Robustez do app.js (revisão externa) (08/12/2026)
 
 - **Versão e livros:** index e imports numa versão só (`labs29`); o accept de livros já cobria PDF/CBZ/ZIP/legenda desde labs28, confirmado em teste.
