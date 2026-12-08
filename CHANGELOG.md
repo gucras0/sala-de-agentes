@@ -1,3 +1,9 @@
+## ?v=labs32 — Gemini: chave AQ. e tiers novos (08/12/2026)
+
+- **Chave nova detectada:** desde 28/05/2026 o AI Studio emite chave de autorização começando com `AQ.`; o campo único agora reconhece `AQ.…` como Gemini (a antiga `AIza…` continua valendo), sem sondar empresa nenhuma. A chave já ia no cabeçalho `x-goog-api-key` — que é o jeito certo pra chave AQ., nunca Bearer nem na URL — e isso ficou travado em teste. Prefixo `gemini:` também força a empresa, igual às outras.
+- **Tiers novos:** em 01/12/2026 o Google passou a rotear `gemini-2.5-flash` pra `gemini-3.5-flash-lite` e `gemini-2.5-pro` pra `gemini-3.8-flash`, cobrando o preço do modelo novo; a escola agora pede os nomes novos direto (média `gemini-3.5-flash-lite`, forte `gemini-3.8-flash`). A sala barata segue `gemini-2.5-flash-lite`, que não foi descontinuado.
+- **Testes:** `tests/revisao-gemini-aq-modelos.test.mjs` trava detecção AQ./AIza, hint e tiers.
+
 ## ?v=labs31 — Watson endpoint, modelo e teto de tokens (08/12/2026)
 
 - **Watson:** endpoint/região da pessoa agora vence o padrão `us-south` (antes era ignorado e a chamada ia sempre pra região padrão).

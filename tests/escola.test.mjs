@@ -4,7 +4,7 @@ assert.equal(classify('Explique o que faz soma','function soma(a,b){return a+b}'
 assert.equal(classify('Refatorar arquitetura distribuída com segurança e concorrência','x\n'.repeat(200)),'hard');
 let r=route({difficulty:'simple',keys:{claude:'k',gemini:'k'}});
 assert.equal(r[0].provider,'gemini');assert.equal(r[0].tier,'cheap');
-r=route({difficulty:'hard',keys:{gemini:'k'}});assert.equal(r[0].model,'gemini-2.5-pro');
+r=route({difficulty:'hard',keys:{gemini:'k'}});assert.equal(r[0].model,'gemini-3.8-flash');
 // escala: barata falha, próxima resolve
 let calls=0;
 const fake=async(url)=>{calls++;if(calls===1)return{ok:false,status:500,json:async()=>({error:{message:'boom'}})};

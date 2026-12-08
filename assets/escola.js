@@ -1,9 +1,9 @@
 // Escola das IAs — roteamento que economiza fichinha.
-import {assertEgressUrl,egressAllowed,egressDestination} from './qualidade.js?v=labs31';
+import {assertEgressUrl,egressAllowed,egressDestination} from './qualidade.js?v=labs32';
 // Tarefa simples vai pra IA barata; difícil, pra forte. Se a barata
 // falhar ou responder curto demais, a próxima sala assume.
 export const PROVIDERS = {
-  gemini:{name:'Google Gemini',api:'gemini',chatUrl:'https://gemini.google.com/app',tiers:{cheap:'gemini-2.5-flash-lite',mid:'gemini-2.5-flash',strong:'gemini-2.5-pro'},cost:{cheap:1,mid:3,strong:12}},
+  gemini:{name:'Google Gemini',api:'gemini',chatUrl:'https://gemini.google.com/app',tiers:{cheap:'gemini-2.5-flash-lite',mid:'gemini-3.5-flash-lite',strong:'gemini-3.8-flash'},cost:{cheap:1,mid:3,strong:12}},
   claude:{name:'Claude',api:'anthropic',maxTokens:8192,chatUrl:'https://claude.ai/new',tiers:{cheap:'claude-haiku-4-5',mid:'claude-sonnet-4-5',strong:'claude-opus-4-5'},cost:{cheap:4,mid:12,strong:60}},
   chatgpt:{name:'ChatGPT / OpenAI',api:'openai-compatible',endpoint:'https://api.openai.com/v1/chat/completions',chatUrl:'https://chatgpt.com/',tiers:{cheap:'gpt-4.1-nano',mid:'gpt-4.1-mini',strong:'gpt-4.1'},cost:{cheap:1,mid:2,strong:8}},
   deepseek:{name:'DeepSeek',api:'openai-compatible',endpoint:'https://api.deepseek.com/chat/completions',chatUrl:'https://chat.deepseek.com/',tiers:{cheap:'deepseek-chat',mid:'deepseek-chat',strong:'deepseek-reasoner'},cost:{cheap:1,mid:1,strong:2}},
@@ -27,7 +27,7 @@ export const PROVIDERS = {
 // na tela), nunca chutada pra outra empresa.
 export function stripProviderHint(raw=''){
   const k=String(raw||'').trim().replace(/^Bearer\s+/i,'');
-  const m=k.match(/^(cerebras|sambanova|github|cloudflare|huggingface|mistral|watson):(.+)$/i);
+  const m=k.match(/^(gemini|cerebras|sambanova|github|cloudflare|huggingface|mistral|watson):(.+)$/i);
   return m?{provider:m[1].toLowerCase(),key:m[2].trim()}:{provider:null,key:k};
 }
 
@@ -48,7 +48,7 @@ export function detectProvider(raw=''){
   if(hint)return hint;
   if(/^ollama$/i.test(k)||localEndpoint(k))return 'ollama';
   if(k.length<8)return null;
-  if(/^AIza[\w-]{20,}$/.test(k))return 'gemini';
+  if(/^AIza[\w-]{20,}$/.test(k)||/^AQ\.[\w-]{20,}$/.test(k))return 'gemini'; // AIza = chave antiga; AQ. = chave de autorização nova do AI Studio (desde 28/05/2026), vai no x-goog-api-key
   if(/^sk-ant-/.test(k))return 'claude';
   if(/^sk-or-/.test(k))return 'openrouter';
   if(/^nvapi-/.test(k))return 'nvidia';
