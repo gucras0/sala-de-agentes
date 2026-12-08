@@ -131,5 +131,6 @@
  "freeApis": "Exemplos de APIs gratuitas para testar (confira o limite no site): Gemini — aistudio.google.com/apikey · Groq — console.groq.com/keys · OpenRouter — openrouter.ai/keys · NVIDIA — build.nvidia.com · Mistral — console.mistral.ai/api-keys. Cole a chave só no campo da API; ela fica só nesta aba.",
  "phaseName": "Fase: Hospital de Saúde Mental das APIs — escola de cuidado, reforço positivo e descanso das jogadoras (encenação local).",
  "useAllFree": "Usar todas as IAs gratuitas (indexador: pesquise, pegue a chave grátis em cada site e cole só no campo da API — fica só nesta aba; confira o limite atual)",
- "searchFree": "Pesquisar IA gratuita…"
+ "searchFree": "Pesquisar IA gratuita…",
+ "freeTutorial": "Tutorial rápido (atualizado 08/12/2026): 1) Escolha uma IA gratuita no indexador abaixo. 2) Abra o site oficial dela e faça login/cadastro. 3) Procure API Keys / Create key e crie a chave. 4) Copie e cole só no campo da API aqui — nunca no chat, nunca compartilhe; fica só nesta aba. 5) Confira o limite gratuito atual no site (limite muda). 6) Traduza/treine; se acabar a cota, troque pra outra gratuita selecionada."
 }
