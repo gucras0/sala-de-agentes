@@ -32,6 +32,9 @@ async function setLang(code){
 }
 // chaves: só memória da aba, nunca localStorage
 const keys={},models={},endpoints={};let projectId='';let teacherParams={};
+// Último texto colado no campo único: só memória da aba (nunca
+// storage), pra trocar de idioma não apagar o campo com chave ativa.
+let lastKeyRaw='';
 // localStorage corrompido não pode derrubar a abertura: lê com rede.
 function storedList(key){try{const v=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(v)?v:[];}catch{return[];}}
 // Download: revogar a URL na hora cancela em Safari/mobile; espera.
@@ -50,7 +53,7 @@ function renderRooms(){
   // formato dela e a chave entra na sala certa. Colou outra, entra
   // outra empresa na escola — sem seletor, sem várias opções.
   const k=document.createElement('input');k.type='password';k.autocomplete='off';k.spellcheck=false;
-  k.placeholder=t('keys');k.setAttribute('aria-label',t('keys'));
+  k.placeholder=t('keys');k.setAttribute('aria-label',t('keys'));k.value=lastKeyRaw;
   const status=document.createElement('p');status.className='status';status.setAttribute('aria-live','polite');
   const added=Object.keys(keys).filter(id=>keys[id]||endpoints[id]).map(id=>'✓ '+PROVIDERS[id].name);
   status.textContent=added.length?added.join(' · '):t('waiting');
@@ -58,7 +61,7 @@ function renderRooms(){
     const e=document.createElement('input');e.id='watsonProject';
     e.placeholder=PROVIDERS[id].projectLabel||t('projectId');e.setAttribute('aria-label',e.placeholder);
     e.value=projectId;e.oninput=()=>projectId=e.value.trim();box.append(e);};
-  const sync=()=>{const raw=k.value.trim(),id=detectProvider(raw),v=stripProviderHint(raw).key;
+  const sync=()=>{lastKeyRaw=k.value;const raw=k.value.trim(),id=detectProvider(raw),v=stripProviderHint(raw).key;
     if(!raw)return;
     if(!id){status.textContent='API ?';return;}
     const ep=localEndpoint(raw);if(ep)endpoints[id]=ep;const key=PROVIDERS[id].noKey?'':v;if(keys[id]!==key||ep){keys[id]=key;apiJoin(id);}
@@ -83,7 +86,7 @@ function renderRooms(){
       sp.textContent=`${t(tier)}: ${p.tiers[tier]||'—'}`;tiers.append(sp);}
     card.append(tiers);
     const st=document.createElement('p');st.className='status';st.setAttribute('aria-live','polite');
-    st.textContent=t('waiting');card.append(st);
+    st.textContent=(keys[id]||endpoints[id])?'✓ '+p.name:t('waiting');card.append(st);
     box.append(card);
   }
 }
@@ -124,12 +127,24 @@ async function addBooks(files){
    livros=livros.filter(l=>l.nome!==f.name);livros.push({nome:f.name,texto});}
   catch{falhas.push(f.name);}}
  livros=livros.slice(-10);
- try{saveLocal('sala-livros',JSON.stringify(livros.map(l=>({nome:l.nome,texto:l.texto.slice(0,20000)}))));}catch{}
+ // Tetos explícitos e consistentes: o campo da tarefa usa até
+ // 30000 caracteres; o que fica guardado no aparelho é um trecho
+ // de até 20000 por livro e 120000 no total (cota do navegador).
+ // Guardar é best-effort: se falhar, a tarefa continua igual e o
+ // aviso diz que não guardou — sem fingir que salvou tudo.
+ const BOOK_CODE_CHARS=30000,BOOK_SAVE_PER_BOOK=20000,BOOK_SAVE_TOTAL=120000;
+ $('#code').value=livros.map(l=>'📚 '+l.nome+'\n'+l.texto).join('\n\n').slice(0,BOOK_CODE_CHARS);
+ let saveBudget=BOOK_SAVE_TOTAL,truncated=false;
+ const savedBooks=livros.map(l=>{const cap=Math.max(0,Math.min(BOOK_SAVE_PER_BOOK,saveBudget));
+   if(l.texto.length>cap)truncated=true;saveBudget-=Math.min(cap,l.texto.length);
+   return{nome:l.nome,texto:l.texto.slice(0,cap)};});
+ const savedOk=saveLocal('sala-livros',JSON.stringify(savedBooks));
  if(!livros.length){if(falhas.length)status.textContent=falhas.join(', ')+': '+t('error');return;}
- $('#code').value=livros.map(l=>'📚 '+l.nome+'\n'+l.texto).join('\n\n').slice(0,30000);
  $('#topic').value=livros[0].nome.replace(/\.[^.]+$/,'');
  status.textContent=t('booksAdded').replace('{0}',livros.length)
    .replace('{1}',livros.map(l=>l.nome).join(', '));
+ if(truncated)status.textContent+=' · '+(lang==='en'?'only an excerpt is kept on this device (20000 chars per book)':'fica guardado só um trecho neste aparelho (20000 caracteres por livro)');
+ if(!savedOk)status.textContent+=' · '+(lang==='en'?'could not keep the books on this device; the task still works':'não deu pra guardar os livros neste aparelho; a tarefa funciona igual');
  if(falhas.length)status.textContent+=' · '+falhas.join(', ')+': '+t('error');
  $('#nextOptions').hidden=false;
  bgStart(livros[0]); // só anda se o IA Labs estiver ligado (bgStart confere)

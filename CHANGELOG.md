@@ -1,3 +1,7 @@
+## Revisão do Gemini + KISS etapa por etapa (08/12/2026)
+
+- Achados conferidos no código real e corrigidos: campo de chave restaurado da memória da aba ao trocar de idioma (nunca em storage), status da sala reflete provedor ativo, tetos de livros guardados explícitos (20000/livro, 120000 total) com aviso honesto e falha de cota sem derrubar a tarefa. Linha passo a passo no guia; resto em Mais opções. Pt/en nesta fase; tradução total no fechamento. Diário completo no repo do Tradutor.
+
 ## Roadmap: caixa de ferramentas de PDF do Tradutor (08/12/2026)
 
 - Item novo no roadmap pt/en dos dois repos: a caixa de ferramentas de PDF nasce no branch `experimental` do Tradutor (juntar, dividir, comprimir, girar, organizar, recortar, marca d'água, numeração, PDF↔imagem, comparar, redigir removendo o conteúdo, reparar, metadados, desbloquear o próprio PDF), tudo local e sem chave de IA — valor para agência/editora: traduzir, juntar, comprimir, numerar e entregar sem mandar arquivo pra servidor de ninguém. A Sala não ganha função nova; só acompanha o registro. Diário completo no repo do Tradutor, branch experimental. Textos pt/en; tradução total no fechamento “fechamos o produto”.
