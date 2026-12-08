@@ -1,13 +1,18 @@
 # Changelog
 
-## ?v=labs14 — Roadmap fases 1–5 (08/12/2026)
+## ?v=labs16 — Ollama local sem chave (08/12/2026)
+
+- Ollama em localhost:11434 como sala sem chave e sem custo; roadmap fase 6 nos READMEs.
+
+
+## ?v=labs16 — Roadmap fases 1–5 (08/12/2026)
 
 - Roadmap fases 1–4 completo e fase 5 guerrilha (rodízio, patch, higiene, calibração) nos 37 READMEs.
 
 
-## 2026-12-08 — labs14: interface enxuta no Android
+## 2026-12-08 — labs16: interface enxuta no Android
 
-Android enxuto: progresso do guia grudado no topo (sticky, barra fina), respiro menor no celular (padding/cartão/botões) e `details` recolhidos com toque de 44px. Versão `labs14`.
+Android enxuto: progresso do guia grudado no topo (sticky, barra fina), respiro menor no celular (padding/cartão/botões) e `details` recolhidos com toque de 44px. Versão `labs16`.
 
 ## 2026-12-08 — labs12: últimos 4 pontos da revisão Google
 

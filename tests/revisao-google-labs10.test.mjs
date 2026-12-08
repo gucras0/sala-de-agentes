@@ -23,4 +23,4 @@ const total=env.totalReward;
 assert.equal(env.step({type:'idle',player:'a'}).reward,0);
 assert.equal(env.totalReward,total);
 assert.equal(createMinetesterEnv({seed:'t',goal:99}).step({type:'move',player:'a',x:NaN,y:1,z:1}).reward,-0.1);
-console.log('revisao-google-labs14 ok');
+console.log('revisao-google-labs16 ok');

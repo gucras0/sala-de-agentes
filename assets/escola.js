@@ -17,6 +17,7 @@ export const PROVIDERS = {
   github:{name:'GitHub Models',api:'openai-compatible',endpoint:'https://models.github.ai/inference/chat/completions',chatUrl:'https://github.com/marketplace/models',tiers:{cheap:'openai/gpt-4.1-nano',mid:'openai/gpt-4.1-mini',strong:'openai/gpt-4.1'},cost:{cheap:1,mid:1,strong:2}},
   cloudflare:{name:'Cloudflare Workers AI',api:'openai-compatible',endpoint:'https://api.cloudflare.com/client/v4/accounts/{accountId}/ai/v1/chat/completions',chatUrl:'https://dash.cloudflare.com/',tiers:{cheap:'@cf/meta/llama-3.1-8b-instruct',mid:'@cf/meta/llama-3.1-8b-instruct',strong:'@cf/meta/llama-3.3-70b-instruct-fp8-fast'},cost:{cheap:1,mid:1,strong:1},needsProjectId:true,projectLabel:'Account ID da Cloudflare'},
   huggingface:{name:'Hugging Face',api:'openai-compatible',endpoint:'https://router.huggingface.co/v1/chat/completions',chatUrl:'https://huggingface.co/chat/',tiers:{cheap:'meta-llama/Llama-3.1-8B-Instruct',mid:'meta-llama/Llama-3.3-70B-Instruct',strong:'meta-llama/Llama-3.3-70B-Instruct'},cost:{cheap:1,mid:1,strong:1}},
+  ollama:{name:'Ollama (local, sem chave)',api:'openai-compatible',endpoint:'http://localhost:11434/v1/chat/completions',chatUrl:'https://ollama.com/',noKey:true,tiers:{cheap:'llama3.1',mid:'llama3.1',strong:'llama3.1'},cost:{cheap:0,mid:0,strong:0}},
   custom:{name:'API compatível com OpenAI',api:'openai-compatible',endpoint:'',chatUrl:'',tiers:{cheap:'',mid:'',strong:''},cost:{cheap:2,mid:2,strong:2}},
 };
 // Um campo só: a empresa é detectada pelo formato/prefixo da chave.
@@ -168,7 +169,7 @@ export async function callProvider({provider,apiKey,model,endpoint,projectId,pro
   const tRaw=temperature??params?.temperature, mRaw=maxTokens??params?.maxTokens;
   const effTemp=tRaw!=null&&Number.isFinite(Number(tRaw))?Math.min(2,Math.max(0,Number(tRaw))):0.2;
   const effMax=mRaw!=null&&Number(mRaw)>0?Math.min(200000,Math.floor(Number(mRaw))):p.maxTokens;
-  if(!apiKey)throw new Error('Falta a chave de '+p.name);
+  if(!apiKey&&!p.noKey)throw new Error('Falta a chave de '+p.name);
   let r;
   if(p.api==='gemini'){
     r=await F(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':apiKey},body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{temperature:effTemp,...(effMax?{maxOutputTokens:effMax}:{})}})});
@@ -190,7 +191,7 @@ export async function callProvider({provider,apiKey,model,endpoint,projectId,pro
   let url=endpoint||p.endpoint; if(!url)throw new Error('Falta o endereço da API.');
   if(url.includes('{accountId}')){if(!projectId)throw new Error('Falta o '+(p.projectLabel||'Account ID')+': cole no campo que abriu abaixo da chave.');url=url.replace('{accountId}',encodeURIComponent(projectId));}
   if(!/^https:\/\//i.test(url)&&!/^http:\/\/(localhost|127\.0\.0\.1)([:/]|$)/i.test(url))throw new Error('O endereço da API precisa ser https, pra chave não viajar aberta.');
-  try{r=await F(url,{method:'POST',headers:{'Content-Type':'application/json',Authorization:`Bearer ${apiKey}`},body:JSON.stringify({model,messages:[{role:'user',content:prompt}],temperature:effTemp,...(effMax?{max_tokens:effMax}:{})})});}
+  try{r=await F(url,{method:'POST',headers:{'Content-Type':'application/json',...(apiKey?{Authorization:`Bearer ${apiKey}`}:{})},body:JSON.stringify({model,messages:[{role:'user',content:prompt}],temperature:effTemp,...(effMax?{max_tokens:effMax}:{})})});}
   catch{throw new Error(`${p.name} não respondeu do navegador (conexão ou bloqueio CORS).`);}
   const d=await r.json().catch(()=>({})); if(!r.ok)throw httpError(d.error?.message||d.detail||`${p.name} respondeu ${r.status}. Confira a chave e os créditos.`,r.status);
   return d.choices?.[0]?.message?.content||'';
