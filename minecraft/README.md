@@ -13,6 +13,11 @@ no chat. Não cole chave no chat do jogo. Nunca.
 
 Versão web da mesma escola: https://gucras0.github.io/sala-de-agentes/
 
+**Versão uniforme `labs39`:** plugin Minecraft (`1.0.0+labs39`), mod
+Minetest/Luanti (`1.0.0+labs39`), replay, site e pacotes desktop são a
+mesma versão. Jar recompilado da fonte atual com testes Java verdes na
+montagem; confira os arquivos no `SHA256SUMS` desta pasta.
+
 ---
 
 ## Minecraft (Paper 1.21) — 2 minutos
@@ -22,16 +27,16 @@ não é mod de Forge/Fabric). Java 21.
 
 1. Pegue o jar. Dois jeitos:
    - **Compilar (recomendado):** `mvn package` nesta pasta → sai
-     `target/escola-de-agentes-1.0.0.jar`.
+     `target/escola-de-agentes-1.0.0+labs39.jar`.
    - **Sem compilar:** o jar pronto está em
-     `escola-de-agentes-1.0.0.jar.b64` (o GitHub aqui só aceita texto,
+     `escola-de-agentes-1.0.0+labs39.jar.b64` (o GitHub aqui só aceita texto,
      então ele vai em base64). Decodifique:
-     `base64 -d escola-de-agentes-1.0.0.jar.b64 > escola-de-agentes-1.0.0.jar`
+     `base64 -d escola-de-agentes-1.0.0+labs39.jar.b64 > escola-de-agentes-1.0.0+labs39.jar`
      No Windows PowerShell:
-     `[IO.File]::WriteAllBytes("escola-de-agentes-1.0.0.jar",[Convert]::FromBase64String((Get-Content -Raw escola-de-agentes-1.0.0.jar.b64)))`
-   > ⚠️ O jar em base64 é da versão anterior (sem a obra coletiva).
-   > Pra obra/sessão/MP4, compile com `mvn package` — ou use o Minetest,
-   > que já vem completo no mod.
+     `[IO.File]::WriteAllBytes("escola-de-agentes-1.0.0+labs39.jar",[Convert]::FromBase64String((Get-Content -Raw escola-de-agentes-1.0.0+labs39.jar.b64)))`
+   > ✅ O jar em base64 foi recompilado da fonte atual `labs39` (com obra
+   > coletiva, sessão/replay/MP4) e os testes Java passaram na montagem.
+   > Compilar você mesmo com `mvn package` gera o mesmo plugin.
 2. Jogue o `.jar` na pasta `plugins/` do servidor e reinicie.
 3. Abra `plugins/EscolaDeAgentes/config.yml` e cole as chaves que você
    tiver (Gemini, ChatGPT, NVIDIA, Claude, Grok/xAI, DeepSeek, Qwen,
@@ -52,7 +57,12 @@ e a Sala da Professora, com quadro, carteiras, estante e um agente em cada.
 Grátis, FOSS, roda até no Android. Precisa de um jogo com `default`
 (Minetest Game / Luanti padrão).
 
-1. Copie a pasta `minetest/escola_agentes` pra `mods/` do seu mundo.
+1. Jeito pronto: decodifique `escola-agentes-minetest-1.0.0+labs39.zip.b64`
+   (`base64 -d escola-agentes-minetest-1.0.0+labs39.zip.b64 > escola-agentes-minetest-1.0.0+labs39.zip`,
+   confira no `SHA256SUMS` desta pasta), extraia e copie a pasta
+   `escola_agentes` (já com textura e som decodificados) pra `mods/` do
+   seu mundo. Ou copie a pasta `minetest/escola_agentes` do repo e
+   decodifique textura/som como no passo 2.
 2. A textura e o som vão em base64 pelo mesmo motivo. Decodifique dentro
    da pasta do mod:
    `base64 -d textures/escola_agente.png.b64 > textures/escola_agente.png`
@@ -182,6 +192,19 @@ sem punição. Pedagogia marista (presença, simplicidade, espírito de
 família, amor ao trabalho) + construtivismo (aprender fazendo, erro como
 material). Inspiração declarada: sem vínculo com o Colégio Marista
 Arquidiocesano nem com a Rede Marista.
+
+## Teste da comunidade (passo exato)
+
+Daqui deu pra compilar o jar da fonte atual e rodar os testes Java, e
+conferir a sintaxe Lua do mod — servidor de verdade é com a comunidade:
+1. Paper 1.21/Java 21: decodifique o jar, confira no `SHA256SUMS`, jogue
+   em `plugins/`, reinicie e rode `/escola construir` num lugar plano.
+2. Minetest/Luanti: extraia o zip do mod em `mods/`, ative no mundo e
+   rode `/escola construir`.
+3. Sem chave tem que rodar em demonstração; com chave do servidor no
+   config, `/escola tarefa quanto é 2+2?` tem que responder.
+4. Quebrou? Ticket com jogo, versão do servidor, comando e erro do
+   console — sem chave no ticket.
 
 ## Quebrou?
 

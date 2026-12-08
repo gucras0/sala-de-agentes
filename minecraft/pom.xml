@@ -5,7 +5,7 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>br.rubikscube</groupId>
   <artifactId>escola-de-agentes</artifactId>
-  <version>1.0.0</version>
+  <version>1.0.0+labs39</version>
   <name>Escola de Agentes</name>
   <description>A escola das IAs dentro do Minecraft: salas, câmera, boletim, prova e formatura.</description>
   <properties>
