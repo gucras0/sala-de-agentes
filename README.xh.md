@@ -39,7 +39,13 @@ Iprojekthi ye-Rubik's Cube Human Rights. Ikhowudi evulekileyo.
 
 ## Roadmap
 
-- [x] Thumela esikolweni — inexabiso eliphantsi → ephakathi → enamandla
-- [x] Amanani kwesi sixhobo
-- [x] Ithala leencwadi lendawo
-- [ ] Bona umzekelo ngaphandle kwesitshixo
+- [x] Isikolo esikhokelwayo se-KISS: umsebenzi, isitshixo onokukhetha, impendulo; okunye ku-Ezinye iinketho
+- [x] Ii-API ezili-11 ngesitshixo somntu, kwithebhu kuphela; okulula kwexabiso eliphantsi, okunzima kwenamandla, ukunyuka ngokuzenzekelayo
+- [x] I-AI enye iqeqesha enye kumxholo womntu: ingxelo, uviwo, incwadi yokusebenza, ukuthweswa isidanga, ukomeleza okulungileyo
+- [x] I-Playground enezifundiso zama-Marist + i-constructivism, iitemplate zezifundo, imithombo ecatshulweyo (kuquka amanqaku aseKorea)
+- [x] Iincwadi ezikhokelwayo: yongeza, qeqesha, buza, uviwo; ithala leencwadi kunye neenkcukacha-manani kwisixhobo kuphela
+- [x] Umdlalo wangasemva ozenzekelayo nencwadi enyanzelekileyo, ikhowudi eyodwa nge-AI nganye kwiseshoni, ukuphindwa kunye ne-MP4
+- [x] Minecraft/Minetest: amagumbi, ikhamera, umsebenzi odibeneyo wencwadi, ukudlala kwakhona ngemenyu ye-Twitch kunye nengxoxo
+- [x] Iilwimi ezingama-37, isiGuarani sesibini; umculo weqela; i-PWA engaxhunyiwe kwi-intanethi
+- [ ] Vavanya ngesitshixo sokwenyani kwi-Android yoluntu kwaye ulungise amatikiti
+- [ ] Inqaku elitsha kuphela ukuba uluntu liyalucela kuvavanyo

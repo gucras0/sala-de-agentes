@@ -39,7 +39,13 @@ Rubik's Cube Human Rights layihəsi. Açıq kod.
 
 ## Roadmap
 
-- [x] Məktəbə göndər — ucuz → orta → güclü
-- [x] Bu cihazda statistika
-- [x] Yerli kitabxana
-- [ ] Açarsız nümunəyə bax
+- [x] KISS bələdçili məktəb: tapşırıq, istəyə bağlı açar, cavab; qalanı Əlavə seçimlərdə
+- [x] İstifadəçinin açarı ilə 11 API, yalnız nişanda; sadə ucuzuna, çətin güclüsünə, avtomatik yüksəliş
+- [x] Bir süni intellekt digərini istifadəçinin məzmunu ilə öyrədir: qiymət cədvəli, imtahan, dəftər, məzuniyyət, müsbət möhkəmləndirmə
+- [x] Playground: marist pedaqogikası + konstruktivizm, dərs şablonları, istinad olunan mənbələr (Koreya məqalələri də daxil olmaqla)
+- [x] Bələdçili kitablar: əlavə etmək, öyrətmək, soruşmaq, imtahan; kitabxana və statistika yalnız cihazda
+- [x] Məcburi kitabla avtomatik arxa plan oyunu, sessiyada hər süni intellekt üçün unikal kod, təkrarlar və MP4
+- [x] Minecraft/Minetest: otaqlar, kamera, kitabın kollektiv işi, Twitch menyusu və çat ilə təkrar
+- [x] 37 dil, quarani ikinci; qrupun musiqisi; PWA oflayn
+- [ ] İcmanın Android-ində real açarla sınaqdan keçirmək və biletləri düzəltmək
+- [ ] Yeni funksiya yalnız icma sınaqda istəsə

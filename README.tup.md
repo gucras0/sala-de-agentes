@@ -39,7 +39,13 @@ Rubik's Cube Human Rights mba'e-apobaba. Apobaba kuatia îepe'aba.
 
 ## Tape rechaukaba
 
-- [x] Emondó morombo'etaba pe — repy'í → mbytegua → atã
-- [x] Papaba ko mba'e'anga pe
-- [x] Kuatia renda ko renda pe
-- [ ] Ehecha rechaukaba mbokendaba'ỹme
+- [x] Morombo'etaba oîembo'eba KISS: mba'e-apobaba, mbokendaba nde porabopyra, nhe'enga mboîebyra; ambue Porabopyra ambue pe
+- [x] 11 APIs nde mbokendaba ndive, ko obá'ípe añó; mba'e mbyky repy'í pe, atãba atã pe, oîeupi ijehegui
+- [x] Peteĩ akanga'anga ombo'e ambue nde mba'e rehe: papaba-kuatia, ñeha'ã, kuatia-ñe'enga, morombo'etaba opa, ñemombarete porã
+- [x] Ñembosaraiba renda: marista morombo'e reko + construtivismo, morombo'e a'anga, mba'e oîemombe'uba (coreano kuatia ndive avei)
+- [x] Kuatia-aranduka oîembo'eba: emoinge, eñembokatupyry, eporandu, ñeha'ã; kuatia renda ha papaba mba'e'anga pe añó
+- [x] Ñembosaraiba rapykue ijehegui kuatia-aranduka tekotevẽba ndive, papaba-ñemi peteĩ añóba peteĩteĩ akanga'anga pe ko ñembosaraiba pe, ñembosaraiba jey ha MP4
+- [x] Minecraft/Minetest: oka'í, a'anga-mohendaba, kuatia-aranduka mba'e-apo ño ndive, ñembosaraiba jey Twitch porabopyra ha nhe'enga-mbojoaba ndive
+- [x] 37 nhe'enga, guarani mokõiha; mboraheí aty rehegua; PWA nhe'enga-mbojoaba'ỹre
+- [ ] Ehecha mbokendaba añetéba ndive aty Android pe ha emohenda kuatia-mombe'u
+- [ ] Mba'e-apopyra pyahu aty ojeruréba ramo añó ñeha'ã pe

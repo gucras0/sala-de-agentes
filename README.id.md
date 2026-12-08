@@ -39,7 +39,13 @@ Proyek Rubik's Cube Human Rights. Kode terbuka.
 
 ## Roadmap
 
-- [x] Kirim ke sekolah — murah → sedang → kuat
-- [x] Statistik di perangkat ini
-- [x] Perpustakaan lokal
-- [ ] Lihat contoh tanpa kunci
+- [x] Sekolah terpandu KISS: tugas, kunci opsional, jawaban; sisanya di Opsi lainnya
+- [x] 11 API dengan kunci pengguna, hanya di tab; yang sederhana untuk yang murah, yang sulit untuk yang kuat, eskalasi otomatis
+- [x] Satu AI melatih AI lain dengan konten pengguna: rapor, ujian, buku catatan, kelulusan, penguatan positif
+- [x] Playground dengan pedagogi Marist + konstruktivisme, templat pelajaran, sumber yang dikutip (termasuk artikel Korea)
+- [x] Buku terpandu: tambah, latih, tanya, ujian; perpustakaan dan statistik hanya di perangkat
+- [x] Pertandingan latar otomatis dengan buku wajib, kode unik per AI dalam sesi, tayangan ulang, dan MP4
+- [x] Minecraft/Minetest: ruangan, kamera, karya kolektif buku, putar ulang dengan menu Twitch dan obrolan
+- [x] 37 bahasa, Guarani di urutan kedua; musik band; PWA offline
+- [ ] Uji dengan kunci asli di Android komunitas dan perbaiki tiket
+- [ ] Fitur baru hanya jika komunitas memintanya saat pengujian

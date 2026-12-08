@@ -39,7 +39,13 @@ Projekto de Rubik's Cube Human Rights. Malferma kodo.
 
 ## Roadmap
 
-- [x] Sendi al la lernejo — malmultekosta → meza → forta
-- [x] Statistikoj en ĉi tiu aparato
-- [x] Loka biblioteko
-- [ ] Vidi ekzemplon sen ŝlosilo
+- [x] Gvidata lernejo KISS: tasko, laŭvola ŝlosilo, respondo; la resto en Pli da opcioj
+- [x] 11 API-oj kun la ŝlosilo de la persono, nur en la langeto; simpla por la malforta, malfacila por la forta, aŭtomata eskalado
+- [x] Unu IA trejnas la alian pri la enhavo de la persono: atestilo, ekzameno, kajero, diplomiĝo, pozitiva plifortigo
+- [x] Playground: marista pedagogio + konstruismo, lecionaj ŝablonoj, cititaj fontoj (inkluzive koreajn artikolojn)
+- [x] Gvidataj libroj: aldoni, trejni, demandi, ekzameno; biblioteko kaj statistiko nur en la aparato
+- [x] Aŭtomata fona matĉo kun deviga libro, unika kodo por ĉiu IA en la sesio, refojoj kaj MP4
+- [x] Minecraft/Minetest: ĉambroj, kamerao, kolektiva verko el la libro, reludo kun menuo Twitch kaj babilejo
+- [x] 37 lingvoj, la gvarania dua; muziko de la bando; PWA senrete
+- [ ] Testi kun reala ŝlosilo en la Android de la komunumo kaj korekti tikedojn
+- [ ] Nova funkcio nur se la komunumo petas ĝin en la testo

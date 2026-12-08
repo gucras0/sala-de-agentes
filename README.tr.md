@@ -39,7 +39,13 @@ Rubik's Cube Human Rights projesi. Açık kaynak.
 
 ## Roadmap
 
-- [x] Okula gönder — ucuz → orta → güçlü
-- [x] Bu cihazdaki istatistikler
-- [x] Yerel kütüphane
-- [ ] Anahtarsız örneği gör
+- [x] KISS rehberli okul: görev, isteğe bağlı anahtar, yanıt; gerisi Daha fazla seçenek içinde
+- [x] Kişinin kendi anahtarıyla 11 API, yalnızca sekmede; zayıfa kolay, güçlüye zor, otomatik yükseltme
+- [x] Bir yapay zekâ, kişinin içeriğiyle diğerini eğitir: karne, sınav, defter, mezuniyet, olumlu pekiştirme
+- [x] Playground: Marist pedagojisi + yapılandırmacılık, ders şablonları, alıntılanan kaynaklar (Korece makaleler dahil)
+- [x] Rehberli kitaplar: ekle, eğit, sor, sınav; kütüphane ve istatistikler yalnızca cihazda
+- [x] Zorunlu kitapla otomatik arka plan maçı, oturumda her yapay zekâya benzersiz kod, tekrarlar ve MP4
+- [x] Minecraft/Minetest: odalar, kamera, kitaptan ortak eser, Twitch menüsü ve sohbetle tekrar
+- [x] 37 dil, Guarani ikinci; grubun müziği; PWA çevrimdışı
+- [ ] Topluluğun Android'inde gerçek anahtarla test edip biletleri düzeltmek
+- [ ] Yeni özellik yalnızca topluluk testte isterse

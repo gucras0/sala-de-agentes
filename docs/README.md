@@ -18,8 +18,16 @@ Gemini, Claude, ChatGPT/OpenAI, DeepSeek, Mistral, Groq, NVIDIA, OpenRouter, xAI
 37 línguas, português primeiro, guarani em segundo, inglês em terceiro. Hebraico, árabe e persa em RTL. Até o cara de Israel e um índio guarani na fronteira conseguem usar.
 
 ## Roadmap
-Feito: escola com roteamento barato→caro, escalada automática, estatísticas locais, biblioteca local, música da banda, 37 línguas, PWA.
-Próximo, se a comunidade pedir: revisão por segunda IA só quando a primeira discordar, histórico de respostas na biblioteca, mais provedores.
+- [x] Escola guiada KISS: tarefa, chave opcional, resposta; resto em Mais opções
+- [x] 11 APIs com a chave da pessoa, só na aba; simples pra barata, difícil pra forte, escalada automática
+- [x] Uma IA treina a outra no conteúdo da pessoa: boletim, prova, caderno, formatura, reforço positivo
+- [x] Playground pedagogia marista + construtivismo, templates de aula, fontes citadas (inclusive artigos coreanos)
+- [x] Livros guiados: adicionar, treinar, perguntar, prova; biblioteca e estatísticas só no aparelho
+- [x] Partida de fundo automática com livro obrigatório, código único por IA na sessão, reprises e MP4
+- [x] Minecraft/Minetest: salas, câmera, obra coletiva do livro, replay com menu Twitch e chat
+- [x] 37 línguas, guarani em segundo; música da banda; PWA offline
+- [ ] Testar com chave real no Android da comunidade e corrigir tickets
+- [ ] Só função nova se a comunidade pedir no teste
 
 ## Treinamento da escola
 Na matéria que você escolher, a aluna (IA barata) responde e a professora (IA forte) corrige, reescreve e lista termos "termo = significado". Exemplo corrigido e termos entram na memória e no glossário do aparelho e são injetados nas próximas tarefas relacionadas — a aluna erra menos e a escola gasta menos fichinha. Dá pra apagar a memória.

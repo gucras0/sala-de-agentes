@@ -39,7 +39,13 @@ Privaatheid: sleutels net in die oortjie; die taak gaan direk van jou blaaier na
 
 ## Roadmap
 
-- [x] Stuur na die skool — goedkoop → medium → sterk
-- [x] Statistiek op hierdie toestel
-- [x] Plaaslike biblioteek
-- [ ] Sien voorbeeld sonder sleutel
+- [x] KISS-begeleide skool: taak, opsionele sleutel, antwoord; die res onder Meer opsies
+- [x] 11 API’s met die persoon se sleutel, net in die oortjie; eenvoudig vir die goedkoop een, moeilik vir die sterk een, outomatiese eskalasie
+- [x] Een KI lei ’n ander op die persoon se inhoud op: rapport, eksamen, werkboek, graduering, positiewe versterking
+- [x] Playground met Maristiese pedagogiek + konstruktivisme, les-sjablone, aangehaalde bronne (insluitend Koreaanse artikels)
+- [x] Begeleide boeke: byvoeg, oplei, vra, eksamen; biblioteek en statistieke net op die toestel
+- [x] Outomatiese agtergrondwedstryd met verpligte boek, unieke kode per KI in die sessie, herhalings en MP4
+- [x] Minecraft/Minetest: kamers, kamera, kollektiewe werk aan die boek, herhaling met Twitch-kieslys en klets
+- [x] 37 tale, Guarani tweede; die groep se musiek; PWA vanlyn
+- [ ] Toets met ’n regte sleutel op die gemeenskap se Android en maak kaartjies reg
+- [ ] Nuwe funksies net as die gemeenskap dit tydens toetsing vra

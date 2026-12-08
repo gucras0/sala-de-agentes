@@ -39,7 +39,13 @@ Proyek Rubik's Cube Human Rights. Kode terbuka.
 
 ## Roadmap
 
-- [x] Kirim menyang sekolah — murah → sedheng → kuwat
-- [x] Statistik ing piranti iki
-- [x] Pustaka lokal
-- [ ] Deleng conto tanpa kunci
+- [x] Sekolah kanthi tuntunan KISS: tugas, kunci opsional, wangsulan; liyane ing Pilihan liyane
+- [x] 11 API nganggo kuncine wong dhewe, mung ing tab; gampang kanggo sing ringkih, angel kanggo sing kuwat, eskalasi otomatis
+- [x] AI siji nglatih sijine nganggo isine wong: rapor, ujian, buku cathetan, wisuda, penguatan positif
+- [x] Playground: pedagogi Marist + konstruktivisme, template piwulang, sumber sing dikutip (kalebu artikel Korea)
+- [x] Buku kanthi tuntunan: tambah, latih, takon, ujian; perpustakaan lan statistik mung ing piranti
+- [x] Pertandingan latar otomatis kanthi buku wajib, kode unik saben AI ing sesi, tayangan ulang lan MP4
+- [x] Minecraft/Minetest: kamar, kamera, karya bebarengan saka buku, replay nganggo menu Twitch lan obrolan
+- [x] 37 basa, Guarani nomer loro; musik band; PWA offline
+- [ ] Nyoba nganggo kunci asli ing Android komunitas lan ndandani tiket
+- [ ] Fitur anyar mung yen komunitas njaluk ing uji coba

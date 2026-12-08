@@ -39,7 +39,13 @@ Iphrojekthi ye-Rubik's Cube Human Rights. Ikhodi evulekile.
 
 ## Roadmap
 
-- [x] Thumela esikoleni — eshibhile → ephakathi → enamandla
-- [x] Izibalo kule divayisi
-- [x] Umtapo wolwazi wendawo
-- [ ] Bona isibonelo ngaphandle kokhiye
+- [x] Isikole esiqondisiwe se-KISS: umsebenzi, ukhiye ongakhethwa, impendulo; okunye ku-Ezinye izinketho
+- [x] Ama-API angu-11 ngokhiye womuntu, kuthebhu kuphela; okulula kweshibhile, okunzima kwenamandla, ukukhuphuka okuzenzakalelayo
+- [x] I-AI eyodwa iqeqesha enye ngokuqukethwe komuntu: umbiko, ukuhlolwa, incwadi yokusebenza, ukuthweswa iziqu, ukuqinisa okuhle
+- [x] I-Playground enezindlela zokufundisa zama-Marist + i-constructivism, izifanekiso zezifundo, imithombo ecashunwe (kufaka phakathi izindatshana zaseKorea)
+- [x] Izincwadi eziqondisiwe: engeza, qeqesha, buza, ukuhlolwa; umtapo wolwazi nezibalo kudivayisi kuphela
+- [x] Umdlalo wangemuva ozenzakalelayo nencwadi ephoqelekile, ikhodi eyingqayizivele nge-AI ngayinye eseshini, ukuphindwa kanye ne-MP4
+- [x] Minecraft/Minetest: amagumbi, ikhamera, umsebenzi ohlangene wencwadi, ukudlala kabusha ngemenyu ye-Twitch nengxoxo
+- [x] Izilimi ezingu-37, isiGuarani sesibili; umculo weqembu; i-PWA engaxhunyiwe ku-inthanethi
+- [ ] Hlola ngokhiye wangempela ku-Android yomphakathi futhi ulungise amathikithi
+- [ ] Isici esisha kuphela uma umphakathi usicela ekuhlolweni

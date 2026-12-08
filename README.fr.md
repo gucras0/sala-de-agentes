@@ -39,7 +39,13 @@ Un projet de Rubik's Cube Human Rights. Code ouvert.
 
 ## Roadmap
 
-- [x] Envoyer à l'école — bon marché → moyenne → forte
-- [x] Statistiques sur cet appareil
-- [x] Bibliothèque locale
-- [ ] Voir un exemple sans clé
+- [x] École guidée KISS : tâche, clé facultative, réponse ; le reste dans Plus d'options
+- [x] 11 APIs avec la clé de la personne, uniquement dans l'onglet ; simple pour l'économique, difficile pour la puissante, escalade automatique
+- [x] Une IA en entraîne une autre sur le contenu de la personne : bulletin, examen, cahier, remise des diplômes, renforcement positif
+- [x] Playground pédagogie mariste + constructivisme, modèles de cours, sources citées (y compris des articles coréens)
+- [x] Livres guidés : ajouter, entraîner, poser des questions, examen ; bibliothèque et statistiques uniquement sur l'appareil
+- [x] Partie de fond automatique avec livre obligatoire, code unique par IA dans la session, rediffusions et MP4
+- [x] Minecraft/Minetest : salles, caméra, œuvre collective du livre, replay avec menu Twitch et chat
+- [x] 37 langues, guarani en deuxième ; musique du groupe ; PWA hors ligne
+- [ ] Tester avec une vraie clé sur l'Android de la communauté et corriger les tickets
+- [ ] Nouvelle fonction uniquement si la communauté la demande lors du test

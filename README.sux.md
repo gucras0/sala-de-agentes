@@ -39,7 +39,13 @@ Rubik's Cube Human Rights kin. Inim-dù bad.
 
 ## Har-ĝen
 
-- [x] É-dub-ba-a-šè šúm — kù-tur → muru4 → á-gal
-- [x] Šid-igi ĝeš-šu a-na
-- [x] É-dub ki-zu
-- [ ] Šà-inim nu-ĝál nu igi
+- [x] É-dub-ba-a har šà-šúm KISS: kin, šà-inim šà-zu-šè, inim-šub; muru4 Šà-šúm šu-ti-a
+- [x] 11 APIs šà-inim lú-zu-da, dub-tur-igi-a-àm; kin tur kù-tur-šè, kalla á-gal-šè, an-šè ĝen i-zi-ta
+- [x] Ĝeštug-kin diš muru4 zu-šúm inim-zu-a: dub-šid-igi, kiĝ-igi-zu, dub-inim, é-dub-ba-a til, šà-šúm zi
+- [x] Kin-igi-šà: zu-šúm Marista + dù-zu-šà, é-dub-ba-a kin-igi, ki inim šar-a (dub Korea-ta-a da)
+- [x] Dub har šà-šúm: šúm, zu, inim, kiĝ-igi-zu; é-dub u3 šid-igi ĝeš-šu-a-àm
+- [x] É-dub-ba-a šà-kin igi-šà-ta i-zi dub a-na-da, mu-šid diš-àm ĝeštug-kin diš-diš kin-a, har-ĝen u3 MP4
+- [x] Minecraft/Minetest: é-tur, igi-šà, dub kin lú-šà-da, har-ĝen Twitch šà-šúm u3 inim-šà-da
+- [x] 37 inim, guarani min-2; nar é-nar-a; PWA inim-šà nu-ĝál-a
+- [ ] Šà-inim zi-da Android lú-šà-a igi u3 dub-hul dù
+- [ ] Kin-igi gibil lú-šà kiĝ-a inim šúm-ta-àm

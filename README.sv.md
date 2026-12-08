@@ -39,7 +39,13 @@ Ett projekt av Rubik's Cube Human Rights. Öppen källkod.
 
 ## Roadmap
 
-- [x] Skicka till skolan — billig → medel → stark
-- [x] Statistik på den här enheten
-- [x] Lokalt bibliotek
-- [ ] Se exempel utan nyckel
+- [x] Guidad skola KISS: uppgift, valfri nyckel, svar; resten under Fler alternativ
+- [x] 11 API:er med personens egen nyckel, bara i fliken; enkelt för den svaga, svårt för den starka, automatisk upptrappning
+- [x] En AI tränar den andra på personens innehåll: betyg, prov, anteckningsbok, examen, positiv förstärkning
+- [x] Playground: maristisk pedagogik + konstruktivism, lektionsmallar, citerade källor (även koreanska artiklar)
+- [x] Guidade böcker: lägg till, träna, fråga, prov; bibliotek och statistik bara på enheten
+- [x] Automatisk bakgrundsmatch med obligatorisk bok, unik kod per AI i sessionen, repriser och MP4
+- [x] Minecraft/Minetest: rum, kamera, gemensamt verk ur boken, repris med Twitch-meny och chatt
+- [x] 37 språk, guarani på andra plats; bandets musik; PWA offline
+- [ ] Testa med riktig nyckel på communityns Android och åtgärda ärenden
+- [ ] Ny funktion bara om communityn ber om den i testet

@@ -39,7 +39,13 @@ Projekt Rubik's Cube Human Rights. Odprta koda.
 
 ## Roadmap
 
-- [x] Pošlji v šolo — poceni → srednja → močna
-- [x] Statistika na tej napravi
-- [x] Lokalna knjižnica
-- [ ] Ogled primera brez ključa
+- [x] Vodena šola KISS: naloga, neobvezen ključ, odgovor; ostalo v Več možnosti
+- [x] 11 APIs s ključem osebe, samo v zavihku; preprosto za poceni, težko za močno, samodejno stopnjevanje
+- [x] Ena UI usposablja drugo na vsebini osebe: spričevalo, izpit, zvezek, matura, pozitivna okrepitev
+- [x] Igralnica z maristično pedagogiko + konstruktivizmom, predloge ur, navedeni viri (tudi korejski članki)
+- [x] Vodene knjige: dodaj, usposabljaj, vprašaj, izpit; knjižnica in statistika samo na napravi
+- [x] Samodejna tekma v ozadju z obvezno knjigo, edinstvena koda za vsako UI v seji, ponovitve in MP4
+- [x] Minecraft/Minetest: sobe, kamera, skupno delo knjige, ponovitev z menijem Twitch in klepetom
+- [x] 37 jezikov, gvaranščina na drugem mestu; glasba benda; PWA brez povezave
+- [ ] Preizkusiti s pravim ključem na Androidu skupnosti in popraviti zahtevke
+- [ ] Nova funkcija samo, če jo skupnost zahteva na preizkusu

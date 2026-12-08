@@ -39,7 +39,13 @@ Rubik's Cube Human Rights rembiapo. Código ojepe'áva.
 
 ## Roadmap
 
-- [x] Emondo mbo'ehaópe — ibaratóva → mbytegua → imbaretéva
-- [x] Estadística ko aparato-pe
-- [x] Aranduka róga ko aparato-pe
-- [ ] Ehecha techapyrã llave'ỹre
+- [x] Mbo'ehao oñemotenondéva KISS: tembiaporã, llave ikatúva ndaipóri, mbohovái; ambue Hetave mba'épe
+- [x] 11 APIs llave nde mba'éva ndive, pestaña-pe añónte; hasý'ỹva ibaratóvape, hasýva imbaretévape, ojeupi ijehegui
+- [x] Peteĩ IA ombo'e ambue nde mba'e rehe: boletín, ñeha'ã, kuatiañe'ẽ, mbo'ehao ñemohu'ã, ñemombarete porã
+- [x] Ñembosarái renda pedagogía marista + constructivismo, mbo'e a'anga, mba'e oñemombe'úva (artículo coreano avei)
+- [x] Aranduka oñemotenondéva: emoinge, eñembokatupyry, eporandu, ñeha'ã; aranduka róga ha papapy tembiporúpe añónte
+- [x] Ñembosarái tapykue ijehegui aranduka tekotevẽva ndive, código peteĩ añóva peteĩteĩ IA-pe sesión-pe, ñembosarái jey ha MP4
+- [x] Minecraft/Minetest: koty, kámara, aranduka rembiapo ñondive, ñembosarái jey Twitch menú ha ñomongeta ndive
+- [x] 37 ñe'ẽ, guarani mokõiha; aty purahéi; PWA offline
+- [ ] Eha'ã llave añetéva ndive aty Android-pe ha emohenda ticket-kuéra
+- [ ] Mba'e pyahu aty ojerure ramo añónte ñeha'ãme

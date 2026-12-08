@@ -39,7 +39,13 @@ Một dự án của Rubik's Cube Human Rights. Mã nguồn mở.
 
 ## Roadmap
 
-- [x] Gửi đến trường — rẻ → trung bình → mạnh
-- [x] Thống kê trên thiết bị này
-- [x] Thư viện cục bộ
-- [ ] Xem ví dụ không cần khóa
+- [x] Trường hướng dẫn KISS: nhiệm vụ, khóa tùy chọn, câu trả lời; phần còn lại trong Thêm tùy chọn
+- [x] 11 API bằng khóa của chính người dùng, chỉ trong tab; dễ cho bên yếu, khó cho bên mạnh, tự động leo thang
+- [x] Một AI huấn luyện AI còn lại bằng nội dung của người dùng: bảng điểm, bài kiểm tra, vở ghi, tốt nghiệp, củng cố tích cực
+- [x] Playground: sư phạm Marist + kiến tạo luận, mẫu bài học, nguồn trích dẫn (kể cả bài báo tiếng Hàn)
+- [x] Sách hướng dẫn: thêm, huấn luyện, hỏi, kiểm tra; thư viện và thống kê chỉ trên thiết bị
+- [x] Trận nền tự động với sách bắt buộc, mã duy nhất cho mỗi AI trong phiên, phát lại và MP4
+- [x] Minecraft/Minetest: phòng, máy quay, tác phẩm tập thể từ sách, phát lại với menu Twitch và trò chuyện
+- [x] 37 ngôn ngữ, tiếng Guarani thứ hai; nhạc của ban nhạc; PWA ngoại tuyến
+- [ ] Thử bằng khóa thật trên Android của cộng đồng và sửa các phiếu
+- [ ] Tính năng mới chỉ khi cộng đồng yêu cầu trong lúc thử nghiệm

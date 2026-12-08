@@ -39,7 +39,13 @@ Tionscadal de chuid Rubik's Cube Human Rights. Foinse oscailte.
 
 ## Roadmap
 
-- [x] Seol chuig an scoil — saor → meánach → láidir
-- [x] Staitisticí ar an ngléas seo
-- [x] Leabharlann áitiúil
-- [ ] Féach ar shampla gan eochair
+- [x] Scoil threoraithe KISS: tasc, eochair roghnach, freagra; an chuid eile i Tuilleadh roghanna
+- [x] 11 API le heochair an duine féin, sa chluaisín amháin; éasca don cheann lag, deacair don cheann láidir, géarú uathoibríoch
+- [x] Traenálann AI amháin an ceann eile ar ábhar an duine: cárta tuairisce, scrúdú, cóipleabhar, bronnadh céime, treisiú dearfach
+- [x] Playground: oideolaíocht Mharastach + tógachas, teimpléid ceachta, foinsí luaite (lena n-áirítear ailt Chóiréacha)
+- [x] Leabhair threoraithe: cuir leis, traenáil, fiafraigh, scrúdú; leabharlann agus staitisticí ar an ngléas amháin
+- [x] Cluiche cúlra uathoibríoch le leabhar éigeantach, cód uathúil in aghaidh gach AI sa seisiún, athimirteanna agus MP4
+- [x] Minecraft/Minetest: seomraí, ceamara, saothar comhchoiteann ón leabhar, athimirt le roghchlár Twitch agus comhrá
+- [x] 37 teanga, Guaráinis sa dara háit; ceol an bhanna; PWA as líne
+- [ ] Tástáil le heochair fhíor ar Android an phobail agus ticéid a cheartú
+- [ ] Feidhm nua amháin má iarrann an pobal í sa tástáil

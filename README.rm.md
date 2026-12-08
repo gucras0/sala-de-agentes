@@ -39,7 +39,13 @@ In project da Rubik's Cube Human Rights. Code avert.
 
 ## Roadmap
 
-- [x] Trametter a la scola — favuraivla → mesana → ferma
-- [x] Statisticas sin quest apparat
-- [x] Biblioteca locala
-- [ ] Guardar exempel senza clav
+- [x] Scola guidada KISS: incaric, clav facultativ, resposta; il rest en Ulteriuras opziuns
+- [x] 11 API cun il clav da la persuna, mo en il tab; simpel per la bunmaritada, grev per la ferma, escalaziun automatica
+- [x] In’IA trenescha in’autra cun il cuntegn da la persuna: attest, examen, quadern, diplom, rinforz positiv
+- [x] Playground cun pedagogia marista + constructivissem, models da lecziun, funtaunas citadas (inclus artitgels coreans)
+- [x] Cudeschs guidats: agiuntar, trenar, dumandar, examen; biblioteca e statistica mo sin l’apparat
+- [x] Partida automatica en il fund cun cudesch obligatoric, code unic per IA en la sessiun, repetiziuns ed MP4
+- [x] Minecraft/Minetest: stanzas, camera, ovra collectiva dal cudesch, replay cun menu Twitch e chat
+- [x] 37 linguas, guarani en segund lieu; musica da la band; PWA offline
+- [ ] Testar cun in clav real sin l’Android da la cuminanza e curreger ils tickets
+- [ ] Funcziuns novas mo sche la cuminanza las dumonda durant il test

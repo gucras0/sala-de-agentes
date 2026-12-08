@@ -39,7 +39,13 @@ Een project van Rubik's Cube Human Rights. Open source.
 
 ## Roadmap
 
-- [x] Naar school sturen — goedkoop → gemiddeld → sterk
-- [x] Statistieken op dit apparaat
-- [x] Lokale bibliotheek
-- [ ] Voorbeeld zonder sleutel bekijken
+- [x] Begeleide school KISS: taak, optionele sleutel, antwoord; de rest onder Meer opties
+- [x] 11 API's met de eigen sleutel van de persoon, alleen in het tabblad; makkelijk voor de goedkope, moeilijk voor de sterke, automatische escalatie
+- [x] De ene AI traint de andere met de inhoud van de persoon: rapport, toets, schrift, diploma-uitreiking, positieve bekrachtiging
+- [x] Playground maristenpedagogiek + constructivisme, lessjablonen, geciteerde bronnen (inclusief Koreaanse artikelen)
+- [x] Begeleide boeken: toevoegen, trainen, vragen, toets; bibliotheek en statistieken alleen op het apparaat
+- [x] Automatische achtergrondwedstrijd met verplicht boek, unieke code per AI in de sessie, herhalingen en MP4
+- [x] Minecraft/Minetest: kamers, camera, gezamenlijk boekwerk, herhaling met Twitch-menu en chat
+- [x] 37 talen, Guarani als tweede; bandmuziek; offline PWA
+- [ ] Testen met een echte sleutel op de Android van de community en tickets oplossen
+- [ ] Nieuwe functie alleen als de community er in de test om vraagt
