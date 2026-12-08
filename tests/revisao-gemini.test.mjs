@@ -11,11 +11,11 @@ function loadSw(cacheEntries) {
   const store = new Map(Object.entries(cacheEntries));
   const handlers = {};
   const sandbox = {
-    console, URL, Response,
-    location: {origin: ORIGIN, href: ORIGIN + '/sala-agentes/sw.js?v=rev4'},
+    console, URL, Response, setTimeout, clearTimeout,
+    location: {origin: ORIGIN, href: ORIGIN + '/sala-agentes/sw.js?v=rev5'},
     fetch: async () => { throw new TypeError('offline'); },
     caches: {
-      open: async () => ({addAll: async () => {}, put: async () => {}}),
+      open: async () => ({add: async () => {}, put: async () => {}}),
       keys: async () => [], delete: async () => true,
       match: async arg => store.get(typeof arg === 'string' ? arg : arg.url),
     },
@@ -28,7 +28,7 @@ function loadSw(cacheEntries) {
   vm.runInContext(swSrc, sandbox);
   return async request => {
     let promised;
-    handlers.fetch({request, respondWith: p => { promised = p; }});
+    handlers.fetch({request, respondWith: p => { promised = p; }, waitUntil: () => {}});
     return promised;
   };
 }
@@ -99,11 +99,11 @@ console.log('aria-i18n OK 37 línguas x', Object.keys(dicts.pt).length, 'chaves'
   const handlers = {};
   let waited = null, putDone = false;
   const sandbox = {
-    console, URL, Response,
-    location: {origin: ORIGIN, href: ORIGIN + '/sala-agentes/sw.js?v=rev4'},
+    console, URL, Response, setTimeout, clearTimeout,
+    location: {origin: ORIGIN, href: ORIGIN + '/sala-agentes/sw.js?v=rev5'},
     fetch: async () => new Response('novo', {status: 200}),
     caches: {
-      open: async () => ({addAll: async () => {}, put: async () => { putDone = true; }}),
+      open: async () => ({add: async () => {}, put: async () => { putDone = true; }}),
       keys: async () => [], delete: async () => true,
       match: async () => undefined,
     },
@@ -130,8 +130,8 @@ console.log('sw-waituntil-cache OK');
 {
   const appSrc = fs.readFileSync(new URL('../assets/app.js', import.meta.url), 'utf8');
   const versions = new Set([...(html + appSrc).matchAll(/\?v=([a-z0-9-]+)/g)].map(m => m[1]));
-  assert.deepEqual([...versions], ['rev4'], 'uma versão só em index e imports');
-  assert.match(appSrc, /register\('sw\.js\?v=rev4'/, 'SW registrado com a mesma versão');
+  assert.deepEqual([...versions], ['rev5'], 'uma versão só em index e imports');
+  assert.match(appSrc, /register\('sw\.js\?v=rev5'/, 'SW registrado com a mesma versão');
   assert.match(swSrc, /searchParams\.get\('v'\)/, 'SW lê a versão do registro');
   assert.ok(!/sala-agentes-v\d/.test(swSrc), 'sem número de versão separado no SW');
   // toda tag data-i18n já nasce com o texto português (sem JS/sem rede

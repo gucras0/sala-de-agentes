@@ -2,20 +2,34 @@
 // a mesma do index/imports. Trocar num lugar só renova tudo.
 const VERSION=new URL(location.href).searchParams.get('v')||'dev';
 const V=`sala-agentes-${VERSION}`;
-const CORE=['./','index.html',`assets/app.css?v=${VERSION}`,`assets/app.js?v=${VERSION}`,`assets/escola.js?v=${VERSION}`,`assets/musica.js?v=${VERSION}`];
-self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()));});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
+const LANGUAGES=['af', 'ar', 'az', 'da', 'de', 'en', 'eo', 'es', 'fa', 'fr', 'ga', 'gn', 'he', 'hi', 'id', 'it', 'ja', 'jv', 'ko', 'ms', 'nl', 'pl', 'pt', 'rm', 'ru', 'sl', 'sux', 'sv', 'th', 'tr', 'tup', 'uk', 'vi', 'xh', 'zh', 'zh-TW', 'zu'];
+const CORE=['./','index.html','manifest.webmanifest',`assets/app.css?v=${VERSION}`,`assets/app.js?v=${VERSION}`,`assets/escola.js?v=${VERSION}`,`assets/musica.js?v=${VERSION}`,
+  // Dicionários das 37 línguas na instalação: offline na língua da
+  // pessoa sem precisar ter aberto nela antes com rede.
+  ...LANGUAGES.map(code=>`assets/i18n/${code}.json?v=${VERSION}`)];
+// allSettled + cache.add por arquivo: um 404 não derruba a instalação
+// inteira (addAll é tudo ou nada).
+self.addEventListener('install',e=>{e.waitUntil?.(caches.open(V).then(c=>Promise.allSettled(CORE.map(url=>c.add(url)))).then(()=>self.skipWaiting()));});
+self.addEventListener('activate',e=>{e.waitUntil?.(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
 // Só GET da própria origem. API de IA (outra origem) nunca é
 // interceptada nem cacheada: chave e resposta não ficam no aparelho.
 self.addEventListener('fetch',e=>{
   const url=new URL(e.request.url);
   if(e.request.method!=='GET'||url.origin!==location.origin)return;
-  e.respondWith(fetch(e.request).then(r=>{
-    // waitUntil: sem ele o navegador pode suspender o SW logo após a
-    // resposta e o put no cache nunca acontecer.
-    if(r.ok&&r.status===200){const c=r.clone();e.waitUntil(caches.open(V).then(x=>x.put(e.request,c)).catch(()=>{}));}
-    return r;
-  // Offline: só navegação cai no index.html (SPA); outro GET sem cache
-  // (asset, i18n…) devolve erro de rede, nunca HTML no lugar do arquivo.
-  }).catch(()=>caches.match(e.request).then(m=>m||(e.request.mode==='navigate'?caches.match('index.html'):Response.error()))));
+  // Rede primeiro com teto de 3,5s: rede ruim não segura a tela se
+  // já há cópia no cache; atualiza por trás (waitUntil).
+  e.respondWith((async()=>{
+    const cached=await caches.match(e.request,{ignoreSearch:true});
+    const network=fetch(e.request).then(r=>{
+      if(r.ok&&r.status===200){const c=r.clone();e.waitUntil?.(caches.open(V).then(x=>x.put(e.request,c)).catch(()=>{}));}
+      return r;
+    });
+    if(!cached){
+      try{return await network;}
+      catch{return e.request.mode==='navigate'?(await caches.match('index.html'))||Response.error():Response.error();}
+    }
+    e.waitUntil?.(network.catch(()=>{}));
+    return Promise.race([network.catch(()=>cached),
+      new Promise(resolve=>setTimeout(()=>resolve(cached),3500))]);
+  })());
 });

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-07 — rev5 (custo em faixa, roteamento com motivo, SW robusto)
+- **Estimativa de custo em faixa:** tokens estimados como faixa (min /5, aprox /4, max /3 caracteres), nunca número exato fingido; a tela mostra a faixa. Preço vem de tabela datada (`PRICE_TABLE_AS_OF`); sem preço conhecido o custo é `null` e dito desconhecido — o campo `cost` dos provedores é peso relativo de roteamento, não dinheiro. Preço real entra por `prices` injetado por quem sabe o próprio plano.
+- **Roteamento com motivo:** `classifyWithReason` registra os fatores da dificuldade (texto longo, tema difícil, pedido simples…), `routeDecision` diz por que começa naquela sala, e sobrescrita da pessoa (`override`) vai pra frente da fila registrada com de quem pra quem, motivo e data — inclusive quando não aplicada (sem chave/candidata).
+- **Service worker:** instalação com `Promise.allSettled` + `cache.add` por arquivo (um 404 não derruba tudo, sem `addAll`), manifesto e dicionários das 37 línguas no pré-cache, e network-first com teto de 3,5s servindo o cache em rede ruim e atualizando por trás.
+- Cache `rev5`, teste novo `custo-roteamento.test.mjs` (5 arquivos de teste).
+
 ## 2026-12-07 — rev4 (versão única, português padrão, aria da música)
 - **Versão única:** index, imports, dicionários e service worker usam o mesmo token (`rev4`); o SW lê a versão do registro (`sw.js?v=rev4`) em vez de ter número próprio (`v8`) pra lembrar de trocar junto.
 - **Português padrão nas tags:** toda tag `data-i18n` já nasce com o texto português do dicionário (e placeholder idem) — sem JS, sem rede ou antes do dicionário chegar, a página não fica em branco; a tradução troca por cima.

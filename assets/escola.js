@@ -45,6 +45,61 @@ export function buildPrompt(task,code=''){
   return ['Você é um agente de código. Responda direto, sem enrolação, só o necessário.','', '## Tarefa',task, ...(code?['','## Código / contexto','```',code,'```']:[])].join('\n');
 }
 export const estTokens=s=>Math.max(1,Math.ceil(String(s||'').length/4));
+// Estimativa em faixa, preço datado ou desconhecido — nunca exato
+// fingido. Token por caracteres: min /5, aprox /4, max /3. O campo
+// cost dos provedores é peso relativo de roteamento, NÃO dinheiro;
+// preço de verdade só entra por prices injetado
+// ({[providerOuModelo]:{inputPer1M,outputPer1M,asOf,currency}}),
+// senão custo é null e a tela diz desconhecido.
+export const PRICE_TABLE_AS_OF='2026-12-07';
+export const MODEL_PRICES={};
+export function estimateTokenRange(text=''){
+  const chars=String(text||'').length;
+  return{chars,min:Math.ceil(chars/5),approx:Math.ceil(chars/4),max:Math.ceil(chars/3)};
+}
+export function estimateCost({prompt='',expectedOutputChars=null,provider='',model='',prices=MODEL_PRICES}={}){
+  const input=estimateTokenRange(prompt);
+  const output=expectedOutputChars!=null?estimateTokenRange('x'.repeat(expectedOutputChars))
+    :{chars:null,min:Math.round(input.min*0.5),approx:input.approx,max:Math.round(input.max*2)};
+  const price=prices?.[model]||prices?.[provider]||null;
+  const known=!!(price&&Number.isFinite(price.inputPer1M)&&Number.isFinite(price.outputPer1M));
+  return{tokens:{input,output,total:{min:input.min+output.min,approx:input.approx+output.approx,max:input.max+output.max}},
+    price:known?{known:true,inputPer1M:price.inputPer1M,outputPer1M:price.outputPer1M,asOf:price.asOf||PRICE_TABLE_AS_OF,currency:price.currency||'USD'}
+      :{known:false,asOf:PRICE_TABLE_AS_OF},
+    costRange:known?{min:(input.min*price.inputPer1M+output.min*price.outputPer1M)/1e6,
+      max:(input.max*price.inputPer1M+output.max*price.outputPer1M)/1e6,currency:price.currency||'USD'}:null,
+    note:known?'faixa estimada; preço datado pode ter mudado':'preço desconhecido nesta tabela: só a faixa de tokens é estimada'};
+}
+// Motivo da classificação, pra pessoa ver por que foi praquela sala.
+export function classifyWithReason(task='',code=''){
+  const text=task+'\n'+code,lines=code?code.split('\n').length:0;const factors=[];
+  if(text.length>4000)factors.push('texto longo');else if(text.length>1500)factors.push('texto médio');else if(text.length>600)factors.push('texto curto-médio');
+  if(lines>120)factors.push('muito código');else if(lines>40)factors.push('código considerável');
+  if(HARD.test(text))factors.push('tema difícil');
+  if(SIMPLE.test(task)&&text.length<800)factors.push('pedido simples e curto');
+  return{difficulty:classify(task,code),factors};
+}
+// Decisão de roteamento registrada. override da pessoa
+// ({provider,tier,model,reason}) vai pra frente da fila e fica
+// registrado: quem trocou, de quem pra quem, por quê e quando.
+export function routeDecision({difficulty='simple',keys={},models={},endpoints={},override=null}={}){
+  const candidates=route({difficulty,keys,models,endpoints});
+  const auto=candidates[0]||null;
+  let record=null;
+  if(override&&(override.provider||override.tier||override.model)){
+    const idx=candidates.findIndex(c=>(!override.provider||c.provider===override.provider)
+      &&(!override.tier||c.tier===override.tier)&&(!override.model||c.model===override.model));
+    if(idx>0){const[chosen]=candidates.splice(idx,1);candidates.unshift(chosen);}
+    record={at:new Date().toISOString(),by:'pessoa',
+      reason:override.reason||'sobrescrita manual da pessoa',
+      from:auto?{provider:auto.provider,tier:auto.tier,model:auto.model}:null,
+      to:candidates[0]?{provider:candidates[0].provider,tier:candidates[0].tier,model:candidates[0].model}:null,
+      applied:idx>=0};
+  }
+  return{candidates,difficulty,tier:TIER_FOR[difficulty]||'cheap',
+    reason:`dificuldade ${difficulty} começa na sala ${TIER_FOR[difficulty]||'cheap'}; falha ou resposta curta sobe de sala`,
+    override:record};
+}
 let watsonToken={key:'',token:'',exp:0};
 async function watsonIam(apiKey,fetchImpl){
   if(watsonToken.key===apiKey&&watsonToken.token&&Date.now()<watsonToken.exp-300000)return watsonToken.token;
@@ -119,10 +174,15 @@ export function boardState(attempts=[],chosen=null){
   return board;
 }
 // Roda a fila da escola: tenta na ordem, sobe de sala se falhar/curto.
-export async function runSchool({task,code='',difficulty,keys={},models={},endpoints={},projectId='',fetchImpl=fetch,onEvent=()=>{}}){
-  const diff=difficulty&&difficulty!=='auto'?difficulty:classify(task,code);
-  const candidates=route({difficulty:diff,keys,models,endpoints});
+export async function runSchool({task,code='',difficulty,keys={},models={},endpoints={},projectId='',fetchImpl=fetch,onEvent=()=>{},override=null,prices=MODEL_PRICES}){
+  const classified=classifyWithReason(task,code);
+  const diff=difficulty&&difficulty!=='auto'?difficulty:classified.difficulty;
+  const decision=routeDecision({difficulty:diff,keys,models,endpoints,override});
+  const candidates=decision.candidates;
   const prompt=buildPrompt(task,code);
+  const routing={...decision,candidates:undefined,factors:classified.factors,
+    difficultySource:difficulty&&difficulty!=='auto'?'pessoa':'classificação automática'};
+  const estimate=estimateCost({prompt,provider:candidates[0]?.provider||'',model:candidates[0]?.model||'',prices});
   const attempts=[];const trace=['classify','route'];const dead=new Set();let bestShort=null;
   for(let i=0;i<candidates.length;i++){const c=candidates[i];if(dead.has(c.provider))continue;trace.push('attempt');
     onEvent({type:'start',...c,difficulty:diff});
@@ -136,7 +196,7 @@ export async function runSchool({task,code='',difficulty,keys={},models={},endpo
         const strongCost=Math.max(...Object.values(PROVIDERS).map(p=>p.cost.strong));
         const saved=Math.max(0,Math.round(tokens*(strongCost-c.cost)/1000));
         trace.push('done');
-        return {answer,difficulty:diff,chosen:c,attempts,tokens,saved,escalated:attempts.length>1,trace,board:boardState(attempts,c)};
+        return {answer,difficulty:diff,chosen:c,attempts,tokens,saved,escalated:attempts.length>1,trace,board:boardState(attempts,c),routing,estimate};
       }
     }catch(e){attempts.push({...c,ok:false,error:String(e.message||e),status:e.status||null});
       // chave recusada (401/403) ou limite (429): não tentar a mesma sala nos outros níveis
@@ -145,9 +205,9 @@ export async function runSchool({task,code='',difficulty,keys={},models={},endpo
     if(i+1<candidates.length){trace.push('handoff');onEvent({type:'handoff',from:c,to:candidates[i+1],difficulty:diff});}
   }
   if(bestShort){trace.push('done');const tokens=estTokens(prompt)+estTokens(bestShort.answer);
-    return {answer:bestShort.answer,difficulty:diff,chosen:bestShort.c,attempts,tokens,saved:0,escalated:attempts.length>1,short:true,trace,board:boardState(attempts,bestShort.c)};}
+    return {answer:bestShort.answer,difficulty:diff,chosen:bestShort.c,attempts,tokens,saved:0,escalated:attempts.length>1,short:true,trace,board:boardState(attempts,bestShort.c),routing,estimate};}
   trace.push('prompt');
-  return {answer:'',difficulty:diff,chosen:null,attempts,prompt,tokens:estTokens(prompt),saved:0,escalated:attempts.length>1,trace,board:boardState(attempts,null)};
+  return {answer:'',difficulty:diff,chosen:null,attempts,prompt,tokens:estTokens(prompt),saved:0,escalated:attempts.length>1,trace,board:boardState(attempts,null),routing,estimate};
 }
 
 // Treinamento: a professora (forte) corrige a aluna (barata);
