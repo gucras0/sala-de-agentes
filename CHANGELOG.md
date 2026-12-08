@@ -1,3 +1,7 @@
+## Separação: Minetest/voxel fora do Tradutor (08/12/2026)
+
+- Decisão registrada em README pt/en, roadmap, `docs/README.md` e diário: Minetest/voxel saem do Tradutor; Sala/Minecraft/Minetest continuam separados aqui, voxel opcional e desligado em toda abertura, sem travar o principal. Só documentação; site continua `labs41`.
+
 ## Separação: escola fora do Tradutor, Sala separada (08/12/2026)
 
 - Decisão do Gustavo registrada em README pt/en, roadmap, `docs/README.md` e diário: a escola sai do Tradutor e a Sala continua separada, com a escola dela (treino, prova, boletim, caderno, formatura aqui). Histórico da fase conjunta preservado, sem apagar. Só documentação nesta rodada; site continua `labs41`.
