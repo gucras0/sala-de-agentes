@@ -11,15 +11,26 @@ export const PROVIDERS = {
   nvidia:{name:'NVIDIA',api:'openai-compatible',endpoint:'https://integrate.api.nvidia.com/v1/chat/completions',chatUrl:'https://build.nvidia.com/',tiers:{cheap:'meta/llama-3.1-8b-instruct',mid:'meta/llama-3.3-70b-instruct',strong:'meta/llama-3.1-405b-instruct'},cost:{cheap:1,mid:2,strong:6},maxTokens:8192},
   openrouter:{name:'OpenRouter',api:'openai-compatible',endpoint:'https://openrouter.ai/api/v1/chat/completions',chatUrl:'https://openrouter.ai/chat',tiers:{cheap:'openai/gpt-4.1-nano',mid:'openai/gpt-4.1-mini',strong:'anthropic/claude-sonnet-4.5'},cost:{cheap:1,mid:2,strong:12}},
   xai:{name:'xAI / Grok',api:'openai-compatible',endpoint:'https://api.x.ai/v1/chat/completions',chatUrl:'https://grok.com/',tiers:{cheap:'grok-4-fast',mid:'grok-4-fast',strong:'grok-4'},cost:{cheap:2,mid:2,strong:12}},
-  watson:{name:'IBM Watson (watsonx.ai)',api:'watsonx',endpoint:'https://us-south.ml.cloud.ibm.com',chatUrl:'https://dataplatform.cloud.ibm.com/',tiers:{cheap:'ibm/granite-3-3-8b-instruct',mid:'ibm/granite-3-3-8b-instruct',strong:'ibm/granite-3-3-8b-instruct'},cost:{cheap:1,mid:1,strong:1},needsProjectId:true},
+  watson:{name:'IBM Watson (watsonx.ai)',api:'watsonx',endpoint:'https://us-south.ml.cloud.ibm.com',chatUrl:'https://dataplatform.cloud.ibm.com/',tiers:{cheap:'ibm/granite-3-3-8b-instruct',mid:'ibm/granite-3-3-8b-instruct',strong:'ibm/granite-3-3-8b-instruct'},cost:{cheap:1,mid:1,strong:1},needsProjectId:true,projectLabel:'Project ID do IBM Watson (watsonx.ai)'},
+  cerebras:{name:'Cerebras',api:'openai-compatible',endpoint:'https://api.cerebras.ai/v1/chat/completions',chatUrl:'https://cloud.cerebras.ai/',tiers:{cheap:'llama3.1-8b',mid:'llama-3.3-70b',strong:'llama-3.3-70b'},cost:{cheap:1,mid:1,strong:1}},
+  sambanova:{name:'SambaNova',api:'openai-compatible',endpoint:'https://api.sambanova.ai/v1/chat/completions',chatUrl:'https://cloud.sambanova.ai/',tiers:{cheap:'Meta-Llama-3.1-8B-Instruct',mid:'Meta-Llama-3.3-70B-Instruct',strong:'Meta-Llama-3.3-70B-Instruct'},cost:{cheap:1,mid:1,strong:1}},
+  github:{name:'GitHub Models',api:'openai-compatible',endpoint:'https://models.github.ai/inference/chat/completions',chatUrl:'https://github.com/marketplace/models',tiers:{cheap:'openai/gpt-4.1-nano',mid:'openai/gpt-4.1-mini',strong:'openai/gpt-4.1'},cost:{cheap:1,mid:1,strong:2}},
+  cloudflare:{name:'Cloudflare Workers AI',api:'openai-compatible',endpoint:'https://api.cloudflare.com/client/v4/accounts/{accountId}/ai/v1/chat/completions',chatUrl:'https://dash.cloudflare.com/',tiers:{cheap:'@cf/meta/llama-3.1-8b-instruct',mid:'@cf/meta/llama-3.1-8b-instruct',strong:'@cf/meta/llama-3.3-70b-instruct-fp8-fast'},cost:{cheap:1,mid:1,strong:1},needsProjectId:true,projectLabel:'Account ID da Cloudflare'},
+  huggingface:{name:'Hugging Face',api:'openai-compatible',endpoint:'https://router.huggingface.co/v1/chat/completions',chatUrl:'https://huggingface.co/chat/',tiers:{cheap:'meta-llama/Llama-3.1-8B-Instruct',mid:'meta-llama/Llama-3.3-70B-Instruct',strong:'meta-llama/Llama-3.3-70B-Instruct'},cost:{cheap:1,mid:1,strong:1}},
   custom:{name:'API compatível com OpenAI',api:'openai-compatible',endpoint:'',chatUrl:'',tiers:{cheap:'',mid:'',strong:''},cost:{cheap:2,mid:2,strong:2}},
 };
 // Um campo só: a empresa é detectada pelo formato/prefixo da chave.
 // Sem seletor. Chave nunca sai da aba; detecção é local, sem sondar
 // empresa nenhuma com a chave da pessoa. Desconhecida = null (dito
 // na tela), nunca chutada pra outra empresa.
-export function detectProvider(raw=''){
+export function stripProviderHint(raw=''){
   const k=String(raw||'').trim().replace(/^Bearer\s+/i,'');
+  const m=k.match(/^(cerebras|sambanova|github|cloudflare|huggingface|mistral|watson):(.+)$/i);
+  return m?{provider:m[1].toLowerCase(),key:m[2].trim()}:{provider:null,key:k};
+}
+export function detectProvider(raw=''){
+  const {provider:hint,key:k}=stripProviderHint(raw);
+  if(hint)return hint;
   if(k.length<8)return null;
   if(/^AIza[\w-]{20,}$/.test(k))return 'gemini';
   if(/^sk-ant-/.test(k))return 'claude';
@@ -27,8 +38,19 @@ export function detectProvider(raw=''){
   if(/^nvapi-/.test(k))return 'nvidia';
   if(/^gsk_/.test(k))return 'groq';
   if(/^xai-/.test(k))return 'xai';
+  if(/^cskb?-/.test(k))return 'cerebras';
+  if(/^hf_/.test(k))return 'huggingface';
+  if(/^(ghp|gho|ghu|ghs|ghr)_/.test(k)||/^github_pat_/.test(k))return 'github';
   if(/^sk-[0-9a-f]{32}$/i.test(k))return 'deepseek';
   if(/^sk-(proj|svcacct)-/.test(k)||/^sk-[\w-]{40,}$/.test(k))return 'chatgpt';
+  // Formatos sem prefixo próprio: UUID é o formato da SambaNova;
+  // token de 40 é o da Cloudflare; 32 alfanumérico, Mistral; 44 com
+  // -/_ , Watson. Ambíguo de verdade? A pessoa força com prefixo
+  // "sambanova:" / "cloudflare:" / "mistral:" / "watson:" na frente
+  // da chave (stripProviderHint tira antes de enviar). Sem chute
+  // pra empresa com prefixo conhecido.
+  if(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(k))return 'sambanova';
+  if(/^[A-Za-z0-9_-]{40}$/.test(k))return 'cloudflare';
   if(/^[A-Za-z0-9]{32}$/.test(k))return 'mistral';
   if(/^[\w-]{44}$/.test(k)&&/[_-]/.test(k))return 'watson';
   return null;
@@ -160,7 +182,8 @@ export async function callProvider({provider,apiKey,model,endpoint,projectId,pro
     const d=await r.json().catch(()=>({})); if(!r.ok)throw httpError(d.errors?.[0]?.message||d.message||`IBM Watson respondeu ${r.status}.`,r.status);
     return d.choices?.[0]?.message?.content||'';
   }
-  const url=endpoint||p.endpoint; if(!url)throw new Error('Falta o endereço da API.');
+  let url=endpoint||p.endpoint; if(!url)throw new Error('Falta o endereço da API.');
+  if(url.includes('{accountId}')){if(!projectId)throw new Error('Falta o '+(p.projectLabel||'Account ID')+': cole no campo que abriu abaixo da chave.');url=url.replace('{accountId}',encodeURIComponent(projectId));}
   if(!/^https:\/\//i.test(url)&&!/^http:\/\/(localhost|127\.0\.0\.1)([:/]|$)/i.test(url))throw new Error('O endereço da API precisa ser https, pra chave não viajar aberta.');
   try{r=await F(url,{method:'POST',headers:{'Content-Type':'application/json',Authorization:`Bearer ${apiKey}`},body:JSON.stringify({model,messages:[{role:'user',content:prompt}],temperature:0.2,...(p.maxTokens?{max_tokens:p.maxTokens}:{})})});}
   catch{throw new Error(`${p.name} não respondeu do navegador (conexão ou bloqueio CORS).`);}
