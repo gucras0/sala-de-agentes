@@ -1,13 +1,15 @@
-import {PROVIDERS,detectProvider,stripProviderHint,localEndpoint,runSchool,classify,buildPrompt,trainSchool,memoryPrompt,examSchool,reportCard,notebookMarkdown,graduated,EXAMPLE_SCHOOL} from './escola.js?v=labs36';
-import {createMusic,SPOTIFY_PLAYLIST_URL} from './musica.js?v=labs36';
-import {extractBookText} from './livros.js?v=labs36';
-import {startBackgroundMatch,bgEvent,bgIdle,bgSession,drawBackground,recordTimelapse,saveSessionToLibrary,sessionLibrarySummary,setBackgroundEnabled,createApiMatch,joinApiPlayer,attachBook,mergeDailyDiary,formatPlayTime,streamerChannels,ADAMASTOR_EXAMPLE,parseTeacherParams} from './fundo.js?v=labs36';
+import {PROVIDERS,detectProvider,stripProviderHint,localEndpoint,runSchool,classify,buildPrompt,trainSchool,memoryPrompt,examSchool,reportCard,notebookMarkdown,graduated,EXAMPLE_SCHOOL} from './escola.js?v=labs37';
+import {createMusic,SPOTIFY_PLAYLIST_URL} from './musica.js?v=labs37';
+import {extractBookText} from './livros.js?v=labs37';
+import {startBackgroundMatch,bgEvent,bgIdle,bgSession,drawBackground,recordTimelapse,saveSessionToLibrary,sessionLibrarySummary,setBackgroundEnabled,createApiMatch,joinApiPlayer,attachBook,mergeDailyDiary,formatPlayTime,streamerChannels,ADAMASTOR_EXAMPLE,parseTeacherParams} from './fundo.js?v=labs37';
 // português, guarani em segundo, inglês em terceiro
 export const LANGS=[['pt','Português'],['gn',"Avañe'ẽ (guarani)"],['en','English'],['es','Español'],['fr','Français'],['ar','العربية'],['da','Dansk'],['de','Deutsch'],['zh','中文'],['ja','日本語'],['ru','Русский'],['sl','Slovenščina'],['uk','Українська'],['az','Azərbaycan'],['it','Italiano'],['rm','Rumantsch'],['fa','فارسی'],['af','Afrikaans'],['zu','isiZulu'],['xh','isiXhosa'],['id','Bahasa Indonesia'],['eo','Esperanto'],['sv','Svenska'],['ga','Gaeilge'],['jv','Basa Jawa'],['zh-TW','繁體中文'],['hi','हिन्दी'],['ko','한국어'],['tr','Türkçe'],['vi','Tiếng Việt'],['th','ไทย'],['pl','Polski'],['nl','Nederlands'],['he','עברית'],['tup','Tupi (tupinambá)'],['sux','Eme-ĝir15 (sumério)'],['ms','Bahasa Melayu']];
 const RTL=new Set(['ar','fa','he']);
 const $=s=>document.querySelector(s);
 let dict={},lang='pt';
 const t=k=>dict[k]||k;
+// Quota cheia não pode derrubar clique nenhum: guardar é best-effort.
+function saveLocal(key,value){try{localStorage.setItem(key,value);return true;}catch{return false;}}
 function applyDict(){
   document.documentElement.lang=lang;document.documentElement.dir=RTL.has(lang)?'rtl':'ltr';
   document.title=t('title');
@@ -17,10 +19,16 @@ function applyDict(){
   document.querySelectorAll('[data-i18n-title]').forEach(e=>e.title=t(e.dataset.i18nTitle));
   renderRooms();renderStats();renderLibrary();renderSessionLibrary();renderMemory();renderVoxelSide();showStep(guideStep,false);
 }
+let langToken=0;
 async function setLang(code){
-  lang=LANGS.some(l=>l[0]===code)?code:'pt';
-  try{dict=await(await fetch(`assets/i18n/${lang}.json?v=labs36`)).json();}catch{dict={};}
-  localStorage.setItem('sala-lang',lang);$('#lang').value=lang;applyDict();
+  const mine=++langToken; // troca rápida: só a última escolha aplica
+  const wanted=LANGS.some(l=>l[0]===code)?code:'pt';
+  let loaded={};
+  try{const ctl=new AbortController();const timer=setTimeout(()=>ctl.abort(),1500);
+   loaded=await(await fetch(`assets/i18n/${wanted}.json?v=labs37`,{signal:ctl.signal})).json();clearTimeout(timer);}catch{loaded={};}
+  if(mine!==langToken)return;
+  lang=wanted;dict=loaded;
+  saveLocal('sala-lang',lang);$('#lang').value=lang;applyDict();
 }
 // chaves: só memória da aba, nunca localStorage
 const keys={},models={},endpoints={};let projectId='';let teacherParams={};
@@ -87,7 +95,7 @@ function renderLibrary(){
   items.forEach((it,i)=>{const d=document.createElement('div');d.className='lib-item';
     const sp=document.createElement('span');sp.textContent=String(it.task||'').slice(0,90);d.append(sp);
     const b=document.createElement('button');b.className='secondary';b.textContent=t('delete');
-    b.onclick=()=>{const a=library();a.splice(i,1);localStorage.setItem('sala-library',JSON.stringify(a));renderLibrary();};
+    b.onclick=()=>{const a=library();a.splice(i,1);saveLocal('sala-library',JSON.stringify(a));renderLibrary();};
     d.append(b);box.append(d);});
 }
 let lastAnswer='',lastPrompt='';
@@ -116,7 +124,7 @@ async function addBooks(files){
    livros=livros.filter(l=>l.nome!==f.name);livros.push({nome:f.name,texto});}
   catch{falhas.push(f.name);}}
  livros=livros.slice(-10);
- try{localStorage.setItem('sala-livros',JSON.stringify(livros.map(l=>({nome:l.nome,texto:l.texto.slice(0,20000)}))));}catch{}
+ try{saveLocal('sala-livros',JSON.stringify(livros.map(l=>({nome:l.nome,texto:l.texto.slice(0,20000)}))));}catch{}
  if(!livros.length){if(falhas.length)status.textContent=falhas.join(', ')+': '+t('error');return;}
  $('#code').value=livros.map(l=>'📚 '+l.nome+'\n'+l.texto).join('\n\n').slice(0,30000);
  $('#topic').value=livros[0].nome.replace(/\.[^.]+$/,'');
@@ -139,7 +147,7 @@ function renderSubjects(){const e=$('#subjects');if(!e)return;e.replaceChildren(
   e.append(b);}}
 function memory(){try{return JSON.parse(localStorage.getItem('sala-memory')||'{"examples":[],"glossary":[]}');}catch{return{examples:[],glossary:[]};}}
 function recordAttempts(list=[]){const a=storedList('sala-attempts');
- a.push(...list.map(x=>({provider:x.provider,name:x.name,ok:!!x.ok,score:x.score})));localStorage.setItem('sala-attempts',JSON.stringify(a.slice(-500)));renderReport();}
+ a.push(...list.map(x=>({provider:x.provider,name:x.name,ok:!!x.ok,score:x.score})));saveLocal('sala-attempts',JSON.stringify(a.slice(-500)));renderReport();}
 function exams(){try{return JSON.parse(localStorage.getItem('sala-exams')||'[]');}catch{return[];}}
 function renderReport(){const e=$('#report');if(!e)return;const a=storedList('sala-attempts');
  const r=reportCard(a);e.textContent=r.length?r.map(x=>`${x.name}: ${x.ok}/${x.tries} (${x.rate}%)${x.avg!=null?` · ${t('score')} ${x.avg}`:''}`).join('\n'):t('empty');
@@ -162,7 +170,7 @@ async function send(){
       lastAnswer=res.answer;out.textContent=res.answer;
       status.textContent=`${t('route')}: ${res.chosen.name} · ${res.chosen.model} (${t(res.chosen.tier)}) · ${res.estimate?res.estimate.tokens.total.min+'–'+res.estimate.tokens.total.max:res.tokens} ${t('estTokens')} · ${res.escalated?t('escalated'):t('firstTry')}`;
       bgProgress('pronto',100);recordAttempts(res.attempts);const s=stats();s.tasks++;s.calls+=res.attempts.length;s.saved+=res.saved;
-      localStorage.setItem('sala-stats',JSON.stringify(s));renderStats();
+      saveLocal('sala-stats',JSON.stringify(s));renderStats();
     }else{
       out.textContent=lastPrompt;
       status.textContent=res.attempts.length?`${t('error')}: ${res.attempts.at(-1).error||''}`:t('noKey');
@@ -236,10 +244,10 @@ async function bgFinish(){
  if(bgSaved||!bgMatch?.done||!voxelOn)return;bgSaved=true;clearInterval(bgTimer);
  const session=bgSession(bgMatch);
  try{const diario=mergeDailyDiary(JSON.parse(localStorage.getItem('sala-diario')||'[]'),session.diary);
-  localStorage.setItem('sala-diario',JSON.stringify(diario));}catch{}
- try{localStorage.setItem('sala-partida-sessao',JSON.stringify(session));
+  saveLocal('sala-diario',JSON.stringify(diario));}catch{}
+ try{saveLocal('sala-partida-sessao',JSON.stringify(session));
   const lib=saveSessionToLibrary(JSON.parse(localStorage.getItem('sala-partida-biblioteca')||'[]'),session);
-  localStorage.setItem('sala-partida-biblioteca',JSON.stringify(lib));renderSessionLibrary();}catch{}
+  saveLocal('sala-partida-biblioteca',JSON.stringify(lib));renderSessionLibrary();}catch{}
  const dl=(name,blob)=>{const a=document.createElement('a');a.href=URL.createObjectURL(blob);
   a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);};
  dl('escola-partida-sessao.json',new Blob([JSON.stringify(session,null,2)],{type:'application/json'}));
@@ -260,12 +268,12 @@ function renderSessionLibrary(){
    downloadBlob('escola-partida-sessao.json',new Blob([JSON.stringify(s,null,2)],{type:'application/json'}));};
   d.append(sp,b);box.append(d);}
 }
-function init(){
+async function init(){
   const sel=$('#lang');
   for(const[code,name]of LANGS){const o=document.createElement('option');o.value=code;o.textContent=name;sel.append(o);}
   sel.onchange=()=>setLang(sel.value);
   const sys=(navigator.language||'pt').toLowerCase().split('-')[0];
-  setLang(localStorage.getItem('sala-lang')||(LANGS.some(l=>l[0]===sys)?sys:'pt'));
+  await setLang((()=>{try{return localStorage.getItem('sala-lang')}catch{return null}})()||(LANGS.some(l=>l[0]===sys)?sys:'pt')); // dicionário pronto antes do resto (com teto de 1,5s no fetch)
   $('#send').onclick=send;$('#guideNext').onclick=guideNext;$('#guideBack').onclick=()=>showStep(guideStep-1);
   $('#newTask').onclick=()=>{$('#task').value='';$('#code').value='';$('#answer').textContent='';$('#status').textContent='';showStep(1);$('#task').focus()};
   $('#seeMinecraft').onclick=e=>{let tem=livros.length>0;
@@ -283,11 +291,11 @@ $('#voxelBubble')?.addEventListener('click',()=>{voxelSideOpen=!voxelSideOpen;re
 const voxelToggle=$('#voxelOn');voxelToggle.checked=voxelOn;
 const iaLabsOn=$('#iaLabsOn');if(iaLabsOn){iaLabsOn.checked=voxelOn;iaLabsOn.onchange=()=>{voxelToggle.checked=iaLabsOn.checked;voxelToggle.dispatchEvent(new Event('change'));};}
   voxelToggle.onchange=()=>{voxelOn=voxelToggle.checked;const il=$('#iaLabsOn');if(il)il.checked=voxelOn;
-   try{localStorage.setItem('sala-voxel-on',voxelOn?'1':'0');}catch{}
+   try{saveLocal('sala-voxel-on',voxelOn?'1':'0');}catch{}
    if(bgMatch)setBackgroundEnabled(bgMatch,voxelOn);
    if(!voxelOn){clearInterval(bgTimer);if(bgCanvas)bgCanvas.hidden=true;
     if(bgMatch)try{const diario=mergeDailyDiary(JSON.parse(localStorage.getItem('sala-diario')||'[]'),bgSession(bgMatch).diary);
-     localStorage.setItem('sala-diario',JSON.stringify(diario));}catch{}
+     saveLocal('sala-diario',JSON.stringify(diario));}catch{}
     renderVoxelSide();}
    else{ // ON sem livro: mundo/stream ligam mesmo assim
     if(!bgMatch){bgMatch=createApiMatch();bgSaved=false;
@@ -303,7 +311,7 @@ const iaLabsOn=$('#iaLabsOn');if(iaLabsOn){iaLabsOn.checked=voxelOn;iaLabsOn.onc
   $('#example').onclick=()=>{$('#task').value=t('exampleTask');$('#code').value='function soma(a,b){return a+b}';showStep(3);send();};
   $('#copy').onclick=async()=>{$('#status').textContent=await copyText(lastAnswer||$('#answer').textContent)?t('copied'):t('error');};
   $('#copyPrompt').onclick=async()=>{$('#status').textContent=await copyText(lastPrompt||buildPrompt($('#task').value,$('#code').value))?t('copied'):t('error');};
-  $('#saveTask').onclick=()=>{const a=library();a.unshift({task:$('#task').value,code:$('#code').value,at:Date.now()});localStorage.setItem('sala-library',JSON.stringify(a.slice(0,200)));renderLibrary();};
+  $('#saveTask').onclick=()=>{const a=library();a.unshift({task:$('#task').value,code:$('#code').value,at:Date.now()});saveLocal('sala-library',JSON.stringify(a.slice(0,200)));renderLibrary();};
   $('#train').onclick=async()=>{const topic=$('#topic').value.trim();if(!topic){$('#topic').focus();return;}
   $('#train').disabled=true;$('#trainStatus').textContent=t('working');
   const ev=ev=>{const el=document.querySelector(`#room-${ev.provider} .status`);if(el)el.textContent=ev.type==='start'?`${t('working')} ${ev.model}`:ev.type==='done'?t('done'):t('failed');};
@@ -312,7 +320,7 @@ const iaLabsOn=$('#iaLabsOn');if(iaLabsOn){iaLabsOn.checked=voxelOn;iaLabsOn.onc
    $('#teacherOut').textContent=r.teacher?.answer||t('noKey');
    if(r.example){const m=memory();m.examples.push(r.example);
      for(const g of r.learned)if(!m.glossary.some(x=>x.term.toLowerCase()===g.term.toLowerCase()))m.glossary.push(g);
-     localStorage.setItem('sala-memory',JSON.stringify({examples:m.examples.slice(-50),glossary:m.glossary.slice(-300)}));renderMemory();}
+     saveLocal('sala-memory',JSON.stringify({examples:m.examples.slice(-50),glossary:m.glossary.slice(-300)}));renderMemory();}
    $('#learned').textContent=r.learned.map(g=>`${g.term} = ${g.meaning}`).join('\n')||t('empty');
    $('#trainStatus').textContent=r.teacher?.answer?t('done'):t('noKey');
   }catch(e){$('#trainStatus').textContent=`${t('error')}: ${e.message||e}`;}
@@ -325,7 +333,7 @@ $('#loadExample').onclick=()=>{renderSubjects();const topic=lang==='pt'?EXAMPLE_
   try{const r=await examSchool({topic,keys,models,endpoints,projectId,onEvent:ev,teacherParams});
    $('#examOut').textContent=[r.questions?.answer,r.answers?.answer,r.grading?.answer].filter(Boolean).join('\n\n')||r.prompt||t('noKey');
    recordAttempts([...(r.questions?.attempts||[]),...(r.answers?.attempts||[]),...(r.grading?.attempts||[])]);
-   if(r.score!=null){const a=exams();a.push({topic,score:r.score,grading:r.grading.answer,at:Date.now()});localStorage.setItem('sala-exams',JSON.stringify(a.slice(-100)));}
+   if(r.score!=null){const a=exams();a.push({topic,score:r.score,grading:r.grading.answer,at:Date.now()});saveLocal('sala-exams',JSON.stringify(a.slice(-100)));}
    $('#examStatus').textContent=r.score!=null?`${t('score')}: ${r.score}/10 ${r.score>=7?'· '+t('passed'):''}`:t('noKey');renderReport();
   }catch(e){$('#examStatus').textContent=`${t('error')}: ${e.message||e}`;}
   $('#exam').disabled=false;};
@@ -334,18 +342,16 @@ $('#loadExample').onclick=()=>{renderSubjects();const topic=lang==='pt'?EXAMPLE_
   $('#clearMemory').onclick=()=>{localStorage.removeItem('sala-memory');renderMemory();};
   $('#clearStats').onclick=()=>{localStorage.removeItem('sala-stats');renderStats();};
   $('#spotify').href=SPOTIFY_PLAYLIST_URL;
-  try{const music=createMusic({bgMount:$('#music')});const mt=$('#musicOn');try{mt.checked=localStorage.getItem('sala-musica-on')!=='0'}catch{}const apply=()=>music.setEnabled(mt.checked);mt.onchange=()=>{try{localStorage.setItem('sala-musica-on',mt.checked?'1':'0')}catch{}apply()};apply();}catch{}
-  const rc=$('#repairCache');if(rc)rc.onclick=async()=>{const m=await import('./qualidade.js?v=labs36');await m.repairCache(window.caches,['sala-agentes-']);location.reload()};
-  if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js?v=labs36',{updateViaCache:'none'}).catch(()=>{});
+  try{const music=createMusic({bgMount:$('#music')});const mt=$('#musicOn');try{mt.checked=localStorage.getItem('sala-musica-on')!=='0'}catch{}const apply=()=>music.setEnabled(mt.checked);mt.onchange=()=>{try{saveLocal('sala-musica-on',mt.checked?'1':'0')}catch{}apply()};apply();}catch{}
+  const rc=$('#repairCache');if(rc)rc.onclick=async()=>{const m=await import('./qualidade.js?v=labs37');await m.repairCache(window.caches,['sala-agentes-']);location.reload()};
+  if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js?v=labs37',{updateViaCache:'none'}).catch(()=>{});
+  {const fs=document.querySelector('#freeSearch');if(fs)fs.oninput=()=>{const q=fs.value.toLowerCase();document.querySelectorAll('#freeIndex li').forEach(li=>li.hidden=!li.dataset.free.includes(q));};}
+  // Upload de parâmetros do professor: vale nas chamadas da
+  // professora (treino/prova). Chave de API no arquivo é ignorada.
+  {const f=document.querySelector('#teacherParamsFile');
+   if(f)f.onchange=async()=>{const file=f.files?.[0];if(!file)return;
+    const{params,ignored}=parseTeacherParams(await file.text());teacherParams=params;
+    const st=document.querySelector('#teacherParamsStatus');
+    if(st)st.textContent=JSON.stringify(params)+(ignored.length?' · ignorado: '+ignored.join(', '):'');};}
 }
 init();
-
-{const fs=document.querySelector('#freeSearch');if(fs)fs.oninput=()=>{const q=fs.value.toLowerCase();document.querySelectorAll('#freeIndex li').forEach(li=>li.hidden=!li.dataset.free.includes(q));};}
-
-// Upload de parâmetros do professor: vale nas chamadas da
-// professora (treino/prova). Chave de API no arquivo é ignorada.
-{const f=document.querySelector('#teacherParamsFile');
- if(f)f.onchange=async()=>{const file=f.files?.[0];if(!file)return;
-  const{params,ignored}=parseTeacherParams(await file.text());teacherParams=params;
-  const st=document.querySelector('#teacherParamsStatus');
-  if(st)st.textContent=JSON.stringify(params)+(ignored.length?' · ignorado: '+ignored.join(', '):'');};}

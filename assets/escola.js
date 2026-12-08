@@ -1,5 +1,5 @@
 // Escola das IAs — roteamento que economiza fichinha.
-import {assertEgressUrl,egressAllowed,egressDestination} from './qualidade.js?v=labs36';
+import {assertEgressUrl,egressAllowed,egressDestination} from './qualidade.js?v=labs37';
 // Tarefa simples vai pra IA barata; difícil, pra forte. Se a barata
 // falhar ou responder curto demais, a próxima sala assume.
 export const PROVIDERS = {

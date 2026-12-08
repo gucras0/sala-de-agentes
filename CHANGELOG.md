@@ -1,3 +1,11 @@
+## ?v=labs37 — Quota, idioma sem corrida e listeners no init (08/12/2026)
+
+- **Quota não derruba clique:** todo guardar no aparelho passa pelo `saveLocal` com rede — armazenamento cheio não quebra mais salvar tarefa, boletim, estatísticas, memória, prova nem a escolha de idioma. Guardar virou best-effort, como já era nos livros.
+- **Idioma sem corrida:** trocar de língua rápido aplica só a última escolha (token de sequência); o dicionário tem teto de 1,5 s pra baixar e a abertura espera ele antes do resto, sem travar se a rede falhar.
+- **Listeners no lugar:** busca de IA gratuita e upload de parâmetros do professor saíram do nível solto do módulo e moram dentro do `init()`, igual ao resto.
+- **Versão:** index, módulos e testes casados em `labs37`.
+- **Testes:** `tests/revisao-quota-lang.test.mjs` trava as três correções.
+
 ## ?v=labs36 — qualidade.js: missingGlyphs, egress, TMX e cleanup (08/12/2026)
 
 - **`missingGlyphs` defensivo:** `supported` inválido (número, objeto solto, booleano) ou função que quebra não derruba mais a auditoria — sem cobertura conhecida, tudo conta como faltando. Nunca finge que a fonte cobre a letra.
