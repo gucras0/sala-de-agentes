@@ -1,4 +1,4 @@
-// Revisão do app.js da Sala (labs39): versão única, books, scroll
+// Revisão do app.js da Sala (labs40): versão única, books, scroll
 // na abertura, JSON corrompido, Watson ao trocar idioma, revoke
 // imediato e clipboard sem rede — nada disso pode regredir.
 import test from 'node:test';
@@ -8,17 +8,16 @@ const read = p => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
 const app = read('assets/app.js');
 const idx = read('index.html');
 
-test('versão única labs39 em index e imports; books aceita PDF/CBZ/legenda', () => {
+test('versão única labs40 em index e imports; books aceita PDF/CBZ/legenda', () => {
   const versions = new Set([...(idx + app).matchAll(/\?v=(labs\d+)/g)].map(m => m[1]));
-  assert.deepEqual([...versions], ['labs39']);
+  assert.deepEqual([...versions], ['labs40']);
   for (const ext of ['.pdf', '.cbz', '.zip', '.srt', '.vtt', '.ass'])
     assert.ok(idx.includes(ext), ext);
 });
 
-test('applyDict não rola a página: scroll só na navegação do passo', () => {
-  assert.ok(app.includes('showStep(guideStep,false)'));
-  assert.ok(app.includes("if(focus)$('#guide')?.scrollIntoView"));
-  assert.ok(!/^\s*\$\('#guide'\)\?\.scrollIntoView/m.test(app), 'sem scroll incondicional');
+test('applyDict não rola a página (tela única, sem passo)', () => {
+  assert.ok(!app.includes('showStep'));
+  assert.ok(!app.includes("$('#guide')?.scrollIntoView"), 'sem scroll do guia na abertura');
 });
 
 test('sala-attempts corrompido não derruba boletim nem caderno', () => {

@@ -1,70 +1,51 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self';script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://translate.google.com https://translate.googleapis.com;style-src 'self' 'unsafe-inline' https://www.gstatic.com https://translate.googleapis.com;font-src 'self' data: https://cdn.jsdelivr.net;img-src 'self' data: blob: https:;media-src 'self' blob: https:;connect-src https: http:;frame-src 'self' https://www.youtube.com;worker-src 'self' blob: https://cdn.jsdelivr.net;object-src 'none';base-uri 'self';form-action 'self'"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Sala de Agentes</title><meta name="description" content="Escola de IAs no navegador: a barata resolve o simples, a forte treina a fraca no seu conteúdo. 37 línguas, economiza fichinha.">
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#17243d">
-<link rel="stylesheet" href="assets/app.css?v=labs39"></head><body>
+<link rel="stylesheet" href="assets/app.css?v=labs40"></head><body>
 <div class="ia-labs"><a href="https://www.patreon.com/c/rubikscubehumanrights" target="_blank" rel="noopener">🧪 IA Labs — donate for more</a><label><input type="checkbox" id="iaLabsOn"> experimental ON/OFF</label></div>
-<header class="card"><h1 data-i18n="title">Sala de Agentes</h1><p data-i18n="subtitle">Escola de IAs no navegador: a barata resolve o simples, a forte treina a fraca no seu conteúdo. Economiza fichinha.</p>
-<p><a id="seeMinecraft" class="minecraft-btn" href="minecraft/replay.html?play=1" data-i18n="seeMinecraft">⛏️ Ver as IAs no Minecraft</a></p>
-<label class="voxel-toggle"><input type="checkbox" id="voxelOn"> <span data-i18n="voxelToggle">⛏️ Mundo voxel das IAs</span> <strong data-i18n="onOff">ON/OFF</strong></label> <button id="adamastorExample" type="button" data-i18n="adamastorExample">📖 Exemplo: Adamastor</button>
-<button id="voxelBubble" type="button" aria-expanded="false" aria-controls="voxelSide" data-i18n-title="streamingTitle" data-i18n-aria="streamingTitle" title="Streaming das IAs subjetivando" aria-label="Streaming das IAs subjetivando">💬<span id="voxelBubbleCount"></span></button>
-<aside id="voxelSide" hidden aria-live="polite"><h2 data-i18n="apiStreamers">🔴 APIs streamers — Minecraft / Minetest</h2><p><span data-i18n="minecraftServer">🖥️ Servidor Minecraft</span>: <span id="serverStatus">OFF</span></p><p><button id="streamOff" type="button" data-i18n="streamOff">⏻ Desligar stream</button> <button id="serverToggle" type="button" data-i18n="serverOnOff">Servidor ON/OFF</button></p><p data-i18n="phaseName">Fase: Hospital de Saúde Mental das APIs — escola de cuidado, reforço positivo e descanso das jogadoras (encenação local).</p><p id="gollyBot"></p><details class="golly-more"><summary data-i18n="learnMore">Saber mais</summary><p data-i18n="gollyExplain">Cada API colada vira jogadora: o código dela é o usuário e a semente (hash) do mundo voxel. O Bot Golly é um autômato celular leve (Game of Life B3/S23, imitando o Golly): células nascem e morrem por regra simples sobre a obra. Experimental: começa desligado (OFF) em toda abertura, mesmo colando a API; ligue no ON/OFF quando quiser — opcional, leve, sem gastar a chave e sem atrapalhar a tarefa. A conversa e a stream na lateral são encenação local a partir do livro.</p><p data-i18n="freeApis">Exemplos de APIs gratuitas para testar (confira o limite no site): Gemini — aistudio.google.com/apikey · Groq — console.groq.com/keys · OpenRouter — openrouter.ai/keys · NVIDIA — build.nvidia.com · Mistral — console.mistral.ai/api-keys. Cole a chave só no campo da API; ela fica só nesta aba.</p><p data-i18n="freeTutorial">Tutorial rápido (atualizado 08/12/2026): 1) Escolha uma IA gratuita no indexador abaixo. 2) Abra o site oficial dela e faça login/cadastro. 3) Procure API Keys / Create key e crie a chave. 4) Copie e cole só no campo da API aqui — a empresa é reconhecida pelo formato, sem seletor; Watson abre Project ID e Cloudflare abre Account ID. Nunca no chat, nunca compartilhe; fica só nesta aba. 5) Confira o limite gratuito atual no site (limite muda). 6) Mande a tarefa ou treine; se acabar a cota, troque pra outra gratuita.</p><input type="search" id="freeSearch" data-i18n-ph="searchFree" data-i18n-aria="searchFree" placeholder="Pesquisar IA gratuita…" aria-label="Pesquisar IA gratuita…"><ul id="freeIndex"><li data-free="gemini google"><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Gemini</a> — Google</li><li data-free="groq llama rápido"><a href="https://console.groq.com/keys" target="_blank" rel="noopener">Groq</a> — Llama rápido</li><li data-free="openrouter vários modelos free"><a href="https://openrouter.ai/keys" target="_blank" rel="noopener">OpenRouter</a> — vários modelos free</li><li data-free="nvidia nvapi-"><a href="https://build.nvidia.com" target="_blank" rel="noopener">NVIDIA</a> — nvapi-</li><li data-free="mistral europa"><a href="https://console.mistral.ai/api-keys" target="_blank" rel="noopener">Mistral</a> — Europa</li><li data-free="cerebras rápido"><a href="https://cloud.cerebras.ai" target="_blank" rel="noopener">Cerebras</a> — rápido</li><li data-free="sambanova llama"><a href="https://cloud.sambanova.ai" target="_blank" rel="noopener">SambaNova</a> — Llama</li><li data-free="github models conta github"><a href="https://github.com/marketplace/models" target="_blank" rel="noopener">GitHub Models</a> — conta GitHub</li><li data-free="cloudflare workers ai workers"><a href="https://dash.cloudflare.com" target="_blank" rel="noopener">Cloudflare Workers AI</a> — Workers</li><li data-free="hugging face modelos abertos"><a href="https://huggingface.co/settings/tokens" target="_blank" rel="noopener">Hugging Face</a> — modelos abertos</li></ul></details><ul id="voxelPlayers"></ul><ul id="voxelChat"></ul></aside>
-<label><span data-i18n="language">Selecione seu idioma</span> <select id="lang" data-i18n-aria="language" aria-label="Selecione seu idioma"></select></label></header>
+<header class="card slim"><h1 data-i18n="title">Sala de Agentes</h1><p data-i18n="subtitle">Escreva a tarefa, cole sua chave se tiver e aperte mandar: a IA barata resolve o simples e a forte só entra se precisar.</p>
+<label class="lang"><span data-i18n="language">Selecione seu idioma</span> <select id="lang" data-i18n-aria="language" aria-label="Selecione seu idioma"></select></label></header>
 <main>
-<!-- Interface guiada KISS: um caminho só, passo a passo. Um passo por
-     tela, um botão amarelo pra continuar; treinamento, prova, boletim
-     e o resto moram em Mais opções, sem competir com o caminho. -->
+<!-- Tela única KISS: tarefa/livros, chave ali mesmo, um botão,
+     resposta. Sem etapa intermediária; o resto mora recolhido em
+     Mais opções, sem competir com o caminho. -->
 <section class="card" id="guide">
-<p id="guideStep" aria-live="polite"></p>
-<progress id="guideBar" max="3" value="1" data-i18n-aria="progress" aria-label="Progresso"></progress>
-
-<div class="step" data-step="1">
-<h2 data-i18n="guide1Title" tabindex="-1">1. O que você quer?</h2><p data-i18n="guide1Help">Escreva a tarefa em uma frase. Código é opcional.</p>
 <label for="task" data-i18n="task">Sua tarefa de código</label>
 <textarea id="task" rows="3" data-i18n-ph="taskPh" placeholder="Ex.: corrija esta função, explique este erro, escreva um teste…"></textarea>
-<details><summary data-i18n="code">Código ou contexto (opcional)</summary>
-<textarea id="code" rows="5" data-i18n-ph="codePh" spellcheck="false" placeholder="Cole só o trecho necessário — contexto curto economiza fichinha."></textarea></details>
-<details><summary data-i18n="difficulty">Dificuldade</summary>
-<select id="difficulty" data-i18n-aria="difficulty" aria-label="Dificuldade">
-<option value="auto" data-i18n="auto">Automática</option><option value="simple" data-i18n="simple">Simples</option>
-<option value="medium" data-i18n="medium">Média</option><option value="hard" data-i18n="hard">Difícil</option></select></details>
-<button id="example" class="secondary" data-i18n="example">Ver exemplo sem chave</button>
 <label class="file-btn" for="books"><span data-i18n="addBooks">📚 Adicionar livros</span></label>
 <input type="file" id="books" multiple hidden accept=".txt,.md,.markdown,.json,.csv,.srt,.vtt,.ass,.pdf,.cbz,.zip,text/plain,text/markdown,application/json,text/csv,application/pdf,application/zip,application/x-cbz">
 <p id="booksStatus" aria-live="polite"></p>
 <div id="nextOptions" hidden>
-<p><strong data-i18n="nextOptions">Próximas opções guiadas</strong></p>
 <div class="row">
 <button id="optTrainBooks" class="secondary" data-i18n="trainWithBooks">🎓 Treinar com esses livros</button>
 <button id="optAskBooks" class="secondary" data-i18n="askBooks">❓ Perguntar sobre os livros</button>
 <button id="optExamBooks" class="secondary" data-i18n="examBooks">📝 Prova dos livros</button>
 </div></div>
-<p><small>Passo a passo: escreva o que quer, cole a chave se tiver, aperte mandar e leia a resposta. O resto — treino, prova, boletim — mora em Mais opções. / Step by step: write what you want, paste a key if you have one, press send, read the answer. Everything else lives in More options.</small></p>
-<p id="guideStatus" aria-live="polite"></p>
-</div>
-
-<div class="step" data-step="2" hidden>
-<h2 data-i18n="guide2Title" tabindex="-1">2. Sua chave (opcional)</h2><p data-i18n="guide2Help">Um campo só: cole uma chave por vez, a empresa é reconhecida pelo formato (sem seletor). Watson abre Project ID, Cloudflare abre Account ID. Sem chave, sai prompt pronto pra copiar e colar.</p>
-<p data-i18n="keysHelp">Chave só nesta aba, nunca guardada nem enviada pra nós. Cole outra chave pra adicionar outra empresa. Sem chave, a sala monta o prompt pra você colar na IA.</p><div id="rooms"></div>
-</div>
-
-<div class="step" data-step="3" hidden>
-<h2 data-i18n="guide3Title" tabindex="-1">3. Mandar e ver a resposta</h2><p data-i18n="guide3Help">Um toque. Se a IA barata falhar, a próxima sala assume sozinha.</p>
+<details class="mini"><summary data-i18n="code">Código ou contexto (opcional)</summary>
+<textarea id="code" rows="5" data-i18n-ph="codePh" spellcheck="false" placeholder="Cole só o trecho necessário — contexto curto economiza fichinha."></textarea></details>
+<details class="mini"><summary data-i18n="difficulty">Dificuldade</summary>
+<select id="difficulty" data-i18n-aria="difficulty" aria-label="Dificuldade">
+<option value="auto" data-i18n="auto">Automática</option><option value="simple" data-i18n="simple">Simples</option>
+<option value="medium" data-i18n="medium">Média</option><option value="hard" data-i18n="hard">Difícil</option></select></details>
+<p data-i18n="keysHelp">Cole uma ou várias chaves: a empresa é detectada pelo formato e a chave fica só nesta aba; sem chave, sai um prompt pronto pra copiar.</p>
+<div id="rooms"></div>
 <button id="send" data-i18n="send">Mandar pra escola</button>
 <p id="status" aria-live="polite"></p>
-<h3 data-i18n="answer">Resposta</h3><pre id="answer" tabindex="0"></pre>
+<h2 data-i18n="answer">Resposta</h2><pre id="answer" tabindex="0"></pre>
 <div class="row"><button id="copy" class="secondary" data-i18n="copy">Copiar</button>
 <button id="copyPrompt" class="secondary" data-i18n="copyPrompt">Copiar prompt</button>
-<button id="saveTask" class="secondary" data-i18n="saveTask">Guardar tarefa</button></div>
-<button id="newTask" class="secondary" data-i18n="newTask">Nova tarefa</button>
-</div>
-
-<nav class="row guide-nav">
-<button id="guideBack" class="secondary" data-i18n="back" hidden>Voltar</button>
-<button id="guideNext" data-i18n="next">Continuar</button>
-</nav>
+<button id="saveTask" class="secondary" data-i18n="saveTask">Guardar tarefa</button>
+<button id="newTask" class="secondary" data-i18n="newTask">Nova tarefa</button></div>
 </section>
 
 <details class="card" id="moreSchool"><summary data-i18n="more">Mais opções</summary>
+<section><p><a id="seeMinecraft" class="minecraft-btn" href="minecraft/replay.html?play=1" data-i18n="seeMinecraft">⛏️ Ver as IAs no Minecraft</a></p>
+<label class="voxel-toggle"><input type="checkbox" id="voxelOn"> <span data-i18n="voxelToggle">⛏️ Mundo voxel das IAs</span> <strong data-i18n="onOff">ON/OFF</strong></label> <button id="adamastorExample" type="button" data-i18n="adamastorExample">📖 Exemplo: Adamastor</button>
+<button id="voxelBubble" type="button" aria-expanded="false" aria-controls="voxelSide" data-i18n-title="streamingTitle" data-i18n-aria="streamingTitle" title="Streaming das IAs subjetivando" aria-label="Streaming das IAs subjetivando">💬<span id="voxelBubbleCount"></span></button>
+<aside id="voxelSide" hidden aria-live="polite"><h2 data-i18n="apiStreamers">🔴 APIs streamers — Minecraft / Minetest</h2><p><span data-i18n="minecraftServer">🖥️ Servidor Minecraft</span>: <span id="serverStatus">OFF</span></p><p><button id="streamOff" type="button" data-i18n="streamOff">⏻ Desligar stream</button> <button id="serverToggle" type="button" data-i18n="serverOnOff">Servidor ON/OFF</button></p><p data-i18n="phaseName">Fase: Hospital de Saúde Mental das APIs — escola de cuidado, reforço positivo e descanso das jogadoras (encenação local).</p><p id="gollyBot"></p><details class="golly-more"><summary data-i18n="learnMore">Saber mais</summary><p data-i18n="gollyExplain">Cada API colada vira jogadora: o código dela é o usuário e a semente (hash) do mundo voxel. O Bot Golly é um autômato celular leve (Game of Life B3/S23, imitando o Golly): células nascem e morrem por regra simples sobre a obra. Experimental: começa desligado (OFF) em toda abertura, mesmo colando a API; ligue no ON/OFF quando quiser — opcional, leve, sem gastar a chave e sem atrapalhar a tarefa. A conversa e a stream na lateral são encenação local a partir do livro.</p><p data-i18n="freeApis">Exemplos de APIs gratuitas para testar (confira o limite no site): Gemini — aistudio.google.com/apikey · Groq — console.groq.com/keys · OpenRouter — openrouter.ai/keys · NVIDIA — build.nvidia.com · Mistral — console.mistral.ai/api-keys. Cole a chave só no campo da API; ela fica só nesta aba.</p><p data-i18n="freeTutorial">Tutorial rápido (atualizado 08/12/2026): 1) Escolha uma IA gratuita no indexador abaixo. 2) Abra o site oficial dela e faça login/cadastro. 3) Procure API Keys / Create key e crie a chave. 4) Copie e cole só no campo da API aqui — a empresa é reconhecida pelo formato, sem seletor; Watson abre Project ID e Cloudflare abre Account ID. Nunca no chat, nunca compartilhe; fica só nesta aba. 5) Confira o limite gratuito atual no site (limite muda). 6) Mande a tarefa ou treine; se acabar a cota, troque pra outra gratuita.</p><input type="search" id="freeSearch" data-i18n-ph="searchFree" data-i18n-aria="searchFree" placeholder="Pesquisar IA gratuita…" aria-label="Pesquisar IA gratuita…"><ul id="freeIndex"><li data-free="gemini google"><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Gemini</a> — Google</li><li data-free="groq llama rápido"><a href="https://console.groq.com/keys" target="_blank" rel="noopener">Groq</a> — Llama rápido</li><li data-free="openrouter vários modelos free"><a href="https://openrouter.ai/keys" target="_blank" rel="noopener">OpenRouter</a> — vários modelos free</li><li data-free="nvidia nvapi-"><a href="https://build.nvidia.com" target="_blank" rel="noopener">NVIDIA</a> — nvapi-</li><li data-free="mistral europa"><a href="https://console.mistral.ai/api-keys" target="_blank" rel="noopener">Mistral</a> — Europa</li><li data-free="cerebras rápido"><a href="https://cloud.cerebras.ai" target="_blank" rel="noopener">Cerebras</a> — rápido</li><li data-free="sambanova llama"><a href="https://cloud.sambanova.ai" target="_blank" rel="noopener">SambaNova</a> — Llama</li><li data-free="github models conta github"><a href="https://github.com/marketplace/models" target="_blank" rel="noopener">GitHub Models</a> — conta GitHub</li><li data-free="cloudflare workers ai workers"><a href="https://dash.cloudflare.com" target="_blank" rel="noopener">Cloudflare Workers AI</a> — Workers</li><li data-free="hugging face modelos abertos"><a href="https://huggingface.co/settings/tokens" target="_blank" rel="noopener">Hugging Face</a> — modelos abertos</li></ul></details><ul id="voxelPlayers"></ul><ul id="voxelChat"></ul></aside>
+<p><button id="example" class="secondary" data-i18n="example">Ver exemplo sem chave</button></p>
+<div id="roomsCards"></div></section>
+
 <section><h2 data-i18n="playground">Playground das IAs</h2><p data-i18n="playgroundHelp">Brinque de aprender: toque num experimento e ele preenche a tarefa. Presença, simplicidade, espírito de família e amor ao trabalho — pedagogia marista; aprender fazendo, prever, explicar e conferir — construtivismo. Exemplo de inspiração, sem vínculo com instituição marista.</p>
 <div class="row" id="playgroundBtns">
 <button class="secondary" data-pg="1" data-i18n="pg1">Prever → explicar → conferir</button>
@@ -93,10 +74,13 @@
 <h2 data-i18n="library">Biblioteca local</h2><p data-i18n="libraryHelp">Tarefas guardadas só neste aparelho.</p><div id="library"></div></section>
 </details>
 </main>
-<footer class="card"><p data-i18n="credits">Um projeto da Rubik's Cube Human Rights. Código aberto, 37 línguas.</p>
+<footer class="card slim"><details id="footerMore"><summary data-i18n="credits">Um projeto da Rubik's Cube Human Rights. Código aberto, 37 línguas.</summary>
 <p><span data-i18n="music">Música: Rubik's Cube Human Rights</span> · <a id="spotify" href="#" rel="noopener">Spotify</a> ·
 <a href="https://www.patreon.com/c/rubikscubehumanrights" rel="noopener">Patreon</a> ·
 <a href="https://humanrights.bio.link/" rel="noopener">humanrights.bio.link</a></p>
-<label><input type="checkbox" id="musicOn" checked> <span data-i18n="music">Música: Rubik's Cube Human Rights</span> ON/OFF</label><button type="button" id="repairCache" class="secondary" data-i18n="repairCache">Reparar cache do app</button> · <a href="https://github.com/gucras0/sala-de-agentes/blob/main/docs/privacidade-lgpd.md" target="_blank" rel="noopener" data-i18n="privacyDoc">Privacidade (LGPD)</a><div id="music" role="region" data-i18n-aria="music" aria-label="Música: Rubik's Cube Human Rights"></div></footer>
+<label><input type="checkbox" id="musicOn" checked> <span data-i18n="music">Música: Rubik's Cube Human Rights</span> ON/OFF</label>
+<p><button type="button" id="repairCache" class="secondary" data-i18n="repairCache">Reparar cache do app</button></p>
+<p><a href="https://github.com/gucras0/sala-de-agentes/blob/main/docs/privacidade-lgpd.md" target="_blank" rel="noopener" data-i18n="privacyDoc">Privacidade (LGPD)</a></p></details>
+<div id="music" role="region" data-i18n-aria="music" aria-label="Música: Rubik's Cube Human Rights"></div></footer>
 <noscript><p>Precisa de JavaScript ligado.</p></noscript>
-<script type="module" src="assets/app.js?v=labs39"></script></body></html>
+<script type="module" src="assets/app.js?v=labs40"></script></body></html>

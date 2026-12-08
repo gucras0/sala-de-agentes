@@ -1,0 +1,70 @@
+# Diário de desenvolvimento — Sala de Agentes / Development diary — Agent Classroom
+
+Registro passo a passo para alunos de pós-graduação e professores avaliadores: problema, decisão, alternativas, implementação, testes e limites de cada alteração. Durante o desenvolvimento, documentação nova só em português e inglês; a tradução total para as 37 línguas entra no ritual “fechamos o produto”, na versão final.
+
+Step-by-step record for graduate students and evaluating professors: problem, decision, alternatives, implementation, tests and limits of each change. During development, new documentation is Portuguese and English only; full translation into the 37 languages lands at the “we closed the product” ritual, in the final version.
+
+## 08/12/2026 — Tela única, leve e rápida (`?v=labs40`)
+
+### Problema (palavras do Gustavo, teste de campo)
+
+- Demora e site complexo na abertura.
+- “Tudo em uma tela só, simples”: tarefa/livros, chaves ali mesmo (uma ou várias, empresa detectada, só na aba), botão, resposta — sem etapa intermediária. Resto atrás de “Mais opções” discreto. Explicação de uma frase, não parede de texto.
+- Template de verdade pra celular Android: retrato, uma tela só, toque grande, rodapé enxuto recolhido sem competir com o botão principal, legível sem zoom, sem rolagem horizontal, contraste/foco. Mesmo padrão do Tradutor.
+- “Pra ninguém passar vergonha em Israel”: conferir hebraico/RTL — interface espelhada, sem estouro, rodapé/botão certos em RTL.
+- “Escola das IAs não funciona” e “só barra IAs delirando funciona”: tarefa/escola primeiro e rápido; delírio/voxel opcional desligado, sem gastar processamento nem travar o principal; erro legível se faltar chave/livro, em vez de silêncio.
+
+### Auditoria medida (antes, `labs39`)
+
+| Arquivo | Bytes | gzip |
+|---|---:|---:|
+| `index.html` | 16.533 | 6.016 |
+| `assets/app.css` | 4.558 | 1.600 |
+| `assets/app.js` | 29.246 | 10.012 |
+| `assets/escola.js` | 32.874 | 11.438 |
+| `assets/qualidade.js` | 23.859 | 10.489 |
+| `assets/musica.js` | 6.167 | 2.567 |
+| `assets/livros.js` | 4.506 | 1.990 |
+| `assets/fundo.js` | 13.297 | 5.220 |
+| `assets/voxel.js` | 21.605 | 9.056 |
+| `assets/i18n/pt.json` | 9.533 | 4.183 |
+
+- JS estático na abertura: **131.554 bytes** (`app + escola + qualidade + musica + livros + fundo + voxel`, todos importados estaticamente — fundo importa voxel). Total crítico com HTML/CSS/dicionário: **162.178 bytes** (~62,6 KB gzip).
+- Pré-cache do service worker na instalação: todos os módulos + os **37 dicionários (400.179 bytes)** competindo com a primeira abertura no celular.
+- Tela: cabeçalho com botão Minecraft, toggle voxel, exemplo Adamastor, bolha 💬 e lateral de stream antes da tarefa; guia de 3 etapas; 26 botões no HTML; ~3.208 caracteres de texto antes de “Mais opções”.
+- Onde o tempo da tarefa ia: chamadas sequenciais por candidata (falha/curta → próxima), treino = 2 chamadas dependentes (aluna → professora), prova = 3 dependentes (perguntas → respostas → correção). Sem cache: tarefa repetida chamava a IA de novo. Resposta curta podia varrer a fila inteira de candidatas. Clique duplicado podia virar chamada duplicada. A tela não dizia onde o tempo estava indo.
+- Causas prováveis de “escola não funciona”: (1) a tela inteira esperava o fetch do dicionário (teto de 1,5 s) antes de ligar qualquer botão ou mostrar o campo de chave — tela morta no Android; (2) treino/prova sem matéria só faziam `focus()` em silêncio; (3) sem chave, status críptico; chave não reconhecida mostrava só “API ?”; (4) Minecraft/voxel/delírio competiam visualmente com a tarefa — era a parte que “funcionava”.
+
+### Decisão e alternativas
+
+- Tela única sem etapas (decisão do Gustavo), mantendo todas as funções: nada foi apagado; Minecraft, voxel, Adamastor, stream, exemplo, playground, treino, prova, boletim, caderno, formatura, estatísticas e biblioteca moram recolhidos em “Mais opções”. Alternativa descartada: manter o guia de 3 passos enxugado — ele mesmo definiu “sem etapa intermediária”.
+- Lazy de verdade em vez de minificar: só `escola.js` é import estático. `fundo.js`/`voxel.js` carregam ao ligar o IA Labs ou abrir “Mais opções”; `musica.js` no idle ou na primeira interação; `livros.js` ao adicionar livro; `qualidade.js` (mesmo arquivo nos dois repos, hash intacto) só quando há chamada. Alternativa descartada: bundler/minificação — o projeto é código nosso sem dependência, legível no GitHub Pages.
+- Pré-cache só do crítico (HTML, CSS, app, escola, pt/en). Módulo/dicionário fora disso entra no cache ao ser usado. Limite honesto: língua nunca aberta não está offline na primeira vez sem rede.
+- Cache de resposta só na memória da aba (10 min, teto de 20, assinatura sem a chave), clique duplicado reaproveita a chamada em andamento, resposta curta na sala forte não varre o resto da fila, mesmo modelo curto não repete noutra empresa. Treino/prova continuam sequenciais porque dependem um do outro — paralelismo onde é seguro: extração de vários livros em paralelo, ordem preservada.
+- Template mobile próprio em `app.css`: coluna de até 640 px, toque ≥56 px (principal 60 px), input 16 px (sem zoom automático no Android), `overflow-x:hidden`, foco visível de 3 px, rodapé recolhido em `<details>`, IA Labs fora do fluxo fixo (não cobre o cabeçalho). RTL: propriedades lógicas (`inset-inline-end`) espelham sozinhas; ajustes pontuais — player espelhado, campo de chave sempre LTR, resposta com `unicode-bidi:plaintext`.
+
+### Depois (medido)
+
+| Métrica | Antes | Depois |
+|---|---:|---:|
+| JS crítico na abertura | 131.554 | **68.853** (−48%) |
+| Total crítico (HTML+CSS+JS+pt) | 162.178 | **98.777** (−39%; gzip ~62,6 KB → ~35,6 KB) |
+| Pré-cache de instalação | módulos + 37 dicionários (400.179 só de dicionários) | só crítico + pt/en |
+| Texto antes de “Mais opções” | ~3.208 caracteres | **644** |
+| Botões principais na tela | vários competindo | **1** (`#send`) |
+| Etapas até mandar | 3 | **0** (tela única) |
+
+- A tela diz onde o tempo vai: relógio ao vivo com o modelo e “a espera é a sua IA respondendo, direto do seu navegador”; no fim, rota, faixa de tokens, escalada ou primeira tentativa, segundos ou “do cache desta aba, sem chamada nova”.
+- Erros legíveis pt/en: falta tarefa, falta chave (tarefa/treino/prova), falta matéria/livro, chave não reconhecida com exemplo de prefixo. Sem chave, a resposta é o prompt pronto, dito na tela.
+- Chave continua só na aba; IA Labs continua OFF em toda abertura, mesmo colando a API; manifesto/pitch dos READMEs intactos (só a linha de versão pt/en mudou nesta fase).
+
+### Testes
+
+- `node ci-local.mjs` verde (sintaxe, 23 testes de `qualidade.js`, suíte inteira, versão única, CSP, soberania de fetch, hash de `qualidade.js`).
+- Novos: `tests/abertura-mobile-rtl.test.mjs` (orçamento de abertura, um botão principal, template mobile, RTL hebraico), `tests/cache-velocidade.test.mjs` (cache, duplicado em andamento = 1 chamada, curta na forte para cedo), `tests/escola-treino-simulado.test.mjs` (treino/prova simulados com fetch falso: aluna, professora corrigindo, termo aprendido, nota; sem chave devolve prompt).
+- Testes antigos atualizados só onde o contrato mudou por decisão de campo (guia de etapas → tela única; pré-cache total → crítico + cache ao usar; Minecraft na primeira página → atrás de “Mais opções”), com o motivo escrito no próprio teste.
+- Limites: sem Playwright/Chromium neste ambiente, layout mobile/RTL foi conferido por teste estrutural de CSS/HTML + orçamento, não por screenshot em aparelho; teste com chave real no Android continua sendo da comunidade. A espera da IA da pessoa não encolhe por código nosso — o que encolheu foi tudo em volta dela.
+
+### English summary
+
+Field test said: slow, complex, “the AI school does not work”, “only the delirious AIs bar works”. Audit: 131,554 bytes of static JS on open (background/voxel/music/books/quality all imported up front), service-worker precache of all modules plus 37 dictionaries (400,179 bytes), Minecraft/voxel/stream controls before the task, a 3-step guide, no answer cache, and the whole screen waiting for the dictionary fetch before any button worked. Fix (`labs40`): one single screen — task/books, keys right there (one or several, company detected, tab only), one main button, answer; everything else collapsed behind “More options”, footer collapsed, explanation in one sentence. Only `escola.js` is a static import; background/voxel, music, books and quality load lazily (idle/interaction/use); precache is critical-only (pt/en), the rest is cached on use. Tab-only answer cache (10 min, max 20, no key in the signature), duplicate clicks share one call, short answers stop escalating at the strong room, books extract in parallel, and the screen shows a live clock naming the model: the wait is your AI answering, direct from your browser. Legible pt/en errors for missing task/key/subject/book and unrecognized keys. Mobile template: 640 px column, ≥56 px touch targets (main button 60 px), 16 px inputs (no Android auto-zoom), no horizontal scroll, visible focus; Hebrew/RTL mirrored via logical properties, key field always LTR. Measured: critical JS 131,554 → 68,853 bytes (−48%), critical total 162,178 → 98,777 (−39%), text before “More options” ~3,208 → 644 chars, one main button, zero steps. IA Labs still OFF on every open, key still tab-only, manifesto/pitch untouched. Limits: no Playwright/Chromium here, so mobile/RTL layout is verified by structural CSS/HTML tests, not device screenshots; real-key Android testing remains with the community.

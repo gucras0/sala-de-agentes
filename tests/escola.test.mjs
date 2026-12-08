@@ -1,5 +1,5 @@
 import assert from 'node:assert';
-import {classify,route,runSchool,PROVIDERS} from '../assets/escola.js';
+import {classify,route,runSchool,PROVIDERS,clearSchoolCache} from '../assets/escola.js';
 assert.equal(classify('Explique o que faz soma','function soma(a,b){return a+b}'),'simple');
 assert.equal(classify('Refatorar arquitetura distribuída com segurança e concorrência','x\n'.repeat(200)),'hard');
 let r=route({difficulty:'simple',keys:{claude:'k',gemini:'k'}});
@@ -39,7 +39,7 @@ assert.ok(WORKFLOW_GRAPH.nodes.includes('handoff'));
 assert.deepEqual(guardrailAnswer(''),{ok:false,reason:'empty'});
 assert.equal(guardrailAnswer('curta').reason,'short');
 assert.equal(guardrailAnswer('x'.repeat(40)).ok,true);
-let ev=[];let m=0;
+clearSchoolCache();let ev=[];let m=0;
 const fake3=async()=>{m++;return m===1?{ok:true,status:200,json:async()=>({choices:[{message:{content:'curta'}}]})}:{ok:true,status:200,json:async()=>({choices:[{message:{content:'Resposta completa e suficientemente longa para passar no guardrail.'}}],candidates:[{content:{parts:[{text:'Resposta completa e suficientemente longa para passar no guardrail.'}]}}]})};};
 const r3=await runSchool({task:'Explique soma',keys:{deepseek:'k',gemini:'k'},fetchImpl:fake3,onEvent:e=>ev.push(e.type)});
 assert.ok(ev.includes('handoff'));assert.deepEqual(r3.trace.slice(0,2),['classify','route']);

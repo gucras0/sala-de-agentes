@@ -48,7 +48,8 @@ const sw = readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
 assert.match(sw, /Promise\.allSettled\(CORE\.map\(url=>c\.add\(url\)\)\)/, 'install allSettled por arquivo');
 assert.doesNotMatch(sw, /\.addAll\(/, 'sem addAll tudo-ou-nada');
 assert.match(sw, /manifest\.webmanifest/);
-assert.match(sw, /assets\/i18n\/\$\{code\}\.json/, 'i18n no pré-cache');
+assert.match(sw, /assets\/i18n\/pt\.json/, 'pt no pré-cache crítico');
+assert.doesNotMatch(sw, /LANGUAGES\.map/, '37 dicionários fora do pré-cache (cache ao usar)');
 assert.match(sw, /3500/, 'fetch com teto antes do cache');
 
 console.log('custo-roteamento ok');

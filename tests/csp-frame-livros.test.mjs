@@ -24,7 +24,8 @@ test('accept de livros cobre PDF/CBZ/ZIP e legendas, igual ao módulo', () => {
   assert.equal(bookKind('filme.srt'), 'legenda');
   assert.equal(bookKind('foto.png'), null);
   assert.ok(read('assets/app.js').includes('extractBookText(f)'), 'leitor ligado, não só accept');
-  assert.ok(read('sw.js').includes('assets/livros.js'), 'offline precache');
+  assert.ok(read('assets/app.js').includes("import('./livros.js"), 'livros lazy, fora da abertura');
+  assert.ok(!read('sw.js').includes('assets/livros.js'), 'livros fora do pré-cache (cache ao usar)');
 });
 
 test('legenda vira só a fala (srt/vtt/ass)', () => {

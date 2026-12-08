@@ -1,6 +1,6 @@
 {
  "title": "Sala de Agentes",
- "subtitle": "Escola de IAs no navegador: a barata resolve o simples, a forte treina a fraca no seu conteúdo. Economiza fichinha.",
+ "subtitle": "Escreva a tarefa, cole sua chave se tiver e aperte mandar: a IA barata resolve o simples e a forte só entra se precisar.",
  "task": "Sua tarefa de código",
  "taskPh": "Ex.: corrija esta função, explique este erro, escreva um teste…",
  "code": "Código ou contexto (opcional)",
@@ -12,7 +12,7 @@
  "medium": "Média",
  "hard": "Difícil",
  "keys": "Suas chaves de API",
- "keysHelp": "Chave só nesta aba, nunca guardada nem enviada pra nós. Cole outra chave pra adicionar outra empresa. Sem chave, a sala monta o prompt pra você colar na IA.",
+ "keysHelp": "Cole uma ou várias chaves: a empresa é detectada pelo formato e a chave fica só nesta aba; sem chave, sai um prompt pronto pra copiar.",
  "projectId": "Project ID (Watson)",
  "model": "Modelo (opcional)",
  "cheap": "barata",

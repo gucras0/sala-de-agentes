@@ -1,6 +1,6 @@
 {
  "title": "Agent Classroom",
- "subtitle": "An AI school in the browser: the cheap one solves the simple, the strong one trains the weak one on your content. Saves tokens.",
+ "subtitle": "Write the task, paste your key if you have one and press send: the cheap AI handles the simple part and the strong one only steps in if needed.",
  "task": "Your coding task",
  "taskPh": "E.g.: fix this function, explain this error, write a test…",
  "code": "Code or context (optional)",
@@ -12,7 +12,7 @@
  "medium": "Medium",
  "hard": "Hard",
  "keys": "Your API keys",
- "keysHelp": "Key only in this tab, never stored or sent to us. Paste another key to add another company. Without a key, the classroom builds the prompt for you to paste into the AI.",
+ "keysHelp": "Paste one or several keys: the company is detected from the format and the key stays only in this tab; without a key, you get a ready prompt to copy.",
  "projectId": "Project ID (Watson)",
  "model": "Model (optional)",
  "cheap": "cheap",
