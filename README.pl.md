@@ -119,3 +119,4 @@ Strona ?v=labs39, 37 języków. Oprogramowanie gotowe do testów społeczności:
 - ChatGPT (OpenAI)
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
+- Qwen (Alibaba)

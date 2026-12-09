@@ -119,3 +119,4 @@ Sajt ?v=labs39, 37 språk. Programvara klar för communityn att testa: att insta
 - ChatGPT (OpenAI)
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
+- Qwen (Alibaba)

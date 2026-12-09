@@ -119,3 +119,4 @@ Láithreán ?v=labs39, 37 teanga. Bogearraí réidh don phobal le tástáil: is 
 - ChatGPT (OpenAI)
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
+- Qwen (Alibaba)

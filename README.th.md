@@ -119,3 +119,4 @@ AI มีค่าใช้จ่ายเปียโนสองหลัง�
 - ChatGPT (OpenAI)
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
+- Qwen (Alibaba)

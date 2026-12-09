@@ -119,3 +119,4 @@ Isayithi ?v=labs39, izilimi ezingu-37. Isoftware isilungile ukuthi umphakathi uy
 - ChatGPT (OpenAI)
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
+- Qwen (Alibaba)

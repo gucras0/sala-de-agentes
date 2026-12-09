@@ -119,3 +119,4 @@ Ki ?v=labs39, 37 inim. Kin-igi til, lú-šà igi-šúm-šè: paquete é-kin zi-a
 - ChatGPT (OpenAI)
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
+- Qwen (Alibaba)

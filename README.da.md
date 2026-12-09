@@ -119,3 +119,4 @@ Site ?v=labs39, 37 sprog. Færdig software, som fællesskabet kan teste: at inst
 - ChatGPT (OpenAI)
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
+- Qwen (Alibaba)

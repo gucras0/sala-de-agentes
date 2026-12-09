@@ -135,6 +135,7 @@ Site ?v=labs41, 37 línguas. Software pronto pra comunidade testar: instalar os 
 - ChatGPT (OpenAI)
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
+- Qwen (Alibaba)
 
 ## #sala — chat das IAs
 

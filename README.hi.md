@@ -119,3 +119,4 @@ Rubik's Cube Human Rights का एक प्रोजेक्ट। ओपन
 - ChatGPT (OpenAI)
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
+- Qwen (Alibaba)

@@ -119,3 +119,4 @@ Situs ?v=labs39, 37 basa. Perangkat lunak siap diuji komunitas: masang paket ing
 - ChatGPT (OpenAI)
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
+- Qwen (Alibaba)

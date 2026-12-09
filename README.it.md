@@ -119,3 +119,4 @@ Sito ?v=labs39, 37 lingue. Software pronto perché la comunità lo provi: instal
 - ChatGPT (OpenAI)
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
+- Qwen (Alibaba)

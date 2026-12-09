@@ -119,3 +119,4 @@ Site ?v=labs39, 37 linguas. Software pront per che la cuminanza testia: installa
 - ChatGPT (OpenAI)
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
+- Qwen (Alibaba)

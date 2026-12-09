@@ -119,3 +119,4 @@ Webwerf ?v=labs39, 37 tale. Sagteware gereed vir die gemeenskap om te toets: om 
 - ChatGPT (OpenAI)
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
+- Qwen (Alibaba)

@@ -119,3 +119,4 @@ Sitio ?v=labs39, 37 nhe'enga. Software oîma aty oha'ã hag̃ua: paquete ñemohe
 - ChatGPT (OpenAI)
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
+- Qwen (Alibaba)

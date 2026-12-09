@@ -119,3 +119,4 @@ Tapak ?v=labs39, 37 bahasa. Perisian siap diuji komuniti: memasang pakej pada me
 - ChatGPT (OpenAI)
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
+- Qwen (Alibaba)

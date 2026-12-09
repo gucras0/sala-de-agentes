@@ -119,3 +119,4 @@ Site ?v=labs39, 37 talen. Software klaar voor de community om te testen: de pakk
 - ChatGPT (OpenAI)
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
+- Qwen (Alibaba)

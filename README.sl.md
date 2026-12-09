@@ -119,3 +119,4 @@ Stran ?v=labs39, 37 jezikov. Pripravljena programska oprema za testiranje skupno
 - ChatGPT (OpenAI)
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
+- Qwen (Alibaba)

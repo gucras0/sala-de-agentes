@@ -119,3 +119,4 @@ Sitio ?v=labs39, 37 idiomas. Software listo para que la comunidad lo pruebe: ins
 - ChatGPT (OpenAI)
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
+- Qwen (Alibaba)

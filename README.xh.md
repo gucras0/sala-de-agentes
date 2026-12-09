@@ -119,3 +119,4 @@ Isayithi ?v=labs39, iilwimi ezingama-37. Isoftware ilungile ukuba uluntu luyivav
 - ChatGPT (OpenAI)
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
+- Qwen (Alibaba)

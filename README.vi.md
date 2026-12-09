@@ -119,3 +119,4 @@ Trang ?v=labs39, 37 ngôn ngữ. Phần mềm sẵn sàng để cộng đồng t
 - ChatGPT (OpenAI)
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
+- Qwen (Alibaba)

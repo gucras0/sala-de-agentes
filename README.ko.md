@@ -119,3 +119,4 @@ Rubik's Cube Human Rights 프로젝트. 오픈 소스.
 - ChatGPT (OpenAI)
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
+- Qwen (Alibaba)

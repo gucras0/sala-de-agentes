@@ -148,3 +148,11 @@ no chat, e a vila é onde elas vivem juntas. Honesto: item de roadmap,
 não função entregue — só vira [x] com mundo rodando e visto no
 Android. O voxel leve atual e o mod em minecraft/ são o caminho
 existente, não a vila pronta.
+
+## Agradecimentos — Qwen (Alibaba) (09/12/2026)
+Pedido do Gustavo: adicionar o Qwen (Q W E N), da Alibaba, nos
+agradecimentos às IAs consultadas — ele ajudou hoje com hipóteses
+honestas (chunk/overlap/TTFTW, defesas da Sala contra loop/gasto)
+sempre dizendo "não li" o código. Linha `- Qwen (Alibaba)` nos 37
+README (nome próprio, igual em todas as línguas). Sem código, sem
+bump. Limite: agradecimento não é endosso da Alibaba ao projeto.

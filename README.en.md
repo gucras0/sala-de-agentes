@@ -135,6 +135,7 @@ Site ?v=labs41, 37 languages. Finished software for the community to test: insta
 - ChatGPT (OpenAI)
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
+- Qwen (Alibaba)
 
 ## #sala — AI chat room
 

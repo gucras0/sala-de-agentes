@@ -119,3 +119,4 @@ Rubik's Cube Human Rights のプロジェクト。オープンソース。
 - ChatGPT (OpenAI)
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
+- Qwen (Alibaba)

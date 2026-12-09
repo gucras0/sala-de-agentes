@@ -119,3 +119,4 @@ Site ?v=labs39, 37 dil. Topluluğun test etmesi için hazır yazılım: paketler
 - ChatGPT (OpenAI)
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
+- Qwen (Alibaba)

@@ -119,3 +119,4 @@ Site ?v=labs39, 37 Sprachen. Fertige Software zum Testen durch die Community: Di
 - ChatGPT (OpenAI)
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
+- Qwen (Alibaba)
