@@ -207,3 +207,15 @@ número medido nunca estimado disfarçado. Teste novo
 chat-benchmark (stats, stress determinístico com relógio injetado,
 relatório, ids); ci-local verde. Limites: sem chave real testada
 aqui; CORS/provedor pode falhar e aparece como FALHOU com tempo.
+
+## labs47 — estudo Minetest WASM + link Browser Play (09/12/2026)
+Estudo em docs/minetest-wasm-estudo.md (wiki Browser Play +
+paradust7/minetest-wasm + fork ford442/luanti_wasm): fato separado
+de hipótese. Conclusão: link pra fora agora (botão no vilarejo,
+outra aba, aviso honesto de celular/teclado/WebGL/proxy/sem
+salvar); iframe e cópia no Pages esbarram em COOP/COEP (Pages não
+põe header; coi-serviceworker é hipótese a testar, pode quebrar
+YouTube/CDN); compilar fork Emscripten é manutenção grande, fora
+do KISS. Vilarejo voxel nosso segue a representação que roda em
+qualquer Android. Não compilado nem rodado aqui; teste real é o
+Gustavo abrir e mandar print/ticket.

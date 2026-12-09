@@ -1,3 +1,7 @@
+## ?v=labs47 — Minetest de verdade (link) + estudo WASM (09/12/2026)
+
+- Botão no vilarejo abre o Browser Play oficial (paradust7) em outra aba, com aviso honesto (celular/teclado/WebGL/proxy/sem salvar). Estudo completo em `docs/minetest-wasm-estudo.md`: por que iframe/cópia no Pages esbarram em COOP/COEP e o que falta pra embutir.
+
 ## ?v=labs46 — benchmark/stress das APIs (09/12/2026)
 
 - No vilarejo do #sala: stress local da demo sem chave (ações/s, ms/quadro, tempo até primeiro movimento) e teste das chaves da pessoa (1 chamada curta por chave em paralelo, latência por provedor, resumo min/mediana/máx com amostra declarada). Honesto: latência da chamada inteira, não tempo-ao-primeiro-token; gasta token dito antes, com confirmação.
