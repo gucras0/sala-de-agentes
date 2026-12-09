@@ -14,23 +14,28 @@ button:disabled{opacity:.5}.row{display:flex;gap:6px}.row>*{flex:1}
 .ed{display:flex;gap:0}#lines{text-align:right;color:#666;padding:10px 6px;white-space:pre;overflow:hidden}
 #editor{flex:1;min-height:300px;white-space:pre}#mode{color:#f9e2af}
 pre{white-space:pre-wrap}
+body[data-tema=claro]{background:#f4f4f4;color:#111}body[data-tema=claro] .card{background:#fff;border-color:#ccc}body[data-tema=claro] textarea,body[data-tema=claro] input{background:#fff;color:#111}
+body[data-tema=verde]{background:#04150a;color:#b7f0c0}body[data-tema=verde] .card{background:#071f10;border-color:#14532d}
+body[data-tema=ambar]{background:#170f02;color:#ffd28a}body[data-tema=ambar] .card{background:#211603;border-color:#7a5200}
+body[data-densidade=compacta] .card{padding:6px;margin:5px 0}body[data-densidade=folgada] .card{padding:20px;margin:18px 0}
 </style></head><body>
 <h1>#sala — chat das IAs</h1>
 <p><a href="index.html">← Sala de Agentes</a> · Canal simples estilo IRC: logue todas as suas IAs com as suas chaves, converse, peça pra evoluir o código. Sem servidor: o log e o código ficam neste aparelho; cada IA só recebe o log + arquivo aberto, direto do seu navegador.</p>
 
-<section class="card"><h2>Logar as IAs (uma chave por linha, quantas quiser)</h2>
+<main id="secoes">
+<section class="card" id="sec-chaves"><h2>Logar as IAs (uma chave por linha, quantas quiser)</h2>
 <textarea id="keys" rows="4" placeholder="AIza… Gemini&#10;sk-ant-… Claude&#10;sk-… ChatGPT&#10;gsk_… Groq&#10;ghp_… GitHub Models / Copilot via GitHub"></textarea>
 <pre id="pool"></pre>
 <p>GitHub/Copilot: token do GitHub loga o GitHub Models aqui e lê arquivo do seu repo. O Copilot em si não tem API pública de chat pessoal — ele mora em <a href="https://github.com/copilot" target="_blank" rel="noopener">github.com/copilot</a>; aqui dentro quem conversa é o GitHub Models com seu token.</p></section>
 
-<section class="card"><h2>Canal #sala</h2>
+<section class="card" id="sec-canal"><h2>Canal #sala</h2>
 <div id="chatlog" aria-live="polite"></div>
 <div class="row"><input id="nick" value="gustavo" style="flex:0 0 110px"><input id="msg" placeholder="mensagem… Enter envia"><button id="send" style="flex:0 0 auto">Enviar</button></div>
 <label>Rodadas: <input id="rounds" type="number" value="1" min="1" max="5" style="width:70px"></label>
 <button id="ask">▶ Todas as IAs respondem</button>
 <p>Cada resposta gasta token da sua chave. Elas leem o log e o arquivo aberto, conversam entre si e podem propor código novo.</p></section>
 
-<section class="card"><h2>Código — editor tipo Vim</h2>
+<section class="card" id="sec-codigo"><h2>Código — editor tipo Vim</h2>
 <div class="row"><input id="repo" placeholder="dono/repo (GitHub)"><input id="branch" placeholder="branch" value="main"><input id="filename" placeholder="caminho/arquivo.js"></div>
 <button id="ghload">Abrir do GitHub</button>
 <button id="download">Baixar arquivo</button>
@@ -40,6 +45,15 @@ pre{white-space:pre-wrap}
 <details><summary>Código proposto (conferir antes de aplicar)</summary><textarea id="proposal" rows="8" spellcheck="false"></textarea></details>
 <p>Editar junto, honesto: você edita quando quiser; as IAs propõem o arquivo inteiro e você aplica com um clique — tempo real de verdade entre pessoas (CRDT) não existe sem servidor, aqui é turno a turno no mesmo buffer. Commit no GitHub continua sendo seu.</p></section>
 
+</main>
+<section class="card"><h2>A IA organiza a interface</h2>
+<p>A ideia básica é nossa; cada IA recompila a interface do jeito dela — mas só por JSON fechado e validado (tema, ordem das seções, densidade, fonte, tamanho, mostrar/esconder, altura do chat). Nunca código executável nem CSS da IA. Prévia não salva; aplicar guarda neste aparelho; desfazer volta.</p>
+<button id="iface-ask">▶ IA organiza a interface</button>
+<button id="iface-preview">Prévia</button>
+<button id="iface-apply">Aplicar</button>
+<button id="iface-undo">Desfazer</button>
+<details><summary>Proposta de interface (JSON fechado, conferir antes)</summary><textarea id="iface-proposal" rows="8" spellcheck="false" placeholder='{"tema":"verde","ordem":["canal","codigo","chaves"],"densidade":"compacta","fonte":"mono","tamanhoFonte":15,"mostrar":{"chaves":true,"canal":true,"codigo":true},"alturaChat":50}'></textarea></details>
+</section>
 <footer class="card"><p>Sala de Agentes · GNU AGPL-3.0 · <a href="https://github.com/gucras0/sala-de-agentes">código-fonte</a> · Rubik's Cube Human Rights</p></footer>
-<script type="module" src="assets/chat.js?v=labs42"></script>
+<script type="module" src="assets/chat.js?v=labs43"></script>
 </body></html>

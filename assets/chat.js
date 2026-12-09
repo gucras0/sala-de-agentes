@@ -2,7 +2,7 @@
 // Rede de IA só pelo ponto único (callProvider/assertEgressUrl em
 // escola.js). GitHub: só api.github.com/raw.githubusercontent.com,
 // com o token da pessoa, pra ler arquivo do repo dela.
-import { PROVIDERS, detectProvider, stripProviderHint, callProvider } from './escola.js?v=labs42';
+import { PROVIDERS, detectProvider, stripProviderHint, callProvider } from './escola.js?v=labs43';
 
 export function parsePool(text){
   const out=[];
@@ -30,6 +30,57 @@ export function githubRawUrl(repo,path,branch='main'){
   const p=String(path||'').replace(/^\/+/,'');
   if(!p||p.includes('..')) throw new Error('caminho do arquivo inválido');
   return `https://raw.githubusercontent.com/${repo}/${encodeURIComponent(branch)}/${p.split('/').map(encodeURIComponent).join('/')}`;
+}
+// Agente organiza a própria interface: JSON FECHADO, validado campo a
+// campo. Nunca código executável, nunca CSS/HTML da IA — só escolhas
+// dentro de listas e faixas que o site já conhece (KISS).
+export const INTERFACE_PADRAO={tema:'escuro',ordem:['chaves','canal','codigo'],densidade:'normal',fonte:'mono',tamanhoFonte:16,mostrar:{chaves:true,canal:true,codigo:true},alturaChat:42};
+const TEMAS=['escuro','claro','verde','ambar'],SECOES=['chaves','canal','codigo'],DENSIDADES=['compacta','normal','folgada'],FONTES=['mono','sans','serif'];
+export function validateInterface(obj){
+  const erros=[];
+  if(!obj||typeof obj!=='object'||Array.isArray(obj))return{ok:false,erros:['não é um objeto JSON']};
+  const permitidas=['tema','ordem','densidade','fonte','tamanhoFonte','mostrar','alturaChat'];
+  for(const k of Object.keys(obj))if(!permitidas.includes(k))erros.push('campo não permitido: '+k);
+  const out=JSON.parse(JSON.stringify(INTERFACE_PADRAO));
+  if(obj.tema!==undefined){ if(TEMAS.includes(obj.tema))out.tema=obj.tema; else erros.push('tema fora da lista'); }
+  if(obj.ordem!==undefined){
+    if(Array.isArray(obj.ordem)&&obj.ordem.length===3&&SECOES.every(s=>obj.ordem.includes(s)))out.ordem=[...obj.ordem];
+    else erros.push('ordem tem que ser as 3 seções, sem repetir: '+SECOES.join(', '));
+  }
+  if(obj.densidade!==undefined){ if(DENSIDADES.includes(obj.densidade))out.densidade=obj.densidade; else erros.push('densidade fora da lista'); }
+  if(obj.fonte!==undefined){ if(FONTES.includes(obj.fonte))out.fonte=obj.fonte; else erros.push('fonte fora da lista'); }
+  if(obj.tamanhoFonte!==undefined){ if(Number.isInteger(obj.tamanhoFonte)&&obj.tamanhoFonte>=14&&obj.tamanhoFonte<=20)out.tamanhoFonte=obj.tamanhoFonte; else erros.push('tamanhoFonte inteiro de 14 a 20'); }
+  if(obj.alturaChat!==undefined){ if(Number.isInteger(obj.alturaChat)&&obj.alturaChat>=25&&obj.alturaChat<=70)out.alturaChat=obj.alturaChat; else erros.push('alturaChat inteiro de 25 a 70'); }
+  if(obj.mostrar!==undefined){
+    if(obj.mostrar&&typeof obj.mostrar==='object'&&!Array.isArray(obj.mostrar)){
+      for(const k of Object.keys(obj.mostrar)){
+        if(!SECOES.includes(k))erros.push('mostrar: seção desconhecida '+k);
+        else if(typeof obj.mostrar[k]!=='boolean')erros.push('mostrar.'+k+' tem que ser true/false');
+        else out.mostrar[k]=obj.mostrar[k];
+      }
+      if(out.mostrar.canal===false)erros.push('o canal não pode sumir (é a sala)');
+    }else erros.push('mostrar tem que ser objeto');
+  }
+  return erros.length?{ok:false,erros}:{ok:true,config:out};
+}
+export function extractInterface(text){
+  const t=String(text||'');
+  const m=t.match(/```interface\n([\s\S]*?)```/)||t.match(/(\{[\s\S]*\})/);
+  if(!m)return null;
+  try{ return JSON.parse(m[1]); }catch{ return null; }
+}
+export function interfacePrompt(atual){
+  return ['Organize a interface desta sala de chat (KISS: simples, legível no Android).',
+  'Responda SÓ com um bloco ```interface``` contendo JSON fechado, sem código, sem CSS, sem HTML.',
+  'Campos permitidos (nenhum outro):',
+  '- tema: "escuro" | "claro" | "verde" | "ambar"',
+  '- ordem: as 3 seções sem repetir, ex. ["canal","codigo","chaves"]',
+  '- densidade: "compacta" | "normal" | "folgada"',
+  '- fonte: "mono" | "sans" | "serif"',
+  '- tamanhoFonte: inteiro 14–20',
+  '- mostrar: {"chaves":true/false,"canal":true,"codigo":true/false} (canal sempre true)',
+  '- alturaChat: inteiro 25–70 (vh)',
+  'Interface atual: '+JSON.stringify(atual||INTERFACE_PADRAO)].join('\n');
 }
 export function vimCommand(cmd){
   const c=String(cmd||'').trim();
@@ -70,10 +121,49 @@ if(typeof document!=='undefined'){
         say(k.name,text,'ia');
         const code=extractCode(text);
         if(code){ $('proposal').value=code; $('apply').disabled=false; say('sistema',`${k.name} propôs código novo — confira e aperte Aplicar se quiser`,'sistema'); }
+        const iface=extractInterface(text);
+        if(iface&&/```interface/.test(text)){ $('iface-proposal').value=JSON.stringify(iface,null,2); say('sistema',`${k.name} propôs interface — confira e aperte Prévia`,'sistema'); }
       }catch(e){ say('sistema','erro '+k.name+': '+e.message,'sistema'); }
     }
     running=false; $('ask').disabled=false;
   }
+  // Interface organizada pelo agente: prévia não salva, aplicar salva
+  // neste aparelho, desfazer volta ao anterior/padrão.
+  let ifaceAtual=INTERFACE_PADRAO;
+  try{ const s=JSON.parse(localStorage.getItem('sala-chat-interface')||'null'); const v=s&&validateInterface(s); if(v&&v.ok)ifaceAtual=v.config; }catch{}
+  let ifaceAnterior=null;
+  function applyInterface(cfg){
+    document.body.dataset.tema=cfg.tema; document.body.dataset.densidade=cfg.densidade;
+    document.body.style.fontFamily=cfg.fonte==='sans'?'system-ui,sans-serif':cfg.fonte==='serif'?'Georgia,serif':'ui-monospace,monospace';
+    document.body.style.fontSize=cfg.tamanhoFonte+'px';
+    $('chatlog').style.height=cfg.alturaChat+'vh';
+    const main=$('secoes');
+    for(const s of cfg.ordem){ const el=$('sec-'+s); el.hidden=!cfg.mostrar[s]; main.append(el); }
+  }
+  function interfaceProposta(){
+    const obj=extractInterface($('iface-proposal').value);
+    if(!obj){ say('sistema','interface: não achei JSON válido na proposta','sistema'); return null; }
+    const v=validateInterface(obj);
+    if(!v.ok){ say('sistema','interface recusada (JSON fechado): '+v.erros.join('; '),'sistema'); return null; }
+    return v.config;
+  }
+  $('iface-preview').onclick=()=>{ const c=interfaceProposta(); if(c){ ifaceAnterior=ifaceAtual; applyInterface(c); say('sistema','prévia da interface aplicada (não salva) — Aplicar guarda, Desfazer volta','sistema'); } };
+  $('iface-apply').onclick=()=>{ const c=interfaceProposta(); if(c){ ifaceAnterior=ifaceAtual; ifaceAtual=c; applyInterface(c); try{localStorage.setItem('sala-chat-interface',JSON.stringify(c));}catch{} say('sistema','interface aplicada e guardada neste aparelho','sistema'); } };
+  $('iface-undo').onclick=()=>{ ifaceAtual=ifaceAnterior||INTERFACE_PADRAO; ifaceAnterior=null; applyInterface(ifaceAtual); try{localStorage.setItem('sala-chat-interface',JSON.stringify(ifaceAtual));}catch{} say('sistema','interface desfeita','sistema'); };
+  $('iface-ask').onclick=async()=>{
+    const k=pool().find(x=>x.provider);
+    if(!k){ say('sistema','cole uma chave reconhecida pra IA organizar a interface','sistema'); return; }
+    say('sistema',k.name+' organizando a interface… (gasta token da sua chave)','sistema');
+    try{
+      const text=await callProvider({provider:k.provider,apiKey:k.key,prompt:interfacePrompt(ifaceAtual),maxTokens:600});
+      const obj=extractInterface(text);
+      if(!obj){ say(k.name,text,'ia'); say('sistema','a IA não devolveu JSON de interface','sistema'); return; }
+      $('iface-proposal').value=JSON.stringify(obj,null,2);
+      const v=validateInterface(obj);
+      say('sistema',v.ok?k.name+' propôs interface — confira e aperte Prévia':'proposta recusada: '+v.erros.join('; '),'sistema');
+    }catch(e){ say('sistema','erro '+k.name+': '+e.message,'sistema'); }
+  };
+  applyInterface(ifaceAtual);
   $('keys').addEventListener('input',renderPool);
   $('send').onclick=()=>{ const v=$('msg').value.trim(); if(!v)return; say($('nick').value||'gustavo',v); $('msg').value=''; };
   $('msg').addEventListener('keydown',e=>{ if(e.key==='Enter')$('send').click(); });

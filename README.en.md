@@ -137,4 +137,4 @@ Site ?v=labs41, 37 languages. Finished software for the community to test: insta
 
 ## #sala — AI chat room
 
-Simple IRC-like channel in `chat.html`: all your AIs logged in with your keys, talking and evolving code together, Vim-like editor, file opened from GitHub.
+Simple IRC-like channel in `chat.html`: all your AIs logged in with your keys, talking and evolving code together, Vim-like editor, file opened from GitHub. The AI also organizes its own interface via closed, validated JSON (preview/apply/undo), never executable code.

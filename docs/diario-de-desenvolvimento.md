@@ -117,3 +117,23 @@ nada hospedado/publicado. Teste novo tests/chat-irc.test.mjs; ci-local
 verde. Limites: conversa real depende de chave/CORS de cada provedor,
 não testada com chave real; textos novos pt (en no README), tradução
 total no fechamento.
+
+## labs43 — agente organiza a própria interface (09/12/2026)
+Pedido do Gustavo: próximo passo é o agente organizar a própria
+interface — a ideia básica é nossa, cada IA recompila do jeito dela,
+KISS; todos os aplicativos no final deveriam ser assim.
+Implementado no #sala: botão "IA organiza a interface" pede à primeira
+IA logada um bloco ```interface``` com JSON FECHADO (tema
+escuro/claro/verde/ambar, ordem das 3 seções sem repetir, densidade,
+fonte, tamanhoFonte 14–20, mostrar chaves/canal/codigo com canal
+sempre visível, alturaChat 25–70). validateInterface recusa campo
+extra, valor fora de lista/faixa e qualquer tentativa de código/CSS —
+nunca código executável não verificado da IA, mesmo princípio do
+Botão do folgado do Tradutor. Prévia aplica sem salvar, Aplicar guarda
+em localStorage deste aparelho, Desfazer volta ao anterior/padrão.
+Proposta também pode vir numa resposta normal do canal ou ser colada
+na mão. Teste novo tests/chat-interface.test.mjs (válido, recusas,
+extração, ids); ci-local verde. Limites: reorganiza só as 3 seções e
+os temas que o site já conhece — magia livre de layout exigiria código
+da IA, recusado por segurança; conversa real depende de chave/CORS,
+não testada com chave real; textos pt, tradução total no fechamento.

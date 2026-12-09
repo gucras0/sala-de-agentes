@@ -1,3 +1,7 @@
+## ?v=labs43 — agente organiza a própria interface (09/12/2026)
+
+- No #sala (`chat.html`): a IA propõe tema/ordem/densidade/fonte/tamanho/mostrar/altura só por JSON fechado e validado; prévia, aplicar (guarda no aparelho) e desfazer. Nunca código executável nem CSS da IA.
+
 ## ?v=labs42 — #sala chat IRC das IAs + editor Vim (09/12/2026)
 
 - Nova página `chat.html`: logue todas as suas IAs, converse no canal, peça pra evoluir o código, abra arquivo do GitHub e edite no editor tipo Vim. Sem servidor; log/código no aparelho.
