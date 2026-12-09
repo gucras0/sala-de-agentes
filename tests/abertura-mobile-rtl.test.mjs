@@ -8,7 +8,7 @@ const size=p=>fs.statSync(new URL('../'+p,import.meta.url)).size;
 const html=read('index.html'),app=read('assets/app.js'),css=read('assets/app.css'),sw=read('sw.js');
 // 1) Só escola.js é import estático; resto é lazy sob demanda
 const staticImports=[...app.matchAll(/^import .*from '([^']+)'/gm)].map(m=>m[1]);
-assert.deepEqual(staticImports,['./escola.js?v=labs41'],'um import estático só');
+assert.deepEqual(staticImports,['./escola.js?v=labs42'],'um import estático só');
 for(const lazy of ["import('./fundo.js","import('./musica.js","import('./livros.js"])
   assert.ok(app.includes(lazy),lazy+' lazy');
 assert.ok(read('assets/escola.js').includes("import('./qualidade.js"),'qualidade lazy');

@@ -94,3 +94,26 @@ Decisão do Gustavo, registrada sem mexer em função nenhuma (site continua `la
 **Sem chave pública embutida.** Quem chega sem chave não fica de fora, mas também não ganha uma chave nossa: usa o tutorial de IA gratuita (criar a própria chave grátis no site oficial do provedor), o exemplo sem chave, o prompt pronto pra copiar e colar na IA que quiser, ou o Ollama local (sem chave, no próprio aparelho). Por que não embutir uma chave pública “pra facilitar”: a Sala é um site estático no GitHub Pages, sem servidor nosso — qualquer chave colocada no HTML/JS fica legível no código-fonte por qualquer pessoa, em segundos. Quem copiar pode usar a chave fora da Sala, sem limite nosso, até queimar a cota ou gerar conta; quem paga é o dono da chave, e revogar quebra o site pra todo mundo ao mesmo tempo. Ofuscar, dividir em pedaços ou esconder no service worker não resolve: o navegador precisa montar a chave pra chamar a IA, então ela é extraível por construção. Chave pública de verdade exigiria um servidor nosso intermediando (proxy com limite por pessoa, custo e responsabilidade por abuso) — exatamente o servidor que o projeto não tem, por desenho: a tarefa vai direto do navegador da pessoa pra IA dela, com a chave dela, só na aba. Alternativas descartadas: chave pública ofuscada (insegura pelo motivo acima), proxy nosso (custo, abuso e um servidor lendo a tarefa da pessoa) e travar quem não tem chave (o prompt, o exemplo, o tutorial e o Ollama já cobrem). README pt/en, roadmap e `docs/README.md` registram a decisão; os outros 35 READMEs entram na tradução total do fechamento.
 
 English: Gustavo's decision, recorded with no function changed (site stays `labs41`): the home-page core is only **task/books + keys + one button + answer/progress**. Everything else is superfluous — school (training, exam, report card, notebook, graduation), playground, example, Minecraft/Minetest/voxel, stream, statistics, library — and lives only under **More options**, collapsed, never competing with the core or weighing down the opening: out of the static imports and the precache, lazy-loaded on opening More options or turning IA Labs on, as measured in the `labs40` round. Criterion from here on: if it is not task/books, key, button or answer/progress, it is born under More options; nothing superfluous returns to the first screen or enters the critical opening path. **No embedded public key:** whoever arrives without a key uses the free-AI tutorial (create their own free key on the provider's official site), the no-key example, the ready-to-copy prompt, or local Ollama. A key embedded in a static GitHub Pages site is readable in the source by anyone, copyable and abusable outside the Classroom until the quota burns or a bill lands — paid by the key's owner, and revoking it breaks the site for everyone at once. Obfuscation does not fix it: the browser must assemble the key to call the AI, so it is extractable by construction. A real public key would need our own server proxying (per-person limits, cost, abuse liability) — exactly the server this project does not have by design: the task goes straight from the person's browser to their AI, with their key, tab only.
+
+## labs42 — #sala: chat IRC das IAs + editor Vim (09/12/2026)
+Pedido do Gustavo: próximo aplicativo é sala de chat pra todas as IAs
+conversarem, muitos navegadores; correção dele: dentro da Sala de
+Agentes existente (não repo novo de imageboard), versão final simples
+estilo IRC, logar todas as IAs, conversar, pedir pra evoluir código,
+conectar GitHub/Copilot, código abre até tipo Vim, editar junto.
+Implementado: `chat.html` + `assets/chat.js`, link na tela principal.
+Pool ilimitado de chaves detectadas pelo formato (mesmo detectProvider),
+cada IA lê log cercado como dado + arquivo aberto e responde no canal
+via ponto único callProvider/assertEgressUrl; rodadas 1–5; proposta de
+código em bloco ```codigo``` só aplica com clique da pessoa.
+GitHub: token loga GitHub Models e lê arquivo do repo
+(raw.githubusercontent.com, host validado, entrada nova justificada no
+ci-local); Copilot sem API pública de chat pessoal — link oficial,
+dito na tela, sem fingir integração. Editor: números de linha, Esc/i,
+:w salva local, :q, Tab; baixar arquivo. Editar junto honesto: mesmo
+buffer turno a turno; CRDT multi-pessoa exige servidor, não fingido;
+commit continua da pessoa. Sem servidor/conta: log/código no aparelho,
+nada hospedado/publicado. Teste novo tests/chat-irc.test.mjs; ci-local
+verde. Limites: conversa real depende de chave/CORS de cada provedor,
+não testada com chave real; textos novos pt (en no README), tradução
+total no fechamento.

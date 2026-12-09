@@ -49,6 +49,7 @@ step('CSP mínima do navegador', () => {
 const EGRESS_ALLOW=[
   ['app.js',/fetch\(`assets\/i18n\//,'dicionário local do próprio site'],
   ['escola.js',/fetchImpl=fetch/,'ponto único de saída, com assertEgressUrl em callProvider'],
+  ['chat.js',/fetch\(url,\{headers:tok/,'GitHub raw do repo da pessoa, host validado em githubRawUrl'],
 ];
 step('soberania: fetch só no ponto único', () => {
   const bad = [];

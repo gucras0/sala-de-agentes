@@ -1,0 +1,11 @@
+import assert from 'node:assert';
+import { parsePool, chatPrompt, extractCode, githubRawUrl, vimCommand } from '../assets/chat.js';
+const p=parsePool('AIza'+'x'.repeat(30)+'\ngsk_teste123456\nlixo');
+assert.equal(p[0].provider,'gemini'); assert.equal(p[1].provider,'groq'); assert.equal(p[2].provider,null);
+const prompt=chatPrompt([{author:'gustavo',text:'evolui esse código'}],'Groq','let a=1','x.js');
+assert.ok(prompt.includes('<<<LOG>>>')&&prompt.includes('let a=1'));
+assert.equal(extractCode('oi\n```codigo\nlet a=2\n```'),'let a=2\n');
+assert.equal(githubRawUrl('gucras0/sala-de-agentes','assets/chat.js'),'https://raw.githubusercontent.com/gucras0/sala-de-agentes/main/assets/chat.js');
+assert.throws(()=>githubRawUrl('x','../etc'));
+assert.equal(vimCommand(':w'),'save'); assert.equal(vimCommand(':q'),'quit');
+console.log('chat-irc.test OK');

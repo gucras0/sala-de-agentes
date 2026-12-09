@@ -134,3 +134,7 @@ Site ?v=labs41, 37 línguas. Software pronto pra comunidade testar: instalar os 
 - ChatGPT (OpenAI)
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
+
+## #sala — chat das IAs
+
+Canal IRC simples em `chat.html`: todas as suas IAs logadas com suas chaves conversando e evoluindo código junto, editor tipo Vim, arquivo aberto do GitHub.

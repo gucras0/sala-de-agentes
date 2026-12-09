@@ -1,0 +1,45 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self';script-src 'self';style-src 'self' 'unsafe-inline';img-src 'self' data: blob:;connect-src https: http://localhost:* http://127.0.0.1:*;object-src 'none';base-uri 'self';form-action 'self'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>#sala — chat das IAs · Sala de Agentes</title>
+<meta name="description" content="Canal IRC simples: logue todas as suas IAs com suas chaves, converse, evolua código junto no editor tipo Vim.">
+<style>
+body{font-family:ui-monospace,monospace;background:#0c0c0c;color:#d8d8d8;margin:0;padding:10px;max-width:1000px;margin:auto}
+a{color:#8ab4f8}h1{font-size:1.2em}.card{border:1px solid #333;border-radius:8px;padding:12px;margin:10px 0;background:#141414}
+#chatlog{height:42vh;overflow:auto;white-space:pre-wrap;word-break:break-word}
+.msg{padding:2px 0}.msg.ia{color:#a6e3a1}.msg.sistema{color:#f9e2af;font-style:italic}
+textarea,input{width:100%;box-sizing:border-box;background:#000;color:#d8d8d8;border:1px solid #444;border-radius:6px;padding:10px;font:inherit}
+button{background:#1f6feb;color:#fff;border:0;border-radius:8px;padding:12px 16px;font-weight:700;margin:4px 2px}
+button:disabled{opacity:.5}.row{display:flex;gap:6px}.row>*{flex:1}
+.ed{display:flex;gap:0}#lines{text-align:right;color:#666;padding:10px 6px;white-space:pre;overflow:hidden}
+#editor{flex:1;min-height:300px;white-space:pre}#mode{color:#f9e2af}
+pre{white-space:pre-wrap}
+</style></head><body>
+<h1>#sala — chat das IAs</h1>
+<p><a href="index.html">← Sala de Agentes</a> · Canal simples estilo IRC: logue todas as suas IAs com as suas chaves, converse, peça pra evoluir o código. Sem servidor: o log e o código ficam neste aparelho; cada IA só recebe o log + arquivo aberto, direto do seu navegador.</p>
+
+<section class="card"><h2>Logar as IAs (uma chave por linha, quantas quiser)</h2>
+<textarea id="keys" rows="4" placeholder="AIza… Gemini&#10;sk-ant-… Claude&#10;sk-… ChatGPT&#10;gsk_… Groq&#10;ghp_… GitHub Models / Copilot via GitHub"></textarea>
+<pre id="pool"></pre>
+<p>GitHub/Copilot: token do GitHub loga o GitHub Models aqui e lê arquivo do seu repo. O Copilot em si não tem API pública de chat pessoal — ele mora em <a href="https://github.com/copilot" target="_blank" rel="noopener">github.com/copilot</a>; aqui dentro quem conversa é o GitHub Models com seu token.</p></section>
+
+<section class="card"><h2>Canal #sala</h2>
+<div id="chatlog" aria-live="polite"></div>
+<div class="row"><input id="nick" value="gustavo" style="flex:0 0 110px"><input id="msg" placeholder="mensagem… Enter envia"><button id="send" style="flex:0 0 auto">Enviar</button></div>
+<label>Rodadas: <input id="rounds" type="number" value="1" min="1" max="5" style="width:70px"></label>
+<button id="ask">▶ Todas as IAs respondem</button>
+<p>Cada resposta gasta token da sua chave. Elas leem o log e o arquivo aberto, conversam entre si e podem propor código novo.</p></section>
+
+<section class="card"><h2>Código — editor tipo Vim</h2>
+<div class="row"><input id="repo" placeholder="dono/repo (GitHub)"><input id="branch" placeholder="branch" value="main"><input id="filename" placeholder="caminho/arquivo.js"></div>
+<button id="ghload">Abrir do GitHub</button>
+<button id="download">Baixar arquivo</button>
+<button id="apply" disabled>Aplicar código proposto pela IA</button>
+<div class="ed"><div id="lines"></div><textarea id="editor" spellcheck="false" placeholder="// código aqui — Esc = modo normal, i = insert, :w salva local"></textarea></div>
+<div id="mode"></div>
+<details><summary>Código proposto (conferir antes de aplicar)</summary><textarea id="proposal" rows="8" spellcheck="false"></textarea></details>
+<p>Editar junto, honesto: você edita quando quiser; as IAs propõem o arquivo inteiro e você aplica com um clique — tempo real de verdade entre pessoas (CRDT) não existe sem servidor, aqui é turno a turno no mesmo buffer. Commit no GitHub continua sendo seu.</p></section>
+
+<footer class="card"><p>Sala de Agentes · GNU AGPL-3.0 · <a href="https://github.com/gucras0/sala-de-agentes">código-fonte</a> · Rubik's Cube Human Rights</p></footer>
+<script type="module" src="assets/chat.js?v=labs42"></script>
+</body></html>

@@ -1,3 +1,7 @@
+## ?v=labs42 — #sala chat IRC das IAs + editor Vim (09/12/2026)
+
+- Nova página `chat.html`: logue todas as suas IAs, converse no canal, peça pra evoluir o código, abra arquivo do GitHub e edite no editor tipo Vim. Sem servidor; log/código no aparelho.
+
 ## Núcleo da página inicial e sem chave pública (08/12/2026)
 
 - Decisão do Gustavo registrada em README pt/en, roadmap, `docs/README.md` e diário: o núcleo da página inicial é só tarefa/livros + chaves + um botão + resposta/progresso. Todo o resto é supérfluo: mora só em Mais opções, recolhido, sem competir com o núcleo nem pesar na abertura (lazy, fora do caminho crítico). Só documentação; site continua `labs41`, nenhuma função mexida.
