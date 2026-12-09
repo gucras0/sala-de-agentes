@@ -2,9 +2,9 @@
 // Rede de IA só pelo ponto único (callProvider/assertEgressUrl em
 // escola.js). GitHub: só api.github.com/raw.githubusercontent.com,
 // com o token da pessoa, pra ler arquivo do repo dela.
-import { PROVIDERS, detectProvider, stripProviderHint, callProvider } from './escola.js?v=labs45';
-import { createVoxelWorld, setVoxel, drawVoxels } from './voxel.js?v=labs45';
-export const CHAT_VERSION='labs45';
+import { PROVIDERS, detectProvider, stripProviderHint, callProvider } from './escola.js?v=labs46';
+import { createVoxelWorld, setVoxel, drawVoxels } from './voxel.js?v=labs46';
+export const CHAT_VERSION='labs46';
 
 export function parsePool(text){
   const out=[];
@@ -149,6 +149,37 @@ export function ticketBody({tentou='',aconteceu='',log=[],userAgent='',version=C
 export function ticketUrl(body,title='[problema] Sala de Agentes #sala'){
  return 'https://github.com/gucras0/sala-de-agentes/issues/new?title='+
   encodeURIComponent(title)+'&body='+encodeURIComponent(sanitizeTicket(body).slice(0,6000));
+}
+
+// Benchmark/stress honesto: número medido neste aparelho, com
+// amostra declarada. Latência = chamada inteira (callProvider sem
+// streaming: NÃO é tempo-ao-primeiro-token). Tempo até primeiro
+// movimento = do clique até o primeiro bot andar no vilarejo.
+export function benchStats(samples=[]){
+ const ok=samples.filter(x=>x&&x.ok&&Number.isFinite(x.ms));
+ const ms=ok.map(x=>x.ms).sort((a,b)=>a-b);
+ const q=f=>ms.length?ms[Math.min(ms.length-1,Math.floor(f*ms.length))]:null;
+ return {n:samples.length,ok:ok.length,falhas:samples.length-ok.length,
+  minMs:ms[0]??null,medianaMs:q(.5),p95Ms:q(.95),maxMs:ms[ms.length-1]??null};
+}
+export function benchReport({demo=null,providers=[],firstMoveMs=null}={}){
+ const lines=[];
+ if(demo)lines.push(`Stress demo local (sem chave/rede): ${demo.actions} ações em ${demo.ms}ms = ${demo.actionsPerSec}/s · quadros ${demo.frames} · ${demo.msPerFrame}ms/quadro neste aparelho`);
+ if(firstMoveMs!=null)lines.push(`Tempo até o primeiro bot se mexer: ${Math.round(firstMoveMs)}ms (medido, do clique)`);
+ for(const p of providers)
+   lines.push(p.ok?`${p.name} (chave #${p.index}): ${Math.round(p.ms)}ms · respondeu "${String(p.reply||'').slice(0,20)}"`
+                  :`${p.name} (chave #${p.index}): FALHOU em ${Math.round(p.ms)}ms — ${p.error||'erro'}`);
+ if(providers.length){const st=benchStats(providers);
+   lines.push(`Resumo (${st.ok}/${st.n} ok, 1 amostra por chave — não é média): min ${st.minMs==null?'—':Math.round(st.minMs)+'ms'} · mediana ${st.medianaMs==null?'—':Math.round(st.medianaMs)+'ms'} · máx ${st.maxMs==null?'—':Math.round(st.maxMs)+'ms'}`);}
+ return lines.join('\n')||'sem medição';
+}
+export function demoStress(steps=240,now=()=>performance.now()){
+ const t0=now();let actions=0;
+ for(let i=0;i<steps;i++){const d=demoStep(i);actions+=d.agents.length+1;}
+ const ms=Math.max(1,now()-t0);
+ return {actions,frames:steps,ms:Math.round(ms),
+  actionsPerSec:Math.round(actions/(ms/1000)),
+  msPerFrame:Math.round(ms/steps*100)/100};
 }
 
 if(typeof document!=='undefined'){
@@ -308,5 +339,32 @@ if(typeof document!=='undefined'){
     try{ await navigator.clipboard.writeText(sanitizeTicket($('ticket-preview').value));
       say('sistema','ticket copiado (sanitizado)','sistema'); }
     catch{ $('ticket-preview').select(); say('sistema','selecione e copie a prévia','sistema'); } };
+
+  // Benchmark: stress local sem chave + latência por chave/provedor.
+  $('bench-demo').onclick=()=>{
+    const t0=performance.now(); demoTick();
+    const firstMoveMs=performance.now()-t0;
+    $('bench-result').textContent=benchReport({demo:demoStress(240),firstMoveMs});
+    say('sistema','benchmark demo medido neste aparelho (sem chave)','sistema'); };
+  $('bench-keys').onclick=async()=>{
+    const p=pool().map((k,i)=>({...k,index:i+1})).filter(k=>k.provider);
+    if(!p.length){ $('bench-result').textContent='cole pelo menos uma chave reconhecida pra medir latência de verdade'; return; }
+    if(!confirm('Testar '+p.length+' chave(s)? É 1 chamada curtinha por chave, gasta um pouquinho de token de cada uma.'))return;
+    $('bench-keys').disabled=true;
+    const t0=performance.now(); let firstMoveMs=null;
+    const results=await Promise.all(p.map(async k=>{
+      const s=performance.now();
+      try{
+        const reply=await callProvider({provider:k.provider,apiKey:k.key,
+          prompt:'Responda só: ok',maxTokens:8});
+        const ms=performance.now()-s;
+        if(firstMoveMs==null){ firstMoveMs=performance.now()-t0; demoTick(); }
+        return {name:k.name,index:k.index,ok:true,ms,reply:String(reply).trim()};
+      }catch(e){ return {name:k.name,index:k.index,ok:false,
+        ms:performance.now()-s,error:e.message}; }
+    }));
+    $('bench-result').textContent=benchReport({providers:results,firstMoveMs});
+    say('sistema','benchmark de chaves medido: '+results.filter(r=>r.ok).length+'/'+results.length+' responderam','sistema');
+    $('bench-keys').disabled=false; };
   renderPool(); render(); lines();
 }

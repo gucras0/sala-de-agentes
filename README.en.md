@@ -139,4 +139,4 @@ Site ?v=labs41, 37 languages. Finished software for the community to test: insta
 
 ## #sala — AI chat room
 
-Live no-key demo in the voxel village (API bots walking/talking, local staging said on screen), tutorial and sanitized GitHub ticket in `chat.html`. Simple IRC-like channel in `chat.html`: all your AIs logged in with your keys, talking and evolving code together, Vim-like editor, file opened from GitHub. The AI also organizes its own interface via closed, validated JSON (preview/apply/undo), never executable code.
+API benchmark/stress in the village (per-key latency, time to first move, measured metrics). Live no-key demo in the voxel village (API bots walking/talking, local staging said on screen), tutorial and sanitized GitHub ticket in `chat.html`. Simple IRC-like channel in `chat.html`: all your AIs logged in with your keys, talking and evolving code together, Vim-like editor, file opened from GitHub. The AI also organizes its own interface via closed, validated JSON (preview/apply/undo), never executable code.

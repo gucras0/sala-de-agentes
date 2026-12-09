@@ -190,3 +190,20 @@ atualizados labs45; ci-local verde. Limites: demo é simulação
 roteirizada; conversa real depende de chave/CORS, não testada com
 chave real; reteste Android pendente; textos pt, tradução total no
 fechamento.
+
+## labs46 — benchmark/stress no vilarejo (09/12/2026)
+Pedido: benchmark das APIs na visual Minetest — tempo até primeiro
+movimento, ações, latência por chave/provedor, métricas honestas.
+Implementado: stress local demoStress (240 passos, ações/s e
+ms/quadro medidos com performance.now neste aparelho, sem
+chave/rede) e teste de chaves: 1 chamada mínima por chave em
+paralelo via callProvider, latência individual, primeiro bot anda
+quando a primeira resposta chega (firstMoveMs do clique), resumo
+benchStats min/mediana/p95/máx com n e falhas. Confirmação antes
+(gasta token), botão desabilita durante. Honesto na tela e no
+relatório: latência é da chamada inteira sem streaming (não é
+TTFT), 1 amostra por chave não é média, rede do momento manda,
+número medido nunca estimado disfarçado. Teste novo
+chat-benchmark (stats, stress determinístico com relógio injetado,
+relatório, ids); ci-local verde. Limites: sem chave real testada
+aqui; CORS/provedor pode falhar e aparece como FALHOU com tempo.

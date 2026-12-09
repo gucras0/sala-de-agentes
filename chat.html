@@ -70,6 +70,14 @@ body[data-densidade=compacta] .card{padding:6px;margin:5px 0}body[data-densidade
 <li><b>O app evolui sozinho assim:</b> você (ou qualquer pessoa) abre um <b>ticket</b> abaixo → o log sanitizado vai pro GitHub → o assistente lê, corrige defeito, testa e publica nova versão no GitHub Pages → você recarrega e já está novo. Sugestão nova passa pelo Gustavo antes; defeito corrige direto. Nada é enviado sem você ver e apertar.</li>
 </ol></div></details>
 
+<details open><summary>🏁 Benchmark / stress test das APIs no vilarejo</summary><div class="card">
+<p><b>Sem chave:</b> stress local da demo (ações e quadros neste aparelho). <b>Com suas chaves:</b> 1 chamada curtinha por chave, em paralelo — mede latência de cada provedor e o tempo até o bot se mexer no vilarejo. <b>Gasta um pouquinho de token</b> (prompt mínimo, resposta de 1 palavra). Nada é enviado pra nós.</p>
+<button id="bench-demo">▶ Stress da demo (sem chave)</button>
+<button id="bench-keys">▶ Testar minhas chaves (gasta token)</button>
+<pre id="bench-result" aria-live="polite">sem medição ainda — número aqui é medido neste aparelho, nunca estimado como se fosse medido.</pre>
+<p>Honesto: latência é da chamada inteira (sem streaming aqui, então não é tempo-ao-primeiro-token); 1 amostra por chave não é média; rede do momento manda. Rode de novo pra comparar.</p>
+</div></details>
+
 <details><summary>🎟️ Contribua doando tokens e submetendo tickets</summary><div class="card">
 <p>Quebrou? Conte aqui. O ticket leva versão, aparelho e o log do canal <b>sanitizado</b> (chave apagada automaticamente) — <b>confira e edite antes de enviar</b>. Nunca cole chave de IA nem senha: ninguém do projeto pede isso.</p>
 <div class="row"><input id="ticket-tentou" placeholder="o que você tentou fazer" aria-label="o que tentou"><input id="ticket-aconteceu" placeholder="o que aconteceu" aria-label="o que aconteceu"></div>
@@ -81,5 +89,5 @@ body[data-densidade=compacta] .card{padding:6px;margin:5px 0}body[data-densidade
 
 <details><summary>Como funciona?</summary><div class="card"><p>Sem servidor: log e código ficam neste aparelho. Cada IA recebe só o log + código aberto, direto do seu navegador, com a sua chave.</p></div></details>
 <footer><p>Sala de Agentes · AGPL-3.0 · <a href="https://github.com/gucras0/sala-de-agentes">código</a></p></footer>
-<script type="module" src="assets/chat.js?v=labs45"></script>
+<script type="module" src="assets/chat.js?v=labs46"></script>
 </body></html>

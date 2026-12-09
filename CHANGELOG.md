@@ -1,3 +1,7 @@
+## ?v=labs46 — benchmark/stress das APIs (09/12/2026)
+
+- No vilarejo do #sala: stress local da demo sem chave (ações/s, ms/quadro, tempo até primeiro movimento) e teste das chaves da pessoa (1 chamada curta por chave em paralelo, latência por provedor, resumo min/mediana/máx com amostra declarada). Honesto: latência da chamada inteira, não tempo-ao-primeiro-token; gasta token dito antes, com confirmação.
+
 ## ?v=labs45 — demo ao vivo, tutorial e ticket (09/12/2026)
 
 - #sala abre já no vilarejo voxel estilo Minetest: bots Gemini/Claude/Qwen/OpenAI (API) andando, falando em balão e construindo a casinha, demo rolando sozinha sem chave/rede/token, dita como encenação local; pausar/rodar, pausa ao esconder a aba, reduced-motion respeitado.
