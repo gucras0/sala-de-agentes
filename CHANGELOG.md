@@ -1,3 +1,7 @@
+## ?v=labs44 — IA Lab KISS, uma tela (09/12/2026)
+
+- #sala simplificado a pedido do Gustavo ("muito complicado"): título IA Lab, 3 passos, canal primeiro com botão grande, chaves logo abaixo, código/interface/ajuda recolhidos em details. Mesmos ids/funções.
+
 ## ?v=labs43 — agente organiza a própria interface (09/12/2026)
 
 - No #sala (`chat.html`): a IA propõe tema/ordem/densidade/fonte/tamanho/mostrar/altura só por JSON fechado e validado; prévia, aplicar (guarda no aparelho) e desfazer. Nunca código executável nem CSS da IA.

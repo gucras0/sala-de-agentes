@@ -156,3 +156,6 @@ honestas (chunk/overlap/TTFTW, defesas da Sala contra loop/gasto)
 sempre dizendo "não li" o código. Linha `- Qwen (Alibaba)` nos 37
 README (nome próprio, igual em todas as línguas). Sem código, sem
 bump. Limite: agradecimento não é endosso da Alibaba ao projeto.
+
+## labs44 — IA Lab KISS (09/12/2026)
+Problema: Gustavo achou a Sala complicada. Decisão: uma tela — canal, mensagem, botão grande, chaves; código, interface e explicações em details recolhidos; IA Lab óbvio no título. Alternativa descartada: reescrever chat.js (ids mantidos). Teste novo chat-kiss (canal antes das chaves, details, ids). ci-local verde. Limite: conversa real depende de chave/CORS, reteste Android pendente.
