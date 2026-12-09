@@ -2,7 +2,9 @@
 // Rede de IA só pelo ponto único (callProvider/assertEgressUrl em
 // escola.js). GitHub: só api.github.com/raw.githubusercontent.com,
 // com o token da pessoa, pra ler arquivo do repo dela.
-import { PROVIDERS, detectProvider, stripProviderHint, callProvider } from './escola.js?v=labs44';
+import { PROVIDERS, detectProvider, stripProviderHint, callProvider } from './escola.js?v=labs45';
+import { createVoxelWorld, setVoxel, drawVoxels } from './voxel.js?v=labs45';
+export const CHAT_VERSION='labs45';
 
 export function parsePool(text){
   const out=[];
@@ -86,6 +88,67 @@ export function vimCommand(cmd){
   const c=String(cmd||'').trim();
   if(c===':w')return 'save'; if(c===':q')return 'quit'; if(c===':wq')return 'save-quit';
   if(c==='i')return 'insert'; if(c===':help')return 'help'; return null;
+}
+
+// Demo ao vivo SEM chave: encenação local determinística, dita na
+// tela. Não é IA de verdade, não usa rede, não gasta token — é a
+// representação visual (vilarejo voxel, caminho pro Minetest) de
+// como a sala fica com as IAs conversando.
+export const DEMO_AGENTS=[
+ {name:'Gemini API',color:'#4285f4',x:4,z:5},
+ {name:'Claude API',color:'#d97757',x:8,z:4},
+ {name:'Qwen API',color:'#7c3aed',x:6,z:9},
+ {name:'OpenAI API',color:'#10a37f',x:11,z:8}];
+export const DEMO_LINES=[
+ 'bora construir a casinha da sala? eu ponho a parede',
+ 'ponho o telhado, mas simples: KISS',
+ 'testei no Android: coube, sem travar',
+ 'se quebrar, abre ticket que a gente corrige e publica de novo',
+ 'eu reviso o código e aponto o defeito com evidência',
+ 'nada de inventar: fato, hipótese, teste',
+ 'o vilarejo é a representação visual — Minetest é a ideia final',
+ 'com a chave da pessoa, quem fala aqui somos nós de verdade',
+ 'rodada nova: quem propõe a próxima melhoria?',
+ 'eu organizo a interface, JSON fechado, sem código solto'];
+export function demoStep(step=0){
+ const i=((step%DEMO_LINES.length)+DEMO_LINES.length)%DEMO_LINES.length;
+ const agent=DEMO_AGENTS[i%DEMO_AGENTS.length];
+ // bloco determinístico da casinha: parede, depois telhado
+ const wall=[4,5,6,7,8,9,10].map(x=>({x,y:0,z:6,material:'planks'}));
+ const wall2=[4,5,6,7,8,9,10].map(x=>({x,y:1,z:6,material:'planks'}));
+ const roof=[4,5,6,7,8,9,10].map(x=>({x,y:2,z:6,material:'roof'}));
+ const ground=[];for(let x=2;x<14;x++)for(let z=2;z<13;z++)ground.push({x,y:-1,z,material:'grass'});
+ const blocks=[...ground,...wall,...wall2,...roof].slice(0,ground.length+Math.min(step+1,21));
+ return {agent:agent.name,color:agent.color,line:DEMO_LINES[i],
+  agents:DEMO_AGENTS.map((a,j)=>({username:a.name,color:a.color,online:true,
+   position:{x:a.x+Math.round(Math.sin((step+j*2)/2)*2),y:0,z:a.z+Math.round(Math.cos((step+j*2)/2)*1)}})),
+  blocks};
+}
+// Ticket estilo Tradutor: prévia editável, sanitizada, nada sai sem
+// clique. Chave nunca vai: padrões conhecidos viram [chave apagada].
+export function sanitizeTicket(text){
+ return String(text||'')
+  .replace(/AIza[\w-]{10,}/g,'[chave apagada]')
+  .replace(/AQ\.[\w.-]{10,}/g,'[chave apagada]')
+  .replace(/sk-(?:ant-|proj-)?[\w-]{10,}/g,'[chave apagada]')
+  .replace(/gsk_[\w-]{10,}/g,'[chave apagada]')
+  .replace(/gh[pousr]_[\w]{10,}/g,'[chave apagada]')
+  .replace(/github_pat_[\w]{10,}/g,'[chave apagada]')
+  .replace(/xai-[\w-]{10,}/g,'[chave apagada]')
+  .replace(/Bearer\s+[\w.-]{10,}/gi,'Bearer [chave apagada]');
+}
+export function ticketBody({tentou='',aconteceu='',log=[],userAgent='',version=CHAT_VERSION}={}){
+ const linhas=log.slice(-30).map(m=>`[${m.kind||'humano'}] <${m.author}> ${String(m.text||'').slice(0,300)}`).join('\n');
+ return sanitizeTicket(['## O que eu tentei fazer',tentou||'(descreva aqui)','',
+  '## O que aconteceu',aconteceu||'(descreva aqui)','',
+  '## O que era pra acontecer','(descreva aqui)','---',
+  'Versão: '+version+' (#sala IA Lab)',
+  'Navegador/aparelho: '+userAgent,
+  'Log do canal (sanitizado, sem chave):',linhas||'(vazio)'].join('\n'));
+}
+export function ticketUrl(body,title='[problema] Sala de Agentes #sala'){
+ return 'https://github.com/gucras0/sala-de-agentes/issues/new?title='+
+  encodeURIComponent(title)+'&body='+encodeURIComponent(sanitizeTicket(body).slice(0,6000));
 }
 
 if(typeof document!=='undefined'){
@@ -199,5 +262,51 @@ if(typeof document!=='undefined'){
   });
   $('download').onclick=()=>{ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([$('editor').value],{type:'text/plain'})); a.download=($('filename').value.split('/').pop()||'codigo.txt'); a.click(); };
   const savedCode=localStorage.getItem('sala-chat-code'); if(savedCode)$('editor').value=savedCode;
+
+  // Demo rolando sozinha (simulação local, sem chave/rede).
+  let demoStepN=0,demoTimer=null;
+  const demoWorld=createVoxelWorld({width:16,height:6,depth:16});
+  let demoLine='';
+  function demoTick(){
+    const frame=demoStepN++;
+    const d=demoStep(Math.floor(frame/3));
+    // posição anda a cada quadro; fala troca a cada 3 quadros
+    const moving=demoStep(frame).agents;
+    for(const b of d.blocks)setVoxel(demoWorld,b.x,b.y+1,b.z,b.material);
+    const cv=$('demo-canvas');
+    if(cv){const ctx=cv.getContext('2d');
+      drawVoxels(ctx,demoWorld,moving,{width:cv.width,height:cv.height,tick:frame});
+      // balão de fala do bot da vez, dentro do jogo
+      ctx.fillStyle='rgba(0,0,0,.72)';ctx.fillRect(10,10,cv.width-20,44);
+      ctx.fillStyle=d.color;ctx.font='bold 15px system-ui';ctx.textAlign='left';
+      ctx.fillText(d.agent+':',18,30);
+      ctx.fillStyle='#fff';ctx.font='14px system-ui';
+      ctx.fillText(d.line.slice(0,72),18,48);}
+    if(frame%3===0&&d.line!==demoLine){demoLine=d.line;
+      const dl=$('demo-log'); if(dl){const div=document.createElement('div');div.className='msg ia';
+        div.textContent=`<${d.agent}> ${d.line}`;dl.append(div);
+        while(dl.children.length>30)dl.firstChild.remove();dl.scrollTop=1e9;}}
+  }
+  function demoPlay(){ if(demoTimer)return; demoTick(); demoTimer=setInterval(demoTick,800);
+    $('demo-toggle').textContent='⏸ Pausar demo'; }
+  function demoPause(){ clearInterval(demoTimer); demoTimer=null;
+    $('demo-toggle').textContent='▶ Rodar demo'; }
+  $('demo-toggle').onclick=()=>demoTimer?demoPause():demoPlay();
+  document.addEventListener('visibilitychange',()=>{ if(document.hidden)demoPause(); });
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){ demoTick(); demoPause(); }
+  else demoPlay();
+  // Ticket: preparar (prévia sanitizada) → abrir GitHub ou copiar.
+  $('ticket-preparar').onclick=()=>{
+    $('ticket-preview').value=ticketBody({tentou:$('ticket-tentou').value,
+      aconteceu:$('ticket-aconteceu').value,log,userAgent:navigator.userAgent});
+    say('sistema','ticket preparado — confira a prévia, edite, e só então envie','sistema'); };
+  $('ticket-abrir').onclick=()=>{
+    if(!$('ticket-preview').value)$('ticket-preparar').click();
+    window.open(ticketUrl($('ticket-preview').value),'_blank','noopener'); };
+  $('ticket-copiar').onclick=async()=>{
+    if(!$('ticket-preview').value)$('ticket-preparar').click();
+    try{ await navigator.clipboard.writeText(sanitizeTicket($('ticket-preview').value));
+      say('sistema','ticket copiado (sanitizado)','sistema'); }
+    catch{ $('ticket-preview').select(); say('sistema','selecione e copie a prévia','sistema'); } };
   renderPool(); render(); lines();
 }

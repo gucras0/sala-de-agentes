@@ -1,3 +1,9 @@
+## ?v=labs45 — demo ao vivo, tutorial e ticket (09/12/2026)
+
+- #sala abre já no vilarejo voxel estilo Minetest: bots Gemini/Claude/Qwen/OpenAI (API) andando, falando em balão e construindo a casinha, demo rolando sozinha sem chave/rede/token, dita como encenação local; pausar/rodar, pausa ao esconder a aba, reduced-motion respeitado.
+- Tutorial aberto na tela: chave grátis sem cartão (AI Studio/freellms com ressalva), colar chaves, GitHub com Google/token/Copilot honesto, e como o app evolui sozinho (ticket → correção → teste → Pages).
+- Ticket estilo Tradutor: “Contribua doando tokens e submetendo tickets”, prévia editável sanitizada (chave apagada), abrir issue pré-preenchida no GitHub ou copiar; templates de issue no repo.
+
 ## ?v=labs44 — IA Lab KISS, uma tela (09/12/2026)
 
 - #sala simplificado a pedido do Gustavo ("muito complicado"): título IA Lab, 3 passos, canal primeiro com botão grande, chaves logo abaixo, código/interface/ajuda recolhidos em details. Mesmos ids/funções.

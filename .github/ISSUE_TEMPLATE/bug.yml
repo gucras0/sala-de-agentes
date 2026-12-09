@@ -1,0 +1,21 @@
+name: Problema / bug
+description: Algo quebrou na Sala de Agentes. Nunca cole chave de IA nem senha.
+title: "[problema] "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: tentou
+    attributes: {label: O que você tentou fazer}
+    validations: {required: true}
+  - type: textarea
+    id: aconteceu
+    attributes: {label: O que aconteceu}
+    validations: {required: true}
+  - type: textarea
+    id: esperado
+    attributes: {label: O que era pra acontecer}
+  - type: textarea
+    id: log
+    attributes:
+      label: Log sanitizado (sem chave)
+      description: Cole o ticket preparado no site. Chave de IA nunca vai aqui.

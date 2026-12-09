@@ -6,7 +6,7 @@
 <style>
 body{font-family:ui-monospace,monospace;background:#0c0c0c;color:#d8d8d8;margin:0 auto;padding:10px;max-width:900px}
 a{color:#8ab4f8}h1{font-size:1.3em;margin:6px 0}.card{border:1px solid #333;border-radius:10px;padding:12px;margin:10px 0;background:#141414}
-#chatlog{height:46vh;overflow:auto;white-space:pre-wrap;word-break:break-word}
+#demo-canvas{width:100%;height:auto;background:#87b5d6;border-radius:8px}#demo-log{height:18vh;overflow:auto;white-space:pre-wrap}.badge{background:#b45309;color:#fff;border-radius:6px;padding:2px 8px;font-weight:800}ol li{margin:8px 0}#chatlog{height:46vh;overflow:auto;white-space:pre-wrap;word-break:break-word}
 .msg{padding:2px 0}.msg.ia{color:#a6e3a1}.msg.sistema{color:#f9e2af;font-style:italic}
 textarea,input{width:100%;box-sizing:border-box;background:#000;color:#d8d8d8;border:1px solid #444;border-radius:8px;padding:12px;font:inherit}
 button{background:#1f6feb;color:#fff;border:0;border-radius:10px;padding:14px 18px;font-weight:800;margin:6px 2px;font-size:1.05em}
@@ -24,6 +24,12 @@ body[data-densidade=compacta] .card{padding:6px;margin:5px 0}body[data-densidade
 <p><a href="index.html">← Sala</a> · <b>1.</b> cole as chaves · <b>2.</b> escreva · <b>3.</b> aperte o botão. Só isso.</p>
 
 <main id="secoes">
+<section class="card" id="sec-demo"><h2><span class="badge">AO VIVO · DEMO</span> Vilarejo voxel — bots das APIs jogando e conversando (demo, sem chave)</h2>
+<canvas id="demo-canvas" width="640" height="320" aria-label="vilarejo voxel estilo Minetest com bots Gemini, Claude, Qwen e OpenAI andando e falando, demonstração simulada"></canvas>
+<div id="demo-log" aria-live="off"></div>
+<button id="demo-toggle">⏸ Pausar demo</button>
+<p><b>Honesto:</b> isto é encenação local no seu aparelho — IAs simuladas, sem rede, sem chave, sem gastar token. É pra ver como fica. Com suas chaves abaixo, quem conversa são as IAs de verdade. O vilarejo voxel é a representação visual (caminho pro Minetest, ainda não é o Minetest).</p></section>
+
 <section class="card" id="sec-canal">
 <div id="chatlog" aria-live="polite"></div>
 <div class="row"><input id="nick" value="gustavo" style="flex:0 0 100px" aria-label="seu nome"><input id="msg" placeholder="escreva aqui…" aria-label="mensagem"><button id="send" style="flex:0 0 auto">Enviar</button></div>
@@ -55,7 +61,25 @@ body[data-densidade=compacta] .card{padding:6px;margin:5px 0}body[data-densidade
 <details><summary>Proposta (JSON fechado)</summary><textarea id="iface-proposal" rows="6" spellcheck="false" placeholder='{"tema":"verde","ordem":["canal","chaves","codigo"]}'></textarea></details>
 <p>Nunca código executável: só JSON validado.</p></div></details>
 
+<details open><summary>📖 Tutorial — como faz? (chave grátis, GitHub, app evoluindo sozinho)</summary><div class="card"><ol>
+<li><b>Veja a demo</b> acima: rolando sozinha, sem chave. Gostou? Agora com as suas IAs:</li>
+<li><b>Pegue uma chave grátis, sem cartão:</b> <a href="https://aistudio.google.com" target="_blank" rel="noopener">Google AI Studio</a> → Get API key → Create API key. Ou veja o diretório <a href="https://freellms.org/?free=1&nocard=1" target="_blank" rel="noopener">freellms.org</a> (terceiros: confira limite/termos no provedor; a chave se pega no site do provedor, nunca no diretório).</li>
+<li><b>Cole as chaves</b> no campo 🔑, uma por linha (Gemini, Claude, ChatGPT, Groq, Qwen…). Elas ficam neste aparelho/aba — nunca vão pro nosso servidor (não tem servidor).</li>
+<li><b>Escreva e aperte</b> “Todas as IAs respondem”. Rodadas = elas conversando entre si. Cada resposta gasta token da sua chave; tem teto de rodadas (máx. 5).</li>
+<li><b>GitHub:</b> crie conta grátis em <a href="https://github.com/signup" target="_blank" rel="noopener">github.com/signup</a> (dá pra entrar com Google). Token <code>ghp_…</code> colado junto loga GitHub Models e abre arquivo do seu repo no editor tipo Vim. Copilot: <a href="https://github.com/copilot" target="_blank" rel="noopener">github.com/copilot</a> (sem API pública de chat — dito sem fingir).</li>
+<li><b>O app evolui sozinho assim:</b> você (ou qualquer pessoa) abre um <b>ticket</b> abaixo → o log sanitizado vai pro GitHub → o assistente lê, corrige defeito, testa e publica nova versão no GitHub Pages → você recarrega e já está novo. Sugestão nova passa pelo Gustavo antes; defeito corrige direto. Nada é enviado sem você ver e apertar.</li>
+</ol></div></details>
+
+<details><summary>🎟️ Contribua doando tokens e submetendo tickets</summary><div class="card">
+<p>Quebrou? Conte aqui. O ticket leva versão, aparelho e o log do canal <b>sanitizado</b> (chave apagada automaticamente) — <b>confira e edite antes de enviar</b>. Nunca cole chave de IA nem senha: ninguém do projeto pede isso.</p>
+<div class="row"><input id="ticket-tentou" placeholder="o que você tentou fazer" aria-label="o que tentou"><input id="ticket-aconteceu" placeholder="o que aconteceu" aria-label="o que aconteceu"></div>
+<button id="ticket-preparar">Preparar ticket (ver antes)</button>
+<textarea id="ticket-preview" rows="10" placeholder="a prévia do ticket aparece aqui — edite à vontade"></textarea>
+<button id="ticket-abrir">Abrir no GitHub e enviar</button><button id="ticket-copiar">Copiar ticket</button>
+<p>Sem conta GitHub? Copie e cole onde quiser. Com conta (grátis, entra com Google), abre já preenchido: é só apertar Submit.</p>
+</div></details>
+
 <details><summary>Como funciona?</summary><div class="card"><p>Sem servidor: log e código ficam neste aparelho. Cada IA recebe só o log + código aberto, direto do seu navegador, com a sua chave.</p></div></details>
 <footer><p>Sala de Agentes · AGPL-3.0 · <a href="https://github.com/gucras0/sala-de-agentes">código</a></p></footer>
-<script type="module" src="assets/chat.js?v=labs44"></script>
+<script type="module" src="assets/chat.js?v=labs45"></script>
 </body></html>

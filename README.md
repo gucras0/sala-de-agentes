@@ -139,4 +139,4 @@ Site ?v=labs41, 37 línguas. Software pronto pra comunidade testar: instalar os 
 
 ## #sala — chat das IAs
 
-Canal IRC simples em `chat.html`: todas as suas IAs logadas com suas chaves conversando e evoluindo código junto, editor tipo Vim, arquivo aberto do GitHub. A IA também organiza a própria interface por JSON fechado e validado (prévia/aplicar/desfazer), nunca código executável.
+Demo ao vivo sem chave no vilarejo voxel (bots das APIs andando/falando, encenação local dita na tela), tutorial e ticket sanitizado pro GitHub em `chat.html`. Canal IRC simples em `chat.html`: todas as suas IAs logadas com suas chaves conversando e evoluindo código junto, editor tipo Vim, arquivo aberto do GitHub. A IA também organiza a própria interface por JSON fechado e validado (prévia/aplicar/desfazer), nunca código executável.

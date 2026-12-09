@@ -159,3 +159,34 @@ bump. Limite: agradecimento não é endosso da Alibaba ao projeto.
 
 ## labs44 — IA Lab KISS (09/12/2026)
 Problema: Gustavo achou a Sala complicada. Decisão: uma tela — canal, mensagem, botão grande, chaves; código, interface e explicações em details recolhidos; IA Lab óbvio no título. Alternativa descartada: reescrever chat.js (ids mantidos). Teste novo chat-kiss (canal antes das chaves, details, ids). ci-local verde. Limite: conversa real depende de chave/CORS, reteste Android pendente.
+
+## labs45 — demo ao vivo no vilarejo, tutorial, ticket (09/12/2026)
+Problema (Gustavo): sem chave não funcionava nada visível; faltava
+demo rolando, tutorial e o esquema GitHub do Tradutor pra pessoa pôr
+o ticket e o aplicativo evoluir sozinho; abrir já no visual do jogo
+Minetest, bots de cada API jogando.
+Decisão: primeira tela do chat.html é o vilarejo voxel (motor nosso
+assets/voxel.js, drawVoxels) com 4 bots nomeados por API
+(Gemini/Claude/Qwen/OpenAI) andando a cada quadro, balão de fala no
+canvas, log da conversa e casinha sendo construída bloco a bloco.
+Demo determinística local (demoStep), auto-rolando, pausar/rodar,
+pausa com aba escondida, prefers-reduced-motion começa parada.
+Honesto na tela: encenação simulada, sem chave/rede/token, não são
+as IAs de verdade nem o Minetest — representação visual, caminho
+pra ideia final. Alternativa descartada: fingir conversa real sem
+chave ou embutir chave pública (queima cota do dono).
+Tutorial aberto: AI Studio chave grátis sem cartão, freellms com
+ressalva de terceiros, colar chaves, GitHub signup com Google,
+token ghp_ loga Models/abre repo, Copilot sem API pública dito, e o
+ciclo ticket→assistente corrige defeito→teste→push aprovado→Pages;
+sugestão nova passa pelo Gustavo.
+Ticket estilo Tradutor: tentou/aconteceu, prévia editável
+sanitizeTicket apaga padrões de chave (AIza/AQ./sk-/gsk_/ghp_/xai-/
+Bearer), ticketUrl abre issue pré-preenchida (teto 6000), copiar
+sem conta; nada sai sem clique. Templates .github/ISSUE_TEMPLATE
+bug.yml/config.yml. Teste novo chat-demo-ticket (demo anda, bots,
+sanitização, URL, ids, vilarejo antes do canal); testes de versão
+atualizados labs45; ci-local verde. Limites: demo é simulação
+roteirizada; conversa real depende de chave/CORS, não testada com
+chave real; reteste Android pendente; textos pt, tradução total no
+fechamento.
