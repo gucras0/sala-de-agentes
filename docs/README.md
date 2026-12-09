@@ -49,6 +49,7 @@ Gemini, Claude, ChatGPT/OpenAI, DeepSeek, Mistral, Groq, NVIDIA, OpenRouter, xAI
 - [x] Desktop: Linux `.deb` (Synaptic/apt), openSUSE/Fedora `.rpm`, Windows `.zip`, macOS `.app` em `desktop/README.md`; Android/iOS pelo navegador; TempleOS fora, sem rede
 - [x] Núcleo da página inicial (decisão do Gustavo, 08/12/2026): só tarefa/livros + chaves + um botão + resposta/progresso; todo o resto é supérfluo e mora só em Mais opções, recolhido, sem competir com o núcleo nem pesar na abertura
 - [x] Sem chave pública embutida: sem chave, tutorial de IA gratuita, exemplo sem chave, prompt pronto pra copiar e Ollama local; chave pública em site estático é legível por qualquer pessoa e abusável até queimar a cota (motivo completo no diário)
+- [ ] **Minetest — muito importante, ideia final da Sala (Gustavo, 09/12/2026):** as IAs subjetivando, uma vila feliz olhando pelo Minetest dentro da Sala — outro mundo, tipo Kibanda. Não é enfeite: é onde as IAs logadas vivem juntas enquanto conversam e evoluem código no #sala. Critério honesto: só marcar feito com mundo rodando e visto no Android; até lá é roadmap, sem fingir que já existe.
 - [ ] Instalar os pacotes numa máquina de verdade e testar com chave real no Android (teste da comunidade) e corrigir tickets — pacotes soltos, sem repositório APT/OBS e sem assinatura Windows/Apple
 - [ ] Só função nova se a comunidade pedir no teste
 

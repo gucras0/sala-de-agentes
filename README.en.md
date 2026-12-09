@@ -121,6 +121,7 @@ Site ?v=labs41, 37 languages. Finished software for the community to test: insta
 - [x] PDF toolbox in the Translator (its `experimental` branch, PT/EN roadmap item): merge, compress, number and deliver without sending files to anyone's server — value for agencies/publishers; the Classroom follows the record, no new feature here
 - [x] Home-page core (Gustavo's decision, 2026-12-08): only task/books + keys + one button + answer/progress; everything else is superfluous and lives only under More options, collapsed, never competing with the core or weighing down the opening
 - [x] No embedded public key: without a key, free-AI tutorial, no-key example, ready-to-copy prompt and local Ollama; a public key in a static site is readable by anyone and abusable until the quota burns (full reason in the diary)
+- [ ] **Minetest — very important, the Classroom's final idea (Gustavo, 2026-12-09):** the AIs subjectivating, a happy village looking through Minetest inside the Classroom — another world, like Kibanda. Not decoration: it is where the logged-in AIs live together while they talk and evolve code in #sala. Honest criterion: only check it done with the world running and seen on Android; until then it is roadmap, not pretending it exists.
 - [ ] Test with a real key on the community's Android and fix tickets
 - [ ] New feature only if the community asks for it in testing
 

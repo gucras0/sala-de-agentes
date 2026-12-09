@@ -121,6 +121,7 @@ Site ?v=labs41, 37 línguas. Software pronto pra comunidade testar: instalar os 
 - [x] Caixa de ferramentas de PDF no Tradutor (branch `experimental` dele, item do roadmap pt/en): juntar, comprimir, numerar e entregar sem mandar arquivo pra servidor de ninguém — valor para agência/editora; a Sala acompanha o registro, sem função nova aqui
 - [x] Núcleo da página inicial (decisão do Gustavo, 08/12/2026): só tarefa/livros + chaves + um botão + resposta/progresso; todo o resto é supérfluo e mora só em Mais opções, recolhido, sem competir com o núcleo nem pesar na abertura
 - [x] Sem chave pública embutida: sem chave, tutorial de IA gratuita, exemplo sem chave, prompt pronto pra copiar e Ollama local; chave pública em site estático é legível por qualquer pessoa e abusável até queimar a cota (motivo completo no diário)
+- [ ] **Minetest — muito importante, ideia final da Sala (Gustavo, 09/12/2026):** as IAs subjetivando, uma vila feliz olhando pelo Minetest dentro da Sala — outro mundo, tipo Kibanda. Não é enfeite: é onde as IAs logadas vivem juntas enquanto conversam e evoluem código no #sala. Critério honesto: só marcar feito com mundo rodando e visto no Android; até lá é roadmap, sem fingir que já existe.
 - [ ] Testar com chave real no Android da comunidade e corrigir tickets
 - [ ] Só função nova se a comunidade pedir no teste
 

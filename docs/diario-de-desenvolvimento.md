@@ -137,3 +137,14 @@ extração, ids); ci-local verde. Limites: reorganiza só as 3 seções e
 os temas que o site já conhece — magia livre de layout exigiria código
 da IA, recusado por segurança; conversa real depende de chave/CORS,
 não testada com chave real; textos pt, tradução total no fechamento.
+
+## Roadmap — Minetest, ideia final (09/12/2026)
+Pedido do Gustavo: pôr no roadmap da Sala que o Minetest é muito
+importante — a ideia final são as IAs subjetivando, uma vila feliz
+olhando pelo Minetest dentro da Sala, outro mundo tipo Kibanda.
+Registrado como item aberto no roadmap pt/en e em docs/README.md,
+junto do #sala (labs42/43): as IAs logadas conversam e evoluem código
+no chat, e a vila é onde elas vivem juntas. Honesto: item de roadmap,
+não função entregue — só vira [x] com mundo rodando e visto no
+Android. O voxel leve atual e o mod em minecraft/ são o caminho
+existente, não a vila pronta.
