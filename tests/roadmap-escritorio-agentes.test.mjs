@@ -26,4 +26,25 @@ assert.ok(diario.includes('nenhum código de terceiro foi visto nem copiado'), '
 const changelog = read('CHANGELOG.md');
 assert.ok(changelog.includes('## Roadmap: escritório de agentes'), 'CHANGELOG sem entrada do escritório');
 
+
+// 5 etapas (FIM-ESCRITORIO): ordem, critérios e pendências salvos.
+const doc = read('docs/escritorio-agentes-roadmap.md');
+for (const need of [
+  '1. Freios primeiro', 'teto de gasto', 'botão de parar tudo',
+  '2. Programador + revisor, gerente só propondo',
+  '3. Disjuntor, anti-eco e filtro',
+  'chave nunca entra no texto que a IA lê',
+  '4. Testador e tela de equipe pronta',
+  '5. Vilarejo por último, como ilustração que se desliga',
+  'Reprova na hora', 'gastou sem estimativa', 'vazou chave',
+  'O que ainda falta colar', 'qualidade.js', 'avaliacao.js',
+  'não foram abertas nem', 'FIM-ESCRITORIO',
+]) assert.ok(doc.includes(need), 'docs/escritorio-agentes-roadmap.md sem: ' + need);
+assert.ok(!doc.includes('- [x] **1.'), 'etapa 1 marcada feita sem prova');
+for (const [name, text] of [['README pt', pt], ['docs/README', docs]])
+  assert.ok(text.includes('docs/escritorio-agentes-roadmap.md'), name + ' sem link do roadmap em 5 etapas');
+assert.ok(en.includes('docs/escritorio-agentes-roadmap.md'), 'README en sem link do roadmap em 5 etapas');
+assert.ok(diario.includes('ordem em 5 etapas, critérios e o que falta'), 'diário sem entrada das 5 etapas');
+assert.ok(changelog.includes('escritório de agentes em 5 etapas'), 'CHANGELOG sem entrada das 5 etapas');
+
 console.log('roadmap-escritorio-agentes: ok');
