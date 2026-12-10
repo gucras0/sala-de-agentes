@@ -327,6 +327,7 @@ if(typeof document!=='undefined'){
   if(matchMedia('(prefers-reduced-motion: reduce)').matches){ demoTick(); demoPause(); }
   else demoPlay();
   // Ticket: preparar (prévia sanitizada) → abrir GitHub ou copiar.
+  $('ticket').onclick=()=>{ $('ticket-box').open=true; $('ticket-box').scrollIntoView(); };
   $('ticket-preparar').onclick=()=>{
     $('ticket-preview').value=ticketBody({tentou:$('ticket-tentou').value,
       aconteceu:$('ticket-aconteceu').value,log,userAgent:navigator.userAgent});
