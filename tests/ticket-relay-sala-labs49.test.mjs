@@ -1,15 +1,14 @@
-// labs49: ticket de um toque da Sala via relay do Worker.
-// Payload fechado {site,title,body} com site='sala', DIAG simples
-// sem conversa/chave/pessoal, saneamento de chave/e-mail, reserva
-// honesta em erro/offline/não-gravar e toque único (sem rede quando
-// bloqueado). Rede aqui é simulada: nenhum fetch de verdade.
+// labs50: ticket DIRETO pro GitHub (correção do Gustavo 19:40).
+// Um toque em "Não funcionou? Clique aqui" vai direto pra issue
+// pré-preenchida e sanitizada: sem relay na página, sem reserva,
+// sem copiar/prévia/caixa/status técnico. DIAG invisível no corpo,
+// sem conversa/chave/e-mail. Não-gravar = corpo sem diagnóstico.
+// (Nome do arquivo é histórico, da labs49 do relay removido.)
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import { CHAT_VERSION, sanitizeTicket, salaDiagLine, ticketBody, ticketUmToque } from '../assets/chat.js';
-import { TICKET_RELAY_URL, ticketRelayPayload, sendTicketRelay } from '../assets/ticket-relay.js';
+import { existsSync, readFileSync } from 'node:fs';
+import { CHAT_VERSION, TICKET_TITLE, sanitizeTicket, salaDiagLine, ticketBody, ticketUrl, verificarTicket } from '../assets/chat.js';
 
-assert.equal(CHAT_VERSION, 'labs49');
-assert.equal(TICKET_RELAY_URL, 'https://tradutor-livros-rpg-api.guca0.workers.dev/v1/ticket');
+assert.equal(CHAT_VERSION, 'labs50');
 
 const CHAVE = 'gemini:AIzaSyChaveSecreta1234567890';
 const EMAIL = 'pessoa@exemplo.com';
@@ -18,84 +17,87 @@ const log = [
   { author: 'gustavo', kind: 'humano', text: CONVERSA },
   { author: 'sistema', kind: 'sistema', text: 'erro ao chamar a IA' },
 ];
-const body = ticketBody({ tentou: 'abrir a demo ' + CHAVE, aconteceu: 'travou, fala com ' + EMAIL, log, userAgent: 'Mozilla/5.0 (Linux; Android 14) Chrome/120' });
+const UA = 'Mozilla/5.0 (Linux; Android 14) Chrome/120';
+const body = await ticketBody({ log, userAgent: UA });
 
-// DIAG: formato fechado, aparelho resumido, só contagem do log.
-const diag = salaDiagLine({ log, aconteceu: 'travou', userAgent: 'Mozilla/5.0 (Linux; Android 14) Chrome/120' });
-assert.equal(diag, 'DIAG: v=labs49|dev=and-chr|site=sala|logs=2|code=ERR_CHAT_LOG');
-assert.ok(body.includes(diag), 'ticketBody leva a linha DIAG');
+// DIAG invisível no corpo: formato fechado, só contagem do log.
+const diag = salaDiagLine({ log, userAgent: UA });
+assert.equal(diag, 'DIAG: v=labs50|dev=and-chr|site=sala|logs=2|code=ERR_CHAT_LOG');
+assert.ok(body.includes(diag), 'corpo leva a linha DIAG');
 // Sem conversa, sem chave, sem e-mail, sem user-agent inteiro.
-for (const vazou of [CONVERSA, 'AIzaSyChaveSecreta', EMAIL, 'Mozilla/5.0'])
+for (const vazou of [CONVERSA, 'AIza', EMAIL, 'Mozilla/5.0'])
   assert.ok(!body.includes(vazou), 'não vaza: ' + vazou);
-assert.ok(body.includes('[chave apagada]') && body.includes('[e-mail removido]'));
-// Toque sem escrever nada também gera corpo válido (nada exigido).
-const bodyVazio = ticketBody({ log: [], userAgent: '' });
-assert.ok(bodyVazio.includes('DIAG: v=labs49|dev=other|site=sala|logs=0|code=NO_PROOF'));
+// Toque sem escrever nada gera corpo válido (nada exigido).
+assert.ok((await ticketBody({ log: [], userAgent: '' }))
+  .includes('DIAG: v=labs50|dev=other|site=sala|logs=0|code=NO_PROOF'));
+
+// Não-gravar respeitado no conteúdo: sem DIAG/contagem/aparelho.
+const bodySemGravar = await ticketBody({ log, userAgent: UA, semGravar: true });
+assert.ok(!bodySemGravar.includes('DIAG:') && !bodySemGravar.includes('logs='),
+  'não-gravar: corpo sem diagnóstico');
+assert.ok(bodySemGravar.includes('Sem diagnóstico (não gravar ligado).'));
+assert.ok(!bodySemGravar.includes(CONVERSA));
+
+// Href direto e saneado, mesmo com sujeira no corpo/título.
+const url = new URL(ticketUrl(body + '\n' + CHAVE + ' ' + EMAIL + ' Bearer abcdefghij123456',
+  '[problema] ' + CHAVE));
+assert.equal(url.origin + url.pathname,
+  'https://github.com/gucras0/sala-de-agentes/issues/new');
+const hrefBody = url.searchParams.get('body');
+assert.ok(hrefBody.includes(diag), 'issue pré-preenchida com DIAG');
+for (const vazou of [CONVERSA, 'AIzaSyChaveSecreta', EMAIL, 'abcdefghij123456'])
+  assert.ok(!hrefBody.includes(vazou) && !url.searchParams.get('title').includes(vazou),
+    'href saneado, não vaza: ' + vazou);
+assert.ok(hrefBody.includes('[chave apagada]') && hrefBody.includes('[e-mail removido]'));
 
 // Saneamento direto: prefixo empresa:CHAVE, Bearer, e-mail.
 const limpo = sanitizeTicket(CHAVE + ' Bearer abcdefghij123456 ' + EMAIL + ' sk-ant-abcdefghij1234');
 assert.ok(!/AIza|abcdefghij123456|@exemplo|sk-ant/.test(limpo), limpo);
 
-// Payload: esquema fechado, site padrão sala, saneado de novo no relay.
-const payload = ticketRelayPayload({ title: '[problema] Sala de Agentes #sala', body });
-assert.deepEqual(Object.keys(payload).sort(), ['body', 'site', 'title']);
-assert.equal(payload.site, 'sala');
-assert.ok(!payload.body.includes('AIza') && !payload.body.includes(EMAIL));
-assert.throws(() => ticketRelayPayload({ title: 'x', body }, 'site-inventado'), /desconhecido/);
-assert.throws(() => ticketRelayPayload({ title: 'x', body: 'curto' }), /vazio/);
+// Integridade: só ticket inalterado é aceito. Hash confere no
+// corpo como saiu; qualquer alteração (corpo ou título) ou hash
+// ausente = inválido, não prova.
+assert.match(body, /\nIntegridade: sha256:[0-9a-f]{16}$/);
+const integro = await verificarTicket({ title: TICKET_TITLE, body });
+assert.equal(integro.ok, true, JSON.stringify(integro));
+assert.equal((await verificarTicket({ title: TICKET_TITLE, body: body.replace('funcionar sem quebrar', 'funcionar sempre') })).ok, false, 'corpo alterado não confere');
+assert.equal((await verificarTicket({ title: '[outro] título', body })).ok, false, 'título alterado não confere');
+assert.equal((await verificarTicket({ title: TICKET_TITLE, body: body.replace(/\nIntegridade:.*$/, '') })).ok, false, 'sem hash não confere');
+assert.equal((await verificarTicket({ title: TICKET_TITLE, body: bodySemGravar })).ok, true, 'não-gravar também íntegro');
+// O href leva o hash junto (issue pré-preenchida verificável).
+assert.ok(hrefBody.includes('Integridade: sha256:') || body.includes('Integridade: sha256:'));
 
-// Envio simulado ok: POST no endpoint certo, corpo = payload fechado.
-let chamadas = [];
-const fetchOk = async (url, opts) => {
-  chamadas.push({ url, opts });
-  return { ok: true, status: 201, json: async () => ({ ok: true, number: 42, url: 'https://github.com/gucras0/sala-de-agentes/issues/42' }) };
-};
-const enviado = await sendTicketRelay({ title: '[problema] Sala de Agentes #sala', body }, { fetchImpl: fetchOk });
-assert.equal(enviado.number, 42);
-assert.equal(chamadas.length, 1);
-assert.equal(chamadas[0].url, TICKET_RELAY_URL);
-assert.equal(chamadas[0].opts.method, 'POST');
-assert.deepEqual(Object.keys(JSON.parse(chamadas[0].opts.body)).sort(), ['body', 'site', 'title']);
-assert.equal(JSON.parse(chamadas[0].opts.body).site, 'sala');
-
-// Worker ainda sem segredo (configured:false) = erro honesto, nunca ok.
-const fetchSemSegredo = async () => ({ ok: false, status: 503, json: async () => ({ ok: false, error: { code: 'not_configured', message: 'ticket relay não configurado' } }) });
-await assert.rejects(() => sendTicketRelay({ title: 't', body }, { fetchImpl: fetchSemSegredo }), /não configurado/);
-// Resposta sem link de issue válido também é erro, não sucesso fingido.
-const fetchMentiroso = async () => ({ ok: true, status: 200, json: async () => ({ ok: true, number: 1, url: 'https://exemplo.com/x' }) });
-await assert.rejects(() => sendTicketRelay({ title: 't', body }, { fetchImpl: fetchMentiroso }), /sem link/);
-
-// Toque único: bloqueado/offline não chamam rede; erro vira reserva.
-let redes = 0;
-const send = async () => { redes++; return { number: 7, url: 'https://github.com/gucras0/sala-de-agentes/issues/7' }; };
-assert.deepEqual(await ticketUmToque({ body, blocked: true, send }), { ok: false, reason: 'blocked' });
-assert.deepEqual(await ticketUmToque({ body, online: false, send }), { ok: false, reason: 'offline' });
-assert.equal(redes, 0, 'bloqueado/offline: zero rede');
-const okToque = await ticketUmToque({ body, send });
-assert.equal(okToque.ok, true); assert.equal(redes, 1, 'um toque = um envio');
-const erroToque = await ticketUmToque({ body, send: async () => { throw new Error('relay respondeu 503'); } });
-assert.equal(erroToque.ok, false); assert.equal(erroToque.reason, 'error');
-
-// Tela: botão único, status, não-gravar visível, versão labs49.
+// Tela: UM botão só, direto. Sem reserva/copiar/prévia/caixa/status.
 const html = readFileSync(new URL('../chat.html', import.meta.url), 'utf8');
 assert.ok(html.includes('<button id="ticket" type="button">Não funcionou? Clique aqui</button>'));
-assert.ok(html.includes('id="ticket-status"') && html.includes('id="sala-sem-gravar"'));
-assert.ok(html.includes('assets/chat.js?v=labs49'));
+assert.ok(html.includes('id="sala-sem-gravar"'), 'não-gravar visível');
+assert.ok(html.includes('assets/chat.js?v=labs50'));
+assert.ok(html.includes('#ticket{min-height:56px'), 'alvo de dedo grande');
+for (const fora of ['ticket-box', 'ticket-preview', 'ticket-copiar', 'ticket-preparar',
+  'ticket-tentou', 'ticket-aconteceu', 'ticket-status', 'ticket-github',
+  'Copiar ticket', 'Abrir no GitHub'])
+  assert.ok(!html.includes(fora), 'fora da tela: ' + fora);
+
+// Handler: toque = navegação direta pro GitHub. Sem relay/rede.
 const chatSrc = readFileSync(new URL('../assets/chat.js', import.meta.url), 'utf8');
-assert.ok(chatSrc.includes("import('./ticket-relay.js?v=labs49')"));
-assert.ok(chatSrc.includes("localStorage.getItem('sala-sem-gravar')"));
-assert.ok(!chatSrc.includes("getElementById('restrito')") && !chatSrc.includes('ia-labs-restrito'),
-  'IDs inexistentes do patch externo não entram');
-assert.ok(chatSrc.includes('enviandoTicket'), 'trava de toque repetido enquanto envia');
-// sw.js: versão vem do registro (?v=labs49 em app.js), cache com
-// prefixo próprio e ticket-relay no pré-cache na mesma versão.
+assert.ok(chatSrc.includes('window.location.href=ticketUrl(body)'),
+  'toque vai direto pro GitHub');
+assert.ok(chatSrc.includes('semGravar:!!semGravar?.checked'),
+  'não-gravar entra no conteúdo');
+for (const fora of ['ticket-relay', 'ticketUmToque', 'ticket-status', 'ticket-github',
+  'ticket-preview', 'ticket-copiar', 'clipboard', 'configured'])
+  assert.ok(!chatSrc.includes(fora), 'fora do chat.js: ' + fora);
+assert.ok(!existsSync(new URL('../assets/ticket-relay.js', import.meta.url)),
+  'módulo do relay removido');
+
+// sw.js: versão do registro (?v=labs50), cache próprio, sem relay.
 const sw = readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
 assert.ok(sw.includes("searchParams.get('v')") && sw.includes('sala-agentes-${VERSION}'));
-assert.ok(sw.includes('`assets/ticket-relay.js?v=${VERSION}`'), 'relay no pré-cache');
+assert.ok(!sw.includes('ticket-relay'), 'relay fora do pré-cache');
 const appSrc = readFileSync(new URL('../assets/app.js', import.meta.url), 'utf8');
-assert.ok(appSrc.includes("register('sw.js?v=labs49'"), 'SW registrado labs49');
+assert.ok(appSrc.includes("register('sw.js?v=labs50'"), 'SW registrado labs50');
 // Contador de visitas intocado nesta versão (decisão do Gustavo).
 const visitas = readFileSync(new URL('../assets/visitas.js', import.meta.url), 'utf8');
 assert.ok(html.includes('contadorVisitas("sala"') && visitas.length > 0);
 
-console.log('ticket-relay-sala-labs49.test OK');
+console.log('ticket-direto-github-labs50.test OK');

@@ -2,9 +2,9 @@
 // Rede de IA só pelo ponto único (callProvider/assertEgressUrl em
 // escola.js). GitHub: só api.github.com/raw.githubusercontent.com,
 // com o token da pessoa, pra ler arquivo do repo dela.
-import { PROVIDERS, detectProvider, stripProviderHint, callProvider } from './escola.js?v=labs49';
-import { createVoxelWorld, setVoxel, drawVoxels } from './voxel.js?v=labs49';
-export const CHAT_VERSION='labs49';
+import { PROVIDERS, detectProvider, stripProviderHint, callProvider } from './escola.js?v=labs50';
+import { createVoxelWorld, setVoxel, drawVoxels } from './voxel.js?v=labs50';
+export const CHAT_VERSION='labs50';
 
 export function parsePool(text){
   const out=[];
@@ -124,8 +124,10 @@ export function demoStep(step=0){
    position:{x:a.x+Math.round(Math.sin((step+j*2)/2)*2),y:0,z:a.z+Math.round(Math.cos((step+j*2)/2)*1)}})),
   blocks};
 }
-// Ticket estilo Tradutor: um toque no botão envia (relay), prévia
-// editável continua como reserva. Chave nunca vai: padrões
+// Ticket direto: um toque em "Não funcionou? Clique aqui" vai
+// direto pro GitHub, issue já preenchida e sanitizada. Sem relay,
+// sem reserva, sem prévia/copiar/status na tela. Nada sai sem o
+// toque; o toque é o consentimento. Chave nunca vai: padrões
 // conhecidos (inclusive prefixo empresa:CHAVE) viram [chave apagada]
 // e e-mail vira [e-mail removido] — antes de qualquer saída.
 export function sanitizeTicket(text){
@@ -151,29 +153,51 @@ export function salaDiagLine({log=[],aconteceu='',userAgent='',version=CHAT_VERS
  const code=hasErr?'ERR_CHAT_LOG':String(aconteceu||'').trim()?'ERR_USER_REPORT':'NO_PROOF';
  return 'DIAG: v='+sanitizeTicket(version).replace(/[^\w.-]/g,'').slice(0,20)+'|dev='+dev+'|site=sala|logs='+Math.min(999,Array.isArray(log)?log.length:0)+'|code='+code;
 }
-export function ticketBody({tentou='',aconteceu='',log=[],userAgent='',version=CHAT_VERSION}={}){
+export const TICKET_TITLE='[problema] Sala de Agentes #sala';
+// Integridade (Gustavo, 10/12/2026: "os únicos tickets que você
+// aceita são os inalterados"): o corpo leva, no rodapé, o SHA-256
+// truncado (16 hex) do conteúdo canônico título+corpo, sem
+// segredo nenhum. Quem lê SÓ aceita como prova depois de conferir
+// (verificarTicket / scripts/verificar-ticket.mjs): alterado ou
+// sem hash = inválido, não prova nada. Honesto: sem segredo, hash
+// não prova autoria — prova só que o texto é o que saiu daqui,
+// sem alteração no caminho. Invisível na tela da pessoa.
+export function canonicalTicket(title,bodySemHash){
+ const norm=s=>String(s||'').replace(/\r\n?/g,'\n').replace(/[ \t]+$/gm,'');
+ return norm(title).trim()+'\n---\n'+norm(bodySemHash).trimEnd()+'\n';
+}
+export async function ticketHash(title,bodySemHash){
+ const bytes=new TextEncoder().encode(canonicalTicket(title,bodySemHash));
+ const digest=await globalThis.crypto.subtle.digest('SHA-256',bytes);
+ return [...new Uint8Array(digest)].map(b=>b.toString(16).padStart(2,'0')).join('').slice(0,16);
+}
+export async function verificarTicket({title=TICKET_TITLE,body=''}={}){
+ const text=String(body||'').replace(/\r\n?/g,'\n');
+ const matches=[...text.matchAll(/^Integridade: sha256:([0-9a-f]{16})$/gm)];
+ if(matches.length!==1)return{ok:false,motivo:'sem hash de integridade único',encontrado:null,esperado:null};
+ const encontrado=matches[0][1];
+ const semHash=text.replace(matches[0][0],'').replace(/\n{3,}/g,'\n\n');
+ const esperado=await ticketHash(sanitizeTicket(title).slice(0,120),semHash);
+ return{ok:esperado===encontrado,motivo:esperado===encontrado?'inalterado':'alterado — inválido, não prova',encontrado,esperado};
+}
+export async function ticketBody({tentou='',aconteceu='',log=[],userAgent='',version=CHAT_VERSION,semGravar=false,title=TICKET_TITLE}={}){
  // Um toque não pode levar a conversa junto: o corpo leva só o que a
- // pessoa escreveu nos campos (opcional) + DIAG. Log do canal e
- // user-agent inteiro ficam no aparelho.
- return sanitizeTicket(['## O que eu tentei fazer',tentou||'(não escreveu — ticket de um toque)','',
+ // pessoa escreveu (hoje: nada, sem campos) + DIAG invisível. Log
+ // do canal e user-agent inteiro ficam no aparelho. Não-gravar
+ // respeitado no conteúdo: sem DIAG, sem contagem, sem aparelho.
+ const diag=semGravar?'Sem diagnóstico (não gravar ligado).'
+  :salaDiagLine({log,aconteceu,userAgent,version});
+ const base=sanitizeTicket(['## O que eu tentei fazer',tentou||'(não escreveu — ticket de um toque)','',
   '## O que aconteceu',aconteceu||'(não escreveu — ticket de um toque)','',
   '## O que era pra acontecer','funcionar sem quebrar','---',
-  salaDiagLine({log,aconteceu,userAgent,version}),
+  diag,
   'Versão: '+version+' (#sala IA Lab)'].join('\n'));
+ const hash=await ticketHash(sanitizeTicket(title).slice(0,120),base);
+ return base+'\nIntegridade: sha256:'+hash;
 }
-// Um toque, decisão pura e testável: bloqueado (não-gravar) ou
-// offline não chama rede nenhuma; erro do relay (inclusive Worker
-// ainda sem segredo, configured:false) volta como erro honesto —
-// quem chama abre a reserva, nunca finge que enviou.
-export async function ticketUmToque({body,blocked=false,online=true,send}={}){
- if(blocked)return{ok:false,reason:'blocked'};
- if(!online)return{ok:false,reason:'offline'};
- try{const r=await send(body);return{ok:true,...r};}
- catch(e){return{ok:false,reason:'error',error:e};}
-}
-export function ticketUrl(body,title='[problema] Sala de Agentes #sala'){
+export function ticketUrl(body,title=TICKET_TITLE){
  return 'https://github.com/gucras0/sala-de-agentes/issues/new?title='+
-  encodeURIComponent(title)+'&body='+encodeURIComponent(sanitizeTicket(body).slice(0,6000));
+  encodeURIComponent(sanitizeTicket(title).slice(0,120))+'&body='+encodeURIComponent(sanitizeTicket(body).slice(0,6000));
 }
 
 // Benchmark/stress honesto: número medido neste aparelho, com
@@ -351,61 +375,20 @@ if(typeof document!=='undefined'){
   document.addEventListener('visibilitychange',()=>{ if(document.hidden)demoPause(); });
   if(matchMedia('(prefers-reduced-motion: reduce)').matches){ demoTick(); demoPause(); }
   else demoPlay();
-  // Ticket: um toque no botão envia via relay (Worker, esquema
-  // fechado {site,title,body}); sem relay/offline/não-gravar abre a
-  // reserva honesta (prévia sanitizada pra copiar ou abrir no
-  // GitHub). Escrever, logar ou copiar nunca é exigido.
-  // Não-gravar: escolha visível no rodapé, guardada neste aparelho.
-  // (O patch externo lia caixas de modo restrito que não existem
-  // na Sala — adaptado pra esta caixa simples e visível.)
+  // Ticket direto: o toque vai direto pro GitHub (issue já
+  // preenchida e sanitizada, DIAG invisível no corpo, sem
+  // conversa). Sem relay, sem status técnico, sem reserva.
+  // Não-gravar: escolha visível no rodapé, guardada neste
+  // aparelho; ligada, o corpo vai sem diagnóstico nenhum.
   const semGravar=$('sala-sem-gravar');
   try{if(semGravar)semGravar.checked=localStorage.getItem('sala-sem-gravar')==='1';}catch{}
   if(semGravar)semGravar.onchange=()=>{try{
     if(semGravar.checked)localStorage.setItem('sala-sem-gravar','1');
     else localStorage.removeItem('sala-sem-gravar');}catch{}};
-  const ticketBlocked=()=>!!semGravar?.checked;
-  const setTicketStatus=(msg,url='')=>{
-    const st=$('ticket-status'); if(!st)return;
-    st.textContent=msg;
-    if(url){const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.textContent=' '+url;st.append(a);}
-  };
-  const abrirReserva=msg=>{ $('ticket-box').open=true; $('ticket-box').scrollIntoView(); setTicketStatus(msg); };
-  let enviandoTicket=false;
-  $('ticket-preparar').onclick=()=>{
-    $('ticket-preview').value=ticketBody({tentou:$('ticket-tentou').value,
-      aconteceu:$('ticket-aconteceu').value,log,userAgent:navigator.userAgent});
-    say('sistema','ticket preparado — confira a prévia, edite, e só então envie','sistema'); };
   $('ticket').onclick=async()=>{
-    if(enviandoTicket)return;
-    const body=ticketBody({tentou:$('ticket-tentou').value,aconteceu:$('ticket-aconteceu').value,log,userAgent:navigator.userAgent});
-    $('ticket-preview').value=body;
-    enviandoTicket=true;$('ticket').disabled=true;setTicketStatus('Enviando ticket…');
-    try{
-      const r=await ticketUmToque({body,blocked:ticketBlocked(),online:navigator.onLine!==false,
-        send:async b=>{const m=await import('./ticket-relay.js?v=labs49');
-          return m.sendTicketRelay({title:'[problema] Sala de Agentes #sala',body:b},{site:'sala'});}});
-      if(r.ok){
-        setTicketStatus('Chegou. Obrigado — issue #'+r.number+(r.duplicate?' (já estava lá)':'')+':',r.url);
-        say('sistema','ticket enviado #'+r.number,'sistema');
-      }else if(r.reason==='offline'){
-        abrirReserva('Sem rede neste aparelho: nada enviado. Copie ou abra no GitHub abaixo.');
-      }else if(r.reason==='blocked'){
-        abrirReserva('Envio automático desligado (não gravar): nada saiu. Copie ou abra no GitHub abaixo.');
-      }else{
-        abrirReserva('Envio automático não foi ('+sanitizeTicket(r.error?.message||r.error).slice(0,160)+'). Nada dado como enviado — copie ou abra no GitHub abaixo.');
-        say('sistema','relay indisponível; reserva aberta','sistema');
-      }
-    }finally{enviandoTicket=false;$('ticket').disabled=false;}
+    const body=await ticketBody({log,userAgent:navigator.userAgent,semGravar:!!semGravar?.checked});
+    window.location.href=ticketUrl(body);
   };
-  $('ticket-abrir').onclick=()=>{
-    if(!$('ticket-preview').value)$('ticket-preparar').click();
-    window.open(ticketUrl($('ticket-preview').value),'_blank','noopener'); };
-  $('ticket-copiar').onclick=async()=>{
-    if(!$('ticket-preview').value)$('ticket-preparar').click();
-    try{ await navigator.clipboard.writeText(sanitizeTicket($('ticket-preview').value));
-      say('sistema','ticket copiado (sanitizado)','sistema'); }
-    catch{ $('ticket-preview').select(); say('sistema','selecione e copie a prévia','sistema'); } };
-
   // Benchmark: stress local sem chave + latência por chave/provedor.
   $('bench-demo').onclick=()=>{
     const t0=performance.now(); demoTick();
