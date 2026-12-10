@@ -1,3 +1,8 @@
+## ?v=labs48 — Auditoria Frankenstein: licença, versão e afirmações honestas (09/12/2026)
+
+- Pedido do Gustavo: olhar todo o GitHub e recompilar limpo, sem piadinha escondida. Sala: LICENSE MIT contradizia o AGPL-3.0 do chat — agora AGPL-3.0-or-later no LICENSE e README pt/en (mod Minecraft segue MIT, decisão registrada em `docs/auditoria-frankenstein.md`); versão unificada labs48 (site, manifest, README pt/en; outros 35 READMEs e pacotes .b64 antigos declarados, tradução total no fechamento); fala da demo “testei no Android” removida (teste não feito), “pronto, testado” e “evolui sozinho” corrigidos pra verdade. Sem ISO 7000, rickroll, lorem, TODO nem unicode oculto. Teste `tests/auditoria-frankenstein-labs48.test.mjs`. Linha de notícia parada, não revivida.
+- EN: labs48 Frankenstein audit — AGPL unified, version unified, demo/overclaim fixed, no hidden jokes found. Full report in `docs/auditoria-frankenstein.md`.
+
 ## ?v=labs47 — Minetest de verdade (link) + estudo WASM (09/12/2026)
 
 - Botão no vilarejo abre o Browser Play oficial (paradust7) em outra aba, com aviso honesto (celular/teclado/WebGL/proxy/sem salvar). Estudo completo em `docs/minetest-wasm-estudo.md`: por que iframe/cópia no Pages esbarram em COOP/COEP e o que falta pra embutir.

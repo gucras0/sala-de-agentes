@@ -4,6 +4,12 @@ Registro passo a passo para alunos de pós-graduação e professores avaliadores
 
 Step-by-step record for graduate students and evaluating professors: problem, decision, alternatives, implementation, tests and limits of each change. During development, new documentation is Portuguese and English only; full translation into the 37 languages lands at the “we closed the product” ritual, in the final version.
 
+## 09/12/2026 — Auditoria Frankenstein (labs48)
+
+**Problema:** Gustavo mandou olhar todo o GitHub (4 repos), recompilar o Frankenstein limpo e caçar piadinha/ISO 7000/mock fingido. **Decisão:** corrigir só o provado com arquivo:linha; linha de notícia parada só inventariada. **Alternativas descartadas:** trocar a licença do mod Minecraft no escuro (decisão do autor, registrada); retraduzir 35 READMEs agora (tradução total é no fechamento). **Implementação:** AGPL unificada, labs48 unificado, demo sem teste fingido, overclaims corrigidos; relatório em `docs/auditoria-frankenstein.md`. **Testes:** novo teste de auditoria + ci-local inteiro. **Limites:** Android/chave real/pacotes novos seguem pendentes de campo; nada declarado validado sem aparelho.
+
+EN: labs48 Frankenstein audit — proven findings only, AGPL/version unified, honest demo and claims, news line not revived; Android/real-key still pending.
+
 ## 08/12/2026 — Tela única, leve e rápida (`?v=labs40`)
 
 ### Problema (palavras do Gustavo, teste de campo)

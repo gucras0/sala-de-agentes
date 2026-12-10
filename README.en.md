@@ -4,7 +4,7 @@
 
 **An AI school in your browser: the cheap one handles the simple stuff, the strong one trains the weak one on your content. Saves your tokens.**
 
-MIT license · 37 languages · version labs41 · open source
+AGPL-3.0-or-later license · 37 languages · version labs48 · open source
 
 ## [▶ Use it now](https://gucras0.github.io/sala-de-agentes/)
 
@@ -33,7 +33,7 @@ Two options, with no function changed in this round:
 
 | Option | Where | Who it is for |
 |---|---|---|
-| **Current version** (`main` branch, this page, `labs41`) | [Use it now on the site](https://gucras0.github.io/sala-de-agentes/) · [main branch](https://github.com/gucras0/sala-de-agentes/tree/main) | Anyone who wants to use it today: this is the version GitHub Pages serves |
+| **Current version** (`main` branch, this page, `labs48`) | [Use it now on the site](https://gucras0.github.io/sala-de-agentes/) · [main branch](https://github.com/gucras0/sala-de-agentes/tree/main) | Anyone who wants to use it today: this is the version GitHub Pages serves |
 | **Experimental** (`experimental` branch) | [experimental branch on GitHub](https://github.com/gucras0/sala-de-agentes/tree/experimental) | Anyone who wants to test what is being born: **it may break**, run it locally or from a package; Pages serves a single branch, so it does not switch inside the page. It starts identical to the current version and diverges from there |
 
 The Classroom follows the RPG Book Translator, which is at version 1.1 in development with a many-languages menu (386 counted selectable languages, an estimate before spending your key, one ZIP with one PDF per language), live AI work view (timer, ETA ranges, real-log terminal and page preview) and interface-language expansion in waves: [Translator](https://github.com/gucras0/Tradutor-ccxp-pax-tokyogameshow-vibecods). Every change in both projects is recorded step by step, in Portuguese and English, in the [development diary](https://github.com/gucras0/Tradutor-ccxp-pax-tokyogameshow-vibecods/blob/main/docs/diario-de-desenvolvimento.md). **Decision of 2026-12-08: the school leaves the Translator and the Classroom stays separate, with its own school here** — training, exams, report card and graduation live on this site, independent of the Translator; **Minetest/voxel also leave the Translator: Classroom, Minecraft and Minetest stay separate here**, with voxel optional and OFF on every open, never blocking the main screen; the history of when the two moved together stays recorded, not erased. While in development, new texts are written in Portuguese and English only; the full translation into the 37 languages arrives all at once at the “we close the product” ritual — that is why this README and the Portuguese one have this section and the other 35 do not yet.
@@ -44,7 +44,7 @@ Every year, thousands of RPG books, manga and games never reach the people who w
 
 We built the way out. **Rubik's Cube Human Rights Translator** runs entirely in your browser — no install, no signup, no server reading your book. Upload the PDF, paste your own AI key, pick any language on Earth, press one button. Out comes the book in the other language, laid out page by page, original size, art in place, ready to print. Manga keeps its balloons and onomatopoeia. Subtitles keep their timings. A whole library translates in a queue while you sleep.
 
-And it doesn't invent: your glossary and reference books rule every term, audited from cover to index, with local fixes before a single extra AI call is spent. 37 interface languages — Guarani second, Hebrew and Arabic right-to-left, Tupi and Sumerian included. Android, iOS, Linux, Windows, macOS. MIT open source.
+And it doesn't invent: your glossary and reference books rule every term, audited from cover to index, with local fixes before a single extra AI call is spent. 37 interface languages — Guarani second, Hebrew and Arabic right-to-left, Tupi and Sumerian included. Android, iOS, Linux, Windows, macOS. AGPL-3.0-or-later open source.
 
 Beside it, the **Agent Classroom**: several AIs in one room, the cheap one doing the simple work, the strong one training the weak one on your content — report card, exam, graduation — even playing Minecraft in the background, building worlds that cite your book.
 
@@ -90,7 +90,7 @@ A Rubik's Cube Human Rights project. Open source.
 
 ## Honest limitations and how to test
 
-Site ?v=labs41, 37 languages. Finished software for the community to test: installing the packages on a real machine and testing with a real key on Android is still community testing — if it breaks, open a ticket with device + the step where it stopped. Loose packages, no APT/OBS repository and no Windows/Apple signature. Android/iOS: in the browser, no install. TempleOS stayed out: it has no network.
+Site ?v=labs48, 37 languages. Finished software for the community to test: installing the packages on a real machine and testing with a real key on Android is still community testing — if it breaks, open a ticket with device + the step where it stopped. Loose packages, no APT/OBS repository and no Windows/Apple signature. Android/iOS: in the browser, no install. TempleOS stayed out: it has no network.
 
 ## Roadmap
 

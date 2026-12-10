@@ -2,9 +2,9 @@
 // Rede de IA só pelo ponto único (callProvider/assertEgressUrl em
 // escola.js). GitHub: só api.github.com/raw.githubusercontent.com,
 // com o token da pessoa, pra ler arquivo do repo dela.
-import { PROVIDERS, detectProvider, stripProviderHint, callProvider } from './escola.js?v=labs47';
-import { createVoxelWorld, setVoxel, drawVoxels } from './voxel.js?v=labs47';
-export const CHAT_VERSION='labs47';
+import { PROVIDERS, detectProvider, stripProviderHint, callProvider } from './escola.js?v=labs48';
+import { createVoxelWorld, setVoxel, drawVoxels } from './voxel.js?v=labs48';
+export const CHAT_VERSION='labs48';
 
 export function parsePool(text){
   const out=[];
@@ -102,7 +102,7 @@ export const DEMO_AGENTS=[
 export const DEMO_LINES=[
  'bora construir a casinha da sala? eu ponho a parede',
  'ponho o telhado, mas simples: KISS',
- 'testei no Android: coube, sem travar',
+ 'no Android de verdade ainda falta testar — ticket ajuda',
  'se quebrar, abre ticket que a gente corrige e publica de novo',
  'eu reviso o código e aponto o defeito com evidência',
  'nada de inventar: fato, hipótese, teste',
