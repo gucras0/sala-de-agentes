@@ -2,12 +2,15 @@
 // a mesma do index/imports. Trocar num lugar só renova tudo.
 const VERSION=new URL(location.href).searchParams.get('v')||'dev';
 const V=`sala-agentes-${VERSION}`;
-// Pré-cache só do caminho crítico da tela única. Antes eram os 37
-// dicionários (~400 KB) + todos os módulos na instalação, competindo
-// com a primeira abertura no celular. Módulo/dicionário fora daqui
-// entra no cache ao ser usado (handler de fetch abaixo guarda GET da
-// própria origem): offline depois de aberto uma vez naquela língua.
-const CORE=['./','index.html','manifest.webmanifest',`assets/app.css?v=${VERSION}`,`assets/app.js?v=${VERSION}`,`assets/escola.js?v=${VERSION}`,`assets/i18n/pt.json?v=${VERSION}`,`assets/i18n/en.json?v=${VERSION}`];
+// Pré-cache só do caminho crítico da tela única (+ ticket-relay.js,
+// pequeno: o botão de um toque tem que existir na mesma versão do
+// cache, sem depender de um clique anterior pra entrar). Antes eram
+// os 37 dicionários (~400 KB) + todos os módulos na instalação,
+// competindo com a primeira abertura no celular. Módulo/dicionário
+// fora daqui entra no cache ao ser usado (handler de fetch abaixo
+// guarda GET da própria origem): offline depois de aberto uma vez
+// naquela língua. chat.html/chat.js entram ao abrir o #sala.
+const CORE=['./','index.html','manifest.webmanifest',`assets/app.css?v=${VERSION}`,`assets/app.js?v=${VERSION}`,`assets/escola.js?v=${VERSION}`,`assets/ticket-relay.js?v=${VERSION}`,`assets/i18n/pt.json?v=${VERSION}`,`assets/i18n/en.json?v=${VERSION}`];
 // allSettled + cache.add por arquivo: um 404 não derruba a instalação
 // inteira (addAll é tudo ou nada).
 self.addEventListener('install',e=>{e.waitUntil?.(caches.open(V).then(c=>Promise.allSettled(CORE.map(url=>c.add(url)))).then(()=>self.skipWaiting()));});

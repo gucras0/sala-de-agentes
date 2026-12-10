@@ -51,6 +51,7 @@ const EGRESS_ALLOW=[
   ['escola.js',/fetchImpl=fetch/,'ponto único de saída, com assertEgressUrl em callProvider'],
   ['chat.js',/fetch\(url,\{headers:tok/,'GitHub raw do repo da pessoa, host validado em githubRawUrl'],
   ['visitas.js',/\/v1\/(visitas|stats)/,'contador de visitas agregado do Worker do Tradutor, sem conteúdo/chave'],
+  ['ticket-relay.js',/fetchImpl\(endpoint/,'ticket de um toque pro Worker do Tradutor, esquema fechado {site,title,body} sanitizado, sem chave/conversa'],
 ];
 step('soberania: fetch só no ponto único', () => {
   const bad = [];

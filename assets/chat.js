@@ -2,9 +2,9 @@
 // Rede de IA só pelo ponto único (callProvider/assertEgressUrl em
 // escola.js). GitHub: só api.github.com/raw.githubusercontent.com,
 // com o token da pessoa, pra ler arquivo do repo dela.
-import { PROVIDERS, detectProvider, stripProviderHint, callProvider } from './escola.js?v=labs48';
-import { createVoxelWorld, setVoxel, drawVoxels } from './voxel.js?v=labs48';
-export const CHAT_VERSION='labs48';
+import { PROVIDERS, detectProvider, stripProviderHint, callProvider } from './escola.js?v=labs49';
+import { createVoxelWorld, setVoxel, drawVoxels } from './voxel.js?v=labs49';
+export const CHAT_VERSION='labs49';
 
 export function parsePool(text){
   const out=[];
@@ -124,10 +124,13 @@ export function demoStep(step=0){
    position:{x:a.x+Math.round(Math.sin((step+j*2)/2)*2),y:0,z:a.z+Math.round(Math.cos((step+j*2)/2)*1)}})),
   blocks};
 }
-// Ticket estilo Tradutor: prévia editável, sanitizada, nada sai sem
-// clique. Chave nunca vai: padrões conhecidos viram [chave apagada].
+// Ticket estilo Tradutor: um toque no botão envia (relay), prévia
+// editável continua como reserva. Chave nunca vai: padrões
+// conhecidos (inclusive prefixo empresa:CHAVE) viram [chave apagada]
+// e e-mail vira [e-mail removido] — antes de qualquer saída.
 export function sanitizeTicket(text){
  return String(text||'')
+  .replace(/\b(?:gateway|nec|azure|vertex|watson|watsonx|cloudflare|qwen|bailian|tencent|huawei|oracle|bedrock|docai|gemini|claude|chatgpt|openai|openrouter|deepseek|mistral|groq|xai|nvidia|cerebras|sambanova|github|huggingface|custom):[^\s]+/gi,'[chave apagada]')
   .replace(/AIza[\w-]{10,}/g,'[chave apagada]')
   .replace(/AQ\.[\w.-]{10,}/g,'[chave apagada]')
   .replace(/sk-(?:ant-|proj-)?[\w-]{10,}/g,'[chave apagada]')
@@ -135,16 +138,38 @@ export function sanitizeTicket(text){
   .replace(/gh[pousr]_[\w]{10,}/g,'[chave apagada]')
   .replace(/github_pat_[\w]{10,}/g,'[chave apagada]')
   .replace(/xai-[\w-]{10,}/g,'[chave apagada]')
-  .replace(/Bearer\s+[\w.-]{10,}/gi,'Bearer [chave apagada]');
+  .replace(/Bearer\s+[\w.-]{10,}/gi,'Bearer [chave apagada]')
+  .replace(/\b[\w.+-]+@[\w-]+\.[\w.]+\b/g,'[e-mail removido]');
+}
+// DIAG simples e minerável: versão, tipo de aparelho, site, quantas
+// mensagens havia (só o número) e código. Sem chave, sem dado
+// pessoal, sem texto da conversa, sem user-agent inteiro.
+export function salaDiagLine({log=[],aconteceu='',userAgent='',version=CHAT_VERSION}={}){
+ const ua=String(userAgent||'').toLowerCase();
+ const dev=/android/.test(ua)?(/chrome|crios/.test(ua)?'and-chr':'and'):/iphone|ipad/.test(ua)?'ios':/windows/.test(ua)?'win':/macintosh|mac os/.test(ua)?'mac':/linux/.test(ua)?'linux':'other';
+ const hasErr=(Array.isArray(log)?log:[]).some(m=>/erro|falha|error|fail/i.test(String(m?.text||'')));
+ const code=hasErr?'ERR_CHAT_LOG':String(aconteceu||'').trim()?'ERR_USER_REPORT':'NO_PROOF';
+ return 'DIAG: v='+sanitizeTicket(version).replace(/[^\w.-]/g,'').slice(0,20)+'|dev='+dev+'|site=sala|logs='+Math.min(999,Array.isArray(log)?log.length:0)+'|code='+code;
 }
 export function ticketBody({tentou='',aconteceu='',log=[],userAgent='',version=CHAT_VERSION}={}){
- const linhas=log.slice(-30).map(m=>`[${m.kind||'humano'}] <${m.author}> ${String(m.text||'').slice(0,300)}`).join('\n');
- return sanitizeTicket(['## O que eu tentei fazer',tentou||'(descreva aqui)','',
-  '## O que aconteceu',aconteceu||'(descreva aqui)','',
-  '## O que era pra acontecer','(descreva aqui)','---',
-  'Versão: '+version+' (#sala IA Lab)',
-  'Navegador/aparelho: '+userAgent,
-  'Log do canal (sanitizado, sem chave):',linhas||'(vazio)'].join('\n'));
+ // Um toque não pode levar a conversa junto: o corpo leva só o que a
+ // pessoa escreveu nos campos (opcional) + DIAG. Log do canal e
+ // user-agent inteiro ficam no aparelho.
+ return sanitizeTicket(['## O que eu tentei fazer',tentou||'(não escreveu — ticket de um toque)','',
+  '## O que aconteceu',aconteceu||'(não escreveu — ticket de um toque)','',
+  '## O que era pra acontecer','funcionar sem quebrar','---',
+  salaDiagLine({log,aconteceu,userAgent,version}),
+  'Versão: '+version+' (#sala IA Lab)'].join('\n'));
+}
+// Um toque, decisão pura e testável: bloqueado (não-gravar) ou
+// offline não chama rede nenhuma; erro do relay (inclusive Worker
+// ainda sem segredo, configured:false) volta como erro honesto —
+// quem chama abre a reserva, nunca finge que enviou.
+export async function ticketUmToque({body,blocked=false,online=true,send}={}){
+ if(blocked)return{ok:false,reason:'blocked'};
+ if(!online)return{ok:false,reason:'offline'};
+ try{const r=await send(body);return{ok:true,...r};}
+ catch(e){return{ok:false,reason:'error',error:e};}
 }
 export function ticketUrl(body,title='[problema] Sala de Agentes #sala'){
  return 'https://github.com/gucras0/sala-de-agentes/issues/new?title='+
@@ -326,12 +351,52 @@ if(typeof document!=='undefined'){
   document.addEventListener('visibilitychange',()=>{ if(document.hidden)demoPause(); });
   if(matchMedia('(prefers-reduced-motion: reduce)').matches){ demoTick(); demoPause(); }
   else demoPlay();
-  // Ticket: preparar (prévia sanitizada) → abrir GitHub ou copiar.
-  $('ticket').onclick=()=>{ $('ticket-box').open=true; $('ticket-box').scrollIntoView(); };
+  // Ticket: um toque no botão envia via relay (Worker, esquema
+  // fechado {site,title,body}); sem relay/offline/não-gravar abre a
+  // reserva honesta (prévia sanitizada pra copiar ou abrir no
+  // GitHub). Escrever, logar ou copiar nunca é exigido.
+  // Não-gravar: escolha visível no rodapé, guardada neste aparelho.
+  // (O patch externo lia caixas de modo restrito que não existem
+  // na Sala — adaptado pra esta caixa simples e visível.)
+  const semGravar=$('sala-sem-gravar');
+  try{if(semGravar)semGravar.checked=localStorage.getItem('sala-sem-gravar')==='1';}catch{}
+  if(semGravar)semGravar.onchange=()=>{try{
+    if(semGravar.checked)localStorage.setItem('sala-sem-gravar','1');
+    else localStorage.removeItem('sala-sem-gravar');}catch{}};
+  const ticketBlocked=()=>!!semGravar?.checked;
+  const setTicketStatus=(msg,url='')=>{
+    const st=$('ticket-status'); if(!st)return;
+    st.textContent=msg;
+    if(url){const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.textContent=' '+url;st.append(a);}
+  };
+  const abrirReserva=msg=>{ $('ticket-box').open=true; $('ticket-box').scrollIntoView(); setTicketStatus(msg); };
+  let enviandoTicket=false;
   $('ticket-preparar').onclick=()=>{
     $('ticket-preview').value=ticketBody({tentou:$('ticket-tentou').value,
       aconteceu:$('ticket-aconteceu').value,log,userAgent:navigator.userAgent});
     say('sistema','ticket preparado — confira a prévia, edite, e só então envie','sistema'); };
+  $('ticket').onclick=async()=>{
+    if(enviandoTicket)return;
+    const body=ticketBody({tentou:$('ticket-tentou').value,aconteceu:$('ticket-aconteceu').value,log,userAgent:navigator.userAgent});
+    $('ticket-preview').value=body;
+    enviandoTicket=true;$('ticket').disabled=true;setTicketStatus('Enviando ticket…');
+    try{
+      const r=await ticketUmToque({body,blocked:ticketBlocked(),online:navigator.onLine!==false,
+        send:async b=>{const m=await import('./ticket-relay.js?v=labs49');
+          return m.sendTicketRelay({title:'[problema] Sala de Agentes #sala',body:b},{site:'sala'});}});
+      if(r.ok){
+        setTicketStatus('Chegou. Obrigado — issue #'+r.number+(r.duplicate?' (já estava lá)':'')+':',r.url);
+        say('sistema','ticket enviado #'+r.number,'sistema');
+      }else if(r.reason==='offline'){
+        abrirReserva('Sem rede neste aparelho: nada enviado. Copie ou abra no GitHub abaixo.');
+      }else if(r.reason==='blocked'){
+        abrirReserva('Envio automático desligado (não gravar): nada saiu. Copie ou abra no GitHub abaixo.');
+      }else{
+        abrirReserva('Envio automático não foi ('+sanitizeTicket(r.error?.message||r.error).slice(0,160)+'). Nada dado como enviado — copie ou abra no GitHub abaixo.');
+        say('sistema','relay indisponível; reserva aberta','sistema');
+      }
+    }finally{enviandoTicket=false;$('ticket').disabled=false;}
+  };
   $('ticket-abrir').onclick=()=>{
     if(!$('ticket-preview').value)$('ticket-preparar').click();
     window.open(ticketUrl($('ticket-preview').value),'_blank','noopener'); };

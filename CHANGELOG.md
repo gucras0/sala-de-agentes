@@ -1,3 +1,9 @@
+## labs49 — ticket de um toque via relay (10/12/2026)
+
+- Botão único “Não funcionou? Clique aqui” no rodapé do #sala (`chat.html`) agora envia o ticket num toque só, sem escrever, sem login e sem copiar: POST pro Worker do Tradutor (`/v1/ticket`, esquema fechado `{site,title,body}`, `site='sala'`), que abre a issue no GitHub com o token guardado só como segredo do Worker. Corpo leva só campos opcionais + linha `DIAG:` simples (versão, tipo de aparelho, site, contagem de mensagens, código), sanitizado — sem chave, sem conversa do canal, sem e-mail, sem user-agent inteiro. `assets/ticket-relay.js` adaptado do Tradutor (só o padrão `site='sala'` muda).
+- Reserva honesta: Worker ainda sem segredo (`configured:false`), offline ou erro qualquer = a tela diz que **não enviou** e abre a caixa antiga (prévia editável, copiar ou abrir no GitHub). Caixa visível “Não gravar” no rodapé (`localStorage sala-sem-gravar`) desliga o envio automático. Contador de visitas **não mudou**: decisão do Gustavo em 10/12/2026 (“Ali Malta, eles vão ter que aceitar isso”) — fica como está, sem opt-in novo.
+- EN: labs49 — one-tap ticket via the Tradutor Worker relay (closed `{site,title,body}` schema, `site='sala'`), simple sanitized DIAG line, no key/chat/personal data; honest fallback (copy/open on GitHub) when the relay is unconfigured/offline or “don't record” is on. Visit counter unchanged by Gustavo's decision. Full diary entry in `docs/diario-de-desenvolvimento.md`.
+
 ## labs48 — contador de visitas (10/12/2026)
 
 - Rodapé do chat e da página principal mostra "👁 N visitas", atualizando a cada minuto. Contador agregado e anônimo no mesmo Worker do Tradutor (dimensão `sala`): só o total, sem IP, nome, fingerprint, conteúdo ou chave; respeita opt-out local, DNT e GPC; uma visita por sessão.

@@ -68,7 +68,7 @@ body[data-densidade=compacta] .card{padding:6px;margin:5px 0}body[data-densidade
 <li><b>Cole as chaves</b> no campo 🔑, uma por linha (Gemini, Claude, ChatGPT, Groq, Qwen…). Elas ficam neste aparelho/aba — nunca vão pro nosso servidor (não tem servidor).</li>
 <li><b>Escreva e aperte</b> “Todas as IAs respondem”. Rodadas = elas conversando entre si. Cada resposta gasta token da sua chave; tem teto de rodadas (máx. 5).</li>
 <li><b>GitHub:</b> crie conta grátis em <a href="https://github.com/signup" target="_blank" rel="noopener">github.com/signup</a> (dá pra entrar com Google). Token <code>ghp_…</code> colado junto loga GitHub Models e abre arquivo do seu repo no editor tipo Vim. Copilot: <a href="https://github.com/copilot" target="_blank" rel="noopener">github.com/copilot</a> (sem API pública de chat — dito sem fingir).</li>
-<li><b>O app evolui por ticket, assim:</b> você (ou qualquer pessoa) abre um <b>ticket</b> abaixo → o log sanitizado vai pro GitHub → o assistente lê, corrige defeito, testa e publica nova versão no GitHub Pages → você recarrega e já está novo. Sugestão nova passa pelo Gustavo antes; defeito corrige direto. Nada é enviado sem você ver e apertar.</li>
+<li><b>O app evolui por ticket, assim:</b> você (ou qualquer pessoa) abre um <b>ticket</b> abaixo → o diagnóstico sanitizado vai pro GitHub → o assistente lê, corrige defeito, testa e publica nova versão no GitHub Pages → você recarrega e já está novo. Sugestão nova passa pelo Gustavo antes; defeito corrige direto. Um toque no botão “Não funcionou? Clique aqui” envia só o diagnóstico sanitizado (sem conversa nem chave); escrever é opcional.</li>
 </ol></div></details>
 
 <details open><summary>🏁 Benchmark / stress test das APIs no vilarejo</summary><div class="card">
@@ -80,16 +80,16 @@ body[data-densidade=compacta] .card{padding:6px;margin:5px 0}body[data-densidade
 </div></details>
 
 <details id="ticket-box"><summary>🎟️ Contribua doando tokens e submetendo tickets</summary><div class="card">
-<p>Quebrou? Conte aqui. O ticket leva versão, aparelho e o log do canal <b>sanitizado</b> (chave apagada automaticamente) — <b>confira e edite antes de enviar</b>. Nunca cole chave de IA nem senha: ninguém do projeto pede isso.</p>
+<p>Quebrou? O botão <b>“Não funcionou? Clique aqui”</b> no rodapé envia o ticket num toque só, sem escrever nada, sem login e sem copiar. Vai só versão + diagnóstico simples (DIAG), <b>sanitizado</b> — sem chave, sem conversa do canal, sem dado pessoal. Quer contar mais? Escreva aqui embaixo antes de apertar, ou use esta caixa como reserva (copiar/abrir no GitHub) se o envio automático não for. Nunca cole chave de IA nem senha: ninguém do projeto pede isso.</p>
 <div class="row"><input id="ticket-tentou" placeholder="o que você tentou fazer" aria-label="o que tentou"><input id="ticket-aconteceu" placeholder="o que aconteceu" aria-label="o que aconteceu"></div>
 <button id="ticket-preparar">Preparar ticket (ver antes)</button>
 <textarea id="ticket-preview" rows="10" placeholder="a prévia do ticket aparece aqui — edite à vontade"></textarea>
 <button id="ticket-abrir">Abrir no GitHub e enviar</button><button id="ticket-copiar">Copiar ticket</button>
-<p>Sem conta GitHub? Copie e cole onde quiser. Com conta (grátis, entra com Google), abre já preenchido: é só apertar Submit.</p>
+<p>Reserva: sem conta GitHub, copie e cole onde quiser. Com conta (grátis, entra com Google), abre já preenchido: é só apertar Submit. Se o envio automático falhar, a tela diz que não enviou — nunca finge.</p>
 </div></details>
 
 <details><summary>Como funciona?</summary><div class="card"><p>Sem servidor: log e código ficam neste aparelho. Cada IA recebe só o log + código aberto, direto do seu navegador, com a sua chave.</p></div></details>
-<footer><p><span data-visitas aria-live="polite"></span></p><p>Sala de Agentes · AGPL-3.0 · <a href="https://github.com/gucras0/sala-de-agentes">código</a></p><button id="ticket" type="button">Não funcionou? Clique aqui</button></footer>
-<script type="module" src="assets/chat.js?v=labs48"></script>
+<footer><p><span data-visitas aria-live="polite"></span></p><p>Sala de Agentes · AGPL-3.0 · <a href="https://github.com/gucras0/sala-de-agentes">código</a></p><button id="ticket" type="button">Não funcionou? Clique aqui</button><p id="ticket-status" role="status" aria-live="polite"></p><label><input type="checkbox" id="sala-sem-gravar"> Não gravar: não enviar ticket automático (só copiar/abrir no GitHub eu mesmo)</label></footer>
+<script type="module" src="assets/chat.js?v=labs49"></script>
 <script type="module">import{contadorVisitas}from"./assets/visitas.js";contadorVisitas("sala",document.querySelector("[data-visitas]"));</script>
 </body></html>
