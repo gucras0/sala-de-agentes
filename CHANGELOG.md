@@ -1,3 +1,7 @@
+## labs48 — contador de visitas (10/12/2026)
+
+- Rodapé do chat e da página principal mostra "👁 N visitas", atualizando a cada minuto. Contador agregado e anônimo no mesmo Worker do Tradutor (dimensão `sala`): só o total, sem IP, nome, fingerprint, conteúdo ou chave; respeita opt-out local, DNT e GPC; uma visita por sessão.
+
 ## Roadmap: Universal Brain Model da Meta — pesquisa opcional (10/12/2026)
 
 - Pedido do Gustavo (“Tem que implementar isso”) após pesquisa: Universal Brain Model da Meta é codificador de gravações cerebrais EEG/MEG/iEEG/fMRI/fNIRS (113 mil horas, Python/PyTorch, pesos no Hugging Face) — não é API de chat, não traduz, não roda no navegador/Android. Item aberto no roadmap pt/en e em `docs/README.md`, detalhe em `docs/universal-brain-roadmap.md`: licença partida (código MIT, **pesos CC BY-NC 4.0 não comercial/pesquisa** — peso nunca entra no repo AGPL nem no produto), uso só opcional/local/fora do site, dado cerebral só da própria pessoa com consentimento, nunca pra servidor/ticket/log, sem diagnóstico nem “ler pensamento”. Só documentação; site continua `labs48`, nada fingido como pronto.

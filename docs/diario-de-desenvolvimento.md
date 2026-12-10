@@ -273,3 +273,7 @@ YouTube/CDN); compilar fork Emscripten é manutenção grande, fora
 do KISS. Vilarejo voxel nosso segue a representação que roda em
 qualquer Android. Não compilado nem rodado aqui; teste real é o
 Gustavo abrir e mandar print/ticket.
+
+## Contador de visitas no rodapé (10/12/2026)
+
+- Pedido do Gustavo: contador de view em todos os sites, atualizando conforme o pessoal entra. Módulo `assets/visitas.js` (compartilhado com Tradutor/carrodogolpe/Fix My Code): POST de visita 1x por sessão + leitura do total a cada 60 s no Worker de estatísticas do Tradutor, dimensão `sala`. Só total agregado; sem IP/fingerprint/conteúdo/chave; opt-out (`sala-sem-estatisticas`), DNT e GPC respeitados. Limite: atraso de ~1 min pelo lote; Android por conferir.
