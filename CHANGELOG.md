@@ -1,3 +1,8 @@
+## labs51 — tickets vistos todo dia no rodapé (10/12/2026)
+
+- Rodapé do chat avisa: "Tickets vistos todo dia ~9h44 (Brasília)" (verificação diária `tickets-diarios`, só ticket inalterado vale). Bump labs50→labs51. Android não validado.
+- EN: footer states tickets are checked daily around 9:44am Brasília time.
+
 ## labs50 — ticket direto pro GitHub, só inalterado vale (10/12/2026)
 
 - Correção do Gustavo (19:39–19:41, sobrepõe a labs49): “Esse negócio de abrir no GitHub reserva tem que ser o botão. É só essa opção” → “clica e vai DIRETO pro GitHub” → “os únicos tickets que você aceita são os inalterados”. Agora o botão “Não funcionou? Clique aqui” do rodapé do #sala vai **direto** pra issue do GitHub já preenchida e sanitizada (`window.location.href=ticketUrl(body)`). Sem relay na página (módulo `assets/ticket-relay.js` removido, fora do pré-cache do `sw.js` e da allowlist do `ci-local.mjs`), sem reserva, sem copiar, sem prévia, sem caixa `details`, sem campos tentou/aconteceu, sem status técnico. Nada sai sem o toque; o toque é o consentimento. DIAG simples continua invisível no corpo (sem conversa, sem chave, sem e-mail); caixa “Não gravar” respeitada no conteúdo: ligada, o corpo vai sem diagnóstico nenhum.

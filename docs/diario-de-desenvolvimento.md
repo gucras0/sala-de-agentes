@@ -1,3 +1,7 @@
+## Tickets vistos todo dia — 10/12/2026 (labs51)
+
+Problema: Gustavo pediu aviso visível da hora da verificação diária de tickets (~9h44 Brasília). Decisão: texto simples no rodapé do chat, bump labs51. Alternativas: banner (quebra KISS) descartado. Testes: ci-local na rodada. Limites: Android não validado.
+
 # Diário de desenvolvimento — Sala de Agentes / Development diary — Agent Classroom
 
 Registro passo a passo para alunos de pós-graduação e professores avaliadores: problema, decisão, alternativas, implementação, testes e limites de cada alteração. Durante o desenvolvimento, documentação nova só em português e inglês; a tradução total para as 37 línguas entra no ritual “fechamos o produto”, na versão final.
