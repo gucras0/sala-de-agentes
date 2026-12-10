@@ -14,7 +14,11 @@ test('licença única AGPL no site e nos README pt/en', () => {
   assert.match(text['chat.html'], /AGPL-3\.0/);
   for (const f of ['README.md', 'README.en.md']) {
     assert.match(text[f], /AGPL-3\.0-or-later/, f);
-    assert.doesNotMatch(text[f], /\bMIT\b/, f);
+    // MIT só pode aparecer citando a licença do código de terceiro no
+    // item de roadmap Universal Brain (pesos CC BY-NC fora do produto);
+    // fora dessa linha, licença do produto é só AGPL.
+    const semUniversalBrain = text[f].split('\n').filter(l => !l.includes('Universal Brain')).join('\n');
+    assert.doesNotMatch(semUniversalBrain, /\bMIT\b/, f);
     assert.match(text[f], /labs48/, f);
   }
 });
