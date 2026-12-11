@@ -12,8 +12,58 @@
 // (pesos + tokenizer + biblioteca WebGPU); memória = VRAM estimada
 // do catálogo WebLLM. Padrão é o menor. Um modelo por vez.
 export const WEBLLM_VERSAO = '0.2.89';
+// Supply chain (auditoria Google 11/12/2026): import() dinâmico não
+// tem SRI. O bundle /+esm do jsDelivr é gerado na hora e o próprio
+// jsDelivr avisa "Do NOT use SRI with dynamically generated files" —
+// hash dele pode mudar sem o pacote mudar. Por isso o motor vem do
+// arquivo estático do pacote (lib/index.js, imutável por versão,
+// ~6,8 MB, Apache-2.0, ESM sem imports externos) e o worker confere
+// o SHA-256 fixado abaixo ANTES de importar: baixou, conferiu,
+// importou via blob. Divergiu: erro honesto, nada executa. Self-host
+// dos 6,8 MB no repo foi descartado por ora: incha clone/Pages e a
+// publicação labs117 já estourou 413 em lotes; hash fixado dá a
+// integridade sem vendorizar. Pesos do modelo continuam vindo do
+// Hugging Face pelo próprio WebLLM. Limite honesto: o WebLLM
+// 0.2.89 aceita integridade opcional pra config/WASM/tokenizer,
+// mas os registros pré-prontos do catálogo não trazem esses hashes
+// e a Sala ainda não os fixa; os fragmentos de pesos ficam fora
+// desse mecanismo. Hash do motor JS NÃO fecha a supply chain
+// inteira — ver docs/tutorial-modelo-local.md.
 export const WEBLLM_RUNTIME_URL =
-  'https://cdn.jsdelivr.net/npm/@mlc-ai/web-llm@' + WEBLLM_VERSAO + '/+esm';
+  'https://cdn.jsdelivr.net/npm/@mlc-ai/web-llm@' + WEBLLM_VERSAO + '/lib/index.js';
+export const WEBLLM_RUNTIME_SHA256 =
+  '2655840c7eb90cd8b310a3e3394a91fae30d20012fd8274e9291d688e88325b5';
+export async function sha256Hex(dados, subtle = globalThis.crypto?.subtle) {
+  if (!subtle?.digest) throw new Error('este navegador não tem crypto.subtle — não dá pra conferir a integridade do motor local; nada foi executado');
+  const buf = await subtle.digest('SHA-256', dados);
+  return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+// Baixa o motor, confere o hash fixado e só então importa. Injetável
+// pra teste sem rede. Nunca importa código não conferido.
+export async function carregarMotorVerificado({
+  url = WEBLLM_RUNTIME_URL, sha256 = WEBLLM_RUNTIME_SHA256,
+  fetchImpl = globalThis.fetch, importImpl = (u) => import(u),
+  subtle = globalThis.crypto?.subtle,
+  criarBlobUrl = (bytes) => URL.createObjectURL(new Blob([bytes], { type: 'text/javascript' })),
+  revogarBlobUrl = (u) => URL.revokeObjectURL(u),
+} = {}) {
+  const resp = await fetchImpl(url);
+  if (!resp?.ok) throw new Error('download do motor WebLLM falhou (HTTP ' + (resp?.status ?? '?') + ') — nada foi executado');
+  const bytes = await resp.arrayBuffer();
+  const hash = await sha256Hex(bytes, subtle);
+  if (hash !== sha256)
+    throw new Error('integridade do motor WebLLM não confere (SHA-256 divergiu do fixado na Sala) — código não conferido não executa; nenhuma API externa foi chamada');
+  const blobUrl = criarBlobUrl(bytes);
+  try {
+    return await importImpl(blobUrl);
+  } finally {
+    // Sem revoke, cada reinício do worker retém o blob do motor
+    // (~6,8 MB) na tabela de URLs do processo. Import assentou
+    // (sucesso ou erro), a URL não é mais necessária: o módulo
+    // carregado é arquivo único, sem import relativo tardio.
+    try { revogarBlobUrl(blobUrl); } catch {}
+  }
+}
 export const MODELOS_LOCAIS = [
   { id: 'smollm2-360m', porte: 'pequeno', nome: 'SmolLM2 360M',
     modelId: 'SmolLM2-360M-Instruct-q4f16_1-MLC',
@@ -74,7 +124,7 @@ export function promptLocal(prompt = '') {
 export function textoConfirmacaoDownload(modelo = MODELO_LOCAL_PADRAO) {
   const m = modeloLocalPorId(modelo?.id || modelo?.modelId || modelo);
   return 'Baixar a madame local ' + m.nome + ' (' + m.porte + ', licença ' + m.licenca + ')?\n\n' +
-    'Download estimado: cerca de ' + m.downloadMB + ' MB, uma vez só, do Hugging Face (pesos) e do jsDelivr (motor WebLLM ' + WEBLLM_VERSAO + '). ' +
+    'Download estimado: cerca de ' + m.downloadMB + ' MB, uma vez só, do Hugging Face (pesos, WASM e tokenizer, ainda sem hash fixado pela Sala) e do jsDelivr (motor WebLLM ' + WEBLLM_VERSAO + ', esse sim conferido por SHA-256 fixado na Sala antes de rodar). O cache do navegador não tem assinatura da Sala. ' +
     'Memória estimada ao rodar: cerca de ' + m.memoriaMB + ' MB. Um modelo por vez; aparelho fraco pode ficar lento, esquentar ou fechar a aba.\n\n' +
     'Depois do download ela conversa e resume neste aparelho, sem chave, sem chamada de API e sem gastar fichinha. ' +
     'O download mostra ao hospedeiro seu endereço de internet e qual modelo baixou; o texto da conversa não sai do aparelho. ' +
@@ -83,16 +133,57 @@ export function textoConfirmacaoDownload(modelo = MODELO_LOCAL_PADRAO) {
 // Cliente RPC do worker isolado. O worker não tem acesso ao DOM nem
 // ao localStorage (chaves guardadas ficam fora do alcance dele);
 // recebe só o prompt e devolve texto. Um worker, um modelo por vez.
-export function criarClienteMadameLocal({ WorkerImpl = globalThis.Worker, workerUrl = null } = {}) {
-  let worker = null, seq = 0, modeloCarregado = null;
+export const WATCHDOG_ABORT_MS = 15000;
+export function criarClienteMadameLocal({ WorkerImpl = globalThis.Worker, workerUrl = null,
+  watchdogAbortMs = WATCHDOG_ABORT_MS,
+  agendar = (fn, ms) => setTimeout(fn, ms),
+  cancelarTimer = (t) => clearTimeout(t) } = {}) {
+  let worker = null, seq = 0, modeloCarregado = null, geracao = 0;
+  // Fila serial de operações (auditoria 11/12/2026): o motor tem
+  // UMA geração por vez. Antes, Parar rejeitava a promessa do
+  // cliente na hora e um gerar seguinte era postado enquanto a
+  // geração anterior ainda assentava no worker — o WebLLM podia
+  // responder "Cannot generate while another generation is in
+  // progress" ou misturar resetChat. Agora toda operação com id
+  // (carregar/gerar/cache/descarregar) entra numa fila: a próxima
+  // só é postada quando a anterior respondeu, errou ou o worker
+  // morreu. Abort rejeita quem chamou na hora, mas NÃO libera a
+  // fila: a vaga só abre quando o worker assenta a operação
+  // interrompida. Se o worker nunca assentar (driver WebGPU
+  // congelado, provado com worker falso que nunca responde: a
+  // próxima geração ficava pendente pra sempre), o watchdog do
+  // abort mata o worker após watchdogAbortMs e libera a fila —
+  // sem watchdog, fila serial vira deadlock. terminar() também
+  // esvazia a fila externa na hora, sem esperar a cadeia.
+  let fila = Promise.resolve();
+  let cancelarAte = 0; // terminar() cancela o que estava na fila
   const pendentes = new Map();
+  const naFila = new Map(); // id -> estado ainda não postado
+  let operacaoAtual = null; // estado em voo, pro watchdog/interromper
+  // Barreira de geração (auditoria Google 11/12/2026): handler de
+  // worker velho não pode matar o novo. Antes, onerror fechava sobre
+  // a variável `worker` — erro tardio do worker morto chamava
+  // terminate() no worker recém-criado e rejeitava as promessas da
+  // geração nova. Agora cada handler captura a instância e a
+  // geração; evento de geração antiga é ignorado, e pendente guarda
+  // a geração pra rejeição atômica só da geração que quebrou.
+  const encerrarGeracao = (w, erro) => {
+    if (worker !== w) return;
+    geracao++;
+    for (const [id, p] of [...pendentes])
+      if (p.geracao !== geracao) { pendentes.delete(id); p.reject(erro); }
+    try { w.terminate(); } catch {}
+    worker = null; modeloCarregado = null;
+  };
   const garantirWorker = () => {
     if (worker) return worker;
     if (typeof WorkerImpl !== 'function')
       throw new Error('este navegador não tem Web Worker — a madame local não roda aqui; nenhuma API externa foi chamada');
-    worker = new WorkerImpl(workerUrl || new URL('./madame-local-worker.js?v=labs117', import.meta.url),
+    const w = new WorkerImpl(workerUrl || new URL('./madame-local-worker.js?v=labs117', import.meta.url),
       { type: 'module' });
-    worker.onmessage = (e) => {
+    worker = w;
+    w.onmessage = (e) => {
+      if (worker !== w) return; // mensagem tardia de worker morto
       const { id, tipo, texto, progresso, erro, uso } = e.data || {};
       const p = pendentes.get(id);
       if (!p) return;
@@ -101,39 +192,98 @@ export function criarClienteMadameLocal({ WorkerImpl = globalThis.Worker, worker
       if (tipo === 'erro') p.reject(new Error(erro || 'madame local falhou sem dizer o motivo'));
       else p.resolve({ texto, uso: uso || null });
     };
-    worker.onerror = (e) => {
-      const erro = new Error('worker da madame local quebrou: ' + (e?.message || 'erro sem mensagem') +
-        ' — nenhuma API externa foi chamada');
-      for (const p of pendentes.values()) p.reject(erro);
-      pendentes.clear();
-      try { worker.terminate(); } catch {}
-      worker = null; modeloCarregado = null;
+    w.onerror = (e) => {
+      const erro = Object.assign(new Error('worker da madame local quebrou: ' + (e?.message || 'erro sem mensagem') +
+        ' — nenhuma API externa foi chamada'), { name: 'WorkerTerminatedError' });
+      encerrarGeracao(w, erro);
     };
-    return worker;
+    return w;
   };
-  const chamar = (tipo, dados = {}, { onProgress = null, signal = null } = {}) =>
-    new Promise((resolve, reject) => {
-      let w;
-      try { w = garantirWorker(); } catch (e) { reject(e); return; }
-      const id = ++seq;
-      const limpar = () => { pendentes.delete(id); signal?.removeEventListener?.('abort', aoAbortar); };
-      const aoAbortar = () => {
-        // Parar tudo: pede interrupção ao motor e rejeita já; resultado
-        // tardio é ignorado. Sem fallback pra API externa, nunca.
-        try { w.postMessage({ tipo: 'interromper' }); } catch {}
-        limpar();
-        reject(Object.assign(new Error('parado pela pessoa (Parar tudo) — geração local cancelada, nenhuma API externa foi chamada'),
-          { name: 'AbortError' }));
+  const erroAbort = () => Object.assign(
+    new Error('parado pela pessoa (Parar tudo) — geração local cancelada, nenhuma API externa foi chamada'),
+    { name: 'AbortError' });
+  const chamar = (tipo, dados = {}, { onProgress = null, signal = null } = {}) => {
+    // Já abortado antes de entrar: rejeita sem postar nada — nem
+    // 'interromper', que mataria uma geração anterior alheia.
+    if (signal?.aborted) return Promise.reject(erroAbort());
+    const id = ++seq;
+    return new Promise((resolve, reject) => {
+      const estado = { iniciou: false, encerrada: false, assentada: false,
+        wAtual: null, timerWatchdog: null, reject };
+      const armarWatchdog = () => {
+        if (estado.assentada || estado.timerWatchdog != null || !(watchdogAbortMs > 0)) return;
+        estado.timerWatchdog = agendar(() => {
+          estado.timerWatchdog = null;
+          if (estado.assentada || !estado.wAtual) return;
+          // Worker não assentou depois do Parar: mata e libera a
+          // fila. Modelo cai junto — próxima geração diz honesto
+          // que não está carregada, sem fingir continuidade.
+          encerrarGeracao(estado.wAtual, Object.assign(
+            new Error('worker da madame local não assentou após o Parar em ' +
+              Math.round(watchdogAbortMs / 1000) + 's — watchdog desligou o worker pra fila não travar; ' +
+              'carregue o modelo de novo se quiser continuar. Nenhuma API externa foi chamada'),
+            { name: 'WorkerTerminatedError' }));
+        }, watchdogAbortMs);
       };
-      if (signal?.aborted) { aoAbortar(); return; }
+      estado.armarWatchdog = armarWatchdog;
+      const aoAbortar = () => {
+        if (estado.encerrada) return;
+        estado.encerrada = true;
+        naFila.delete(id);
+        // Só interrompe se ESTA operação já está no worker. Na fila,
+        // abortar só tira da fila: nada é postado quando a vaga abrir.
+        if (estado.iniciou) {
+          try { estado.wAtual?.postMessage({ tipo: 'interromper' }); } catch {}
+          armarWatchdog();
+        }
+        reject(erroAbort());
+        // A vaga da fila continua ocupada até o worker assentar
+        // ou o watchdog matar o worker.
+      };
       signal?.addEventListener?.('abort', aoAbortar, { once: true });
-      pendentes.set(id, {
-        onProgress,
-        resolve: (v) => { limpar(); resolve(v); },
-        reject: (e) => { limpar(); reject(e); },
+      naFila.set(id, estado);
+      const executar = () => new Promise((liberarFila) => {
+        naFila.delete(id);
+        estado.iniciou = true;
+        operacaoAtual = estado;
+        const assentar = (fn, valor) => {
+          if (estado.assentada) return;
+          estado.assentada = true;
+          if (operacaoAtual === estado) operacaoAtual = null;
+          if (estado.timerWatchdog != null) {
+            try { cancelarTimer(estado.timerWatchdog); } catch {}
+            estado.timerWatchdog = null;
+          }
+          signal?.removeEventListener?.('abort', aoAbortar);
+          if (!estado.encerrada) { estado.encerrada = true; fn(valor); }
+          liberarFila();
+        };
+        estado.assentar = assentar;
+        if (estado.encerrada) { assentar(reject, erroAbort()); return; } // abortada/terminada na fila
+        if (id <= cancelarAte) {
+          assentar(reject, Object.assign(
+            new Error('madame local desligada antes desta operação sair da fila — nenhuma API externa foi chamada'),
+            { name: 'WorkerTerminatedError' }));
+          return;
+        }
+        let w;
+        try { w = garantirWorker(); } catch (e) { assentar(reject, e); return; }
+        estado.wAtual = w;
+        pendentes.set(id, {
+          onProgress: estado.encerrada ? null : onProgress, geracao,
+          resolve: (v) => assentar(resolve, v),
+          reject: (e) => assentar(reject, e),
+        });
+        try { w.postMessage({ id, tipo, ...dados }); }
+        catch (e) {
+          pendentes.delete(id);
+          assentar(reject, new Error('não deu pra falar com o worker da madame local: ' +
+            (e?.message || e) + ' — nenhuma API externa foi chamada'));
+        }
       });
-      w.postMessage({ id, tipo, ...dados });
+      fila = fila.then(executar, executar);
     });
+  };
   return {
     get modeloCarregado() { return modeloCarregado; },
     get pronta() { return !!modeloCarregado; },
@@ -152,7 +302,12 @@ export function criarClienteMadameLocal({ WorkerImpl = globalThis.Worker, worker
       try { onUsage?.(r.uso); } catch {}
       return String(r.texto || '');
     },
-    interromper() { try { worker?.postMessage({ tipo: 'interromper' }); } catch {} },
+    interromper() {
+      try { worker?.postMessage({ tipo: 'interromper' }); } catch {}
+      // Mesmo sem abort do chamador, Parar arma o watchdog: se o
+      // worker não assentar, ele morre e a fila anda.
+      operacaoAtual?.armarWatchdog?.();
+    },
     async temCache(modelo) {
       const m = modeloLocalPorId(modelo?.id || modelo?.modelId || modelo);
       const r = await chamar('tem-cache', { modelId: m.modelId });
@@ -165,15 +320,29 @@ export function criarClienteMadameLocal({ WorkerImpl = globalThis.Worker, worker
       return m;
     },
     descarregar() {
-      try { worker?.postMessage({ tipo: 'descarregar' }); } catch {}
       modeloCarregado = null;
+      if (!worker) return;
+      // Pela fila: descarregar não atropela geração em voo.
+      chamar('descarregar').catch(() => {});
     },
     terminar() {
-      for (const p of pendentes.values())
-        p.reject(new Error('madame local desligada — nenhuma API externa foi chamada'));
-      pendentes.clear();
-      try { worker?.terminate(); } catch {}
-      worker = null; modeloCarregado = null;
+      cancelarAte = seq; // o que espera na fila não sai
+      // Esvazia a fila externa NA HORA: quem esperava rejeita já,
+      // sem depender da operação em voo assentar. Quando a vaga
+      // abrir, executar vê encerrada e só libera a cadeia.
+      for (const [idFila, estado] of [...naFila]) {
+        naFila.delete(idFila);
+        if (!estado.encerrada) {
+          estado.encerrada = true;
+          estado.reject(Object.assign(
+            new Error('madame local desligada antes desta operação sair da fila — nenhuma API externa foi chamada'),
+            { name: 'WorkerTerminatedError' }));
+        }
+      }
+      if (worker) encerrarGeracao(worker, Object.assign(
+        new Error('madame local desligada — nenhuma API externa foi chamada'),
+        { name: 'WorkerTerminatedError' }));
+      modeloCarregado = null;
     },
   };
 }
