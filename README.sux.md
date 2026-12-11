@@ -1,12 +1,12 @@
 # Sala de Agentes
 
-> **labs103 til-la — Sala lu2-kin-gi4-a 37 eme-a ba-an-sar. Android ki diš-a ba-an-zu, nu-til-la ba-an-zu.**
+> **labs104 til-la — Sala lu2-kin-gi4-a 37 eme-a ba-an-sar. Android ki diš-a ba-an-zu, nu-til-la ba-an-zu.**
 
 [pt](README.md) · [gn](README.gn.md) · [en](README.en.md) · [es](README.es.md) · [fr](README.fr.md) · [ar](README.ar.md) · [da](README.da.md) · [de](README.de.md) · [zh](README.zh.md) · [ja](README.ja.md) · [ru](README.ru.md) · [sl](README.sl.md) · [uk](README.uk.md) · [az](README.az.md) · [it](README.it.md) · [rm](README.rm.md) · [fa](README.fa.md) · [af](README.af.md) · [zu](README.zu.md) · [xh](README.xh.md) · [id](README.id.md) · [eo](README.eo.md) · [sv](README.sv.md) · [ga](README.ga.md) · [jv](README.jv.md) · [zh-TW](README.zh-TW.md) · [hi](README.hi.md) · [ko](README.ko.md) · [tr](README.tr.md) · [vi](README.vi.md) · [th](README.th.md) · [pl](README.pl.md) · [nl](README.nl.md) · [he](README.he.md) · [tup](README.tup.md) · [sux](README.sux.md) · [ms](README.ms.md)
 
 **Ĝeštug-kin é-dub-ba-a igi-šà-ta: kù-tur kin tur dù, á-gal kalla-zu dub-zu-ta zu-šúm. Fichinha-zu nu-šub.**
 
-AGPL-3.0-or-later inim-dù · 37 inim · labs103 mu · inim-dù bad
+AGPL-3.0-or-later inim-dù · 37 inim · labs104 mu · inim-dù bad
 
 ## [▶ Šu-ti an-na](https://gucras0.github.io/sala-de-agentes/)
 
@@ -81,7 +81,7 @@ Rubik's Cube Human Rights kin. Inim-dù bad.
 
 ## Mbovymi zi u3 a-na-gin7 igi-šúm
 
-Ki ?v=labs103, 37 inim. Kin-igi til, lú-šà igi-šúm-šè: paquete é-kin zi-a dù u3 Android-a šà-inim zi-da igi-šúm lú-šà kin-àm — hul-zu, dub-hul šúm, ĝeš-šu + har-ta gub-ba šar. Paquete sãso, APT/OBS é-dub nu, Windows/Apple mu-šid3 nu. Android/iOS: igi-šà-ta, é-dù nu. TempleOS bar-ta ĝál: har nu-ĝál.
+Ki ?v=labs104, 37 inim. Kin-igi til, lú-šà igi-šúm-šè: paquete é-kin zi-a dù u3 Android-a šà-inim zi-da igi-šúm lú-šà kin-àm — hul-zu, dub-hul šúm, ĝeš-šu + har-ta gub-ba šar. Paquete sãso, APT/OBS é-dub nu, Windows/Apple mu-šid3 nu. Android/iOS: igi-šà-ta, é-dù nu. TempleOS bar-ta ĝál: har nu-ĝál.
 
 ## Har-ĝen
 
@@ -122,8 +122,8 @@ Ki ?v=labs103, 37 inim. Kin-igi til, lú-šà igi-šúm-šè: paquete é-kin zi-
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
 - Qwen (Alibaba)
-<!-- labs103-i18n -->
-## 💬 Munus-e-ne e2 — labs103
+<!-- labs104-i18n -->
+## 💬 Munus-e-ne e2 — labs104
 
 [chat.html](https://gucras0.github.io/sala-de-agentes/chat.html) · [📖 Google dub igi-ĝal2 — igi-ĝal2 nu-šum u3 E2 du3-a-bi, kaš4 ĝeš-kin-ti tur-a](docs/i18n/sux.md) · [CHANGELOG.sux.md](CHANGELOG.sux.md)
 
