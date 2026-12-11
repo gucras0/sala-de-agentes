@@ -1,3 +1,6 @@
+## labs65 (11/12/2026)
+- [x] labs65 provedor próprio: pessoa entra com o negócio dela (nome/apelido/Base URL/modelo/chave dela), https ou localhost, aviso dados saem, sem chave pública. Android pendente.
+
 ## labs64 (11/12/2026)
 - [x] labs64 estado vazio: mensagem grande centro tela como começar, botões APIs/assunto/demo simulada, sem tela preta vazia. Android pendente.
 

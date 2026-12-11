@@ -79,6 +79,15 @@ body[data-densidade=compacta] .card{padding:6px;margin:5px 0}body[data-densidade
 </details><pre id="pool" aria-live="polite"></pre>
 <details><summary>Outras chaves (uma por linha)</summary>
 <textarea id="keys" rows="3" placeholder="sambanova:…&#10;cerebras:…&#10;openrouter:…"></textarea></details>
+<details id="provedor-proprio" open><summary>🏢 Seu provedor próprio — entre com o seu negócio</summary>
+<p>Tem sua empresa, seu servidor ou uma IA que não está na lista? Ponha aqui: nome, endereço, modelo e <b>sua</b> chave — sem chave pública, ninguém entra com a chave de outro. Precisa ser API <b>OpenAI-compatível</b> (<code>/chat/completions</code>). ⚠️ <b>Os dados saem do aparelho</b> pro endereço que você pôs, nos termos dele: confira o endereço antes, não use com livro restrito nem documento pessoal. Se o navegador bloquear (CORS), a Sala diz, sem fingir chamada.</p>
+<label>Nome do seu provedor<input id="proprio-nome" autocomplete="off" placeholder="Ex.: Minha Empresa IA"></label>
+<label>Apelido na sala<input id="proprio-apelido" autocomplete="off" placeholder="Ex.: Madame Minha Empresa"></label>
+<label>Base URL (OpenAI-compatível)<input id="proprio-base" autocomplete="off" placeholder="https://api.suaempresa.com/v1"></label>
+<label>Modelo<input id="proprio-modelo" autocomplete="off" placeholder="ID exato do modelo"></label>
+<label>Sua chave<input id="proprio-chave" type="password" autocomplete="off" placeholder="cole sua chave — fica neste aparelho/aba"></label>
+<button id="proprio-add" type="button">➕ Entrar com meu provedor</button>
+</details>
 <details id="freellms" open><summary>🌐 Todas as IAs grátis sem cartão (catálogo FreeLLMs) — sem exceção</summary>
 <p>Todos os provedores de <a href="https://freellms.org/?free=1&amp;nocard=1" target="_blank" rel="noopener">freellms.org/?free=1&amp;nocard=1</a> (conferido 11/12/2026): Ollama Cloud, NVIDIA NIM, Google Gemini, OpenRouter, Kilo Code, Agnes AI, Groq, OVHcloud, ModelScope, Cerebras, SambaNova, Cloudflare Workers AI, LLM7.io, Z AI, GitHub Models, Aion Labs, Mistral AI, Cohere, Glhf.chat, SiliconFlow, Chutes.ai, Hugging Face, Grok (xAI) e OpenCode Zen. Escolha provedor e modelo (qualquer ID do catálogo), cole <b>sua</b> chave — sem chave pública — e aperte adicionar. ⚠️ Trial/limite muda na conta; rota e CORS <b>não provados</b> no navegador: se bloquear, a Sala diz, sem fingir chamada. Não use com livro restrito nem documento pessoal.</p>
 <label>Provedor<select id="freellms-provider" style="width:100%;padding:14px;font:inherit"></select></label>
@@ -147,12 +156,12 @@ body[data-densidade=compacta] .card{padding:6px;margin:5px 0}body[data-densidade
 
 
 <details><summary>Como funciona?</summary><div class="card"><p>Sem servidor: log e código ficam neste aparelho. Cada IA recebe só o log + código aberto, direto do seu navegador, com a sua chave.</p></div></details>
-<footer><p><span data-visitas aria-live="polite"></span></p><p>Sala de Agentes labs64 · AGPL-3.0 · <a href="https://github.com/gucras0/sala-de-agentes">código</a></p>
+<footer><p><span data-visitas aria-live="polite"></span></p><p>Sala de Agentes labs65 · AGPL-3.0 · <a href="https://github.com/gucras0/sala-de-agentes">código</a></p>
 <section class="card" id="sec-musica" aria-label="Música de fundo Rubik's Cube Human Rights"><h2>🎵 Música de fundo: Rubik's Cube Human Rights</h2>
 <p>Rolando aqui no #sala, um dos últimos 3 CDs, um de cada vez. Toque na tela pra sair o som. No Deezer oficial: <a href="https://www.deezer.com/artist/298489131" target="_blank" rel="noopener">artista no Deezer</a> · <a href="https://www.deezer.com/album/1140508301" target="_blank" rel="noopener">último CD no Deezer</a>. Honesto: Deezer deslogado toca só prévia curta, por isso o fundo rola no player da Sala e o Deezer fica como link oficial, sem segundo player.</p>
 <label><input type="checkbox" id="musicOn" checked> Música Rubik's Cube Human Rights ON/OFF</label>
 <div id="music" role="region" aria-label="Música: Rubik's Cube Human Rights"></div></section><p>Tickets vistos todo dia ~9h44 (Brasília)</p><button id="ticket" type="button">❌ Não funcionou? Clique aqui</button> <a class="btn-link" href="https://github.com/gucras0/sala-de-agentes/issues" target="_blank" rel="noopener">👀 Ver tickets</a> <button id="sugerir-rodape" class="btn-link sugerir" type="button">💡 Sugerir ideia</button><label><input type="checkbox" id="sala-sem-gravar"> Não gravar: ticket sem diagnóstico</label></footer>
 <div id="barra-fixa"><button id="copy-log-fixo" type="button">📋 Copiar log</button><button id="tela-cheia-fixo" type="button">⛶ Tela cheia</button></div>
-<script type="module" src="assets/chat.js?v=labs64"></script>
+<script type="module" src="assets/chat.js?v=labs65"></script>
 <script type="module">import{contadorVisitas}from"./assets/visitas.js";contadorVisitas("sala",document.querySelector("[data-visitas]"));</script>
 </body></html>
