@@ -1,4 +1,4 @@
-// Worker isolado da madame local (labs118). Roda fora da página:
+// Worker isolado da madame local (labs119). Roda fora da página:
 // sem DOM, sem localStorage, sem acesso às chaves guardadas. Só
 // importa o motor WebLLM (versão fixada, Apache-2.0) depois que a
 // pessoa confirmou o download na tela, e só aceita os modelos do
@@ -8,7 +8,7 @@
 // o cache do navegador não têm assinatura da Sala (limite dito no
 // tutorial). Erro sobe honesto —
 // este worker nunca chama API de empresa.
-import { MODELOS_LOCAIS, carregarMotorVerificado } from './madame-local.js?v=labs118';
+import { MODELOS_LOCAIS, carregarMotorVerificado } from './madame-local.js?v=labs119';
 
 let webllm = null, engine = null, modeloAtual = '';
 const permitido = (modelId) => MODELOS_LOCAIS.some(m => m.modelId === modelId);
@@ -65,12 +65,25 @@ async function tratarPedido(dados) {
       if (!engine || !modeloAtual)
         throw new Error('madame local não está carregada neste aparelho');
       await engine.resetChat?.().catch(() => {});
-      // Streaming (campo labs118: 2 min sem nenhum sinal e a pessoa
+      // Streaming (campo labs119: 2 min sem nenhum sinal e a pessoa
       // parou sem saber se andava): primeiro pedaço e progresso a
       // cada ~2s sobem pra tela com tempo decorrido. Sem streaming
       // a geração local é caixa-preta até o fim.
       const t0 = Date.now();
       let texto = '', pedacos = 0, primeiroTokenMs = null, ultimoAviso = 0, u = null;
+      // Heartbeat de prefill (auditoria 11/12/2026): streaming só
+      // avisa depois do primeiro delta; compilação de shader/
+      // prefill longo continuava mudo. Sinal a cada 2s até o
+      // primeiro token, com tempo decorrido.
+      const emitir = (extra = {}) => responder(id, 'progresso', {
+        fase: 'gerando', texto: '', progresso: null, chars: texto.length,
+        pedacos, decorridoMs: Date.now() - t0, primeiroTokenMs, ...extra });
+      emitir({ fase: 'preparando' });
+      const heartbeat = setInterval(() => {
+        if (primeiroTokenMs != null) { clearInterval(heartbeat); return; }
+        emitir({ fase: 'prefill' });
+      }, 2000);
+      try {
       const fluxo = await engine.chat.completions.create({
         messages: [{ role: 'user', content: String(prompt || '') }],
         temperature: 0.4,
@@ -82,16 +95,15 @@ async function tratarPedido(dados) {
         const delta = pedaco?.choices?.[0]?.delta?.content || '';
         if (pedaco?.usage) u = pedaco.usage;
         if (!delta) continue;
-        if (primeiroTokenMs == null) primeiroTokenMs = Date.now() - t0;
+        if (primeiroTokenMs == null) { primeiroTokenMs = Date.now() - t0; clearInterval(heartbeat); }
         texto += delta; pedacos++;
         const agora = Date.now();
         if (pedacos === 1 || agora - ultimoAviso >= 2000) {
           ultimoAviso = agora;
-          responder(id, 'progresso', { fase: 'gerando', texto: '',
-            progresso: null, chars: texto.length, pedacos,
-            decorridoMs: agora - t0, primeiroTokenMs });
+          emitir({ fase: 'gerando' });
         }
       }
+      } finally { clearInterval(heartbeat); }
       responder(id, 'ok', { texto, uso: u ? {
         promptTokens: u.prompt_tokens ?? null,
         respostaTokens: u.completion_tokens ?? null,

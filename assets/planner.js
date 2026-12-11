@@ -3,8 +3,8 @@
 // estado; teste injeta mock. Coordenador aqui NÃO chama API: é regra
 // local determinística, zero fichinha. Message pool = histórico
 // compartilhado; rodada cega só muda visibilidade, nunca nº chamadas.
-import { PADRAO_ECONOMIA, chamadasPlanejadasEconomia, novidadeFala, LIMIAR_NOVIDADE, preflightCapLocal, CAP_DIA_PADRAO, CAP_JANELA_PADRAO } from './fichinhas.js?v=labs118';
-import { parseBatch, planejadasBatch, escolherBatch } from './batch-rodada.js?v=labs118';
+import { PADRAO_ECONOMIA, chamadasPlanejadasEconomia, novidadeFala, LIMIAR_NOVIDADE, preflightCapLocal, CAP_DIA_PADRAO, CAP_JANELA_PADRAO } from './fichinhas.js?v=labs119';
+import { parseBatch, planejadasBatch, escolherBatch } from './batch-rodada.js?v=labs119';
 
 const clamp=(v,min,max,padrao)=>Math.min(max,Math.max(min,+v||padrao));
 // Grupo = bolso: empresa+endpoint custom. Chave nunca entra aqui.
@@ -30,7 +30,7 @@ export function planejarConversa({logadas=[],rodadas,teto,orcamentoDia=0,orcamen
     if(!orcamentosBolso&&gruposDisp.size===1&&(+orcamentoDia||0)>0)return +orcamentoDia;
     return null;
   };
-  // Madame local (labs118): geração no aparelho, zero API/fichinha.
+  // Madame local (labs119): geração no aparelho, zero API/fichinha.
   // Conta no teto de gerações da conversa, mas NUNCA no cap de bolso
   // nem no breaker de janela (esses protegem cota de empresa).
   const ehLocal=(idx)=>!!(lista[idx]?.local||lista[idx]?.provider==='local-webllm');

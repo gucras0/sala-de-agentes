@@ -1,3 +1,8 @@
+## labs119 — 11/12/2026
+
+- PT: labs119 — heartbeat de prefill da madame local: sinal "preparando/prefill" a cada 2s antes do primeiro token (compilação de shader/prefill longo não fica mudo), progresso com fase na tela. Auditoria DeepSeek/Google 11/12/2026, teste vermelho antes/verde depois (`chat-heartbeat-prefill-labs119`). Android/moto g15 não validado sem campo novo.
+- EN: labs119 — local madame prefill heartbeat: visible signal every 2s before first token. Android unproven without new field test.
+
 ## labs118 — 11/12/2026
 
 - PT: labs118 — campo da madame local: geração em streaming com progresso ao vivo (caracteres, tempo, primeiro pedaço), prompt local teto 4500 caracteres com corte marcado e resposta teto 400 tokens (revisão gigante não trava 2 min sem sinal), "madame local pronta" anunciada uma vez por modelo, sanitizer idempotente (sem "[chave apagada] apagada]" repetido). Android/moto g15 não validado sem campo novo.

@@ -3,7 +3,7 @@
 // mock. Requisição útil ≠ fala útil (batch 1 chamada/3 vozes =
 // úteis 1, falas 3); vazio/formato/eco/cota/erro são desperdício
 // separado; retomada conta à parte e dentro do teto.
-import { novidadeFala } from './fichinhas.js?v=labs118';
+import { novidadeFala } from './fichinhas.js?v=labs119';
 
 export function criarRecorderDebate({inicio=Date.now()}={}){
   const estado={inicio,reqUteis:0,falasUteis:0,desperdicioCota:0,
@@ -23,7 +23,7 @@ export function criarRecorderDebate({inicio=Date.now()}={}){
     // Uso real da API quando informado; sem uso, chars p/ estimativa
     // rotulada (nunca mistura os dois na mesma chamada).
     registrarUso({uso=null,prompt='',texto='',local=false}={}){
-      // Madame local à parte (labs118): geração no aparelho não é
+      // Madame local à parte (labs119): geração no aparelho não é
       // requisição de API nem token cobrado; benchmark separa.
       if(local){ estado.chamadasLocais++;
         if(uso?.totalTokens!=null)estado.tokensLocaisReais+=uso.totalTokens;

@@ -1,4 +1,4 @@
-// Madame Local (labs118, pedido do Gustavo): IA gratuita rodada no
+// Madame Local (labs119, pedido do Gustavo): IA gratuita rodada no
 // próprio computador/celular, via WebLLM + WebGPU, num Web Worker
 // isolado. Desligada por padrão: nada baixa sem a pessoa apertar o
 // botão "De graça, sem fichinha", escolher o modelo e confirmar o
@@ -21,7 +21,7 @@ export const WEBLLM_VERSAO = '0.2.89';
 // o SHA-256 fixado abaixo ANTES de importar: baixou, conferiu,
 // importou via blob. Divergiu: erro honesto, nada executa. Self-host
 // dos 6,8 MB no repo foi descartado por ora: incha clone/Pages e a
-// publicação labs118 já estourou 413 em lotes; hash fixado dá a
+// publicação labs119 já estourou 413 em lotes; hash fixado dá a
 // integridade sem vendorizar. Pesos do modelo continuam vindo do
 // Hugging Face pelo próprio WebLLM. Limite honesto: o WebLLM
 // 0.2.89 aceita integridade opcional pra config/WASM/tokenizer,
@@ -104,11 +104,16 @@ export async function detectarWebGPU(nav = globalThis.navigator) {
   if (!shaderF16)
     return { ok: false, webgpu: true, shaderF16: false,
       motivo: 'a GPU deste aparelho não tem shader-f16, que os modelos locais da Sala exigem — nada foi baixado e nenhuma API externa foi chamada' };
-  return { ok: true, webgpu: true, shaderF16: true,
+  // Pré-teste explícito (auditoria revisão): limites do adaptador
+  // separam 'WebGPU ausente' de 'memória/buffer insuficiente' no spike.
+  const limites = {};
+  for (const k of ['maxBufferSize','maxStorageBufferBindingSize','maxComputeWorkgroupStorageSize'])
+    if (Number.isFinite(adapter.limits?.[k])) limites[k] = adapter.limits[k];
+  return { ok: true, webgpu: true, shaderF16: true, limites,
     motivo: 'WebGPU com shader-f16 detectado, sem baixar nada' };
 }
 // Contexto do modelo pequeno é 4k tokens e o prefill no celular
-// fraco é lento (campo labs118: revisão gigante, 2 min sem fala e
+// fraco é lento (campo labs119: revisão gigante, 2 min sem fala e
 // a pessoa parou). Prompt local teto 4500 caracteres (~1,1k
 // tokens estimados) + resposta teto 400 tokens: prompt gigante
 // (mula/ZIP/log/revisão) é cortado com marca honesta, começo e fim. A
@@ -183,7 +188,7 @@ export function criarClienteMadameLocal({ WorkerImpl = globalThis.Worker, worker
     if (worker) return worker;
     if (typeof WorkerImpl !== 'function')
       throw new Error('este navegador não tem Web Worker — a madame local não roda aqui; nenhuma API externa foi chamada');
-    const w = new WorkerImpl(workerUrl || new URL('./madame-local-worker.js?v=labs118', import.meta.url),
+    const w = new WorkerImpl(workerUrl || new URL('./madame-local-worker.js?v=labs119', import.meta.url),
       { type: 'module' });
     worker = w;
     w.onmessage = (e) => {
@@ -349,4 +354,21 @@ export function criarClienteMadameLocal({ WorkerImpl = globalThis.Worker, worker
       modeloCarregado = null;
     },
   };
+}
+
+// Despejo de cache (auditoria revisão): navegador móvel pode apagar
+// Cache/IndexedDB sob pressão; persist() mitiga, NÃO garante.
+// Best-effort antes do download confirmado; resultado dito na tela.
+export async function pedirPersistenciaCache(nav = globalThis.navigator) {
+  try {
+    if (!nav?.storage?.persist) return { pedido: false, persistente: false,
+      motivo: 'navegador não oferece armazenamento persistente — o cache do modelo pode ser despejado e baixar de novo' };
+    if (nav.storage.persisted && await nav.storage.persisted())
+      return { pedido: false, persistente: true, motivo: 'cache já persistente neste aparelho' };
+    const ok = await nav.storage.persist();
+    return { pedido: true, persistente: !!ok,
+      motivo: ok ? 'navegador aceitou manter o cache do modelo (mitiga despejo, não garante)'
+                 : 'navegador não garantiu manter o cache — pode despejar e baixar de novo' };
+  } catch { return { pedido: true, persistente: false,
+    motivo: 'pedido de persistência falhou — cache pode ser despejado e baixar de novo' }; }
 }
