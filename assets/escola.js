@@ -1,5 +1,5 @@
 let qualidadeP=null;
-function loadQualidade(){if(!qualidadeP)qualidadeP=import('./qualidade.js?v=labs115');return qualidadeP;}
+function loadQualidade(){if(!qualidadeP)qualidadeP=import('./qualidade.js?v=labs117');return qualidadeP;}
 // Tarefa simples vai pra IA barata; difícil, pra forte. Se a barata
 // falhar ou responder curto demais, a próxima sala assume.
 export const PROVIDERS = {
@@ -196,13 +196,13 @@ export function textFromContent(content){
   if(Array.isArray(content))return content.map(part=>typeof part==='string'?part:part?.text||'').join('');
   return content?.text||'';
 }
-// Rede/CORS: mensagem acionável.
 async function browserCall(name,F,url,opts){
-  try{return await F(url,opts);}
+  const espaco=/^https?:\/\/(localhost|127\.)/i.test(url)?'loopback':(/^http:\/\/(192\.168\.|10\.|172\.(1[6-9]|2\d|3[01])\.)/.test(url)?'local':null);//Chrome LNA
+  try{return await F(url,espaco?{...opts,targetAddressSpace:espaco}:opts);}
   catch(e){
     if(/timeout|demorou/i.test(e?.message||''))throw e;
-    const lan=/^http:\/\/(192\.168\.|10\.|172\.(1[6-9]|2\d|3[01])\.)/.test(url);
-    throw new Error(`${name} não respondeu do navegador (conexão ou bloqueio CORS).${lan?' Endereço http na rede local a partir de página https é bloqueado pelo navegador (conteúdo misto): use localhost neste aparelho ou https no servidor local.':''}`);
+    const lan=espaco==='local';
+    throw new Error(`${name} não respondeu do navegador (conexão ou bloqueio CORS).${lan?' Confira mesmo Wi-Fi, servidor na rede local, CORS pra Sala e permissão do navegador; senão localhost ou https local.':''}`);
   }
 }
 // Uso real tokens/cache; sem uso=null.

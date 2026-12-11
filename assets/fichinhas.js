@@ -70,7 +70,7 @@ export function textoOrcamentoDia({hoje=0,planejadas=0}={}){
   const h=Math.max(0,+hoje||0),p=Math.max(0,+planejadas||0);
   return '🪙 Orçamento do dia neste aparelho: '+h+' chamada(s) hoje'+(p?' · esta conversa vai fazer até '+p+' (total até '+(h+p)+')':'');
 }
-// Mensagens de limite em linguagem de pessoa (labs115, DeepSeek):
+// Mensagens de limite em linguagem de pessoa (labs116, DeepSeek):
 // ninguém pensa em "bolso/cap/planned". O número é contagem local
 // deste aparelho e limite de segurança da Sala — nunca cota que o
 // provedor informou. Fragmentos estáveis traduzem nas 37 línguas.

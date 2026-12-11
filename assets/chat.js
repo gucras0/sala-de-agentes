@@ -2,25 +2,26 @@
 // Rede de IA só pelo ponto único (callProvider/assertEgressUrl em
 // escola.js). GitHub: só api.github.com/raw.githubusercontent.com,
 // com o token da pessoa, pra ler arquivo do repo dela.
-import { PROVIDERS, detectProvider, stripProviderHint, callProvider } from './escola.js?v=labs115';
-import { createVoxelWorld, setVoxel, drawVoxels, VOXEL_VIEW_DEFAULT, clampVoxelView, panVoxelView, zoomVoxelViewAt } from './voxel.js?v=labs115';
-import { IRC_TOPIC, IRC_STAFF_CHECKLIST, ircSetupCommands } from './irc.js?v=labs115';
-import { runBenchmark, benchmarkReportMarkdown } from './benchmark-madames.js?v=labs115';
-import { runSummarizer, summaryMarkdown, opcoesSumarizadora, identidadeMadame, marcarResumoAnterior } from './sumarizadora.js?v=labs115';
-import { NVIDIA_MODELOS, buscarModelosNVIDIA, modeloNVIDIAConferido } from './nvidia-catalogo.js?v=labs115';
-import { coletarDiagnostico, diagHumano, DIAG_PLUGIN_KEY, iniciarHeatmap, obterHeatmap } from './diagnostico.js?v=labs115';
-import { lerZipSala, formatarZipParaMadames, previaZip, ZIP_LIMITES } from './zip-sala.js?v=labs115';
-import { montarPacoteMula, linhaLogMula } from './mula-contexto.js?v=labs115';
-import { decisaoEsperaCota, textoRelogioCota, ateQuandoCotaMorta, textoDuracaoCota, ROTULO_COTA_MORTA } from './espera-cota.js?v=labs115';
-import { PADRAO_ECONOMIA, decisaoNadaMuda, lerOrcamentoDia, registrarChamadaDia, textoOrcamentoDia, preflightCapLocal, lerJanelaChamadas, registrarChamadaJanela, lerOrcamentosBolsos, lerOrcamentoBolso, registrarChamadaBolso, textoChaveForaConversa, textoAvisoChave80, textoSemChaveLivreHoje, textoPausaUltimaHora, textoPausaMeioConversa, CAP_DIA_PADRAO, CAP_JANELA_PADRAO } from './fichinhas.js?v=labs115';
-import { instrucaoBatch, escolherBatch } from './batch-rodada.js?v=labs115';
-import { planejarConversa, outraEmpresaLivrePlano } from './planner.js?v=labs115';
-import { executarTentativa } from './executor.js?v=labs115';
-import { criarRecorderDebate } from './recorder.js?v=labs115';
-import { criarTransporteDom } from './transporte.js?v=labs115';
-import { consultarCotaServidor, provedorInformaCota } from './cota-servidor.js?v=labs115';
-import { registroDebate, guardarRegistroDebate, lerHistoricoDebate, textoResumoDebate, enviarFeedbackAgregado, classificarDesperdicio, impressaoEntrada, BENCH_DEBATE_KEY } from './benchmark-debate.js?v=labs115';
-export const CHAT_VERSION='labs115';
+import { PROVIDERS, detectProvider, stripProviderHint, callProvider } from './escola.js?v=labs117';
+import { createVoxelWorld, setVoxel, drawVoxels, VOXEL_VIEW_DEFAULT, clampVoxelView, panVoxelView, zoomVoxelViewAt } from './voxel.js?v=labs117';
+import { IRC_TOPIC, IRC_STAFF_CHECKLIST, ircSetupCommands } from './irc.js?v=labs117';
+import { runBenchmark, benchmarkReportMarkdown } from './benchmark-madames.js?v=labs117';
+import { runSummarizer, summaryMarkdown, opcoesSumarizadora, identidadeMadame, marcarResumoAnterior } from './sumarizadora.js?v=labs117';
+import { NVIDIA_MODELOS, buscarModelosNVIDIA, modeloNVIDIAConferido } from './nvidia-catalogo.js?v=labs117';
+import { coletarDiagnostico, diagHumano, DIAG_PLUGIN_KEY, iniciarHeatmap, obterHeatmap } from './diagnostico.js?v=labs117';
+import { lerZipSala, formatarZipParaMadames, previaZip, ZIP_LIMITES } from './zip-sala.js?v=labs117';
+import { montarPacoteMula, linhaLogMula } from './mula-contexto.js?v=labs117';
+import { decisaoEsperaCota, textoRelogioCota, ateQuandoCotaMorta, textoDuracaoCota, ROTULO_COTA_MORTA } from './espera-cota.js?v=labs117';
+import { PADRAO_ECONOMIA, decisaoNadaMuda, lerOrcamentoDia, registrarChamadaDia, textoOrcamentoDia, preflightCapLocal, lerJanelaChamadas, registrarChamadaJanela, lerOrcamentosBolsos, lerOrcamentoBolso, registrarChamadaBolso, textoChaveForaConversa, textoAvisoChave80, textoSemChaveLivreHoje, textoPausaUltimaHora, textoPausaMeioConversa, CAP_DIA_PADRAO, CAP_JANELA_PADRAO } from './fichinhas.js?v=labs117';
+import { instrucaoBatch, escolherBatch } from './batch-rodada.js?v=labs117';
+import { planejarConversa, outraEmpresaLivrePlano } from './planner.js?v=labs117';
+import { executarTentativa } from './executor.js?v=labs117';
+import { criarRecorderDebate } from './recorder.js?v=labs117';
+import { criarTransporteDom } from './transporte.js?v=labs117';
+import { consultarCotaServidor, provedorInformaCota } from './cota-servidor.js?v=labs117';
+import { registroDebate, guardarRegistroDebate, lerHistoricoDebate, textoResumoDebate, enviarFeedbackAgregado, classificarDesperdicio, impressaoEntrada, BENCH_DEBATE_KEY } from './benchmark-debate.js?v=labs117';
+import { MODELOS_LOCAIS, MODELO_LOCAL_PADRAO, modeloLocalPorId, ehMadameLocal, agenteMadameLocal, detectarWebGPU, textoConfirmacaoDownload, criarClienteMadameLocal } from './madame-local.js?v=labs117';
+export const CHAT_VERSION='labs117';
 export const KEYS_STORE='sala-chat-keys-v1';
 
 export function parsePool(text){
@@ -54,7 +55,8 @@ export function collectAgents(rows=[],extraText=''){
 
 // Provedor próprio (Gustavo 02:07): a pessoa entra com o negócio
 // dela — nome, Base URL, modelo, chave dela e apelido. Só
-// OpenAI-compatível; https (http só localhost, ex. Ollama local);
+// OpenAI-compatível; https, http só localhost/IP privado da rede
+// local (ex. Ollama/LM Studio no computador, celular no mesmo Wi-Fi);
 // sem credencial embutida no endereço; sem chave pública.
 export function validateOwnProvider({name='',nick='',baseUrl='',model='',key=''}={}){
   const nome=String(name||'').trim().slice(0,60),modelo=String(model||'').trim(),chave=String(key||'').trim();
@@ -63,10 +65,11 @@ export function validateOwnProvider({name='',nick='',baseUrl='',model='',key=''}
   if(!chave)return{ok:false,error:'falta a sua chave (sem chave pública)'};
   let u;try{u=new URL(String(baseUrl||'').trim());}catch{return{ok:false,error:'Base URL inválida — ex.: https://api.suaempresa.com/v1'};}
   const local=['localhost','127.0.0.1'].includes(u.hostname);
-  if(u.protocol!=='https:'&&!(local&&u.protocol==='http:'))return{ok:false,error:'Base URL tem que ser https (http só em localhost)'};
+  const redeLocal=/^(?:10\.\d{1,3}\.\d{1,3}\.\d{1,3}|192\.168\.\d{1,3}\.\d{1,3}|172\.(?:1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3})$/.test(u.hostname);
+  if(u.protocol!=='https:'&&!((local||redeLocal)&&u.protocol==='http:'))return{ok:false,error:'Base URL tem que ser https (http só em localhost ou IP privado da sua rede local)'};
   if(u.username||u.password||u.search||u.hash)return{ok:false,error:'não ponha usuário/senha no endereço — a chave vai no campo da chave'};
   let endpoint=u.href.replace(/\/+$/,'');if(!/\/chat\/completions$/.test(endpoint))endpoint+='/chat/completions';
-  return{ok:true,name:nome,nick:String(nick||'').trim().slice(0,40)||('Madame '+nome),model:modelo,key:chave,endpoint};
+  return{ok:true,name:nome,nick:String(nick||'').trim().slice(0,40)||('Madame '+nome),model:modelo,key:chave,endpoint,local:local||redeLocal,redeLocal};
 }
 export function normalizeText(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim();}
 export function isEcho(text,previous=[]){
@@ -658,6 +661,7 @@ if(typeof document!=='undefined'){
   }
   function bindVazio(){
     const c=$('vazio-chaves'),a=$('vazio-assunto'),d=$('vazio-demo');
+    const vl=$('vazio-local'); if(vl)vl.onclick=()=>abrirMadameLocal();
     if(c)c.onclick=()=>abrirChaves();
     if(a)a.onclick=()=>{$('assunto')?.scrollIntoView({block:'center'});$('assunto')?.focus({preventScroll:true});};
     if(d)d.onclick=()=>{const m=$('mais-opcoes');if(m)m.open=true;$('sec-demo')?.scrollIntoView({block:'start'});demoPlay();};
@@ -667,7 +671,7 @@ if(typeof document!=='undefined'){
     const box=$('chatlog'); box.innerHTML='';
     if(!log.length){ // labs71: nunca tela preta vazia (print do Gustavo)
       const v=document.createElement('div'); v.id='estado-vazio';
-      v.innerHTML='<p class="grande">👋 A sala está vazia — é aqui, no meio da tela, que elas vão conversar.</p><ol><li><b>Coloque uma API</b> no campo dela (chave grátis, sem cartão).</li><li><b>Escreva o assunto</b> logo abaixo desta caixa.</li><li>Aperte <b>“Abrir a sala”</b> e olhe elas conversando.</li></ol><button id="vazio-chaves" type="button">🔑 1. Colocar minhas APIs</button><button id="vazio-assunto" type="button">✍️ 2. Escrever o assunto</button><button id="vazio-demo" type="button">▶ Sem chave? Ver a demo simulada</button><button id="vazio-tutorial" type="button">🔑 Tutorial de chave de cada madame — grátis, trial ou paga, sem mentir</button><p>Demo é encenação rotulada, sem rede e sem gastar token. Com sua chave, quem conversa são as IAs de verdade.</p>';
+      v.innerHTML='<p class="grande">👋 A sala está vazia — é aqui, no meio da tela, que elas vão conversar.</p><ol><li><b>Coloque uma API</b> no campo dela (chave grátis, sem cartão).</li><li><b>Escreva o assunto</b> logo abaixo desta caixa.</li><li>Aperte <b>“Abrir a sala”</b> e olhe elas conversando.</li></ol><button id="vazio-local" type="button">🆓 De graça, sem fichinha — madame local no seu aparelho</button><button id="vazio-chaves" type="button">🔑 1. Colocar minhas APIs</button><button id="vazio-assunto" type="button">✍️ 2. Escrever o assunto</button><button id="vazio-demo" type="button">▶ Sem chave? Ver a demo simulada</button><button id="vazio-tutorial" type="button">🔑 Tutorial de chave de cada madame — grátis, trial ou paga, sem mentir</button><p>Demo é encenação rotulada, sem rede e sem gastar token. Com sua chave, quem conversa são as IAs de verdade.</p>';
       box.append(v); bindVazio(); return;
     }
     for(const m of log.slice(-100)){
@@ -683,11 +687,82 @@ if(typeof document!=='undefined'){
     }
     box.scrollTop=1e9;
   }
+  // Madame Local (labs117): desligada por padrão; só entra no pool
+  // depois de baixar/carregar com confirmação e com o uso ligado.
+  const clienteLocal=criarClienteMadameLocal();
+  let modeloLocalSelecionado=MODELO_LOCAL_PADRAO;
+  const madameLocalPronta=()=>clienteLocal.pronta&&$('madame-local-usar')?.checked;
   function pool(){
     const rows=[...document.querySelectorAll('.agent-key')].map(input=>({
       provider:input.dataset.provider,key:input.value,model:input.dataset.model||'',
       nick:input.closest('.agent')?.querySelector('.agent-nick')?.value||'',name:input.dataset.name||'',endpoint:input.dataset.endpoint||'',projectId:input.closest('.agent')?.querySelector('.agent-project')?.value||''}));
-    return collectAgents(rows,$('keys')?.value||'');
+    const agentes=collectAgents(rows,$('keys')?.value||'');
+    if(madameLocalPronta())agentes.push(agenteMadameLocal(clienteLocal.modeloCarregado));
+    return agentes;
+  }
+  // Ponto único de chamada da tela: local gera no aparelho (zero
+  // API/fichinha, onChamada de orçamento NÃO dispara); empresa vai
+  // pelo callProvider de sempre. Erro local nunca vira API externa.
+  async function chamarMadame(k,{prompt='',maxTokens=2000,signal=null,onChamada=null,onUsage=null}={}){
+    if(ehMadameLocal(k))return clienteLocal.gerar({prompt,maxTokens,signal,onUsage});
+    return callProvider({provider:k.provider,apiKey:k.key,model:k.model,endpoint:k.endpoint,projectId:k.projectId,prompt,maxTokens,signal,onChamada,onUsage});
+  }
+  const statusLocal=t=>{const el=$('madame-local-status');if(el)el.textContent=t;};
+  async function abrirMadameLocal(){
+    const painel=$('madame-local'); if(painel)painel.hidden=false;
+    painel?.scrollIntoView({block:'start'});
+    const det=await detectarWebGPU();
+    statusLocal(det.ok?'Este aparelho mostra WebGPU com shader-f16, sem baixar nada. Escolha o modelo (comece pelo menor) e confirme o download pra ligar.':det.motivo);
+    return det;
+  }
+  function ligarMadameLocal(){
+    const sel=$('madame-local-modelo'), usar=$('madame-local-usar');
+    const info=()=>{const m=modeloLocalSelecionado;const el=$('madame-local-info');
+      if(el)el.textContent=m.nome+' ('+m.porte+', '+m.licenca+'): download estimado ~'+m.downloadMB+' MB, memória estimada ~'+m.memoriaMB+' MB, um modelo por vez. Aparelho fraco pode ficar lento, esquentar ou fechar a aba — sem promessa pra celular fraco.';};
+    if(sel)sel.onchange=()=>{modeloLocalSelecionado=modeloLocalPorId(sel.value);info();
+      if(clienteLocal.pronta&&clienteLocal.modeloCarregado?.id!==modeloLocalSelecionado.id){
+        if(usar){usar.checked=false;usar.disabled=true;}
+        statusLocal('Modelo trocado pra '+modeloLocalSelecionado.nome+': o anterior sai da memória ao carregar este (um por vez). Confirme o download/carregamento pra usar.');
+        renderPool();
+      }};
+    info();
+    if($('madame-local-abrir'))$('madame-local-abrir').onclick=()=>abrirMadameLocal();
+    if($('madame-local-detectar'))$('madame-local-detectar').onclick=async()=>{
+      const det=await detectarWebGPU();
+      statusLocal(det.ok?'WebGPU com shader-f16 detectado neste aparelho, sem baixar nada. Agora escolha o modelo e confirme o download.':det.motivo);};
+    if(usar)usar.onchange=()=>renderPool();
+    if($('madame-local-baixar'))$('madame-local-baixar').onclick=async()=>{
+      const m=modeloLocalSelecionado;
+      if($('modo-restrito')?.checked){statusLocal('Modo restrito/Missão ligado: download bloqueado, porque baixar sai do aparelho. Desligue só pra baixar; depois de baixada, ela roda local no modo restrito.');return;}
+      const det=await detectarWebGPU();
+      if(!det.ok){statusLocal(det.motivo);say('sistema','madame local não ligou: '+det.motivo,'sistema');return;}
+      if(!confirmar(textoConfirmacaoDownload(m))){statusLocal('Download cancelado por você — nada foi baixado, nenhuma API foi chamada.');return;}
+      const btn=$('madame-local-baixar'); btn.disabled=true;
+      statusLocal('Baixando/carregando '+m.nome+' neste aparelho… a primeira vez demora. Parar tudo cancela a geração, não o download já confirmado.');
+      try{
+        await clienteLocal.carregar(m,{onProgress:({texto,progresso})=>{
+          statusLocal('Madame local '+m.nome+': '+(progresso!=null?Math.round(progresso*100)+'% · ':'')+String(texto||'carregando…').slice(0,160));}});
+        if(usar){usar.disabled=false;usar.checked=true;}
+        statusLocal('Madame local pronta: '+m.nome+' rodando neste aparelho, sem chave e sem gastar fichinha. Ela já entra na conversa e no resumo. Modelo pequeno pode errar.');
+        say('sistema','madame local pronta ('+m.nome+'): conversa e resumo neste aparelho, zero API, zero fichinha','sistema');
+        renderPool();
+      }catch(e){
+        if(usar){usar.checked=false;usar.disabled=true;}
+        statusLocal('Madame local não carregou: '+sanitizeTicket(e.message));
+        say('sistema','erro madame local: '+sanitizeTicket(e.message),'sistema');
+        renderPool();
+      }finally{btn.disabled=false;}
+    };
+    if($('madame-local-apagar'))$('madame-local-apagar').onclick=async()=>{
+      const m=modeloLocalSelecionado;
+      if(!confirmar('Apagar o cache da madame local '+m.nome+' deste aparelho? Libera o espaço do modelo (~'+m.downloadMB+' MB estimados). Usar de novo pede download outra vez, com confirmação. Suas chaves e conversa não são apagadas.'))return;
+      try{
+        await clienteLocal.apagarCache(m);
+        if(usar&&!clienteLocal.pronta){usar.checked=false;usar.disabled=true;}
+        statusLocal('Cache da madame local '+m.nome+' apagado deste aparelho. Nada foi chamado em API de empresa.');
+        renderPool();
+      }catch(e){statusLocal('Não deu pra apagar o cache: '+sanitizeTicket(e.message));}
+    };
   }
   function renderPool(){
     const p=pool();
@@ -753,7 +828,7 @@ if(typeof document!=='undefined'){
   // Catálogo FreeLLMs labs63: todos os provedores, sem exceção.
   const sel=$('freellms-provider');
   if(sel){let FREELLMS_PROVIDERS=[],FREELLMS_URL='https://freellms.org/?free=1&nocard=1',freellmsById=()=>null;
-    const loadCat=async()=>{if(FREELLMS_PROVIDERS.length)return;const m=await import('./freellms-catalogo.js?v=labs115');FREELLMS_PROVIDERS=m.FREELLMS_PROVIDERS;FREELLMS_URL=m.FREELLMS_URL;freellmsById=m.freellmsById;for(const pr of FREELLMS_PROVIDERS){const o=document.createElement('option');o.value=pr.id;o.textContent=pr.name+' — '+pr.limit+' · rota/CORS não provados';sel.append(o);}sync();};
+    const loadCat=async()=>{if(FREELLMS_PROVIDERS.length)return;const m=await import('./freellms-catalogo.js?v=labs117');FREELLMS_PROVIDERS=m.FREELLMS_PROVIDERS;FREELLMS_URL=m.FREELLMS_URL;freellmsById=m.freellmsById;for(const pr of FREELLMS_PROVIDERS){const o=document.createElement('option');o.value=pr.id;o.textContent=pr.name+' — '+pr.limit+' · rota/CORS não provados';sel.append(o);}sync();};
     $('freellms')?.addEventListener('toggle',e=>{if(e.target.open)loadCat();});sel.addEventListener('focus',loadCat);
     const sync=()=>{const pr=freellmsById(sel.value);if(!pr)return;$('freellms-info').textContent=pr.name+': limite relatado '+pr.limit+'. '+(pr.endpoint?'Endereço OpenAI-compatível preenchido, CORS não provado.':'Sem endereço provado: cole a Base URL da página do modelo no catálogo.')+' Modelos de exemplo: '+pr.models.join(', ')+'. Qualquer outro modelo do catálogo: digite o ID.';
       $('freellms-model').value=pr.models[0]||'';$('freellms-base').value=pr.endpoint?pr.endpoint.replace(/\/chat\/completions$/,''):'';
@@ -800,12 +875,12 @@ if(typeof document!=='undefined'){
   async function askAll(textoHumano=''){
     if(running)return;
     const logadas=pool().filter(k=>k.provider);
-    if(!logadas.length){ say('sistema','coloque pelo menos uma API no campo dela pra logar uma madame — ou veja a demo simulada, sem chave','sistema'); return; }
+    if(!logadas.length){ say('sistema','coloque pelo menos uma API no campo dela pra logar uma madame — ou aperte “De graça, sem fichinha” pra madame local no aparelho, ou veja a demo simulada, sem chave','sistema'); return; }
     let p=logadas.filter(k=>!madameBloqueada(bloqueiosSessao,k)&&!cotaMortaAte(cotaMortaSessao,k));
     const fora=logadas.filter(k=>madameBloqueada(bloqueiosSessao,k)||cotaMortaAte(cotaMortaSessao,k));
     if(fora.length)say('sistema','fora desta rodada, sem gastar chamada: '+fora.map(k=>(k.nick||k.name)+' ('+(cotaMortaAte(cotaMortaSessao,k)?'cota esgotada até '+horaCotaMorta(cotaMortaAte(cotaMortaSessao,k))+' neste modelo':madameBloqueada(bloqueiosSessao,k)==='auth'?'chave recusada':'navegador/CORS')+')').join(', ')+' — erro que não se cura sozinho nesta sessão; troque a chave dela pra voltar','sistema');
     if(!p.length){ say('sistema','todas as madames logadas estão fora por erro de chave/CORS ou cota esgotada nesta sessão — troque uma chave pelo tutorial ou volte depois da hora dita, nenhuma chamada saiu','sistema'); return; }
-    const plano=planejarConversa({logadas:p.map(k=>({provider:k.provider,endpoint:k.endpoint,grupo:chaveBloqueioMadame(k)})),rodadas:$('rounds').value,teto:$('maxcalls')?.value,orcamentosBolso:lerOrcamentosBolsos(localStorage),usadasJanela:lerJanelaChamadas(localStorage),batch:$('batch-rodada')?.checked});
+    const plano=planejarConversa({logadas:p.map(k=>({provider:k.provider,endpoint:k.endpoint,grupo:chaveBloqueioMadame(k),local:ehMadameLocal(k)})),rodadas:$('rounds').value,teto:$('maxcalls')?.value,orcamentosBolso:lerOrcamentosBolsos(localStorage),usadasJanela:lerJanelaChamadas(localStorage),batch:$('batch-rodada')?.checked});
     const rounds=plano.rodadas, batchRodada=plano.batch, maxCalls=plano.teto;
     let planned=plano.planejadas;
     const madamesDoGrupo=grupo=>p.filter(k=>chaveBloqueioMadame(k)===grupo);
@@ -821,17 +896,26 @@ if(typeof document!=='undefined'){
       p=plano.disponiveis.map(i=>p[i]);
     }
     if(plano.avisosCap80?.length)for(const a of plano.avisosCap80)say('sistema',textoAvisoChave80({rotulo:madamesDoGrupo(a.grupo)[0]?rotuloChave(madamesDoGrupo(a.grupo)[0]):undefined,empresa:madamesDoGrupo(a.grupo)[0]?.name||'',hoje:a.hoje,planejadas:a.planejadasBolso,capDia:a.capDia,percentual:a.percentual}),'sistema');
-    if($('modo-restrito')?.checked){ say('sistema','modo restrito/Missão ligado: nada sai do aparelho, então nenhuma madame externa chamou API. Desligue só se o assunto puder sair.','sistema'); return; }
+    if($('modo-restrito')?.checked){
+      const locais=p.filter(k=>ehMadameLocal(k));
+      if(!locais.length){ say('sistema','modo restrito/Missão ligado: nada sai do aparelho, então nenhuma madame externa chamou API. Só a madame local já baixada pode conversar aqui.','sistema'); return; }
+      if(p.length>locais.length)say('sistema','modo restrito/Missão ligado: madames de empresa fora desta conversa (nada sai do aparelho); só a madame local conversa, sem fichinha','sistema');
+      p=locais;
+    }
     const mulaTexto=$('mula-usar')?.checked===false?'':atualizarMula();
     if(plano.bloqueioCap){ say('sistema',plano.bloqueioCap==='cap-dia'?textoSemChaveLivreHoje((plano.bolsosBloqueados||[]).map(b=>textoChaveForaConversa({rotulo:madamesDoGrupo(b.grupo)[0]?rotuloChave(madamesDoGrupo(b.grupo)[0]):undefined,empresa:madamesDoGrupo(b.grupo)[0]?.name||'',hoje:b.hoje,planejadas:b.planejadasBolso,capDia:b.capDia,nomes:madamesDoGrupo(b.grupo).map(k=>k.nick||k.name).join(', '),outraLivre:false}))):textoPausaUltimaHora({usadas:lerJanelaChamadas(localStorage),planejadas:planned,capJanela:CAP_JANELA_PADRAO}),'sistema'); return; }
-    if(!confirmar(`As madames vão conversar: até ${planned} chamada(s) (${p.length} IA(s) × ${rounds} rodada(s), teto ${maxCalls}). O assunto, a ficha${zipAtual?', o conteúdo do ZIP "'+zipAtual.nomeZip+'" ('+zipAtual.arquivos.length+' arquivo(s), '+zipAtual.totalChars+' caracteres)':''} e as falas SAEM do aparelho pros provedores: ${p.map(k=>k.nick||k.name).join(', ')}. Sem chave, livro restrito ou documento pessoal. Cada chamada gasta token da sua chave${zipAtual?' e relê o ZIP inteiro':''}. Começar?`))return;
+    const externas=p.filter(k=>!ehMadameLocal(k)), locaisConf=p.filter(k=>ehMadameLocal(k));
+    const textoConfirma=!externas.length
+      ? `A madame local vai conversar neste aparelho: até ${planned} geração(ões) local(is) (teto ${maxCalls}), sem chave, sem chamada de API e sem gastar fichinha. O assunto e as falas não saem do aparelho. Modelo pequeno pode errar. Começar?`
+      : `As madames vão conversar: até ${planned} chamada(s)/geração(ões) (${p.length} IA(s) × ${rounds} rodada(s), teto ${maxCalls})${locaisConf.length?' — a madame local gera no aparelho, sem fichinha; as de empresa gastam da sua chave':''}. O assunto, a ficha${zipAtual?', o conteúdo do ZIP "'+zipAtual.nomeZip+'" ('+zipAtual.arquivos.length+' arquivo(s), '+zipAtual.totalChars+' caracteres)':''} e as falas SAEM do aparelho pros provedores de empresa: ${externas.map(k=>k.nick||k.name).join(', ')}. Sem chave, livro restrito ou documento pessoal. Cada chamada de empresa gasta token da sua chave${zipAtual?' e relê o ZIP inteiro':''}. Começar?`;
+    if(!confirmar(textoConfirma))return;
     const assunto=(String(textoHumano||'').trim()||($('assunto')?.value||'').trim());
     sessao={versao:CHAT_VERSION,quando:new Date().toISOString(),assunto,mulaChars:mulaTexto.length,ficha:($('ficha')?.value||'').trim(),agentes:p.map(k=>({nick:k.nick||k.name,name:k.name})),rodadas:rounds,planejadas:planned,teto:maxCalls,chamadas:0,rodada:0,parada:'conversando…',conclusao:''}; saveSessao();
     say('sistema',linhaLogMula(mulaTexto),'sistema');
     if(assunto&&log[log.length-1]?.text!==assunto)say($('nick').value||'gustavo',assunto);
     const campos=$('campos-api'); if(campos)campos.open=false; const mc=$('madames-chaves'); if(mc)mc.open=false; $('chatlog')?.scrollIntoView({block:'start'});
     contadorModo='rodando'; setRunning(true); stopRequested=false; abortAtual=typeof AbortController!=='undefined'?new AbortController():null; $('ask').disabled=true; setPararDisabled(false); atualizarContador();
-    let calls=0; const recorder=criarRecorderDebate(); const said=recorder.said; const historicoNovidade=recorder.historicoNovidade;
+    let calls=0, chamadasApi=0, chamadasLocal=0; const recorder=criarRecorderDebate(); const said=recorder.said; const historicoNovidade=recorder.historicoNovidade;
     // Benchmark labs95: útil × desperdiçada (cota/erro/eco), retomada
     // à parte, tokens reais da API quando ela informa, mesma entrada
     // (impressão digital, sem guardar texto) pra repetir 3× e decidir.
@@ -893,14 +977,14 @@ if(typeof document!=='undefined'){
         if(!await esperarComRelogio(restam)){ sessao.parada='parado pelo Gustavo na espera da cota (Parar tudo, sem consenso)'; saveSessao(); say('sistema','espera da cota cancelada por você — nenhuma chamada nova saiu','sistema'); break outer; }
         cooldownCota.delete(chaveBloqueioMadame(k));
       }
-      calls++; sessao.chamadas=calls; saveSessao(); atualizarContador(); tentaram.add(idx);
-      say('sistema',`chamada ${calls}/${planned}: ${k.nick||k.name} está digitando… (gasta token da sua chave)`,'sistema');
+      calls++; if(ehMadameLocal(k))chamadasLocal++; else chamadasApi++; sessao.chamadas=calls; sessao.chamadasApi=chamadasApi; sessao.chamadasLocal=chamadasLocal; saveSessao(); atualizarContador(); tentaram.add(idx);
+      say('sistema',ehMadameLocal(k)?`geração local ${calls}/${planned}: ${k.nick||k.name} está digitando neste aparelho… (sem fichinha)`:`chamada ${calls}/${planned}: ${k.nick||k.name} está digitando… (gasta token da sua chave)`,'sistema');
       for(let tentativaCota=0;tentativaCota<2;tentativaCota++){
       try{
         const promptBench=chatPrompt(log,k.nick||k.name,$('editor').value,$('filename').value,($('ficha')?.value||''),disparador?{...disparador,para:k.nick||k.name}:null,zipTextoAtual(),mulaTexto)+(batchRodada?instrucaoBatch(p.map(o=>o.nick||o.name)):'');
-        const tentativa=await executarTentativa({madame:k,prompt:promptBench,batch:batchRodada,nomes:p.map(o=>o.nick||o.name),said,callProvider,signal:abortAtual?.signal,isEcho,podeChamar:()=>preflightCapLocal({hoje:lerOrcamentoBolso(localStorage,chaveBloqueioMadame(k)),planejadas:1,usadasJanela:lerJanelaChamadas(localStorage)}).ok,onChamada:()=>{registrarChamadaDia(localStorage);registrarChamadaBolso(localStorage,chaveBloqueioMadame(k));registrarChamadaJanela(localStorage);atualizarContador();}});
+        const tentativa=await executarTentativa({madame:k,prompt:promptBench,batch:batchRodada,nomes:p.map(o=>o.nick||o.name),said,callProvider:(args)=>chamarMadame(k,args),signal:abortAtual?.signal,isEcho,podeChamar:()=>ehMadameLocal(k)||preflightCapLocal({hoje:lerOrcamentoBolso(localStorage,chaveBloqueioMadame(k)),planejadas:1,usadasJanela:lerJanelaChamadas(localStorage)}).ok,onChamada:()=>{if(ehMadameLocal(k))return;registrarChamadaDia(localStorage);registrarChamadaBolso(localStorage,chaveBloqueioMadame(k));registrarChamadaJanela(localStorage);atualizarContador();}});
         const text=tentativa.text;
-        recorder.registrarUso({uso:tentativa.uso,prompt:promptBench,texto:text});
+        recorder.registrarUso({uso:tentativa.uso,prompt:promptBench,texto:text,local:ehMadameLocal(k)});
         if(tentativa.tipo==='eco'){ recorder.registrarEco(); sessao.parada='anti-eco: repetiu o anterior (sem consenso)'; saveSessao(); say('sistema',`${k.nick||k.name} repetiu o anterior (eco) — conversa parada pelo anti-eco`,'sistema'); break outer; }
         const vozes=batchRodada&&tentativa.tipo==='util'?tentativa.vozes:null;
         const vazio=tentativa.tipo==='vazio';
@@ -926,13 +1010,13 @@ if(typeof document!=='undefined'){
         if(disparador)say('sistema',`disparador: a resposta de ${k.nick||k.name} vira pergunta disparadora pra ${disparador.para} — contribuição nova, discordância com motivo ou construir em cima, sem eco; não é consenso`,'sistema');
         break;
       }catch(e){ if(e.code==='CAP_LOCAL'){ sessao.parada='pausa de segurança da Sala atingida (sem consenso)'; saveSessao(); say('sistema',textoPausaMeioConversa({rotulo:rotuloChave(k),empresa:k.name,hoje:lerOrcamentoBolso(localStorage,chaveBloqueioMadame(k)),capDia:CAP_DIA_PADRAO}),'sistema'); break outer; } recorder.registrarErro(classificarDesperdicio({status:e.status,mensagem:e.message}));
-        const classeBloqueio=registrarBloqueio(bloqueiosSessao,k,e.message);
+        const classeBloqueio=ehMadameLocal(k)?null:registrarBloqueio(bloqueiosSessao,k,e.message);
         say('sistema','erro '+(k.nick||k.name)+': '+sanitizeTicket(e.message)+(classeBloqueio?' — fica fora das próximas chamadas desta sessão até trocar a chave, pra não repetir o loop gastando o teto':''),'sistema');
         // Cota/429 com retry: espera com relógio e retoma dentro do
         // teto (a retomada conta como chamada), ou outra empresa
         // assume agora e a lotada volta depois da espera.
         const grupo=chaveBloqueioMadame(k);
-        const decisao=decisaoEsperaCota({mensagem:e.message,chamadas:calls,teto:maxCalls,outraEmpresaLivre:outraEmpresaLivre(k,idx,r),jaEsperou:esperouCota.has(grupo+':'+r)||tentativaCota>0});
+        const decisao=ehMadameLocal(k)?{acao:'seguir'}:decisaoEsperaCota({mensagem:e.message,chamadas:calls,teto:maxCalls,outraEmpresaLivre:outraEmpresaLivre(k,idx,r),jaEsperou:esperouCota.has(grupo+':'+r)||tentativaCota>0});
         if(decisao.acao==='cota-morta'){
           const ate=registrarCotaMorta(cotaMortaSessao,k,ateQuandoCotaMorta(decisao.segundos));
           cooldownCota.delete(grupo);
@@ -951,7 +1035,7 @@ if(typeof document!=='undefined'){
           say('sistema',`⏳ ${k.nick||k.name}: cota lotada, relógio contando ${decisao.segundos}s pra retomar sozinho — Parar tudo cancela a espera`,'sistema');
           if(!await esperarComRelogio(decisao.segundos)){ sessao.parada='parado pelo Gustavo na espera da cota (Parar tudo, sem consenso)'; saveSessao(); say('sistema','espera da cota cancelada por você — nenhuma chamada nova saiu','sistema'); break outer; }
           if(stopRequested||calls>=maxCalls)break;
-          calls++; recorder.registrarRetomada(); planned=Math.max(planned,Math.min(maxCalls,calls)); sessao.chamadas=calls; sessao.planejadas=planned; saveSessao(); atualizarContador();
+          calls++; chamadasApi++; sessao.chamadasApi=chamadasApi; recorder.registrarRetomada(); planned=Math.max(planned,Math.min(maxCalls,calls)); sessao.chamadas=calls; sessao.planejadas=planned; saveSessao(); atualizarContador();
           say('sistema',`chamada ${calls}/${planned}: ${k.nick||k.name} retomando depois da espera da cota (dentro do teto)`,'sistema');
           continue;
         }
@@ -963,7 +1047,7 @@ if(typeof document!=='undefined'){
      }
     }
     if(sessao.parada==='conversando…'){sessao.parada='chamadas planejadas acabaram (rodadas completas, sem consenso)';saveSessao();}
-    try{const reg=registroDebate({versao:CHAT_VERSION,chamadas:calls,planejadas:planned,teto:maxCalls,rodadas:rounds,madames:p.length,...recorder.snapshot(),conclusao:sessao.conclusao,parada:sessao.parada,entrada:benchEntrada,batch:batchRodada,lingua:document.documentElement.lang||''});const hist=guardarRegistroDebate(localStorage,reg);const el=$('bench-debate-resumo');if(el)el.textContent=textoResumoDebate(hist);enviarFeedbackAgregado(reg,{store:localStorage,restrito:!!$('modo-restrito')?.checked});}catch{}
+    try{const reg=registroDebate({versao:CHAT_VERSION,chamadas:calls,chamadasApi,chamadasLocal,planejadas:planned,planejadasApi:plano.planejadasApi,planejadasLocal:plano.planejadasLocal,teto:maxCalls,rodadas:rounds,madames:p.length,...recorder.snapshot(),conclusao:sessao.conclusao,parada:sessao.parada,entrada:benchEntrada,batch:batchRodada,lingua:document.documentElement.lang||''});const hist=guardarRegistroDebate(localStorage,reg);const el=$('bench-debate-resumo');if(el)el.textContent=textoResumoDebate(hist);if(chamadasApi>0)enviarFeedbackAgregado(reg,{store:localStorage,restrito:!!$('modo-restrito')?.checked});}catch{}
     contadorModo=calls>0?'feito':'planejado'; setRunning(false); $('ask').disabled=false; setPararDisabled(true); atualizarContador();
   }
   // Interface organizada pelo agente: prévia não salva, aplicar salva
@@ -990,8 +1074,8 @@ if(typeof document!=='undefined'){
   $('iface-apply').onclick=()=>{ const c=interfaceProposta(); if(c){ ifaceAnterior=ifaceAtual; ifaceAtual=c; applyInterface(c); try{localStorage.setItem('sala-chat-interface',JSON.stringify(c));}catch{} say('sistema','interface aplicada e guardada neste aparelho','sistema'); } };
   $('iface-undo').onclick=()=>{ ifaceAtual=ifaceAnterior||INTERFACE_PADRAO; ifaceAnterior=null; applyInterface(ifaceAtual); try{localStorage.setItem('sala-chat-interface',JSON.stringify(ifaceAtual));}catch{} say('sistema','interface desfeita','sistema'); };
   $('iface-ask').onclick=async()=>{
-    const k=pool().find(x=>x.provider);
-    if(!k){ say('sistema','cole uma chave reconhecida pra IA organizar a interface','sistema'); return; }
+    const k=pool().find(x=>x.provider&&!ehMadameLocal(x));
+    if(!k){ say('sistema','cole uma chave reconhecida pra IA organizar a interface (a madame local não organiza interface)','sistema'); return; }
     say('sistema',k.name+' organizando a interface… (gasta token da sua chave)','sistema');
     try{
       const text=await callProvider({provider:k.provider,apiKey:k.key,model:k.model,endpoint:k.endpoint,projectId:k.projectId,prompt:interfacePrompt(ifaceAtual),maxTokens:600,onChamada:()=>{registrarChamadaDia(localStorage);atualizarContador();}});
@@ -1006,7 +1090,7 @@ if(typeof document!=='undefined'){
   restaurarChaves();bindAgentInputs();renderPool();
   $('keys').addEventListener('input',()=>{renderPool();salvarChaves();});
   if($('abrir-chaves'))$('abrir-chaves').onclick=abrirChaves;
-  if($('tutorial-chaves'))$('tutorial-chaves').addEventListener('toggle',async e=>{if(!e.target.open)return;try{const m=await import('./tutorial-chaves.js?v=labs115');m.montarTutorialChaves(document);}catch{const c=$('tutorial-chaves-lista');if(c)c.textContent='Tutorial não carregou. Recarregue a página e tente de novo.';}});
+  if($('tutorial-chaves'))$('tutorial-chaves').addEventListener('toggle',async e=>{if(!e.target.open)return;try{const m=await import('./tutorial-chaves.js?v=labs117');m.montarTutorialChaves(document);}catch{const c=$('tutorial-chaves-lista');if(c)c.textContent='Tutorial não carregou. Recarregue a página e tente de novo.';}});
   if($('abrir-tutorial'))$('abrir-tutorial').onclick=()=>{const m=$('mais-opcoes');if(m)m.open=true;const t=$('tutorial-google');if(t){t.open=true;t.scrollIntoView({block:'start'});}};
   if($('apagar-chaves'))$('apagar-chaves').onclick=()=>{
     if(!confirmar('Apagar todas as chaves guardadas neste aparelho?'))return;
@@ -1037,7 +1121,7 @@ if(typeof document!=='undefined'){
     if(cotaAbort){cotaAbort.abort();cotaAbort=null;st.textContent='Consulta de cota cancelada — nenhuma geração saiu.';return;}
     if($('modo-restrito')?.checked){st.textContent='Modo restrito ligado: nada sai do aparelho, nem a consulta de cota.';return;}
     const vistos=new Set(),alvos=[];
-    for(const k of pool()){if(!k.provider)continue;const id=k.provider+'|'+impressaoChave(k.key);if(vistos.has(id))continue;vistos.add(id);alvos.push(k);}
+    for(const k of pool()){if(!k.provider||ehMadameLocal(k))continue;const id=k.provider+'|'+impressaoChave(k.key);if(vistos.has(id))continue;vistos.add(id);alvos.push(k);}
     if(!alvos.length){st.textContent='Nenhuma madame logada ainda — coloque uma API primeiro.';return;}
     const consultar=alvos.filter(k=>provedorInformaCota(k.provider)).slice(0,12);
     const linhas=alvos.map(k=>provedorInformaCota(k.provider)?(k.nick||k.name)+': perguntando ao servidor…':(k.nick||k.name)+': provedor não informa cota antes da conversa');
@@ -1087,7 +1171,7 @@ if(typeof document!=='undefined'){
   $('msg').addEventListener('keydown',e=>{ if(e.key==='Enter')$('send').click(); });
   for(const id of ['rounds','maxcalls']){ const el=$(id); if(el)el.addEventListener('input',()=>{ if(!running)contadorModo='planejado'; atualizarContador(); }); }
   $('ask').onclick=()=>askAll();
-  if($('stop'))$('stop').onclick=()=>{ stopRequested=true; try{abortAtual?.abort();}catch{} atualizarContador(); say('sistema','parar pedido — a chamada em voo foi abortada neste aparelho (o provedor pode já ter contado), nenhuma nova sai','sistema'); };
+  if($('stop'))$('stop').onclick=()=>{ stopRequested=true; try{abortAtual?.abort();}catch{} clienteLocal.interromper(); atualizarContador(); say('sistema','parar pedido — a chamada em voo foi abortada neste aparelho (o provedor pode já ter contado), nenhuma nova sai','sistema'); };
   // Botões embaixo da caixa do assunto: copiar, colar, apagar, parar.
   // Apagar limpa SÓ a caixa — chave e log não são mexidos.
   const assuntoStatus=t=>{ const el=$('assunto-status'); if(el)el.textContent=t; };
@@ -1384,8 +1468,8 @@ if(typeof document!=='undefined'){
     $('bench-result').textContent=benchReport({demo:demoStress(240),firstMoveMs});
     say('sistema','benchmark demo medido neste aparelho (sem chave)','sistema'); };
   $('bench-keys').onclick=async()=>{
-    const p=pool().map((k,i)=>({...k,index:i+1})).filter(k=>k.provider);
-    if(!p.length){ $('bench-result').textContent='cole pelo menos uma chave reconhecida pra medir latência de verdade'; return; }
+    const p=pool().map((k,i)=>({...k,index:i+1})).filter(k=>k.provider&&!ehMadameLocal(k));
+    if(!p.length){ $('bench-result').textContent='cole pelo menos uma chave reconhecida pra medir latência de verdade (a madame local não tem chave pra testar)'; return; }
     if(!confirmar('Testar '+p.length+' chave(s)? É 1 chamada curtinha por chave, gasta um pouquinho de token de cada uma.'))return;
     $('bench-keys').disabled=true;
     const t0=performance.now(); let firstMoveMs=null;
@@ -1413,17 +1497,22 @@ if(typeof document!=='undefined'){
     if(!p.length){ $('bench-result').textContent='coloque pelo menos uma API no campo dela pra logar uma madame no benchmark'; return; }
     const assunto=($('assunto')?.value||'').trim(), ficha=($('ficha')?.value||'').trim();
     if(!assunto&&!ficha&&!zipAtual){ $('bench-result').textContent='escreva o assunto ou a ficha de dúvida na sala (ou coloque um ZIP) — é a mesma ficha que todas vão receber'; return; }
-    if($('modo-restrito')?.checked){ $('bench-result').textContent='modo restrito/Missão ligado: nada sai do aparelho, benchmark bloqueado — nenhuma chamada saiu.'; return; }
-    if(!confirmar('Benchmark das madames: '+p.length+' chamada(s), uma por madame ('+p.map(k=>k.nick||k.name).join(', ')+'), mesma ficha pra todas. A ficha'+(zipAtual?' e o conteúdo do ZIP "'+zipAtual.nomeZip+'" ('+zipAtual.totalChars+' caracteres)':'')+' SAI do aparelho pra cada provedor. Sem chave, livro restrito ou documento pessoal. Cada chamada gasta token da sua chave. Começar?'))return;
-    setRunning(true); stopRequested=false; $('bench-madames').disabled=true; $('ask').disabled=true;
+    let pBench=p;
+    if($('modo-restrito')?.checked){ pBench=p.filter(k=>ehMadameLocal(k));
+      if(!pBench.length){ $('bench-result').textContent='modo restrito/Missão ligado: nada sai do aparelho, benchmark de empresa bloqueado — só a madame local já baixada pode medir aqui.'; return; } }
+    const extBench=pBench.filter(k=>!ehMadameLocal(k));
+    if(!confirmar(extBench.length
+      ? 'Benchmark das madames: '+pBench.length+' chamada(s)/geração(ões), uma por madame ('+pBench.map(k=>k.nick||k.name).join(', ')+'), mesma ficha pra todas. A ficha'+(zipAtual?' e o conteúdo do ZIP "'+zipAtual.nomeZip+'" ('+zipAtual.totalChars+' caracteres)':'')+' SAI do aparelho pra cada provedor de empresa; a madame local gera no aparelho, sem fichinha. Sem chave, livro restrito ou documento pessoal. Cada chamada de empresa gasta token da sua chave. Começar?'
+      : 'Benchmark da madame local: 1 geração neste aparelho, mesma ficha, sem chave, sem API e sem gastar fichinha. Modelo pequeno pode errar. Começar?'))return;
+    setRunning(true); stopRequested=false; abortAtual=typeof AbortController!=='undefined'?new AbortController():null; $('bench-madames').disabled=true; $('ask').disabled=true;
     setPararDisabled(false);
-    say('sistema','benchmark começou: mesma ficha pra '+p.length+' madame(s), uma chamada cada','sistema');
+    say('sistema','benchmark começou: mesma ficha pra '+pBench.length+' madame(s), uma chamada/geração cada (local sem fichinha)','sistema');
     try{
-      const bench=await runBenchmark({agents:p,assunto,ficha,zipTexto:zipTextoAtual(),
+      const bench=await runBenchmark({agents:pBench,assunto,ficha,zipTexto:zipTextoAtual(),
         shouldStop:()=>stopRequested,
         onEvent:e=>{ if(e.type==='start')$('bench-result').textContent='benchmark '+e.index+'/'+e.planned+': '+(e.agent.nick||e.agent.name)+' respondendo a mesma ficha…';
           if(e.type==='done')say(e.result.nick,e.result.ok?e.result.text:'FALHOU: '+e.result.error,e.result.ok?'ia':'sistema'); },
-        call:(k,prompt)=>callProvider({provider:k.provider,apiKey:k.key,model:k.model,endpoint:k.endpoint,projectId:k.projectId,prompt,maxTokens:2000,onChamada:()=>{registrarChamadaDia(localStorage);atualizarContador();}})});
+        call:(k,prompt)=>chamarMadame(k,{prompt,maxTokens:2000,signal:abortAtual?.signal,onChamada:()=>{registrarChamadaDia(localStorage);atualizarContador();}})});
       const md=sanitizeTicket(benchmarkReportMarkdown({results:bench.results,assunto,ficha,
         version:CHAT_VERSION,planned:bench.planned,totalAgents:bench.totalAgents,
         stopped:bench.stopped,when:new Date().toLocaleString('pt-BR')}));
@@ -1468,20 +1557,22 @@ if(typeof document!=='undefined'){
     if(running){ st.textContent='a sala já está rodando — pare tudo antes de resumir'; return; }
     renderPool();
     const p=pool().filter(k=>k.provider);
-    if(!p.length){ st.textContent='coloque pelo menos uma API no campo dela pra logar a madame sumarizadora'; return; }
+    if(!p.length){ st.textContent='coloque pelo menos uma API no campo dela — ou ligue a madame local em “De graça, sem fichinha” pra resumir no aparelho'; return; }
     if(!log.length){ st.textContent='conversa vazia — abra a sala e converse primeiro, depois resuma'; return; }
-    if($('modo-restrito')?.checked){ st.textContent='modo restrito/Missão ligado: nada sai do aparelho, resumo bloqueado — nenhuma chamada saiu.'; return; }
     const k=p.find(x=>identidadeMadame(x)===$('sum-madame')?.value)||p[0];
+    if($('modo-restrito')?.checked&&!ehMadameLocal(k)){ st.textContent='modo restrito/Missão ligado: nada sai do aparelho, resumo de empresa bloqueado — escolha a madame local já baixada pra resumir aqui.'; return; }
     const teto=Math.min(10,Math.max(1,+$('sum-teto')?.value||3));
     const assunto=($('assunto')?.value||'').trim()||sessao.assunto||'';
-    if(!confirmar('Madame Sumarizadora ('+(k.nick||k.name)+'): até '+teto+' chamada(s), teto duro. O log da conversa SAI do aparelho pro provedor dela ('+k.name+'). Sem chave, livro restrito ou documento pessoal na conversa. Cada chamada gasta token da sua chave. Começar?'))return;
+    if(!confirmar(ehMadameLocal(k)
+      ? 'Resumo local com a madame local ('+k.name+'): até '+teto+' geração(ões) neste aparelho, teto duro, sem chave, sem API e sem gastar fichinha. O log não sai do aparelho. Modelo pequeno pode errar, cortar ou inventar — confira no log. Parar tudo cancela. Começar?'
+      : 'Madame Sumarizadora ('+(k.nick||k.name)+'): até '+teto+' chamada(s), teto duro. O log da conversa SAI do aparelho pro provedor dela ('+k.name+'). Sem chave, livro restrito ou documento pessoal na conversa. Cada chamada gasta token da sua chave. Começar?'))return;
     sumTentativa++; const tentativa=sumTentativa, inicio=hora();
     // Resumo que já está na caixa é o ANTIGO: marca antes de chamar,
     // pra erro/espera não deixar resumo velho parecendo novo.
     if($('sum-texto')&&$('sum-texto').value.trim())
       $('sum-texto').value=marcarResumoAnterior($('sum-texto').value,{estado:'andamento',hora:inicio,tentativa});
     st.textContent='tentativa '+tentativa+' · '+inicio+' · resumindo com '+(k.nick||k.name)+'…';
-    setRunning(true); stopRequested=false; $('sum-resumir').disabled=true; $('ask').disabled=true;
+    setRunning(true); stopRequested=false; abortAtual=typeof AbortController!=='undefined'?new AbortController():null; $('sum-resumir').disabled=true; $('ask').disabled=true;
     setPararDisabled(false);
     say('sistema','sumarizadora começou (tentativa '+tentativa+', '+inicio+'): '+(k.nick||k.name)+' mastigando a conversa, teto '+teto+' chamada(s)','sistema');
     try{
@@ -1491,13 +1582,13 @@ if(typeof document!=='undefined'){
         onEvent:e=>{ st.textContent='tentativa '+tentativa+' · '+inicio+' · '+(e.type==='reduce'
           ?'juntando os resumos parciais ('+e.index+'/'+e.planned+')…'
           :'resumindo pedaço '+e.index+' de '+e.total+' ('+e.index+'/'+e.planned+' chamada(s))…'); },
-        call:prompt=>callProvider({provider:k.provider,apiKey:k.key,model:k.model,endpoint:k.endpoint,projectId:k.projectId,prompt,maxTokens:1500,onChamada:()=>{registrarChamadaDia(localStorage);atualizarContador();}})});
+        call:prompt=>chamarMadame(k,{prompt,maxTokens:ehMadameLocal(k)?700:1500,signal:abortAtual?.signal,onChamada:()=>{registrarChamadaDia(localStorage);atualizarContador();}})});
       if(!r.ok){ const h=hora();
         if($('sum-texto'))$('sum-texto').value=marcarResumoAnterior($('sum-texto').value,{estado:'erro',hora:h,tentativa,erro:r.stopped||'sem chamada feita'});
         st.textContent='⚠️ tentativa '+tentativa+' · '+h+' · resumo não saiu: '+(r.stopped||'sem chamada feita')+' — o texto na caixa é o resumo anterior (antigo).';
         say('sistema','sumarizadora tentativa '+tentativa+' não saiu ('+h+'): '+(r.stopped||'sem chamada feita'),'sistema'); return; }
       const md=sanitizeTicket(summaryMarkdown({summary:r.summary,assunto,
-        nick:k.nick||k.name,provider:k.name,version:CHAT_VERSION,
+        nick:k.nick||k.name,provider:ehMadameLocal(k)?k.name+' · resumo local no aparelho, zero API/fichinha; modelo pequeno pode errar':k.name,version:CHAT_VERSION,
         calls:r.calls,planned:r.planned,teto,chunks:r.chunks,
         reduced:r.reduced,stopped:r.stopped,when:new Date().toLocaleString('pt-BR')}));
       if($('sum-texto'))$('sum-texto').value=md;
@@ -1531,13 +1622,13 @@ if(typeof document!=='undefined'){
    if(mt){try{mt.checked=localStorage.getItem('sala-musica-on')!=='0';}catch{}
     let music=null,musicP=null;
     const loadMusic=()=>{if(music||musicP||!mt.checked)return;const cn=navigator.connection;if(cn&&(cn.saveData||/^(slow-)?2g$/.test(cn.effectiveType||'')))return;
-      musicP=import('./musica.js?v=labs115').then(m=>{music=m.createMusic({bgMount:$('music')});music.setEnabled(mt.checked);}).catch(()=>{});};
+      musicP=import('./musica.js?v=labs117').then(m=>{music=m.createMusic({bgMount:$('music')});music.setEnabled(mt.checked);}).catch(()=>{});};
     mt.onchange=()=>{try{localStorage.setItem('sala-musica-on',mt.checked?'1':'0');}catch{}
       if(mt.checked)loadMusic();else music?.setEnabled(false);};
     if(mt.checked){const idle=window.requestIdleCallback||(f=>setTimeout(f,1200));idle(loadMusic);
       const first=()=>{window.__interacted=true;loadMusic();
         for(const ev of['pointerdown','keydown'])window.removeEventListener(ev,first);};
       for(const ev of['pointerdown','keydown'])window.addEventListener(ev,first,{passive:true});}}}
-  renderPool(); render(); lines(); atualizarContador();
-  import('./atualizacao.js?v=labs115').then(m=>{m.restaurarRascunho();m.vigiarAtualizacao();}).catch(()=>{});
+  ligarMadameLocal(); renderPool(); render(); lines(); atualizarContador();
+  import('./atualizacao.js?v=labs117').then(m=>{m.restaurarRascunho();m.vigiarAtualizacao();}).catch(()=>{});
 }
