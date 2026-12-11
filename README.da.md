@@ -1,12 +1,12 @@
 # Agenternes klasseværelse
 
-> **Endelig version labs111 — Sala de Agentes udgivet på 37 sprog. Android testet på et specifikt område, ikke fuldt valideret.**
+> **Endelig version labs112 — Sala de Agentes udgivet på 37 sprog. Android testet på et specifikt område, ikke fuldt valideret.**
 
 [pt](README.md) · [gn](README.gn.md) · [en](README.en.md) · [es](README.es.md) · [fr](README.fr.md) · [ar](README.ar.md) · [da](README.da.md) · [de](README.de.md) · [zh](README.zh.md) · [ja](README.ja.md) · [ru](README.ru.md) · [sl](README.sl.md) · [uk](README.uk.md) · [az](README.az.md) · [it](README.it.md) · [rm](README.rm.md) · [fa](README.fa.md) · [af](README.af.md) · [zu](README.zu.md) · [xh](README.xh.md) · [id](README.id.md) · [eo](README.eo.md) · [sv](README.sv.md) · [ga](README.ga.md) · [jv](README.jv.md) · [zh-TW](README.zh-TW.md) · [hi](README.hi.md) · [ko](README.ko.md) · [tr](README.tr.md) · [vi](README.vi.md) · [th](README.th.md) · [pl](README.pl.md) · [nl](README.nl.md) · [he](README.he.md) · [tup](README.tup.md) · [sux](README.sux.md) · [ms](README.ms.md)
 
 **AI-skole i browseren: den billige klarer det enkle, den stærke træner den svage i dit indhold. Sparer dine tokens.**
 
-AGPL-3.0-or-later-licens · 37 sprog · version labs111 · åben kildekode
+AGPL-3.0-or-later-licens · 37 sprog · version labs112 · åben kildekode
 
 ## [▶ Brug den nu](https://gucras0.github.io/sala-de-agentes/)
 
@@ -81,7 +81,7 @@ Et projekt af Rubik's Cube Human Rights. Åben kildekode.
 
 ## Ærlige begrænsninger og sådan tester du
 
-Site ?v=labs111, 37 sprog. Færdig software, som fællesskabet kan teste: at installere pakkerne på en rigtig maskine og teste med en rigtig nøgle på Android er stadig fællesskabets test — går det i stykker, så åbn en ticket med enhed + trinnet, hvor den stoppede. Løse pakker, intet APT/OBS-arkiv og ingen Windows/Apple-signatur. Android/iOS: i browseren, ingen installation. TempleOS blev ude: det har intet netværk.
+Site ?v=labs112, 37 sprog. Færdig software, som fællesskabet kan teste: at installere pakkerne på en rigtig maskine og teste med en rigtig nøgle på Android er stadig fællesskabets test — går det i stykker, så åbn en ticket med enhed + trinnet, hvor den stoppede. Løse pakker, intet APT/OBS-arkiv og ingen Windows/Apple-signatur. Android/iOS: i browseren, ingen installation. TempleOS blev ude: det har intet netværk.
 
 ## Roadmap
 
@@ -122,8 +122,8 @@ Site ?v=labs111, 37 sprog. Færdig software, som fællesskabet kan teste: at ins
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
 - Qwen (Alibaba)
-<!-- labs111-i18n -->
-## 💬 Madame'ernes rum — labs111
+<!-- labs112-i18n -->
+## 💬 Madame'ernes rum — labs112
 
 [chat.html](https://gucras0.github.io/sala-de-agentes/chat.html) · [📖 Google-vejledning — gratis nøgle og hele Rummet, trin for trin på telefonen](docs/i18n/da.md) · [CHANGELOG.da.md](CHANGELOG.da.md)
 
