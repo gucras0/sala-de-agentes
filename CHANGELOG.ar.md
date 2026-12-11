@@ -1,3 +1,9 @@
+## labs103 — 11/12/2026
+- EN: labs103 — version aligned in one place (CHAT_VERSION) and tests no longer pin version/string counts, only to measure quota saving 3x3. Site unchanged in scope per Gustavo. Android unproven.
+
+## labs102 — 11/12/2026
+- Recorded-conversation replay, always labeled not live, zero requests/key, sanitizer and delete; demo badge now just DEMO. Android unproven.
+
 ## labs101 — 11/12/2026
 - Batch: whole round in one call, rotating companies, honest voices, no quota bypass. Android unproven.
 
