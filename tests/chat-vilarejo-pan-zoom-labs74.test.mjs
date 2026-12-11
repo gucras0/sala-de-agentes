@@ -1,4 +1,4 @@
-// labs94 — Gustavo 02:39: pessoa mexer a tela do vilarejo pra
+// labs96 — Gustavo 02:39: pessoa mexer a tela do vilarejo pra
 // baixo/cima/lado/outro e ver cada coisa. Arrastar, pinça, roda,
 // teclado e botões grandes; "Ver todas" volta pra câmera que
 // enquadra todas as agentes.
@@ -46,4 +46,4 @@ assert.match(js,/ArrowUp/);assert.match(js,/VOXEL_VIEW_DEFAULT/,'ver todas reset
 const langs=['pt','gn','en','es','fr','ar','da','de','zh','ja','ru','sl','uk','az','it','rm','fa','af','zu','xh','id','eo','sv','ga','jv','zh-TW','hi','ko','tr','vi','th','pl','nl','he','tup','sux','ms'];
 for(const l of langs){const d=JSON.parse(readFileSync(`assets/i18n-chat/${l}.json`,'utf8'));
  assert.ok(d['◎ Ver todas']&&d['Arraste com o dedo pra mover pra cima, pra baixo e pros lados. Junte ou abra dois dedos pra aproximar e afastar. Botões grandes também mexem.'],l);}
-console.log('chat-vilarejo-pan-zoom-labs94 OK');
+console.log('chat-vilarejo-pan-zoom-labs96 OK');

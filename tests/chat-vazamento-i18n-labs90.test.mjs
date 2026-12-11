@@ -23,5 +23,5 @@ for(const l of langs){
 const idx=readFileSync('index.html','utf8');
 const escPt=JSON.parse(readFileSync('assets/i18n/pt.json','utf8'));
 for(const m of idx.matchAll(/data-i18n(?:-ph|-aria|-title)?="([^"]+)"/g))assert.ok(m[1] in escPt,'escola sem chave '+m[1]);
-assert.match(readFileSync('chat.html','utf8'),/labs94/);
-console.log('chat-vazamento-i18n-labs94 ok');
+assert.match(readFileSync('chat.html','utf8'),/labs96/);
+console.log('chat-vazamento-i18n-labs96 ok');

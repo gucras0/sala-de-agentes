@@ -1,4 +1,4 @@
-// Revisão do app.js da Sala (labs94): versão única, books, scroll
+// Revisão do app.js da Sala (labs96): versão única, books, scroll
 // na abertura, JSON corrompido, Watson ao trocar idioma, revoke
 // imediato e clipboard sem rede — nada disso pode regredir.
 import test from 'node:test';
@@ -8,9 +8,9 @@ const read = p => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
 const app = read('assets/app.js');
 const idx = read('index.html');
 
-test('versão única labs94 em index e imports; books aceita PDF/CBZ/legenda', () => {
+test('versão única labs96 em index e imports; books aceita PDF/CBZ/legenda', () => {
   const versions = new Set([...(idx + app).matchAll(/\?v=(labs\d+)/g)].map(m => m[1]));
-  assert.deepEqual([...versions], ['labs94']);
+  assert.deepEqual([...versions], ['labs96']);
   for (const ext of ['.pdf', '.cbz', '.zip', '.srt', '.vtt', '.ass'])
     assert.ok(idx.includes(ext), ext);
 });
