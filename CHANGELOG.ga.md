@@ -1,3 +1,9 @@
+# CHANGELOG — labs89
+
+## labs89 — 11/12/2026
+
+- labs89 — leagan deiridh, aistriúchán iomlán an chomhéadain sna 37 teanga, roghnóir Portaingéilis/Guarani/Béarla ar dtús, Eabhrais RTL.
+
 # CHANGELOG — labs71
 
 ## labs71 — 11/12/2026

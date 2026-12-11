@@ -1,3 +1,9 @@
+# CHANGELOG — labs89
+
+## labs89 — 11/12/2026
+
+- labs89 — versión final, traducción total de la interfaz a los 37 idiomas, selector portugués/guaraní/inglés primero, hebreo RTL.
+
 # CHANGELOG — labs71
 
 ## labs71 — 11/12/2026

@@ -1,3 +1,9 @@
+# CHANGELOG — labs89
+
+## labs89 — 11/12/2026
+
+- labs89 — fina versio, totala traduko de la interfaco en la 37 lingvoj, elektilo portugala/gvarania/angla unue, hebrea RTL.
+
 # CHANGELOG — labs71
 
 ## labs71 — 11/12/2026

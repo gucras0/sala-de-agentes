@@ -1,3 +1,9 @@
+# CHANGELOG — labs89
+
+## labs89 — 11/12/2026
+
+- labs89 — versiun finala, translaziun totala da l’interfatscha en las 37 linguas, selector portugais/guarani/englais l’emprim, ebraic RTL.
+
 # CHANGELOG — labs71
 
 ## labs71 — 11/12/2026

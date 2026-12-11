@@ -1,3 +1,9 @@
+# CHANGELOG — labs89
+
+## labs89 — 11/12/2026
+
+- labs89 — son versiya, interfeysin 37 dilə tam tərcüməsi, seçici portuqal/quarani/ingilis birinci, ivrit RTL.
+
 # CHANGELOG — labs71
 
 ## labs71 — 11/12/2026

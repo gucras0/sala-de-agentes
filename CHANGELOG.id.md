@@ -1,3 +1,9 @@
+# CHANGELOG — labs89
+
+## labs89 — 11/12/2026
+
+- labs89 — versi final, terjemahan total antarmuka dalam 37 bahasa, pemilih Portugis/Guarani/Inggris pertama, Ibrani RTL.
+
 # CHANGELOG — labs71
 
 ## labs71 — 11/12/2026

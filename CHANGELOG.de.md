@@ -1,3 +1,9 @@
+# CHANGELOG — labs89
+
+## labs89 — 11/12/2026
+
+- labs89 — Endversion, vollständige Übersetzung der Oberfläche in 37 Sprachen, Auswahl Portugiesisch/Guaraní/Englisch zuerst, Hebräisch RTL.
+
 # CHANGELOG — labs71
 
 ## labs71 — 11/12/2026

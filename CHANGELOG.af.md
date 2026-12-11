@@ -1,3 +1,9 @@
+# CHANGELOG — labs89
+
+## labs89 — 11/12/2026
+
+- labs89 — finale weergawe, volledige vertaling van die koppelvlak in die 37 tale, kieser Portugees/Guarani/Engels eerste, Hebreeus RTL.
+
 # CHANGELOG — labs71
 
 ## labs71 — 11/12/2026
