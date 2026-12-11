@@ -1,3 +1,6 @@
+## labs90 — 11/12/2026
+- i18n: 🧹 Ryd dialog · ZIP · 698+162
+
 # CHANGELOG — labs89
 
 ## labs89 — 11/12/2026

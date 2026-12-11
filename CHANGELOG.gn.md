@@ -1,3 +1,6 @@
+## labs90 — 11/12/2026
+- i18n: 🧹 Emopotĩ ñomongeta · ZIP · 698+162
+
 # CHANGELOG — labs89
 
 ## labs89 — 11/12/2026
