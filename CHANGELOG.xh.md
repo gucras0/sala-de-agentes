@@ -1,3 +1,9 @@
+## labs96 — 2026-12-11
+- Audited benchmark shipped together with the parallel front already in the tree. Android unproven.
+
+## labs95 — 2026-12-11
+- Debate benchmark audited: useful vs wasted requests (quota/error/echo), same input repeated 3× to decide, variation shown, configs never mixed, zero-call debates excluded, before/after only with 3+ clean debates each side, real API tokens incl. cached when reported (else labelled estimate), quality as pass/fail gatekeeper, not a grade. Android unproven.
+
 ## labs94 — 11/12/2026
 - 📊 labs94 · 710+162
 
