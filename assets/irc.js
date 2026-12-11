@@ -42,6 +42,8 @@ export function ircSetupCommands(nick='seu-apelido'){
 }
 // Mesmo critério do saneador do ticket (chat.js): empresa: só apaga
 // com cara de chave depois dos dois-pontos; "OpenAI:** texto" fica.
+// Fragmento mascarado de chave em erro de provedor (início****fim,
+// campo labs79 11/12/2026) também apaga aqui.
 function chavePlausivel(tok){
  if(tok.length<12)return false;
  if(/^(?:AIza|AQ\.|sk-|gsk_|gh[pousr]_|github_pat_|xai-|nvapi-)/.test(tok))return true;
@@ -58,6 +60,12 @@ export function sanitizeIrcLine(text){
   .replace(/sk-(?:ant-|proj-)?[\w-]{10,}/g,'[chave apagada]')
   .replace(/gsk_[\w-]{10,}/g,'[chave apagada]')
   .replace(/gh[pousr]_\w{10,}/g,'[chave apagada]')
+  .replace(/nvapi-[\w-]{10,}/g,'[chave apagada]')
+  .replace(/pplx-[\w-]{10,}/g,'[chave apagada]')
+  .replace(/hf_[\w]{10,}/g,'[chave apagada]')
+  .replace(/\b[\w-]{3,}(?:\*{3,}|[•·]{3,})[\w-]+\b/g,'[chave apagada]')
+  .replace(/(^|\s)(?:\*{3,}|[•·]{3,})[\w-]{3,}\b/g,'$1[chave apagada]')
+  .replace(/((?:incorrect|invalid) api key(?: provided)?|api key not valid|chave(?: de api)? (?:inválida|incorreta))(\s*:\s*)\S+/gi,'$1$2[chave apagada]')
   .replace(/\s+/g,' ').trim();
 }
 // Mensagem de IA pro canal: marcada [IA], cortada em linhas curtas

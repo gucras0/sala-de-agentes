@@ -12,7 +12,7 @@ assert.equal(decisaoAposConclusao({conclusao:'decisao do gustavo',restantes:0,ch
 // Teto no limite: freio manda, não dispara chamada nova.
 assert.equal(decisaoAposConclusao({conclusao:'decisao do gustavo',restantes:1,chamadas:6,teto:6}),'parar');
 // Resolvido dispara as outras (decisão Gustavo 11/12 04:42; campo
-// labs80: 8 logadas, 1 chamada, resolvido calou as outras 7).
+// labs81: 8 logadas, 1 chamada, resolvido calou as outras 7).
 assert.equal(decisaoAposConclusao({conclusao:'resolvido',restantes:7,chamadas:1,teto:6}),'disparar');
 assert.equal(decisaoAposConclusao({conclusao:'resolvido',restantes:0,chamadas:3,teto:6}),'parar');
 assert.equal(decisaoAposConclusao({conclusao:'resolvido',restantes:2,chamadas:6,teto:6}),'parar');
