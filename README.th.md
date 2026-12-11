@@ -1,12 +1,12 @@
 # ห้องเอเจนต์
 
-> **รุ่นสุดท้าย labs108 — ห้องตัวแทนเผยแพร่ใน 37 ภาษา Android ถูกทดสอบในภาคสนามเฉพาะด้าน ยังไม่ได้รับการตรวจสอบอย่างสมบูรณ์**
+> **รุ่นสุดท้าย labs109 — ห้องตัวแทนเผยแพร่ใน 37 ภาษา Android ถูกทดสอบในภาคสนามเฉพาะด้าน ยังไม่ได้รับการตรวจสอบอย่างสมบูรณ์**
 
 [pt](README.md) · [gn](README.gn.md) · [en](README.en.md) · [es](README.es.md) · [fr](README.fr.md) · [ar](README.ar.md) · [da](README.da.md) · [de](README.de.md) · [zh](README.zh.md) · [ja](README.ja.md) · [ru](README.ru.md) · [sl](README.sl.md) · [uk](README.uk.md) · [az](README.az.md) · [it](README.it.md) · [rm](README.rm.md) · [fa](README.fa.md) · [af](README.af.md) · [zu](README.zu.md) · [xh](README.xh.md) · [id](README.id.md) · [eo](README.eo.md) · [sv](README.sv.md) · [ga](README.ga.md) · [jv](README.jv.md) · [zh-TW](README.zh-TW.md) · [hi](README.hi.md) · [ko](README.ko.md) · [tr](README.tr.md) · [vi](README.vi.md) · [th](README.th.md) · [pl](README.pl.md) · [nl](README.nl.md) · [he](README.he.md) · [tup](README.tup.md) · [sux](README.sux.md) · [ms](README.ms.md)
 
 **โรงเรียน AI ในเบราว์เซอร์: ตัวถูกแก้เรื่องง่าย ตัวเก่งฝึกตัวอ่อนด้วยเนื้อหาของคุณ ประหยัดโทเคนของคุณ**
 
-สัญญาอนุญาต AGPL-3.0-or-later · 37 ภาษา · รุ่น labs108 · โอเพนซอร์ส
+สัญญาอนุญาต AGPL-3.0-or-later · 37 ภาษา · รุ่น labs109 · โอเพนซอร์ส
 
 ## [▶ ใช้เลยตอนนี้](https://gucras0.github.io/sala-de-agentes/)
 
@@ -81,7 +81,7 @@ AI มีค่าใช้จ่ายเปียโนสองหลัง�
 
 ## ข้อจำกัดอย่างซื่อสัตย์และวิธีทดสอบ
 
-ไซต์ ?v=labs108 37 ภาษา ซอฟต์แวร์พร้อมให้ชุมชนทดสอบ: การติดตั้งแพ็กเกจบนเครื่องจริงและการทดสอบด้วยคีย์จริงบน Android ยังเป็นการทดสอบของชุมชน — พังแล้วเปิดตั๋วพร้อมอุปกรณ์ + ขั้นตอนที่หยุด แพ็กเกจแยกชิ้น ไม่มีคลัง APT/OBS และไม่มีลายเซ็น Windows/Apple Android/iOS: ในเบราว์เซอร์ ไม่ต้องติดตั้ง TempleOS อยู่ข้างนอก: ไม่มีเครือข่าย
+ไซต์ ?v=labs109 37 ภาษา ซอฟต์แวร์พร้อมให้ชุมชนทดสอบ: การติดตั้งแพ็กเกจบนเครื่องจริงและการทดสอบด้วยคีย์จริงบน Android ยังเป็นการทดสอบของชุมชน — พังแล้วเปิดตั๋วพร้อมอุปกรณ์ + ขั้นตอนที่หยุด แพ็กเกจแยกชิ้น ไม่มีคลัง APT/OBS และไม่มีลายเซ็น Windows/Apple Android/iOS: ในเบราว์เซอร์ ไม่ต้องติดตั้ง TempleOS อยู่ข้างนอก: ไม่มีเครือข่าย
 
 ## Roadmap
 
@@ -122,8 +122,8 @@ AI มีค่าใช้จ่ายเปียโนสองหลัง�
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
 - Qwen (Alibaba)
-<!-- labs108-i18n -->
-## 💬 ห้องของเหล่ามาดาม — labs108
+<!-- labs109-i18n -->
+## 💬 ห้องของเหล่ามาดาม — labs109
 
 [chat.html](https://gucras0.github.io/sala-de-agentes/chat.html) · [📖 บทสอน Google — คีย์ฟรีและห้องทั้งหมด ทีละขั้นบนมือถือ](docs/i18n/th.md) · [CHANGELOG.th.md](CHANGELOG.th.md)
 
