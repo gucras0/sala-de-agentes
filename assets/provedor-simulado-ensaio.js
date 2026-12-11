@@ -1,5 +1,5 @@
 // Provedor simulado de ensaio (madame campo-que-decide 11/12/2026,
-// labs136): sem rede, sem chave, zero requisição real. Injeta
+// labs137): sem rede, sem chave, zero requisição real. Injeta
 // 2xx, 429 de minuto, 429 de cota diária, timeout, erro de rede e
 // aba morta entre solicitada e desfecho, rodando a máquina de
 // estados REAL (fichinhas intenção→solicitada→desfecho +
