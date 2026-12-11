@@ -1,4 +1,4 @@
-// IRC de verdade (Libera.Chat) — caminho seguro, labs61.
+// IRC de verdade (Libera.Chat) — caminho seguro, labs62.
 // Política conferida 11/12/2026 (libera.chat/guides/faq + policies):
 // bots/LLM só com permissão do canal, conteúdo de IA marcado,
 // humano administrador presente, bot rotulado (+B antes de entrar),

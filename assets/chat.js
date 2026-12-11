@@ -2,11 +2,11 @@
 // Rede de IA só pelo ponto único (callProvider/assertEgressUrl em
 // escola.js). GitHub: só api.github.com/raw.githubusercontent.com,
 // com o token da pessoa, pra ler arquivo do repo dela.
-import { PROVIDERS, detectProvider, stripProviderHint, callProvider } from './escola.js?v=labs61';
-import { createVoxelWorld, setVoxel, drawVoxels } from './voxel.js?v=labs61';
-import { IRC_TOPIC, IRC_STAFF_REQUEST, ircSetupCommands } from './irc.js?v=labs61';
-import { runBenchmark, benchmarkReportMarkdown } from './benchmark-madames.js?v=labs61';
-export const CHAT_VERSION='labs61';
+import { PROVIDERS, detectProvider, stripProviderHint, callProvider } from './escola.js?v=labs62';
+import { createVoxelWorld, setVoxel, drawVoxels } from './voxel.js?v=labs62';
+import { IRC_TOPIC, IRC_STAFF_REQUEST, ircSetupCommands } from './irc.js?v=labs62';
+import { runBenchmark, benchmarkReportMarkdown } from './benchmark-madames.js?v=labs62';
+export const CHAT_VERSION='labs62';
 
 export function parsePool(text){
   const out=[];
@@ -17,7 +17,7 @@ export function parsePool(text){
   }
   return out;
 }
-// Tela labs61: um campo de API por madame, apelido próprio.
+// Tela labs62: um campo de API por madame, apelido próprio.
 // Campo vazio não entra; apelido repetido ganha número; chave em
 // campo conhecido entra mesmo se o formato não denuncia a empresa.
 export function collectAgents(rows=[],extraText=''){
@@ -52,7 +52,7 @@ export function parseConclusion(text){
  const m=String(text||'').match(/CONCLUSAO:\s*(resolvido|nao resolvido|medir no aparelho|decisao do gustavo)/i);
  return m?normalizeText(m[1]):null;
 }
-// Log labs61: formato único que o Gustavo copia e cola pra Muse
+// Log labs62: formato único que o Gustavo copia e cola pra Muse
 // ler. Cabeçalho sem chave, turnos numerados, teto/parada/conclusão
 // e palavra final — se a palavra final não veio, o log veio cortado.
 export function exportLogMarkdown(log=[],ficha='',meta={}){
@@ -269,6 +269,21 @@ export function ticketUrl(body,title=TICKET_TITLE){
  return 'https://github.com/gucras0/sala-de-agentes/issues/new?title='+
   encodeURIComponent(sanitizeTicket(title).slice(0,120))+'&body='+encodeURIComponent(sanitizeTicket(body).slice(0,6000));
 }
+// Botões fáceis (Gustavo 02:03): ver tickets e sugerir ideia,
+// um toque, sem detalhe técnico na tela. Sugestão é texto da
+// pessoa (ela escreve/edita lá no GitHub), por isso sem hash de
+// integridade — hash é só do ticket de problema de um toque.
+// Sugestão nova passa pelo Gustavo; defeito corrige direto.
+export const TICKETS_URL='https://github.com/gucras0/sala-de-agentes/issues';
+export const SUGGESTION_TITLE='[sugestão] Sala de Agentes #sala';
+export function suggestionUrl(version=CHAT_VERSION){
+ const body=['## Minha ideia','(escreva aqui, do seu jeito — pode apagar isto)','',
+  '## Pra que serve','(quem ganha o quê com isso)','---',
+  'Versão: '+sanitizeTicket(version).replace(/[^\w.-]/g,'').slice(0,20)+' (#sala IA Lab)',
+  'Sugestão nova passa pelo Gustavo antes de virar mudança.'].join('\n');
+ return 'https://github.com/gucras0/sala-de-agentes/issues/new?title='+
+  encodeURIComponent(SUGGESTION_TITLE)+'&body='+encodeURIComponent(body);
+}
 
 // Benchmark/stress honesto: número medido neste aparelho, com
 // amostra declarada. Latência = chamada inteira (callProvider sem
@@ -309,12 +324,25 @@ if(typeof document!=='undefined'){
   const saveSessao=()=>{try{localStorage.setItem('sala-chat-meta',JSON.stringify(sessao));}catch{}};
   const saveLog=()=>{try{localStorage.setItem('sala-chat-log',JSON.stringify(log.slice(-200)));}catch{}};
   function say(author,text,kind='humano'){ log.push({author,text,kind,ts:Date.now()}); saveLog(); render(); }
+  // Copiar labs62: por mensagem, log inteiro ou rascunho editado.
+  async function copiarTexto(texto,recado){
+    try{ await navigator.clipboard.writeText(texto); say('sistema',recado,'sistema'); return true; }
+    catch{ const ta=document.createElement('textarea'); ta.value=texto; document.body.append(ta); ta.select();
+      try{ document.execCommand('copy'); say('sistema',recado,'sistema'); ta.remove(); return true; }
+      catch{ ta.remove(); say('sistema','copiar automático falhou neste navegador — selecione o texto na tela ou baixe o .md/.txt','sistema'); return false; } }
+  }
   function render(){
     const box=$('chatlog'); box.innerHTML='';
     for(const m of log.slice(-100)){
       const d=document.createElement('div'); d.className='msg '+m.kind;
       const t=new Date(m.ts).toTimeString().slice(0,5);
-      d.textContent=`[${t}] <${m.author}> ${m.text}`; box.append(d);
+      const span=document.createElement('span'); span.className='msg-text';
+      span.textContent=`[${t}] <${m.author}> ${m.text}`; d.append(span);
+      const b=document.createElement('button'); b.type='button'; b.className='copy-msg';
+      b.textContent='📋 Copiar esta mensagem';
+      b.setAttribute('aria-label','copiar mensagem de '+m.author);
+      b.onclick=()=>copiarTexto(`<${m.author}> ${m.text}`,'mensagem de '+m.author+' copiada — cole onde quiser');
+      d.append(b); box.append(d);
     }
     box.scrollTop=1e9;
   }
@@ -329,10 +357,10 @@ if(typeof document!=='undefined'){
     $('pool').textContent=p.length?p.map((k,i)=>`#${i+1} <${k.nick||k.name}> ${k.name}${k.provider?'':' (não reconhecida — prefixe empresa:CHAVE)'}`).join('\n'):'ninguém logado ainda — coloque cada API no campo dela';
   }
 
-  // Catálogo FreeLLMs labs61: todos os provedores, sem exceção.
+  // Catálogo FreeLLMs labs62: todos os provedores, sem exceção.
   const sel=$('freellms-provider');
   if(sel){let FREELLMS_PROVIDERS=[],FREELLMS_URL='https://freellms.org/?free=1&nocard=1',freellmsById=()=>null;
-    const loadCat=async()=>{if(FREELLMS_PROVIDERS.length)return;const m=await import('./freellms-catalogo.js?v=labs61');FREELLMS_PROVIDERS=m.FREELLMS_PROVIDERS;FREELLMS_URL=m.FREELLMS_URL;freellmsById=m.freellmsById;for(const pr of FREELLMS_PROVIDERS){const o=document.createElement('option');o.value=pr.id;o.textContent=pr.name+' — '+pr.limit+' · rota/CORS não provados';sel.append(o);}sync();};
+    const loadCat=async()=>{if(FREELLMS_PROVIDERS.length)return;const m=await import('./freellms-catalogo.js?v=labs62');FREELLMS_PROVIDERS=m.FREELLMS_PROVIDERS;FREELLMS_URL=m.FREELLMS_URL;freellmsById=m.freellmsById;for(const pr of FREELLMS_PROVIDERS){const o=document.createElement('option');o.value=pr.id;o.textContent=pr.name+' — '+pr.limit+' · rota/CORS não provados';sel.append(o);}sync();};
     $('freellms')?.addEventListener('toggle',e=>{if(e.target.open)loadCat();});sel.addEventListener('focus',loadCat);
     const sync=()=>{const pr=freellmsById(sel.value);if(!pr)return;$('freellms-info').textContent=pr.name+': limite relatado '+pr.limit+'. '+(pr.endpoint?'Endereço OpenAI-compatível preenchido, CORS não provado.':'Sem endereço provado: cole a Base URL da página do modelo no catálogo.')+' Modelos de exemplo: '+pr.models.join(', ')+'. Qualquer outro modelo do catálogo: digite o ID.';
       $('freellms-model').value=pr.models[0]||'';$('freellms-base').value=pr.endpoint?pr.endpoint.replace(/\/chat\/completions$/,''):'';
@@ -432,10 +460,19 @@ if(typeof document!=='undefined'){
   $('ask').onclick=askAll;
   if($('stop'))$('stop').onclick=()=>{ stopRequested=true; say('sistema','parar pedido — a chamada que já saiu pode terminar, nenhuma nova sai','sistema'); };
   const logAtual=()=>exportLogMarkdown(log,($('ficha')?.value||sessao.ficha||''),{...sessao,versao:CHAT_VERSION,assunto:($('assunto')?.value||'').trim()||sessao.assunto||'',agentes:(sessao.agentes&&sessao.agentes.length?sessao.agentes:pool().filter(k=>k.provider).map(k=>({nick:k.nick||k.name,name:k.name})))});
-  const baixarLog=(ext,tipo)=>{ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([logAtual()],{type:tipo})); a.download='sala-log-madames.'+ext; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); };
+  // Rascunho editável labs62: a pessoa edita o log antes de copiar;
+  // rascunho editado manda no copiar/baixar até atualizar de novo.
+  let logEditado=false;
+  const atualizarRascunho=()=>{ const ta=$('log-edit'); if(ta){ ta.value=logAtual(); logEditado=false; } };
+  const textoDoLog=()=>{ const ta=$('log-edit'); return (logEditado&&ta&&ta.value.trim())?ta.value:logAtual(); };
+  if($('log-edit'))$('log-edit').addEventListener('input',()=>{ logEditado=true; });
+  if($('edit-log'))$('edit-log').onclick=()=>{ atualizarRascunho(); const ta=$('log-edit'); ta?.scrollIntoView({block:'center'}); ta?.focus(); say('sistema','rascunho do log pronto abaixo — edite e aperte “Copiar rascunho editado”','sistema'); };
+  if($('refresh-log-edit'))$('refresh-log-edit').onclick=()=>{ atualizarRascunho(); say('sistema','rascunho atualizado com a conversa (edições anteriores descartadas)','sistema'); };
+  if($('copy-log-edit'))$('copy-log-edit').onclick=()=>{ if(!logEditado)atualizarRascunho(); copiarTexto(textoDoLog(),'rascunho editado copiado — agora cole pra Muse aqui no chat'); };
+  const baixarLog=(ext,tipo)=>{ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([textoDoLog()],{type:tipo})); a.download='sala-log-madames.'+ext; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); };
   if($('export-log'))$('export-log').onclick=()=>baixarLog('md','text/markdown');
   if($('export-log-txt'))$('export-log-txt').onclick=()=>baixarLog('txt','text/plain');
-  const copiarLog=async()=>{ const md=logAtual(); try{ await navigator.clipboard.writeText(md); say('sistema','log copiado — agora cole pra Muse aqui no chat','sistema'); }catch{ const ta=document.createElement('textarea'); ta.value=md; document.body.append(ta); ta.select(); try{document.execCommand('copy'); say('sistema','log copiado — agora cole pra Muse aqui no chat','sistema');}catch{ say('sistema','copiar automático falhou neste navegador — baixe o .md/.txt e mande o arquivo','sistema'); } ta.remove(); } };
+  const copiarLog=async()=>{ if(!logEditado)atualizarRascunho(); await copiarTexto(textoDoLog(),'log copiado — agora cole pra Muse aqui no chat'); };
   if($('copy-log'))$('copy-log').onclick=copiarLog;
   if($('copy-log-fixo'))$('copy-log-fixo').onclick=copiarLog;
   const telaCheia=async()=>{ try{ if(document.fullscreenElement)await document.exitFullscreen(); else await $('sec-canal').requestFullscreen(); }catch{ say('sistema','tela cheia não abriu neste navegador — a sala já está grande, role até o chat','sistema'); } };
@@ -515,10 +552,14 @@ if(typeof document!=='undefined'){
   if(semGravar)semGravar.onchange=()=>{try{
     if(semGravar.checked)localStorage.setItem('sala-sem-gravar','1');
     else localStorage.removeItem('sala-sem-gravar');}catch{}};
-  $('ticket').onclick=async()=>{
+  const enviarTicket=async()=>{
     const body=await ticketBody({log,userAgent:navigator.userAgent,semGravar:!!semGravar?.checked});
     window.location.href=ticketUrl(body);
   };
+  $('ticket').onclick=enviarTicket;
+  const ticketTopo=$('ticket-topo'); if(ticketTopo)ticketTopo.onclick=enviarTicket;
+  for(const id of ['sugerir','sugerir-rodape']){const b=$(id);
+    if(b)b.onclick=()=>{window.location.href=suggestionUrl();};}
   // Benchmark: stress local sem chave + latência por chave/provedor.
   $('bench-demo').onclick=()=>{
     const t0=performance.now(); demoTick();
@@ -545,7 +586,7 @@ if(typeof document!=='undefined'){
     $('bench-result').textContent=benchReport({providers:results,firstMoveMs});
     say('sistema','benchmark de chaves medido: '+results.filter(r=>r.ok).length+'/'+results.length+' responderam','sistema');
     $('bench-keys').disabled=false; };
-  // Benchmark das madames (labs61): mesma ficha pra todas, uma
+  // Benchmark das madames (labs62): mesma ficha pra todas, uma
   // chamada cada em sequência, critérios tempo/tokens estimados/
   // conclusão/eco/erro, registro copiável sem chave, sem ranking.
   // Teto = 1 chamada por madame; Parar tudo para entre chamadas.

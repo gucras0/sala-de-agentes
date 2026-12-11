@@ -1,3 +1,9 @@
+## labs62 — ticket fácil, ver tickets, sugerir (11/12/2026 02:03)
+Problema: Gustavo pediu jeito fácil de submeter ticket, botão pra pessoa ver os tickets e sugerir coisas. Decisão: três botões grandes e visíveis no topo do #sala, na Sala e no rodapé — Não funcionou (ticket de um toque direto pro GitHub, já preenchido/sanitizado com integridade, sem mostrar diagnóstico/heatmap à pessoa), Ver tickets (issues abertas), Sugerir ideia (issue com modelo simples, sem hash porque a pessoa escreve/edita; sugestão passa pelo Gustavo, defeito corrige direto). Alternativas: formulário nosso com servidor (sem servidor por desenho), só rodapé (escondido). Testes: chat-tickets-faceis-labs62 + ci-local. Limites: enviar exige conta GitHub logada na tela do GitHub; Android não validado. Tickets abertos conferidos antes: nenhum.
+
+## labs62 — copiar por mensagem e editar log (11/12/2026 02:03)
+Problema: Gustavo quer as madames conversando sobre o assunto e a pessoa copiando/colando o que falam, editando. Decisão: conversa grande no centro, texto selecionável, botão copiar em cada mensagem, rascunho do log editável mandando no copiar/baixar até atualizar. Alternativas: só copiar log inteiro (não edita, não pega uma fala). Testes: chat-copiar-editar-labs62 + ci-local. Limites: Android não validado; copiar depende do navegador, selecionar/baixar de reserva. Tickets: nenhum aberto.
+
 ## Script IRC que faz a mesma coisa — pesquisa e adaptação (11/12/2026 01:54)
 
 ## labs61 — provedores grátis/trial conferidos no oficial (11/12/2026)

@@ -1,7 +1,7 @@
 import assert from 'node:assert';
 import { readFileSync } from 'node:fs';
 import { chatPrompt, isEcho, parseConclusion, exportLogMarkdown, CHAT_VERSION } from '../assets/chat.js';
-assert.equal(CHAT_VERSION,'labs61');
+assert.equal(CHAT_VERSION,'labs62');
 const p=chatPrompt([{author:'gustavo',text:'oi'}],'Groq','','','DÚVIDA: onde demora?');
 assert.ok(p.includes('Ficha de dúvida')&&p.includes('CONCLUSAO:')&&p.includes('anti-eco'));
 assert.equal(isEcho('o gargalo principal esta no reconhecimento da pagina escaneada sempre',['o gargalo principal esta no reconhecimento da pagina escaneada sempre']),true);
@@ -9,5 +9,5 @@ assert.equal(isEcho('outra ideia completamente diferente sobre fila e exibicao f
 assert.equal(parseConclusion('x\nCONCLUSAO: medir no aparelho'),'medir no aparelho');
 assert.ok(exportLogMarkdown([{author:'Groq',text:'oi'}],'DÚVIDA: x').includes('<Groq> oi'));
 const html=readFileSync(new URL('../chat.html',import.meta.url),'utf8');
-for(const id of ['id="ficha"','id="stop"','id="maxcalls"','id="export-log"','manifest.webmanifest','labs61'])assert.ok(html.includes(id),id);
-console.log('chat-madames-labs61 OK');
+for(const id of ['id="ficha"','id="stop"','id="maxcalls"','id="export-log"','manifest.webmanifest','labs62'])assert.ok(html.includes(id),id);
+console.log('chat-madames-labs62 OK');

@@ -1,3 +1,7 @@
+## labs62 (11/12/2026)
+- [x] labs62 ticket fácil: botões visíveis Não funcionou (direto GitHub) + Ver tickets + Sugerir ideia no #sala, Sala e rodapé, sem detalhe técnico. Android pendente de campo.
+- [x] Conversa grande no centro, selecionável, copiar por mensagem e rascunho do log editável antes de copiar/baixar. Campo Android pendente.
+
 # Escritório de agentes — roadmap em 5 etapas
 
 Registro de 10/12/2026. Origem: reel do @sudipchaudharynp (legenda lida pelo
