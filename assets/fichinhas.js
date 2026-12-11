@@ -105,3 +105,25 @@ export function registrarChamadaJanela(store,agora=Date.now()){
   try{store?.setItem(JANELA_KEY,JSON.stringify(lista.slice(-200)));}catch{}
   return lista.length;
 }
+// Orçamento por bolso (labs108, correção DeepSeek): cota é por
+// projeto/empresa/chave — outro bolso (outra empresa/custom) não
+// bloqueia junto. Guarda só o grupo (empresa+endpoint+impressão
+// da chave, nunca a chave) e a contagem do dia neste aparelho.
+export const ORCAMENTO_BOLSOS_KEY='sala-orcamento-bolsos';
+export function lerOrcamentosBolsos(store,agora=new Date()){
+  try{
+    const r=JSON.parse(store?.getItem(ORCAMENTO_BOLSOS_KEY)||'null');
+    if(r&&r.dia===diaLocal(agora)&&r.bolsos&&typeof r.bolsos==='object')return {...r.bolsos};
+  }catch{}
+  return {};
+}
+export function lerOrcamentoBolso(store,grupo,agora=new Date()){
+  const n=+lerOrcamentosBolsos(store,agora)[String(grupo||'')];
+  return Number.isFinite(n)?Math.max(0,n):0;
+}
+export function registrarChamadaBolso(store,grupo,agora=new Date()){
+  const bolsos=lerOrcamentosBolsos(store,agora);
+  const g=String(grupo||''); bolsos[g]=(+bolsos[g]||0)+1;
+  try{store?.setItem(ORCAMENTO_BOLSOS_KEY,JSON.stringify({dia:diaLocal(agora),bolsos}));}catch{}
+  return bolsos[g];
+}

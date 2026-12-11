@@ -3,8 +3,8 @@
 // estado; teste injeta mock. Coordenador aqui NÃO chama API: é regra
 // local determinística, zero fichinha. Message pool = histórico
 // compartilhado; rodada cega só muda visibilidade, nunca nº chamadas.
-import { PADRAO_ECONOMIA, chamadasPlanejadasEconomia, novidadeFala, LIMIAR_NOVIDADE, preflightCapLocal, CAP_DIA_PADRAO, CAP_JANELA_PADRAO } from './fichinhas.js?v=labs107';
-import { parseBatch, planejadasBatch, escolherBatch } from './batch-rodada.js?v=labs107';
+import { PADRAO_ECONOMIA, chamadasPlanejadasEconomia, novidadeFala, LIMIAR_NOVIDADE, preflightCapLocal, CAP_DIA_PADRAO, CAP_JANELA_PADRAO } from './fichinhas.js?v=labs108';
+import { parseBatch, planejadasBatch, escolherBatch } from './batch-rodada.js?v=labs108';
 
 const clamp=(v,min,max,padrao)=>Math.min(max,Math.max(min,+v||padrao));
 // Grupo = bolso: empresa+endpoint custom. Chave nunca entra aqui.
@@ -12,24 +12,74 @@ export function grupoMadame(m={}){return String(m.grupo||((m.provider||'?')+'|'+
 export function disponivelPlano(m={},agora=Date.now()){
   return !m.bloqueada&&!m.cotaMorta&&!(+m.cooldownAte>agora);
 }
-export function planejarConversa({logadas=[],rodadas,teto,orcamentoDia=0,batch=false,agora=Date.now(),capDia=CAP_DIA_PADRAO,usadasJanela=0,capJanela=CAP_JANELA_PADRAO}={}){
+export function planejarConversa({logadas=[],rodadas,teto,orcamentoDia=0,orcamentosBolso=null,batch=false,agora=Date.now(),capDia=CAP_DIA_PADRAO,usadasJanela=0,capJanela=CAP_JANELA_PADRAO}={}){
   const r=clamp(rodadas,1,5,PADRAO_ECONOMIA.rodadas);
   const t=clamp(teto,1,20,PADRAO_ECONOMIA.teto);
   const lista=Array.isArray(logadas)?logadas:[];
-  const disponiveis=lista.map((m,i)=>disponivelPlano(m,agora)?i:-1).filter(i=>i>=0);
+  let disponiveis=lista.map((m,i)=>disponivelPlano(m,agora)?i:-1).filter(i=>i>=0);
   const fora=lista.map((m,i)=>disponivelPlano(m,agora)?-1:i).filter(i=>i>=0);
-  const usarBatch=!!batch&&disponiveis.length>1;
-  const planejadas=usarBatch?planejadasBatch(r,t)
-    :chamadasPlanejadasEconomia({logadas:disponiveis.length,rodadas:r,teto:t});
+  // Preflight hard cap POR BOLSO (labs108): planned daquele bolso
+  // maior que o restante conhecido bloqueia só aquele bolso antes
+  // de chamar; outro bolso livre segue e planned recalcula sem o
+  // bloqueado. Sem contagem conhecida do bolso, não inventa bloqueio
+  // (total do aparelho sozinho não diz de quem é a cota).
+  const hojeBolso=(grupo)=>{
+    if(orcamentosBolso&&Object.prototype.hasOwnProperty.call(orcamentosBolso,grupo))
+      return Math.max(0,+orcamentosBolso[grupo]||0);
+    const gruposDisp=new Set(disponiveis.map(i=>grupoMadame(lista[i])));
+    if(!orcamentosBolso&&gruposDisp.size===1&&(+orcamentoDia||0)>0)return +orcamentoDia;
+    return null;
+  };
+  const distribuir=(disp,usarBatch)=>{
+    const porBolso={}; let total=0;
+    if(usarBatch){
+      for(let rodada=0;rodada<r&&total<t;rodada++){
+        const idx=escolherBatch(lista.length,rodada,i=>disp.includes(i));
+        if(idx<0)break;
+        const g=grupoMadame(lista[idx]); porBolso[g]=(porBolso[g]||0)+1; total++;
+      }
+    }else{
+      outer:for(let rodada=0;rodada<r;rodada++)for(const idx of disp){
+        if(total>=t)break outer;
+        const g=grupoMadame(lista[idx]); porBolso[g]=(porBolso[g]||0)+1; total++;
+      }
+    }
+    return {porBolso,total};
+  };
+  const bolsosBloqueados=[]; const foraCap=[];
+  let usarBatch=!!batch&&disponiveis.length>1;
+  let dist=distribuir(disponiveis,usarBatch);
+  for(let volta=0;volta<lista.length+1;volta++){
+    const bloqueadosAgora=Object.entries(dist.porBolso).filter(([grupo,planejadasBolso])=>{
+      const hoje=hojeBolso(grupo);
+      return hoje!=null&&planejadasBolso>Math.max(0,capDia-hoje);
+    });
+    if(!bloqueadosAgora.length)break;
+    for(const [grupo,planejadasBolso] of bloqueadosAgora){
+      bolsosBloqueados.push({grupo,hoje:hojeBolso(grupo),planejadasBolso,
+        restam:Math.max(0,capDia-hojeBolso(grupo))});
+      for(const i of disponiveis)if(grupoMadame(lista[i])===grupo)foraCap.push(i);
+    }
+    const gruposFora=new Set(bolsosBloqueados.map(b=>b.grupo));
+    disponiveis=disponiveis.filter(i=>!gruposFora.has(grupoMadame(lista[i])));
+    usarBatch=!!batch&&disponiveis.length>1;
+    dist=distribuir(disponiveis,usarBatch);
+  }
+  const planejadas=dist.total;
   const grupos=new Set(disponiveis.map(i=>grupoMadame(lista[i])));
-  // Preflight hard cap: planejadas que não cabem no dia/janela
-  // bloqueiam a conversa inteira com 0 chamadas (sem parcial).
-  const preflight=preflightCapLocal({hoje:orcamentoDia,planejadas,tetoDia:capDia,usadasJanela,capJanela});
-  return {rodadas:r,teto:t,batch:usarBatch,planejadas,disponiveis,fora,
-    grupos:[...grupos],outraEmpresa:grupos.size>1,preflight,
-    bloqueioCap:preflight.ok?null:preflight.motivo,
-    guardaOrcamento:preflight.ok?null:'bloquear',
-    parar:disponiveis.length===0||planejadas===0||!preflight.ok};
+  // Breaker de janela é do aparelho (anti-loop): planned total que
+  // não cabe na janela bloqueia a conversa com 0 chamadas.
+  const preflightJanela=preflightCapLocal({hoje:0,planejadas,tetoDia:Number.MAX_SAFE_INTEGER,usadasJanela,capJanela});
+  const bloqueioCap=!preflightJanela.ok?'cap-janela'
+    :(disponiveis.length===0&&bolsosBloqueados.length?'cap-dia':null);
+  return {rodadas:r,teto:t,batch:usarBatch,planejadas,disponiveis,
+    fora:[...fora,...foraCap],foraCap,bolsosBloqueados,
+    planejadasPorBolso:dist.porBolso,
+    grupos:[...grupos],outraEmpresa:grupos.size>1,
+    preflight:{ok:!bloqueioCap,motivo:bloqueioCap,restamJanela:preflightJanela.restamJanela},
+    bloqueioCap,
+    guardaOrcamento:bolsosBloqueados.length||bloqueioCap?'bloquear':null,
+    parar:disponiveis.length===0||planejadas===0||!!bloqueioCap};
 }
 // Outra empresa/custom livre pra assumir sem gastar a lotada.
 export function outraEmpresaLivrePlano({logadas=[],atual=-1,rodada=0,rodadas=1,batch=false,agora=Date.now()}={}){

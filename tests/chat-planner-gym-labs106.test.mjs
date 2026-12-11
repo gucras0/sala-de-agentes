@@ -11,8 +11,8 @@ assert.equal(plano.planejadas,6);
 plano=planejarConversa({logadas:tres,rodadas:2,teto:6,batch:true});
 assert.deepEqual([plano.batch,plano.planejadas],[true,2]);
 // Cota morta/cooldown/bloqueada fora sem gastar; custom é outro bolso.
-plano=planejarConversa({logadas:[tres[0],{...tres[1],cotaMorta:true},{...tres[2],cooldownAte:Date.now()+60000}],orcamentoDia:500});
-assert.deepEqual(plano.disponiveis,[0]); assert.equal(plano.guardaOrcamento,'bloquear'); // labs107 hard cap
+plano=planejarConversa({logadas:[tres[0],{...tres[1],cotaMorta:true},{...tres[2],cooldownAte:Date.now()+60000}],orcamentosBolso:{'gemini|':500}});
+assert.deepEqual(plano.disponiveis,[]); assert.equal(plano.guardaOrcamento,'bloquear'); // labs108 hard cap por bolso
 assert.equal(outraEmpresaLivrePlano({logadas:tres,atual:0}),true);
 assert.equal(outraEmpresaLivrePlano({logadas:[tres[0]],atual:0}),false);
 
@@ -60,7 +60,7 @@ r=await simularDebateMock({madames:tres,rodadas:1,teto:4,batch:true,responder:as
   chamadas429++; if(m.nick==='A')throw {tipo:'cota'};
   return '=== A ===\nvoz um representada\n=== B ===\nvoz dois representada\n=== C ===\nvoz tres representada';}});
 assert.deepEqual([r.tentadas,r.uteis,r.falasUteis,r.desperdicioCota],[2,1,3,1],'429 na primeira, segunda livre assume mesma rodada no teto');
-assert.equal(planejarConversa({logadas:tres,orcamentoDia:500}).guardaOrcamento,'bloquear');
+assert.equal(planejarConversa({logadas:tres,orcamentosBolso:{'gemini|':500}}).disponiveis.length,2,'outro bolso livre segue');
 assert.equal(planejarConversa({logadas:tres}).planejadas,3,'default 1/4 planned 3');
 assert.equal(planejarConversa({logadas:tres,rodadas:2,teto:6}).planejadas,6,'2/6 planned 6');
 console.log('chat-planner-gym-labs106 ok');

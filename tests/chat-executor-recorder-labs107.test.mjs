@@ -59,11 +59,20 @@ rec.registrarErro('erro'); rec.registrarRetomada();
 assert.deepEqual([rec.snapshot().desperdicioErro,rec.snapshot().retomadas],[1,1]);
 
 // Orçamento/default: hard cap, 1/4=3, 2/6=6.
-assert.equal(planejarConversa({logadas:tres,orcamentoDia:500}).guardaOrcamento,'bloquear');
-// Preflight dia: hoje 498 + planejadas 3 não cabe em 500 -> bloqueia
-// a conversa inteira, 0 chamadas (sem parcial, sem extra).
-let planoCap=planejarConversa({logadas:tres,orcamentoDia:498});
-assert.deepEqual([planoCap.planejadas,planoCap.bloqueioCap,planoCap.parar],[3,'cap-dia',true]);
+// Total do aparelho sozinho não atribui bolso: sem contagem por
+// bolso conhecida, outro bolso não bloqueia junto (labs108).
+assert.equal(planejarConversa({logadas:tres,orcamentoDia:500}).bloqueioCap,null);
+// Preflight por bolso: mesmo bolso hoje 498 + planned 3 não cabe
+// em 500 -> bolso inteiro fora, 0 chamadas daquele bolso.
+const mesmoBolso=[{nick:'A',provider:'gemini',grupo:'gemini|chave1'},{nick:'B',provider:'gemini',grupo:'gemini|chave1'},{nick:'C',provider:'gemini',grupo:'gemini|chave1'}];
+let planoCap=planejarConversa({logadas:mesmoBolso,orcamentosBolso:{'gemini|chave1':498}});
+assert.deepEqual([planoCap.planejadas,planoCap.bloqueioCap,planoCap.parar,planoCap.disponiveis],[0,'cap-dia',true,[]]);
+// Orçamento 500 planned 3 mesmo bolso: 0 calls.
+planoCap=planejarConversa({logadas:mesmoBolso,orcamentosBolso:{'gemini|chave1':500}});
+assert.deepEqual([planoCap.planejadas,planoCap.bolsosBloqueados[0].planejadasBolso],[0,3]);
+// Outro bolso livre segue: A no cap, B/C livres planejam 2.
+planoCap=planejarConversa({logadas:tres,orcamentosBolso:{'gemini|':500,'openrouter|':0,'custom|https://exemplo.invalid/v1':0}});
+assert.deepEqual([planoCap.planejadas,planoCap.disponiveis,planoCap.foraCap,planoCap.bloqueioCap],[2,[1,2],[0],null]);
 assert.equal(preflightCapLocal({hoje:498,planejadas:3}).ok,false);
 assert.equal(preflightCapLocal({hoje:497,planejadas:3}).ok,true);
 // Breaker janela mock: 3 conversas x 3 chamadas em 1h, cap 6/h ->
