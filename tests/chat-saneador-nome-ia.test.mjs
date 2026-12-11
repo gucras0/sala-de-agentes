@@ -1,4 +1,4 @@
-// Campo 11/12/2026 03:40: log labs93 mutilado pelo saneador —
+// Campo 11/12/2026 03:40: log labs94 mutilado pelo saneador —
 // "Claude:**", "Qwen:**", "OpenAI:**" e "gemini:1" viraram
 // [chave apagada]. Nome de IA + dois-pontos + palavra comum não é
 // chave; marcador e chave plausível continuam apagados.
