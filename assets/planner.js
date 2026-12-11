@@ -3,8 +3,8 @@
 // estado; teste injeta mock. Coordenador aqui NÃO chama API: é regra
 // local determinística, zero fichinha. Message pool = histórico
 // compartilhado; rodada cega só muda visibilidade, nunca nº chamadas.
-import { PADRAO_ECONOMIA, chamadasPlanejadasEconomia, novidadeFala, LIMIAR_NOVIDADE, preflightCapLocal, CAP_DIA_PADRAO, CAP_JANELA_PADRAO } from './fichinhas.js?v=labs114';
-import { parseBatch, planejadasBatch, escolherBatch } from './batch-rodada.js?v=labs114';
+import { PADRAO_ECONOMIA, chamadasPlanejadasEconomia, novidadeFala, LIMIAR_NOVIDADE, preflightCapLocal, CAP_DIA_PADRAO, CAP_JANELA_PADRAO } from './fichinhas.js?v=labs115';
+import { parseBatch, planejadasBatch, escolherBatch } from './batch-rodada.js?v=labs115';
 
 const clamp=(v,min,max,padrao)=>Math.min(max,Math.max(min,+v||padrao));
 // Grupo = bolso: empresa+endpoint custom. Chave nunca entra aqui.
@@ -146,73 +146,95 @@ export function simularCascataMock({itens=[],limiar=LIMIAR_NOVIDADE}={}){
 }
 
 
-// Baseline TeamGym afiada (mock): mesmo responder/modelo/system
-// prompt/entrada nos dois lados; SÓ muda visibilidade do pool
-// (única vê pool inteiro, debate vê pool fatiado). Dois cenários
-// rotulados e separados: mesmo teto de requisições e mesmo número
-// de falas. Saída é custo de coordenação, NÃO valor do debate;
-// leitura humana é separada e não feita pelo mock. Cascata/cache
-// scheduler reais não entram sem medição.
+// Baseline afiada (mock, correção labs115): A NÃO é custo de
+// coordenação — mesmo teto produz falas desiguais (única 1 × debate
+// 3), então +2 é custo de PRODUZIR falas. Coordenação só no B,
+// igualando falas. Debate da Sala é SEQUENCIAL, não partição
+// paralela: cada madame recebe contexto inicial inteiro repetido
+// (assunto/ficha/mula/ZIP no real) + falas anteriores do pool
+// crescente. Única idem com as próprias falas. Token é conta
+// separada de requisição: promptChars/tokens estimados (chars/4,
+// rotulado estimativa; usage real só no recorder do caminho real).
 export async function simularCoordenacaoMock({madames=[],contexto=[],rodadas=1,teto=4,batch=false,
   modelo='mock-mesmo-modelo',systemPrompt='',entrada='',responder}={}){
   const lista=Array.isArray(madames)?madames:[];
   const fatos=Array.isArray(contexto)?contexto:[];
   const controles={mesmoResponder:true,modelo,systemPrompt,entrada,
-    unicaVisibilidade:'pool-inteiro',debateVisibilidade:'pool-fatiado',
-    unicaVariavel:'visibilidade-do-pool'};
+    ordem:'sequencial-pool-crescente',
+    contextoInicial:'inteiro-repetido-em-cada-chamada',
+    unicaVisibilidade:'contexto-inicial+falas-anteriores',
+    debateVisibilidade:'contexto-inicial+falas-anteriores',
+    unicaVariavel:'quem-fala-e-quantas-chamadas',token:'estimativa-chars/4-rotulada',
+    cachePrefixo:'limitacao: contexto inicial repetido pode virar cache hit no provedor; mock nao mede cache nem token cobrado',
+    qualidade:'fora-do-mock-leitura-humana-separada'};
   if(!lista.length||typeof responder!=='function')
     return {controles,cenarios:null,unica:null,debate:null,custoCoordenacao:null,
-      saida:'custo-coordenacao-nao-valor-debate',
+      saida:'custo-produzir-falas-e-coordenacao-separados-nao-valor-debate',
       leituraHumana:{separada:true,feita:false},
       nota:'sem madame ou sem responder mock: nada medido'};
-  const chamar=(lado,poolVisivel)=>(m,pool,r)=>responder(
-    {...m,modelo,systemPrompt,entrada,poolVisivel,contextoVisivel:poolVisivel,
-      baseline:lado},pool,r);
-  const rodarUnica=(r,t)=>simularDebateMock({madames:[lista[0]],rodadas:r,teto:t,batch:false,
-    responder:chamar('unica-pool-inteiro',fatos.slice())});
-  const rodarDebate=(r,t)=>simularDebateMock({madames:lista,rodadas:r,teto:t,batch,
-    responder:(m,pool,rodada)=>{
-      const idx=Math.max(0,lista.indexOf(m));
-      const fatia=fatos.filter((_,i)=>i%lista.length===idx);
-      return chamar('debate-pool-fatiado',fatia)(m,pool,rodada);}});
+  const rodar=async(lado,madamesRun,r,t,batchRun)=>{
+    const token={chamadasComPrompt:0,promptChars:0,tokensEstimadosPrompt:0,
+      respostaChars:0,tokensEstimadosResposta:0,estimativa:'chars/4',
+      poolVisivelPorChamada:[],cachePrefixoMedido:false,
+      limitacaoCache:'tokensEstimadosPrompt e bruto estimado; cache de prefixo pode reduzir o cobrado e nao foi medido'};
+    const resultado=await simularDebateMock({madames:madamesRun,rodadas:r,teto:t,batch:batchRun,
+      responder:async(m,pool,rodada)=>{
+        const poolVisivel=[...fatos,...(pool||[]).map(x=>x.texto)];
+        const prompt=[systemPrompt,entrada,...poolVisivel].filter(Boolean).join('\n');
+        token.chamadasComPrompt++;token.promptChars+=prompt.length;
+        token.poolVisivelPorChamada.push(poolVisivel.length);
+        const texto=await responder({...m,modelo,systemPrompt,entrada,poolVisivel,
+          contextoVisivel:poolVisivel,baseline:lado},poolVisivel,rodada);
+        token.respostaChars+=String(texto||'').length;
+        return texto;}});
+    token.tokensEstimadosPrompt=Math.ceil(token.promptChars/4);
+    token.tokensEstimadosResposta=Math.ceil(token.respostaChars/4);
+    return {...resultado,token};
+  };
+  const rodarUnica=(r,t)=>rodar('unica-sequencial',[lista[0]],r,t,false);
+  const rodarDebate=(r,t)=>rodar('debate-sequencial',lista,r,t,batch);
   const custo=(unica,debate)=>({
     tentadasExtras:debate.tentadas-unica.tentadas,
     uteisExtras:debate.uteis-unica.uteis,
     falasExtras:debate.falasUteis-unica.falasUteis,
     desperdicioExtra:(debate.desperdicioCota+debate.desperdicioErro+debate.desperdicioFormato)
       -(unica.desperdicioCota+unica.desperdicioErro+unica.desperdicioFormato),
+    promptCharsExtras:debate.token.promptChars-unica.token.promptChars,
+    tokensEstimadosPromptExtras:debate.token.tokensEstimadosPrompt-unica.token.tokensEstimadosPrompt,
     tentadasPorUtilUnica:unica.uteis>0?unica.tentadas/unica.uteis:null,
     tentadasPorUtilDebate:debate.uteis>0?debate.tentadas/debate.uteis:null,
     razaoTentadas:unica.tentadas>0?debate.tentadas/unica.tentadas:null});
-  // Cenário A: mesmo teto de requisições (rodadas/teto iguais).
+  // Cenário A: custo de produzir falas no mesmo teto. Falas
+  // desiguais por desenho — NÃO chamar de custo de coordenação.
   const unicaTeto=await rodarUnica(rodadas,teto);
   const debateTeto=await rodarDebate(rodadas,teto);
-  // Cenário B: mesmo número de falas-alvo. Debate produz alvo numa
-  // rodada (batch: 1 chamada); única precisa alvo rodadas/chamadas.
+  // Cenário B: custo de coordenação igualando falas-alvo.
   const alvoFalas=Math.max(1,Math.min(teto,lista.length*Math.max(1,rodadas)));
   const tetoFalas=Math.max(teto,alvoFalas);
   const unicaFalas=await rodarUnica(alvoFalas,tetoFalas);
   const debateFalas=await rodarDebate(rodadas,tetoFalas);
   const cenarios={
-    mesmoTetoRequisicoes:{rotulo:'mesmo teto de requisições',
+    custoProduzirFalasMesmoTeto:{rotulo:'custo de produzir falas no mesmo teto (falas desiguais)',
       orcamento:{rodadas,teto,batch:!!batch},unica:unicaTeto,debate:debateTeto,
-      custoCoordenacao:custo(unicaTeto,debateTeto)},
-    mesmoNumeroFalas:{rotulo:'mesmo número de falas',
+      falasIguais:unicaTeto.falasUteis===debateTeto.falasUteis,
+      custoProduzirFalas:custo(unicaTeto,debateTeto)},
+    custoCoordenacaoMesmoNumeroFalas:{rotulo:'custo de coordenação igualando falas',
       alvoFalas,orcamento:{rodadasUnica:alvoFalas,rodadasDebate:rodadas,teto:tetoFalas,batch:!!batch},
       unica:unicaFalas,debate:debateFalas,
       falasIguais:unicaFalas.falasUteis===debateFalas.falasUteis,
       custoCoordenacao:custo(unicaFalas,debateFalas)}};
+  // Aliases antigos só pra leitura de log velho; rótulo novo manda.
+  cenarios.mesmoTetoRequisicoes=cenarios.custoProduzirFalasMesmoTeto;
+  cenarios.mesmoNumeroFalas=cenarios.custoCoordenacaoMesmoNumeroFalas;
   return {controles,cenarios,
-    // Compatibilidade: topo é o cenário mesmo teto.
-    orcamento:cenarios.mesmoTetoRequisicoes.orcamento,
-    unica:unicaTeto,debate:debateTeto,
-    custoCoordenacao:cenarios.mesmoTetoRequisicoes.custoCoordenacao,
-    saida:'custo-coordenacao-nao-valor-debate',
+    orcamento:cenarios.custoCoordenacaoMesmoNumeroFalas.orcamento,
+    unica:unicaFalas,debate:debateFalas,
+    custoCoordenacao:cenarios.custoCoordenacaoMesmoNumeroFalas.custoCoordenacao,
+    saida:'custo-produzir-falas-e-coordenacao-separados-nao-valor-debate',
     leituraHumana:{separada:true,feita:false,
       nota:'qualidade/valor só leitura humana separada, fora do mock'},
-    nota:'mock conta requisição; não decide valor do debate'};
+    nota:'mock sequencial conta requisição e token estimado (chars/4) separados; cache de prefixo não medido pode reduzir token cobrado; qualidade fora do mock; não decide valor do debate'};
 }
-
 
 // NegotiationGym/IBM governança — SÓ MOCK, não ligado ao real.
 // Lições: teto é parada primária; auto-ajuste de prompt local por
