@@ -217,6 +217,18 @@ export function lerChamadasPendentes(store){
     if(Array.isArray(r))return r.filter(x=>x&&x.id);}catch{}
   return [];
 }
+// Hayaku (labs132): pending que sobrou na abertura é órfão de aba
+// morta — reconcilia UMA vez (marca reconciliadoEm), continua
+// visível como gasto presumido/desfecho desconhecido, sem reembolso
+// e sem contar de novo a cada reabertura. Não apaga: teto já contou.
+export function reconciliarChamadasPendentes(store,{agora=Date.now()}={}){
+  const lista=lerChamadasPendentes(store);
+  let orfaosNovos=0;
+  const nova=lista.map(x=>x.reconciliadoEm?x:(orfaosNovos++,{...x,reconciliadoEm:agora}));
+  if(orfaosNovos){try{store?.setItem(PENDENTES_KEY,JSON.stringify(nova));}catch{return{pendentes:lista,orfaosNovos:0,orfaos:lista.filter(x=>x.reconciliadoEm).length,salvou:false};}}
+  const pendentes=lerChamadasPendentes(store);
+  return {pendentes,orfaosNovos,orfaos:pendentes.filter(x=>x.reconciliadoEm).length,salvou:true};
+}
 export function confirmarChamadaPendente(store,id){
   const lista=lerChamadasPendentes(store);
   const nova=lista.filter(x=>x.id!==id);

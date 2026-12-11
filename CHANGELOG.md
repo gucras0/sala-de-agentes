@@ -1,3 +1,13 @@
+## labs132 — 11/12/2026
+
+- PT: labs132 — Hayaku: outcome real no ledger (ok/429/abortada/erro, antes tudo virava ok no finally), pending órfão de aba morta reconciliado uma vez na abertura e visível como gasto presumido/desfecho desconhecido sem reembolso nem contagem dupla, falha de envio do benchmark rotulada na tela junto do contador gerados/enviados/falhos; envelope protocol_id/schema_version/consent_version da labs131 mantido. Teste `chat-hayaku-pending-outcome-labs132` vermelho antes/verde depois. Android/moto g15 não validado sem campo.
+- EN: labs132 — Hayaku: real outcome in ledger (ok/429/aborted/error), orphan pending reconciled once on reopen as presumed spend/unknown outcome, benchmark send failure labeled on screen; protocol envelope kept. Android unproven.
+
+## labs131 — 11/12/2026
+
+- PT: labs131 — envelope protocol_id/schema_version/consent_version (campo-v1/1/1) no ledger e no benchmark: versão errada ou ausente recusa, legado migra preservando contadores, exportar sem versões recusa; contador gerados/enviados/falhos visível no status, falha de envio nunca some em catch silencioso. Teste `chat-protocolo-versoes-labs131`. Android/moto g15 não validado sem campo.
+- EN: labs131 — protocol_id/schema_version/consent_version envelope in ledger and benchmark, wrong/missing versions refused, visible generated/sent/failed counter. Android unproven.
+
 ## labs130 — 11/12/2026
 
 - PT: labs130 — campo PROTOCOLO no benchmark do debate: limiares pré-registrados e congelados antes da rodada (repetição ≥3, falhos ≤0), contadores gerados/enviados/falhos e veredito no registro e no resumo; evento agregado só com veredito, sem contador fino. Teste `chat-protocolo-benchmark-labs130`. Android/moto g15 não validado sem campo.

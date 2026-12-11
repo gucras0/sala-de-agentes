@@ -11,10 +11,15 @@
 // pela whitelist. Honesto: o Worker atual ainda descarta campo novo
 // na saneação dele; contador dessas faixas só existe depois que o
 // esquema do Worker aceitar, em rodada própria pós-teste chave falsa.
-import { coletarDiagnostico, diagParaBenchmark, validarDiagBenchmark, obterHeatmap } from './diagnostico.js?v=labs130';
+import { coletarDiagnostico, diagParaBenchmark, validarDiagBenchmark, obterHeatmap } from './diagnostico.js?v=labs132';
 export const BENCH_OPTIN_KEY = 'sala-benchmark-optin';
 export const BENCH_ACOES = ['abriu-pagina','clicou-abrir-sala','clicou-copiar-log','clicou-ticket','clicou-demo','clicou-benchmark','clicou-tutorial','travou-erro','travou-longo','tempo-sessao'];
 export const BENCH_TEMPOS = ['ate-10s','10s-1min','1-5min','5min-mais'];
+// Envelope versionado do agregado: sem as três versões certas o
+// evento é recusado aqui e no Worker (nada de misturar rodadas).
+export const BENCH_PROTOCOL_ID='campo-v1';
+export const BENCH_SCHEMA_VERSION=1;
+export const BENCH_CONSENT_VERSION=1;
 const API = 'https://tradutor-livros-rpg-api.guca0.workers.dev';
 const CLICK_IDS = {
   'abrir-sala':'clicou-abrir-sala','copy-log':'clicou-copiar-log','copy-log-fixo':'clicou-copiar-log',
@@ -26,9 +31,10 @@ export function faixaTempo(ms){
   if(ms<10000)return 'ate-10s'; if(ms<60000)return '10s-1min';
   if(ms<300000)return '1-5min'; return '5min-mais';
 }
-export function benchEvent(acao,{versao='',tempoMs=null,dia=new Date().toISOString().slice(0,10),diag=null}={}){
+export function benchEvent(acao,{versao='',tempoMs=null,dia=new Date().toISOString().slice(0,10),diag=null,protocol_id=BENCH_PROTOCOL_ID,schema_version=BENCH_SCHEMA_VERSION,consent_version=BENCH_CONSENT_VERSION}={}){
   if(!BENCH_ACOES.includes(acao))return null;
-  const ev={event:'benchmark-pagina',site:'sala',acao,dia};
+  if(protocol_id!==BENCH_PROTOCOL_ID||schema_version!==BENCH_SCHEMA_VERSION||consent_version!==BENCH_CONSENT_VERSION)return null;
+  const ev={event:'benchmark-pagina',site:'sala',protocol_id,schema_version,consent_version,acao,dia};
   if(/^labs\d+$/.test(versao))ev.versao=versao;
   const faixa=faixaTempo(tempoMs); if(faixa)ev.faixaTempo=faixa;
   const recorte=diag?validarDiagBenchmark(diagParaBenchmark(diag)):null;
@@ -36,7 +42,18 @@ export function benchEvent(acao,{versao='',tempoMs=null,dia=new Date().toISOStri
   return ev;
 }
 export function privacidadeBloqueia(nav=globalThis.navigator){
-  return nav?.doNotTrack==='1'||nav?.globalPrivacyControl===true;
+  return nav?.doNotTrack==='1'||nav?.doNotTrack==='yes'||nav?.globalPrivacyControl===true;
+}
+// Contador local gerados/enviados/falhos: falha de envio NUNCA some
+// em catch silencioso — conta falhos e a tela mostra (status).
+export function criarContadoresBenchmark(){return {gerados:0,enviados:0,falhos:0};}
+export async function enviarEventosBenchmark(events,{fetchImpl=globalThis.fetch,contadores=criarContadoresBenchmark(),url=API+'/v1/stats/event'}={}){
+  if(!events?.length)return contadores;
+  try{
+    const r=await fetchImpl(url,{method:'POST',headers:{'Content-Type':'application/json'},keepalive:true,body:JSON.stringify({events})});
+    if(r?.ok)contadores.enviados+=events.length; else contadores.falhos+=events.length;
+  }catch{contadores.falhos+=events.length;}
+  return contadores;
 }
 export function initBenchmarkPagina({versao='',fetchImpl=globalThis.fetch}={}){
   const box=document.querySelector('#bench-pagina-optin');
@@ -48,15 +65,19 @@ export function initBenchmarkPagina({versao='',fetchImpl=globalThis.fetch}={}){
   try{ligado=!bloqueado&&localStorage.getItem(BENCH_OPTIN_KEY)==='1';}catch{}
   box.checked=ligado; box.disabled=bloqueado;
   const fila=[]; const inicio=performance.now(); let tempoEnviado=false;
-  const dizer=()=>{ if(status)status.textContent=bloqueado
+  const contadores=criarContadoresBenchmark();
+  const dizer=()=>{ if(status)status.textContent=(bloqueado
     ? 'Desligado pelo seu navegador (Do Not Track / Global Privacy Control). Nada é enviado.'
     : ligado ? 'Ligado: só contadores agregados (ação, faixa de tempo, versão). Sem nome, chave, conversa, IP ou fingerprint.'
-             : 'Desligado. Nada é enviado. Ligue só se quiser ajudar a melhorar a Sala.'; };
+             : 'Desligado. Nada é enviado. Ligue só se quiser ajudar a melhorar a Sala.')
+    +` Gerados ${contadores.gerados} · enviados ${contadores.enviados} · falhos ${contadores.falhos}.`
+    +(contadores.falhos?' Falha de envio registrada no contador (nada some em silêncio).':''); };
   dizer();
-  const enviar=()=>{
-    if(!ligado||!fila.length||typeof fetchImpl!=='function')return;
+  const enviar=async()=>{
+    if(!ligado||!fila.length)return contadores;
     const events=fila.splice(0,50);
-    fetchImpl(API+'/v1/stats/event',{method:'POST',headers:{'Content-Type':'application/json'},keepalive:true,body:JSON.stringify({events})}).catch(()=>{});
+    await enviarEventosBenchmark(events,{fetchImpl,contadores});
+    dizer(); return contadores;
   };
   const registrar=(acao,tempoMs=null)=>{
     if(!ligado)return;
@@ -67,7 +88,7 @@ export function initBenchmarkPagina({versao='',fetchImpl=globalThis.fetch}={}){
       deviceMemory:navigator.deviceMemory,benchOptin:true,
       heatmap:obterHeatmap()});
     const ev=benchEvent(acao,{versao,tempoMs,diag}); if(!ev)return;
-    fila.push(ev); if(fila.length>=20)enviar();
+    contadores.gerados++; fila.push(ev); dizer(); if(fila.length>=20)enviar();
   };
   box.addEventListener('change',()=>{
     ligado=!bloqueado&&box.checked;
@@ -109,7 +130,7 @@ export function initBenchmarkPagina({versao='',fetchImpl=globalThis.fetch}={}){
       dash.textContent=[linha('Ações',b.acoes),linha('Tempo na página',b.tempos),linha('Versões',b.versoes)].filter(Boolean).join('\n')||'Ainda sem dados agregados publicados.';
     }).catch(()=>{dash.textContent='Dashboard agregado indisponível agora.';});
   }
-  return {registrar,enviar,get ligado(){return ligado;}};
+  return {registrar,enviar,contadores,get ligado(){return ligado;}};
 }
 if(typeof document!=='undefined'&&document.querySelector('#bench-pagina-optin')){
   const versao=(document.body.textContent.match(/Sala de Agentes (labs\d+)/)||[])[1]||'';

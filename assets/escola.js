@@ -1,5 +1,5 @@
 let qualidadeP=null;
-function loadQualidade(){if(!qualidadeP)qualidadeP=import('./qualidade.js?v=labs130');return qualidadeP;}
+function loadQualidade(){if(!qualidadeP)qualidadeP=import('./qualidade.js?v=labs132');return qualidadeP;}
 // Tarefa simples: IA barata; difícil: forte. Se a barata
 // falhar ou responder curto demais, a próxima sala assume.
 export const PROVIDERS = {
@@ -182,7 +182,7 @@ function withTimeout(fetchImpl,url,opts,signalExterno){
   const timer=ctl?setTimeout(()=>ctl.abort(),TIMEOUT_MS):null;
   const done=()=>{if(timer)clearTimeout(timer);};
   return fetchImpl(url,ctl?{...opts,signal:ctl.signal}:opts).then(r=>{done();return r;},e=>{done();
-    if(e&&(e.name==='AbortError'))throw new Error('A IA demorou demais e a sala desistiu dela (timeout).');
+    if(e&&(e.name==='AbortError')){if(signalExterno?.aborted)throw e;throw new Error('A IA demorou demais e a sala desistiu dela (timeout).');}
     throw e;});
 }
 export function retryAfterSegundos(v,agora=Date.now()){const t=String(v||'').trim();if(!t)return null;if(/^\d+(\.\d+)?$/.test(t))return Math.ceil(parseFloat(t));const q=Date.parse(t);return Number.isFinite(q)?Math.max(0,Math.ceil((q-agora)/1000)):null;}
@@ -214,11 +214,12 @@ export function usoTokensDaResposta(d){
   return {promptTokens:prompt,respostaTokens:resposta,totalTokens:total,cachedTokens:n(u.cachedContentTokenCount,u.total_cached_tokens,u.cache_read_input_tokens,u.prompt_tokens_details?.cached_tokens,u.input_tokens_details?.cached_tokens)};
 }
 // Perplexity #3: outcome no finally, fora do lock (lock só registro).
-export async function callProvider(args){const pendentes=[];
+export async function callProvider(args){const pendentes=[];let resultado='ok';
  try{return await callProviderInner({...args,onChamada:async meta=>{
   if(typeof args.onChamada!=='function')throw new Error('callProvider exige onChamada: sem registro, a chamada não sai.');
   const r=await args.onChamada(meta);if(r?.pendenteId)pendentes.push(r.pendenteId);return r;}});}
- finally{for(const id of pendentes)try{await args.onResultado?.(id);}catch{}}}
+ catch(e){resultado=(args.signal?.aborted||e?.name==='AbortError')?'abortada':(e?.status===429?'429':'erro');throw e;}
+ finally{for(const id of pendentes)try{await args.onResultado?.(id,resultado);}catch{}}}
 async function callProviderInner({provider,apiKey,model,endpoint,projectId,prompt,temperature,maxTokens,params,restricted,localOnly,egressMeta,onUsage,onChamada,signal,fetchImpl=fetch}){
   const {assertEgressUrl}=await loadQualidade();
   const egress=egressMeta||{restricted,localOnly};
