@@ -1,9 +1,9 @@
 import assert from 'node:assert';
 import { readFileSync } from 'node:fs';
 import { CHAT_VERSION, validateOwnProvider, collectAgents } from '../assets/chat.js';
-assert.equal(CHAT_VERSION, 'labs83');
+assert.equal(CHAT_VERSION, 'labs84');
 const html = readFileSync(new URL('../chat.html', import.meta.url), 'utf8');
-for (const s of ['id="provedor-proprio"','Seu provedor próprio','entre com o seu negócio','id="proprio-nome"','id="proprio-apelido"','id="proprio-base"','id="proprio-modelo"','id="proprio-chave"','id="proprio-add"','Entrar com meu provedor','sem chave pública','dados saem do aparelho','livro restrito','labs83']) assert.ok(html.includes(s), s);
+for (const s of ['id="provedor-proprio"','Seu provedor próprio','entre com o seu negócio','id="proprio-nome"','id="proprio-apelido"','id="proprio-base"','id="proprio-modelo"','id="proprio-chave"','id="proprio-add"','Entrar com meu provedor','sem chave pública','dados saem do aparelho','livro restrito','labs84']) assert.ok(html.includes(s), s);
 const ok = validateOwnProvider({name:'Minha Empresa', baseUrl:'https://api.exemplo.com/v1', model:'meu-modelo', key:'sk-teste123'});
 assert.equal(ok.ok, true); assert.equal(ok.endpoint, 'https://api.exemplo.com/v1/chat/completions');
 assert.equal(ok.nick, 'Madame Minha Empresa');
@@ -15,4 +15,4 @@ for (const bad of [{},{name:'X'},{name:'X',model:'m',key:'k',baseUrl:'http://api
 const agents = collectAgents([{provider:'custom',name:'Minha Empresa',nick:'Chefe',key:'sk-abcdefghij',model:'meu-modelo',endpoint:ok.endpoint}]);
 assert.equal(agents[0].provider, 'custom'); assert.equal(agents[0].name, 'Minha Empresa');
 assert.equal(agents[0].endpoint, ok.endpoint); assert.equal(agents[0].model, 'meu-modelo');
-console.log('chat-provedor-proprio-labs83 OK');
+console.log('chat-provedor-proprio-labs84 OK');

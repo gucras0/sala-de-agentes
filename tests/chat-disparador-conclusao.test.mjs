@@ -1,6 +1,6 @@
 import assert from 'node:assert';
 import { readFileSync } from 'node:fs';
-import { chatPrompt, decisaoAposConclusao, disparadorPrompt, parseConclusion, proximoDisparador, sequenciaDisparadores, collectAgents } from '../assets/chat.js';
+import { chatPrompt, decisaoAposConclusao, disparadorPrompt, parseConclusion, proximoDisparador, sequenciaDisparadores, collectAgents, cortarComAviso } from '../assets/chat.js';
 
 // Decisão do Gustavo (11/12/2026 03:44): conclusão de uma madame
 // vira pergunta disparadora pra quem ainda não falou na rodada;
@@ -12,7 +12,7 @@ assert.equal(decisaoAposConclusao({conclusao:'decisao do gustavo',restantes:0,ch
 // Teto no limite: freio manda, não dispara chamada nova.
 assert.equal(decisaoAposConclusao({conclusao:'decisao do gustavo',restantes:1,chamadas:6,teto:6}),'parar');
 // Resolvido dispara as outras (decisão Gustavo 11/12 04:42; campo
-// labs83: 8 logadas, 1 chamada, resolvido calou as outras 7).
+// labs84: 8 logadas, 1 chamada, resolvido calou as outras 7).
 assert.equal(decisaoAposConclusao({conclusao:'resolvido',restantes:7,chamadas:1,teto:6}),'disparar');
 assert.equal(decisaoAposConclusao({conclusao:'resolvido',restantes:0,chamadas:3,teto:6}),'parar');
 assert.equal(decisaoAposConclusao({conclusao:'resolvido',restantes:2,chamadas:6,teto:6}),'parar');
@@ -66,4 +66,8 @@ assert.ok(src.includes("sessao.parada='parado pelo Gustavo (Parar tudo, sem cons
 assert.ok(src.includes('chamadas planejadas acabaram (rodadas completas, sem consenso)'));
 assert.ok(!src.includes('todas falaram e contribuíram, cadeia para'));
 assert.ok(!src.includes("sessao.parada='conclusão: '"));
+assert.equal(cortarComAviso('curto',4000),'curto');
+const cortado=cortarComAviso('x'.repeat(5000),4000);
+assert.ok(cortado.includes('TEXTO CORTADO AQUI')&&cortado.length<4200);
+assert.ok(chatPrompt([],'Madame Gemini','','','y'.repeat(5000)).includes('TEXTO CORTADO AQUI'));
 console.log('chat-disparador-conclusao OK');
