@@ -7,7 +7,18 @@
 // permanente: se pausar a qualquer hora, retoma (mudo antes do
 // clique, com som depois). PWA instalado: som direto. Spotify é só
 // link nos créditos — segundo player quebrava o autoplay.
+// Deezer conferido 11/12/2026 na API/página oficial: artista
+// 298489131, 21 álbuns; últimos 3 = os mesmos 3 CDs do fundo.
+// Deezer deslogado tocava só prévia de 30s (teste 07/12/2026,
+// decisão do Gustavo pelo YouTube), então Deezer entra como link
+// oficial visível, sem segundo player e sem fingir faixa inteira.
 export const SPOTIFY_PLAYLIST_URL = 'https://open.spotify.com/playlist/4FcsvqnYYddP4p4T5T4K4C';
+export const DEEZER_ARTIST_URL = 'https://www.deezer.com/artist/298489131';
+export const DEEZER_LATEST_ALBUMS = [
+  { id: 1140508301, releaseDate: '2026-09-19', title: 'CARNAVAL 2027 The stingray car has fake first responders, what are you going to do Berlin?', url: 'https://www.deezer.com/album/1140508301' },
+  { id: 1125531792, releaseDate: '2026-09-14', title: 'Carnaval 2027 and the year of the DEFCON stingray car', url: 'https://www.deezer.com/album/1125531792' },
+  { id: 1034471432, releaseDate: '2026-06-02', title: 'Carnaval 2027 and the mystery of a social assistant called website', url: 'https://www.deezer.com/album/1034471432' },
+];
 export const PLAYLISTS = [
   'OLAK5uy_mXbMQyDNyUSP-72ESQAX5FAA2FlO5fBEo', // Carnaval 2027 stingray first responders
   'OLAK5uy_mVBM5zKXIdI09c7vXqo_Rowvt45oLJoSI', // Carnaval 2027 DEFCON stingray
