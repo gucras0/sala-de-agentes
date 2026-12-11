@@ -540,5 +540,11 @@
  "－ Afastar": "－ 遠ざかる",
  "◎ Ver todas": "◎ みんなを見る",
  "Câmera: todas na tela": "カメラ：みんな画面の中",
- "Câmera mexida por você — aperte Ver todas pra enquadrar todas": "カメラを動かしました —「みんなを見る」で全員を収めます"
+ "Câmera mexida por você — aperte Ver todas pra enquadrar todas": "カメラを動かしました —「みんなを見る」で全員を収めます",
+ "apelido Madame Telekom": "nickname Madame Telekom",
+ "API Deutsche Telekom / T-Systems AIFS — gpt-oss-120b (trial empresarial)": "Deutsche Telekom / T-Systems AIFS API — gpt-oss-120b (enterprise trial)",
+ "chave Deutsche Telekom T-Systems AIFS": "Deutsche Telekom T-Systems AIFS key",
+ "telekom:SUA-CHAVE": "telekom:YOUR-KEY",
+ "🇩🇪 IA soberana europeia pra testar de verdade: endpoint OpenAI-compatível da T-Systems (Deutsche Telekom), modelo gpt-oss-120b hospedado pela Telekom na Alemanha. Trial oficial conferido em 11/12/2026: 5 milhões de tokens por 3 meses, sem cartão; depois é empresarial pago (self-service a partir de € 1.000/mês) — não é grátis pra sempre. Modelos de fronteira do catálogo são de terceiros e seguem os termos e a região deles; pra o dado ficar na Alemanha, escolha modelo hospedado pela Telekom. Sem chave pública, sem parceria nem endosso: é só mais uma madame que você loga com a sua chave. Magenta AI do aplicativo é produto de consumidor, não é esta API. Se o navegador bloquear (CORS não provado), a Sala diz — sem fingir que chamou. Não use com livro restrito nem documento pessoal.": "🇩🇪 European sovereign AI you can actually test: T-Systems (Deutsche Telekom) OpenAI-compatible endpoint, gpt-oss-120b model hosted by Telekom in Germany. Official trial checked 2026-12-11: 5 million tokens for 3 months, no card; after that it is paid enterprise (self-service from €1,000/month) — not free forever. Frontier models in the catalog are third-party and follow their terms and region; to keep data in Germany, pick a Telekom-hosted model. No public key, no partnership or endorsement: just one more lady you log in with your own key. The Magenta AI app is a consumer product, not this API. If the browser blocks it (CORS unproven), the Room says so — without pretending it called. Do not use with a restricted book or personal document.",
+ "Fonte oficial:": "Official source:"
 }

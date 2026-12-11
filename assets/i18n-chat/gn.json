@@ -540,5 +540,11 @@
  "－ Afastar": "－ Eñemombyry",
  "◎ Ver todas": "◎ Ehecha maymávape",
  "Câmera: todas na tela": "Kámara: maymáva ta'angápe",
- "Câmera mexida por você — aperte Ver todas pra enquadrar todas": "Nde remongu'e kámara — ejopy Ehecha maymávape oñemohenda hag̃ua maymáva"
+ "Câmera mexida por você — aperte Ver todas pra enquadrar todas": "Nde remongu'e kámara — ejopy Ehecha maymávape oñemohenda hag̃ua maymáva",
+ "apelido Madame Telekom": "téra Madame Telekom",
+ "API Deutsche Telekom / T-Systems AIFS — gpt-oss-120b (trial empresarial)": "API Deutsche Telekom / T-Systems AIFS — gpt-oss-120b (trial empresa)",
+ "chave Deutsche Telekom T-Systems AIFS": "clave Deutsche Telekom T-Systems AIFS",
+ "telekom:SUA-CHAVE": "telekom:NDE-CLAVE",
+ "🇩🇪 IA soberana europeia pra testar de verdade: endpoint OpenAI-compatível da T-Systems (Deutsche Telekom), modelo gpt-oss-120b hospedado pela Telekom na Alemanha. Trial oficial conferido em 11/12/2026: 5 milhões de tokens por 3 meses, sem cartão; depois é empresarial pago (self-service a partir de € 1.000/mês) — não é grátis pra sempre. Modelos de fronteira do catálogo são de terceiros e seguem os termos e a região deles; pra o dado ficar na Alemanha, escolha modelo hospedado pela Telekom. Sem chave pública, sem parceria nem endosso: é só mais uma madame que você loga com a sua chave. Magenta AI do aplicativo é produto de consumidor, não é esta API. Se o navegador bloquear (CORS não provado), a Sala diz — sem fingir que chamou. Não use com livro restrito nem documento pessoal.": "🇩🇪 Europa IA soberana reñeha'ã hag̃ua añete: T-Systems (Deutsche Telekom) endpoint OpenAI-compatível, modelo gpt-oss-120b Telekom ohostea Alemania-pe. Trial oficial ojehecha 11/12/2026: 5 millones tokens 3 jasy, tarjeta'ỹre; upéi empresa ohepyme'ẽva (self-service € 1.000/jasy guive) — ndaha'éi gratis opa ára. Modelo frontera catálogo-pegua ambue mba'e ha ohupi términos ha región; dato opyta hag̃ua Alemania-pe, eiporavo modelo Telekom ohosteáva. Ndaijapói clave pública, ndaijapói parceria ni endosso: peteĩ madame-ve nde clave ndive reikeva. Magenta AI aplicación pegua ha'e consumidor mba'e, ndaha'éi ko API. Navegador ombotýramo (CORS no provado), Sala he'i — oñembotavy'ỹre ohenói hague. Ani reipuru aranduka restrito térã documento personal ndive.",
+ "Fonte oficial:": "Fuente oficial:"
 }

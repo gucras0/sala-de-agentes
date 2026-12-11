@@ -540,5 +540,11 @@
  "－ Afastar": "－ Dézoomer",
  "◎ Ver todas": "◎ Voir tout le monde",
  "Câmera: todas na tela": "Caméra : tout le monde à l'écran",
- "Câmera mexida por você — aperte Ver todas pra enquadrar todas": "Caméra déplacée par vous — touchez Voir tout le monde pour tout cadrer"
+ "Câmera mexida por você — aperte Ver todas pra enquadrar todas": "Caméra déplacée par vous — touchez Voir tout le monde pour tout cadrer",
+ "apelido Madame Telekom": "surnom Madame Telekom",
+ "API Deutsche Telekom / T-Systems AIFS — gpt-oss-120b (trial empresarial)": "API Deutsche Telekom / T-Systems AIFS — gpt-oss-120b (essai entreprise)",
+ "chave Deutsche Telekom T-Systems AIFS": "clé Deutsche Telekom T-Systems AIFS",
+ "telekom:SUA-CHAVE": "telekom:VOTRE-CLÉ",
+ "🇩🇪 IA soberana europeia pra testar de verdade: endpoint OpenAI-compatível da T-Systems (Deutsche Telekom), modelo gpt-oss-120b hospedado pela Telekom na Alemanha. Trial oficial conferido em 11/12/2026: 5 milhões de tokens por 3 meses, sem cartão; depois é empresarial pago (self-service a partir de € 1.000/mês) — não é grátis pra sempre. Modelos de fronteira do catálogo são de terceiros e seguem os termos e a região deles; pra o dado ficar na Alemanha, escolha modelo hospedado pela Telekom. Sem chave pública, sem parceria nem endosso: é só mais uma madame que você loga com a sua chave. Magenta AI do aplicativo é produto de consumidor, não é esta API. Se o navegador bloquear (CORS não provado), a Sala diz — sem fingir que chamou. Não use com livro restrito nem documento pessoal.": "🇩🇪 IA souveraine européenne à tester pour de vrai : endpoint compatible OpenAI de T-Systems (Deutsche Telekom), modèle gpt-oss-120b hébergé par Telekom en Allemagne. Essai officiel vérifié le 11/12/2026 : 5 millions de tokens pendant 3 mois, sans carte ; ensuite c'est payant pour les entreprises (self-service dès 1 000 €/mois) — pas gratuit pour toujours. Les modèles de frontière du catalogue sont de tiers et suivent leurs conditions et leur région ; pour que la donnée reste en Allemagne, choisissez un modèle hébergé par Telekom. Pas de clé publique, pas de partenariat ni d'approbation : juste une madame de plus que vous connectez avec votre clé. Magenta AI de l'application est un produit grand public, pas cette API. Si le navigateur bloque (CORS non prouvé), la Sala le dit — sans faire semblant d'avoir appelé. Ne pas utiliser avec un livre restreint ni un document personnel.",
+ "Fonte oficial:": "Source officielle :"
 }

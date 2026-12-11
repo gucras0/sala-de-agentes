@@ -2,7 +2,7 @@
 // qualidade.js (23,9 KB, mesmo arquivo nos dois repos) só entra
 // quando há chamada de verdade — fora do caminho da abertura.
 let qualidadeP=null;
-function loadQualidade(){if(!qualidadeP)qualidadeP=import('./qualidade.js?v=labs74');return qualidadeP;}
+function loadQualidade(){if(!qualidadeP)qualidadeP=import('./qualidade.js?v=labs75');return qualidadeP;}
 // Tarefa simples vai pra IA barata; difícil, pra forte. Se a barata
 // falhar ou responder curto demais, a próxima sala assume.
 export const PROVIDERS = {
@@ -16,6 +16,7 @@ export const PROVIDERS = {
   openrouter:{name:'OpenRouter',api:'openai-compatible',endpoint:'https://openrouter.ai/api/v1/chat/completions',chatUrl:'https://openrouter.ai/chat',tiers:{cheap:'openai/gpt-4.1-nano',mid:'openai/gpt-4.1-mini',strong:'anthropic/claude-sonnet-4.5'},cost:{cheap:1,mid:2,strong:12}},
   xai:{name:'xAI / Grok',api:'openai-compatible',endpoint:'https://api.x.ai/v1/chat/completions',chatUrl:'https://grok.com/',tiers:{cheap:'grok-4-fast',mid:'grok-4-fast',strong:'grok-4'},cost:{cheap:2,mid:2,strong:12}},
   watson:{name:'IBM Watson (watsonx.ai)',api:'watsonx',maxTokens:8192,endpoint:'https://us-south.ml.cloud.ibm.com',chatUrl:'https://dataplatform.cloud.ibm.com/',tiers:{cheap:'ibm/granite-3-3-8b-instruct',mid:'ibm/granite-3-3-8b-instruct',strong:'ibm/granite-3-3-8b-instruct'},cost:{cheap:1,mid:1,strong:1},needsProjectId:true,projectLabel:'Project ID do IBM Watson (watsonx.ai)'},
+  telekom:{name:'Deutsche Telekom / T-Systems AIFS',api:'openai-compatible',endpoint:'https://llm-server.llmhub.t-systems.net/v2/chat/completions',chatUrl:'https://ai-data.telekom.com/en/solutions/platform/llm-serving-hub',tiers:{cheap:'gpt-oss-120b',mid:'gpt-oss-120b',strong:'gpt-oss-120b'},cost:{cheap:2,mid:2,strong:2},maxTokens:8192},
   cerebras:{name:'Cerebras',api:'openai-compatible',endpoint:'https://api.cerebras.ai/v1/chat/completions',chatUrl:'https://cloud.cerebras.ai/',tiers:{cheap:'gpt-oss-120b',mid:'gpt-oss-120b',strong:'qwen-3.8-27b'},cost:{cheap:1,mid:1,strong:1}},
   sambanova:{name:'SambaNova',api:'openai-compatible',endpoint:'https://api.sambanova.ai/v1/chat/completions',chatUrl:'https://cloud.sambanova.ai/',tiers:{cheap:'Meta-Llama-3.1-8B-Instruct',mid:'Meta-Llama-3.3-70B-Instruct',strong:'Meta-Llama-3.3-70B-Instruct'},cost:{cheap:1,mid:1,strong:1}},
   github:{name:'GitHub Models',api:'openai-compatible',endpoint:'https://models.github.ai/inference/chat/completions',chatUrl:'https://github.com/marketplace/models',tiers:{cheap:'openai/gpt-4.1-nano',mid:'openai/gpt-4.1-mini',strong:'openai/gpt-4.1'},cost:{cheap:1,mid:1,strong:2}},
@@ -31,8 +32,8 @@ export const PROVIDERS = {
 // na tela), nunca chutada pra outra empresa.
 export function stripProviderHint(raw=''){
   const k=String(raw||'').trim().replace(/^Bearer\s+/i,'');
-  const m=k.match(/^(gemini|cerebras|sambanova|github|cloudflare|huggingface|mistral|watson|ollamacloud|kilo|agnes|ovh|modelscope|llm7|zai|aion|cohere|glhf|siliconflow|chutes|opencodezen|openrouter|nvidia|groq|xai|deepseek|chatgpt|claude|custom|aion):(.+)$/i);
-  return m?{provider:m[1].toLowerCase(),key:m[2].trim()}:{provider:null,key:k};
+  const m=k.match(/^(telekom|tsystems|aifs|gemini|cerebras|sambanova|github|cloudflare|huggingface|mistral|watson|ollamacloud|kilo|agnes|ovh|modelscope|llm7|zai|aion|cohere|glhf|siliconflow|chutes|opencodezen|openrouter|nvidia|groq|xai|deepseek|chatgpt|claude|custom|aion):(.+)$/i);
+  return m?{provider:({tsystems:'telekom',aifs:'telekom'})[m[1].toLowerCase()]||m[1].toLowerCase(),key:m[2].trim()}:{provider:null,key:k};
 }
 
 // Servidor local colado no campo (Ollama, LM Studio, LAN): a URL é

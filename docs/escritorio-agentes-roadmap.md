@@ -308,3 +308,7 @@ Ficha cinemática 10 itens (item log sem chave crítico), pré-registro benchmar
 ## labs74 — câmera do vilarejo na mão da pessoa (11/12/2026)
 - [x] Arrastar (cima/baixo/lados), pinça aproximar/afastar, roda, teclado e botões grandes; **Ver todas** volta pra câmera automática com todas enquadradas. Zoom/pan com teto, status acessível, 37 línguas, mesmo link.
 - [ ] Campo moto g15: gesto real com o dedo, legível sem cansar a vista (sessão de cinemática decidida pelo Gustavo 02:37). Android não validado até lá.
+
+## labs75 — Madame Telekom (Deutsche Telekom / T-Systems AIFS) (11/12/2026)
+- [x] Campo próprio, `gpt-oss-120b` hospedado na Alemanha, endpoint oficial OpenAI-compatível, trial 5M tokens/3 meses sem cartão, depois € 1.000/mês empresarial — tudo rotulado na tela, sem parceria/endosso inventado. Doc: `docs/deutsche-telekom-aifs.md`.
+- [ ] Campo: trial real do Gustavo, CORS no moto g15, benchmark mesma ficha contra as outras madames sem ranking de 1 amostra. Android não validado até lá.

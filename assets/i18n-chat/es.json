@@ -540,5 +540,11 @@
  "－ Afastar": "－ Alejar",
  "◎ Ver todas": "◎ Ver a todas",
  "Câmera: todas na tela": "Cámara: todas en pantalla",
- "Câmera mexida por você — aperte Ver todas pra enquadrar todas": "Cámara movida por ti: toca Ver a todas para encuadrar a todas"
+ "Câmera mexida por você — aperte Ver todas pra enquadrar todas": "Cámara movida por ti: toca Ver a todas para encuadrar a todas",
+ "apelido Madame Telekom": "apodo Madame Telekom",
+ "API Deutsche Telekom / T-Systems AIFS — gpt-oss-120b (trial empresarial)": "API Deutsche Telekom / T-Systems AIFS — gpt-oss-120b (trial empresarial)",
+ "chave Deutsche Telekom T-Systems AIFS": "clave Deutsche Telekom T-Systems AIFS",
+ "telekom:SUA-CHAVE": "telekom:TU-CLAVE",
+ "🇩🇪 IA soberana europeia pra testar de verdade: endpoint OpenAI-compatível da T-Systems (Deutsche Telekom), modelo gpt-oss-120b hospedado pela Telekom na Alemanha. Trial oficial conferido em 11/12/2026: 5 milhões de tokens por 3 meses, sem cartão; depois é empresarial pago (self-service a partir de € 1.000/mês) — não é grátis pra sempre. Modelos de fronteira do catálogo são de terceiros e seguem os termos e a região deles; pra o dado ficar na Alemanha, escolha modelo hospedado pela Telekom. Sem chave pública, sem parceria nem endosso: é só mais uma madame que você loga com a sua chave. Magenta AI do aplicativo é produto de consumidor, não é esta API. Se o navegador bloquear (CORS não provado), a Sala diz — sem fingir que chamou. Não use com livro restrito nem documento pessoal.": "🇩🇪 IA soberana europea para probar de verdad: endpoint compatible con OpenAI de T-Systems (Deutsche Telekom), modelo gpt-oss-120b alojado por Telekom en Alemania. Trial oficial comprobado el 11/12/2026: 5 millones de tokens por 3 meses, sin tarjeta; después es empresarial de pago (self-service desde 1.000 €/mes) — no es gratis para siempre. Los modelos de frontera del catálogo son de terceros y siguen sus términos y región; para que el dato quede en Alemania, elige un modelo alojado por Telekom. Sin clave pública, sin alianza ni respaldo: es solo una madame más que conectas con tu clave. Magenta AI de la aplicación es producto de consumidor, no es esta API. Si el navegador bloquea (CORS no probado), la Sala lo dice — sin fingir que llamó. No uses con libro restringido ni documento personal.",
+ "Fonte oficial:": "Fuente oficial:"
 }
