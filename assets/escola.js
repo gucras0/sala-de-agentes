@@ -1,5 +1,5 @@
 let qualidadeP=null;
-function loadQualidade(){if(!qualidadeP)qualidadeP=import('./qualidade.js?v=labs111');return qualidadeP;}
+function loadQualidade(){if(!qualidadeP)qualidadeP=import('./qualidade.js?v=labs112');return qualidadeP;}
 // Tarefa simples vai pra IA barata; difícil, pra forte. Se a barata
 // falhar ou responder curto demais, a próxima sala assume.
 export const PROVIDERS = {
@@ -187,7 +187,8 @@ function withTimeout(fetchImpl,url,opts,signalExterno){
     if(e&&(e.name==='AbortError'))throw new Error('A IA demorou demais e a sala desistiu dela (timeout).');
     throw e;});
 }
-function httpError(msg,status,r){const ra=r?.headers?.get?.('retry-after');const e=new Error(msg+(ra&&/\d/.test(ra)&&!/retry/i.test(msg)?` Retry-After: ${ra}`:''));e.status=status;return e;}
+export function retryAfterSegundos(v,agora=Date.now()){const t=String(v||'').trim();if(!t)return null;if(/^\d+(\.\d+)?$/.test(t))return Math.ceil(parseFloat(t));const q=Date.parse(t);return Number.isFinite(q)?Math.max(0,Math.ceil((q-agora)/1000)):null;}
+function httpError(msg,status,r){const seg=retryAfterSegundos(r?.headers?.get?.('retry-after'));const e=new Error(msg+(seg!=null&&!/retry-after\s*[:=]\s*\d/i.test(msg)?` Retry-After: ${seg}`:''));e.status=status;e.retryAfterSegundos=seg;e.rateLimitRestante=r?.headers?.get?.('x-ratelimit-remaining')??null;e.rateLimitReset=r?.headers?.get?.('x-ratelimit-reset')??null;return e;}
 function vazioComMotivo(texto,motivo){if(!String(texto||'').trim()&&motivo&&!/^(STOP|stop|end_turn)$/.test(motivo))throw new Error('Vazio (motivo: '+motivo+') — desperdiçada.');return texto;}
 // Adaptador: content string ou lista de partes — sempre texto.
 export function textFromContent(content){
@@ -195,9 +196,7 @@ export function textFromContent(content){
   if(Array.isArray(content))return content.map(part=>typeof part==='string'?part:part?.text||'').join('');
   return content?.text||'';
 }
-// Rede/CORS no navegador vira mensagem acionável em todo formato
-// (antes só o compatível com OpenAI explicava; Gemini/Claude/Watson
-// vazavam o "Failed to fetch" cru).
+// Rede/CORS: mensagem acionável.
 async function browserCall(name,F,url,opts){
   try{return await F(url,opts);}
   catch(e){
@@ -206,8 +205,7 @@ async function browserCall(name,F,url,opts){
     throw new Error(`${name} não respondeu do navegador (conexão ou bloqueio CORS).${lan?' Endereço http na rede local a partir de página https é bloqueado pelo navegador (conteúdo misto): use localhost neste aparelho ou https no servidor local.':''}`);
   }
 }
-// Uso real de tokens da API (benchmark): usageMetadata/usage,
-// incl. cache. Sem uso = null; quem mede rotula estimativa.
+// Uso real tokens/cache; sem uso=null.
 export function usoTokensDaResposta(d){
   const u=d?.usageMetadata||d?.usage; if(!u)return null;
   const n=(...vs)=>{for(const v of vs)if(Number.isFinite(+v)&&+v>=0)return Math.round(+v);return null;};

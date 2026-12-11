@@ -3,8 +3,8 @@
 // estado; teste injeta mock. Coordenador aqui NÃO chama API: é regra
 // local determinística, zero fichinha. Message pool = histórico
 // compartilhado; rodada cega só muda visibilidade, nunca nº chamadas.
-import { PADRAO_ECONOMIA, chamadasPlanejadasEconomia, novidadeFala, LIMIAR_NOVIDADE, preflightCapLocal, CAP_DIA_PADRAO, CAP_JANELA_PADRAO } from './fichinhas.js?v=labs111';
-import { parseBatch, planejadasBatch, escolherBatch } from './batch-rodada.js?v=labs111';
+import { PADRAO_ECONOMIA, chamadasPlanejadasEconomia, novidadeFala, LIMIAR_NOVIDADE, preflightCapLocal, CAP_DIA_PADRAO, CAP_JANELA_PADRAO } from './fichinhas.js?v=labs112';
+import { parseBatch, planejadasBatch, escolherBatch } from './batch-rodada.js?v=labs112';
 
 const clamp=(v,min,max,padrao)=>Math.min(max,Math.max(min,+v||padrao));
 // Grupo = bolso: empresa+endpoint custom. Chave nunca entra aqui.
@@ -288,4 +288,38 @@ export async function simularGovernancaMock({madames=[],contexto=[],entrada='',t
   return {classe,tentadas,uteis,bloqueadasConfianca,pool,
     contrato:{teto,prioridade,paradaPrimaria:'teto',chamadasExtras:0},
     ligadoReal:false,nota:'mock governança; real só com leitura humana e medição'};
+}
+
+
+// Docs APIs — sub-orçamento/custo por madame, parada por utilidade
+// local e cache de prefixo: SÓ MOCK/conta local. Custo só com
+// usage real + preço fornecido; sem usage, custo=null e nenhuma
+// promessa de cache/economia.
+export function subOrcamentoMadamesMock({madames=[],teto=4,gastoPorMadame={}}={}){
+  const lista=Array.isArray(madames)?madames:[];
+  const base=lista.length?Math.floor(teto/lista.length):0;
+  let resto=lista.length?teto-base*lista.length:0;
+  return lista.map(m=>{
+    const nome=m.nick||m.name||m.provider||'madame';
+    const sub=base+(resto-->0?1:0);
+    const gasto=Math.max(0,+gastoPorMadame[nome]||0);
+    return {nome,subOrcamento:sub,gasto,restam:Math.max(0,sub-gasto),
+      bloqueada:gasto>=sub};
+  });
+}
+export function paradaUtilidadeLocalMock({falas=[],limiar=LIMIAR_NOVIDADE}={}){
+  const lista=(falas||[]).map(String).filter(Boolean);
+  if(lista.length<2)return {parar:false,motivo:'sem-historico',chamadasExtras:0};
+  const novidade=novidadeFala(lista.at(-1),lista.slice(0,-1));
+  return {parar:novidade<limiar,motivo:novidade<limiar?'utilidade-local-baixa':'novidade-suficiente',
+    novidade,chamadasExtras:0};
+}
+export function custoCachePrefixoMock({usage=null,precoEntradaPorMilhao=null,precoCachePorMilhao=null}={}){
+  const cached=usage?.cachedTokens;
+  if(!usage||!Number.isFinite(+cached)||precoEntradaPorMilhao==null||precoCachePorMilhao==null)
+    return {custo:null,cachedTokens:Number.isFinite(+cached)?+cached:null,
+      promessa:null,nota:'sem usage real e preço fornecido: não promete cache/custo'};
+  const economia=(+cached/1e6)*(+precoEntradaPorMilhao-+precoCachePorMilhao);
+  return {custo:economia,cachedTokens:+cached,promessa:'so-com-usage-real',
+    nota:'cache economiza token/preço, não requisição'};
 }
