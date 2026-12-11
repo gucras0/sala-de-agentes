@@ -2,14 +2,14 @@
 // Rede de IA só pelo ponto único (callProvider/assertEgressUrl em
 // escola.js). GitHub: só api.github.com/raw.githubusercontent.com,
 // com o token da pessoa, pra ler arquivo do repo dela.
-import { PROVIDERS, detectProvider, stripProviderHint, callProvider } from './escola.js?v=labs77';
-import { createVoxelWorld, setVoxel, drawVoxels, VOXEL_VIEW_DEFAULT, clampVoxelView, panVoxelView, zoomVoxelViewAt } from './voxel.js?v=labs77';
-import { IRC_TOPIC, IRC_STAFF_CHECKLIST, ircSetupCommands } from './irc.js?v=labs77';
-import { runBenchmark, benchmarkReportMarkdown } from './benchmark-madames.js?v=labs77';
-import { runSummarizer, summaryMarkdown, opcoesSumarizadora, identidadeMadame, marcarResumoAnterior } from './sumarizadora.js?v=labs77';
-import { NVIDIA_MODELOS, buscarModelosNVIDIA, modeloNVIDIAConferido } from './nvidia-catalogo.js?v=labs77';
-import { coletarDiagnostico, diagHumano, DIAG_PLUGIN_KEY, iniciarHeatmap, obterHeatmap } from './diagnostico.js?v=labs77';
-export const CHAT_VERSION='labs77';
+import { PROVIDERS, detectProvider, stripProviderHint, callProvider } from './escola.js?v=labs78';
+import { createVoxelWorld, setVoxel, drawVoxels, VOXEL_VIEW_DEFAULT, clampVoxelView, panVoxelView, zoomVoxelViewAt } from './voxel.js?v=labs78';
+import { IRC_TOPIC, IRC_STAFF_CHECKLIST, ircSetupCommands } from './irc.js?v=labs78';
+import { runBenchmark, benchmarkReportMarkdown } from './benchmark-madames.js?v=labs78';
+import { runSummarizer, summaryMarkdown, opcoesSumarizadora, identidadeMadame, marcarResumoAnterior } from './sumarizadora.js?v=labs78';
+import { NVIDIA_MODELOS, buscarModelosNVIDIA, modeloNVIDIAConferido } from './nvidia-catalogo.js?v=labs78';
+import { coletarDiagnostico, diagHumano, DIAG_PLUGIN_KEY, iniciarHeatmap, obterHeatmap } from './diagnostico.js?v=labs78';
+export const CHAT_VERSION='labs78';
 
 export function parsePool(text){
   const out=[];
@@ -493,7 +493,7 @@ if(typeof document!=='undefined'){
   // Catálogo FreeLLMs labs63: todos os provedores, sem exceção.
   const sel=$('freellms-provider');
   if(sel){let FREELLMS_PROVIDERS=[],FREELLMS_URL='https://freellms.org/?free=1&nocard=1',freellmsById=()=>null;
-    const loadCat=async()=>{if(FREELLMS_PROVIDERS.length)return;const m=await import('./freellms-catalogo.js?v=labs77');FREELLMS_PROVIDERS=m.FREELLMS_PROVIDERS;FREELLMS_URL=m.FREELLMS_URL;freellmsById=m.freellmsById;for(const pr of FREELLMS_PROVIDERS){const o=document.createElement('option');o.value=pr.id;o.textContent=pr.name+' — '+pr.limit+' · rota/CORS não provados';sel.append(o);}sync();};
+    const loadCat=async()=>{if(FREELLMS_PROVIDERS.length)return;const m=await import('./freellms-catalogo.js?v=labs78');FREELLMS_PROVIDERS=m.FREELLMS_PROVIDERS;FREELLMS_URL=m.FREELLMS_URL;freellmsById=m.freellmsById;for(const pr of FREELLMS_PROVIDERS){const o=document.createElement('option');o.value=pr.id;o.textContent=pr.name+' — '+pr.limit+' · rota/CORS não provados';sel.append(o);}sync();};
     $('freellms')?.addEventListener('toggle',e=>{if(e.target.open)loadCat();});sel.addEventListener('focus',loadCat);
     const sync=()=>{const pr=freellmsById(sel.value);if(!pr)return;$('freellms-info').textContent=pr.name+': limite relatado '+pr.limit+'. '+(pr.endpoint?'Endereço OpenAI-compatível preenchido, CORS não provado.':'Sem endereço provado: cole a Base URL da página do modelo no catálogo.')+' Modelos de exemplo: '+pr.models.join(', ')+'. Qualquer outro modelo do catálogo: digite o ID.';
       $('freellms-model').value=pr.models[0]||'';$('freellms-base').value=pr.endpoint?pr.endpoint.replace(/\/chat\/completions$/,''):'';
@@ -638,6 +638,7 @@ if(typeof document!=='undefined'){
   restaurarChaves();bindAgentInputs();renderPool();
   $('keys').addEventListener('input',()=>{renderPool();salvarChaves();});
   if($('abrir-chaves'))$('abrir-chaves').onclick=abrirChaves;
+  if($('tutorial-chaves'))$('tutorial-chaves').addEventListener('toggle',async e=>{if(!e.target.open)return;try{const m=await import('./tutorial-chaves.js?v=labs78');m.montarTutorialChaves(document);}catch{const c=$('tutorial-chaves-lista');if(c)c.textContent='Tutorial não carregou. Recarregue a página e tente de novo.';}});
   if($('abrir-tutorial'))$('abrir-tutorial').onclick=()=>{const m=$('mais-opcoes');if(m)m.open=true;const t=$('tutorial-google');if(t){t.open=true;t.scrollIntoView({block:'start'});}};
   if($('apagar-chaves'))$('apagar-chaves').onclick=()=>{if(!confirm('Apagar todas as chaves guardadas neste aparelho?'))return;try{localStorage.removeItem(KEYS_STORE);}catch{}document.querySelectorAll('.agent-key,.agent-project').forEach(el=>el.value='');if($('keys'))$('keys').value='';if($('freellms-key'))$('freellms-key').value='';if($('proprio-chave'))$('proprio-chave').value='';renderPool();const st=$('chaves-status');if(st)st.textContent='Chaves apagadas deste aparelho.';say('sistema','chaves apagadas deste aparelho','sistema');};
   $('send').onclick=()=>{ const v=$('msg').value.trim(); if(!v)return; say($('nick').value||'gustavo',v); $('msg').value=''; };
@@ -1029,7 +1030,7 @@ if(typeof document!=='undefined'){
    if(mt){try{mt.checked=localStorage.getItem('sala-musica-on')!=='0';}catch{}
     let music=null,musicP=null;
     const loadMusic=()=>{if(music||musicP||!mt.checked)return;
-      musicP=import('./musica.js?v=labs77').then(m=>{music=m.createMusic({bgMount:$('music')});music.setEnabled(mt.checked);}).catch(()=>{});};
+      musicP=import('./musica.js?v=labs78').then(m=>{music=m.createMusic({bgMount:$('music')});music.setEnabled(mt.checked);}).catch(()=>{});};
     mt.onchange=()=>{try{localStorage.setItem('sala-musica-on',mt.checked?'1':'0');}catch{}
       if(mt.checked)loadMusic();else music?.setEnabled(false);};
     if(mt.checked){const idle=window.requestIdleCallback||(f=>setTimeout(f,1200));idle(loadMusic);
@@ -1037,5 +1038,5 @@ if(typeof document!=='undefined'){
         for(const ev of['pointerdown','keydown'])window.removeEventListener(ev,first);};
       for(const ev of['pointerdown','keydown'])window.addEventListener(ev,first,{passive:true});}}}
   renderPool(); render(); lines();
-  import('./atualizacao.js?v=labs77').then(m=>{m.restaurarRascunho();m.vigiarAtualizacao();}).catch(()=>{});
+  import('./atualizacao.js?v=labs78').then(m=>{m.restaurarRascunho();m.vigiarAtualizacao();}).catch(()=>{});
 }

@@ -2,7 +2,7 @@
 // qualidade.js (23,9 KB, mesmo arquivo nos dois repos) só entra
 // quando há chamada de verdade — fora do caminho da abertura.
 let qualidadeP=null;
-function loadQualidade(){if(!qualidadeP)qualidadeP=import('./qualidade.js?v=labs77');return qualidadeP;}
+function loadQualidade(){if(!qualidadeP)qualidadeP=import('./qualidade.js?v=labs78');return qualidadeP;}
 // Tarefa simples vai pra IA barata; difícil, pra forte. Se a barata
 // falhar ou responder curto demais, a próxima sala assume.
 export const PROVIDERS = {
@@ -26,13 +26,14 @@ export const PROVIDERS = {
   aion:{name:'Aion Labs',api:'openai-compatible',endpoint:'https://api.aionlabs.ai/v1/chat/completions',tiers:{cheap:'aion-labs/aion-rp-llama-3.1-8b',mid:'aion-labs/aion-rp-llama-3.1-8b',strong:'aion-labs/aion-rp-llama-3.1-8b'},cost:{cheap:1,mid:1,strong:1}},
   custom:{name:'API compatível com OpenAI',api:'openai-compatible',endpoint:'',chatUrl:'',tiers:{cheap:'',mid:'',strong:''},cost:{cheap:2,mid:2,strong:2}},
 };
+for(const[id,endpoint,model]of[['perplexity','https://api.perplexity.ai','sonar'],['qwen','https://dashscope-intl.aliyuncs.com/compatible-mode/v1','qwen-flash'],['kimi','https://api.moonshot.ai/v1','kimi-k3.1-pro'],['minimax','https://api.minimax.io/v1','MiniMax-M2.7'],['fireworks','https://api.fireworks.ai/inference/v1','accounts/fireworks/models/gpt-oss-120b'],['scaleway','https://api.scaleway.ai/v1','gpt-oss-120b']])PROVIDERS[id]={name:id,api:'openai-compatible',endpoint:endpoint+'/chat/completions',tiers:{cheap:model,mid:model,strong:model},cost:{cheap:2,mid:2,strong:2}};
 // Um campo só: a empresa é detectada pelo formato/prefixo da chave.
 // Sem seletor. Chave nunca sai da aba; detecção é local, sem sondar
 // empresa nenhuma com a chave da pessoa. Desconhecida = null (dito
 // na tela), nunca chutada pra outra empresa.
 export function stripProviderHint(raw=''){
   const k=String(raw||'').trim().replace(/^Bearer\s+/i,'');
-  const m=k.match(/^(telekom|tsystems|aifs|gemini|cerebras|sambanova|github|cloudflare|huggingface|mistral|watson|ollamacloud|kilo|agnes|ovh|modelscope|llm7|zai|aion|cohere|glhf|siliconflow|chutes|opencodezen|openrouter|nvidia|groq|xai|deepseek|chatgpt|claude|custom|aion):(.+)$/i);
+  const m=k.match(/^(telekom|tsystems|aifs|gemini|cerebras|sambanova|github|cloudflare|huggingface|mistral|watson|ollamacloud|kilo|agnes|ovh|modelscope|llm7|zai|aion|cohere|glhf|siliconflow|chutes|opencodezen|perplexity|qwen|kimi|minimax|fireworks|scaleway|openrouter|nvidia|groq|xai|deepseek|chatgpt|claude|custom|aion):(.+)$/i);
   return m?{provider:({tsystems:'telekom',aifs:'telekom'})[m[1].toLowerCase()]||m[1].toLowerCase(),key:m[2].trim()}:{provider:null,key:k};
 }
 
@@ -59,6 +60,8 @@ export function detectProvider(raw=''){
   if(/^nvapi-/.test(k))return 'nvidia';
   if(/^gsk_/.test(k))return 'groq';
   if(/^xai-/.test(k))return 'xai';
+  if(/^pplx-/.test(k))return 'perplexity';
+  if(/^fw_/.test(k))return 'fireworks';
   if(/^cskb?-/.test(k))return 'cerebras';
   if(/^hf_/.test(k))return 'huggingface';
   if(/^(ghp|gho|ghu|ghs|ghr)_/.test(k)||/^github_pat_/.test(k))return 'github';
