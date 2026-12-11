@@ -1,12 +1,12 @@
 # Aula degli Agenti
 
-> **Versione finale labs110 — Sala de Agentes pubblicata in 37 lingue. Android testato in un campo specifico, non convalidato del tutto.**
+> **Versione finale labs111 — Sala de Agentes pubblicata in 37 lingue. Android testato in un campo specifico, non convalidato del tutto.**
 
 [pt](README.md) · [gn](README.gn.md) · [en](README.en.md) · [es](README.es.md) · [fr](README.fr.md) · [ar](README.ar.md) · [da](README.da.md) · [de](README.de.md) · [zh](README.zh.md) · [ja](README.ja.md) · [ru](README.ru.md) · [sl](README.sl.md) · [uk](README.uk.md) · [az](README.az.md) · [it](README.it.md) · [rm](README.rm.md) · [fa](README.fa.md) · [af](README.af.md) · [zu](README.zu.md) · [xh](README.xh.md) · [id](README.id.md) · [eo](README.eo.md) · [sv](README.sv.md) · [ga](README.ga.md) · [jv](README.jv.md) · [zh-TW](README.zh-TW.md) · [hi](README.hi.md) · [ko](README.ko.md) · [tr](README.tr.md) · [vi](README.vi.md) · [th](README.th.md) · [pl](README.pl.md) · [nl](README.nl.md) · [he](README.he.md) · [tup](README.tup.md) · [sux](README.sux.md) · [ms](README.ms.md)
 
 **Scuola di IA nel browser: quella economica risolve il semplice, la forte allena la debole sui tuoi contenuti. Risparmia i tuoi token.**
 
-Licenza AGPL-3.0-or-later · 37 lingue · versione labs110 · codice aperto
+Licenza AGPL-3.0-or-later · 37 lingue · versione labs111 · codice aperto
 
 ## [▶ Usala ora](https://gucras0.github.io/sala-de-agentes/)
 
@@ -81,7 +81,7 @@ Un progetto di Rubik's Cube Human Rights. Codice aperto.
 
 ## Limiti onesti e come provare
 
-Sito ?v=labs110, 37 lingue. Software pronto perché la comunità lo provi: installare i pacchetti su una macchina vera e provare con chiave vera su Android è ancora prova della comunità — se si rompe, apri un ticket con dispositivo + passo in cui si è fermato. Pacchetti sciolti, senza repository APT/OBS e senza firma Windows/Apple. Android/iOS: nel browser, senza installare. TempleOS è rimasto fuori: non ha rete.
+Sito ?v=labs111, 37 lingue. Software pronto perché la comunità lo provi: installare i pacchetti su una macchina vera e provare con chiave vera su Android è ancora prova della comunità — se si rompe, apri un ticket con dispositivo + passo in cui si è fermato. Pacchetti sciolti, senza repository APT/OBS e senza firma Windows/Apple. Android/iOS: nel browser, senza installare. TempleOS è rimasto fuori: non ha rete.
 
 ## Roadmap
 
@@ -122,8 +122,8 @@ Sito ?v=labs110, 37 lingue. Software pronto perché la comunità lo provi: insta
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
 - Qwen (Alibaba)
-<!-- labs110-i18n -->
-## 💬 Sala delle signore — labs110
+<!-- labs111-i18n -->
+## 💬 Sala delle signore — labs111
 
 [chat.html](https://gucras0.github.io/sala-de-agentes/chat.html) · [📖 Tutorial di Google — chiave gratuita e l'intera Sala, passo dopo passo sul telefono](docs/i18n/it.md) · [CHANGELOG.it.md](CHANGELOG.it.md)
 

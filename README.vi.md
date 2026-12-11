@@ -1,12 +1,12 @@
 # Phòng Tác nhân
 
-> **Phiên bản cuối labs110 — Sala de Agentes được xuất bản bằng 37 ngôn ngữ. Android đã được thử nghiệm tại hiện trường cụ thể, chưa được xác thực đầy đủ.**
+> **Phiên bản cuối labs111 — Sala de Agentes được xuất bản bằng 37 ngôn ngữ. Android đã được thử nghiệm tại hiện trường cụ thể, chưa được xác thực đầy đủ.**
 
 [pt](README.md) · [gn](README.gn.md) · [en](README.en.md) · [es](README.es.md) · [fr](README.fr.md) · [ar](README.ar.md) · [da](README.da.md) · [de](README.de.md) · [zh](README.zh.md) · [ja](README.ja.md) · [ru](README.ru.md) · [sl](README.sl.md) · [uk](README.uk.md) · [az](README.az.md) · [it](README.it.md) · [rm](README.rm.md) · [fa](README.fa.md) · [af](README.af.md) · [zu](README.zu.md) · [xh](README.xh.md) · [id](README.id.md) · [eo](README.eo.md) · [sv](README.sv.md) · [ga](README.ga.md) · [jv](README.jv.md) · [zh-TW](README.zh-TW.md) · [hi](README.hi.md) · [ko](README.ko.md) · [tr](README.tr.md) · [vi](README.vi.md) · [th](README.th.md) · [pl](README.pl.md) · [nl](README.nl.md) · [he](README.he.md) · [tup](README.tup.md) · [sux](README.sux.md) · [ms](README.ms.md)
 
 **Trường AI trong trình duyệt: AI rẻ giải quyết việc đơn giản, AI mạnh huấn luyện AI yếu bằng nội dung của bạn. Tiết kiệm token của bạn.**
 
-Giấy phép AGPL-3.0-or-later · 37 ngôn ngữ · phiên bản labs110 · mã nguồn mở
+Giấy phép AGPL-3.0-or-later · 37 ngôn ngữ · phiên bản labs111 · mã nguồn mở
 
 ## [▶ Dùng ngay](https://gucras0.github.io/sala-de-agentes/)
 
@@ -81,7 +81,7 @@ Một dự án của Rubik's Cube Human Rights. Mã nguồn mở.
 
 ## Giới hạn trung thực và cách thử
 
-Trang ?v=labs110, 37 ngôn ngữ. Phần mềm sẵn sàng để cộng đồng thử: cài các gói lên máy thật và thử bằng khóa thật trên Android vẫn là thử nghiệm của cộng đồng — hỏng thì mở phiếu với thiết bị + bước bị dừng. Các gói rời, không có kho APT/OBS và không có chữ ký Windows/Apple. Android/iOS: trong trình duyệt, không cần cài. TempleOS ở lại bên ngoài: không có mạng.
+Trang ?v=labs111, 37 ngôn ngữ. Phần mềm sẵn sàng để cộng đồng thử: cài các gói lên máy thật và thử bằng khóa thật trên Android vẫn là thử nghiệm của cộng đồng — hỏng thì mở phiếu với thiết bị + bước bị dừng. Các gói rời, không có kho APT/OBS và không có chữ ký Windows/Apple. Android/iOS: trong trình duyệt, không cần cài. TempleOS ở lại bên ngoài: không có mạng.
 
 ## Roadmap
 
@@ -122,8 +122,8 @@ Trang ?v=labs110, 37 ngôn ngữ. Phần mềm sẵn sàng để cộng đồng 
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
 - Qwen (Alibaba)
-<!-- labs110-i18n -->
-## 💬 Phòng các quý cô — labs110
+<!-- labs111-i18n -->
+## 💬 Phòng các quý cô — labs111
 
 [chat.html](https://gucras0.github.io/sala-de-agentes/chat.html) · [📖 Hướng dẫn Google — khóa miễn phí và toàn bộ phòng, từng bước trên điện thoại](docs/i18n/vi.md) · [CHANGELOG.vi.md](CHANGELOG.vi.md)
 

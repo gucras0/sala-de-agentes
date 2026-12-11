@@ -1,12 +1,12 @@
 # एजेंट कक्षा
 
-> **अंतिम संस्करण labs110 — Sala de Agentes 37 भाषाओं में प्रकाशित। Android विशिष्ट क्षेत्र में परीक्षण किया गया, पूरी तरह सत्यापित नहीं।**
+> **अंतिम संस्करण labs111 — Sala de Agentes 37 भाषाओं में प्रकाशित। Android विशिष्ट क्षेत्र में परीक्षण किया गया, पूरी तरह सत्यापित नहीं।**
 
 [pt](README.md) · [gn](README.gn.md) · [en](README.en.md) · [es](README.es.md) · [fr](README.fr.md) · [ar](README.ar.md) · [da](README.da.md) · [de](README.de.md) · [zh](README.zh.md) · [ja](README.ja.md) · [ru](README.ru.md) · [sl](README.sl.md) · [uk](README.uk.md) · [az](README.az.md) · [it](README.it.md) · [rm](README.rm.md) · [fa](README.fa.md) · [af](README.af.md) · [zu](README.zu.md) · [xh](README.xh.md) · [id](README.id.md) · [eo](README.eo.md) · [sv](README.sv.md) · [ga](README.ga.md) · [jv](README.jv.md) · [zh-TW](README.zh-TW.md) · [hi](README.hi.md) · [ko](README.ko.md) · [tr](README.tr.md) · [vi](README.vi.md) · [th](README.th.md) · [pl](README.pl.md) · [nl](README.nl.md) · [he](README.he.md) · [tup](README.tup.md) · [sux](README.sux.md) · [ms](README.ms.md)
 
 **ब्राउज़र में AI का स्कूल: सस्ता आसान काम निपटाता है, मज़बूत कमज़ोर को आपके कंटेंट पर प्रशिक्षित करता है। आपके टोकन बचाता है।**
 
-AGPL-3.0-or-later लाइसेंस · 37 भाषाएँ · संस्करण labs110 · खुला स्रोत
+AGPL-3.0-or-later लाइसेंस · 37 भाषाएँ · संस्करण labs111 · खुला स्रोत
 
 ## [▶ अभी इस्तेमाल करें](https://gucras0.github.io/sala-de-agentes/)
 
@@ -81,7 +81,7 @@ Rubik's Cube Human Rights का एक प्रोजेक्ट। ओपन
 
 ## ईमानदार सीमाएँ और कैसे परीक्षण करें
 
-साइट ?v=labs110, 37 भाषाएँ। समुदाय के परीक्षण के लिए तैयार सॉफ़्टवेयर: पैकेज असली मशीन पर इंस्टॉल करना और Android पर असली कुंजी से परीक्षण करना अभी समुदाय का परीक्षण है — टूटा तो डिवाइस + वह चरण जहाँ रुका, के साथ टिकट खोलें। पैकेज अलग-अलग हैं, APT/OBS रिपॉज़िटरी नहीं और Windows/Apple हस्ताक्षर नहीं। Android/iOS: ब्राउज़र में, बिना इंस्टॉल किए। TempleOS बाहर रहा: इसका नेटवर्क नहीं है।
+साइट ?v=labs111, 37 भाषाएँ। समुदाय के परीक्षण के लिए तैयार सॉफ़्टवेयर: पैकेज असली मशीन पर इंस्टॉल करना और Android पर असली कुंजी से परीक्षण करना अभी समुदाय का परीक्षण है — टूटा तो डिवाइस + वह चरण जहाँ रुका, के साथ टिकट खोलें। पैकेज अलग-अलग हैं, APT/OBS रिपॉज़िटरी नहीं और Windows/Apple हस्ताक्षर नहीं। Android/iOS: ब्राउज़र में, बिना इंस्टॉल किए। TempleOS बाहर रहा: इसका नेटवर्क नहीं है।
 
 ## Roadmap
 
@@ -122,8 +122,8 @@ Rubik's Cube Human Rights का एक प्रोजेक्ट। ओपन
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
 - Qwen (Alibaba)
-<!-- labs110-i18n -->
-## 💬 महिलाओं का कक्ष — labs110
+<!-- labs111-i18n -->
+## 💬 महिलाओं का कक्ष — labs111
 
 [chat.html](https://gucras0.github.io/sala-de-agentes/chat.html) · [📖 Google ट्यूटोरियल — मुफ़्त कुंजी और पूरा कक्ष, फ़ोन पर चरण-दर-चरण](docs/i18n/hi.md) · [CHANGELOG.hi.md](CHANGELOG.hi.md)
 
