@@ -3,8 +3,8 @@
 // estado; teste injeta mock. Coordenador aqui NÃO chama API: é regra
 // local determinística, zero fichinha. Message pool = histórico
 // compartilhado; rodada cega só muda visibilidade, nunca nº chamadas.
-import { PADRAO_ECONOMIA, chamadasPlanejadasEconomia, novidadeFala, LIMIAR_NOVIDADE, preflightCapLocal, CAP_DIA_PADRAO, CAP_JANELA_PADRAO } from './fichinhas.js?v=labs110';
-import { parseBatch, planejadasBatch, escolherBatch } from './batch-rodada.js?v=labs110';
+import { PADRAO_ECONOMIA, chamadasPlanejadasEconomia, novidadeFala, LIMIAR_NOVIDADE, preflightCapLocal, CAP_DIA_PADRAO, CAP_JANELA_PADRAO } from './fichinhas.js?v=labs111';
+import { parseBatch, planejadasBatch, escolherBatch } from './batch-rodada.js?v=labs111';
 
 const clamp=(v,min,max,padrao)=>Math.min(max,Math.max(min,+v||padrao));
 // Grupo = bolso: empresa+endpoint custom. Chave nunca entra aqui.
@@ -207,4 +207,85 @@ export async function simularCoordenacaoMock({madames=[],contexto=[],rodadas=1,t
     leituraHumana:{separada:true,feita:false,
       nota:'qualidade/valor só leitura humana separada, fora do mock'},
     nota:'mock conta requisição; não decide valor do debate'};
+}
+
+
+// NegotiationGym/IBM governança — SÓ MOCK, não ligado ao real.
+// Lições: teto é parada primária; auto-ajuste de prompt local por
+// novidade (0 chamada); parse isolado tolerante; canal público só
+// resumo local, privado não vaza; contrato orçamento com
+// prioridade/confiança; planner classifica uma-resolve×debate por
+// regra local; sobra realoca no mesmo bolso sem furar cap;
+// confiança de novidade bloqueia terceira chamada. Sem leitura
+// humana/medição, nada disto entra na conversa real.
+export function autoAjustePromptLocal({promptBase='',falas=[],limiar=LIMIAR_NOVIDADE}={}){
+  const lista=(falas||[]).map(String).filter(Boolean);
+  const ultima=lista.at(-1)||'';
+  const novidade=lista.length>1?novidadeFala(ultima,lista.slice(0,-1)):1;
+  const ajustar=lista.length>1&&novidade<limiar;
+  return {chamadasExtras:0,novidade,ajustou:ajustar,
+    prompt:ajustar?String(promptBase)+'\n[auto-ajuste local: traga fato novo, discorde com prova ou diga nada novo; não repita]'
+      :String(promptBase),
+    paradaPrimaria:'teto'};
+}
+export function parseVozesToleranteMock(texto,nomes=[]){
+  const lista=(nomes||[]).filter(Boolean); const bruto=String(texto||'');
+  const re=/^(?:===\s*(.+?)\s*===|\*\*(.+?)\*\*|#{1,3}\s*(.+?)|(.+?):)\s*$/gm;
+  const partes=[];let m,ultimo=null;
+  while((m=re.exec(bruto))){
+    const nome=(m[1]||m[2]||m[3]||m[4]||'').trim();
+    const canon=lista.find(n=>n.toLowerCase()===nome.toLowerCase());
+    if(!canon)continue;
+    if(ultimo)partes.push({nome:ultimo.nome,texto:bruto.slice(ultimo.fim,m.index).trim()});
+    ultimo={nome:canon,fim:re.lastIndex};
+  }
+  if(ultimo)partes.push({nome:ultimo.nome,texto:bruto.slice(ultimo.fim).trim()});
+  const validas=partes.filter(p=>p.texto);
+  return validas.length>=2?validas:null;
+}
+export function resumoCanaisLocalMock({publico=[],privado=[]}={}){
+  const pub=(publico||[]).map(String).filter(Boolean);
+  return {chamadasExtras:0,publicoResumo:pub.join(' '),
+    privadoForaDoResumo:true,privadoItens:(privado||[]).length};
+}
+export function classificarGovernancaMock({entrada='',contexto=[],prioridade='normal',confiancaNovidade=1}={}){
+  const texto=String(entrada||'');
+  const complexo=texto.length>280||(contexto||[]).length>3||/\b(código|audite|compare|risco|decida)\b/i.test(texto);
+  const modo=complexo?'debate':'uma-resolve';
+  return {modo,prioridade,confiancaNovidade,
+    motivo:complexo?'complexidade local':'regra local: uma madame resolve',
+    chamadasExtras:0};
+}
+export function realocarOrcamentoMock({bolsos={},gasto={},capDia=CAP_DIA_PADRAO}={}){
+  const saida={};
+  for(const [bolso,planejado] of Object.entries(bolsos||{})){
+    const usado=Math.max(0,+gasto?.[bolso]||0);
+    const sobra=Math.max(0,Math.min(+planejado||0,capDia-usado));
+    saida[bolso]={planejado:+planejado||0,usado,realocavelMesmoBolso:sobra,
+      tetoBolso:capDia,furaCap:usado+sobra>capDia};
+  }
+  return {bolsos:saida,chamadasExtras:0,realocaEntreBolsos:false};
+}
+export async function simularGovernancaMock({madames=[],contexto=[],entrada='',teto=4,
+  prioridade='normal',responder}={}){
+  const lista=Array.isArray(madames)?madames:[];
+  const classe=classificarGovernancaMock({entrada,contexto,prioridade});
+  const alvo=classe.modo==='uma-resolve'?lista.slice(0,1):lista;
+  const pool=[];let tentadas=0,uteis=0,bloqueadasConfianca=0;
+  const falas=[];
+  for(const m of alvo){
+    if(tentadas>=teto)break; // teto: parada primária
+    if(tentadas>=2&&falas.length>=2){
+      const nov=novidadeFala(falas.at(-1),falas.slice(0,-1));
+      if(nov<LIMIAR_NOVIDADE){bloqueadasConfianca++;break;}
+    }
+    const ajuste=autoAjustePromptLocal({promptBase:entrada,falas});
+    tentadas++;
+    const texto=await responder({...m,prompt:ajuste.prompt,prioridade,
+      contrato:{teto,prioridade,paradaPrimaria:'teto'}},pool,tentadas-1);
+    if(String(texto||'').trim()){uteis++;falas.push(String(texto));pool.push({de:m.nick||m.name,texto});}
+  }
+  return {classe,tentadas,uteis,bloqueadasConfianca,pool,
+    contrato:{teto,prioridade,paradaPrimaria:'teto',chamadasExtras:0},
+    ligadoReal:false,nota:'mock governança; real só com leitura humana e medição'};
 }
