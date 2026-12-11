@@ -702,5 +702,11 @@
  "Orçamento do dia neste aparelho": "Dagens budget på den här enheten",
  "chamada(s) hoje": "samtal i dag",
  "esta conversa vai fazer até": "den här konversationen kommer att göra upp till",
- "total até": "totalt upp till"
+ "total até": "totalt upp till",
+ "Benchmark do debate (requisições, tokens, tempo, qualidade)": "Benchmark för debatten (förfrågningar, tokens, tid, kvalitet)",
+ "Sem cookie de rastreio. Feedback só com opt-in agregado, sem nome, chave, conversa, IP ou fingerprint. Do Not Track/Global Privacy Control desligam sempre.": "Ingen spårningscookie. Feedback endast med aggregerat opt-in, utan namn, nyckel, konversation, IP eller fingerprint. Do Not Track/Global Privacy Control stänger alltid av.",
+ "Copiar medição do debate": "Kopiera debattmätningen",
+ "sem medição ainda — abra a sala e o número aparece aqui, medido neste aparelho.": "ingen mätning ännu — öppna rummet så visas siffran här, uppmätt på den här enheten.",
+ "Qualidade: conclusão válida, novidade das falas, sem eco nem erro. Tokens são estimativa por caracteres, nunca medição do provedor.": "Kvalitet: giltig slutsats, nyhetsvärde i inläggen, utan eko eller fel. Tokens är en uppskattning utifrån tecken, aldrig leverantörens mätning.",
+ "Antes/depois por versão, neste aparelho": "Före/efter per version, på den här enheten"
 }

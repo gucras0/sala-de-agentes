@@ -702,5 +702,11 @@
  "Orçamento do dia neste aparelho": "Budget dal di sin quest apparat",
  "chamada(s) hoje": "clamada(s) oz",
  "esta conversa vai fazer até": "questa conversaziun vegn a far fin a",
- "total até": "total fin a"
+ "total até": "total fin a",
+ "Benchmark do debate (requisições, tokens, tempo, qualidade)": "Benchmark da la debatta (dumondas, tokens, temp, qualitad)",
+ "Sem cookie de rastreio. Feedback só com opt-in agregado, sem nome, chave, conversa, IP ou fingerprint. Do Not Track/Global Privacy Control desligam sempre.": "Nagin cookie da tracciar. Feedback mo cun opt-in aggregà, senza num, clav, conversaziun, IP u fingerprint. Do Not Track/Global Privacy Control stizzan adina.",
+ "Copiar medição do debate": "Copiar la mesiraziun da la debatta",
+ "sem medição ainda — abra a sala e o número aparece aqui, medido neste aparelho.": "anc nagina mesiraziun — avri la stanza ed il dumber cumpara qua, mesirà sin quest apparat.",
+ "Qualidade: conclusão válida, novidade das falas, sem eco nem erro. Tokens são estimativa por caracteres, nunca medição do provedor.": "Qualitad: conclusiun valaivla, novitad da las intervenziuns, senza eco ni sbagls. Ils tokens èn ina stimaziun tenor caracters, mai ina mesiraziun dal provedider.",
+ "Antes/depois por versão, neste aparelho": "Avant/suenter tenor versiun, sin quest apparat"
 }

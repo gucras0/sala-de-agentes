@@ -702,5 +702,11 @@
  "Orçamento do dia neste aparelho": "Bu cihazda günün bütçesi",
  "chamada(s) hoje": "bugün çağrı(lar)",
  "esta conversa vai fazer até": "bu konuşma en fazla",
- "total até": "toplam en fazla"
+ "total até": "toplam en fazla",
+ "Benchmark do debate (requisições, tokens, tempo, qualidade)": "Tartışma benchmark'ı (istekler, tokenlar, süre, kalite)",
+ "Sem cookie de rastreio. Feedback só com opt-in agregado, sem nome, chave, conversa, IP ou fingerprint. Do Not Track/Global Privacy Control desligam sempre.": "İzleme çerezi yok. Geri bildirim yalnızca toplu opt-in ile, ad, anahtar, konuşma, IP veya fingerprint olmadan. Do Not Track/Global Privacy Control her zaman kapatır.",
+ "Copiar medição do debate": "Tartışma ölçümünü kopyala",
+ "sem medição ainda — abra a sala e o número aparece aqui, medido neste aparelho.": "henüz ölçüm yok — odayı açın ve sayı burada görünsün, bu cihazda ölçülmüştür.",
+ "Qualidade: conclusão válida, novidade das falas, sem eco nem erro. Tokens são estimativa por caracteres, nunca medição do provedor.": "Kalite: geçerli sonuç, konuşmaların yeniliği, yankı da hata da yok. Tokenlar karakterlere göre tahmindir, asla sağlayıcının ölçümü değildir.",
+ "Antes/depois por versão, neste aparelho": "Sürüme göre öncesi/sonrası, bu cihazda"
 }

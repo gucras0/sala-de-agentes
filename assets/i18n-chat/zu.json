@@ -702,5 +702,11 @@
  "Orçamento do dia neste aparelho": "Isabelomali sosuku kule divayisi",
  "chamada(s) hoje": "izingcingo namuhla",
  "esta conversa vai fazer até": "le ngxoxo izokwenza kuze kufike ku",
- "total até": "isamba kuze kufike ku"
+ "total até": "isamba kuze kufike ku",
+ "Benchmark do debate (requisições, tokens, tempo, qualidade)": "I-benchmark yenkulumo-mpikiswano (izicelo, amathokheni, isikhathi, ikhwalithi)",
+ "Sem cookie de rastreio. Feedback só com opt-in agregado, sem nome, chave, conversa, IP ou fingerprint. Do Not Track/Global Privacy Control desligam sempre.": "Ayikho ikhukhi yokulandelela. Impendulo kuphela nge-opt-in ehlanganisiwe, ngaphandle kwegama, ukhiye, ingxoxo, i-IP noma i-fingerprint. I-Do Not Track/Global Privacy Control ihlala icisha.",
+ "Copiar medição do debate": "Kopisha ukukalwa kwenkulumo-mpikiswano",
+ "sem medição ainda — abra a sala e o número aparece aqui, medido neste aparelho.": "akukho ukukala okwamanje — vula igumbi futhi inombolo izovela lapha, ikalwe kule divayisi.",
+ "Qualidade: conclusão válida, novidade das falas, sem eco nem erro. Tokens são estimativa por caracteres, nunca medição do provedor.": "Ikhwalithi: isiphetho esivumelekile, ubusha bezinkulumo, ngaphandle kwe-echo nephutha. Amathokheni ayisilinganiso ngezinhlamvu, akulokothi kube ukukala komhlinzeki.",
+ "Antes/depois por versão, neste aparelho": "Ngaphambi/ngemuva ngenguqulo, kule divayisi"
 }

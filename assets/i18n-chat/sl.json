@@ -702,5 +702,11 @@
  "Orçamento do dia neste aparelho": "Dnevni proračun v tej napravi",
  "chamada(s) hoje": "klic(i) danes",
  "esta conversa vai fazer até": "ta pogovor bo opravil do",
- "total até": "skupaj do"
+ "total até": "skupaj do",
+ "Benchmark do debate (requisições, tokens, tempo, qualidade)": "Benchmark razprave (zahteve, tokeni, čas, kakovost)",
+ "Sem cookie de rastreio. Feedback só com opt-in agregado, sem nome, chave, conversa, IP ou fingerprint. Do Not Track/Global Privacy Control desligam sempre.": "Brez sledilnih piškotkov. Povratne informacije samo z združenim soglasjem (opt-in), brez imena, ključa, pogovora, IP-ja ali prstnega odtisa. Do Not Track/Global Privacy Control vedno izklopita.",
+ "Copiar medição do debate": "Kopiraj meritev razprave",
+ "sem medição ainda — abra a sala e o número aparece aqui, medido neste aparelho.": "še ni meritve — odprite sobo in številka se bo pojavila tukaj, izmerjena v tej napravi.",
+ "Qualidade: conclusão válida, novidade das falas, sem eco nem erro. Tokens são estimativa por caracteres, nunca medição do provedor.": "Kakovost: veljaven zaključek, novost izjav, brez odmeva in napak. Tokeni so ocena po znakih, nikoli meritev ponudnika.",
+ "Antes/depois por versão, neste aparelho": "Pred/po po različici, v tej napravi"
 }

@@ -702,5 +702,11 @@
  "Orçamento do dia neste aparelho": "Orçamento do dia neste aparelho",
  "chamada(s) hoje": "chamada(s) hoje",
  "esta conversa vai fazer até": "esta conversa vai fazer até",
- "total até": "total até"
+ "total até": "total até",
+ "Benchmark do debate (requisições, tokens, tempo, qualidade)": "Benchmark do debate (requisições, tokens, tempo, qualidade)",
+ "Sem cookie de rastreio. Feedback só com opt-in agregado, sem nome, chave, conversa, IP ou fingerprint. Do Not Track/Global Privacy Control desligam sempre.": "Sem cookie de rastreio. Feedback só com opt-in agregado, sem nome, chave, conversa, IP ou fingerprint. Do Not Track/Global Privacy Control desligam sempre.",
+ "Copiar medição do debate": "Copiar medição do debate",
+ "sem medição ainda — abra a sala e o número aparece aqui, medido neste aparelho.": "sem medição ainda — abra a sala e o número aparece aqui, medido neste aparelho.",
+ "Qualidade: conclusão válida, novidade das falas, sem eco nem erro. Tokens são estimativa por caracteres, nunca medição do provedor.": "Qualidade: conclusão válida, novidade das falas, sem eco nem erro. Tokens são estimativa por caracteres, nunca medição do provedor.",
+ "Antes/depois por versão, neste aparelho": "Antes/depois por versão, neste aparelho"
 }

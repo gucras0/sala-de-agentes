@@ -702,5 +702,11 @@
  "Orçamento do dia neste aparelho": "本裝置今日預算",
  "chamada(s) hoje": "今日通話",
  "esta conversa vai fazer até": "此對話最多將進行",
- "total até": "總計最多"
+ "total até": "總計最多",
+ "Benchmark do debate (requisições, tokens, tempo, qualidade)": "辯論基準測試（請求、token、時間、品質）",
+ "Sem cookie de rastreio. Feedback só com opt-in agregado, sem nome, chave, conversa, IP ou fingerprint. Do Not Track/Global Privacy Control desligam sempre.": "無追蹤 cookie。回饋僅在彙總 opt-in 時提供，不含姓名、密鑰、對話、IP 或 fingerprint。Do Not Track/Global Privacy Control 一律使其停用。",
+ "Copiar medição do debate": "複製辯論測量結果",
+ "sem medição ainda — abra a sala e o número aparece aqui, medido neste aparelho.": "尚無測量結果 — 開啟聊天室，數字就會出現在這裡，在本裝置上測量。",
+ "Qualidade: conclusão válida, novidade das falas, sem eco nem erro. Tokens são estimativa por caracteres, nunca medição do provedor.": "品質：結論有效、發言具新意、無回聲也無錯誤。Token 是依字元估算，絕非供應商的測量結果。",
+ "Antes/depois por versão, neste aparelho": "依版本比較前/後，在本裝置上"
 }

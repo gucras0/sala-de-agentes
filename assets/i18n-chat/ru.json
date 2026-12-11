@@ -702,5 +702,11 @@
  "Orçamento do dia neste aparelho": "Дневной бюджет на этом устройстве",
  "chamada(s) hoje": "вызов(а/ов) сегодня",
  "esta conversa vai fazer até": "в этой беседе будет выполнено до",
- "total até": "всего до"
+ "total até": "всего до",
+ "Benchmark do debate (requisições, tokens, tempo, qualidade)": "Бенчмарк обсуждения (запросы, токены, время, качество)",
+ "Sem cookie de rastreio. Feedback só com opt-in agregado, sem nome, chave, conversa, IP ou fingerprint. Do Not Track/Global Privacy Control desligam sempre.": "Без отслеживающих файлов cookie. Обратная связь — только в агрегированном виде и по согласию, без имени, ключа, разговора, IP-адреса и отпечатка браузера. Do Not Track и Global Privacy Control всегда отключают её.",
+ "Copiar medição do debate": "Копировать измерение обсуждения",
+ "sem medição ainda — abra a sala e o número aparece aqui, medido neste aparelho.": "измерений пока нет — откройте комнату, и число появится здесь; измерено на этом устройстве.",
+ "Qualidade: conclusão válida, novidade das falas, sem eco nem erro. Tokens são estimativa por caracteres, nunca medição do provedor.": "Качество: действительный вывод, новизна реплик, без эха и ошибок. Токены оцениваются по символам, а не измеряются провайдером.",
+ "Antes/depois por versão, neste aparelho": "До/после по версиям, на этом устройстве"
 }

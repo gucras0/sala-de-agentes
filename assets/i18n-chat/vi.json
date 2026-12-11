@@ -702,5 +702,11 @@
  "Orçamento do dia neste aparelho": "Ngân sách hôm nay trên thiết bị này",
  "chamada(s) hoje": "cuộc gọi hôm nay",
  "esta conversa vai fazer até": "cuộc trò chuyện này sẽ thực hiện tối đa",
- "total até": "tổng tối đa"
+ "total até": "tổng tối đa",
+ "Benchmark do debate (requisições, tokens, tempo, qualidade)": "Benchmark tranh luận (yêu cầu, token, thời gian, chất lượng)",
+ "Sem cookie de rastreio. Feedback só com opt-in agregado, sem nome, chave, conversa, IP ou fingerprint. Do Not Track/Global Privacy Control desligam sempre.": "Không có cookie theo dõi. Phản hồi chỉ khi opt-in tổng hợp, không có tên, khóa, cuộc trò chuyện, IP hoặc fingerprint. Do Not Track/Global Privacy Control luôn tắt tính năng này.",
+ "Copiar medição do debate": "Sao chép phép đo tranh luận",
+ "sem medição ainda — abra a sala e o número aparece aqui, medido neste aparelho.": "chưa có phép đo — mở phòng và con số sẽ hiện ở đây, được đo trên thiết bị này.",
+ "Qualidade: conclusão válida, novidade das falas, sem eco nem erro. Tokens são estimativa por caracteres, nunca medição do provedor.": "Chất lượng: kết luận hợp lệ, tính mới của các phát biểu, không tiếng vọng cũng không lỗi. Token là ước tính theo ký tự, không bao giờ là phép đo của nhà cung cấp.",
+ "Antes/depois por versão, neste aparelho": "Trước/sau theo phiên bản, trên thiết bị này"
 }
