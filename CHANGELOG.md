@@ -1,3 +1,15 @@
+## labs100 — 11/12/2026
+- **Tokens reais/cache auditados (Anthropic doc Google):** usageMetadata/cachedContentTokenCount e usage.total_cached_tokens lidos, prompt/resposta reais guardados no benchmark, critério explícito cache>0 prefixo acertou / cache 0 não acertou / sem uso sem prova. Requisições não mudam; cota 500/dia só cai com menos chamadas. Tickets #1–#7 Gustavo. Android não validado sem campo.
+- EN: labs100 — real usage/cache tokens read, explicit cache>0 criterion in benchmark. Android unproven.
+
+## labs100 — 11/12/2026
+- **Promo code Muse discreto no rodapé (autorizado pelo Gustavo):** linha pequena e apagada (0.8em, opacidade .65) no rodapé da inicial e do #sala — "promo code muse inscreva assim até quarenta e oito horas: LIEYSY" — string i18n traduzida nas 37 línguas nos dois dicionários (834 strings chat + 163 escola por língua; gn/tup/sux melhor esforço). Sem nome, sem chave, sem link novo, sem rastreio. Publicado junto do conserto labs97 abaixo, que ainda não tinha subido. Tickets #1–#7 conferidos antes via GitHub, todos do Gustavo, nenhum de estranho. Mesmo link de sempre. Android/moto g15 não validado sem campo dele.
+- EN: labs100 — discreet Muse promo code in the footer of both pages, i18n string in all 37 languages (834 chat + 163 school strings), no name/key/tracking, shipped together with the labs97 fix below. Android unproven.
+
+## labs97 — 11/12/2026
+- **Vazamento de sistema em russo consertado (campo 09:21, publicado junto da labs100):** botão "Copiar esta mensagem" e linha de sistema do log vazavam em português na tela russa porque o i18n pulava a mensagem inteira; agora pula só a conversa de madame/humano, sistema e botão são interface traduzida, texto dinâmico novo traduz e o confirm passa pelo tradutor. Android não validado por completo sem novo campo.
+- EN: labs97 — Russian system-line/copy-button leak fixed (i18n skipped the whole message; now only madame/human conversation is skipped), shipped with labs100. Android unproven.
+
 ## labs96 — 11/12/2026
 - **Benchmark auditado publicado junto da frente paralela:** o conserto do benchmark (entrada labs95 abaixo) pousou na árvore já em labs96 por frente paralela (contador de visitas respeita economia de dados/2g, botão do tutorial de chaves no estado vazio); publicado junto, sem sobrescrever, como labs96. Android/moto g15 não validado sem campo.
 - EN: labs96 — audited benchmark shipped together with the parallel front already in the tree (visit counter respects data saver/2g, key tutorial button in the empty state). Android unproven.

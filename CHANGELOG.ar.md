@@ -1,3 +1,9 @@
+## labs97 — 11/12/2026
+- i18n: 📋 انسخ هذه الرسالة · 834+163
+
+## labs100 — 11/12/2026
+- Real usage/cache tokens; cache>0 criterion. Android unproven.
+
 ## labs96 — 2026-12-11
 - Audited benchmark shipped together with the parallel front already in the tree. Android unproven.
 

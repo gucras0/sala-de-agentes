@@ -1,12 +1,12 @@
 # Agent Classroom
 
-> **Final version labs96 — Sala de Agentes published in 37 languages. Android field-tested in specific flows, not fully validated.**
+> **Final version labs101 — Sala de Agentes published in 37 languages. Android field-tested in specific flows, not fully validated.**
 
 [pt](README.md) · [gn](README.gn.md) · [en](README.en.md) · [es](README.es.md) · [fr](README.fr.md) · [ar](README.ar.md) · [da](README.da.md) · [de](README.de.md) · [zh](README.zh.md) · [ja](README.ja.md) · [ru](README.ru.md) · [sl](README.sl.md) · [uk](README.uk.md) · [az](README.az.md) · [it](README.it.md) · [rm](README.rm.md) · [fa](README.fa.md) · [af](README.af.md) · [zu](README.zu.md) · [xh](README.xh.md) · [id](README.id.md) · [eo](README.eo.md) · [sv](README.sv.md) · [ga](README.ga.md) · [jv](README.jv.md) · [zh-TW](README.zh-TW.md) · [hi](README.hi.md) · [ko](README.ko.md) · [tr](README.tr.md) · [vi](README.vi.md) · [th](README.th.md) · [pl](README.pl.md) · [nl](README.nl.md) · [he](README.he.md) · [tup](README.tup.md) · [sux](README.sux.md) · [ms](README.ms.md)
 
 **An AI school in your browser: the cheap one handles the simple stuff, the strong one trains the weak one on your content. Saves your tokens.**
 
-AGPL-3.0-or-later license · 37 languages · version labs96 · open source
+AGPL-3.0-or-later license · 37 languages · version labs101 · open source
 
 ## [▶ Use it now](https://gucras0.github.io/sala-de-agentes/)
 
@@ -46,7 +46,7 @@ Two options, with no function changed in this round:
 
 | Option | Where | Who it is for |
 |---|---|---|
-| **Current version** (`main` branch, this page, `labs96`) | [Use it now on the site](https://gucras0.github.io/sala-de-agentes/) · [main branch](https://github.com/gucras0/sala-de-agentes/tree/main) | Anyone who wants to use it today: this is the version GitHub Pages serves |
+| **Current version** (`main` branch, this page, `labs101`) | [Use it now on the site](https://gucras0.github.io/sala-de-agentes/) · [main branch](https://github.com/gucras0/sala-de-agentes/tree/main) | Anyone who wants to use it today: this is the version GitHub Pages serves |
 | **Experimental** (`experimental` branch) | [experimental branch on GitHub](https://github.com/gucras0/sala-de-agentes/tree/experimental) | Anyone who wants to test what is being born: **it may break**, run it locally or from a package; Pages serves a single branch, so it does not switch inside the page. It starts identical to the current version and diverges from there |
 
 The Classroom follows the RPG Book Translator, which is at version 1.1 in development with a many-languages menu (386 counted selectable languages, an estimate before spending your key, one ZIP with one PDF per language), live AI work view (timer, ETA ranges, real-log terminal and page preview) and interface-language expansion in waves: [Translator](https://github.com/gucras0/Tradutor-ccxp-pax-tokyogameshow-vibecods). Every change in both projects is recorded step by step, in Portuguese and English, in the [development diary](https://github.com/gucras0/Tradutor-ccxp-pax-tokyogameshow-vibecods/blob/main/docs/diario-de-desenvolvimento.md). **Decision of 2026-12-08: the school leaves the Translator and the Classroom stays separate, with its own school here** — training, exams, report card and graduation live on this site, independent of the Translator; **Minetest/voxel also leave the Translator: Classroom, Minecraft and Minetest stay separate here**, with voxel optional and OFF on every open, never blocking the main screen; the history of when the two moved together stays recorded, not erased. While in development, new texts are written in Portuguese and English only; the full translation into the 37 languages arrives all at once at the “we close the product” ritual — that is why this README and the Portuguese one have this section and the other 35 do not yet.
@@ -103,7 +103,7 @@ A Rubik's Cube Human Rights project. Open source.
 
 ## Honest limitations and how to test
 
-Site ?v=labs96, 37 languages. Finished software for the community to test: installing the packages on a real machine and testing with a real key on Android is still community testing — if it breaks, tap “Não funcionou? Clique aqui” in the #sala footer: one tap goes straight to GitHub with the issue pre-filled (simple sanitized diagnostics, no chat or key). Loose packages, no APT/OBS repository and no Windows/Apple signature. Android/iOS: in the browser, no install. TempleOS stayed out: it has no network.
+Site ?v=labs101, 37 languages. Finished software for the community to test: installing the packages on a real machine and testing with a real key on Android is still community testing — if it breaks, tap “Não funcionou? Clique aqui” in the #sala footer: one tap goes straight to GitHub with the issue pre-filled (simple sanitized diagnostics, no chat or key). Loose packages, no APT/OBS repository and no Windows/Apple signature. Android/iOS: in the browser, no install. TempleOS stayed out: it has no network.
 
 ## Roadmap
 
