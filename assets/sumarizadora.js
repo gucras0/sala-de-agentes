@@ -116,7 +116,7 @@ export async function runSummarizer({ log = [], assunto = '', call,
 // Registro copiável pra colar pra Muse: cabeçalho sem chave,
 // resumo, teto/chamadas e palavra final (sem ela, veio cortado).
 export function summaryMarkdown({ summary = '', assunto = '', nick = '',
-  provider = '', version = 'labs76', calls = 0, planned = 0, teto = 0,
+  provider = '', version = 'labs77', calls = 0, planned = 0, teto = 0,
   chunks = 0, reduced = false, stopped = null, when = '' } = {}) {
   const cell = s => String(s ?? '').replace(/\s+/g, ' ').trim();
   const lines = [
@@ -139,6 +139,43 @@ export function summaryMarkdown({ summary = '', assunto = '', nick = '',
     'SALA-RESUMO-FIM ' + version,
   ].filter(x => x != null);
   return lines.join('\n') + '\n';
+}
+
+// Quem pode resumir: TODAS as madames logadas com provedor
+// reconhecido (campo 11/12/2026: Gemini+GLM logadas, dropdown
+// só mostrava Gemini). Identidade sem chave (provedor+modelo+
+// apelido+endpoint) pra seleção sobreviver ao refresh da lista
+// sem pular pra outra madame quando a ordem muda.
+export function identidadeMadame(k = {}) {
+  return [k.provider || '', k.model || '', k.endpoint || '',
+    String(k.nick || k.name || '').toLowerCase()].join('|');
+}
+export function opcoesSumarizadora(pool = []) {
+  return (pool || []).filter(k => k && k.provider).map(k => ({
+    valor: identidadeMadame(k),
+    rotulo: (k.nick || k.name || k.provider) + ' (' + (k.name || k.provider) + ')',
+  }));
+}
+
+// Resumo velho nunca pode parecer novo (campo 11/12/2026: teto 8,
+// Gemini "high demand" temporário, resumo anterior ficou na caixa
+// como se tivesse atualizado). Ao tentar de novo, o texto que já
+// está na caixa ganha marca de antigo/em andamento; se falhar, a
+// marca vira erro visível com hora e tentativa. Marca antiga é
+// removida antes, pra não empilhar aviso sobre aviso.
+const MARCA_RESUMO = /^> (?:⏳|⚠️) RESUMO[^\n]*\n+/;
+export function marcarResumoAnterior(texto = '', { estado = 'andamento',
+  hora = '', tentativa = 1, erro = '' } = {}) {
+  const limpo = String(texto || '').replace(MARCA_RESUMO, '').trim();
+  const quando = hora ? ' às ' + hora : '';
+  const marca = estado === 'erro'
+    ? '> ⚠️ RESUMO NÃO ATUALIZOU — tentativa ' + tentativa + ' falhou' + quando +
+      (erro ? ': ' + String(erro).replace(/\s+/g, ' ').trim().slice(0, 300) : '') +
+      '. O texto abaixo é o resumo ANTERIOR (antigo), não o novo.'
+    : '> ⏳ RESUMO ANTERIOR — tentativa ' + tentativa + ' em andamento' +
+      (hora ? ' desde ' + hora : '') +
+      '. O texto abaixo é o resumo velho, ainda não atualizado.';
+  return marca + '\n\n' + (limpo || '(sem resumo anterior)');
 }
 
 export { estTokens };

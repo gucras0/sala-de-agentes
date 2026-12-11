@@ -40,10 +40,20 @@ export function ircSetupCommands(nick='seu-apelido'){
   '/mode '+IRC_CHANNEL+' +v APELIDO-DO-BOT',
  ].join('\n');
 }
+// Mesmo critério do saneador do ticket (chat.js): empresa: só apaga
+// com cara de chave depois dos dois-pontos; "OpenAI:** texto" fica.
+function chavePlausivel(tok){
+ if(tok.length<12)return false;
+ if(/^(?:AIza|AQ\.|sk-|gsk_|gh[pousr]_|github_pat_|xai-|nvapi-)/.test(tok))return true;
+ const digito=/\d/.test(tok),letra=/[A-Za-z]/.test(tok);
+ const mista=/[a-z]/.test(tok)&&/[A-Z]/.test(tok),sep=/[-_./|=]/.test(tok);
+ return (digito&&letra)||(mista&&sep)||(sep&&tok.length>=16);
+}
 export function sanitizeIrcLine(text){
  return String(text||'')
   .replace(/[\r\n\0]+/g,' ')
-  .replace(/\b(?:gateway|azure|vertex|qwen|oracle|bedrock|gemini|openai|openrouter|deepseek|mistral|groq|xai|nvidia|cerebras|sambanova|github):[^\s]+/gi,'[chave apagada]')
+  .replace(/\b(?:gateway|azure|vertex|qwen|oracle|bedrock|gemini|openai|openrouter|deepseek|mistral|groq|xai|nvidia|cerebras|sambanova|github):([\w./|=-]+)/gi,
+   (m,tok)=>chavePlausivel(tok)?'[chave apagada]':m)
   .replace(/AIza[\w-]{10,}/g,'[chave apagada]')
   .replace(/sk-(?:ant-|proj-)?[\w-]{10,}/g,'[chave apagada]')
   .replace(/gsk_[\w-]{10,}/g,'[chave apagada]')
