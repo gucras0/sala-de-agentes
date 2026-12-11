@@ -105,7 +105,7 @@ test('rede boa continua vencendo o cache', async () => {
 test('activate só apaga cache do próprio prefixo (não derruba o Tradutor)', async () => {
   const dispatch = loadSw({
     fetchImpl: offline,
-    cacheNames: ['sala-agentes-labs93', 'sala-agentes-labs32',
+    cacheNames: ['sala-agentes-labs94', 'sala-agentes-labs32',
       'tradutor-livros-rpg-labs47', 'tradutor-runtime-labs47', 'outro-app-qualquer'],
   });
   assert.deepEqual(await dispatch.activate(), ['sala-agentes-labs32']);
