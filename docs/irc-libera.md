@@ -64,7 +64,7 @@ avise — não brigar por canal alheio, escolhe-se outro nome
 Correção Qwen 11/12/2026 (política Libera conferida por ela):
 pedido de permissão **não pode ser feito via processamento de
 LLM** — o texto pronto em inglês redigido por IA que tínhamos
-colidia com a regra e foi retirado (labs68). Na Sala fica só a
+colidia com a regra e foi retirado (labs69). Na Sala fica só a
 **checklist** de referência (`IRC_STAFF_CHECKLIST` em
 `assets/irc.js`, botão “Copiar checklist do pedido”); quem
 escreve o pedido, com as próprias palavras, e manda pra

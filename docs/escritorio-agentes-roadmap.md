@@ -282,3 +282,6 @@ Sem implementar sem decisão do Gustavo.
 - Conferido: risco maior é fronteira mal entendida. Local-first ≠ nada sai: cada fala vai ao provedor logado; log copiado/colado em outra IA é segundo envio a terceiro. Restrito/Missão incompatível com madame externa.
 - Implementado Sala labs63: aviso visível antes de abrir sala (provedor recebe assunto/ficha/falas; log colado = outro envio; conferir/editar rascunho; alma=memória local não consciência), confirmações de conversa/benchmark nomeiam saída do aparelho, checkbox Modo restrito/Missão bloqueia conversa e benchmark externos (nenhuma chamada). Tickets Sala conferidos antes: nenhum aberto. Android não validado.
 - Pendente: termos de cada provedor sobre chave no navegador, parecer jurídico Malta/LGPD antes de estranho, validação moto g15 antes de reunião alma (pergunta da IA, decisão Gustavo).
+
+## labs69 (11/12/2026)
+- [x] Toda a família Claude atual na Sala: Fable 5.2, Opus 5.5, Sonnet 5.5, Haiku 5.5 com IDs/preços oficiais Anthropic conferidos, aviso API paga sem grátis/trial, CORS navegador com bloqueio ZDR/CMEK possível. Mythos fora (verificadas). Android pendente de campo.
