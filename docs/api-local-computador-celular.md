@@ -26,6 +26,13 @@ Em **🏢 Seu provedor próprio**:
 Teste sempre com **teto 1** primeiro: uma chamada, assunto curto.
 Funcionou, aí sobe o teto.
 
+Chave fictícia curta (`ollama`, `lm-studio`) normalmente aparece
+como ela mesma no log/reprise saneados — o saneador mascara
+padrão de chave de verdade e token longo. Se você ligou
+autenticação e o token aparecer como `[chave apagada]` no log ou
+na reprise, é esperado: é o saneador protegendo o token, não
+erro da conversa.
+
 ## Caso 1 — Sala e modelo no mesmo computador
 
 ### Ollama
@@ -85,7 +92,11 @@ Avisos honestos:
   do navegador/versão, ainda bloquear página https chamando http
   na rede (conteúdo misto). Se bloquear: use a Sala no computador
   (localhost), ou ponha https no servidor local com proxy e
-  certificado válido. Não desligue a segurança do navegador.
+  certificado válido. Não desligue a segurança do navegador —
+  inclusive a proteção de rede privada do Chrome
+  (`chrome://flags/#block-insecure-private-network-requests`) é
+  proteção, não obstáculo pra remover; o caminho é localhost ou
+  https válido, nunca flag desligada.
 - Quem está no mesmo Wi-Fi pode tentar usar seu modelo. Por isso:
   autenticação ligada quando houver, firewall só rede privada,
   desligar o servidor quando acabar. Ollama local não tem senha

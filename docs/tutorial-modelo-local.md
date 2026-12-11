@@ -10,6 +10,44 @@ Ela não é igual às madames grandes. Modelo pequeno erra mais,
 responde mais devagar e pode escrever português fraco. Serve para
 conversa curta, rascunho, ideia e resumo sem gastar cota.
 
+O motor que roda o modelo (WebLLM) é baixado de CDN só depois da
+sua confirmação e a Sala confere a integridade dele por SHA-256
+fixado antes de rodar: se o arquivo vier diferente do esperado,
+nada executa. Os pesos do modelo vêm do Hugging Face.
+
+## Limites de integridade, sem mentir
+
+O hash fixado cobre **só o motor JavaScript** do WebLLM. Ele não
+fecha a cadeia inteira:
+
+- **Pesos, WASM, tokenizer e config** vêm do Hugging Face pelo
+  próprio WebLLM. O WebLLM 0.2.89 aceita hash opcional para
+  config, WASM e tokenizer, mas os modelos prontos do catálogo
+  não trazem esses hashes e a Sala ainda não os fixa. Os
+  fragmentos de pesos ficam fora desse mecanismo. Ou seja:
+  hoje a Sala **não** confere hash de pesos/WASM/tokenizer.
+- **Cache sem assinatura da Sala:** depois do download, os
+  arquivos ficam no cache do navegador, sem assinatura da Sala.
+  Uma extensão com permissão ampla ou um script comprometido na
+  mesma origem pode alterar esse cache. Se desconfiar, use
+  **Apagar cache**, baixe de novo e não use extensão estranha.
+- **CSP não é prova de segurança:** para o motor conferido rodar,
+  a página permite `blob:` e `'wasm-unsafe-eval'` na política de
+  segurança. Isso é necessário para importar o motor verificado
+  e compilar o WASM, mas também significa que um XSS na origem
+  poderia abusar dessas permissões. CSP reduz dano; não substitui
+  corrigir XSS nem torna download de terceiro confiável.
+- **Hash conferido na rede real** em 11/12/2026 fora do CI
+  (6.822.309 bytes, SHA-256 igual ao fixado). O CI usa mock e
+  não toca rede, então ele sozinho não prova o arquivo servido
+  hoje. A conferência repetível é manual:
+  `node scripts/conferir-hash-webllm.mjs`.
+
+Em celular fraco (ex.: 4 GB de RAM), modelo grande pode fazer o
+Android fechar a aba de repente por falta de memória, sem aviso e
+sem erro na tela. Comece pelo menor; se a aba morrer, esse modelo
+não cabe no seu aparelho.
+
 ## Passo a passo na Sala
 
 1. Toque no botão **“De graça, sem fichinha”**.
