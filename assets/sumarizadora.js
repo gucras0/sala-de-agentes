@@ -116,7 +116,7 @@ export async function runSummarizer({ log = [], assunto = '', call,
 // Registro copiável pra colar pra Muse: cabeçalho sem chave,
 // resumo, teto/chamadas e palavra final (sem ela, veio cortado).
 export function summaryMarkdown({ summary = '', assunto = '', nick = '',
-  provider = '', version = 'labs79', calls = 0, planned = 0, teto = 0,
+  provider = '', version = 'labs80', calls = 0, planned = 0, teto = 0,
   chunks = 0, reduced = false, stopped = null, when = '' } = {}) {
   const cell = s => String(s ?? '').replace(/\s+/g, ' ').trim();
   const lines = [

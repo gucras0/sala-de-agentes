@@ -13,4 +13,8 @@ assert.ok(src.includes('humanoPendente'));
 assert.ok(src.includes('você entrou na conversa'));
 assert.ok(src.includes("sessao.parada='parado pelo Gustavo (Parar tudo)'"));
 assert.ok(src.includes("sessao.parada='teto de chamadas atingido'"));
+// Gustavo 04:46: caixa do humano imediatamente abaixo da conversa, antes da sumarizadora/assunto.
+assert.ok(html.indexOf('id="chatlog"')<html.indexOf('id="humano-input"'));
+assert.ok(html.indexOf('id="humano-input"')<html.indexOf('id="sumarizadora"'));
+assert.ok(html.indexOf('id="humano-input"')<html.indexOf('id="assunto"'));
 console.log('chat-humano-entra OK');
