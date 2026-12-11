@@ -1,7 +1,7 @@
 import assert from 'node:assert';
 import { coletarDiagnostico, diagLinha, diagHumano, modeloOk } from '../assets/diagnostico.js';
 const log=[{kind:'humano',text:'assunto secreto'},{kind:'ia',text:'fala'},{kind:'sistema',text:'erro Madame Gemini: API key not valid'},{kind:'sistema',text:'disparador pra outra madame'}];
-const d=coletarDiagnostico({versao:'labs82',etapa:'conversa',log,sessao:{rodadas:2,planejadas:4,teto:6,chamadas:3,parada:'conclusão',conclusao:'decisao do gustavo'},provedores:['gemini','nvidia'],modelos:['gemini-2.5-flash','z-ai/glm-5.3-flash','AIzaTESTE-FAKE-123']});
+const d=coletarDiagnostico({versao:'labs83',etapa:'conversa',log,sessao:{rodadas:2,planejadas:4,teto:6,chamadas:3,parada:'conclusão',conclusao:'decisao do gustavo'},provedores:['gemini','nvidia'],modelos:['gemini-2.5-flash','z-ai/glm-5.3-flash','AIzaTESTE-FAKE-123']});
 assert.equal(d.chavesUsadas,2); assert.equal(d.perguntas,1); assert.equal(d.falasIA,1);
 assert.equal(d.errosPorClasse.auth,1); assert.equal(d.ultimoErroTurno,3);
 assert.equal(d.conclusao,'decisao-do-gustavo'); assert.equal(d.disparadores,1);
@@ -10,4 +10,4 @@ assert.equal(modeloOk('nvapi-abc'),null);
 const linha=diagLinha(d)+diagHumano(d);
 assert.ok(!linha.includes('assunto secreto')&&!linha.includes('AIzaTESTE'));
 assert.ok(linha.includes('chaves=2')&&linha.includes('modelos='));
-console.log('ok diagnostico sessao labs82');
+console.log('ok diagnostico sessao labs83');

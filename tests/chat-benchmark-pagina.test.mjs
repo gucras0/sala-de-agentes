@@ -2,8 +2,8 @@ import assert from 'node:assert';import{readFileSync}from'node:fs';
 import{benchEvent,faixaTempo,privacidadeBloqueia,BENCH_ACOES}from'../assets/benchmark-pagina.js';
 assert.equal(faixaTempo(500),'ate-10s');assert.equal(faixaTempo(30000),'10s-1min');
 assert.equal(faixaTempo(120000),'1-5min');assert.equal(faixaTempo(900000),'5min-mais');
-assert.deepEqual(benchEvent('clicou-ticket',{versao:'labs82',dia:'2026-12-11'}),
- {event:'benchmark-pagina',site:'sala',acao:'clicou-ticket',dia:'2026-12-11',versao:'labs82'});
+assert.deepEqual(benchEvent('clicou-ticket',{versao:'labs83',dia:'2026-12-11'}),
+ {event:'benchmark-pagina',site:'sala',acao:'clicou-ticket',dia:'2026-12-11',versao:'labs83'});
 assert.equal(benchEvent('texto livre do usuario'),null,'ação fora da lista fechada não entra');
 assert.equal(benchEvent('abriu-pagina',{versao:'nome da pessoa'}).versao,undefined);
 assert.ok(privacidadeBloqueia({doNotTrack:'1'}));assert.ok(privacidadeBloqueia({globalPrivacyControl:true}));

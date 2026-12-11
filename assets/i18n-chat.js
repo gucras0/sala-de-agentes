@@ -45,7 +45,7 @@ export async function setChatLang(code,save=true){
   lang=CHAT_LANGS.some(l=>l[0]===code)?code:'pt';
   dict={};keys=[];
   if(lang!=='pt'){
-    const r=await fetch(`assets/i18n-chat/${lang}.json?v=labs82`);
+    const r=await fetch(`assets/i18n-chat/${lang}.json?v=labs83`);
     if(!r.ok)throw new Error('i18n '+lang+' '+r.status);
     dict=await r.json();keys=Object.keys(dict).sort((a,b)=>b.length-a.length);
   }

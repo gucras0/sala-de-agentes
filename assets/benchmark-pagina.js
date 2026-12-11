@@ -11,7 +11,7 @@
 // pela whitelist. Honesto: o Worker atual ainda descarta campo novo
 // na saneação dele; contador dessas faixas só existe depois que o
 // esquema do Worker aceitar, em rodada própria pós-teste chave falsa.
-import { coletarDiagnostico, diagParaBenchmark, validarDiagBenchmark, obterHeatmap } from './diagnostico.js?v=labs82';
+import { coletarDiagnostico, diagParaBenchmark, validarDiagBenchmark, obterHeatmap } from './diagnostico.js?v=labs83';
 export const BENCH_OPTIN_KEY = 'sala-benchmark-optin';
 export const BENCH_ACOES = ['abriu-pagina','clicou-abrir-sala','clicou-copiar-log','clicou-ticket','clicou-demo','clicou-benchmark','clicou-tutorial','travou-erro','travou-longo','tempo-sessao'];
 export const BENCH_TEMPOS = ['ate-10s','10s-1min','1-5min','5min-mais'];

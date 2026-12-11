@@ -2,14 +2,14 @@
 // Rede de IA só pelo ponto único (callProvider/assertEgressUrl em
 // escola.js). GitHub: só api.github.com/raw.githubusercontent.com,
 // com o token da pessoa, pra ler arquivo do repo dela.
-import { PROVIDERS, detectProvider, stripProviderHint, callProvider } from './escola.js?v=labs82';
-import { createVoxelWorld, setVoxel, drawVoxels, VOXEL_VIEW_DEFAULT, clampVoxelView, panVoxelView, zoomVoxelViewAt } from './voxel.js?v=labs82';
-import { IRC_TOPIC, IRC_STAFF_CHECKLIST, ircSetupCommands } from './irc.js?v=labs82';
-import { runBenchmark, benchmarkReportMarkdown } from './benchmark-madames.js?v=labs82';
-import { runSummarizer, summaryMarkdown, opcoesSumarizadora, identidadeMadame, marcarResumoAnterior } from './sumarizadora.js?v=labs82';
-import { NVIDIA_MODELOS, buscarModelosNVIDIA, modeloNVIDIAConferido } from './nvidia-catalogo.js?v=labs82';
-import { coletarDiagnostico, diagHumano, DIAG_PLUGIN_KEY, iniciarHeatmap, obterHeatmap } from './diagnostico.js?v=labs82';
-export const CHAT_VERSION='labs82';
+import { PROVIDERS, detectProvider, stripProviderHint, callProvider } from './escola.js?v=labs83';
+import { createVoxelWorld, setVoxel, drawVoxels, VOXEL_VIEW_DEFAULT, clampVoxelView, panVoxelView, zoomVoxelViewAt } from './voxel.js?v=labs83';
+import { IRC_TOPIC, IRC_STAFF_CHECKLIST, ircSetupCommands } from './irc.js?v=labs83';
+import { runBenchmark, benchmarkReportMarkdown } from './benchmark-madames.js?v=labs83';
+import { runSummarizer, summaryMarkdown, opcoesSumarizadora, identidadeMadame, marcarResumoAnterior } from './sumarizadora.js?v=labs83';
+import { NVIDIA_MODELOS, buscarModelosNVIDIA, modeloNVIDIAConferido } from './nvidia-catalogo.js?v=labs83';
+import { coletarDiagnostico, diagHumano, DIAG_PLUGIN_KEY, iniciarHeatmap, obterHeatmap } from './diagnostico.js?v=labs83';
+export const CHAT_VERSION='labs83';
 
 export function parsePool(text){
   const out=[];
@@ -134,7 +134,7 @@ export function registrarBloqueio(bloqueios,k={},mensagem=''){
  bloqueios.set(chaveBloqueioMadame(k),classe);
  return classe;
 }
-// Botão "Tirar chaves que não funcionam" (Gustavo, campo labs82):
+// Botão "Tirar chaves que não funcionam" (Gustavo, campo labs83):
 // lista só apelidos das madames com erro auth/CORS DESTA sessão,
 // sem valor nem fragmento de chave. CORS = falhou nesta sessão,
 // não é prova definitiva contra a chave/modelo.
@@ -142,8 +142,29 @@ export function madamesQueNaoFuncionam(bloqueios,pool=[]){
  return (pool||[]).filter(k=>k&&k.provider&&madameBloqueada(bloqueios,k))
   .map(k=>({nick:k.nick||k.name||k.provider,classe:madameBloqueada(bloqueios,k)}));
 }
-export function disparadorPrompt({conclusao='',de='',para=''}={}){
- return `Pergunta disparadora pra você, ${para||'próxima madame'}: ${de||'a madame anterior'} concluiu "${conclusao}" — trate o que ela disse como uma pergunta disparadora, não como ponto final. O que mais você pode dizer e contribuir pro assunto, pra conversa? Traga contribuição nova: confirme com prova, discorde com prova ou complete o elo que falta. Não repita o que já foi dito (anti-eco): repetir encerra a conversa. Se nada novo houver, diga isso em uma linha.`;
+export function disparadorPrompt({conclusao='',de='',para='',fala=''}={}){
+ return `Pergunta disparadora pra você, ${para||'próxima madame'}: a fala anterior de ${de||'quem falou antes'} é a sua pergunta disparadora — não é ponto final, não é consenso${conclusao?` (ela concluiu "${conclusao}", e conclusão também dispara)`:''}. O que mais você pode dizer e contribuir pro assunto, pra conversa? Traga contribuição nova, discorde com motivo ou construa em cima do que ela disse. Não repita o que já foi dito (anti-eco): repetir encerra a conversa. Se nada novo houver, diga isso em uma linha.`;
+}
+// Toda fala dispara (Gustavo 11/12/2026 05:20): "a resposta de uma
+// vire a pergunta disparadora pra outra. Que nem não tem nada a ver
+// com consenso ali." Não só CONCLUSAO: cada resposta de madame (e a
+// entrada do humano) vira disparador explícito pra próxima dentro
+// do teto/rodadas. Parada só teto, rodadas, anti-eco, erro/bloqueio,
+// Parar tudo ou chamadas planejadas acabarem — sempre sem consenso
+// declarado por conclusão.
+export function proximoDisparador({de='',fala='',conclusao='',proxima=null,chamadas=0,teto=0}={}){
+ if(!proxima||chamadas>=teto)return null;
+ return {de,fala,conclusao,para:proxima.nick||proxima.name||String(proxima)};
+}
+export function sequenciaDisparadores(pool=[],rodadas=1,teto=0){
+ const out=[];let chamadas=0;
+ for(let r=0;r<rodadas;r++)for(let i=0;i<pool.length;i++){
+  chamadas++;if(chamadas>teto)return out;
+  const proxima=pool[i+1]||(r+1<rodadas?pool[0]:null);
+  const d=proximoDisparador({de:pool[i].nick||pool[i].name,proxima,chamadas,teto});
+  if(d)out.push({de:d.de,para:d.para});
+ }
+ return out;
 }
 // Log labs63: formato único que o Gustavo copia e cola pra Muse
 // ler. Cabeçalho sem chave, turnos numerados, teto/parada/conclusão
@@ -559,7 +580,7 @@ if(typeof document!=='undefined'){
   // Catálogo FreeLLMs labs63: todos os provedores, sem exceção.
   const sel=$('freellms-provider');
   if(sel){let FREELLMS_PROVIDERS=[],FREELLMS_URL='https://freellms.org/?free=1&nocard=1',freellmsById=()=>null;
-    const loadCat=async()=>{if(FREELLMS_PROVIDERS.length)return;const m=await import('./freellms-catalogo.js?v=labs82');FREELLMS_PROVIDERS=m.FREELLMS_PROVIDERS;FREELLMS_URL=m.FREELLMS_URL;freellmsById=m.freellmsById;for(const pr of FREELLMS_PROVIDERS){const o=document.createElement('option');o.value=pr.id;o.textContent=pr.name+' — '+pr.limit+' · rota/CORS não provados';sel.append(o);}sync();};
+    const loadCat=async()=>{if(FREELLMS_PROVIDERS.length)return;const m=await import('./freellms-catalogo.js?v=labs83');FREELLMS_PROVIDERS=m.FREELLMS_PROVIDERS;FREELLMS_URL=m.FREELLMS_URL;freellmsById=m.freellmsById;for(const pr of FREELLMS_PROVIDERS){const o=document.createElement('option');o.value=pr.id;o.textContent=pr.name+' — '+pr.limit+' · rota/CORS não provados';sel.append(o);}sync();};
     $('freellms')?.addEventListener('toggle',e=>{if(e.target.open)loadCat();});sel.addEventListener('focus',loadCat);
     const sync=()=>{const pr=freellmsById(sel.value);if(!pr)return;$('freellms-info').textContent=pr.name+': limite relatado '+pr.limit+'. '+(pr.endpoint?'Endereço OpenAI-compatível preenchido, CORS não provado.':'Sem endereço provado: cole a Base URL da página do modelo no catálogo.')+' Modelos de exemplo: '+pr.models.join(', ')+'. Qualquer outro modelo do catálogo: digite o ID.';
       $('freellms-model').value=pr.models[0]||'';$('freellms-base').value=pr.endpoint?pr.endpoint.replace(/\/chat\/completions$/,''):'';
@@ -616,27 +637,23 @@ if(typeof document!=='undefined'){
     const campos=$('campos-api'); if(campos)campos.open=false; const mc=$('madames-chaves'); if(mc)mc.open=false; $('chatlog')?.scrollIntoView({block:'start'});
     setRunning(true); stopRequested=false; $('ask').disabled=true; setPararDisabled(false);
     let calls=0; const said=[];
-    // Disparador: conclusão "medir/decisão" vira pergunta pra quem
-    // ainda não falou na rodada; encerra quando todas falaram.
-    let disparador=null;
+    // Disparador: TODA fala vira pergunta disparadora pra próxima
+    // (humano entrando também). Consenso não encerra nada.
+    let disparador=assunto?{de:$('nick').value||'gustavo',fala:assunto}:null;
+    if(disparador)say('sistema',`disparador: a fala de ${disparador.de} vira pergunta disparadora pra ${p[0].nick||p[0].name}`,'sistema');
     outer:
     for(let r=0;r<rounds;r++){
      const tentaram=new Set();
      for(let idx=0;idx<p.length;idx++){
       const k=p[idx];
-      if(stopRequested){ sessao.parada='parado pelo Gustavo (Parar tudo)'; saveSessao(); say('sistema','parado por você — nenhuma chamada nova saiu','sistema'); break outer; }
-      if(calls>=maxCalls){ sessao.parada='teto de chamadas atingido'+(disparador?' (sem consenso: nem todas falaram)':''); saveSessao(); say('sistema',`teto de ${maxCalls} chamada(s) atingido — conversa parada pelo freio`,'sistema'); break outer; }
-      if(humanoPendente){ say($('nick').value||'gustavo',humanoPendente); humanoPendente=null; disparador=null; say('sistema','você entrou na conversa — as madames respondem a você dentro do teto','sistema'); }
+      if(stopRequested){ sessao.parada='parado pelo Gustavo (Parar tudo, sem consenso)'; saveSessao(); say('sistema','parado por você — nenhuma chamada nova saiu','sistema'); break outer; }
+      if(calls>=maxCalls){ sessao.parada='teto de chamadas atingido (sem consenso)'; saveSessao(); say('sistema',`teto de ${maxCalls} chamada(s) atingido — conversa parada pelo freio`,'sistema'); break outer; }
+      if(humanoPendente){ const falaHumano=humanoPendente; say($('nick').value||'gustavo',falaHumano); humanoPendente=null; disparador={de:$('nick').value||'gustavo',fala:falaHumano}; say('sistema',`disparador: você entrou na conversa — sua fala vira pergunta disparadora pra ${k.nick||k.name}, dentro do teto`,'sistema'); }
       // Errou auth/CORS nesta sessão (rodada anterior ou madame
       // repetida com a mesma chave): pula sem gastar chamada.
       if(madameBloqueada(bloqueiosSessao,k)){
         tentaram.add(idx);
         say('sistema',(k.nick||k.name)+' pulada sem gastar chamada — erro de '+(madameBloqueada(bloqueiosSessao,k)==='auth'?'chave':'navegador/CORS')+' nesta sessão; troque a chave dela pra voltar','sistema');
-        if(disparador&&p.length-tentaram.size===0){
-          sessao.parada='conclusão: '+disparador.conclusao+' (restantes fora por erro, sem consenso)'; saveSessao();
-          say('sistema','conclusão: '+disparador.conclusao+' — quem restava está fora por erro de chave/CORS, cadeia para aqui sem consenso','sistema');
-          break outer;
-        }
         continue;
       }
       calls++; sessao.chamadas=calls; saveSessao(); tentaram.add(idx);
@@ -644,44 +661,25 @@ if(typeof document!=='undefined'){
       say('sistema',`chamada ${calls}/${planned}: ${k.nick||k.name} está digitando… (gasta token da sua chave)`,'sistema');
       try{
         const text=await callProvider({provider:k.provider,apiKey:k.key,model:k.model,endpoint:k.endpoint,projectId:k.projectId,prompt:chatPrompt(log,k.nick||k.name,$('editor').value,$('filename').value,(assunto?'Assunto inicial: '+assunto+'\n\n':'')+($('ficha')?.value||''),disparador?{...disparador,para:k.nick||k.name}:null),maxTokens:2000});
-        if(isEcho(text,said)){ sessao.parada='anti-eco: repetiu o anterior'+(disparador?' (sem consenso: eco parou a cadeia)':''); saveSessao(); say('sistema',`${k.nick||k.name} repetiu o anterior (eco) — conversa parada pelo anti-eco`,'sistema'); break outer; }
+        if(isEcho(text,said)){ sessao.parada='anti-eco: repetiu o anterior (sem consenso)'; saveSessao(); say('sistema',`${k.nick||k.name} repetiu o anterior (eco) — conversa parada pelo anti-eco`,'sistema'); break outer; }
         said.push(text); say(k.nick||k.name,text,'ia');
         const code=extractCode(text);
         if(code){ $('proposal').value=code; $('apply').disabled=false; say('sistema',`${k.nick||k.name} propôs código novo — confira e aperte Aplicar se quiser`,'sistema'); }
         const iface=extractInterface(text);
         if(iface&&/```interface/.test(text)){ $('iface-proposal').value=JSON.stringify(iface,null,2); say('sistema',`${k.nick||k.name} propôs interface — confira e aperte Prévia`,'sistema'); }
         const concl=parseConclusion(text);
-        if(concl==='resolvido'||concl==='medir no aparelho'||concl==='decisao do gustavo'){
-          sessao.conclusao=concl==='resolvido'?'resolvido (na conversa; prova ainda é medição/teste)':concl; saveSessao();
-          if(decisaoAposConclusao({conclusao:concl,restantes,chamadas:calls,teto:maxCalls})==='disparar'){
-            disparador={conclusao:concl,de:k.nick||k.name};
-            const proximas=p.slice(idx+1).map(x=>x.nick||x.name).join(', ');
-            say('sistema',`disparador: ${k.nick||k.name} concluiu "${concl}" — ainda não há consenso, faltam ${restantes} madame(s) falar(em); isso vira pergunta disparadora pra ${proximas}: o que mais você pode dizer e contribuir pro assunto, pra conversa?`,'sistema');
-            continue;
-          }
-          sessao.parada='conclusão: '+concl+(restantes>0?' (teto, sem consenso: nem todas falaram)':' (todas falaram)'); saveSessao();
-          say('sistema','conclusão: '+concl+(restantes>0?' — teto de chamadas no limite, cadeia para aqui sem consenso, nem todas falaram':' — todas as madames da rodada já falaram, cadeia para aqui, não gasta mais fichinha; consenso na conversa não é prova, prova é medição/teste'),'sistema');
-          break outer;
-        }
-        if(disparador&&restantes===0){
-          sessao.parada='conclusão: '+disparador.conclusao+' (todas falaram)'; saveSessao();
-          say('sistema','conclusão: '+disparador.conclusao+' — todas as madames da rodada falaram e contribuíram, cadeia para aqui, não gasta mais fichinha; consenso na conversa não é prova, prova é medição/teste','sistema');
-          break outer;
-        }
+        if(concl){ sessao.conclusao=concl; saveSessao(); }
+        const proxima=p[idx+1]||(r+1<rounds?p[0]:null);
+        disparador=proximoDisparador({de:k.nick||k.name,fala:text,conclusao:concl||'',proxima,chamadas:calls,teto:maxCalls});
+        if(disparador)say('sistema',`disparador: a resposta de ${k.nick||k.name} vira pergunta disparadora pra ${disparador.para} — contribuição nova, discordância com motivo ou construir em cima, sem eco; não é consenso`,'sistema');
       }catch(e){
         const classeBloqueio=registrarBloqueio(bloqueiosSessao,k,e.message);
         say('sistema','erro '+(k.nick||k.name)+': '+sanitizeTicket(e.message)+(classeBloqueio?' — fica fora das próximas chamadas desta sessão até trocar a chave, pra não repetir o loop gastando o teto':''),'sistema');
-        // Erro não é fala: o disparador segue pra próxima que restar;
-        // se não resta ninguém, a conclusão encerra mesmo assim.
-        if(disparador&&restantes===0){
-          sessao.parada='conclusão: '+disparador.conclusao+' (última madame errou, sem consenso)'; saveSessao();
-          say('sistema','conclusão: '+disparador.conclusao+' — não resta madame na rodada, cadeia para aqui','sistema');
-          break outer;
-        }
+        // Erro não é fala: o disparador segue pra próxima dentro do teto/rodadas.
       }
      }
     }
-    if(sessao.parada==='conversando…'){sessao.parada='rodadas completas sem conclusão fechada';saveSessao();}
+    if(sessao.parada==='conversando…'){sessao.parada='chamadas planejadas acabaram (rodadas completas, sem consenso)';saveSessao();}
     setRunning(false); $('ask').disabled=false; setPararDisabled(true);
   }
   // Interface organizada pelo agente: prévia não salva, aplicar salva
@@ -724,7 +722,7 @@ if(typeof document!=='undefined'){
   restaurarChaves();bindAgentInputs();renderPool();
   $('keys').addEventListener('input',()=>{renderPool();salvarChaves();});
   if($('abrir-chaves'))$('abrir-chaves').onclick=abrirChaves;
-  if($('tutorial-chaves'))$('tutorial-chaves').addEventListener('toggle',async e=>{if(!e.target.open)return;try{const m=await import('./tutorial-chaves.js?v=labs82');m.montarTutorialChaves(document);}catch{const c=$('tutorial-chaves-lista');if(c)c.textContent='Tutorial não carregou. Recarregue a página e tente de novo.';}});
+  if($('tutorial-chaves'))$('tutorial-chaves').addEventListener('toggle',async e=>{if(!e.target.open)return;try{const m=await import('./tutorial-chaves.js?v=labs83');m.montarTutorialChaves(document);}catch{const c=$('tutorial-chaves-lista');if(c)c.textContent='Tutorial não carregou. Recarregue a página e tente de novo.';}});
   if($('abrir-tutorial'))$('abrir-tutorial').onclick=()=>{const m=$('mais-opcoes');if(m)m.open=true;const t=$('tutorial-google');if(t){t.open=true;t.scrollIntoView({block:'start'});}};
   if($('apagar-chaves'))$('apagar-chaves').onclick=()=>{if(!confirm('Apagar todas as chaves guardadas neste aparelho?'))return;try{localStorage.removeItem(KEYS_STORE);}catch{}document.querySelectorAll('.agent-key,.agent-project').forEach(el=>el.value='');if($('keys'))$('keys').value='';if($('freellms-key'))$('freellms-key').value='';if($('proprio-chave'))$('proprio-chave').value='';bloqueiosSessao.clear();renderPool();const st=$('chaves-status');if(st)st.textContent='Chaves apagadas deste aparelho.';say('sistema','chaves apagadas deste aparelho','sistema');};
 
@@ -1147,7 +1145,7 @@ if(typeof document!=='undefined'){
    if(mt){try{mt.checked=localStorage.getItem('sala-musica-on')!=='0';}catch{}
     let music=null,musicP=null;
     const loadMusic=()=>{if(music||musicP||!mt.checked)return;
-      musicP=import('./musica.js?v=labs82').then(m=>{music=m.createMusic({bgMount:$('music')});music.setEnabled(mt.checked);}).catch(()=>{});};
+      musicP=import('./musica.js?v=labs83').then(m=>{music=m.createMusic({bgMount:$('music')});music.setEnabled(mt.checked);}).catch(()=>{});};
     mt.onchange=()=>{try{localStorage.setItem('sala-musica-on',mt.checked?'1':'0');}catch{}
       if(mt.checked)loadMusic();else music?.setEnabled(false);};
     if(mt.checked){const idle=window.requestIdleCallback||(f=>setTimeout(f,1200));idle(loadMusic);
@@ -1155,5 +1153,5 @@ if(typeof document!=='undefined'){
         for(const ev of['pointerdown','keydown'])window.removeEventListener(ev,first);};
       for(const ev of['pointerdown','keydown'])window.addEventListener(ev,first,{passive:true});}}}
   renderPool(); render(); lines();
-  import('./atualizacao.js?v=labs82').then(m=>{m.restaurarRascunho();m.vigiarAtualizacao();}).catch(()=>{});
+  import('./atualizacao.js?v=labs83').then(m=>{m.restaurarRascunho();m.vigiarAtualizacao();}).catch(()=>{});
 }
