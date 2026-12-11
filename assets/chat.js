@@ -2,24 +2,25 @@
 // Rede de IA só pelo ponto único (callProvider/assertEgressUrl em
 // escola.js). GitHub: só api.github.com/raw.githubusercontent.com,
 // com o token da pessoa, pra ler arquivo do repo dela.
-import { PROVIDERS, detectProvider, stripProviderHint, callProvider } from './escola.js?v=labs113';
-import { createVoxelWorld, setVoxel, drawVoxels, VOXEL_VIEW_DEFAULT, clampVoxelView, panVoxelView, zoomVoxelViewAt } from './voxel.js?v=labs113';
-import { IRC_TOPIC, IRC_STAFF_CHECKLIST, ircSetupCommands } from './irc.js?v=labs113';
-import { runBenchmark, benchmarkReportMarkdown } from './benchmark-madames.js?v=labs113';
-import { runSummarizer, summaryMarkdown, opcoesSumarizadora, identidadeMadame, marcarResumoAnterior } from './sumarizadora.js?v=labs113';
-import { NVIDIA_MODELOS, buscarModelosNVIDIA, modeloNVIDIAConferido } from './nvidia-catalogo.js?v=labs113';
-import { coletarDiagnostico, diagHumano, DIAG_PLUGIN_KEY, iniciarHeatmap, obterHeatmap } from './diagnostico.js?v=labs113';
-import { lerZipSala, formatarZipParaMadames, previaZip, ZIP_LIMITES } from './zip-sala.js?v=labs113';
-import { montarPacoteMula, linhaLogMula } from './mula-contexto.js?v=labs113';
-import { decisaoEsperaCota, textoRelogioCota, ateQuandoCotaMorta, textoDuracaoCota, ROTULO_COTA_MORTA } from './espera-cota.js?v=labs113';
-import { PADRAO_ECONOMIA, decisaoNadaMuda, lerOrcamentoDia, registrarChamadaDia, textoOrcamentoDia, preflightCapLocal, lerJanelaChamadas, registrarChamadaJanela, lerOrcamentosBolsos, lerOrcamentoBolso, registrarChamadaBolso } from './fichinhas.js?v=labs113';
-import { instrucaoBatch, escolherBatch } from './batch-rodada.js?v=labs113';
-import { planejarConversa, outraEmpresaLivrePlano } from './planner.js?v=labs113';
-import { executarTentativa } from './executor.js?v=labs113';
-import { criarRecorderDebate } from './recorder.js?v=labs113';
-import { criarTransporteDom } from './transporte.js?v=labs113';
-import { registroDebate, guardarRegistroDebate, lerHistoricoDebate, textoResumoDebate, enviarFeedbackAgregado, classificarDesperdicio, impressaoEntrada, BENCH_DEBATE_KEY } from './benchmark-debate.js?v=labs113';
-export const CHAT_VERSION='labs113';
+import { PROVIDERS, detectProvider, stripProviderHint, callProvider } from './escola.js?v=labs114';
+import { createVoxelWorld, setVoxel, drawVoxels, VOXEL_VIEW_DEFAULT, clampVoxelView, panVoxelView, zoomVoxelViewAt } from './voxel.js?v=labs114';
+import { IRC_TOPIC, IRC_STAFF_CHECKLIST, ircSetupCommands } from './irc.js?v=labs114';
+import { runBenchmark, benchmarkReportMarkdown } from './benchmark-madames.js?v=labs114';
+import { runSummarizer, summaryMarkdown, opcoesSumarizadora, identidadeMadame, marcarResumoAnterior } from './sumarizadora.js?v=labs114';
+import { NVIDIA_MODELOS, buscarModelosNVIDIA, modeloNVIDIAConferido } from './nvidia-catalogo.js?v=labs114';
+import { coletarDiagnostico, diagHumano, DIAG_PLUGIN_KEY, iniciarHeatmap, obterHeatmap } from './diagnostico.js?v=labs114';
+import { lerZipSala, formatarZipParaMadames, previaZip, ZIP_LIMITES } from './zip-sala.js?v=labs114';
+import { montarPacoteMula, linhaLogMula } from './mula-contexto.js?v=labs114';
+import { decisaoEsperaCota, textoRelogioCota, ateQuandoCotaMorta, textoDuracaoCota, ROTULO_COTA_MORTA } from './espera-cota.js?v=labs114';
+import { PADRAO_ECONOMIA, decisaoNadaMuda, lerOrcamentoDia, registrarChamadaDia, textoOrcamentoDia, preflightCapLocal, lerJanelaChamadas, registrarChamadaJanela, lerOrcamentosBolsos, lerOrcamentoBolso, registrarChamadaBolso, textoChaveForaConversa, textoAvisoChave80, textoSemChaveLivreHoje, textoPausaUltimaHora, textoPausaMeioConversa, CAP_JANELA_PADRAO } from './fichinhas.js?v=labs114';
+import { instrucaoBatch, escolherBatch } from './batch-rodada.js?v=labs114';
+import { planejarConversa, outraEmpresaLivrePlano } from './planner.js?v=labs114';
+import { executarTentativa } from './executor.js?v=labs114';
+import { criarRecorderDebate } from './recorder.js?v=labs114';
+import { criarTransporteDom } from './transporte.js?v=labs114';
+import { consultarCotaServidor, provedorInformaCota } from './cota-servidor.js?v=labs114';
+import { registroDebate, guardarRegistroDebate, lerHistoricoDebate, textoResumoDebate, enviarFeedbackAgregado, classificarDesperdicio, impressaoEntrada, BENCH_DEBATE_KEY } from './benchmark-debate.js?v=labs114';
+export const CHAT_VERSION='labs114';
 export const KEYS_STORE='sala-chat-keys-v1';
 
 export function parsePool(text){
@@ -752,7 +753,7 @@ if(typeof document!=='undefined'){
   // Catálogo FreeLLMs labs63: todos os provedores, sem exceção.
   const sel=$('freellms-provider');
   if(sel){let FREELLMS_PROVIDERS=[],FREELLMS_URL='https://freellms.org/?free=1&nocard=1',freellmsById=()=>null;
-    const loadCat=async()=>{if(FREELLMS_PROVIDERS.length)return;const m=await import('./freellms-catalogo.js?v=labs113');FREELLMS_PROVIDERS=m.FREELLMS_PROVIDERS;FREELLMS_URL=m.FREELLMS_URL;freellmsById=m.freellmsById;for(const pr of FREELLMS_PROVIDERS){const o=document.createElement('option');o.value=pr.id;o.textContent=pr.name+' — '+pr.limit+' · rota/CORS não provados';sel.append(o);}sync();};
+    const loadCat=async()=>{if(FREELLMS_PROVIDERS.length)return;const m=await import('./freellms-catalogo.js?v=labs114');FREELLMS_PROVIDERS=m.FREELLMS_PROVIDERS;FREELLMS_URL=m.FREELLMS_URL;freellmsById=m.freellmsById;for(const pr of FREELLMS_PROVIDERS){const o=document.createElement('option');o.value=pr.id;o.textContent=pr.name+' — '+pr.limit+' · rota/CORS não provados';sel.append(o);}sync();};
     $('freellms')?.addEventListener('toggle',e=>{if(e.target.open)loadCat();});sel.addEventListener('focus',loadCat);
     const sync=()=>{const pr=freellmsById(sel.value);if(!pr)return;$('freellms-info').textContent=pr.name+': limite relatado '+pr.limit+'. '+(pr.endpoint?'Endereço OpenAI-compatível preenchido, CORS não provado.':'Sem endereço provado: cole a Base URL da página do modelo no catálogo.')+' Modelos de exemplo: '+pr.models.join(', ')+'. Qualquer outro modelo do catálogo: digite o ID.';
       $('freellms-model').value=pr.models[0]||'';$('freellms-base').value=pr.endpoint?pr.endpoint.replace(/\/chat\/completions$/,''):'';
@@ -807,15 +808,16 @@ if(typeof document!=='undefined'){
     const plano=planejarConversa({logadas:p.map(k=>({provider:k.provider,endpoint:k.endpoint,grupo:chaveBloqueioMadame(k)})),rodadas:$('rounds').value,teto:$('maxcalls')?.value,orcamentosBolso:lerOrcamentosBolsos(localStorage),usadasJanela:lerJanelaChamadas(localStorage),batch:$('batch-rodada')?.checked});
     const rounds=plano.rodadas, batchRodada=plano.batch, maxCalls=plano.teto;
     let planned=plano.planejadas;
+    const madamesDoGrupo=grupo=>p.filter(k=>chaveBloqueioMadame(k)===grupo);
+    const detalheChave=b=>textoChaveForaConversa({empresa:madamesDoGrupo(b.grupo)[0]?.name||'',hoje:b.hoje,planejadas:b.planejadasBolso,capDia:b.capDia||500,nomes:madamesDoGrupo(b.grupo).map(k=>k.nick||k.name).join(', '),outraLivre:plano.disponiveis.length>0});
     if(plano.foraCap?.length){
-      const foraCapNomes=plano.foraCap.map(i=>p[i]?.nick||p[i]?.name).filter(Boolean);
-      say('sistema','⛔ cap local do bolso: '+foraCapNomes.join(', ')+' fora desta conversa sem gastar chamada — planned daquele bolso não cabe no restante conhecido do dia (500/dia por bolso neste aparelho); outro bolso livre segue','sistema');
+      for(const b of plano.bolsosBloqueados||[])say('sistema',detalheChave(b),'sistema');
       p=plano.disponiveis.map(i=>p[i]);
     }
-    if(plano.avisosCap80?.length)say('sistema','⚠️ aviso 80% do cap do bolso hoje neste aparelho: '+plano.avisosCap80.map(a=>a.percentual+'% ('+(a.hoje+a.planejadasBolso)+'/'+a.capDia+')').join(', ')+' — aviso não bloqueia; teto e cap por bolso continuam valendo','sistema');
+    if(plano.avisosCap80?.length)for(const a of plano.avisosCap80)say('sistema',textoAvisoChave80({empresa:madamesDoGrupo(a.grupo)[0]?.name||'',hoje:a.hoje,planejadas:a.planejadasBolso,capDia:a.capDia,percentual:a.percentual}),'sistema');
     if($('modo-restrito')?.checked){ say('sistema','modo restrito/Missão ligado: nada sai do aparelho, então nenhuma madame externa chamou API. Desligue só se o assunto puder sair.','sistema'); return; }
     const mulaTexto=$('mula-usar')?.checked===false?'':atualizarMula();
-    if(plano.bloqueioCap){ say('sistema',plano.bloqueioCap==='cap-dia'?'⛔ cap local do bolso: nenhum bolso livre pra esta conversa — planned não cabe no restante conhecido do dia, nenhuma chamada saiu. Volte amanhã, reduza rodadas/madames ou logue outra empresa/custom.':`⛔ breaker local: ${lerJanelaChamadas(localStorage)} chamada(s) na última hora neste aparelho e esta conversa faria até ${planned} — não cabe no cap da janela, nenhuma chamada saiu. Espere um pouco ou reduza rodadas/madames.`,'sistema'); return; }
+    if(plano.bloqueioCap){ say('sistema',plano.bloqueioCap==='cap-dia'?textoSemChaveLivreHoje((plano.bolsosBloqueados||[]).map(b=>textoChaveForaConversa({empresa:madamesDoGrupo(b.grupo)[0]?.name||'',hoje:b.hoje,planejadas:b.planejadasBolso,capDia:b.capDia||500,nomes:madamesDoGrupo(b.grupo).map(k=>k.nick||k.name).join(', '),outraLivre:false}))):textoPausaUltimaHora({usadas:lerJanelaChamadas(localStorage),planejadas:planned,capJanela:CAP_JANELA_PADRAO}),'sistema'); return; }
     if(!confirmar(`As madames vão conversar: até ${planned} chamada(s) (${p.length} IA(s) × ${rounds} rodada(s), teto ${maxCalls}). O assunto, a ficha${zipAtual?', o conteúdo do ZIP "'+zipAtual.nomeZip+'" ('+zipAtual.arquivos.length+' arquivo(s), '+zipAtual.totalChars+' caracteres)':''} e as falas SAEM do aparelho pros provedores: ${p.map(k=>k.nick||k.name).join(', ')}. Sem chave, livro restrito ou documento pessoal. Cada chamada gasta token da sua chave${zipAtual?' e relê o ZIP inteiro':''}. Começar?`))return;
     const assunto=(String(textoHumano||'').trim()||($('assunto')?.value||'').trim());
     sessao={versao:CHAT_VERSION,quando:new Date().toISOString(),assunto,mulaChars:mulaTexto.length,ficha:($('ficha')?.value||'').trim(),agentes:p.map(k=>({nick:k.nick||k.name,name:k.name})),rodadas:rounds,planejadas:planned,teto:maxCalls,chamadas:0,rodada:0,parada:'conversando…',conclusao:''}; saveSessao();
@@ -917,7 +919,7 @@ if(typeof document!=='undefined'){
         disparador=proximoDisparador({de:k.nick||k.name,fala:ultimaVoz,conclusao:concl||'',proxima,chamadas:calls,teto:maxCalls});
         if(disparador)say('sistema',`disparador: a resposta de ${k.nick||k.name} vira pergunta disparadora pra ${disparador.para} — contribuição nova, discordância com motivo ou construir em cima, sem eco; não é consenso`,'sistema');
         break;
-      }catch(e){ if(e.code==='CAP_LOCAL'){ sessao.parada='cap local atingido (breaker, sem consenso)'; saveSessao(); say('sistema','⛔ cap local atingido no meio da conversa — nenhuma chamada nova saiu','sistema'); break outer; } recorder.registrarErro(classificarDesperdicio({status:e.status,mensagem:e.message}));
+      }catch(e){ if(e.code==='CAP_LOCAL'){ sessao.parada='pausa de segurança da Sala atingida (sem consenso)'; saveSessao(); say('sistema',textoPausaMeioConversa({empresa:k.name,hoje:lerOrcamentoBolso(localStorage,chaveBloqueioMadame(k))}),'sistema'); break outer; } recorder.registrarErro(classificarDesperdicio({status:e.status,mensagem:e.message}));
         const classeBloqueio=registrarBloqueio(bloqueiosSessao,k,e.message);
         say('sistema','erro '+(k.nick||k.name)+': '+sanitizeTicket(e.message)+(classeBloqueio?' — fica fora das próximas chamadas desta sessão até trocar a chave, pra não repetir o loop gastando o teto':''),'sistema');
         // Cota/429 com retry: espera com relógio e retoma dentro do
@@ -998,7 +1000,7 @@ if(typeof document!=='undefined'){
   restaurarChaves();bindAgentInputs();renderPool();
   $('keys').addEventListener('input',()=>{renderPool();salvarChaves();});
   if($('abrir-chaves'))$('abrir-chaves').onclick=abrirChaves;
-  if($('tutorial-chaves'))$('tutorial-chaves').addEventListener('toggle',async e=>{if(!e.target.open)return;try{const m=await import('./tutorial-chaves.js?v=labs113');m.montarTutorialChaves(document);}catch{const c=$('tutorial-chaves-lista');if(c)c.textContent='Tutorial não carregou. Recarregue a página e tente de novo.';}});
+  if($('tutorial-chaves'))$('tutorial-chaves').addEventListener('toggle',async e=>{if(!e.target.open)return;try{const m=await import('./tutorial-chaves.js?v=labs114');m.montarTutorialChaves(document);}catch{const c=$('tutorial-chaves-lista');if(c)c.textContent='Tutorial não carregou. Recarregue a página e tente de novo.';}});
   if($('abrir-tutorial'))$('abrir-tutorial').onclick=()=>{const m=$('mais-opcoes');if(m)m.open=true;const t=$('tutorial-google');if(t){t.open=true;t.scrollIntoView({block:'start'});}};
   if($('apagar-chaves'))$('apagar-chaves').onclick=()=>{
     if(!confirmar('Apagar todas as chaves guardadas neste aparelho?'))return;
@@ -1015,8 +1017,34 @@ if(typeof document!=='undefined'){
     sessao=JSON.parse(r.sanear(JSON.stringify(sessao))); saveSessao(); render();
     bloqueiosSessao.clear(); renderPool();
     const msg='Chaves apagadas deste aparelho e cópias conhecidas saneadas ('+r.saneadas+' registro(s)). Download ou cópia fora daqui não apaga: se vazou, revogue no provedor.';
-    const st=$('chaves-status'); if(st)st.textContent=msg;
+    const st=$('chaves-status'); if(st)st.textContent=msg; const cs=$('cota-servidor-status'); if(cs)cs.textContent='';
     say('sistema','chaves apagadas deste aparelho','sistema');
+  };
+
+
+  // Cota no servidor (Gustavo): toque = consentimento; GET sem
+  // geração só OpenRouter/DeepSeek; resto diz que não informa.
+  // Dedupe mesma empresa+chave, teto 12 consultas, restrito bloqueia.
+  let cotaAbort=null;
+  if($('perguntar-cota'))$('perguntar-cota').onclick=async()=>{
+    const st=$('cota-servidor-status'); if(!st)return;
+    if(cotaAbort){cotaAbort.abort();cotaAbort=null;st.textContent='Consulta de cota cancelada — nenhuma geração saiu.';return;}
+    if($('modo-restrito')?.checked){st.textContent='Modo restrito ligado: nada sai do aparelho, nem a consulta de cota.';return;}
+    const vistos=new Set(),alvos=[];
+    for(const k of pool()){if(!k.provider)continue;const id=k.provider+'|'+impressaoChave(k.key);if(vistos.has(id))continue;vistos.add(id);alvos.push(k);}
+    if(!alvos.length){st.textContent='Nenhuma madame logada ainda — coloque uma API primeiro.';return;}
+    const consultar=alvos.filter(k=>provedorInformaCota(k.provider)).slice(0,12);
+    const linhas=alvos.map(k=>provedorInformaCota(k.provider)?(k.nick||k.name)+': perguntando ao servidor…':(k.nick||k.name)+': provedor não informa cota antes da conversa');
+    st.textContent=linhas.join('\n');
+    cotaAbort=new AbortController();
+    try{
+      for(const k of consultar){
+        const r=await consultarCotaServidor({provider:k.provider,key:k.key,signal:cotaAbort.signal});
+        const i=alvos.indexOf(k); linhas[i]=(k.nick||k.name)+': '+(r.ok?'você tem ':'')+r.texto;
+        st.textContent=linhas.join('\n');
+      }
+    }catch(e){ if(e?.name!=='AbortError')st.textContent=linhas.join('\n'); }
+    cotaAbort=null;
   };
 
   if($('tirar-chaves-ruins'))$('tirar-chaves-ruins').onclick=()=>{
@@ -1497,7 +1525,7 @@ if(typeof document!=='undefined'){
    if(mt){try{mt.checked=localStorage.getItem('sala-musica-on')!=='0';}catch{}
     let music=null,musicP=null;
     const loadMusic=()=>{if(music||musicP||!mt.checked)return;const cn=navigator.connection;if(cn&&(cn.saveData||/^(slow-)?2g$/.test(cn.effectiveType||'')))return;
-      musicP=import('./musica.js?v=labs113').then(m=>{music=m.createMusic({bgMount:$('music')});music.setEnabled(mt.checked);}).catch(()=>{});};
+      musicP=import('./musica.js?v=labs114').then(m=>{music=m.createMusic({bgMount:$('music')});music.setEnabled(mt.checked);}).catch(()=>{});};
     mt.onchange=()=>{try{localStorage.setItem('sala-musica-on',mt.checked?'1':'0');}catch{}
       if(mt.checked)loadMusic();else music?.setEnabled(false);};
     if(mt.checked){const idle=window.requestIdleCallback||(f=>setTimeout(f,1200));idle(loadMusic);
@@ -1505,5 +1533,5 @@ if(typeof document!=='undefined'){
         for(const ev of['pointerdown','keydown'])window.removeEventListener(ev,first);};
       for(const ev of['pointerdown','keydown'])window.addEventListener(ev,first,{passive:true});}}}
   renderPool(); render(); lines(); atualizarContador();
-  import('./atualizacao.js?v=labs113').then(m=>{m.restaurarRascunho();m.vigiarAtualizacao();}).catch(()=>{});
+  import('./atualizacao.js?v=labs114').then(m=>{m.restaurarRascunho();m.vigiarAtualizacao();}).catch(()=>{});
 }

@@ -4,7 +4,7 @@
 // cota, bloqueio de sessão nem próxima madame: isso é orquestração
 // do chat.js com planner + espera-cota. Erro do provedor sobe
 // intacto (status/mensagem) pra decisão de cota não mudar.
-import { parseBatch } from './batch-rodada.js?v=labs113';
+import { parseBatch } from './batch-rodada.js?v=labs114';
 
 // tipo: 'util' | 'vazio' | 'formato' | 'eco'
 // vozes: batch parseado ou [{nome,texto}] da madame; null em
@@ -16,7 +16,7 @@ export async function executarTentativa({madame={},prompt='',batch=false,
   // Breaker local antes do provedor: cap estourado = 0 chamada,
   // erro marcado CAP_LOCAL pra orquestração parar sem desperdício.
   if(typeof podeChamar==='function'&&!podeChamar()){
-    throw Object.assign(new Error('cap local atingido — nenhuma chamada saiu'),{code:'CAP_LOCAL'});
+    throw Object.assign(new Error('pausa de segurança da Sala — nenhuma chamada saiu'),{code:'CAP_LOCAL'});
   }
   let uso=null;
   const text=await callProvider({provider:madame.provider,

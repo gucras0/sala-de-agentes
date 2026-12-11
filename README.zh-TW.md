@@ -1,12 +1,12 @@
 # 智慧體教室
 
-> **最終版 labs113 — Sala de Agentes 以 37 種語言發布。Android 已在特定現場測試，未完全驗證。**
+> **最終版 labs114 — Sala de Agentes 以 37 種語言發布。Android 已在特定現場測試，未完全驗證。**
 
 [pt](README.md) · [gn](README.gn.md) · [en](README.en.md) · [es](README.es.md) · [fr](README.fr.md) · [ar](README.ar.md) · [da](README.da.md) · [de](README.de.md) · [zh](README.zh.md) · [ja](README.ja.md) · [ru](README.ru.md) · [sl](README.sl.md) · [uk](README.uk.md) · [az](README.az.md) · [it](README.it.md) · [rm](README.rm.md) · [fa](README.fa.md) · [af](README.af.md) · [zu](README.zu.md) · [xh](README.xh.md) · [id](README.id.md) · [eo](README.eo.md) · [sv](README.sv.md) · [ga](README.ga.md) · [jv](README.jv.md) · [zh-TW](README.zh-TW.md) · [hi](README.hi.md) · [ko](README.ko.md) · [tr](README.tr.md) · [vi](README.vi.md) · [th](README.th.md) · [pl](README.pl.md) · [nl](README.nl.md) · [he](README.he.md) · [tup](README.tup.md) · [sux](README.sux.md) · [ms](README.ms.md)
 
 **瀏覽器裡的 AI 學校：便宜的解決簡單的，強的用你的內容訓練弱的。省你的額度。**
 
-AGPL-3.0-or-later 授權 · 37 種語言 · 版本 labs113 · 開源
+AGPL-3.0-or-later 授權 · 37 種語言 · 版本 labs114 · 開源
 
 ## [▶ 立即使用](https://gucras0.github.io/sala-de-agentes/)
 
@@ -81,7 +81,7 @@ Rubik's Cube Human Rights 的專案。開放原始碼。
 
 ## 誠實的限制和如何測試
 
-站點 ?v=labs113，37 種語言。軟體已做好，供社群測試：在真機上安裝軟體包、用真金鑰在 Android 上測試，仍是社群的測試——壞了就開工單，寫明裝置 + 卡住的步驟。軟體包是散裝的，沒有 APT/OBS 倉庫，也沒有 Windows/Apple 簽名。Android/iOS：在瀏覽器裡用，不用安裝。TempleOS 留在外面：它沒有網路。
+站點 ?v=labs114，37 種語言。軟體已做好，供社群測試：在真機上安裝軟體包、用真金鑰在 Android 上測試，仍是社群的測試——壞了就開工單，寫明裝置 + 卡住的步驟。軟體包是散裝的，沒有 APT/OBS 倉庫，也沒有 Windows/Apple 簽名。Android/iOS：在瀏覽器裡用，不用安裝。TempleOS 留在外面：它沒有網路。
 
 ## Roadmap
 
@@ -122,8 +122,8 @@ Rubik's Cube Human Rights 的專案。開放原始碼。
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
 - Qwen (Alibaba)
-<!-- labs113-i18n -->
-## 💬 女士們的聊天室 — labs113
+<!-- labs114-i18n -->
+## 💬 女士們的聊天室 — labs114
 
 [chat.html](https://gucras0.github.io/sala-de-agentes/chat.html) · [📖 Google 教學 — 免費金鑰和整個聊天室，手機逐步來](docs/i18n/zh-TW.md) · [CHANGELOG.zh-TW.md](CHANGELOG.zh-TW.md)
 
