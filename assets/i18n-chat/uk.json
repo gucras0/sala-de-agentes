@@ -698,5 +698,9 @@
  "Versões": "Версії",
  "▶ Rodar demo": "▶ Запустити демо",
  "⏳ Cota lotada — esperando pra retomar sozinho. Parar tudo cancela a espera.": "⏳ Квоту вичерпано — чекаємо, щоб продовжити само. «Зупинити все» скасовує очікування.",
- "cota esgotada por muito tempo neste modelo — fora até a hora dita, sem esperar nem retentar.": "квоту на цій моделі вичерпано надовго — поза грою до вказаної години, без очікування й повторних спроб."
+ "cota esgotada por muito tempo neste modelo — fora até a hora dita, sem esperar nem retentar.": "квоту на цій моделі вичерпано надовго — поза грою до вказаної години, без очікування й повторних спроб.",
+ "Orçamento do dia neste aparelho": "Денний бюджет на цьому пристрої",
+ "chamada(s) hoje": "виклик(и) сьогодні",
+ "esta conversa vai fazer até": "ця розмова виконає до",
+ "total até": "усього до"
 }

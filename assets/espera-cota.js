@@ -9,7 +9,7 @@
 // cancela a espera, e se outra empresa pode falar agora ela assume
 // primeiro e a lotada volta depois da espera.
 //
-// Campo labs91 (conserto labs92): cota do DIA do Gemini (500/dia)
+// Campo labs91 (conserto labs93): cota do DIA do Gemini (500/dia)
 // com retry de 20h11m virou espera errada de 30s e retentou,
 // gastando chamada à toa. Causa: o parser só lia segundos e ainda
 // cortava tudo em 120s — "20h11m" não casava, caía no padrão de

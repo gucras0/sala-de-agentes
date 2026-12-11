@@ -698,5 +698,9 @@
  "Versões": "Phiên bản",
  "▶ Rodar demo": "▶ Chạy bản demo",
  "⏳ Cota lotada — esperando pra retomar sozinho. Parar tudo cancela a espera.": "⏳ Hạn mức đã đầy — đang chờ tự tiếp tục. Dừng tất cả sẽ hủy chờ.",
- "cota esgotada por muito tempo neste modelo — fora até a hora dita, sem esperar nem retentar.": "hạn ngạch của mô hình này đã hết trong thời gian dài — nghỉ đến giờ đã nói, không chờ hay thử lại."
+ "cota esgotada por muito tempo neste modelo — fora até a hora dita, sem esperar nem retentar.": "hạn ngạch của mô hình này đã hết trong thời gian dài — nghỉ đến giờ đã nói, không chờ hay thử lại.",
+ "Orçamento do dia neste aparelho": "Ngân sách hôm nay trên thiết bị này",
+ "chamada(s) hoje": "cuộc gọi hôm nay",
+ "esta conversa vai fazer até": "cuộc trò chuyện này sẽ thực hiện tối đa",
+ "total até": "tổng tối đa"
 }

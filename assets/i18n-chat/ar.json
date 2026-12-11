@@ -698,5 +698,9 @@
  "Versões": "الإصدارات",
  "▶ Rodar demo": "▶ تشغيل العرض",
  "⏳ Cota lotada — esperando pra retomar sozinho. Parar tudo cancela a espera.": "⏳ الحصة ممتلئة — في انتظار الاستئناف تلقائيًا. إيقاف كل شيء يلغي الانتظار.",
- "cota esgotada por muito tempo neste modelo — fora até a hora dita, sem esperar nem retentar.": "الحصة مستنفدة لفترة طويلة في هذا النموذج — خارج الخدمة حتى الوقت المذكور، دون انتظار أو إعادة محاولة."
+ "cota esgotada por muito tempo neste modelo — fora até a hora dita, sem esperar nem retentar.": "الحصة مستنفدة لفترة طويلة في هذا النموذج — خارج الخدمة حتى الوقت المذكور، دون انتظار أو إعادة محاولة.",
+ "Orçamento do dia neste aparelho": "ميزانية اليوم على هذا الجهاز",
+ "chamada(s) hoje": "مكالمة (مكالمات) اليوم",
+ "esta conversa vai fazer até": "ستقوم هذه المحادثة بما يصل إلى",
+ "total até": "المجموع حتى"
 }

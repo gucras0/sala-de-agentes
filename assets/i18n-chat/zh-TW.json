@@ -698,5 +698,9 @@
  "Versões": "版本",
  "▶ Rodar demo": "▶ 執行示範",
  "⏳ Cota lotada — esperando pra retomar sozinho. Parar tudo cancela a espera.": "⏳ 配額已滿 — 正在等待自動繼續。全部停止可取消等待。",
- "cota esgotada por muito tempo neste modelo — fora até a hora dita, sem esperar nem retentar.": "此模型的配額已長時間耗盡 — 在所說時間之前停用，不等待也不重試。"
+ "cota esgotada por muito tempo neste modelo — fora até a hora dita, sem esperar nem retentar.": "此模型的配額已長時間耗盡 — 在所說時間之前停用，不等待也不重試。",
+ "Orçamento do dia neste aparelho": "本裝置今日預算",
+ "chamada(s) hoje": "今日通話",
+ "esta conversa vai fazer até": "此對話最多將進行",
+ "total até": "總計最多"
 }

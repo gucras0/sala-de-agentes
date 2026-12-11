@@ -698,5 +698,9 @@
  "Versões": "Wersje",
  "▶ Rodar demo": "▶ Uruchom demo",
  "⏳ Cota lotada — esperando pra retomar sozinho. Parar tudo cancela a espera.": "⏳ Limit wyczerpany — czekanie na automatyczne wznowienie. Zatrzymaj wszystko anuluje oczekiwanie.",
- "cota esgotada por muito tempo neste modelo — fora até a hora dita, sem esperar nem retentar.": "limit dla tego modelu wyczerpany na długo — poza grą do podanej godziny, bez czekania i ponawiania."
+ "cota esgotada por muito tempo neste modelo — fora até a hora dita, sem esperar nem retentar.": "limit dla tego modelu wyczerpany na długo — poza grą do podanej godziny, bez czekania i ponawiania.",
+ "Orçamento do dia neste aparelho": "Budżet dnia na tym urządzeniu",
+ "chamada(s) hoje": "połączeń dziś",
+ "esta conversa vai fazer até": "ta rozmowa wykona maksymalnie",
+ "total até": "łącznie maksymalnie"
 }

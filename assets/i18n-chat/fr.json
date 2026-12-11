@@ -698,5 +698,9 @@
  "Versões": "Versions",
  "▶ Rodar demo": "▶ Lancer la démo",
  "⏳ Cota lotada — esperando pra retomar sozinho. Parar tudo cancela a espera.": "⏳ Quota plein — en attente de reprise automatique. Tout arrêter annule l’attente.",
- "cota esgotada por muito tempo neste modelo — fora até a hora dita, sem esperar nem retentar.": "quota épuisé pour longtemps sur ce modèle — hors service jusqu’à l’heure indiquée, sans attendre ni réessayer."
+ "cota esgotada por muito tempo neste modelo — fora até a hora dita, sem esperar nem retentar.": "quota épuisé pour longtemps sur ce modèle — hors service jusqu’à l’heure indiquée, sans attendre ni réessayer.",
+ "Orçamento do dia neste aparelho": "Budget du jour sur cet appareil",
+ "chamada(s) hoje": "appel(s) aujourd'hui",
+ "esta conversa vai fazer até": "cette conversation fera jusqu'à",
+ "total até": "total jusqu'à"
 }

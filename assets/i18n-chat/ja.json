@@ -698,5 +698,9 @@
  "Versões": "バージョン",
  "▶ Rodar demo": "▶ デモを実行",
  "⏳ Cota lotada — esperando pra retomar sozinho. Parar tudo cancela a espera.": "⏳ クォータがいっぱいです — 自動で再開するのを待っています。「すべて停止」で待機をキャンセルできます。",
- "cota esgotada por muito tempo neste modelo — fora até a hora dita, sem esperar nem retentar.": "このモデルのクォータは長時間尽きています — 言われた時刻までお休み、待たずに再試行もしません。"
+ "cota esgotada por muito tempo neste modelo — fora até a hora dita, sem esperar nem retentar.": "このモデルのクォータは長時間尽きています — 言われた時刻までお休み、待たずに再試行もしません。",
+ "Orçamento do dia neste aparelho": "このデバイスの本日の予算",
+ "chamada(s) hoje": "本日の通話",
+ "esta conversa vai fazer até": "この会話では最大で",
+ "total até": "合計最大で"
 }

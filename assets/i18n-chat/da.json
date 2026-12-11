@@ -698,5 +698,9 @@
  "Versões": "Versioner",
  "▶ Rodar demo": "▶ Kør demo",
  "⏳ Cota lotada — esperando pra retomar sozinho. Parar tudo cancela a espera.": "⏳ Kvoten er fuld — venter på at fortsætte af sig selv. Stop alt annullerer ventetiden.",
- "cota esgotada por muito tempo neste modelo — fora até a hora dita, sem esperar nem retentar.": "kvoten er opbrugt i lang tid på denne model — ude indtil det angivne tidspunkt, uden at vente eller prøve igen."
+ "cota esgotada por muito tempo neste modelo — fora até a hora dita, sem esperar nem retentar.": "kvoten er opbrugt i lang tid på denne model — ude indtil det angivne tidspunkt, uden at vente eller prøve igen.",
+ "Orçamento do dia neste aparelho": "Dagens budget på denne enhed",
+ "chamada(s) hoje": "opkald i dag",
+ "esta conversa vai fazer até": "denne samtale vil foretage op til",
+ "total até": "i alt op til"
 }

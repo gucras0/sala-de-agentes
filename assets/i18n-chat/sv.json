@@ -698,5 +698,9 @@
  "Versões": "Versioner",
  "▶ Rodar demo": "▶ Kör demon",
  "⏳ Cota lotada — esperando pra retomar sozinho. Parar tudo cancela a espera.": "⏳ Kvoten är full — väntar på att fortsätta av sig själv. Stoppa allt avbryter väntan.",
- "cota esgotada por muito tempo neste modelo — fora até a hora dita, sem esperar nem retentar.": "kvoten är slut länge för den här modellen — ute till angiven tid, utan att vänta eller försöka igen."
+ "cota esgotada por muito tempo neste modelo — fora até a hora dita, sem esperar nem retentar.": "kvoten är slut länge för den här modellen — ute till angiven tid, utan att vänta eller försöka igen.",
+ "Orçamento do dia neste aparelho": "Dagens budget på den här enheten",
+ "chamada(s) hoje": "samtal i dag",
+ "esta conversa vai fazer até": "den här konversationen kommer att göra upp till",
+ "total até": "totalt upp till"
 }

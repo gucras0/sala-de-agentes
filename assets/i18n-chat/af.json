@@ -698,5 +698,9 @@
  "Versões": "Weergawes",
  "▶ Rodar demo": "▶ Voer demo uit",
  "⏳ Cota lotada — esperando pra retomar sozinho. Parar tudo cancela a espera.": "⏳ Kwota vol — wag om vanself voort te gaan. Stop alles kanselleer die wag.",
- "cota esgotada por muito tempo neste modelo — fora até a hora dita, sem esperar nem retentar.": "kwota vir lank uitgeput op hierdie model — uit tot die genoemde tyd, sonder om te wag of weer te probeer."
+ "cota esgotada por muito tempo neste modelo — fora até a hora dita, sem esperar nem retentar.": "kwota vir lank uitgeput op hierdie model — uit tot die genoemde tyd, sonder om te wag of weer te probeer.",
+ "Orçamento do dia neste aparelho": "Dagbegroting op hierdie toestel",
+ "chamada(s) hoje": "oproep(e) vandag",
+ "esta conversa vai fazer até": "hierdie gesprek sal hoogstens doen tot",
+ "total até": "totaal tot"
 }

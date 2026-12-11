@@ -698,5 +698,9 @@
  "Versões": "버전",
  "▶ Rodar demo": "▶ 데모 실행",
  "⏳ Cota lotada — esperando pra retomar sozinho. Parar tudo cancela a espera.": "⏳ 할당량이 가득 찼습니다 — 자동으로 재개되기를 기다리는 중입니다. 모두 중지하면 대기가 취소됩니다.",
- "cota esgotada por muito tempo neste modelo — fora até a hora dita, sem esperar nem retentar.": "이 모델의 할당량이 오랫동안 소진되었습니다 — 말한 시간까지 제외되며, 기다리거나 다시 시도하지 않습니다."
+ "cota esgotada por muito tempo neste modelo — fora até a hora dita, sem esperar nem retentar.": "이 모델의 할당량이 오랫동안 소진되었습니다 — 말한 시간까지 제외되며, 기다리거나 다시 시도하지 않습니다.",
+ "Orçamento do dia neste aparelho": "이 기기의 오늘 예산",
+ "chamada(s) hoje": "오늘 통화",
+ "esta conversa vai fazer até": "이 대화는 최대",
+ "total até": "합계 최대"
 }

@@ -698,5 +698,9 @@
  "Versões": "Sürümler",
  "▶ Rodar demo": "▶ Demoyu çalıştır",
  "⏳ Cota lotada — esperando pra retomar sozinho. Parar tudo cancela a espera.": "⏳ Kota dolu — kendiliğinden devam etmek için bekleniyor. Her şeyi durdur beklemeyi iptal eder.",
- "cota esgotada por muito tempo neste modelo — fora até a hora dita, sem esperar nem retentar.": "bu modelde kota uzun süre tükendi — söylenen saate kadar dışarıda, beklemeden ve yeniden denemeden."
+ "cota esgotada por muito tempo neste modelo — fora até a hora dita, sem esperar nem retentar.": "bu modelde kota uzun süre tükendi — söylenen saate kadar dışarıda, beklemeden ve yeniden denemeden.",
+ "Orçamento do dia neste aparelho": "Bu cihazda günün bütçesi",
+ "chamada(s) hoje": "bugün çağrı(lar)",
+ "esta conversa vai fazer até": "bu konuşma en fazla",
+ "total até": "toplam en fazla"
 }

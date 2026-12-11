@@ -698,5 +698,9 @@
  "Versões": "Versions",
  "▶ Rodar demo": "▶ Run demo",
  "⏳ Cota lotada — esperando pra retomar sozinho. Parar tudo cancela a espera.": "⏳ Quota full — waiting to resume on its own. Stop everything cancels the wait.",
- "cota esgotada por muito tempo neste modelo — fora até a hora dita, sem esperar nem retentar.": "quota exhausted for a long time on this model — out until the stated time, without waiting or retrying."
+ "cota esgotada por muito tempo neste modelo — fora até a hora dita, sem esperar nem retentar.": "quota exhausted for a long time on this model — out until the stated time, without waiting or retrying.",
+ "Orçamento do dia neste aparelho": "Daily budget on this device",
+ "chamada(s) hoje": "call(s) today",
+ "esta conversa vai fazer até": "this conversation will make up to",
+ "total até": "total up to"
 }

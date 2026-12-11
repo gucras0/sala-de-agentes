@@ -698,5 +698,9 @@
  "Versões": "גרסאות",
  "▶ Rodar demo": "▶ הרץ הדגמה",
  "⏳ Cota lotada — esperando pra retomar sozinho. Parar tudo cancela a espera.": "⏳ המכסה מלאה — ממתין להמשך אוטומטי. עצור הכול מבטל את ההמתנה.",
- "cota esgotada por muito tempo neste modelo — fora até a hora dita, sem esperar nem retentar.": "המכסה במודל הזה אזלה לזמן רב — בחוץ עד השעה שנאמרה, בלי לחכות ובלי לנסות שוב."
+ "cota esgotada por muito tempo neste modelo — fora até a hora dita, sem esperar nem retentar.": "המכסה במודל הזה אזלה לזמן רב — בחוץ עד השעה שנאמרה, בלי לחכות ובלי לנסות שוב.",
+ "Orçamento do dia neste aparelho": "תקציב היום במכשיר זה",
+ "chamada(s) hoje": "שיחה(ות) היום",
+ "esta conversa vai fazer até": "שיחה זו תבצע עד",
+ "total até": "סך הכול עד"
 }

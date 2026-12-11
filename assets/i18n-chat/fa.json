@@ -698,5 +698,9 @@
  "Versões": "نسخه‌ها",
  "▶ Rodar demo": "▶ اجرای نمایش",
  "⏳ Cota lotada — esperando pra retomar sozinho. Parar tudo cancela a espera.": "⏳ سهمیه پر است — در انتظار ادامهٔ خودکار. توقف همه انتظار را لغو می‌کند.",
- "cota esgotada por muito tempo neste modelo — fora até a hora dita, sem esperar nem retentar.": "سهمیه این مدل برای مدت طولانی تمام شده است — تا ساعت گفته‌شده بیرون است، بدون انتظار یا تلاش دوباره."
+ "cota esgotada por muito tempo neste modelo — fora até a hora dita, sem esperar nem retentar.": "سهمیه این مدل برای مدت طولانی تمام شده است — تا ساعت گفته‌شده بیرون است، بدون انتظار یا تلاش دوباره.",
+ "Orçamento do dia neste aparelho": "بودجهٔ روز در این دستگاه",
+ "chamada(s) hoje": "تماس(ها) امروز",
+ "esta conversa vai fazer até": "این گفت‌وگو حداکثر انجام خواهد داد تا",
+ "total até": "مجموع حداکثر تا"
 }
