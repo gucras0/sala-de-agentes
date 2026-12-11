@@ -1,12 +1,12 @@
 # Učilnica agentov
 
-> **Končna različica labs109 — Sala de Agentes objavljena v 37 jezikih. Android preizkušen na določenem področju, ne v celoti potrjen.**
+> **Končna različica labs110 — Sala de Agentes objavljena v 37 jezikih. Android preizkušen na določenem področju, ne v celoti potrjen.**
 
 [pt](README.md) · [gn](README.gn.md) · [en](README.en.md) · [es](README.es.md) · [fr](README.fr.md) · [ar](README.ar.md) · [da](README.da.md) · [de](README.de.md) · [zh](README.zh.md) · [ja](README.ja.md) · [ru](README.ru.md) · [sl](README.sl.md) · [uk](README.uk.md) · [az](README.az.md) · [it](README.it.md) · [rm](README.rm.md) · [fa](README.fa.md) · [af](README.af.md) · [zu](README.zu.md) · [xh](README.xh.md) · [id](README.id.md) · [eo](README.eo.md) · [sv](README.sv.md) · [ga](README.ga.md) · [jv](README.jv.md) · [zh-TW](README.zh-TW.md) · [hi](README.hi.md) · [ko](README.ko.md) · [tr](README.tr.md) · [vi](README.vi.md) · [th](README.th.md) · [pl](README.pl.md) · [nl](README.nl.md) · [he](README.he.md) · [tup](README.tup.md) · [sux](README.sux.md) · [ms](README.ms.md)
 
 **Šola UI v brskalniku: poceni reši preprosto, močna uri šibko na tvoji vsebini. Prihrani žetone.**
 
-Licenca AGPL-3.0-or-later · 37 jezikov · različica labs109 · odprta koda
+Licenca AGPL-3.0-or-later · 37 jezikov · različica labs110 · odprta koda
 
 ## [▶ Uporabi zdaj](https://gucras0.github.io/sala-de-agentes/)
 
@@ -81,7 +81,7 @@ Projekt Rubik's Cube Human Rights. Odprta koda.
 
 ## Poštene omejitve in kako testirati
 
-Stran ?v=labs109, 37 jezikov. Pripravljena programska oprema za testiranje skupnosti: namestitev paketov na resnični stroj in test z resničnim ključem na Androidu je še vedno test skupnosti — če se pokvari, odpri zahtevek z napravo + korakom, kjer se je ustavilo. Paketi so posamični, brez repozitorija APT/OBS in brez podpisa Windows/Apple. Android/iOS: v brskalniku, brez namestitve. TempleOS je ostal zunaj: nima omrežja.
+Stran ?v=labs110, 37 jezikov. Pripravljena programska oprema za testiranje skupnosti: namestitev paketov na resnični stroj in test z resničnim ključem na Androidu je še vedno test skupnosti — če se pokvari, odpri zahtevek z napravo + korakom, kjer se je ustavilo. Paketi so posamični, brez repozitorija APT/OBS in brez podpisa Windows/Apple. Android/iOS: v brskalniku, brez namestitve. TempleOS je ostal zunaj: nima omrežja.
 
 ## Roadmap
 
@@ -122,8 +122,8 @@ Stran ?v=labs109, 37 jezikov. Pripravljena programska oprema za testiranje skupn
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
 - Qwen (Alibaba)
-<!-- labs109-i18n -->
-## 💬 Soba dam — labs109
+<!-- labs110-i18n -->
+## 💬 Soba dam — labs110
 
 [chat.html](https://gucras0.github.io/sala-de-agentes/chat.html) · [📖 Googlov vodič — brezplačen ključ in celotna Sala, korak za korakom na telefonu](docs/i18n/sl.md) · [CHANGELOG.sl.md](CHANGELOG.sl.md)
 
