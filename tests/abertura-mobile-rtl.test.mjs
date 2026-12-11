@@ -17,7 +17,7 @@ assert.ok(!/^import .*qualidade/m.test(read('assets/escola.js')),'qualidade fora
 const jsCritico=size('assets/app.js')+size('assets/escola.js');
 assert.ok(jsCritico<75000,`JS crítico ${jsCritico} < 75000 (antes 131554 com fundo/voxel/música/livros/qualidade)`);
 const abertura=size('index.html')+size('assets/app.css')+jsCritico+size('assets/i18n/pt.json');
-assert.ok(abertura<108000,`abertura ${abertura} < 108000 (antes 162178; labs102 +27 strings escola traduzidas, dicionários compactados)`);
+assert.ok(abertura<109500,`abertura ${abertura} < 109500 (antes 162178; labs128 pending/outcome no caminho crítico +~0,9KB, enxugado antes de subir o teto)`);
 // 3) Pré-cache só do crítico; 37 dicionários e módulos pesados fora
 assert.ok(!sw.includes('assets/voxel.js')&&!sw.includes('assets/fundo.js')
   &&!sw.includes('assets/musica.js')&&!sw.includes('assets/livros.js'),'pesados fora do pré-cache');
