@@ -8,7 +8,7 @@ for (const s of [
   'claude-fable-5-2','claude-opus-5-5','claude-sonnet-5-5','claude-haiku-5-5',
   'Madame Claude Fable 5.2','API Claude Haiku 5.5 (⚠️ paga)',
   'não tem nível grátis nem trial self-serve','US$ 8 entrada / US$ 40 saída',
-  'organização ZDR/CMEK pode bloquear','labs96'
+  'organização ZDR/CMEK pode bloquear','labs101'
 ]) assert.ok(html.includes(s), s);
 
 assert.equal(PROVIDERS.claude.tiers.cheap, 'claude-haiku-5-5');
@@ -30,4 +30,4 @@ assert.equal(seen.init.headers['anthropic-dangerous-direct-browser-access'], 'tr
 const body = JSON.parse(seen.init.body);
 assert.equal(body.model, 'claude-fable-5-2');
 assert.ok(!('temperature' in body), 'modelos Claude atuais rejeitam temperature não-padrão');
-console.log('chat-familia-claude-labs96 ok');
+console.log('chat-familia-claude-labs101 ok');

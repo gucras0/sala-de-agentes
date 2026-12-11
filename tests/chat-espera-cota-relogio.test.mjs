@@ -20,7 +20,7 @@ assert.equal(decisaoEsperaCota({ mensagem: 'HTTP 429 rate limit', chamadas: 1, t
 // Erro comum e high demand sem retry não travam a conversa esperando.
 assert.equal(ehErroCota('API key not valid'), false);
 assert.equal(ehErroCota('This model is currently experiencing high demand.'), false);
-assert.equal(extrairEsperaCota('retryDelay: "1200s"'), 1200); // segundos reais, sem cortar (labs96)
+assert.equal(extrairEsperaCota('retryDelay: "1200s"'), 1200); // segundos reais, sem cortar (labs101)
 assert.equal(textoRelogioCota(23), '00:23');
 assert.equal(textoRelogioCota(125), '02:05');
 assert.equal(textoRelogioCota(0), '00:00');
@@ -44,7 +44,7 @@ for (const f of langs) {
 const ru = JSON.parse(readFileSync('assets/i18n-chat/ru.json', 'utf8'));
 assert.ok(ru[ROTULO_RELOGIO_COTA].includes('Квота'), 'russo de verdade pro cara da Rússia');
 
-// Campo labs91 (conserto labs96): cota do DIA 500/dia, retry
+// Campo labs91 (conserto labs101): cota do DIA 500/dia, retry
 // 20h11m virou espera errada de 30s e retentou gastando chamada.
 const dia = 'You exceeded your current quota, please check your plan and billing details. Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.5-flash-lite. Please retry in 20h11m3.5s.';
 assert.equal(extrairEsperaCota(dia), 72664);

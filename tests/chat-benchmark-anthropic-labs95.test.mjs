@@ -31,14 +31,14 @@ assert.equal(await callProvider({provider:'gemini',apiKey:'chave-falsa-de-teste'
 assert.equal(uso.totalTokens,8);
 
 // Registro: limpo × com desperdício, fonte dos tokens dita.
-const limpo=registroDebate({versao:'labs96',chamadas:3,uteis:3,entrada,lingua:'pt-BR',tokensReais:900,chamadasComUso:3,conclusao:'medir no aparelho',novidades:[.5,.4,.3]});
+const limpo=registroDebate({versao:'labs101',chamadas:3,uteis:3,entrada,lingua:'pt-BR',tokensReais:900,chamadasComUso:3,conclusao:'medir no aparelho',novidades:[.5,.4,.3]});
 assert.equal(limpo.limpo,true); assert.equal(limpo.tokens,900); assert.equal(limpo.tokensFonte,'api'); assert.equal(limpo.porteiro,'passa');
-const sujo=registroDebate({versao:'labs96',chamadas:5,uteis:3,desperdicioCota:1,desperdicioErro:1,retomadas:1,entrada,promptChars:4000,respostaChars:0,conclusao:'medir no aparelho',novidades:[.5,.4,.3],erros:2});
+const sujo=registroDebate({versao:'labs101',chamadas:5,uteis:3,desperdicioCota:1,desperdicioErro:1,retomadas:1,entrada,promptChars:4000,respostaChars:0,conclusao:'medir no aparelho',novidades:[.5,.4,.3],erros:2});
 assert.equal(sujo.limpo,false); assert.equal(sujo.desperdicadas,2); assert.equal(sujo.tokensFonte,'estimativa'); assert.equal(sujo.tokens,1000);
 
 // Repetição 3× mesma entrada decide; 1× ainda não. Média só do limpo.
-const r3=[limpo,registroDebate({versao:'labs96',chamadas:4,uteis:4,entrada,tokensReais:1000,chamadasComUso:4,conclusao:'medir no aparelho',novidades:[.5]}),
-  registroDebate({versao:'labs96',chamadas:3,uteis:3,entrada,tokensReais:800,chamadasComUso:3,conclusao:'medir no aparelho',novidades:[.5]})];
+const r3=[limpo,registroDebate({versao:'labs101',chamadas:4,uteis:4,entrada,tokensReais:1000,chamadasComUso:4,conclusao:'medir no aparelho',novidades:[.5]}),
+  registroDebate({versao:'labs101',chamadas:3,uteis:3,entrada,tokensReais:800,chamadasComUso:3,conclusao:'medir no aparelho',novidades:[.5]})];
 let resumo=resumoPorVersao([...r3,sujo]);
 assert.equal(resumo.length,1); assert.equal(resumo[0].debates,4); assert.equal(resumo[0].limpos,3);
 assert.equal(resumo[0].decide,true); assert.deepEqual(resumo[0].variacaoRequisicoes,[3,4]);
@@ -61,24 +61,24 @@ assert.match(js,/classificarDesperdicio/); assert.match(js,/impressaoEntrada/); 
 assert.match(chat,/Qualidade é porteiro passa\/reprova, não nota/);
 for(const f of readdirSync('assets/i18n-chat').filter(x=>x.endsWith('.json'))){
   const d=JSON.parse(readFileSync('assets/i18n-chat/'+f,'utf8'));
-  assert.equal(Object.keys(d).length,710,f);
+  assert.equal(Object.keys(d).length,836,f);
   const k=Object.keys(d).find(x=>x.startsWith('Qualidade é porteiro'));
   assert.ok(k&&d[k],f);
   if(f!=='pt.json')assert.notEqual(d[k],k,f);
 }
-console.log('chat-benchmark-anthropic-labs96 ok');
+console.log('chat-benchmark-anthropic-labs101 ok');
 
 // Auditoria 2: 0 chamadas fora, config não mistura, novidade da 1ª
 // fala fora da média, antes/depois só com 3+ limpos dos dois lados.
-assert.equal(registroDebate({versao:'labs96',chamadas:0,entrada}),null);
-assert.equal(resumoPorVersao([{versao:'labs96',chamadas:0,entrada}]).length,0);
+assert.equal(registroDebate({versao:'labs101',chamadas:0,entrada}),null);
+assert.equal(resumoPorVersao([{versao:'labs101',chamadas:0,entrada}]).length,0);
 assert.equal(qualidadeDebate({conclusao:'medir no aparelho',novidades:[1],falasUteis:1}).novidadeMedia,null);
 assert.equal(qualidadeDebate({conclusao:'medir no aparelho',novidades:[1,.2],falasUteis:2}).novidadeMedia,.2);
 const cfg={entrada,rodadas:1,teto:4,madames:3,planejadas:3,conclusao:'medir no aparelho',novidades:[.5]};
 const antes=[0,1,2].map(()=>registroDebate({versao:'labs94',chamadas:6,uteis:6,tokensReais:2000,chamadasComUso:6,tempoMs:60000,...cfg}));
-const depois=[0,1,2].map(()=>registroDebate({versao:'labs96',chamadas:3,uteis:3,tokensReais:900,tokensCache:300,chamadasComUso:3,tempoMs:30000,...cfg}));
-assert.match(comparacaoAntesDepois([...antes,...depois]),/labs94 → labs96 · requisições\/debate 6 → 3 \(-3\)/);
+const depois=[0,1,2].map(()=>registroDebate({versao:'labs101',chamadas:3,uteis:3,tokensReais:900,tokensCache:300,chamadasComUso:3,tempoMs:30000,...cfg}));
+assert.match(comparacaoAntesDepois([...antes,...depois]),/labs94 → labs101 · requisições\/debate 6 → 3 \(-3\)/);
 assert.match(comparacaoAntesDepois([antes[0],...depois]),/sem antes comparável/);
-assert.equal(resumoPorVersao([...depois,registroDebate({versao:'labs96',chamadas:6,uteis:6,...cfg,rodadas:2,planejadas:6})]).length,2);
+assert.equal(resumoPorVersao([...depois,registroDebate({versao:'labs101',chamadas:6,uteis:6,...cfg,rodadas:2,planejadas:6})]).length,2);
 assert.equal(resumoPorVersao(depois)[0].tokensCachePorDebate,300);
 console.log('auditoria2 ok');
