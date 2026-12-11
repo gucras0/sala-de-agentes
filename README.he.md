@@ -1,10 +1,12 @@
 # כיתת הסוכנים
 
+> **גרסה סופית labs89 — אולם הסוכנים פורסם ב-37 שפות. Android נבדק בשטח מסוים, לא אומת במלואו.**
+
 [pt](README.md) · [gn](README.gn.md) · [en](README.en.md) · [es](README.es.md) · [fr](README.fr.md) · [ar](README.ar.md) · [da](README.da.md) · [de](README.de.md) · [zh](README.zh.md) · [ja](README.ja.md) · [ru](README.ru.md) · [sl](README.sl.md) · [uk](README.uk.md) · [az](README.az.md) · [it](README.it.md) · [rm](README.rm.md) · [fa](README.fa.md) · [af](README.af.md) · [zu](README.zu.md) · [xh](README.xh.md) · [id](README.id.md) · [eo](README.eo.md) · [sv](README.sv.md) · [ga](README.ga.md) · [jv](README.jv.md) · [zh-TW](README.zh-TW.md) · [hi](README.hi.md) · [ko](README.ko.md) · [tr](README.tr.md) · [vi](README.vi.md) · [th](README.th.md) · [pl](README.pl.md) · [nl](README.nl.md) · [he](README.he.md) · [tup](README.tup.md) · [sux](README.sux.md) · [ms](README.ms.md)
 
 **בית ספר לבינות מלאכותיות בדפדפן: הזולה פותרת את הפשוט, החזקה מאמנת את החלשה על התוכן שלך. חוסך את האסימונים שלך.**
 
-רישיון MIT · 37 שפות · גרסה labs39 · קוד פתוח
+רישיון AGPL-3.0-or-later · 37 שפות · גרסה labs89 · קוד פתוח
 
 ## [▶ להשתמש עכשיו](https://gucras0.github.io/sala-de-agentes/)
 
@@ -33,7 +35,7 @@
 
 בנינו את המוצא. **Rubik's Cube Human Rights Translator** רץ כולו בדפדפן שלך — בלי התקנה, בלי הרשמה, בלי שרת שקורא את הספר שלך. העלה את ה-PDF, הדבק את מפתח ה-AI שלך, בחר כל שפה על פני האדמה, לחץ כפתור אחד. יוצא הספר בשפה האחרת, מעוצב עמוד אחר עמוד, גודל מקורי, האמנות במקומה, מוכן להדפסה. מנגה שומרת על בועות הדיבור והאונומטופיאות שלה. כתוביות שומרות על הזמנים שלהן. ספרייה שלמה מתורגמת בתור בזמן שאתה ישן.
 
-והוא לא ממציא: המילון וספרי העיון שלך שולטים בכל מונח, מבוקרים מהכריכה עד המפתח, עם תיקונים מקומיים לפני שמבוזבזת אפילו קריאת AI נוספת אחת. 37 שפות ממשק — גוארני שנייה, עברית וערבית מימין לשמאל, טופי ושומרית כלולות. Android, iOS, Linux, Windows, macOS. קוד פתוח MIT.
+והוא לא ממציא: המילון וספרי העיון שלך שולטים בכל מונח, מבוקרים מהכריכה עד המפתח, עם תיקונים מקומיים לפני שמבוזבזת אפילו קריאת AI נוספת אחת. 37 שפות ממשק — גוארני שנייה, עברית וערבית מימין לשמאל, טופי ושומרית כלולות. Android, iOS, Linux, Windows, macOS. קוד פתוח AGPL-3.0-or-later.
 
 לצידו, **כיתת הסוכנים**: כמה AI בחדר אחד, הזול עושה את העבודה הפשוטה, החזק מאמן את החלש על התוכן שלך — תעודה, מבחן, סיום לימודים — אפילו משחק Minecraft ברקע, בונה עולמות שמצטטים את הספר שלך.
 
@@ -79,7 +81,7 @@
 
 ## מגבלות כנות ואיך לבדוק
 
-אתר ?v=labs39, 37 שפות. תוכנה מוכנה לבדיקת הקהילה: התקנת החבילות על מכונה אמיתית ובדיקה עם מפתח אמיתי ב־Android הן עדיין בדיקת קהילה — נשבר, פתחו כרטיס עם מכשיר + השלב שבו נעצר. חבילות בודדות, בלי מאגר APT/OBS ובלי חתימת Windows/Apple. Android/iOS: בדפדפן, בלי להתקין. TempleOS נשארה בחוץ: אין לה רשת.
+אתר ?v=labs89, 37 שפות. תוכנה מוכנה לבדיקת הקהילה: התקנת החבילות על מכונה אמיתית ובדיקה עם מפתח אמיתי ב־Android הן עדיין בדיקת קהילה — נשבר, פתחו כרטיס עם מכשיר + השלב שבו נעצר. חבילות בודדות, בלי מאגר APT/OBS ובלי חתימת Windows/Apple. Android/iOS: בדפדפן, בלי להתקין. TempleOS נשארה בחוץ: אין לה רשת.
 
 ## Roadmap
 
@@ -120,8 +122,8 @@
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
 - Qwen (Alibaba)
-<!-- labs73-i18n -->
-## 💬 חדר הגברות — labs73
+<!-- labs89-i18n -->
+## 💬 חדר הגברות — labs89
 
 [chat.html](https://gucras0.github.io/sala-de-agentes/chat.html) · [📖 מדריך Google — מפתח חינם וכל החדר, צעד אחר צעד בטלפון](docs/i18n/he.md) · [CHANGELOG.he.md](CHANGELOG.he.md)
 

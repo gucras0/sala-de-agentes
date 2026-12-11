@@ -1,10 +1,12 @@
 # Sala de Agentes
 
+> **labs89 til-la — Sala lu2-kin-gi4-a 37 eme-a ba-an-sar. Android ki diš-a ba-an-zu, nu-til-la ba-an-zu.**
+
 [pt](README.md) · [gn](README.gn.md) · [en](README.en.md) · [es](README.es.md) · [fr](README.fr.md) · [ar](README.ar.md) · [da](README.da.md) · [de](README.de.md) · [zh](README.zh.md) · [ja](README.ja.md) · [ru](README.ru.md) · [sl](README.sl.md) · [uk](README.uk.md) · [az](README.az.md) · [it](README.it.md) · [rm](README.rm.md) · [fa](README.fa.md) · [af](README.af.md) · [zu](README.zu.md) · [xh](README.xh.md) · [id](README.id.md) · [eo](README.eo.md) · [sv](README.sv.md) · [ga](README.ga.md) · [jv](README.jv.md) · [zh-TW](README.zh-TW.md) · [hi](README.hi.md) · [ko](README.ko.md) · [tr](README.tr.md) · [vi](README.vi.md) · [th](README.th.md) · [pl](README.pl.md) · [nl](README.nl.md) · [he](README.he.md) · [tup](README.tup.md) · [sux](README.sux.md) · [ms](README.ms.md)
 
 **Ĝeštug-kin é-dub-ba-a igi-šà-ta: kù-tur kin tur dù, á-gal kalla-zu dub-zu-ta zu-šúm. Fichinha-zu nu-šub.**
 
-MIT inim-dù · 37 inim · labs39 mu · inim-dù bad
+AGPL-3.0-or-later inim-dù · 37 inim · labs89 mu · inim-dù bad
 
 ## [▶ Šu-ti an-na](https://gucras0.github.io/sala-de-agentes/)
 
@@ -33,7 +35,7 @@ Mu diš-ta, dub RPG, manga u3 e-ne-sè ḫi-a lú šà-zu-šè nu-ĝen — lú n
 
 É-ta è-dè ba-dù. **Rubik's Cube Human Rights Translator** igi-šà-zu-ta kin-dù til — é-dù nu, mu-sar nu, é-kin dub-zu nu-igi. PDF šúm, ĝeštug-kin šà-inim-zu šub, inim ki-šà-ta diš šu-ti, ĝeš-šu diš šub. Dub inim-muru4-ta è, dub-tur dub-tur-ta dù, gal-zu zi, alam ki-zu-ta, sar-šè til. Manga inim-ki-zu u3 inim-zu-zu šu-ti. Inim-tur-šid ud-zu šu-ti. É-dub gal ḫi-a har-ta inim-bal, zu ù-zu-a.
 
-U3 nu-dù-šà: inim-ryru-zu u3 dub-zu inim diš-ta diš-ta šu-ti, apakua-ta inim-šid-šè igi-šúm, ki-a dù-šúm, ĝeštug-kin inim-šúm muru4 diš nu-šub-ta. 37 inim igi-šà-ta — guarani min-kam, hebreo u3 árabe á-zi-ta á-gùb-šè, tupi u3 sumerio ĝál. Android, iOS, Linux, Windows, macOS. Inim-dù bad MIT.
+U3 nu-dù-šà: inim-ryru-zu u3 dub-zu inim diš-ta diš-ta šu-ti, apakua-ta inim-šid-šè igi-šúm, ki-a dù-šúm, ĝeštug-kin inim-šúm muru4 diš nu-šub-ta. 37 inim igi-šà-ta — guarani min-kam, hebreo u3 árabe á-zi-ta á-gùb-šè, tupi u3 sumerio ĝál. Android, iOS, Linux, Windows, macOS. Inim-dù bad AGPL-3.0-or-later.
 
 Á-zu-ta, **Sala de Agentes**: ĝeštug-kin ḫi-a é diš-a, kù-tur kin tur dù, á-gal kalla-zu dub-zu-ta zu-šúm — dub-šid, kiĝ-zu, zu-til — Minecraft šà-kin-a e-ne-sè, ki-šà dub-zu inim-šúm dù.
 
@@ -79,7 +81,7 @@ Rubik's Cube Human Rights kin. Inim-dù bad.
 
 ## Mbovymi zi u3 a-na-gin7 igi-šúm
 
-Ki ?v=labs39, 37 inim. Kin-igi til, lú-šà igi-šúm-šè: paquete é-kin zi-a dù u3 Android-a šà-inim zi-da igi-šúm lú-šà kin-àm — hul-zu, dub-hul šúm, ĝeš-šu + har-ta gub-ba šar. Paquete sãso, APT/OBS é-dub nu, Windows/Apple mu-šid3 nu. Android/iOS: igi-šà-ta, é-dù nu. TempleOS bar-ta ĝál: har nu-ĝál.
+Ki ?v=labs89, 37 inim. Kin-igi til, lú-šà igi-šúm-šè: paquete é-kin zi-a dù u3 Android-a šà-inim zi-da igi-šúm lú-šà kin-àm — hul-zu, dub-hul šúm, ĝeš-šu + har-ta gub-ba šar. Paquete sãso, APT/OBS é-dub nu, Windows/Apple mu-šid3 nu. Android/iOS: igi-šà-ta, é-dù nu. TempleOS bar-ta ĝál: har nu-ĝál.
 
 ## Har-ĝen
 
@@ -120,8 +122,8 @@ Ki ?v=labs39, 37 inim. Kin-igi til, lú-šà igi-šúm-šè: paquete é-kin zi-a
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
 - Qwen (Alibaba)
-<!-- labs73-i18n -->
-## 💬 Munus-e-ne e2 — labs73
+<!-- labs89-i18n -->
+## 💬 Munus-e-ne e2 — labs89
 
 [chat.html](https://gucras0.github.io/sala-de-agentes/chat.html) · [📖 Google dub igi-ĝal2 — igi-ĝal2 nu-šum u3 E2 du3-a-bi, kaš4 ĝeš-kin-ti tur-a](docs/i18n/sux.md) · [CHANGELOG.sux.md](CHANGELOG.sux.md)
 

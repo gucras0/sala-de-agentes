@@ -1,10 +1,12 @@
 # Phòng Tác nhân
 
+> **Phiên bản cuối labs89 — Sala de Agentes được xuất bản bằng 37 ngôn ngữ. Android đã được thử nghiệm tại hiện trường cụ thể, chưa được xác thực đầy đủ.**
+
 [pt](README.md) · [gn](README.gn.md) · [en](README.en.md) · [es](README.es.md) · [fr](README.fr.md) · [ar](README.ar.md) · [da](README.da.md) · [de](README.de.md) · [zh](README.zh.md) · [ja](README.ja.md) · [ru](README.ru.md) · [sl](README.sl.md) · [uk](README.uk.md) · [az](README.az.md) · [it](README.it.md) · [rm](README.rm.md) · [fa](README.fa.md) · [af](README.af.md) · [zu](README.zu.md) · [xh](README.xh.md) · [id](README.id.md) · [eo](README.eo.md) · [sv](README.sv.md) · [ga](README.ga.md) · [jv](README.jv.md) · [zh-TW](README.zh-TW.md) · [hi](README.hi.md) · [ko](README.ko.md) · [tr](README.tr.md) · [vi](README.vi.md) · [th](README.th.md) · [pl](README.pl.md) · [nl](README.nl.md) · [he](README.he.md) · [tup](README.tup.md) · [sux](README.sux.md) · [ms](README.ms.md)
 
 **Trường AI trong trình duyệt: AI rẻ giải quyết việc đơn giản, AI mạnh huấn luyện AI yếu bằng nội dung của bạn. Tiết kiệm token của bạn.**
 
-Giấy phép MIT · 37 ngôn ngữ · phiên bản labs39 · mã nguồn mở
+Giấy phép AGPL-3.0-or-later · 37 ngôn ngữ · phiên bản labs89 · mã nguồn mở
 
 ## [▶ Dùng ngay](https://gucras0.github.io/sala-de-agentes/)
 
@@ -33,7 +35,7 @@ Mỗi năm, hàng nghìn cuốn sách RPG, manga và trò chơi không bao giờ
 
 Chúng tôi đã xây lối ra. **Rubik's Cube Human Rights Translator** chạy hoàn toàn trong trình duyệt của bạn — không cài đặt, không đăng ký, không máy chủ nào đọc sách của bạn. Tải PDF lên, dán khóa AI của riêng bạn, chọn bất kỳ ngôn ngữ nào trên Trái Đất, nhấn một nút. Cuốn sách bằng ngôn ngữ kia ra đời, trình bày từng trang, kích thước gốc, tranh ở đúng chỗ, sẵn sàng để in. Manga giữ bong bóng thoại và từ tượng thanh của nó. Phụ đề giữ thời gian của chúng. Cả một thư viện được dịch trong một hàng đợi trong khi bạn ngủ.
 
-Và nó không bịa: bảng thuật ngữ và sách tham khảo của bạn cai quản mọi thuật ngữ, được kiểm tra từ bìa đến mục lục, với các sửa chữa cục bộ trước khi một lần gọi AI bổ sung nào bị tiêu. 37 ngôn ngữ giao diện — Guarani thứ hai, tiếng Hebrew và tiếng Ả Rập từ phải sang trái, gồm cả tiếng Tupi và tiếng Sumer. Android, iOS, Linux, Windows, macOS. Mã nguồn mở MIT.
+Và nó không bịa: bảng thuật ngữ và sách tham khảo của bạn cai quản mọi thuật ngữ, được kiểm tra từ bìa đến mục lục, với các sửa chữa cục bộ trước khi một lần gọi AI bổ sung nào bị tiêu. 37 ngôn ngữ giao diện — Guarani thứ hai, tiếng Hebrew và tiếng Ả Rập từ phải sang trái, gồm cả tiếng Tupi và tiếng Sumer. Android, iOS, Linux, Windows, macOS. Mã nguồn mở AGPL-3.0-or-later.
 
 Bên cạnh nó, **Phòng Tác nhân**: nhiều AI trong một phòng, con rẻ làm việc đơn giản, con mạnh huấn luyện con yếu bằng nội dung của bạn — bảng điểm, kỳ thi, tốt nghiệp — thậm chí chơi Minecraft ở nền, xây những thế giới trích dẫn sách của bạn.
 
@@ -79,7 +81,7 @@ Một dự án của Rubik's Cube Human Rights. Mã nguồn mở.
 
 ## Giới hạn trung thực và cách thử
 
-Trang ?v=labs39, 37 ngôn ngữ. Phần mềm sẵn sàng để cộng đồng thử: cài các gói lên máy thật và thử bằng khóa thật trên Android vẫn là thử nghiệm của cộng đồng — hỏng thì mở phiếu với thiết bị + bước bị dừng. Các gói rời, không có kho APT/OBS và không có chữ ký Windows/Apple. Android/iOS: trong trình duyệt, không cần cài. TempleOS ở lại bên ngoài: không có mạng.
+Trang ?v=labs89, 37 ngôn ngữ. Phần mềm sẵn sàng để cộng đồng thử: cài các gói lên máy thật và thử bằng khóa thật trên Android vẫn là thử nghiệm của cộng đồng — hỏng thì mở phiếu với thiết bị + bước bị dừng. Các gói rời, không có kho APT/OBS và không có chữ ký Windows/Apple. Android/iOS: trong trình duyệt, không cần cài. TempleOS ở lại bên ngoài: không có mạng.
 
 ## Roadmap
 
@@ -120,8 +122,8 @@ Trang ?v=labs39, 37 ngôn ngữ. Phần mềm sẵn sàng để cộng đồng t
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
 - Qwen (Alibaba)
-<!-- labs73-i18n -->
-## 💬 Phòng các quý cô — labs73
+<!-- labs89-i18n -->
+## 💬 Phòng các quý cô — labs89
 
 [chat.html](https://gucras0.github.io/sala-de-agentes/chat.html) · [📖 Hướng dẫn Google — khóa miễn phí và toàn bộ phòng, từng bước trên điện thoại](docs/i18n/vi.md) · [CHANGELOG.vi.md](CHANGELOG.vi.md)
 

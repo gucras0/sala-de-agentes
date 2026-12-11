@@ -1,10 +1,12 @@
 # Sala de Agentes
 
+> **Mba'e paha labs89 — Agente Sala oñemosarambi 37 ñe'ẽme. Android oñeha'ã peteĩ tendápe, ndoñemoneĩri opaite.**
+
 [pt](README.md) · [gn](README.gn.md) · [en](README.en.md) · [es](README.es.md) · [fr](README.fr.md) · [ar](README.ar.md) · [da](README.da.md) · [de](README.de.md) · [zh](README.zh.md) · [ja](README.ja.md) · [ru](README.ru.md) · [sl](README.sl.md) · [uk](README.uk.md) · [az](README.az.md) · [it](README.it.md) · [rm](README.rm.md) · [fa](README.fa.md) · [af](README.af.md) · [zu](README.zu.md) · [xh](README.xh.md) · [id](README.id.md) · [eo](README.eo.md) · [sv](README.sv.md) · [ga](README.ga.md) · [jv](README.jv.md) · [zh-TW](README.zh-TW.md) · [hi](README.hi.md) · [ko](README.ko.md) · [tr](README.tr.md) · [vi](README.vi.md) · [th](README.th.md) · [pl](README.pl.md) · [nl](README.nl.md) · [he](README.he.md) · [tup](README.tup.md) · [sux](README.sux.md) · [ms](README.ms.md)
 
 **Akanga'anga morombo'etaba navegador pe: repy'í oapo mba'e mbyky, atãba ombo'e ikangýba nde mba'e rehe. Oñongatu nde fichinha.**
 
-Licença MIT · 37 nhe'enga · versión labs39 · apobaba kuatia îepe'aba
+Licença AGPL-3.0-or-later · 37 nhe'enga · versión labs89 · apobaba kuatia îepe'aba
 
 ## [▶ Eiporu ko'ágã](https://gucras0.github.io/sala-de-agentes/)
 
@@ -33,7 +35,7 @@ Kada ary, hetaiterei RPG kuatia-aranduka, manga ha ñembosarái ndoguahéi araka
 
 Ore rojapo pe osẽha. **Rubik's Cube Human Rights Translator** omba'apo paite nde navegador pe — ñemohenda'ỹre, ñemboheraguapy'ỹre, servidor ndohechái nde kuatia-aranduka. Emoinge pe PDF, emoinge nde akanga'anga mbokendaba, eiporabo oimeraẽ nhe'enga Yby ári, eikutu peteĩ botón. Osẽ kuatia-aranduka ambue nhe'enga pe, oñemohenda kuatia kuatia rehe, tuichakue ypy, ta'anga hendápe, oîma oñembokuatia hag̃ua. Manga oguereko gueteri iñe'ẽ renda ha ipu-nhe'enga. Ñe'ẽ jehai oguereko gueteri iñembohovái ára. Peteĩ biblioteca tuichakue oñembohasa peteĩ ñembohovái ryepýpe reke aja.
 
-Ha ndojapói mba'e pyahu: nde nhe'enga-ryru ha nde kuatia-aranduka referencia omboguata kada nhe'enga, ojehechauka apakua guive índice peve, ñemohenda ko'ápegua peteĩ akanga'anga ñemondo pyahu oñegasta mboyve. 37 nhe'enga interfaz pe — guarani mokõiha, hebreo ha árabe akatúa guive asu peve, tupi ha sumerio oî avei. Android, iOS, Linux, Windows, macOS. Apobaba kuatia îepe'aba MIT.
+Ha ndojapói mba'e pyahu: nde nhe'enga-ryru ha nde kuatia-aranduka referencia omboguata kada nhe'enga, ojehechauka apakua guive índice peve, ñemohenda ko'ápegua peteĩ akanga'anga ñemondo pyahu oñegasta mboyve. 37 nhe'enga interfaz pe — guarani mokõiha, hebreo ha árabe akatúa guive asu peve, tupi ha sumerio oî avei. Android, iOS, Linux, Windows, macOS. Apobaba kuatia îepe'aba AGPL-3.0-or-later.
 
 Iyke rehe, **Sala de Agentes**: heta akanga'anga peteĩ oka'ípe, repy'í oapo tembiapo mbyky, atãba ombo'e ikangýba nde mba'e rehe — papaba-kuatia, ñeha'ã, morombo'etaba opa — Minecraft pe oñembosarái aja tapykue, ojapo yby-kuéra omombe'úba nde kuatia-aranduka.
 
@@ -79,7 +81,7 @@ Rubik's Cube Human Rights mba'e-apobaba. Apobaba kuatia îepe'aba.
 
 ## Mbobymi añetéba ha mba'éicha eha'ã
 
-Sitio ?v=labs39, 37 nhe'enga. Software oîma aty oha'ã hag̃ua: paquete ñemohenda máquina añetébape ha ñeha'ã mbokendaba añetéba ndive Android pe ha'e gueteri aty ñeha'ã — oñembyaípa, eipe'a peteĩ kuatia-mombe'u tembiporu + pyrõba moõpa opyta ndive. Paquete sãso, repositorio APT/OBS'ỹre ha firma Windows/Apple'ỹre. Android/iOS: navegador rupive, ñemohendá'ỹre. TempleOS opyta okápe: ndaipóri red.
+Sitio ?v=labs89, 37 nhe'enga. Software oîma aty oha'ã hag̃ua: paquete ñemohenda máquina añetébape ha ñeha'ã mbokendaba añetéba ndive Android pe ha'e gueteri aty ñeha'ã — oñembyaípa, eipe'a peteĩ kuatia-mombe'u tembiporu + pyrõba moõpa opyta ndive. Paquete sãso, repositorio APT/OBS'ỹre ha firma Windows/Apple'ỹre. Android/iOS: navegador rupive, ñemohendá'ỹre. TempleOS opyta okápe: ndaipóri red.
 
 ## Tape rechaukaba
 
@@ -120,8 +122,8 @@ Sitio ?v=labs39, 37 nhe'enga. Software oîma aty oha'ã hag̃ua: paquete ñemohe
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
 - Qwen (Alibaba)
-<!-- labs73-i18n -->
-## 💬 Kuñãnguéra oka — labs73
+<!-- labs89-i18n -->
+## 💬 Kuñãnguéra oka — labs89
 
 [chat.html](https://gucras0.github.io/sala-de-agentes/chat.html) · [📖 Google moñe'ẽha — mba'epe'aba reí ha Oka opaite, tape porupy michĩ pe](docs/i18n/tup.md) · [CHANGELOG.tup.md](CHANGELOG.tup.md)
 

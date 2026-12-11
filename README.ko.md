@@ -1,10 +1,12 @@
 # 에이전트 교실
 
+> **최종 버전 labs89 — Sala de Agentes가 37개 언어로 게시되었습니다. Android는 특정 현장에서 테스트되었으며 완전히 검증되지는 않았습니다.**
+
 [pt](README.md) · [gn](README.gn.md) · [en](README.en.md) · [es](README.es.md) · [fr](README.fr.md) · [ar](README.ar.md) · [da](README.da.md) · [de](README.de.md) · [zh](README.zh.md) · [ja](README.ja.md) · [ru](README.ru.md) · [sl](README.sl.md) · [uk](README.uk.md) · [az](README.az.md) · [it](README.it.md) · [rm](README.rm.md) · [fa](README.fa.md) · [af](README.af.md) · [zu](README.zu.md) · [xh](README.xh.md) · [id](README.id.md) · [eo](README.eo.md) · [sv](README.sv.md) · [ga](README.ga.md) · [jv](README.jv.md) · [zh-TW](README.zh-TW.md) · [hi](README.hi.md) · [ko](README.ko.md) · [tr](README.tr.md) · [vi](README.vi.md) · [th](README.th.md) · [pl](README.pl.md) · [nl](README.nl.md) · [he](README.he.md) · [tup](README.tup.md) · [sux](README.sux.md) · [ms](README.ms.md)
 
 **브라우저 속 AI 학교: 저렴한 AI가 쉬운 일을 맡고, 강한 AI가 당신의 콘텐츠로 약한 AI를 훈련합니다. 토큰을 아껴 줍니다.**
 
-MIT 라이선스 · 37개 언어 · 버전 labs39 · 오픈 소스
+AGPL-3.0-or-later 라이선스 · 37개 언어 · 버전 labs89 · 오픈 소스
 
 ## [▶ 지금 사용하기](https://gucras0.github.io/sala-de-agentes/)
 
@@ -33,7 +35,7 @@ MIT 라이선스 · 37개 언어 · 버전 labs39 · 오픈 소스
 
 우리는 출구를 만들었습니다. **Rubik's Cube Human Rights Translator**는 전적으로 브라우저에서 실행됩니다. 설치도, 가입도, 당신의 책을 읽는 서버도 없습니다. PDF를 올리고, 자신의 AI 키를 붙여 넣고, 지구상의 어떤 언어든 고르고, 버튼 하나를 누르세요. 다른 언어로 된 책이 나옵니다. 페이지마다 레이아웃되고, 원래 크기이며, 그림은 제자리에 있고, 인쇄할 준비가 되어 있습니다. 만화는 말풍선과 의성어를 지킵니다. 자막은 타이밍을 지킵니다. 도서관 전체가 당신이 자는 동안 대기열에서 번역됩니다.
 
-그리고 지어내지 않습니다. 당신의 용어집과 참고서가 모든 용어를 지배하고, 표지부터 색인까지 감사되며, 추가 AI 호출을 단 한 번도 쓰기 전에 로컬 수정을 합니다. 인터페이스 언어 37개. 과라니어가 두 번째, 히브리어와 아랍어는 오른쪽에서 왼쪽으로, 투피어와 수메르어도 포함됩니다. Android, iOS, Linux, Windows, macOS. MIT 오픈 소스.
+그리고 지어내지 않습니다. 당신의 용어집과 참고서가 모든 용어를 지배하고, 표지부터 색인까지 감사되며, 추가 AI 호출을 단 한 번도 쓰기 전에 로컬 수정을 합니다. 인터페이스 언어 37개. 과라니어가 두 번째, 히브리어와 아랍어는 오른쪽에서 왼쪽으로, 투피어와 수메르어도 포함됩니다. Android, iOS, Linux, Windows, macOS. AGPL-3.0-or-later 오픈 소스.
 
 그 옆에는 **에이전트 교실**이 있습니다. 여러 AI가 한 방에 있고, 싼 것이 간단한 일을 하고, 강한 것이 당신의 콘텐츠로 약한 것을 훈련합니다. 성적표, 시험, 졸업. 배경에서 Minecraft를 하며 당신의 책을 인용하는 세계를 짓기까지 합니다.
 
@@ -79,7 +81,7 @@ Rubik's Cube Human Rights 프로젝트. 오픈 소스.
 
 ## 솔직한 한계와 테스트 방법
 
-사이트 ?v=labs39, 37개 언어. 커뮤니티가 테스트할 완성된 소프트웨어입니다: 실제 기기에 패키지를 설치하는 것과 실제 키로 Android에서 테스트하는 것은 아직 커뮤니티 테스트입니다 — 깨지면 기기 + 멈춘 단계를 적어 티켓을 여세요. 패키지는 낱개이며 APT/OBS 저장소도 Windows/Apple 서명도 없습니다. Android/iOS: 브라우저에서, 설치 없이. TempleOS는 밖에 남았습니다: 네트워크가 없습니다.
+사이트 ?v=labs89, 37개 언어. 커뮤니티가 테스트할 완성된 소프트웨어입니다: 실제 기기에 패키지를 설치하는 것과 실제 키로 Android에서 테스트하는 것은 아직 커뮤니티 테스트입니다 — 깨지면 기기 + 멈춘 단계를 적어 티켓을 여세요. 패키지는 낱개이며 APT/OBS 저장소도 Windows/Apple 서명도 없습니다. Android/iOS: 브라우저에서, 설치 없이. TempleOS는 밖에 남았습니다: 네트워크가 없습니다.
 
 ## Roadmap
 
@@ -120,8 +122,8 @@ Rubik's Cube Human Rights 프로젝트. 오픈 소스.
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
 - Qwen (Alibaba)
-<!-- labs73-i18n -->
-## 💬 마담들의 방 — labs73
+<!-- labs89-i18n -->
+## 💬 마담들의 방 — labs89
 
 [chat.html](https://gucras0.github.io/sala-de-agentes/chat.html) · [📖 Google 튜토리얼 — 무료 키와 방 전체, 휴대폰에서 단계별](docs/i18n/ko.md) · [CHANGELOG.ko.md](CHANGELOG.ko.md)
 

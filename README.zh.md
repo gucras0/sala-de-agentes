@@ -1,10 +1,12 @@
 # 智能体教室
 
+> **最终版 labs89 — Sala de Agentes 已以 37 种语言发布。Android 已在特定场景测试，未完全验证。**
+
 [pt](README.md) · [gn](README.gn.md) · [en](README.en.md) · [es](README.es.md) · [fr](README.fr.md) · [ar](README.ar.md) · [da](README.da.md) · [de](README.de.md) · [zh](README.zh.md) · [ja](README.ja.md) · [ru](README.ru.md) · [sl](README.sl.md) · [uk](README.uk.md) · [az](README.az.md) · [it](README.it.md) · [rm](README.rm.md) · [fa](README.fa.md) · [af](README.af.md) · [zu](README.zu.md) · [xh](README.xh.md) · [id](README.id.md) · [eo](README.eo.md) · [sv](README.sv.md) · [ga](README.ga.md) · [jv](README.jv.md) · [zh-TW](README.zh-TW.md) · [hi](README.hi.md) · [ko](README.ko.md) · [tr](README.tr.md) · [vi](README.vi.md) · [th](README.th.md) · [pl](README.pl.md) · [nl](README.nl.md) · [he](README.he.md) · [tup](README.tup.md) · [sux](README.sux.md) · [ms](README.ms.md)
 
 **浏览器里的 AI 学校：便宜的解决简单的，强的用你的内容训练弱的。省你的额度。**
 
-MIT 许可证 · 37 种语言 · 版本 labs39 · 开源
+AGPL-3.0-or-later 许可证 · 37 种语言 · 版本 labs89 · 开源
 
 ## [▶ 立即使用](https://gucras0.github.io/sala-de-agentes/)
 
@@ -33,7 +35,7 @@ MIT 许可证 · 37 种语言 · 版本 labs39 · 开源
 
 我们建了出路。**Rubik's Cube Human Rights Translator** 完全在你的浏览器里运行——不用安装，不用注册，没有服务器读你的书。上传 PDF，粘贴你自己的 AI 密钥，选择地球上任何一种语言，按一个按钮。出来的就是另一语言的书，逐页排版，原始大小，图画在原位，准备好打印。漫画保留它的气泡和拟声词。字幕保留它的时间。整个图书馆在你睡觉时排队翻译。
 
-而且它不编造：你的词汇表和参考书管着每一个术语，从封面到索引都审计过，在花掉哪怕一次额外 AI 调用之前先做本地修正。37 种界面语言——瓜拉尼语第二，希伯来语和阿拉伯语从右到左，包括图皮语和苏美尔语。Android、iOS、Linux、Windows、macOS。MIT 开源。
+而且它不编造：你的词汇表和参考书管着每一个术语，从封面到索引都审计过，在花掉哪怕一次额外 AI 调用之前先做本地修正。37 种界面语言——瓜拉尼语第二，希伯来语和阿拉伯语从右到左，包括图皮语和苏美尔语。Android、iOS、Linux、Windows、macOS。AGPL-3.0-or-later 开源。
 
 它旁边是**智能体教室**：几个 AI 在一个房间里，便宜的做简单的工作，强的用你的内容训练弱的——成绩单、考试、毕业——甚至在后台玩 Minecraft，建造引用你的书的世界。
 
@@ -79,7 +81,7 @@ Rubik's Cube Human Rights 的项目。开源。
 
 ## 诚实的限制和如何测试
 
-站点 ?v=labs39，37 种语言。软件已做好，供社区测试：在真机上安装软件包、用真密钥在 Android 上测试，仍是社区的测试——坏了就开工单，写明设备 + 卡住的步骤。软件包是散装的，没有 APT/OBS 仓库，也没有 Windows/Apple 签名。Android/iOS：在浏览器里用，不用安装。TempleOS 留在外面：它没有网络。
+站点 ?v=labs89，37 种语言。软件已做好，供社区测试：在真机上安装软件包、用真密钥在 Android 上测试，仍是社区的测试——坏了就开工单，写明设备 + 卡住的步骤。软件包是散装的，没有 APT/OBS 仓库，也没有 Windows/Apple 签名。Android/iOS：在浏览器里用，不用安装。TempleOS 留在外面：它没有网络。
 
 ## Roadmap
 
@@ -120,8 +122,8 @@ Rubik's Cube Human Rights 的项目。开源。
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
 - Qwen (Alibaba)
-<!-- labs73-i18n -->
-## 💬 女士们的房间 — labs73
+<!-- labs89-i18n -->
+## 💬 女士们的房间 — labs89
 
 [chat.html](https://gucras0.github.io/sala-de-agentes/chat.html) · [📖 Google 教程 — 免费密钥和整个 Sala，在手机上一步一步](docs/i18n/zh.md) · [CHANGELOG.zh.md](CHANGELOG.zh.md)
 

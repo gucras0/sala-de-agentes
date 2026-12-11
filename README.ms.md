@@ -1,10 +1,12 @@
 # Sala de Agentes
 
+> **Versi akhir labs89 — Dewan Ejen diterbitkan dalam 37 bahasa. Android diuji dalam lapangan tertentu, tidak disahkan sepenuhnya.**
+
 [pt](README.md) · [gn](README.gn.md) · [en](README.en.md) · [es](README.es.md) · [fr](README.fr.md) · [ar](README.ar.md) · [da](README.da.md) · [de](README.de.md) · [zh](README.zh.md) · [ja](README.ja.md) · [ru](README.ru.md) · [sl](README.sl.md) · [uk](README.uk.md) · [az](README.az.md) · [it](README.it.md) · [rm](README.rm.md) · [fa](README.fa.md) · [af](README.af.md) · [zu](README.zu.md) · [xh](README.xh.md) · [id](README.id.md) · [eo](README.eo.md) · [sv](README.sv.md) · [ga](README.ga.md) · [jv](README.jv.md) · [zh-TW](README.zh-TW.md) · [hi](README.hi.md) · [ko](README.ko.md) · [tr](README.tr.md) · [vi](README.vi.md) · [th](README.th.md) · [pl](README.pl.md) · [nl](README.nl.md) · [he](README.he.md) · [tup](README.tup.md) · [sux](README.sux.md) · [ms](README.ms.md)
 
 **Sekolah AI dalam pelayar: yang murah menyelesaikan yang mudah, yang kuat melatih yang lemah dengan kandungan anda. Menjimatkan token anda.**
 
-Lesen MIT · 37 bahasa · versi labs39 · sumber terbuka
+Lesen AGPL-3.0-or-later · 37 bahasa · versi labs89 · sumber terbuka
 
 ## [▶ Guna sekarang](https://gucras0.github.io/sala-de-agentes/)
 
@@ -33,7 +35,7 @@ Setiap tahun, beribu-ribu buku RPG, manga dan permainan tidak pernah sampai kepa
 
 Kami membina jalan keluar. **Rubik's Cube Human Rights Translator** berjalan sepenuhnya dalam pelayar anda — tiada pemasangan, tiada pendaftaran, tiada pelayan membaca buku anda. Muat naik PDF, tampal kunci AI anda sendiri, pilih mana-mana bahasa di Bumi, tekan satu butang. Keluarlah buku dalam bahasa lain, disusun halaman demi halaman, saiz asal, seni di tempatnya, sedia untuk dicetak. Manga mengekalkan belon pertuturan dan onomatopeianya. Sari kata mengekalkan masanya. Seluruh perpustakaan diterjemahkan dalam barisan semasa anda tidur.
 
-Dan ia tidak mereka-reka: glosari dan buku rujukan anda menguasai setiap istilah, diaudit dari kulit hingga indeks, dengan pembaikan tempatan sebelum satu pun panggilan AI tambahan dibelanjakan. 37 bahasa antara muka — Guarani kedua, Ibrani dan Arab dari kanan ke kiri, Tupi dan Sumeria termasuk. Android, iOS, Linux, Windows, macOS. Sumber terbuka MIT.
+Dan ia tidak mereka-reka: glosari dan buku rujukan anda menguasai setiap istilah, diaudit dari kulit hingga indeks, dengan pembaikan tempatan sebelum satu pun panggilan AI tambahan dibelanjakan. 37 bahasa antara muka — Guarani kedua, Ibrani dan Arab dari kanan ke kiri, Tupi dan Sumeria termasuk. Android, iOS, Linux, Windows, macOS. Sumber terbuka AGPL-3.0-or-later.
 
 Di sebelahnya, **Sala de Agentes**: beberapa AI dalam satu bilik, yang murah membuat kerja mudah, yang kuat melatih yang lemah dengan kandungan anda — kad laporan, peperiksaan, graduasi — malah bermain Minecraft di latar belakang, membina dunia yang memetik buku anda.
 
@@ -79,7 +81,7 @@ Projek Rubik's Cube Human Rights. Sumber terbuka.
 
 ## Had jujur dan cara menguji
 
-Tapak ?v=labs39, 37 bahasa. Perisian siap diuji komuniti: memasang pakej pada mesin sebenar dan menguji dengan kunci sebenar pada Android masih ujian komuniti — rosak, buka tiket dengan peranti + langkah tempat ia berhenti. Pakej berasingan, tanpa repositori APT/OBS dan tanpa tandatangan Windows/Apple. Android/iOS: dalam pelayar, tanpa memasang. TempleOS kekal di luar: tiada rangkaian.
+Tapak ?v=labs89, 37 bahasa. Perisian siap diuji komuniti: memasang pakej pada mesin sebenar dan menguji dengan kunci sebenar pada Android masih ujian komuniti — rosak, buka tiket dengan peranti + langkah tempat ia berhenti. Pakej berasingan, tanpa repositori APT/OBS dan tanpa tandatangan Windows/Apple. Android/iOS: dalam pelayar, tanpa memasang. TempleOS kekal di luar: tiada rangkaian.
 
 ## Roadmap
 
@@ -120,8 +122,8 @@ Tapak ?v=labs39, 37 bahasa. Perisian siap diuji komuniti: memasang pakej pada me
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
 - Qwen (Alibaba)
-<!-- labs73-i18n -->
-## 💬 Bilik para madame — labs73
+<!-- labs89-i18n -->
+## 💬 Bilik para madame — labs89
 
 [chat.html](https://gucras0.github.io/sala-de-agentes/chat.html) · [📖 Tutorial Google — kunci percuma dan seluruh Bilik, langkah demi langkah pada telefon](docs/i18n/ms.md) · [CHANGELOG.ms.md](CHANGELOG.ms.md)
 

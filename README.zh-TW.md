@@ -1,10 +1,12 @@
 # 智慧體教室
 
+> **最終版 labs89 — Sala de Agentes 以 37 種語言發布。Android 已在特定現場測試，未完全驗證。**
+
 [pt](README.md) · [gn](README.gn.md) · [en](README.en.md) · [es](README.es.md) · [fr](README.fr.md) · [ar](README.ar.md) · [da](README.da.md) · [de](README.de.md) · [zh](README.zh.md) · [ja](README.ja.md) · [ru](README.ru.md) · [sl](README.sl.md) · [uk](README.uk.md) · [az](README.az.md) · [it](README.it.md) · [rm](README.rm.md) · [fa](README.fa.md) · [af](README.af.md) · [zu](README.zu.md) · [xh](README.xh.md) · [id](README.id.md) · [eo](README.eo.md) · [sv](README.sv.md) · [ga](README.ga.md) · [jv](README.jv.md) · [zh-TW](README.zh-TW.md) · [hi](README.hi.md) · [ko](README.ko.md) · [tr](README.tr.md) · [vi](README.vi.md) · [th](README.th.md) · [pl](README.pl.md) · [nl](README.nl.md) · [he](README.he.md) · [tup](README.tup.md) · [sux](README.sux.md) · [ms](README.ms.md)
 
 **瀏覽器裡的 AI 學校：便宜的解決簡單的，強的用你的內容訓練弱的。省你的額度。**
 
-MIT 授權 · 37 種語言 · 版本 labs39 · 開源
+AGPL-3.0-or-later 授權 · 37 種語言 · 版本 labs89 · 開源
 
 ## [▶ 立即使用](https://gucras0.github.io/sala-de-agentes/)
 
@@ -33,7 +35,7 @@ MIT 授權 · 37 種語言 · 版本 labs39 · 開源
 
 我們建了出路。**Rubik's Cube Human Rights Translator** 完全在你的瀏覽器裡運行——不用安裝，不用註冊，沒有伺服器讀你的書。上傳 PDF，貼上你自己的 AI 金鑰，選擇地球上任何一種語言，按一個按鈕。出來的就是另一語言的書，逐頁排版，原始大小，圖畫在原位，準備好列印。漫畫保留它的氣泡和擬聲詞。字幕保留它的時間。整個圖書館在你睡覺時排隊翻譯。
 
-而且它不編造：你的詞彙表和參考書管著每一個術語，從封面到索引都審計過，在花掉哪怕一次額外 AI 呼叫之前先做本地修正。37 種介面語言——瓜拉尼語第二，希伯來語和阿拉伯語從右到左，包括圖皮語和蘇美語。Android、iOS、Linux、Windows、macOS。MIT 開源。
+而且它不編造：你的詞彙表和參考書管著每一個術語，從封面到索引都審計過，在花掉哪怕一次額外 AI 呼叫之前先做本地修正。37 種介面語言——瓜拉尼語第二，希伯來語和阿拉伯語從右到左，包括圖皮語和蘇美語。Android、iOS、Linux、Windows、macOS。AGPL-3.0-or-later 開源。
 
 它旁邊是**智慧體教室**：幾個 AI 在一個房間裡，便宜的做簡單的工作，強的用你的內容訓練弱的——成績單、考試、畢業——甚至在後台玩 Minecraft，建造引用你的書的世界。
 
@@ -79,7 +81,7 @@ Rubik's Cube Human Rights 的專案。開放原始碼。
 
 ## 誠實的限制和如何測試
 
-站點 ?v=labs39，37 種語言。軟體已做好，供社群測試：在真機上安裝軟體包、用真金鑰在 Android 上測試，仍是社群的測試——壞了就開工單，寫明裝置 + 卡住的步驟。軟體包是散裝的，沒有 APT/OBS 倉庫，也沒有 Windows/Apple 簽名。Android/iOS：在瀏覽器裡用，不用安裝。TempleOS 留在外面：它沒有網路。
+站點 ?v=labs89，37 種語言。軟體已做好，供社群測試：在真機上安裝軟體包、用真金鑰在 Android 上測試，仍是社群的測試——壞了就開工單，寫明裝置 + 卡住的步驟。軟體包是散裝的，沒有 APT/OBS 倉庫，也沒有 Windows/Apple 簽名。Android/iOS：在瀏覽器裡用，不用安裝。TempleOS 留在外面：它沒有網路。
 
 ## Roadmap
 
@@ -120,8 +122,8 @@ Rubik's Cube Human Rights 的專案。開放原始碼。
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
 - Qwen (Alibaba)
-<!-- labs73-i18n -->
-## 💬 女士們的聊天室 — labs73
+<!-- labs89-i18n -->
+## 💬 女士們的聊天室 — labs89
 
 [chat.html](https://gucras0.github.io/sala-de-agentes/chat.html) · [📖 Google 教學 — 免費金鑰和整個聊天室，手機逐步來](docs/i18n/zh-TW.md) · [CHANGELOG.zh-TW.md](CHANGELOG.zh-TW.md)
 

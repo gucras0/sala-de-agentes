@@ -1,10 +1,12 @@
 # エージェント教室
 
+> **最終版 labs89 — Sala de Agentes を37言語で公開。Android は特定の現場でテスト済み、完全には検証されていません。**
+
 [pt](README.md) · [gn](README.gn.md) · [en](README.en.md) · [es](README.es.md) · [fr](README.fr.md) · [ar](README.ar.md) · [da](README.da.md) · [de](README.de.md) · [zh](README.zh.md) · [ja](README.ja.md) · [ru](README.ru.md) · [sl](README.sl.md) · [uk](README.uk.md) · [az](README.az.md) · [it](README.it.md) · [rm](README.rm.md) · [fa](README.fa.md) · [af](README.af.md) · [zu](README.zu.md) · [xh](README.xh.md) · [id](README.id.md) · [eo](README.eo.md) · [sv](README.sv.md) · [ga](README.ga.md) · [jv](README.jv.md) · [zh-TW](README.zh-TW.md) · [hi](README.hi.md) · [ko](README.ko.md) · [tr](README.tr.md) · [vi](README.vi.md) · [th](README.th.md) · [pl](README.pl.md) · [nl](README.nl.md) · [he](README.he.md) · [tup](README.tup.md) · [sux](README.sux.md) · [ms](README.ms.md)
 
 **ブラウザの中のAI学校：安いAIが簡単なことを片づけ、強いAIがあなたの内容で弱いAIを鍛えます。トークンの節約になります。**
 
-MITライセンス · 37言語 · バージョン labs39 · オープンソース
+AGPL-3.0-or-laterライセンス · 37言語 · バージョン labs89 · オープンソース
 
 ## [▶ 今すぐ使う](https://gucras0.github.io/sala-de-agentes/)
 
@@ -33,7 +35,7 @@ MITライセンス · 37言語 · バージョン labs39 · オープンソー�
 
 私たちは出口を作りました。**Rubik's Cube Human Rights Translator** は完全にあなたのブラウザで動きます。インストールなし、登録なし、あなたの本を読むサーバーもありません。PDFをアップロードし、自分のAIキーを貼り、地球上のどの言語でも選び、ボタンを一つ押してください。もう一方の言語の本が出てきます。ページごとにレイアウトされ、元のサイズで、絵はその場所にあり、印刷の準備ができています。漫画は吹き出しと擬音語を保ちます。字幕はタイミングを保ちます。図書館全体が、あなたが寝ている間にキューで翻訳されます。
 
-そして作り話はしません。あなたの用語集と参考書がすべての用語を支配し、表紙から索引まで監査され、追加のAI呼び出しを一つも使う前にローカルで修正します。インターフェース言語は37。グアラニー語が2番目、ヘブライ語とアラビア語は右から左、トゥピ語とシュメール語も含まれます。Android、iOS、Linux、Windows、macOS。MITオープンソース。
+そして作り話はしません。あなたの用語集と参考書がすべての用語を支配し、表紙から索引まで監査され、追加のAI呼び出しを一つも使う前にローカルで修正します。インターフェース言語は37。グアラニー語が2番目、ヘブライ語とアラビア語は右から左、トゥピ語とシュメール語も含まれます。Android、iOS、Linux、Windows、macOS。AGPL-3.0-or-laterオープンソース。
 
 その隣に**エージェント教室**があります。いくつものAIが一つの部屋にいて、安い方が簡単な仕事をし、強い方があなたの内容で弱い方を訓練します。成績表、試験、卒業。背景でMinecraftをプレイし、あなたの本を引用する世界を作ることさえあります。
 
@@ -79,7 +81,7 @@ Rubik's Cube Human Rights のプロジェクト。オープンソース。
 
 ## 正直な制限とテストの仕方
 
-サイト ?v=labs39、37言語。コミュニティがテストするための完成したソフトウェアです：実機にパッケージを入れること、本物のキーでAndroidでテストすることは、まだコミュニティのテストです——壊れたら、端末＋止まったステップを書いてチケットを開いてください。パッケージは単体で、APT/OBSリポジトリもWindows/Apple署名もありません。Android/iOS：ブラウザで、インストールなし。TempleOSは外に残りました：ネットワークがありません。
+サイト ?v=labs89、37言語。コミュニティがテストするための完成したソフトウェアです：実機にパッケージを入れること、本物のキーでAndroidでテストすることは、まだコミュニティのテストです——壊れたら、端末＋止まったステップを書いてチケットを開いてください。パッケージは単体で、APT/OBSリポジトリもWindows/Apple署名もありません。Android/iOS：ブラウザで、インストールなし。TempleOSは外に残りました：ネットワークがありません。
 
 ## Roadmap
 
@@ -120,8 +122,8 @@ Rubik's Cube Human Rights のプロジェクト。オープンソース。
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
 - Qwen (Alibaba)
-<!-- labs73-i18n -->
-## 💬 マダムたちの部屋 — labs73
+<!-- labs89-i18n -->
+## 💬 マダムたちの部屋 — labs89
 
 [chat.html](https://gucras0.github.io/sala-de-agentes/chat.html) · [📖 Googleチュートリアル — 無料キーとSala全体、携帯で一歩ずつ](docs/i18n/ja.md) · [CHANGELOG.ja.md](CHANGELOG.ja.md)
 

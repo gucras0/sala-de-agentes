@@ -1,10 +1,12 @@
 # Učilnica agentov
 
+> **Končna različica labs89 — Sala de Agentes objavljena v 37 jezikih. Android preizkušen na določenem področju, ne v celoti potrjen.**
+
 [pt](README.md) · [gn](README.gn.md) · [en](README.en.md) · [es](README.es.md) · [fr](README.fr.md) · [ar](README.ar.md) · [da](README.da.md) · [de](README.de.md) · [zh](README.zh.md) · [ja](README.ja.md) · [ru](README.ru.md) · [sl](README.sl.md) · [uk](README.uk.md) · [az](README.az.md) · [it](README.it.md) · [rm](README.rm.md) · [fa](README.fa.md) · [af](README.af.md) · [zu](README.zu.md) · [xh](README.xh.md) · [id](README.id.md) · [eo](README.eo.md) · [sv](README.sv.md) · [ga](README.ga.md) · [jv](README.jv.md) · [zh-TW](README.zh-TW.md) · [hi](README.hi.md) · [ko](README.ko.md) · [tr](README.tr.md) · [vi](README.vi.md) · [th](README.th.md) · [pl](README.pl.md) · [nl](README.nl.md) · [he](README.he.md) · [tup](README.tup.md) · [sux](README.sux.md) · [ms](README.ms.md)
 
 **Šola UI v brskalniku: poceni reši preprosto, močna uri šibko na tvoji vsebini. Prihrani žetone.**
 
-Licenca MIT · 37 jezikov · različica labs39 · odprta koda
+Licenca AGPL-3.0-or-later · 37 jezikov · različica labs89 · odprta koda
 
 ## [▶ Uporabi zdaj](https://gucras0.github.io/sala-de-agentes/)
 
@@ -33,7 +35,7 @@ Vsako leto tisoče knjig RPG, mang in iger nikoli ne pride do ljudi, ki bi jih i
 
 Zgradili smo izhod. **Rubik's Cube Human Rights Translator** deluje v celoti v vašem brskalniku — brez namestitve, brez prijave, brez strežnika, ki bi bral vašo knjigo. Naložite PDF, prilepite svoj ključ umetne inteligence, izberite kateri koli jezik na Zemlji, pritisnite en gumb. Ven pride knjiga v drugem jeziku, postavljena stran za stranjo, izvirne velikosti, slike na svojem mestu, pripravljena za tisk. Manga obdrži svoje oblačke in onomatopoje. Podnapisi obdržijo svoje čase. Cela knjižnica se prevaja v vrsti, medtem ko spite.
 
-In ne izmišljuje si: vaš glosar in referenčne knjige vladajo vsakemu izrazu, revidirani od platnice do kazala, z lokalnimi popravki, preden se porabi en sam dodatni klic umetne inteligence. 37 jezikov vmesnika — guarani drugi, hebrejščina in arabščina z desne proti levi, tupi in sumerščina vključena. Android, iOS, Linux, Windows, macOS. Odprta koda MIT.
+In ne izmišljuje si: vaš glosar in referenčne knjige vladajo vsakemu izrazu, revidirani od platnice do kazala, z lokalnimi popravki, preden se porabi en sam dodatni klic umetne inteligence. 37 jezikov vmesnika — guarani drugi, hebrejščina in arabščina z desne proti levi, tupi in sumerščina vključena. Android, iOS, Linux, Windows, macOS. Odprta koda AGPL-3.0-or-later.
 
 Poleg njega je **Učilnica agentov**: več umetnih inteligenc v eni sobi, poceni opravlja preprosto delo, močna trenira šibko na vaši vsebini — spričevalo, izpit, diploma — celo igra Minecraft v ozadju in gradi svetove, ki citirajo vašo knjigo.
 
@@ -79,7 +81,7 @@ Projekt Rubik's Cube Human Rights. Odprta koda.
 
 ## Poštene omejitve in kako testirati
 
-Stran ?v=labs39, 37 jezikov. Pripravljena programska oprema za testiranje skupnosti: namestitev paketov na resnični stroj in test z resničnim ključem na Androidu je še vedno test skupnosti — če se pokvari, odpri zahtevek z napravo + korakom, kjer se je ustavilo. Paketi so posamični, brez repozitorija APT/OBS in brez podpisa Windows/Apple. Android/iOS: v brskalniku, brez namestitve. TempleOS je ostal zunaj: nima omrežja.
+Stran ?v=labs89, 37 jezikov. Pripravljena programska oprema za testiranje skupnosti: namestitev paketov na resnični stroj in test z resničnim ključem na Androidu je še vedno test skupnosti — če se pokvari, odpri zahtevek z napravo + korakom, kjer se je ustavilo. Paketi so posamični, brez repozitorija APT/OBS in brez podpisa Windows/Apple. Android/iOS: v brskalniku, brez namestitve. TempleOS je ostal zunaj: nima omrežja.
 
 ## Roadmap
 
@@ -120,8 +122,8 @@ Stran ?v=labs39, 37 jezikov. Pripravljena programska oprema za testiranje skupno
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
 - Qwen (Alibaba)
-<!-- labs73-i18n -->
-## 💬 Soba dam — labs73
+<!-- labs89-i18n -->
+## 💬 Soba dam — labs89
 
 [chat.html](https://gucras0.github.io/sala-de-agentes/chat.html) · [📖 Googlov vodič — brezplačen ključ in celotna Sala, korak za korakom na telefonu](docs/i18n/sl.md) · [CHANGELOG.sl.md](CHANGELOG.sl.md)
 

@@ -1,10 +1,12 @@
 # Ruang Agen
 
+> **Versi pungkasan labs89 — Sala de Agentes diterbitake ing 37 basa. Android diuji ing lapangan tartamtu, durung divalidasi kanthi lengkap.**
+
 [pt](README.md) · [gn](README.gn.md) · [en](README.en.md) · [es](README.es.md) · [fr](README.fr.md) · [ar](README.ar.md) · [da](README.da.md) · [de](README.de.md) · [zh](README.zh.md) · [ja](README.ja.md) · [ru](README.ru.md) · [sl](README.sl.md) · [uk](README.uk.md) · [az](README.az.md) · [it](README.it.md) · [rm](README.rm.md) · [fa](README.fa.md) · [af](README.af.md) · [zu](README.zu.md) · [xh](README.xh.md) · [id](README.id.md) · [eo](README.eo.md) · [sv](README.sv.md) · [ga](README.ga.md) · [jv](README.jv.md) · [zh-TW](README.zh-TW.md) · [hi](README.hi.md) · [ko](README.ko.md) · [tr](README.tr.md) · [vi](README.vi.md) · [th](README.th.md) · [pl](README.pl.md) · [nl](README.nl.md) · [he](README.he.md) · [tup](README.tup.md) · [sux](README.sux.md) · [ms](README.ms.md)
 
 **Sekolah AI ing browser: sing murah ngrampungake sing prasaja, sing kuwat nglatih sing ringkih nganggo konten sampeyan. Ngirit token sampeyan.**
 
-Lisensi MIT · 37 basa · versi labs39 · sumber terbuka
+Lisensi AGPL-3.0-or-later · 37 basa · versi labs89 · sumber terbuka
 
 ## [▶ Gunakake saiki](https://gucras0.github.io/sala-de-agentes/)
 
@@ -33,7 +35,7 @@ Saben taun, ewonan buku RPG, manga lan game ora tau tekan wong-wong sing bakal t
 
 Kita mbangun dalan metu. **Rubik's Cube Human Rights Translator** mlaku kabeh ing browser sampeyan — tanpa instal, tanpa daftar, tanpa server maca buku sampeyan. Unggah PDF, tempel kunci AI sampeyan dhewe, pilih basa apa wae ing Bumi, pencet siji tombol. Metu buku ing basa liyane, ditata kaca demi kaca, ukuran asli, gambar ing panggonane, siap dicetak. Manga njaga balon omongane lan onomatopeane. Subtitle njaga wektune. Perpustakaan sakabehe diterjemahake ing antrean nalika sampeyan turu.
 
-Lan ora ngarang: glosarium lan buku referensi sampeyan nguwasani saben istilah, diaudit saka sampul nganti indeks, kanthi ndandani lokal sadurunge siji panggilan AI tambahan wae dibuwang. 37 basa antarmuka — Guarani kapindho, Ibrani lan Arab saka tengen menyang kiwa, Tupi lan Sumeria kalebu. Android, iOS, Linux, Windows, macOS. Sumber terbuka MIT.
+Lan ora ngarang: glosarium lan buku referensi sampeyan nguwasani saben istilah, diaudit saka sampul nganti indeks, kanthi ndandani lokal sadurunge siji panggilan AI tambahan wae dibuwang. 37 basa antarmuka — Guarani kapindho, Ibrani lan Arab saka tengen menyang kiwa, Tupi lan Sumeria kalebu. Android, iOS, Linux, Windows, macOS. Sumber terbuka AGPL-3.0-or-later.
 
 Ing sandhinge, **Ruang Agen**: sawetara AI ing siji ruangan, sing murah nindakake pagawean prasaja, sing kuwat nglatih sing ringkih nganggo konten sampeyan — rapor, ujian, kelulusan — malah main Minecraft ing latar mburi, mbangun donya sing ngutip buku sampeyan.
 
@@ -79,7 +81,7 @@ Proyek Rubik's Cube Human Rights. Kode terbuka.
 
 ## Watesan jujur lan cara nguji
 
-Situs ?v=labs39, 37 basa. Perangkat lunak siap diuji komunitas: masang paket ing mesin tenanan lan nguji kanthi kunci tenanan ing Android isih uji komunitas — rusak, bukak tiket kanthi piranti + langkah papan mandhege. Paket lepas, tanpa repositori APT/OBS lan tanpa tandha tangan Windows/Apple. Android/iOS: ing browser, tanpa masang. TempleOS tetep ing njaba: ora duwe jaringan.
+Situs ?v=labs89, 37 basa. Perangkat lunak siap diuji komunitas: masang paket ing mesin tenanan lan nguji kanthi kunci tenanan ing Android isih uji komunitas — rusak, bukak tiket kanthi piranti + langkah papan mandhege. Paket lepas, tanpa repositori APT/OBS lan tanpa tandha tangan Windows/Apple. Android/iOS: ing browser, tanpa masang. TempleOS tetep ing njaba: ora duwe jaringan.
 
 ## Roadmap
 
@@ -120,8 +122,8 @@ Situs ?v=labs39, 37 basa. Perangkat lunak siap diuji komunitas: masang paket ing
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
 - Qwen (Alibaba)
-<!-- labs73-i18n -->
-## 💬 Ruange para madame — labs73
+<!-- labs89-i18n -->
+## 💬 Ruange para madame — labs89
 
 [chat.html](https://gucras0.github.io/sala-de-agentes/chat.html) · [📖 Tutorial Google — kunci gratis lan Ruang kabeh, langkah-langkah ing HP](docs/i18n/jv.md) · [CHANGELOG.jv.md](CHANGELOG.jv.md)
 

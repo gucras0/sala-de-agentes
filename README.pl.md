@@ -1,10 +1,12 @@
 # Sala agentów
 
+> **Wersja finalna labs89 — Sala Agentów opublikowana w 37 językach. Android przetestowany w konkretnym terenie, niezweryfikowany w pełni.**
+
 [pt](README.md) · [gn](README.gn.md) · [en](README.en.md) · [es](README.es.md) · [fr](README.fr.md) · [ar](README.ar.md) · [da](README.da.md) · [de](README.de.md) · [zh](README.zh.md) · [ja](README.ja.md) · [ru](README.ru.md) · [sl](README.sl.md) · [uk](README.uk.md) · [az](README.az.md) · [it](README.it.md) · [rm](README.rm.md) · [fa](README.fa.md) · [af](README.af.md) · [zu](README.zu.md) · [xh](README.xh.md) · [id](README.id.md) · [eo](README.eo.md) · [sv](README.sv.md) · [ga](README.ga.md) · [jv](README.jv.md) · [zh-TW](README.zh-TW.md) · [hi](README.hi.md) · [ko](README.ko.md) · [tr](README.tr.md) · [vi](README.vi.md) · [th](README.th.md) · [pl](README.pl.md) · [nl](README.nl.md) · [he](README.he.md) · [tup](README.tup.md) · [sux](README.sux.md) · [ms](README.ms.md)
 
 **Szkoła SI w przeglądarce: tania rozwiązuje proste, silna trenuje słabą na twoich treściach. Oszczędza twoje tokeny.**
 
-Licencja MIT · 37 języków · wersja labs39 · otwarty kod
+Licencja AGPL-3.0-or-later · 37 języków · wersja labs89 · otwarty kod
 
 ## [▶ Użyj teraz](https://gucras0.github.io/sala-de-agentes/)
 
@@ -33,7 +35,7 @@ Co roku tysiące książek RPG, mangi i gier nigdy nie dociera do ludzi, którzy
 
 Zbudowaliśmy wyjście. **Rubik's Cube Human Rights Translator** działa w całości w twojej przeglądarce — bez instalacji, bez rejestracji, bez serwera czytającego twoją książkę. Wgraj PDF, wklej własny klucz AI, wybierz dowolny język na Ziemi, naciśnij jeden przycisk. Wychodzi książka w drugim języku, złożona strona po stronie, oryginalny rozmiar, grafika na miejscu, gotowa do druku. Manga zachowuje swoje dymki i onomatopeje. Napisy zachowują swoje czasy. Cała biblioteka tłumaczy się w kolejce, gdy śpisz.
 
-I nie wymyśla: twój glosariusz i książki referencyjne rządzą każdym terminem, sprawdzone od okładki po indeks, z lokalnymi poprawkami, zanim wydane zostanie choć jedno dodatkowe wywołanie AI. 37 języków interfejsu — guarani drugi, hebrajski i arabski od prawej do lewej, tupi i sumeryjski w zestawie. Android, iOS, Linux, Windows, macOS. Otwarty kod MIT.
+I nie wymyśla: twój glosariusz i książki referencyjne rządzą każdym terminem, sprawdzone od okładki po indeks, z lokalnymi poprawkami, zanim wydane zostanie choć jedno dodatkowe wywołanie AI. 37 języków interfejsu — guarani drugi, hebrajski i arabski od prawej do lewej, tupi i sumeryjski w zestawie. Android, iOS, Linux, Windows, macOS. Otwarty kod AGPL-3.0-or-later.
 
 Obok niego **Sala agentów**: kilka AI w jednym pokoju, tania robi prostą pracę, silna trenuje słabą na twojej treści — świadectwo, egzamin, ukończenie — nawet grając w Minecraft w tle, budując światy cytujące twoją książkę.
 
@@ -79,7 +81,7 @@ Projekt Rubik's Cube Human Rights. Kod otwarty.
 
 ## Uczciwe ograniczenia i jak testować
 
-Strona ?v=labs39, 37 języków. Oprogramowanie gotowe do testów społeczności: instalowanie pakietów na prawdziwej maszynie i testowanie prawdziwym kluczem na Androidzie to wciąż test społeczności — zepsuło się, otwórz zgłoszenie z urządzeniem + krokiem, na którym stanęło. Pakiety osobno, bez repozytorium APT/OBS i bez podpisu Windows/Apple. Android/iOS: w przeglądarce, bez instalacji. TempleOS został na zewnątrz: nie ma sieci.
+Strona ?v=labs89, 37 języków. Oprogramowanie gotowe do testów społeczności: instalowanie pakietów na prawdziwej maszynie i testowanie prawdziwym kluczem na Androidzie to wciąż test społeczności — zepsuło się, otwórz zgłoszenie z urządzeniem + krokiem, na którym stanęło. Pakiety osobno, bez repozytorium APT/OBS i bez podpisu Windows/Apple. Android/iOS: w przeglądarce, bez instalacji. TempleOS został na zewnątrz: nie ma sieci.
 
 ## Roadmap
 
@@ -120,8 +122,8 @@ Strona ?v=labs39, 37 języków. Oprogramowanie gotowe do testów społeczności:
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
 - Qwen (Alibaba)
-<!-- labs73-i18n -->
-## 💬 Sala pań — labs73
+<!-- labs89-i18n -->
+## 💬 Sala pań — labs89
 
 [chat.html](https://gucras0.github.io/sala-de-agentes/chat.html) · [📖 Samouczek Google — darmowy klucz i cała Sala, krok po kroku na telefonie](docs/i18n/pl.md) · [CHANGELOG.pl.md](CHANGELOG.pl.md)
 

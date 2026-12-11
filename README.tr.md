@@ -1,10 +1,12 @@
 # Ajanlar Sınıfı
 
+> **Son sürüm labs89 — Sala de Agentes 37 dilde yayınlandı. Android belirli sahada test edildi, tam olarak doğrulanmadı.**
+
 [pt](README.md) · [gn](README.gn.md) · [en](README.en.md) · [es](README.es.md) · [fr](README.fr.md) · [ar](README.ar.md) · [da](README.da.md) · [de](README.de.md) · [zh](README.zh.md) · [ja](README.ja.md) · [ru](README.ru.md) · [sl](README.sl.md) · [uk](README.uk.md) · [az](README.az.md) · [it](README.it.md) · [rm](README.rm.md) · [fa](README.fa.md) · [af](README.af.md) · [zu](README.zu.md) · [xh](README.xh.md) · [id](README.id.md) · [eo](README.eo.md) · [sv](README.sv.md) · [ga](README.ga.md) · [jv](README.jv.md) · [zh-TW](README.zh-TW.md) · [hi](README.hi.md) · [ko](README.ko.md) · [tr](README.tr.md) · [vi](README.vi.md) · [th](README.th.md) · [pl](README.pl.md) · [nl](README.nl.md) · [he](README.he.md) · [tup](README.tup.md) · [sux](README.sux.md) · [ms](README.ms.md)
 
 **Tarayıcıda yapay zekâ okulu: ucuzu basiti çözer, güçlüsü zayıfı sizin içeriğinizle eğitir. Jetonlarınızı korur.**
 
-MIT lisansı · 37 dil · sürüm labs39 · açık kaynak
+AGPL-3.0-or-later lisansı · 37 dil · sürüm labs89 · açık kaynak
 
 ## [▶ Şimdi kullan](https://gucras0.github.io/sala-de-agentes/)
 
@@ -33,7 +35,7 @@ Her yıl binlerce RPG kitabı, manga ve oyun, onları sevecek insanlara asla ula
 
 Çıkışı biz inşa ettik. **Rubik's Cube Human Rights Translator** tamamen tarayıcınızda çalışır — kurulum yok, kayıt yok, kitabınızı okuyan bir sunucu yok. PDF'i yükleyin, kendi yapay zekâ anahtarınızı yapıştırın, Dünya'daki herhangi bir dili seçin, bir düğmeye basın. Kitap öteki dilde çıkar, sayfa sayfa dizilmiş, özgün boyutunda, resimler yerinde, basılmaya hazır. Manga konuşma balonlarını ve ses yansımalarını korur. Altyazılar zamanlamalarını korur. Bütün bir kütüphane siz uyurken bir kuyrukta çevrilir.
 
-Ve uydurmaz: sözlüğünüz ve başvuru kitaplarınız her terimi yönetir, kapaktan dizine kadar denetlenir, tek bir ek yapay zekâ çağrısı bile harcanmadan önce yerel düzeltmelerle. 37 arayüz dili — Guarani ikinci, İbranice ve Arapça sağdan sola, Tupi ve Sümerce dahil. Android, iOS, Linux, Windows, macOS. MIT açık kaynak.
+Ve uydurmaz: sözlüğünüz ve başvuru kitaplarınız her terimi yönetir, kapaktan dizine kadar denetlenir, tek bir ek yapay zekâ çağrısı bile harcanmadan önce yerel düzeltmelerle. 37 arayüz dili — Guarani ikinci, İbranice ve Arapça sağdan sola, Tupi ve Sümerce dahil. Android, iOS, Linux, Windows, macOS. AGPL-3.0-or-later açık kaynak.
 
 Yanında **Ajanlar Sınıfı**: bir odada birkaç yapay zekâ, ucuz olan basit işi yapıyor, güçlü olan zayıf olanı içeriğinizle eğitiyor — karne, sınav, mezuniyet — hatta arka planda Minecraft oynuyor, kitabınızdan alıntı yapan dünyalar inşa ediyor.
 
@@ -79,7 +81,7 @@ Rubik's Cube Human Rights projesi. Açık kaynak.
 
 ## Dürüst sınırlamalar ve nasıl test edilir
 
-Site ?v=labs39, 37 dil. Topluluğun test etmesi için hazır yazılım: paketleri gerçek makineye kurmak ve Android'de gerçek anahtarla test etmek hâlâ topluluk testidir — bozulursa cihaz + durduğu adımla bilet açın. Paketler tek tek, APT/OBS deposu ve Windows/Apple imzası yok. Android/iOS: tarayıcıda, kurmadan. TempleOS dışarıda kaldı: ağı yok.
+Site ?v=labs89, 37 dil. Topluluğun test etmesi için hazır yazılım: paketleri gerçek makineye kurmak ve Android'de gerçek anahtarla test etmek hâlâ topluluk testidir — bozulursa cihaz + durduğu adımla bilet açın. Paketler tek tek, APT/OBS deposu ve Windows/Apple imzası yok. Android/iOS: tarayıcıda, kurmadan. TempleOS dışarıda kaldı: ağı yok.
 
 ## Roadmap
 
@@ -120,8 +122,8 @@ Site ?v=labs39, 37 dil. Topluluğun test etmesi için hazır yazılım: paketler
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
 - Qwen (Alibaba)
-<!-- labs73-i18n -->
-## 💬 Hanımların odası — labs73
+<!-- labs89-i18n -->
+## 💬 Hanımların odası — labs89
 
 [chat.html](https://gucras0.github.io/sala-de-agentes/chat.html) · [📖 Google öğreticisi — ücretsiz anahtar ve odanın tamamı, telefonda adım adım](docs/i18n/tr.md) · [CHANGELOG.tr.md](CHANGELOG.tr.md)
 

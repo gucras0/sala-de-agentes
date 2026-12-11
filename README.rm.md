@@ -1,10 +1,12 @@
 # Stanza dals agents
 
+> **Versiun finala labs89 — Sala de Agentes publitgada en 37 linguas. Android testà en in champ specific, betg validà cumplettamain.**
+
 [pt](README.md) · [gn](README.gn.md) · [en](README.en.md) · [es](README.es.md) · [fr](README.fr.md) · [ar](README.ar.md) · [da](README.da.md) · [de](README.de.md) · [zh](README.zh.md) · [ja](README.ja.md) · [ru](README.ru.md) · [sl](README.sl.md) · [uk](README.uk.md) · [az](README.az.md) · [it](README.it.md) · [rm](README.rm.md) · [fa](README.fa.md) · [af](README.af.md) · [zu](README.zu.md) · [xh](README.xh.md) · [id](README.id.md) · [eo](README.eo.md) · [sv](README.sv.md) · [ga](README.ga.md) · [jv](README.jv.md) · [zh-TW](README.zh-TW.md) · [hi](README.hi.md) · [ko](README.ko.md) · [tr](README.tr.md) · [vi](README.vi.md) · [th](README.th.md) · [pl](README.pl.md) · [nl](README.nl.md) · [he](README.he.md) · [tup](README.tup.md) · [sux](README.sux.md) · [ms](README.ms.md)
 
 **Scola da IA en il navigatur: la favuraivla schlia il simpel, la ferma trena la flaivla cun tes cuntegn. Spargna tes tokens.**
 
-Licenza MIT · 37 linguas · versiun labs39 · code avert
+Licenza AGPL-3.0-or-later · 37 linguas · versiun labs89 · code avert
 
 ## [▶ Duvrar ussa](https://gucras0.github.io/sala-de-agentes/)
 
@@ -33,7 +35,7 @@ Mintga onn, millis da cudeschs RPG, manga e gieus n'arrivan mai tar las persunas
 
 Nus avain construì la sortida. **Rubik's Cube Human Rights Translator** funcziuna dal tuttafatg en tes navigatur — nagina installaziun, nagina registraziun, nagin server che legia tes cudesch. Chargia il PDF, colla tia atgna clav IA, tscherna mintga lingua da la Terra, smatga in buttun. Ora vegn il cudesch en l'autra lingua, mess pagina per pagina, grondezza originala, maletgs a lur lieu, pront per stampar. Manga mantegn ses balluns e sias onomatopeias. Sut-titels mantegnan lur temps. Ina entira biblioteca vegn translatada en ina cua durant che ti dormas.
 
-Ed el n'inventa betg: tes glossari e tes cudeschs da referenza cumondan mintga term, verifitgads da la cuverta fin a l'index, cun correcturas localas avant che spender ina suletta clamada supplementara IA. 37 linguas da l'interfatscha — guarani segund, ebraic ed arab da dretg a sanester, tupi e sumer inclus. Android, iOS, Linux, Windows, macOS. Code avert MIT.
+Ed el n'inventa betg: tes glossari e tes cudeschs da referenza cumondan mintga term, verifitgads da la cuverta fin a l'index, cun correcturas localas avant che spender ina suletta clamada supplementara IA. 37 linguas da l'interfatscha — guarani segund, ebraic ed arab da dretg a sanester, tupi e sumer inclus. Android, iOS, Linux, Windows, macOS. Code avert AGPL-3.0-or-later.
 
 Dasper el, la **Stanza dals agents**: pliras IA en ina stanza, la bunmartgada fa la lavur simpla, la ferma trenescha la flaivla sin tes cuntegn — bulletin, examen, diplom — schizunt giugond Minecraft en il fund, construind munds che citeschan tes cudesch.
 
@@ -79,7 +81,7 @@ In project da Rubik's Cube Human Rights. Code avert.
 
 ## Limits onests e co testar
 
-Site ?v=labs39, 37 linguas. Software pront per che la cuminanza testia: installar ils pachets sin ina maschina vera e testar cun clav vera sin Android è anc test da la cuminanza — sche quai rumpe, avra in ticket cun apparata + pass nua ch'igl è sa fermà. Pachets libers, senza repositori APT/OBS e senza signatura Windows/Apple. Android/iOS: en il navigatur, senza installar. TempleOS è restà ora: el n'ha betg rait.
+Site ?v=labs89, 37 linguas. Software pront per che la cuminanza testia: installar ils pachets sin ina maschina vera e testar cun clav vera sin Android è anc test da la cuminanza — sche quai rumpe, avra in ticket cun apparata + pass nua ch'igl è sa fermà. Pachets libers, senza repositori APT/OBS e senza signatura Windows/Apple. Android/iOS: en il navigatur, senza installar. TempleOS è restà ora: el n'ha betg rait.
 
 ## Roadmap
 
@@ -120,8 +122,8 @@ Site ?v=labs39, 37 linguas. Software pront per che la cuminanza testia: installa
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
 - Qwen (Alibaba)
-<!-- labs73-i18n -->
-## 💬 Stanza da las dunnas — labs73
+<!-- labs89-i18n -->
+## 💬 Stanza da las dunnas — labs89
 
 [chat.html](https://gucras0.github.io/sala-de-agentes/chat.html) · [📖 Tutorial da Google — clav gratuita e l'entira Stanza, pass per pass sin il telefon](docs/i18n/rm.md) · [CHANGELOG.rm.md](CHANGELOG.rm.md)
 
