@@ -1,3 +1,8 @@
+## labs133 — 11/12/2026
+
+- PT: labs133 — parte 4 (fichinha/cota): pending com estado explícito enviada→sem-desfecho permanente, nunca subtrai contador nem some com o tempo, lista sem corte silencioso slice(-200); outcome timeout classificado (ok/429/erro/timeout/abortada) e ledger aceita timeout/sem-desfecho; contador rotulado local neste aparelho/navegador — outra ferramenta/aparelho com a mesma chave não aparece, não é cota do provedor. Teste `chat-parte4-pending-nunca-subtrai-labs133` vermelho antes/verde depois. Android/moto g15 não validado sem campo.
+- EN: labs133 — part 4: explicit pending state sent→permanent unknown-outcome, never subtracts counters or expires, no silent list truncation; timeout outcome classified; counter labeled local to this device/browser, not provider quota. Android unproven.
+
 ## labs132 — 11/12/2026
 
 - PT: labs132 — Hayaku: outcome real no ledger (ok/429/abortada/erro, antes tudo virava ok no finally), pending órfão de aba morta reconciliado uma vez na abertura e visível como gasto presumido/desfecho desconhecido sem reembolso nem contagem dupla, falha de envio do benchmark rotulada na tela junto do contador gerados/enviados/falhos; envelope protocol_id/schema_version/consent_version da labs131 mantido. Teste `chat-hayaku-pending-outcome-labs132` vermelho antes/verde depois. Android/moto g15 não validado sem campo.

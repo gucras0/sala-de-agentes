@@ -217,14 +217,16 @@ export function lerChamadasPendentes(store){
     if(Array.isArray(r))return r.filter(x=>x&&x.id);}catch{}
   return [];
 }
-// Hayaku (labs132): pending que sobrou na abertura é órfão de aba
+// Parte4 (labs133): estado explícito enviada→sem-desfecho; pending
+// nunca subtrai contador nem some com o tempo (sem prazo/reembolso),
+// lista sem corte silencioso. Hayaku (labs132): órfão de aba
 // morta — reconcilia UMA vez (marca reconciliadoEm), continua
 // visível como gasto presumido/desfecho desconhecido, sem reembolso
 // e sem contar de novo a cada reabertura. Não apaga: teto já contou.
 export function reconciliarChamadasPendentes(store,{agora=Date.now()}={}){
   const lista=lerChamadasPendentes(store);
   let orfaosNovos=0;
-  const nova=lista.map(x=>x.reconciliadoEm?x:(orfaosNovos++,{...x,reconciliadoEm:agora}));
+  const nova=lista.map(x=>x.reconciliadoEm?{...x,estado:'sem-desfecho'}:(orfaosNovos++,{...x,estado:'sem-desfecho',reconciliadoEm:agora}));
   if(orfaosNovos){try{store?.setItem(PENDENTES_KEY,JSON.stringify(nova));}catch{return{pendentes:lista,orfaosNovos:0,orfaos:lista.filter(x=>x.reconciliadoEm).length,salvou:false};}}
   const pendentes=lerChamadasPendentes(store);
   return {pendentes,orfaosNovos,orfaos:pendentes.filter(x=>x.reconciliadoEm).length,salvou:true};
@@ -277,7 +279,7 @@ export function registrarChamadaComCap(store,grupo,{capDia=CAP_DIA_PADRAO,capJan
   // chamada não sai. Janela truncada em 200 (slice) não cresce
   // no número — aí vale o timestamp gravado ser o de agora.
   try{store.setItem(PENDENTES_KEY,JSON.stringify(
-    [...lerChamadasPendentes(store),{id:pendenteId,grupo:String(grupo||''),em:agora.getTime()}].slice(-200)));}catch{}
+    [...lerChamadasPendentes(store),{id:pendenteId,grupo:String(grupo||''),em:agora.getTime(),estado:'enviada'}]));}catch{}
   let janelaGravada=false;
   try{const r=JSON.parse(store?.getItem(JANELA_KEY)||'[]');
     janelaGravada=Array.isArray(r)&&r.includes(agora.getTime());}catch{}

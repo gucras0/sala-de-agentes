@@ -15,7 +15,7 @@ export const LEDGER_PROTOCOL_ID='campo-v1';
 export const LEDGER_SCHEMA_VERSION=1;
 export const LEDGER_CONSENT_VERSION=1;
 export const LEDGER_TIPOS=['intent','outcome','pending','checkpoint'];
-export const LEDGER_RESULTADOS=['ok','erro','429','abortada','pendente','confirmado'];
+export const LEDGER_RESULTADOS=['ok','erro','429','abortada','timeout','pendente','sem-desfecho','confirmado'];
 export function ledgerPrivacidadeBloqueia(nav=globalThis.navigator){
   return nav?.doNotTrack==='1'||nav?.doNotTrack==='yes'||nav?.globalPrivacyControl===true;
 }
