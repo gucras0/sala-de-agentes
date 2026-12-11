@@ -1,6 +1,8 @@
-// Versão única: vem do registro (sw.js?v=<versão> em assets/app.js),
-// a mesma do index/imports. Trocar num lugar só renova tudo.
-const VERSION=new URL(location.href).searchParams.get('v')||'dev';
+// Versão DENTRO do arquivo e registro sem ?v= (labs70): o navegador
+// compara os bytes de sw.js a cada abertura; mudou a versão aqui,
+// ele instala o worker novo sozinho. Registro com ?v=<velha> fazia a
+// página velha procurar só o worker velho, pra sempre.
+const VERSION='labs70';
 const V=`sala-agentes-${VERSION}`;
 // Pré-cache só do caminho crítico da tela única. Antes eram
 // os 37 dicionários (~400 KB) + todos os módulos na instalação,
@@ -8,7 +10,7 @@ const V=`sala-agentes-${VERSION}`;
 // fora daqui entra no cache ao ser usado (handler de fetch abaixo
 // guarda GET da própria origem): offline depois de aberto uma vez
 // naquela língua. chat.html/chat.js entram ao abrir o #sala.
-const CORE=['./','index.html','manifest.webmanifest',`assets/app.css?v=${VERSION}`,`assets/app.js?v=${VERSION}`,`assets/escola.js?v=${VERSION}`,`assets/i18n/pt.json?v=${VERSION}`,`assets/i18n/en.json?v=${VERSION}`];
+const CORE=['./','index.html','chat.html','manifest.webmanifest',`assets/chat.js?v=${VERSION}`,`assets/atualizacao.js?v=${VERSION}`,`assets/app.css?v=${VERSION}`,`assets/app.js?v=${VERSION}`,`assets/escola.js?v=${VERSION}`,`assets/i18n/pt.json?v=${VERSION}`,`assets/i18n/en.json?v=${VERSION}`];
 // allSettled + cache.add por arquivo: um 404 não derruba a instalação
 // inteira (addAll é tudo ou nada).
 self.addEventListener('install',e=>{e.waitUntil?.(caches.open(V).then(c=>Promise.allSettled(CORE.map(url=>c.add(url)))).then(()=>self.skipWaiting()));});
@@ -28,7 +30,7 @@ self.addEventListener('fetch',e=>{
     // offline — com duas versões no cache, a busca sem query pode
     // devolver a velha.
     const cached=(await caches.match(e.request))||(await caches.match(e.request,{ignoreSearch:true}));
-    const network=fetch(e.request).then(r=>{
+    const network=fetch(e.request,e.request.mode==='navigate'?{cache:'no-store'}:undefined).then(r=>{
       if(r.ok&&r.status===200){const c=r.clone();e.waitUntil?.(caches.open(V).then(x=>x.put(e.request,c)).catch(()=>{}));return r;}
       // 404/502/503 rápido não rejeita o fetch e ganhava do cache no
       // Promise.race: com cópia na mão, erro HTTP vira falha e o
@@ -40,6 +42,11 @@ self.addEventListener('fetch',e=>{
       try{return await network;}
       catch{return e.request.mode==='navigate'?(await caches.match('index.html'))||Response.error():Response.error();}
     }
+    // Página (navegação/HTML/manifest): rede primeiro SEM corrida —
+    // clicou, é a versão mais nova; cache só se a rede falhar.
+    // Asset com ?v= é imutável: corrida de 3,5s protege rede ruim.
+    const ehPagina=e.request.mode==='navigate'||/\.(html|webmanifest)$/.test(url.pathname)||url.pathname.endsWith('/');
+    if(ehPagina){try{return await network;}catch{return cached;}}
     e.waitUntil?.(network.catch(()=>{}));
     return Promise.race([network.catch(()=>cached),
       new Promise(resolve=>setTimeout(()=>resolve(cached),3500))]);

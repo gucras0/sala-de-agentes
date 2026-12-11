@@ -4,7 +4,7 @@
 
 **An AI school in your browser: the cheap one handles the simple stuff, the strong one trains the weak one on your content. Saves your tokens.**
 
-AGPL-3.0-or-later license · 37 languages · version labs69 · open source
+AGPL-3.0-or-later license · 37 languages · version labs70 · open source
 
 ## [▶ Use it now](https://gucras0.github.io/sala-de-agentes/)
 
@@ -12,7 +12,7 @@ AGPL-3.0-or-later license · 37 languages · version labs69 · open source
 2. Paste your AI key (optional — it stays only in this tab).
 3. Send it and see the answer; report card, exam and graduation live in More options.
 
-## 📖 Google tutorial — the madames' room on your phone (labs69)
+## 📖 Google tutorial — the madames' room on your phone (labs70)
 
 1. **Free Google key, no card:** open [aistudio.google.com/apikey](https://aistudio.google.com/apikey) → sign in with your Google account → **Get API key** → **Create API key** → copy it (starts with `AIza` or `AQ.`) → paste it into the **Madame Gemini API** field in the [Room](https://gucras0.github.io/sala-de-agentes/chat.html). Never paste a key into a ticket or chat.
 2. **More madames:** Groq, SambaNova, OpenRouter, GitHub Models, Cloudflare, NVIDIA GLM trial and all 24 no-card catalog providers — always get the key on each company's official site, paste it in her field. Empty field = she does not join; the Claude family API is paid.
@@ -44,7 +44,7 @@ Two options, with no function changed in this round:
 
 | Option | Where | Who it is for |
 |---|---|---|
-| **Current version** (`main` branch, this page, `labs69`) | [Use it now on the site](https://gucras0.github.io/sala-de-agentes/) · [main branch](https://github.com/gucras0/sala-de-agentes/tree/main) | Anyone who wants to use it today: this is the version GitHub Pages serves |
+| **Current version** (`main` branch, this page, `labs70`) | [Use it now on the site](https://gucras0.github.io/sala-de-agentes/) · [main branch](https://github.com/gucras0/sala-de-agentes/tree/main) | Anyone who wants to use it today: this is the version GitHub Pages serves |
 | **Experimental** (`experimental` branch) | [experimental branch on GitHub](https://github.com/gucras0/sala-de-agentes/tree/experimental) | Anyone who wants to test what is being born: **it may break**, run it locally or from a package; Pages serves a single branch, so it does not switch inside the page. It starts identical to the current version and diverges from there |
 
 The Classroom follows the RPG Book Translator, which is at version 1.1 in development with a many-languages menu (386 counted selectable languages, an estimate before spending your key, one ZIP with one PDF per language), live AI work view (timer, ETA ranges, real-log terminal and page preview) and interface-language expansion in waves: [Translator](https://github.com/gucras0/Tradutor-ccxp-pax-tokyogameshow-vibecods). Every change in both projects is recorded step by step, in Portuguese and English, in the [development diary](https://github.com/gucras0/Tradutor-ccxp-pax-tokyogameshow-vibecods/blob/main/docs/diario-de-desenvolvimento.md). **Decision of 2026-12-08: the school leaves the Translator and the Classroom stays separate, with its own school here** — training, exams, report card and graduation live on this site, independent of the Translator; **Minetest/voxel also leave the Translator: Classroom, Minecraft and Minetest stay separate here**, with voxel optional and OFF on every open, never blocking the main screen; the history of when the two moved together stays recorded, not erased. While in development, new texts are written in Portuguese and English only; the full translation into the 37 languages arrives all at once at the “we close the product” ritual — that is why this README and the Portuguese one have this section and the other 35 do not yet.
@@ -101,7 +101,7 @@ A Rubik's Cube Human Rights project. Open source.
 
 ## Honest limitations and how to test
 
-Site ?v=labs69, 37 languages. Finished software for the community to test: installing the packages on a real machine and testing with a real key on Android is still community testing — if it breaks, tap “Não funcionou? Clique aqui” in the #sala footer: one tap goes straight to GitHub with the issue pre-filled (simple sanitized diagnostics, no chat or key). Loose packages, no APT/OBS repository and no Windows/Apple signature. Android/iOS: in the browser, no install. TempleOS stayed out: it has no network.
+Site ?v=labs70, 37 languages. Finished software for the community to test: installing the packages on a real machine and testing with a real key on Android is still community testing — if it breaks, tap “Não funcionou? Clique aqui” in the #sala footer: one tap goes straight to GitHub with the issue pre-filled (simple sanitized diagnostics, no chat or key). Loose packages, no APT/OBS repository and no Windows/Apple signature. Android/iOS: in the browser, no install. TempleOS stayed out: it has no network.
 
 ## Roadmap
 

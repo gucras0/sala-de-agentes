@@ -22,10 +22,10 @@ assert.match(chat, /Deezer deslogado toca só prévia curta/);
 assert.match(chat, /id="sec-musica"/);
 assert.match(chat, /id="musicOn"/);
 assert.match(chat, /id="music"/);
-assert.match(chatJs, /import\('\.\/musica\.js\?v=labs69'\)/);
+assert.match(chatJs, /import\('\.\/musica\.js\?v=labs70'\)/);
 assert.match(chatJs, /sala-musica-on/);
 // CSP do chat libera só o player do YouTube, nada além.
 assert.match(chat, /script-src 'self' https:\/\/www\.youtube\.com/);
 assert.match(chat, /frame-src 'self' https:\/\/www\.youtube\.com/);
-assert.match(chat, /labs69/);
-console.log('chat-musica-deezer-labs69 OK');
+assert.match(chat, /labs70/);
+console.log('chat-musica-deezer-labs70 OK');

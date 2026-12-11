@@ -2,11 +2,11 @@
 // Rede de IA só pelo ponto único (callProvider/assertEgressUrl em
 // escola.js). GitHub: só api.github.com/raw.githubusercontent.com,
 // com o token da pessoa, pra ler arquivo do repo dela.
-import { PROVIDERS, detectProvider, stripProviderHint, callProvider } from './escola.js?v=labs69';
-import { createVoxelWorld, setVoxel, drawVoxels } from './voxel.js?v=labs69';
-import { IRC_TOPIC, IRC_STAFF_CHECKLIST, ircSetupCommands } from './irc.js?v=labs69';
-import { runBenchmark, benchmarkReportMarkdown } from './benchmark-madames.js?v=labs69';
-export const CHAT_VERSION='labs69';
+import { PROVIDERS, detectProvider, stripProviderHint, callProvider } from './escola.js?v=labs70';
+import { createVoxelWorld, setVoxel, drawVoxels } from './voxel.js?v=labs70';
+import { IRC_TOPIC, IRC_STAFF_CHECKLIST, ircSetupCommands } from './irc.js?v=labs70';
+import { runBenchmark, benchmarkReportMarkdown } from './benchmark-madames.js?v=labs70';
+export const CHAT_VERSION='labs70';
 
 export function parsePool(text){
   const out=[];
@@ -336,7 +336,7 @@ export function demoStress(steps=240,now=()=>performance.now()){
 if(typeof document!=='undefined'){
   const $=id=>document.getElementById(id);
   let log=[]; try{log=JSON.parse(localStorage.getItem('sala-chat-log')||'[]');}catch{}
-  let running=false;
+  let running=false; const setRunning=v=>{running=v;window.__salaConversando=v;};
   let sessao={}; try{sessao=JSON.parse(localStorage.getItem('sala-chat-meta')||'{}');}catch{}
   const saveSessao=()=>{try{localStorage.setItem('sala-chat-meta',JSON.stringify(sessao));}catch{}};
   const saveLog=()=>{try{localStorage.setItem('sala-chat-log',JSON.stringify(log.slice(-200)));}catch{}};
@@ -356,7 +356,7 @@ if(typeof document!=='undefined'){
   }
   function render(){
     const box=$('chatlog'); box.innerHTML='';
-    if(!log.length){ // labs69: nunca tela preta vazia (print do Gustavo)
+    if(!log.length){ // labs70: nunca tela preta vazia (print do Gustavo)
       const v=document.createElement('div'); v.id='estado-vazio';
       v.innerHTML='<p class="grande">👋 A sala está vazia — é aqui, no meio da tela, que elas vão conversar.</p><ol><li><b>Coloque uma API</b> no campo dela (chave grátis, sem cartão).</li><li><b>Escreva o assunto</b> logo abaixo desta caixa.</li><li>Aperte <b>“Abrir a sala”</b> e olhe elas conversando.</li></ol><button id="vazio-chaves" type="button">🔑 1. Colocar minhas APIs</button><button id="vazio-assunto" type="button">✍️ 2. Escrever o assunto</button><button id="vazio-demo" type="button">▶ Sem chave? Ver a demo simulada</button><p>Demo é encenação rotulada, sem rede e sem gastar token. Com sua chave, quem conversa são as IAs de verdade.</p>';
       box.append(v); bindVazio(); return;
@@ -388,7 +388,7 @@ if(typeof document!=='undefined'){
   }
   function escapeHtml(t){const d=document.createElement('div');d.textContent=String(t||'');return d.innerHTML;}
   function abrirChaves(){const m=$('madames-chaves');if(m)m.open=true;const f=$('campos-api');if(f)f.open=true;$('sec-chaves')?.scrollIntoView({block:'start'});document.querySelector('.agent-key')?.focus({preventScroll:true});}
-  // KISS labs69: chaves guardadas neste aparelho (pedido do Gustavo),
+  // KISS labs70: chaves guardadas neste aparelho (pedido do Gustavo),
   // com apagar. Nunca no log/ticket/canal.
   const KEYS_STORE='sala-chat-keys-v1';
   function salvarChaves(){
@@ -425,7 +425,7 @@ if(typeof document!=='undefined'){
   // Catálogo FreeLLMs labs63: todos os provedores, sem exceção.
   const sel=$('freellms-provider');
   if(sel){let FREELLMS_PROVIDERS=[],FREELLMS_URL='https://freellms.org/?free=1&nocard=1',freellmsById=()=>null;
-    const loadCat=async()=>{if(FREELLMS_PROVIDERS.length)return;const m=await import('./freellms-catalogo.js?v=labs69');FREELLMS_PROVIDERS=m.FREELLMS_PROVIDERS;FREELLMS_URL=m.FREELLMS_URL;freellmsById=m.freellmsById;for(const pr of FREELLMS_PROVIDERS){const o=document.createElement('option');o.value=pr.id;o.textContent=pr.name+' — '+pr.limit+' · rota/CORS não provados';sel.append(o);}sync();};
+    const loadCat=async()=>{if(FREELLMS_PROVIDERS.length)return;const m=await import('./freellms-catalogo.js?v=labs70');FREELLMS_PROVIDERS=m.FREELLMS_PROVIDERS;FREELLMS_URL=m.FREELLMS_URL;freellmsById=m.freellmsById;for(const pr of FREELLMS_PROVIDERS){const o=document.createElement('option');o.value=pr.id;o.textContent=pr.name+' — '+pr.limit+' · rota/CORS não provados';sel.append(o);}sync();};
     $('freellms')?.addEventListener('toggle',e=>{if(e.target.open)loadCat();});sel.addEventListener('focus',loadCat);
     const sync=()=>{const pr=freellmsById(sel.value);if(!pr)return;$('freellms-info').textContent=pr.name+': limite relatado '+pr.limit+'. '+(pr.endpoint?'Endereço OpenAI-compatível preenchido, CORS não provado.':'Sem endereço provado: cole a Base URL da página do modelo no catálogo.')+' Modelos de exemplo: '+pr.models.join(', ')+'. Qualquer outro modelo do catálogo: digite o ID.';
       $('freellms-model').value=pr.models[0]||'';$('freellms-base').value=pr.endpoint?pr.endpoint.replace(/\/chat\/completions$/,''):'';
@@ -446,7 +446,7 @@ if(typeof document!=='undefined'){
     });
   }
 
-  // Provedor próprio labs69: entra na conversa/benchmark/log como
+  // Provedor próprio labs70: entra na conversa/benchmark/log como
   // qualquer madame, com a chave da pessoa (campo limpo ao entrar).
   $('proprio-add')?.addEventListener('click',()=>{
     const v=validateOwnProvider({name:$('proprio-nome').value,nick:$('proprio-apelido').value,baseUrl:$('proprio-base').value,model:$('proprio-modelo').value,key:$('proprio-chave').value});
@@ -473,7 +473,7 @@ if(typeof document!=='undefined'){
     sessao={versao:CHAT_VERSION,quando:new Date().toISOString(),assunto,ficha:($('ficha')?.value||'').trim(),agentes:p.map(k=>({nick:k.nick||k.name,name:k.name})),rodadas:rounds,planejadas:planned,teto:maxCalls,chamadas:0,parada:'conversando…',conclusao:''}; saveSessao();
     if(assunto&&log[log.length-1]?.text!==assunto)say($('nick').value||'gustavo',assunto);
     const campos=$('campos-api'); if(campos)campos.open=false; const mc=$('madames-chaves'); if(mc)mc.open=false; $('chatlog')?.scrollIntoView({block:'start'});
-    running=true; stopRequested=false; $('ask').disabled=true; if($('stop'))$('stop').disabled=false;
+    setRunning(true); stopRequested=false; $('ask').disabled=true; if($('stop'))$('stop').disabled=false;
     let calls=0; const said=[];
     outer:
     for(let r=0;r<rounds;r++) for(const k of p){
@@ -495,7 +495,7 @@ if(typeof document!=='undefined'){
       }catch(e){ say('sistema','erro '+(k.nick||k.name)+': '+e.message,'sistema'); }
     }
     if(sessao.parada==='conversando…'){sessao.parada='rodadas completas sem conclusão fechada';saveSessao();}
-    running=false; $('ask').disabled=false; if($('stop'))$('stop').disabled=true;
+    setRunning(false); $('ask').disabled=false; if($('stop'))$('stop').disabled=true;
   }
   // Interface organizada pelo agente: prévia não salva, aplicar salva
   // neste aparelho, desfazer volta ao anterior/padrão.
@@ -682,7 +682,7 @@ if(typeof document!=='undefined'){
     if(!assunto&&!ficha){ $('bench-result').textContent='escreva o assunto ou a ficha de dúvida na sala — é a mesma ficha que todas vão receber'; return; }
     if($('modo-restrito')?.checked){ $('bench-result').textContent='modo restrito/Missão ligado: nada sai do aparelho, benchmark bloqueado — nenhuma chamada saiu.'; return; }
     if(!confirm('Benchmark das madames: '+p.length+' chamada(s), uma por madame ('+p.map(k=>k.nick||k.name).join(', ')+'), mesma ficha pra todas. A ficha SAI do aparelho pra cada provedor. Sem chave, livro restrito ou documento pessoal. Cada chamada gasta token da sua chave. Começar?'))return;
-    running=true; stopRequested=false; $('bench-madames').disabled=true; $('ask').disabled=true;
+    setRunning(true); stopRequested=false; $('bench-madames').disabled=true; $('ask').disabled=true;
     if($('stop'))$('stop').disabled=false;
     say('sistema','benchmark começou: mesma ficha pra '+p.length+' madame(s), uma chamada cada','sistema');
     try{
@@ -701,7 +701,7 @@ if(typeof document!=='undefined'){
         +'\nSem ranking: 1 amostra por madame. Copie o registro abaixo e cole pra Muse.';
       say('sistema','benchmark pronto: '+bench.results.filter(r=>r.ok).length+'/'+bench.results.length+' responderam'+(bench.stopped?' · parada: '+bench.stopped:'')+' — copie o registro e cole pra Muse','sistema');
     }finally{
-      running=false; $('bench-madames').disabled=false; $('ask').disabled=false;
+      setRunning(false); $('bench-madames').disabled=false; $('ask').disabled=false;
       if($('stop'))$('stop').disabled=true;
     }
   };
@@ -729,7 +729,7 @@ if(typeof document!=='undefined'){
    if(mt){try{mt.checked=localStorage.getItem('sala-musica-on')!=='0';}catch{}
     let music=null,musicP=null;
     const loadMusic=()=>{if(music||musicP||!mt.checked)return;
-      musicP=import('./musica.js?v=labs69').then(m=>{music=m.createMusic({bgMount:$('music')});music.setEnabled(mt.checked);}).catch(()=>{});};
+      musicP=import('./musica.js?v=labs70').then(m=>{music=m.createMusic({bgMount:$('music')});music.setEnabled(mt.checked);}).catch(()=>{});};
     mt.onchange=()=>{try{localStorage.setItem('sala-musica-on',mt.checked?'1':'0');}catch{}
       if(mt.checked)loadMusic();else music?.setEnabled(false);};
     if(mt.checked){const idle=window.requestIdleCallback||(f=>setTimeout(f,1200));idle(loadMusic);
@@ -737,4 +737,5 @@ if(typeof document!=='undefined'){
         for(const ev of['pointerdown','keydown'])window.removeEventListener(ev,first);};
       for(const ev of['pointerdown','keydown'])window.addEventListener(ev,first,{passive:true});}}}
   renderPool(); render(); lines();
+  import('./atualizacao.js?v=labs70').then(m=>{m.restaurarRascunho();m.vigiarAtualizacao();}).catch(()=>{});
 }
