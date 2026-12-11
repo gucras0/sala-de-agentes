@@ -3,10 +3,10 @@ import { readFileSync } from 'node:fs';
 import { CHAT_VERSION, collectAgents, madameBloqueada, registrarBloqueio, madamesQueNaoFuncionam } from '../assets/chat.js';
 import { opcoesSumarizadora } from '../assets/sumarizadora.js';
 
-// labs94: só Gemini falava em campo (OpenAI/Mistral chave inválida,
+// labs96: só Gemini falava em campo (OpenAI/Mistral chave inválida,
 // NVIDIA navegador/CORS). Gemini 2/3 = mesma chave/modelo/empresa,
 // rotulado, pra conversa andar sem fingir outra IA.
-assert.equal(CHAT_VERSION, 'labs94');
+assert.equal(CHAT_VERSION, 'labs96');
 const html = readFileSync(new URL('../chat.html', import.meta.url), 'utf8');
 const i1 = html.indexOf('value="Madame Gemini"');
 const i2 = html.indexOf('value="Madame Gemini 2"');
@@ -14,7 +14,7 @@ const i3 = html.indexOf('value="Madame Gemini 3"');
 const iClaude = html.indexOf('Madame Claude Fable');
 assert.ok(i1 >= 0 && i1 < i2 && i2 < i3 && i3 < iClaude, 'Gemini, 2, 3 logo depois, antes das outras');
 assert.equal((html.match(/class="agent-key" data-provider="gemini"/g) || []).length, 3);
-for (const s of ['não é outra IA', 'mesma chave', 'cada chamada gasta cota/token da mesma chave', 'labs94'])
+for (const s of ['não é outra IA', 'mesma chave', 'cada chamada gasta cota/token da mesma chave', 'labs96'])
   assert.ok(html.includes(s), s);
 
 // Mesma chave nos três campos: três madames distintas pelo apelido,
@@ -57,4 +57,4 @@ const ruins = madamesQueNaoFuncionam(b2, [...pool,
   {provider:'nvidia',nick:'Madame NVIDIA',key:'chave-inventada-y'}]);
 assert.deepEqual(ruins, [{nick:'Madame OpenAI',classe:'auth'},{nick:'Madame NVIDIA',classe:'rede-cors'}]);
 assert.ok(!JSON.stringify(ruins).includes('chave-inventada'));
-console.log('chat-gemini-repetida-labs94 OK');
+console.log('chat-gemini-repetida-labs96 OK');

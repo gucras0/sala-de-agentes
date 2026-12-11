@@ -7,10 +7,10 @@ for(const l of langs){
  assert.equal(Object.keys(d).length,710,l);
  if(l!=='pt')for(const k of leak)assert.notEqual(d[k],k,l+' vazou '+k);
  const e=JSON.parse(readFileSync(`assets/i18n/${l}.json`,'utf8'));assert.equal(Object.keys(e).length,162,l+' escola');
- const r=readFileSync(l==='pt'?'README.md':`README.${l}.md`,'utf8');assert.match(r,/labs94/,l+' readme');assert.doesNotMatch(r,/labs39|Licen[çc]a MIT|License MIT/,l+' readme velho');
- const c=readFileSync(`CHANGELOG.${l}.md`,'utf8');assert.match(c,/labs94/,l+' changelog');
+ const r=readFileSync(l==='pt'?'README.md':`README.${l}.md`,'utf8');assert.match(r,/labs96/,l+' readme');assert.doesNotMatch(r,/labs39|Licen[çc]a MIT|License MIT/,l+' readme velho');
+ const c=readFileSync(`CHANGELOG.${l}.md`,'utf8');assert.match(c,/labs96/,l+' changelog');
 }
 const js=readFileSync('assets/i18n-chat.js','utf8');
 assert.ok(js.indexOf("'pt'")<js.indexOf("'gn'")&&js.indexOf("'gn'")<js.indexOf("'en'"));
-assert.match(js,/RTL.*ar.*fa.*he/);assert.match(readFileSync('chat.html','utf8'),/labs94/);
+assert.match(js,/RTL.*ar.*fa.*he/);assert.match(readFileSync('chat.html','utf8'),/labs96/);
 console.log('chat-final-37-labs89 ok');

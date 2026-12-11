@@ -21,7 +21,7 @@ assert.equal(guard({PERMISSAO_EQUIPE_LIBERA:'sim',ADMIN_NICK:'a',IRC_NICK:'b-bot
 // tela: link real, sem conexão automática de agente
 const html=readFileSync(new URL('../chat.html',import.meta.url),'utf8');
 assert.match(html,/web\.libera\.chat\/##sala-de-agentes/);
-assert.match(html,/labs94/);
+assert.match(html,/labs96/);
 const bot=readFileSync(new URL('../irc/bot.mjs',import.meta.url),'utf8');
 assert.match(bot,/MODE '\+env\.IRC_NICK\+' \+B/);
 assert.ok(bot.indexOf("+B")<bot.indexOf("JOIN '+c.channel"),'+B antes de entrar');
@@ -34,4 +34,4 @@ assert.equal(peerShouldReply(config(proprio),proprio,'b-bot','[IA] CONCLUSAO: re
 assert.equal(peerShouldReply(config(proprio),proprio,'estranho','[IA] oi'),false);
 assert.equal(guard({...proprio,SERVIDOR_PROPRIO:''}).ok,false);
 assert.equal(guard({PERMISSAO_EQUIPE_LIBERA:'sim',MODO_CONVERSA:'sim',ADMIN_NICK:'g',IRC_NICK:'a-bot',PEERS:'b-bot',LLM_URL:'https://x',LLM_MODEL:'m',LLM_KEY:'k'}).ok,false,'conversa autônoma recusada na Libera');
-console.log('chat-irc-libera-labs94 ok');
+console.log('chat-irc-libera-labs96 ok');

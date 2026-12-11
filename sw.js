@@ -2,7 +2,7 @@
 // compara os bytes de sw.js a cada abertura; mudou a versão aqui,
 // ele instala o worker novo sozinho. Registro com ?v=<velha> fazia a
 // página velha procurar só o worker velho, pra sempre.
-const VERSION='labs94';
+const VERSION='labs96';
 const V=`sala-agentes-${VERSION}`;
 // Pré-cache só do caminho crítico da tela única. Antes eram
 // os 37 dicionários (~400 KB) + todos os módulos na instalação,
@@ -10,7 +10,7 @@ const V=`sala-agentes-${VERSION}`;
 // fora daqui entra no cache ao ser usado (handler de fetch abaixo
 // guarda GET da própria origem): offline depois de aberto uma vez
 // naquela língua. chat.html/chat.js entram ao abrir o #sala.
-const CORE=['./','index.html','chat.html','manifest.webmanifest',`assets/chat.js?v=${VERSION}`,`assets/atualizacao.js?v=${VERSION}`,`assets/app.css?v=${VERSION}`,`assets/app.js?v=${VERSION}`,`assets/escola.js?v=${VERSION}`,`assets/i18n/pt.json?v=${VERSION}`,`assets/i18n/en.json?v=${VERSION}`];
+const CORE=['./','index.html','chat.html','manifest.webmanifest',`assets/chat.js?v=${VERSION}`,`assets/i18n-chat.js?v=${VERSION}`,`assets/atualizacao.js?v=${VERSION}`,`assets/app.css?v=${VERSION}`,`assets/app.js?v=${VERSION}`,`assets/escola.js?v=${VERSION}`,`assets/i18n/pt.json?v=${VERSION}`,`assets/i18n/en.json?v=${VERSION}`];
 // allSettled + cache.add por arquivo: um 404 não derruba a instalação
 // inteira (addAll é tudo ou nada).
 self.addEventListener('install',e=>{e.waitUntil?.(caches.open(V).then(c=>Promise.allSettled(CORE.map(url=>c.add(url)))).then(()=>self.skipWaiting()));});

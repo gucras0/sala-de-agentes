@@ -6,6 +6,8 @@
 const API = 'https://tradutor-livros-rpg-api.guca0.workers.dev';
 export function contadorVisitas(site, el) {
   if (!el || !site) return;
+  const cn = navigator.connection;
+  if (cn && (cn.saveData || /^(slow-)?2g$/.test(cn.effectiveType || ''))) return;
   const desligado = () => {
     try {
       if (localStorage.getItem(site + '-sem-estatisticas') === '1') return true;
