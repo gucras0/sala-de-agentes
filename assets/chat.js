@@ -2,17 +2,37 @@
 // Rede de IA só pelo ponto único (callProvider/assertEgressUrl em
 // escola.js). GitHub: só api.github.com/raw.githubusercontent.com,
 // com o token da pessoa, pra ler arquivo do repo dela.
-import { PROVIDERS, detectProvider, stripProviderHint, callProvider } from './escola.js?v=labs53';
-import { createVoxelWorld, setVoxel, drawVoxels } from './voxel.js?v=labs53';
-export const CHAT_VERSION='labs53';
+import { PROVIDERS, detectProvider, stripProviderHint, callProvider } from './escola.js?v=labs55';
+import { createVoxelWorld, setVoxel, drawVoxels } from './voxel.js?v=labs55';
+import { IRC_TOPIC, IRC_STAFF_REQUEST, ircSetupCommands } from './irc.js?v=labs55';
+export const CHAT_VERSION='labs55';
 
 export function parsePool(text){
   const out=[];
   for(const line of String(text||'').split(/[\n,;]+/).map(s=>s.trim()).filter(Boolean)){
     const id=detectProvider(line);
-    if(!id){ out.push({provider:null,name:'desconhecida',key:line}); continue; }
-    out.push({provider:id,name:PROVIDERS[id].name,key:stripProviderHint(line).key});
+    if(!id){ out.push({provider:null,name:'desconhecida',nick:'desconhecida',key:line}); continue; }
+    out.push({provider:id,name:PROVIDERS[id].name,nick:PROVIDERS[id].name,key:stripProviderHint(line).key});
   }
+  return out;
+}
+// Tela labs55: um campo de API por madame, apelido próprio.
+// Campo vazio não entra; apelido repetido ganha número; chave em
+// campo conhecido entra mesmo se o formato não denuncia a empresa.
+export function collectAgents(rows=[],extraText=''){
+  const out=[],used=new Set();
+  const cleanNick=(nick,fallback)=>{
+    let n=String(nick||'').trim().replace(/[<>\r\n]/g,'').slice(0,40)||fallback;
+    if(used.has(n.toLowerCase())){let i=2;while(used.has((n+' '+i).toLowerCase()))i++;n=n+' '+i;}
+    used.add(n.toLowerCase());return n;
+  };
+  for(const row of rows||[]){
+    const key=String(row?.key||'').trim(); if(!key)continue;
+    const provider=detectProvider(key)||(PROVIDERS[row?.provider]?row.provider:null);
+    if(!provider){out.push({provider:null,name:'desconhecida',nick:cleanNick(row?.nick,'desconhecida'),key});continue;}
+    out.push({provider,name:PROVIDERS[provider].name,nick:cleanNick(row?.nick,PROVIDERS[provider].name),key:stripProviderHint(key).key});
+  }
+  for(const k of parsePool(extraText))out.push({...k,nick:cleanNick(k.nick,k.name)});
   return out;
 }
 export function normalizeText(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim();}
@@ -269,20 +289,27 @@ if(typeof document!=='undefined'){
     }
     box.scrollTop=1e9;
   }
-  function pool(){ return parsePool($('keys').value); }
+  function pool(){
+    const rows=[...document.querySelectorAll('.agent-key')].map(input=>({
+      provider:input.dataset.provider,key:input.value,
+      nick:document.querySelector('.agent-nick[data-provider="'+input.dataset.provider+'"]')?.value||''}));
+    return collectAgents(rows,$('keys')?.value||'');
+  }
   function renderPool(){
     const p=pool();
-    $('pool').textContent=p.length?p.map((k,i)=>`#${i+1} ${k.name}${k.provider?'':' (não reconhecida — prefixe empresa:CHAVE)'}`).join('\n'):'ninguém logado ainda — cole suas chaves';
+    $('pool').textContent=p.length?p.map((k,i)=>`#${i+1} <${k.nick||k.name}> ${k.name}${k.provider?'':' (não reconhecida — prefixe empresa:CHAVE)'}`).join('\n'):'ninguém logado ainda — coloque cada API no campo dela';
   }
   let stopRequested=false;
   async function askAll(){
     if(running)return;
     const p=pool().filter(k=>k.provider);
-    if(!p.length){ say('sistema','cole pelo menos uma chave reconhecida pra logar uma IA — ou veja a demo simulada acima, sem chave','sistema'); return; }
+    if(!p.length){ say('sistema','coloque pelo menos uma API no campo dela pra logar uma madame — ou veja a demo simulada, sem chave','sistema'); return; }
     const rounds=Math.min(5,Math.max(1,+$('rounds').value||1));
     const maxCalls=Math.min(20,Math.max(1,+$('maxcalls')?.value||6));
     const planned=Math.min(maxCalls,rounds*p.length);
     if(!confirm(`As madames vão conversar: até ${planned} chamada(s) (${p.length} IA(s) × ${rounds} rodada(s), teto ${maxCalls}). Cada chamada gasta token da sua chave. Começar?`))return;
+    const assunto=($('assunto')?.value||'').trim();
+    if(assunto&&log[log.length-1]?.text!==assunto)say($('nick').value||'gustavo',assunto);
     running=true; stopRequested=false; $('ask').disabled=true; if($('stop'))$('stop').disabled=false;
     let calls=0; const said=[];
     outer:
@@ -290,19 +317,19 @@ if(typeof document!=='undefined'){
       if(stopRequested){ say('sistema','parado por você — nenhuma chamada nova saiu','sistema'); break outer; }
       if(calls>=maxCalls){ say('sistema',`teto de ${maxCalls} chamada(s) atingido — conversa parada pelo freio`,'sistema'); break outer; }
       calls++;
-      say('sistema',`chamada ${calls}/${planned}: ${k.name} está digitando… (gasta token da sua chave)`,'sistema');
+      say('sistema',`chamada ${calls}/${planned}: ${k.nick||k.name} está digitando… (gasta token da sua chave)`,'sistema');
       try{
-        const text=await callProvider({provider:k.provider,apiKey:k.key,prompt:chatPrompt(log,k.name,$('editor').value,$('filename').value,$('ficha')?.value||''),maxTokens:2000});
-        if(isEcho(text,said)){ say('sistema',`${k.name} repetiu o anterior (eco) — conversa parada pelo anti-eco`,'sistema'); break outer; }
-        said.push(text); say(k.name,text,'ia');
+        const text=await callProvider({provider:k.provider,apiKey:k.key,prompt:chatPrompt(log,k.nick||k.name,$('editor').value,$('filename').value,(assunto?'Assunto inicial: '+assunto+'\n\n':'')+($('ficha')?.value||'')),maxTokens:2000});
+        if(isEcho(text,said)){ say('sistema',`${k.nick||k.name} repetiu o anterior (eco) — conversa parada pelo anti-eco`,'sistema'); break outer; }
+        said.push(text); say(k.nick||k.name,text,'ia');
         const code=extractCode(text);
-        if(code){ $('proposal').value=code; $('apply').disabled=false; say('sistema',`${k.name} propôs código novo — confira e aperte Aplicar se quiser`,'sistema'); }
+        if(code){ $('proposal').value=code; $('apply').disabled=false; say('sistema',`${k.nick||k.name} propôs código novo — confira e aperte Aplicar se quiser`,'sistema'); }
         const iface=extractInterface(text);
-        if(iface&&/```interface/.test(text)){ $('iface-proposal').value=JSON.stringify(iface,null,2); say('sistema',`${k.name} propôs interface — confira e aperte Prévia`,'sistema'); }
+        if(iface&&/```interface/.test(text)){ $('iface-proposal').value=JSON.stringify(iface,null,2); say('sistema',`${k.nick||k.name} propôs interface — confira e aperte Prévia`,'sistema'); }
         const concl=parseConclusion(text);
         if(concl==='resolvido'){ say('sistema','conclusão: resolvido na conversa — prova de verdade ainda é medição/teste, consenso não é prova','sistema'); break outer; }
         if(concl==='medir no aparelho'||concl==='decisao do gustavo'){ say('sistema','conclusão: '+concl+' — cadeia para aqui, não gasta mais fichinha','sistema'); break outer; }
-      }catch(e){ say('sistema','erro '+k.name+': '+e.message,'sistema'); }
+      }catch(e){ say('sistema','erro '+(k.nick||k.name)+': '+e.message,'sistema'); }
     }
     running=false; $('ask').disabled=false; if($('stop'))$('stop').disabled=true;
   }
@@ -343,12 +370,12 @@ if(typeof document!=='undefined'){
     }catch(e){ say('sistema','erro '+k.name+': '+e.message,'sistema'); }
   };
   applyInterface(ifaceAtual);
-  $('keys').addEventListener('input',renderPool);
+  $('keys').addEventListener('input',renderPool);document.querySelectorAll('.agent-key,.agent-nick').forEach(el=>el.addEventListener('input',renderPool));
   $('send').onclick=()=>{ const v=$('msg').value.trim(); if(!v)return; say($('nick').value||'gustavo',v); $('msg').value=''; };
   $('msg').addEventListener('keydown',e=>{ if(e.key==='Enter')$('send').click(); });
   $('ask').onclick=askAll;
   if($('stop'))$('stop').onclick=()=>{ stopRequested=true; say('sistema','parar pedido — a chamada que já saiu pode terminar, nenhuma nova sai','sistema'); };
-  if($('export-log'))$('export-log').onclick=()=>{ const md=sanitizeTicket(exportLogMarkdown(log,$('ficha')?.value||'')); const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([md],{type:'text/markdown'})); a.download='sala-registro.md'; a.click(); };
+  if($('export-log'))$('export-log').onclick=()=>{ const md=sanitizeTicket(exportLogMarkdown(log,(($('assunto')?.value||'').trim()?'Assunto inicial: '+$('assunto').value.trim()+'\n\n':'')+($('ficha')?.value||''))); const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([md],{type:'text/markdown'})); a.download='sala-registro.md'; a.click(); };
   $('apply').onclick=()=>{ $('editor').value=$('proposal').value; $('apply').disabled=true; say('sistema','código aplicado no editor (ainda não salvo no GitHub)','sistema'); lines(); };
   // GitHub: ler arquivo do repo (público ou com token da pessoa).
   $('ghload').onclick=async()=>{
@@ -446,12 +473,19 @@ if(typeof document!=='undefined'){
           prompt:'Responda só: ok',maxTokens:8});
         const ms=performance.now()-s;
         if(firstMoveMs==null){ firstMoveMs=performance.now()-t0; demoTick(); }
-        return {name:k.name,index:k.index,ok:true,ms,reply:String(reply).trim()};
-      }catch(e){ return {name:k.name,index:k.index,ok:false,
+        return {name:k.nick||k.name,index:k.index,ok:true,ms,reply:String(reply).trim()};
+      }catch(e){ return {name:k.nick||k.name,index:k.index,ok:false,
         ms:performance.now()-s,error:e.message}; }
     }));
     $('bench-result').textContent=benchReport({providers:results,firstMoveMs});
     say('sistema','benchmark de chaves medido: '+results.filter(r=>r.ok).length+'/'+results.length+' responderam','sistema');
     $('bench-keys').disabled=false; };
+
+  // IRC real: só copiar textos prontos (nenhuma conexão automática
+  // de agente — política da Libera exige permissão da equipe).
+  const ircCopy=(id,text,msg)=>{const b=$(id);if(b)b.onclick=()=>{const box=$('irc-text');box.value=text;box.focus();box.select();$('irc-status').textContent=msg+' — texto selecionado acima, aperte Copiar';};};
+  ircCopy('irc-copy-topic','/topic ##sala-de-agentes '+IRC_TOPIC,'tópico copiado — cole no canal depois de registrar');
+  ircCopy('irc-copy-commands',ircSetupCommands($('nick')?.value||'seu-apelido'),'comandos copiados — um por vez no webchat; senha/e-mail são seus');
+  ircCopy('irc-copy-staff',IRC_STAFF_REQUEST,'pedido copiado — mande pra support@libera.chat (humano pedindo, nunca o bot)');
   renderPool(); render(); lines();
 }

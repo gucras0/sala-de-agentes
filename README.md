@@ -4,7 +4,7 @@
 
 **Escola de IAs no navegador: a barata resolve o simples, a forte treina a fraca no seu conteúdo. Economiza fichinha.**
 
-Licença AGPL-3.0-or-later · 37 línguas · versão labs53 · código aberto
+Licença AGPL-3.0-or-later · 37 línguas · versão labs55 · código aberto
 
 ## [▶ Usar agora](https://gucras0.github.io/sala-de-agentes/)
 
@@ -33,7 +33,7 @@ Duas opções, sem mudar função nenhuma nesta rodada:
 
 | Opção | Onde | Para quem |
 |---|---|---|
-| **Versão atual** (branch `main`, esta página, `labs53`) | [Usar agora no site](https://gucras0.github.io/sala-de-agentes/) · [branch main](https://github.com/gucras0/sala-de-agentes/tree/main) | Quem quer usar hoje: é a versão que o GitHub Pages serve |
+| **Versão atual** (branch `main`, esta página, `labs55`) | [Usar agora no site](https://gucras0.github.io/sala-de-agentes/) · [branch main](https://github.com/gucras0/sala-de-agentes/tree/main) | Quem quer usar hoje: é a versão que o GitHub Pages serve |
 | **Experimental** (branch `experimental`) | [branch experimental no GitHub](https://github.com/gucras0/sala-de-agentes/tree/experimental) | Quem quer testar o que está nascendo: **pode quebrar**, roda local ou pelo pacote; o Pages serve um branch só, então não troca dentro da página. Nasce igual à versão atual e diverge daí em diante |
 
 A Sala acompanha o Tradutor de Livros RPG, que está na versão 1.1 em desenvolvimento com menu de várias línguas (386 línguas selecionáveis contadas, estimativa antes de gastar a chave, um ZIP com um PDF por língua), IA trabalhando ao vivo (timer, ETA em faixa, terminal de logs reais e prévia da página) e expansão das línguas de interface em ondas: [Tradutor](https://github.com/gucras0/Tradutor-ccxp-pax-tokyogameshow-vibecods). Cada alteração dos dois projetos fica registrada passo a passo, em português e inglês, no [diário de desenvolvimento](https://github.com/gucras0/Tradutor-ccxp-pax-tokyogameshow-vibecods/blob/main/docs/diario-de-desenvolvimento.md). **Decisão de 08/12/2026: a escola sai do Tradutor e a Sala continua separada, com a escola dela aqui** — treino, prova, boletim e formatura moram neste site, sem depender do Tradutor; **Minetest/voxel também saem do Tradutor: Sala, Minecraft e Minetest continuam separados aqui**, com o voxel opcional e desligado em toda abertura, sem travar a tela principal; o histórico de quando os dois andavam juntos fica registrado, sem apagar. Durante o desenvolvimento, textos novos só em português e inglês; a tradução total para as 37 línguas entra de uma vez no ritual “fechamos o produto” — por isso este README e o em inglês têm esta seção e os outros 35 ainda não.
@@ -90,7 +90,7 @@ Um projeto da Rubik's Cube Human Rights. Código aberto.
 
 ## Limitações honestas e como testar
 
-Site ?v=labs53, 37 línguas. Software publicado pra comunidade testar: instalar os pacotes numa máquina de verdade e testar com chave real no Android ainda é teste da comunidade — quebrou, aperte “Não funcionou? Clique aqui” no rodapé do #sala: um toque vai direto pro GitHub com a issue já preenchida (diagnóstico simples sanitizado, sem conversa nem chave). Pacotes soltos, sem repositório APT/OBS e sem assinatura Windows/Apple. Android/iOS: pelo navegador, sem instalar. TempleOS ficou de fora: não tem rede.
+Site ?v=labs55, 37 línguas. Software publicado pra comunidade testar: instalar os pacotes numa máquina de verdade e testar com chave real no Android ainda é teste da comunidade — quebrou, aperte “Não funcionou? Clique aqui” no rodapé do #sala: um toque vai direto pro GitHub com a issue já preenchida (diagnóstico simples sanitizado, sem conversa nem chave). Pacotes soltos, sem repositório APT/OBS e sem assinatura Windows/Apple. Android/iOS: pelo navegador, sem instalar. TempleOS ficou de fora: não tem rede.
 
 ## Roadmap
 

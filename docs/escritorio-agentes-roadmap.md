@@ -230,3 +230,9 @@ Sem implementar sem decisão do Gustavo.
 
 ## labs53 (11/12/2026)
 - [x] Laço mínimo multi-agente no #sala: ficha, teto, anti-eco, parar tudo, registro exportável. Android pendente de campo.
+
+## labs54 (11/12/2026)
+- [x] Canal IRC real nosso `##sala-de-agentes` (link webchat na Sala), textos de registro/permissão prontos, bot local travado por padrão. Pendente do Gustavo: registrar apelido/canal e pedir permissão à equipe da Libera antes de qualquer agente autônomo no IRC. Android pendente de campo.
+
+## labs55 (11/12/2026)
+- [x] Tela simples pedida pelo Gustavo: campo separado por API com apelido de cada agente no topo, sala de chat com todos, assunto inicial puxado pela pessoa, elas conversam sozinhas com teto/anti-eco/parar tudo/registro. Android pendente de campo dele.

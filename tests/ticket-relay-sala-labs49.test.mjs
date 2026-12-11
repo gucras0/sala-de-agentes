@@ -1,4 +1,4 @@
-// labs53: ticket DIRETO pro GitHub (correção do Gustavo 19:40).
+// labs55: ticket DIRETO pro GitHub (correção do Gustavo 19:40).
 // Um toque em "Não funcionou? Clique aqui" vai direto pra issue
 // pré-preenchida e sanitizada: sem relay na página, sem reserva,
 // sem copiar/prévia/caixa/status técnico. DIAG invisível no corpo,
@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { CHAT_VERSION, TICKET_TITLE, sanitizeTicket, salaDiagLine, ticketBody, ticketUrl, verificarTicket } from '../assets/chat.js';
 
-assert.equal(CHAT_VERSION, 'labs53');
+assert.equal(CHAT_VERSION, 'labs55');
 
 const CHAVE = 'gemini:AIzaSyChaveSecreta1234567890';
 const EMAIL = 'pessoa@exemplo.com';
@@ -22,14 +22,14 @@ const body = await ticketBody({ log, userAgent: UA });
 
 // DIAG invisível no corpo: formato fechado, só contagem do log.
 const diag = salaDiagLine({ log, userAgent: UA });
-assert.equal(diag, 'DIAG: v=labs53|dev=and-chr|site=sala|logs=2|code=ERR_CHAT_LOG');
+assert.equal(diag, 'DIAG: v=labs55|dev=and-chr|site=sala|logs=2|code=ERR_CHAT_LOG');
 assert.ok(body.includes(diag), 'corpo leva a linha DIAG');
 // Sem conversa, sem chave, sem e-mail, sem user-agent inteiro.
 for (const vazou of [CONVERSA, 'AIza', EMAIL, 'Mozilla/5.0'])
   assert.ok(!body.includes(vazou), 'não vaza: ' + vazou);
 // Toque sem escrever nada gera corpo válido (nada exigido).
 assert.ok((await ticketBody({ log: [], userAgent: '' }))
-  .includes('DIAG: v=labs53|dev=other|site=sala|logs=0|code=NO_PROOF'));
+  .includes('DIAG: v=labs55|dev=other|site=sala|logs=0|code=NO_PROOF'));
 
 // Não-gravar respeitado no conteúdo: sem DIAG/contagem/aparelho.
 const bodySemGravar = await ticketBody({ log, userAgent: UA, semGravar: true });
@@ -71,7 +71,7 @@ assert.ok(hrefBody.includes('Integridade: sha256:') || body.includes('Integridad
 const html = readFileSync(new URL('../chat.html', import.meta.url), 'utf8');
 assert.ok(html.includes('<button id="ticket" type="button">Não funcionou? Clique aqui</button>'));
 assert.ok(html.includes('id="sala-sem-gravar"'), 'não-gravar visível');
-assert.ok(html.includes('assets/chat.js?v=labs53'));
+assert.ok(html.includes('assets/chat.js?v=labs55'));
 assert.ok(html.includes('#ticket{min-height:56px'), 'alvo de dedo grande');
 for (const fora of ['ticket-box', 'ticket-preview', 'ticket-copiar', 'ticket-preparar',
   'ticket-tentou', 'ticket-aconteceu', 'ticket-status', 'ticket-github',
@@ -90,14 +90,14 @@ for (const fora of ['ticket-relay', 'ticketUmToque', 'ticket-status', 'ticket-gi
 assert.ok(!existsSync(new URL('../assets/ticket-relay.js', import.meta.url)),
   'módulo do relay removido');
 
-// sw.js: versão do registro (?v=labs53), cache próprio, sem relay.
+// sw.js: versão do registro (?v=labs55), cache próprio, sem relay.
 const sw = readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
 assert.ok(sw.includes("searchParams.get('v')") && sw.includes('sala-agentes-${VERSION}'));
 assert.ok(!sw.includes('ticket-relay'), 'relay fora do pré-cache');
 const appSrc = readFileSync(new URL('../assets/app.js', import.meta.url), 'utf8');
-assert.ok(appSrc.includes("register('sw.js?v=labs53'"), 'SW registrado labs53');
+assert.ok(appSrc.includes("register('sw.js?v=labs55'"), 'SW registrado labs55');
 // Contador de visitas intocado nesta versão (decisão do Gustavo).
 const visitas = readFileSync(new URL('../assets/visitas.js', import.meta.url), 'utf8');
 assert.ok(html.includes('contadorVisitas("sala"') && visitas.length > 0);
 
-console.log('ticket-direto-github-labs53.test OK');
+console.log('ticket-direto-github-labs55.test OK');

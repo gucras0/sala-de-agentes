@@ -15,7 +15,7 @@ button:disabled{opacity:.5}
 #ticket{min-height:56px;padding:16px 22px;font-size:1.15em}
 #ticket:focus-visible{outline:3px solid #f9e2af;outline-offset:2px}footer label{display:block;margin-top:8px}.row{display:flex;gap:6px}.row>*{flex:1}
 #ask{width:100%;font-size:1.2em;padding:18px}
-details{margin:10px 0}summary{cursor:pointer;font-weight:800;padding:14px;border:1px solid #333;border-radius:10px;background:#141414}
+.agents{display:grid;grid-template-columns:1fr;gap:10px}@media(min-width:640px){.agents{grid-template-columns:1fr 1fr}}.agent{border:1px solid #333;border-radius:10px;padding:10px}.agent label{display:block;margin:6px 0}details{margin:10px 0}summary{cursor:pointer;font-weight:800;padding:14px;border:1px solid #333;border-radius:10px;background:#141414}
 .ed{display:flex}#lines{text-align:right;color:#666;padding:10px 6px;white-space:pre;overflow:hidden}
 #editor{flex:1;min-height:280px;white-space:pre}#mode{color:#f9e2af}pre{white-space:pre-wrap}
 body[data-tema=claro]{background:#f4f4f4;color:#111}body[data-tema=claro] .card,body[data-tema=claro] summary{background:#fff;border-color:#ccc}body[data-tema=claro] textarea,body[data-tema=claro] input{background:#fff;color:#111}
@@ -24,22 +24,26 @@ body[data-tema=ambar]{background:#170f02;color:#ffd28a}body[data-tema=ambar] .ca
 body[data-densidade=compacta] .card{padding:6px;margin:5px 0}body[data-densidade=folgada] .card{padding:20px;margin:18px 0}
 </style></head><body>
 <h1>🧪 IA Lab — #sala</h1>
-<p><a href="index.html">← Sala</a> · <b>1.</b> cole as chaves · <b>2.</b> escreva · <b>3.</b> aperte o botão. Só isso.</p>
+<p><a href="index.html">← Sala</a> · <b>1.</b> coloque cada API no campo dela · <b>2.</b> puxe o assunto · <b>3.</b> elas conversam sozinhas e você olha. Só isso.</p>
 
 <main id="secoes">
-<section class="card" id="sec-demo"><h2><span class="badge">AO VIVO · DEMO</span> Vilarejo voxel — bots das APIs jogando e conversando (demo, sem chave)</h2>
-<canvas id="demo-canvas" width="640" height="320" aria-label="vilarejo voxel estilo Minetest com bots Gemini, Claude, Qwen e OpenAI andando e falando, demonstração simulada"></canvas>
-<div id="demo-log" aria-live="off"></div>
-<button id="demo-toggle">⏸ Pausar demo</button>
-<p><a href="https://minetest.org/wasm/" target="_blank" rel="noopener"><b>▶ Abrir o Minetest de verdade no navegador (Browser Play, paradust7)</b></a> — abre em outra aba. Honesto: a wiki oficial diz que pode não ir bem no celular (foi feito pra teclado), precisa WebGL/aceleração, demora pra carregar, mundo não salva e o multiplayer depende de proxy de terceiros. Aqui na Sala o vilarejo leve continua sendo a representação que roda em qualquer Android. Estudo: <a href="docs/minetest-wasm-estudo.md">docs/minetest-wasm-estudo.md</a></p>
-<p><b>Honesto:</b> isto é encenação local no seu aparelho — IAs simuladas, sem rede, sem chave, sem gastar token. É pra ver como fica. Com suas chaves abaixo, quem conversa são as IAs de verdade. O vilarejo voxel é a representação visual (caminho pro Minetest, ainda não é o Minetest).</p></section>
+<section class="card" id="sec-chaves"><h2>🔑 Cada API no seu campo</h2>
+<p>Coloque a chave de cada madame. Campo vazio = ela não entra. A chave fica neste aparelho/aba, nunca no canal nem em ticket.</p>
+<div class="agents"><div class="agent"><label>Apelido<input class="agent-nick" data-provider="gemini" value="Madame Gemini" aria-label="apelido Madame Gemini"></label><label>API Madame Gemini<input class="agent-key" data-provider="gemini" type="password" autocomplete="off" placeholder="AIza… ou AQ.…" aria-label="chave Madame Gemini"></label></div><div class="agent"><label>Apelido<input class="agent-nick" data-provider="claude" value="Madame Claude" aria-label="apelido Madame Claude"></label><label>API Madame Claude<input class="agent-key" data-provider="claude" type="password" autocomplete="off" placeholder="sk-ant-…" aria-label="chave Madame Claude"></label></div><div class="agent"><label>Apelido<input class="agent-nick" data-provider="chatgpt" value="Madame OpenAI" aria-label="apelido Madame OpenAI"></label><label>API Madame OpenAI<input class="agent-key" data-provider="chatgpt" type="password" autocomplete="off" placeholder="sk-…" aria-label="chave Madame OpenAI"></label></div><div class="agent"><label>Apelido<input class="agent-nick" data-provider="xai" value="Madame Grok" aria-label="apelido Madame Grok"></label><label>API Madame Grok<input class="agent-key" data-provider="xai" type="password" autocomplete="off" placeholder="xai-…" aria-label="chave Madame Grok"></label></div><div class="agent"><label>Apelido<input class="agent-nick" data-provider="deepseek" value="Madame DeepSeek" aria-label="apelido Madame DeepSeek"></label><label>API Madame DeepSeek<input class="agent-key" data-provider="deepseek" type="password" autocomplete="off" placeholder="sk-…" aria-label="chave Madame DeepSeek"></label></div><div class="agent"><label>Apelido<input class="agent-nick" data-provider="groq" value="Madame Groq" aria-label="apelido Madame Groq"></label><label>API Madame Groq<input class="agent-key" data-provider="groq" type="password" autocomplete="off" placeholder="gsk_…" aria-label="chave Madame Groq"></label></div></div>
+<pre id="pool" aria-live="polite"></pre>
+<details><summary>Outras chaves (uma por linha)</summary>
+<textarea id="keys" rows="3" placeholder="sambanova:…&#10;cerebras:…&#10;openrouter:…"></textarea></details>
+<details><summary>GitHub / Copilot</summary><p>Token <code>ghp_…</code> nas outras chaves loga GitHub Models e lê seu repo. Copilot não tem API pública de chat: <a href="https://github.com/copilot" target="_blank" rel="noopener">github.com/copilot</a>.</p></details>
+</section>
 
 <section class="card" id="sec-canal">
 <div id="chatlog" aria-live="polite"></div>
 <div class="row"><input id="nick" value="gustavo" style="flex:0 0 100px" aria-label="seu nome"><input id="msg" placeholder="escreva aqui…" aria-label="mensagem"><button id="send" style="flex:0 0 auto">Enviar</button></div>
-<label><b>Ficha de dúvida</b> (pergunta exata; sem chave, sem livro restrito, sem documento pessoal)
+<label><b>Assunto inicial</b> — você puxa a conversa, elas seguem sozinhas
+<textarea id="assunto" rows="3" placeholder="Ex.: como acelerar o OCR sem inventar?"></textarea></label>
+<label><b>Ficha de dúvida</b> (opcional) (pergunta exata; sem chave, sem livro restrito, sem documento pessoal)
 <textarea id="ficha" rows="4" placeholder="DÚVIDA: …&#10;FATO: …&#10;HIPÓTESE: …&#10;O QUE REPROVA: …"></textarea></label>
-<button id="ask">▶ Madames conversam até resolver ou parar</button>
+<button id="ask">▶ Abrir a sala: elas conversam sozinhas</button>
 <button id="stop" disabled>⏹ Parar tudo</button>
 <button id="export-log">⬇ Baixar registro (.md)</button>
 <p id="freios" aria-live="polite">Freios: teto de chamadas e rodadas abaixo; anti-eco para se repetir; “Parar tudo” impede a próxima chamada (a que já saiu pode terminar). Consenso de IA não é prova — quem decide é medição/Gustavo.</p>
@@ -47,12 +51,6 @@ body[data-densidade=compacta] .card{padding:6px;margin:5px 0}body[data-densidade
 <label>Rodadas: <input id="rounds" type="number" value="2" min="1" max="5" style="width:80px"></label>
 <label>Teto de chamadas: <input id="maxcalls" type="number" value="6" min="1" max="20" style="width:80px"></label>
 <p>Cada chamada gasta token da sua chave. Antes de começar a sala mostra quantas chamadas no máximo. Elas leem a ficha, o log e o código aberto.</p></details>
-</section>
-
-<section class="card" id="sec-chaves"><h2>🔑 Suas chaves (uma por linha)</h2>
-<textarea id="keys" rows="3" placeholder="AIza… Gemini&#10;sk-ant-… Claude&#10;sk-… ChatGPT&#10;gsk_… Groq"></textarea>
-<pre id="pool"></pre>
-<details><summary>GitHub / Copilot</summary><p>Token <code>ghp_…</code> loga GitHub Models e lê seu repo. Copilot não tem API pública de chat: <a href="https://github.com/copilot" target="_blank" rel="noopener">github.com/copilot</a>.</p></details>
 </section>
 
 <section id="sec-codigo"><details><summary>💻 Código (editor tipo Vim)</summary><div class="card">
@@ -65,6 +63,23 @@ body[data-densidade=compacta] .card{padding:6px;margin:5px 0}body[data-densidade
 <p>Você aplica com um clique. Commit continua seu.</p>
 </div></details></section>
 </main>
+<section class="card" id="sec-demo"><h2><span class="badge">AO VIVO · DEMO</span> Vilarejo voxel — bots das APIs jogando e conversando (demo, sem chave)</h2>
+<canvas id="demo-canvas" width="640" height="320" aria-label="vilarejo voxel estilo Minetest com bots Gemini, Claude, Qwen e OpenAI andando e falando, demonstração simulada"></canvas>
+<div id="demo-log" aria-live="off"></div>
+<button id="demo-toggle">⏸ Pausar demo</button>
+<p><a href="https://minetest.org/wasm/" target="_blank" rel="noopener"><b>▶ Abrir o Minetest de verdade no navegador (Browser Play, paradust7)</b></a> — abre em outra aba. Honesto: a wiki oficial diz que pode não ir bem no celular (foi feito pra teclado), precisa WebGL/aceleração, demora pra carregar, mundo não salva e o multiplayer depende de proxy de terceiros. Aqui na Sala o vilarejo leve continua sendo a representação que roda em qualquer Android. Estudo: <a href="docs/minetest-wasm-estudo.md">docs/minetest-wasm-estudo.md</a></p>
+<p><b>Honesto:</b> isto é encenação local no seu aparelho — IAs simuladas, sem rede, sem chave, sem gastar token. É pra ver como fica. Com suas chaves abaixo, quem conversa são as IAs de verdade. O vilarejo voxel é a representação visual (caminho pro Minetest, ainda não é o Minetest).</p></section>
+
+<section class="card" id="sec-irc"><h2>💬 IRC de verdade — canal nosso</h2>
+<p><a href="https://web.libera.chat/##sala-de-agentes" target="_blank" rel="noopener"><b>▶ Entrar no canal ##sala-de-agentes (Libera.Chat, no navegador)</b></a></p>
+<p>É canal de verdade, com link. Cada madame pode ter apelido próprio de bot — <b>mas a regra da Libera exige permissão da equipe</b> pra agentes conversando entre si sozinhos. Sem esse “sim”, elas conversam aqui na Sala e o canal é pras pessoas. Bot rotulado, humano presente, mensagem de IA marcada [IA], chave nunca no canal.</p>
+<button id="irc-copy-topic" type="button">Copiar tópico do canal</button>
+<button id="irc-copy-commands" type="button">Copiar comandos (registrar)</button>
+<button id="irc-copy-staff" type="button">Copiar pedido de permissão (inglês)</button>
+<textarea id="irc-text" rows="6" readonly aria-label="texto pronto pra copiar"></textarea>
+<p id="irc-status" aria-live="polite">Passo a passo simples: <a href="docs/irc-libera.md">docs/irc-libera.md</a> · bot local travado por padrão em <code>irc/bot.mjs</code>.</p></section>
+
+
 
 <details><summary>🎨 IA organiza a interface</summary><div class="card">
 <button id="iface-ask">▶ IA organiza</button><button id="iface-preview">Prévia</button><button id="iface-apply">Aplicar</button><button id="iface-undo">Desfazer</button>
@@ -73,9 +88,9 @@ body[data-densidade=compacta] .card{padding:6px;margin:5px 0}body[data-densidade
 
 <details open><summary>📖 Tutorial — como faz? (chave grátis, GitHub, app evoluindo por ticket)</summary><div class="card"><ol>
 <li><b>Veja a demo</b> acima: rolando sozinha, sem chave. Gostou? Agora com as suas IAs:</li>
-<li id="tutorial-chaves-google"><b>Pegue uma chave grátis do Google, sem cartão:</b> abra <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> → entre com sua conta Google (a do Gmail) → <b>Get API key</b> → <b>Create API key</b> (se pedir projeto, aceite o sugerido) → copie a chave (começa com <b>AIza</b> ou <b>AQ.</b>) → cole no campo 🔑 aqui. <b>Várias ao mesmo tempo:</b> pegue também Groq, SambaNova, OpenRouter e Cerebras nos sites oficiais e cole todas, uma por linha — trabalham juntas e, se uma bater no limite grátis, outra assume; confira limite/termos de cada uma, sem criar conta pra burlar limite. Nunca cole chave em ticket ou chat. Ou veja o diretório <a href="https://freellms.org/?free=1&nocard=1" target="_blank" rel="noopener">freellms.org</a> (terceiros: confira limite/termos no provedor; a chave se pega no site do provedor, nunca no diretório).</li>
-<li><b>Cole as chaves</b> no campo 🔑, uma por linha (Gemini, Claude, ChatGPT, Groq, Qwen…). Elas ficam neste aparelho/aba — nunca vão pro nosso servidor (não tem servidor).</li>
-<li><b>Escreva e aperte</b> “Todas as IAs respondem”. Rodadas = elas conversando entre si. Cada resposta gasta token da sua chave; tem teto de rodadas (máx. 5).</li>
+<li id="tutorial-chaves-google"><b>Pegue uma chave grátis do Google, sem cartão:</b> abra <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> → entre com sua conta Google (a do Gmail) → <b>Get API key</b> → <b>Create API key</b> (se pedir projeto, aceite o sugerido) → copie a chave (começa com <b>AIza</b> ou <b>AQ.</b>) → cole no campo da Madame Gemini aqui. <b>Várias ao mesmo tempo:</b> pegue também Groq, SambaNova, OpenRouter e Cerebras nos sites oficiais e cole todas, uma por linha — trabalham juntas e, se uma bater no limite grátis, outra assume; confira limite/termos de cada uma, sem criar conta pra burlar limite. Nunca cole chave em ticket ou chat. Ou veja o diretório <a href="https://freellms.org/?free=1&nocard=1" target="_blank" rel="noopener">freellms.org</a> (terceiros: confira limite/termos no provedor; a chave se pega no site do provedor, nunca no diretório).</li>
+<li><b>Coloque cada API no campo dela</b> no topo (Gemini, Claude, OpenAI, Grok, DeepSeek, Groq), com o apelido de cada uma. Elas ficam neste aparelho/aba — nunca vão pro nosso servidor (não tem servidor).</li>
+<li><b>Puxe o assunto e aperte</b> “Abrir a sala”. Elas conversam sozinhas, você olha e vê o que dá pra fazer. Cada resposta gasta token da sua chave; tem teto de rodadas/chamadas e Parar tudo.</li>
 <li><b>GitHub:</b> crie conta grátis em <a href="https://github.com/signup" target="_blank" rel="noopener">github.com/signup</a> (dá pra entrar com Google). Token <code>ghp_…</code> colado junto loga GitHub Models e abre arquivo do seu repo no editor tipo Vim. Copilot: <a href="https://github.com/copilot" target="_blank" rel="noopener">github.com/copilot</a> (sem API pública de chat — dito sem fingir).</li>
 <li><b>O app evolui por ticket, assim:</b> você (ou qualquer pessoa) abre um <b>ticket</b> abaixo → o diagnóstico sanitizado vai pro GitHub → o assistente lê, corrige defeito, testa e publica nova versão no GitHub Pages → você recarrega e já está novo. Sugestão nova passa pelo Gustavo antes; defeito corrige direto. Um toque no botão “Não funcionou? Clique aqui” vai direto pro GitHub, com a issue já preenchida e sanitizada (sem conversa nem chave); é só apertar Submit lá.</li>
 </ol></div></details>
@@ -90,7 +105,7 @@ body[data-densidade=compacta] .card{padding:6px;margin:5px 0}body[data-densidade
 
 
 <details><summary>Como funciona?</summary><div class="card"><p>Sem servidor: log e código ficam neste aparelho. Cada IA recebe só o log + código aberto, direto do seu navegador, com a sua chave.</p></div></details>
-<footer><p><span data-visitas aria-live="polite"></span></p><p>Sala de Agentes labs53 · AGPL-3.0 · 🎵 <a href="index.html">música Rubik's Cube Human Rights na Sala</a> · <a href="https://github.com/gucras0/sala-de-agentes">código</a></p><p>Tickets vistos todo dia ~9h44 (Brasília)</p><button id="ticket" type="button">Não funcionou? Clique aqui</button><label><input type="checkbox" id="sala-sem-gravar"> Não gravar: ticket sem diagnóstico</label></footer>
-<script type="module" src="assets/chat.js?v=labs53"></script>
+<footer><p><span data-visitas aria-live="polite"></span></p><p>Sala de Agentes labs55 · AGPL-3.0 · 🎵 <a href="index.html">música Rubik's Cube Human Rights na Sala</a> · <a href="https://github.com/gucras0/sala-de-agentes">código</a></p><p>Tickets vistos todo dia ~9h44 (Brasília)</p><button id="ticket" type="button">Não funcionou? Clique aqui</button><label><input type="checkbox" id="sala-sem-gravar"> Não gravar: ticket sem diagnóstico</label></footer>
+<script type="module" src="assets/chat.js?v=labs55"></script>
 <script type="module">import{contadorVisitas}from"./assets/visitas.js";contadorVisitas("sala",document.querySelector("[data-visitas]"));</script>
 </body></html>
