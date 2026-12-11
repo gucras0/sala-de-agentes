@@ -2,15 +2,15 @@
 // Rede de IA só pelo ponto único (callProvider/assertEgressUrl em
 // escola.js). GitHub: só api.github.com/raw.githubusercontent.com,
 // com o token da pessoa, pra ler arquivo do repo dela.
-import { PROVIDERS, detectProvider, stripProviderHint, callProvider } from './escola.js?v=labs85';
-import { createVoxelWorld, setVoxel, drawVoxels, VOXEL_VIEW_DEFAULT, clampVoxelView, panVoxelView, zoomVoxelViewAt } from './voxel.js?v=labs85';
-import { IRC_TOPIC, IRC_STAFF_CHECKLIST, ircSetupCommands } from './irc.js?v=labs85';
-import { runBenchmark, benchmarkReportMarkdown } from './benchmark-madames.js?v=labs85';
-import { runSummarizer, summaryMarkdown, opcoesSumarizadora, identidadeMadame, marcarResumoAnterior } from './sumarizadora.js?v=labs85';
-import { NVIDIA_MODELOS, buscarModelosNVIDIA, modeloNVIDIAConferido } from './nvidia-catalogo.js?v=labs85';
-import { coletarDiagnostico, diagHumano, DIAG_PLUGIN_KEY, iniciarHeatmap, obterHeatmap } from './diagnostico.js?v=labs85';
-import { lerZipSala, formatarZipParaMadames, previaZip, ZIP_LIMITES } from './zip-sala.js?v=labs85';
-export const CHAT_VERSION='labs85';
+import { PROVIDERS, detectProvider, stripProviderHint, callProvider } from './escola.js?v=labs86';
+import { createVoxelWorld, setVoxel, drawVoxels, VOXEL_VIEW_DEFAULT, clampVoxelView, panVoxelView, zoomVoxelViewAt } from './voxel.js?v=labs86';
+import { IRC_TOPIC, IRC_STAFF_CHECKLIST, ircSetupCommands } from './irc.js?v=labs86';
+import { runBenchmark, benchmarkReportMarkdown } from './benchmark-madames.js?v=labs86';
+import { runSummarizer, summaryMarkdown, opcoesSumarizadora, identidadeMadame, marcarResumoAnterior } from './sumarizadora.js?v=labs86';
+import { NVIDIA_MODELOS, buscarModelosNVIDIA, modeloNVIDIAConferido } from './nvidia-catalogo.js?v=labs86';
+import { coletarDiagnostico, diagHumano, DIAG_PLUGIN_KEY, iniciarHeatmap, obterHeatmap } from './diagnostico.js?v=labs86';
+import { lerZipSala, formatarZipParaMadames, previaZip, ZIP_LIMITES } from './zip-sala.js?v=labs86';
+export const CHAT_VERSION='labs86';
 
 export function parsePool(text){
   const out=[];
@@ -135,7 +135,7 @@ export function registrarBloqueio(bloqueios,k={},mensagem=''){
  bloqueios.set(chaveBloqueioMadame(k),classe);
  return classe;
 }
-// Botão "Tirar chaves que não funcionam" (Gustavo, campo labs85):
+// Botão "Tirar chaves que não funcionam" (Gustavo):
 // lista só apelidos das madames com erro auth/CORS DESTA sessão,
 // sem valor nem fragmento de chave. CORS = falhou nesta sessão,
 // não é prova definitiva contra a chave/modelo.
@@ -198,7 +198,7 @@ export function exportLogMarkdown(log=[],ficha='',meta={}){
  lines.push('','## Fim do log','SALA-LOG-FIM '+clean(meta.versao||CHAT_VERSION));
  return lines.join('\n')+'\n';
 }
-// Corte nunca silencioso (campo labs85: input colado no assunto
+// Corte nunca silencioso (campo labs83: input colado no assunto
 // cortou no meio na ficha do prompt, sem aviso). Assunto vai inteiro
 // no turno do log; a ficha tem teto dito, com marca de corte.
 export function cortarComAviso(texto='',limite=4000){
@@ -470,6 +470,24 @@ export function demoStress(steps=240,now=()=>performance.now()){
 // Botões da caixa do assunto (pedido do Gustavo 11/12/2026):
 // copiar/colar/apagar só mexem na caixa; parar é o mesmo freio.
 export function precisaConfirmarApagar(texto){ return String(texto||'').length>200; }
+// Limpar diálogo (Gustavo 11/12/2026 05:39): só conversa/log/sessão.
+// Chaves, assunto e ZIP colocado NÃO são mexidos. Rodando não limpa
+// no meio (estado quebrado): pare primeiro.
+export function decisaoLimparDialogo({rodando=false,total=0}={}){
+  if(rodando)return 'rodando';
+  if(!total)return 'vazio';
+  return 'confirmar';
+}
+export const DIALOGO_STORE_KEYS=['sala-chat-log','sala-chat-meta'];
+export function limparDialogoGuardado(store){
+  for(const k of DIALOGO_STORE_KEYS){ try{store.removeItem(k);}catch{} }
+  // Rascunho de atualização guarda assunto/ficha/log-edit: tira só o
+  // log-edit, pra conversa limpa não voltar ao reabrir/atualizar.
+  try{
+    const r=JSON.parse(store.getItem('sala-rascunho-atualizacao')||'null');
+    if(r&&typeof r==='object'&&'log-edit'in r){ delete r['log-edit']; store.setItem('sala-rascunho-atualizacao',JSON.stringify(r)); }
+  }catch{}
+}
 export function inserirTextoColado(atual,colado,inicio,fim){
   const a=String(atual||''),c=String(colado||'');
   const i=Math.max(0,Math.min(a.length,inicio??a.length));
@@ -480,7 +498,7 @@ export function inserirTextoColado(atual,colado,inicio,fim){
 if(typeof document!=='undefined'){
   const $=id=>document.getElementById(id);
   let log=[]; try{log=JSON.parse(localStorage.getItem('sala-chat-log')||'[]');}catch{}
-  let running=false; const setRunning=v=>{running=v;window.__salaConversando=v;};
+  let running=false; const setRunning=v=>{running=v;window.__salaConversando=v;const b=$('limpar-dialogo');if(b)b.disabled=v;};
   const setPararDisabled=v=>{ if($('stop'))$('stop').disabled=v; if($('parar-assunto'))$('parar-assunto').disabled=v; };
   let sessao={}; try{sessao=JSON.parse(localStorage.getItem('sala-chat-meta')||'{}');}catch{}
   const saveSessao=()=>{try{localStorage.setItem('sala-chat-meta',JSON.stringify(sessao));}catch{}};
@@ -589,7 +607,7 @@ if(typeof document!=='undefined'){
   // Catálogo FreeLLMs labs63: todos os provedores, sem exceção.
   const sel=$('freellms-provider');
   if(sel){let FREELLMS_PROVIDERS=[],FREELLMS_URL='https://freellms.org/?free=1&nocard=1',freellmsById=()=>null;
-    const loadCat=async()=>{if(FREELLMS_PROVIDERS.length)return;const m=await import('./freellms-catalogo.js?v=labs85');FREELLMS_PROVIDERS=m.FREELLMS_PROVIDERS;FREELLMS_URL=m.FREELLMS_URL;freellmsById=m.freellmsById;for(const pr of FREELLMS_PROVIDERS){const o=document.createElement('option');o.value=pr.id;o.textContent=pr.name+' — '+pr.limit+' · rota/CORS não provados';sel.append(o);}sync();};
+    const loadCat=async()=>{if(FREELLMS_PROVIDERS.length)return;const m=await import('./freellms-catalogo.js?v=labs86');FREELLMS_PROVIDERS=m.FREELLMS_PROVIDERS;FREELLMS_URL=m.FREELLMS_URL;freellmsById=m.freellmsById;for(const pr of FREELLMS_PROVIDERS){const o=document.createElement('option');o.value=pr.id;o.textContent=pr.name+' — '+pr.limit+' · rota/CORS não provados';sel.append(o);}sync();};
     $('freellms')?.addEventListener('toggle',e=>{if(e.target.open)loadCat();});sel.addEventListener('focus',loadCat);
     const sync=()=>{const pr=freellmsById(sel.value);if(!pr)return;$('freellms-info').textContent=pr.name+': limite relatado '+pr.limit+'. '+(pr.endpoint?'Endereço OpenAI-compatível preenchido, CORS não provado.':'Sem endereço provado: cole a Base URL da página do modelo no catálogo.')+' Modelos de exemplo: '+pr.models.join(', ')+'. Qualquer outro modelo do catálogo: digite o ID.';
       $('freellms-model').value=pr.models[0]||'';$('freellms-base').value=pr.endpoint?pr.endpoint.replace(/\/chat\/completions$/,''):'';
@@ -731,7 +749,7 @@ if(typeof document!=='undefined'){
   restaurarChaves();bindAgentInputs();renderPool();
   $('keys').addEventListener('input',()=>{renderPool();salvarChaves();});
   if($('abrir-chaves'))$('abrir-chaves').onclick=abrirChaves;
-  if($('tutorial-chaves'))$('tutorial-chaves').addEventListener('toggle',async e=>{if(!e.target.open)return;try{const m=await import('./tutorial-chaves.js?v=labs85');m.montarTutorialChaves(document);}catch{const c=$('tutorial-chaves-lista');if(c)c.textContent='Tutorial não carregou. Recarregue a página e tente de novo.';}});
+  if($('tutorial-chaves'))$('tutorial-chaves').addEventListener('toggle',async e=>{if(!e.target.open)return;try{const m=await import('./tutorial-chaves.js?v=labs86');m.montarTutorialChaves(document);}catch{const c=$('tutorial-chaves-lista');if(c)c.textContent='Tutorial não carregou. Recarregue a página e tente de novo.';}});
   if($('abrir-tutorial'))$('abrir-tutorial').onclick=()=>{const m=$('mais-opcoes');if(m)m.open=true;const t=$('tutorial-google');if(t){t.open=true;t.scrollIntoView({block:'start'});}};
   if($('apagar-chaves'))$('apagar-chaves').onclick=()=>{if(!confirm('Apagar todas as chaves guardadas neste aparelho?'))return;try{localStorage.removeItem(KEYS_STORE);}catch{}document.querySelectorAll('.agent-key,.agent-project').forEach(el=>el.value='');if($('keys'))$('keys').value='';if($('freellms-key'))$('freellms-key').value='';if($('proprio-chave'))$('proprio-chave').value='';bloqueiosSessao.clear();renderPool();const st=$('chaves-status');if(st)st.textContent='Chaves apagadas deste aparelho.';say('sistema','chaves apagadas deste aparelho','sistema');};
 
@@ -846,6 +864,21 @@ if(typeof document!=='undefined'){
   const copiarLog=async()=>{ if(!logEditado)atualizarRascunho(); await copiarTexto(textoDoLog(),'log copiado — agora cole pra Muse aqui no chat'); };
   if($('copy-log'))$('copy-log').onclick=copiarLog;
   if($('copy-log-fixo'))$('copy-log-fixo').onclick=copiarLog;
+  if($('limpar-dialogo'))$('limpar-dialogo').onclick=()=>{
+    const st=$('limpar-dialogo-status');
+    const decisao=decisaoLimparDialogo({rodando:running,total:log.length});
+    if(decisao==='rodando'){ if(st)st.textContent='Conversa rodando — aperte Parar tudo primeiro, depois limpe o diálogo.'; return; }
+    if(decisao==='vazio'){ if(st)st.textContent='O diálogo já está vazio — nada pra limpar.'; return; }
+    if(!confirm('Limpar todo o diálogo ('+log.length+' mensagem(ns))?\n\nApaga a conversa da tela e a guardada neste aparelho (não volta ao reabrir), o rascunho do log e o resumo.\nNÃO apaga: suas chaves, o assunto nem o ZIP colocado.'))return;
+    log=[]; sessao={}; humanoPendente=null; logEditado=false;
+    limparDialogoGuardado(localStorage);
+    if($('log-edit'))$('log-edit').value='';
+    if($('sum-texto'))$('sum-texto').value='';
+    if($('sum-status'))$('sum-status').textContent='Sem resumo ainda. Logue uma madame, converse, e aperte Resumir.';
+    render();
+    if(st)st.textContent='Diálogo limpo. Chaves, assunto e ZIP ficaram.';
+    $('limpar-dialogo')?.focus();
+  };
   const telaCheia=async()=>{ try{ if(document.fullscreenElement)await document.exitFullscreen(); else await $('sec-canal').requestFullscreen(); }catch{ say('sistema','tela cheia não abriu neste navegador — a sala já está grande, role até o chat','sistema'); } };
   if($('tela-cheia'))$('tela-cheia').onclick=telaCheia;
   if($('tela-cheia-fixo'))$('tela-cheia-fixo').onclick=telaCheia;
@@ -1186,7 +1219,7 @@ if(typeof document!=='undefined'){
    if(mt){try{mt.checked=localStorage.getItem('sala-musica-on')!=='0';}catch{}
     let music=null,musicP=null;
     const loadMusic=()=>{if(music||musicP||!mt.checked)return;
-      musicP=import('./musica.js?v=labs85').then(m=>{music=m.createMusic({bgMount:$('music')});music.setEnabled(mt.checked);}).catch(()=>{});};
+      musicP=import('./musica.js?v=labs86').then(m=>{music=m.createMusic({bgMount:$('music')});music.setEnabled(mt.checked);}).catch(()=>{});};
     mt.onchange=()=>{try{localStorage.setItem('sala-musica-on',mt.checked?'1':'0');}catch{}
       if(mt.checked)loadMusic();else music?.setEnabled(false);};
     if(mt.checked){const idle=window.requestIdleCallback||(f=>setTimeout(f,1200));idle(loadMusic);
@@ -1194,5 +1227,5 @@ if(typeof document!=='undefined'){
         for(const ev of['pointerdown','keydown'])window.removeEventListener(ev,first);};
       for(const ev of['pointerdown','keydown'])window.addEventListener(ev,first,{passive:true});}}}
   renderPool(); render(); lines();
-  import('./atualizacao.js?v=labs85').then(m=>{m.restaurarRascunho();m.vigiarAtualizacao();}).catch(()=>{});
+  import('./atualizacao.js?v=labs86').then(m=>{m.restaurarRascunho();m.vigiarAtualizacao();}).catch(()=>{});
 }
