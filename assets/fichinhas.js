@@ -70,3 +70,38 @@ export function textoOrcamentoDia({hoje=0,planejadas=0}={}){
   const h=Math.max(0,+hoje||0),p=Math.max(0,+planejadas||0);
   return '🪙 Orçamento do dia neste aparelho: '+h+' chamada(s) hoje'+(p?' · esta conversa vai fazer até '+p+' (total até '+(h+p)+')':'');
 }
+// Breaker local clean-room (ideia de janela do Parley, código nosso,
+// labs107): cap duro ANTES de chamar — conversa que não cabe no cap
+// do dia ou da janela não sai com chamada parcial nem extra.
+// Cap do dia é total deste aparelho (todas as empresas somadas):
+// endurecido de propósito, sem confirmar-e-seguir. Janela padrão
+// 20 chamadas/hora neste aparelho; mock pode apertar (ex. 6/h).
+export const CAP_DIA_PADRAO=500;
+export const CAP_JANELA_PADRAO=20;
+export const JANELA_CAP_MS=60*60*1000;
+export const JANELA_KEY='sala-janela-chamadas';
+export function preflightCapLocal({hoje=0,planejadas=0,tetoDia=CAP_DIA_PADRAO,usadasJanela=0,capJanela=CAP_JANELA_PADRAO}={}){
+  const h=Math.max(0,+hoje||0),p=Math.max(0,+planejadas||0);
+  const td=Math.max(0,+tetoDia||0),uj=Math.max(0,+usadasJanela||0);
+  const cj=capJanela==null?null:Math.max(0,+capJanela||0);
+  const restamDia=Math.max(0,td-h),restamJanela=cj==null?null:Math.max(0,cj-uj);
+  if(p>restamDia)return {ok:false,motivo:'cap-dia',restamDia,restamJanela};
+  if(cj!=null&&p>restamJanela)return {ok:false,motivo:'cap-janela',restamDia,restamJanela};
+  return {ok:true,motivo:null,restamDia,restamJanela};
+}
+// Janela: só timestamps da última hora neste aparelho, sem chave,
+// conteúdo ou empresa. Velho sai na leitura e no registro.
+export function lerJanelaChamadas(store,agora=Date.now()){
+  try{
+    const r=JSON.parse(store?.getItem(JANELA_KEY)||'[]');
+    if(Array.isArray(r))return r.filter(t=>Number.isFinite(+t)&&agora-+t<JANELA_CAP_MS).length;
+  }catch{}
+  return 0;
+}
+export function registrarChamadaJanela(store,agora=Date.now()){
+  let lista=[];
+  try{const r=JSON.parse(store?.getItem(JANELA_KEY)||'[]');if(Array.isArray(r))lista=r.filter(t=>Number.isFinite(+t)&&agora-+t<JANELA_CAP_MS);}catch{}
+  lista.push(agora);
+  try{store?.setItem(JANELA_KEY,JSON.stringify(lista.slice(-200)));}catch{}
+  return lista.length;
+}

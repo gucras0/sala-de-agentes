@@ -24,7 +24,7 @@ import { callProvider } from '../assets/escola.js';
 assert.equal(faixa(25,[[20,'11-20'],[Infinity,'21+']]),'21+');
 const chatSrc=fs.readFileSync(new URL('../assets/chat.js',import.meta.url),'utf8');
 assert.ok(chatSrc.includes('planejarConversa({logadas:p.map'),'planned via planner labs106, não morto nem sem import');
-assert.ok(chatSrc.includes('plano.guardaOrcamento'),'guarda suave 500 antes de abrir');
+assert.ok(chatSrc.includes('plano.bloqueioCap'),'labs107: preflight hard cap antes de abrir');
 assert.ok(chatSrc.includes('abortAtual?.abort()'),'Parar aborta em voo');
 const html105=fs.readFileSync(new URL('../chat.html',import.meta.url),'utf8');
 assert.ok(html105.includes('id="rounds" type="number" value="1"')&&html105.includes('id="maxcalls" type="number" value="4"'),'default HTML 1/4');

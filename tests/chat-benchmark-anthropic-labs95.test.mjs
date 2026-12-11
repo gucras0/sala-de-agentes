@@ -58,7 +58,7 @@ assert.ok(!JSON.stringify(ev).match(/entrada|nome|chave|conversa|assunto|fingerp
 
 // Fiação no chat e frase nova nas 37 línguas, sem vazar pt.
 const chat=readFileSync('chat.html','utf8'),js=readFileSync('assets/chat.js','utf8');
-assert.match(js,/classificarDesperdicio/); assert.match(js,/impressaoEntrada/); assert.match(js,/onUsage/);
+assert.match(js,/classificarDesperdicio/); assert.match(js,/impressaoEntrada/); assert.match(readFileSync('assets/executor.js','utf8'),/onUsage/); // labs107: uso real mora no executor
 assert.match(chat,/Qualidade é porteiro passa\/reprova, não nota/);
 for(const f of readdirSync('assets/i18n-chat').filter(x=>x.endsWith('.json'))){
   const d=JSON.parse(readFileSync('assets/i18n-chat/'+f,'utf8'));

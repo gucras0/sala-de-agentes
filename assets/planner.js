@@ -3,8 +3,8 @@
 // estado; teste injeta mock. Coordenador aqui NÃO chama API: é regra
 // local determinística, zero fichinha. Message pool = histórico
 // compartilhado; rodada cega só muda visibilidade, nunca nº chamadas.
-import { PADRAO_ECONOMIA, chamadasPlanejadasEconomia, novidadeFala, LIMIAR_NOVIDADE } from './fichinhas.js?v=labs106';
-import { parseBatch, planejadasBatch, escolherBatch } from './batch-rodada.js?v=labs106';
+import { PADRAO_ECONOMIA, chamadasPlanejadasEconomia, novidadeFala, LIMIAR_NOVIDADE, preflightCapLocal, CAP_DIA_PADRAO, CAP_JANELA_PADRAO } from './fichinhas.js?v=labs107';
+import { parseBatch, planejadasBatch, escolherBatch } from './batch-rodada.js?v=labs107';
 
 const clamp=(v,min,max,padrao)=>Math.min(max,Math.max(min,+v||padrao));
 // Grupo = bolso: empresa+endpoint custom. Chave nunca entra aqui.
@@ -12,7 +12,7 @@ export function grupoMadame(m={}){return String(m.grupo||((m.provider||'?')+'|'+
 export function disponivelPlano(m={},agora=Date.now()){
   return !m.bloqueada&&!m.cotaMorta&&!(+m.cooldownAte>agora);
 }
-export function planejarConversa({logadas=[],rodadas,teto,orcamentoDia=0,batch=false,agora=Date.now()}={}){
+export function planejarConversa({logadas=[],rodadas,teto,orcamentoDia=0,batch=false,agora=Date.now(),capDia=CAP_DIA_PADRAO,usadasJanela=0,capJanela=CAP_JANELA_PADRAO}={}){
   const r=clamp(rodadas,1,5,PADRAO_ECONOMIA.rodadas);
   const t=clamp(teto,1,20,PADRAO_ECONOMIA.teto);
   const lista=Array.isArray(logadas)?logadas:[];
@@ -22,10 +22,14 @@ export function planejarConversa({logadas=[],rodadas,teto,orcamentoDia=0,batch=f
   const planejadas=usarBatch?planejadasBatch(r,t)
     :chamadasPlanejadasEconomia({logadas:disponiveis.length,rodadas:r,teto:t});
   const grupos=new Set(disponiveis.map(i=>grupoMadame(lista[i])));
+  // Preflight hard cap: planejadas que não cabem no dia/janela
+  // bloqueiam a conversa inteira com 0 chamadas (sem parcial).
+  const preflight=preflightCapLocal({hoje:orcamentoDia,planejadas,tetoDia:capDia,usadasJanela,capJanela});
   return {rodadas:r,teto:t,batch:usarBatch,planejadas,disponiveis,fora,
-    grupos:[...grupos],outraEmpresa:grupos.size>1,
-    guardaOrcamento:(+orcamentoDia||0)>=500?'confirmar':null,
-    parar:disponiveis.length===0||planejadas===0};
+    grupos:[...grupos],outraEmpresa:grupos.size>1,preflight,
+    bloqueioCap:preflight.ok?null:preflight.motivo,
+    guardaOrcamento:preflight.ok?null:'bloquear',
+    parar:disponiveis.length===0||planejadas===0||!preflight.ok};
 }
 // Outra empresa/custom livre pra assumir sem gastar a lotada.
 export function outraEmpresaLivrePlano({logadas=[],atual=-1,rodada=0,rodadas=1,batch=false,agora=Date.now()}={}){
