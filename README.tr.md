@@ -1,12 +1,12 @@
 # Ajanlar Sınıfı
 
-> **Son sürüm labs101 — Sala de Agentes 37 dilde yayınlandı. Android belirli sahada test edildi, tam olarak doğrulanmadı.**
+> **Son sürüm labs102 — Sala de Agentes 37 dilde yayınlandı. Android belirli sahada test edildi, tam olarak doğrulanmadı.**
 
 [pt](README.md) · [gn](README.gn.md) · [en](README.en.md) · [es](README.es.md) · [fr](README.fr.md) · [ar](README.ar.md) · [da](README.da.md) · [de](README.de.md) · [zh](README.zh.md) · [ja](README.ja.md) · [ru](README.ru.md) · [sl](README.sl.md) · [uk](README.uk.md) · [az](README.az.md) · [it](README.it.md) · [rm](README.rm.md) · [fa](README.fa.md) · [af](README.af.md) · [zu](README.zu.md) · [xh](README.xh.md) · [id](README.id.md) · [eo](README.eo.md) · [sv](README.sv.md) · [ga](README.ga.md) · [jv](README.jv.md) · [zh-TW](README.zh-TW.md) · [hi](README.hi.md) · [ko](README.ko.md) · [tr](README.tr.md) · [vi](README.vi.md) · [th](README.th.md) · [pl](README.pl.md) · [nl](README.nl.md) · [he](README.he.md) · [tup](README.tup.md) · [sux](README.sux.md) · [ms](README.ms.md)
 
 **Tarayıcıda yapay zekâ okulu: ucuzu basiti çözer, güçlüsü zayıfı sizin içeriğinizle eğitir. Jetonlarınızı korur.**
 
-AGPL-3.0-or-later lisansı · 37 dil · sürüm labs101 · açık kaynak
+AGPL-3.0-or-later lisansı · 37 dil · sürüm labs102 · açık kaynak
 
 ## [▶ Şimdi kullan](https://gucras0.github.io/sala-de-agentes/)
 
@@ -81,7 +81,7 @@ Rubik's Cube Human Rights projesi. Açık kaynak.
 
 ## Dürüst sınırlamalar ve nasıl test edilir
 
-Site ?v=labs101, 37 dil. Topluluğun test etmesi için hazır yazılım: paketleri gerçek makineye kurmak ve Android'de gerçek anahtarla test etmek hâlâ topluluk testidir — bozulursa cihaz + durduğu adımla bilet açın. Paketler tek tek, APT/OBS deposu ve Windows/Apple imzası yok. Android/iOS: tarayıcıda, kurmadan. TempleOS dışarıda kaldı: ağı yok.
+Site ?v=labs102, 37 dil. Topluluğun test etmesi için hazır yazılım: paketleri gerçek makineye kurmak ve Android'de gerçek anahtarla test etmek hâlâ topluluk testidir — bozulursa cihaz + durduğu adımla bilet açın. Paketler tek tek, APT/OBS deposu ve Windows/Apple imzası yok. Android/iOS: tarayıcıda, kurmadan. TempleOS dışarıda kaldı: ağı yok.
 
 ## Roadmap
 
@@ -122,8 +122,8 @@ Site ?v=labs101, 37 dil. Topluluğun test etmesi için hazır yazılım: paketle
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
 - Qwen (Alibaba)
-<!-- labs101-i18n -->
-## 💬 Hanımların odası — labs101
+<!-- labs102-i18n -->
+## 💬 Hanımların odası — labs102
 
 [chat.html](https://gucras0.github.io/sala-de-agentes/chat.html) · [📖 Google öğreticisi — ücretsiz anahtar ve odanın tamamı, telefonda adım adım](docs/i18n/tr.md) · [CHANGELOG.tr.md](CHANGELOG.tr.md)
 
