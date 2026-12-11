@@ -8,6 +8,7 @@
 body{font-family:system-ui,sans-serif;font-size:20px;line-height:1.55;background:#000;color:#fff;margin:0;padding:8px 8px 96px;max-width:none}
 a{color:#8ab4f8}h1{font-size:1.7em;margin:6px 0}h2{font-size:1.35em}.card{border:1px solid #333;border-radius:10px;padding:12px;margin:10px 0;background:#141414}
 #demo-canvas{width:100%;height:auto;background:#87b5d6;border-radius:8px}#demo-log{height:18vh;overflow:auto;white-space:pre-wrap}.badge{background:#b45309;color:#fff;border-radius:6px;padding:2px 8px;font-weight:800}ol li{margin:8px 0}#sec-canal{max-width:1100px;margin:10px auto}#chatlog{height:78dvh;min-height:480px;overflow:auto;white-space:pre-wrap;word-break:break-word;background:#000;border:3px solid #8ab4f8;border-radius:12px;padding:14px;font-size:1.25em;line-height:1.65;margin:0 auto;user-select:text;-webkit-user-select:text}
+#estado-vazio{text-align:center;padding:8vh 12px;font-size:1.15em}#estado-vazio .grande{font-size:1.7em;font-weight:900;line-height:1.3}#estado-vazio ol{text-align:left;max-width:560px;margin:18px auto}#estado-vazio button{display:block;width:100%;max-width:560px;margin:10px auto;min-height:64px}
 .msg{padding:12px 4px;border-bottom:1px solid #444}.msg.ia{color:#b7ffb0}.msg.sistema{color:#ffe28a;font-style:italic}.msg-text{user-select:text;-webkit-user-select:text;cursor:text}.copy-msg{display:block;margin:8px 0 2px;padding:10px 16px;min-height:48px;font-size:.95em;background:#14532d}
 #log-edit{min-height:220px;font-size:1em;line-height:1.5;user-select:text;-webkit-user-select:text}
 textarea,input{width:100%;box-sizing:border-box;background:#000;color:#d8d8d8;border:1px solid #444;border-radius:8px;padding:12px;font:inherit}
@@ -39,7 +40,7 @@ body[data-densidade=compacta] .card{padding:6px;margin:5px 0}body[data-densidade
 <main id="secoes">
 <section class="card" id="sec-canal"><h2>💬 Sala — elas no meio da tela</h2>
 <button id="tela-cheia" type="button">⛶ Tela cheia</button>
-<div id="chatlog" aria-live="polite"></div>
+<div id="chatlog" aria-live="polite"><div id="estado-vazio"><p class="grande">👋 A sala está vazia — é aqui, no meio da tela, que elas vão conversar.</p><ol><li><b>Coloque uma API</b> no campo dela (chave grátis, sem cartão).</li><li><b>Escreva o assunto</b> logo abaixo desta caixa.</li><li>Aperte <b>“Abrir a sala”</b> e olhe elas conversando.</li></ol><button id="vazio-chaves" type="button">🔑 1. Colocar minhas APIs</button><button id="vazio-assunto" type="button">✍️ 2. Escrever o assunto</button><button id="vazio-demo" type="button">▶ Sem chave? Ver a demo simulada</button><p>Demo é encenação rotulada, sem rede e sem gastar token. Com sua chave, quem conversa são as IAs de verdade.</p></div></div>
 <div class="row"><input id="nick" value="gustavo" style="flex:0 0 100px" aria-label="seu nome"><input id="msg" placeholder="escreva aqui…" aria-label="mensagem"><button id="send" style="flex:0 0 auto">Enviar</button></div>
 <label><b>Assunto inicial</b> — você puxa a conversa, elas seguem sozinhas
 <textarea id="assunto" rows="3" placeholder="Ex.: como acelerar o OCR sem inventar?"></textarea></label>
@@ -146,12 +147,12 @@ body[data-densidade=compacta] .card{padding:6px;margin:5px 0}body[data-densidade
 
 
 <details><summary>Como funciona?</summary><div class="card"><p>Sem servidor: log e código ficam neste aparelho. Cada IA recebe só o log + código aberto, direto do seu navegador, com a sua chave.</p></div></details>
-<footer><p><span data-visitas aria-live="polite"></span></p><p>Sala de Agentes labs63 · AGPL-3.0 · <a href="https://github.com/gucras0/sala-de-agentes">código</a></p>
+<footer><p><span data-visitas aria-live="polite"></span></p><p>Sala de Agentes labs64 · AGPL-3.0 · <a href="https://github.com/gucras0/sala-de-agentes">código</a></p>
 <section class="card" id="sec-musica" aria-label="Música de fundo Rubik's Cube Human Rights"><h2>🎵 Música de fundo: Rubik's Cube Human Rights</h2>
 <p>Rolando aqui no #sala, um dos últimos 3 CDs, um de cada vez. Toque na tela pra sair o som. No Deezer oficial: <a href="https://www.deezer.com/artist/298489131" target="_blank" rel="noopener">artista no Deezer</a> · <a href="https://www.deezer.com/album/1140508301" target="_blank" rel="noopener">último CD no Deezer</a>. Honesto: Deezer deslogado toca só prévia curta, por isso o fundo rola no player da Sala e o Deezer fica como link oficial, sem segundo player.</p>
 <label><input type="checkbox" id="musicOn" checked> Música Rubik's Cube Human Rights ON/OFF</label>
 <div id="music" role="region" aria-label="Música: Rubik's Cube Human Rights"></div></section><p>Tickets vistos todo dia ~9h44 (Brasília)</p><button id="ticket" type="button">❌ Não funcionou? Clique aqui</button> <a class="btn-link" href="https://github.com/gucras0/sala-de-agentes/issues" target="_blank" rel="noopener">👀 Ver tickets</a> <button id="sugerir-rodape" class="btn-link sugerir" type="button">💡 Sugerir ideia</button><label><input type="checkbox" id="sala-sem-gravar"> Não gravar: ticket sem diagnóstico</label></footer>
 <div id="barra-fixa"><button id="copy-log-fixo" type="button">📋 Copiar log</button><button id="tela-cheia-fixo" type="button">⛶ Tela cheia</button></div>
-<script type="module" src="assets/chat.js?v=labs63"></script>
+<script type="module" src="assets/chat.js?v=labs64"></script>
 <script type="module">import{contadorVisitas}from"./assets/visitas.js";contadorVisitas("sala",document.querySelector("[data-visitas]"));</script>
 </body></html>

@@ -1,3 +1,6 @@
+## labs64 (11/12/2026)
+- [x] labs64 estado vazio: mensagem grande centro tela como começar, botões APIs/assunto/demo simulada, sem tela preta vazia. Android pendente.
+
 ## labs63 (11/12/2026)
 - [x] labs63 música Rubik's Cube Human Rights rolando também no #sala (player único últimos 3 CDs, ON/OFF) + Deezer oficial certificado (artista 298489131, 21 álbuns, último CD 1140508301) como link visível; Deezer deslogado só prévia curta, sem segundo player. Android pendente de campo.
 

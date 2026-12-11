@@ -2,11 +2,11 @@
 // Rede de IA só pelo ponto único (callProvider/assertEgressUrl em
 // escola.js). GitHub: só api.github.com/raw.githubusercontent.com,
 // com o token da pessoa, pra ler arquivo do repo dela.
-import { PROVIDERS, detectProvider, stripProviderHint, callProvider } from './escola.js?v=labs63';
-import { createVoxelWorld, setVoxel, drawVoxels } from './voxel.js?v=labs63';
-import { IRC_TOPIC, IRC_STAFF_REQUEST, ircSetupCommands } from './irc.js?v=labs63';
-import { runBenchmark, benchmarkReportMarkdown } from './benchmark-madames.js?v=labs63';
-export const CHAT_VERSION='labs63';
+import { PROVIDERS, detectProvider, stripProviderHint, callProvider } from './escola.js?v=labs64';
+import { createVoxelWorld, setVoxel, drawVoxels } from './voxel.js?v=labs64';
+import { IRC_TOPIC, IRC_STAFF_REQUEST, ircSetupCommands } from './irc.js?v=labs64';
+import { runBenchmark, benchmarkReportMarkdown } from './benchmark-madames.js?v=labs64';
+export const CHAT_VERSION='labs64';
 
 export function parsePool(text){
   const out=[];
@@ -331,8 +331,19 @@ if(typeof document!=='undefined'){
       try{ document.execCommand('copy'); say('sistema',recado,'sistema'); ta.remove(); return true; }
       catch{ ta.remove(); say('sistema','copiar automático falhou neste navegador — selecione o texto na tela ou baixe o .md/.txt','sistema'); return false; } }
   }
+  function bindVazio(){
+    const c=$('vazio-chaves'),a=$('vazio-assunto'),d=$('vazio-demo');
+    if(c)c.onclick=()=>{const f=$('campos-api');if(f)f.open=true;$('sec-chaves')?.scrollIntoView({block:'start'});document.querySelector('.agent-key')?.focus({preventScroll:true});};
+    if(a)a.onclick=()=>{$('assunto')?.scrollIntoView({block:'center'});$('assunto')?.focus({preventScroll:true});};
+    if(d)d.onclick=()=>$('sec-demo')?.scrollIntoView({block:'start'});
+  }
   function render(){
     const box=$('chatlog'); box.innerHTML='';
+    if(!log.length){ // labs64: nunca tela preta vazia (print do Gustavo)
+      const v=document.createElement('div'); v.id='estado-vazio';
+      v.innerHTML='<p class="grande">👋 A sala está vazia — é aqui, no meio da tela, que elas vão conversar.</p><ol><li><b>Coloque uma API</b> no campo dela (chave grátis, sem cartão).</li><li><b>Escreva o assunto</b> logo abaixo desta caixa.</li><li>Aperte <b>“Abrir a sala”</b> e olhe elas conversando.</li></ol><button id="vazio-chaves" type="button">🔑 1. Colocar minhas APIs</button><button id="vazio-assunto" type="button">✍️ 2. Escrever o assunto</button><button id="vazio-demo" type="button">▶ Sem chave? Ver a demo simulada</button><p>Demo é encenação rotulada, sem rede e sem gastar token. Com sua chave, quem conversa são as IAs de verdade.</p>';
+      box.append(v); bindVazio(); return;
+    }
     for(const m of log.slice(-100)){
       const d=document.createElement('div'); d.className='msg '+m.kind;
       const t=new Date(m.ts).toTimeString().slice(0,5);
@@ -360,7 +371,7 @@ if(typeof document!=='undefined'){
   // Catálogo FreeLLMs labs63: todos os provedores, sem exceção.
   const sel=$('freellms-provider');
   if(sel){let FREELLMS_PROVIDERS=[],FREELLMS_URL='https://freellms.org/?free=1&nocard=1',freellmsById=()=>null;
-    const loadCat=async()=>{if(FREELLMS_PROVIDERS.length)return;const m=await import('./freellms-catalogo.js?v=labs63');FREELLMS_PROVIDERS=m.FREELLMS_PROVIDERS;FREELLMS_URL=m.FREELLMS_URL;freellmsById=m.freellmsById;for(const pr of FREELLMS_PROVIDERS){const o=document.createElement('option');o.value=pr.id;o.textContent=pr.name+' — '+pr.limit+' · rota/CORS não provados';sel.append(o);}sync();};
+    const loadCat=async()=>{if(FREELLMS_PROVIDERS.length)return;const m=await import('./freellms-catalogo.js?v=labs64');FREELLMS_PROVIDERS=m.FREELLMS_PROVIDERS;FREELLMS_URL=m.FREELLMS_URL;freellmsById=m.freellmsById;for(const pr of FREELLMS_PROVIDERS){const o=document.createElement('option');o.value=pr.id;o.textContent=pr.name+' — '+pr.limit+' · rota/CORS não provados';sel.append(o);}sync();};
     $('freellms')?.addEventListener('toggle',e=>{if(e.target.open)loadCat();});sel.addEventListener('focus',loadCat);
     const sync=()=>{const pr=freellmsById(sel.value);if(!pr)return;$('freellms-info').textContent=pr.name+': limite relatado '+pr.limit+'. '+(pr.endpoint?'Endereço OpenAI-compatível preenchido, CORS não provado.':'Sem endereço provado: cole a Base URL da página do modelo no catálogo.')+' Modelos de exemplo: '+pr.models.join(', ')+'. Qualquer outro modelo do catálogo: digite o ID.';
       $('freellms-model').value=pr.models[0]||'';$('freellms-base').value=pr.endpoint?pr.endpoint.replace(/\/chat\/completions$/,''):'';
@@ -646,7 +657,7 @@ if(typeof document!=='undefined'){
    if(mt){try{mt.checked=localStorage.getItem('sala-musica-on')!=='0';}catch{}
     let music=null,musicP=null;
     const loadMusic=()=>{if(music||musicP||!mt.checked)return;
-      musicP=import('./musica.js?v=labs63').then(m=>{music=m.createMusic({bgMount:$('music')});music.setEnabled(mt.checked);}).catch(()=>{});};
+      musicP=import('./musica.js?v=labs64').then(m=>{music=m.createMusic({bgMount:$('music')});music.setEnabled(mt.checked);}).catch(()=>{});};
     mt.onchange=()=>{try{localStorage.setItem('sala-musica-on',mt.checked?'1':'0');}catch{}
       if(mt.checked)loadMusic();else music?.setEnabled(false);};
     if(mt.checked){const idle=window.requestIdleCallback||(f=>setTimeout(f,1200));idle(loadMusic);
