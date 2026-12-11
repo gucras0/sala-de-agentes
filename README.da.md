@@ -120,3 +120,12 @@ Site ?v=labs39, 37 sprog. Færdig software, som fællesskabet kan teste: at inst
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
 - Qwen (Alibaba)
+<!-- labs73-i18n -->
+## 💬 Madame'ernes rum — labs73
+
+[chat.html](https://gucras0.github.io/sala-de-agentes/chat.html) · [📖 Google-vejledning — gratis nøgle og hele Rummet, trin for trin på telefonen](docs/i18n/da.md) · [CHANGELOG.da.md](CHANGELOG.da.md)
+
+1. 🔑 1. Sæt mine API'er
+2. ✍️ 2. Skriv emnet
+3. ▶ Åbn rummet: de taler selv
+4. 📋 Kopiér log til at indsætte til Muse

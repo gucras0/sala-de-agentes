@@ -120,3 +120,12 @@ Láithreán ?v=labs39, 37 teanga. Bogearraí réidh don phobal le tástáil: is 
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
 - Qwen (Alibaba)
+<!-- labs73-i18n -->
+## 💬 Seomra na mban uasal — labs73
+
+[chat.html](https://gucras0.github.io/sala-de-agentes/chat.html) · [📖 Teagasc Google — eochair saor in aisce agus an Seomra ar fad, céim ar chéim ar an bhfón](docs/i18n/ga.md) · [CHANGELOG.ga.md](CHANGELOG.ga.md)
+
+1. 🔑 1. Mo APIanna a chur isteach
+2. ✍️ 2. An t-ábhar a scríobh
+3. ▶ Oscail an seomra: comhráíonn siad leo féin
+4. 📋 Cóipeáil loga le greamú do Muse

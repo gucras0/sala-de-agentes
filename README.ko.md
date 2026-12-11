@@ -120,3 +120,12 @@ Rubik's Cube Human Rights 프로젝트. 오픈 소스.
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
 - Qwen (Alibaba)
+<!-- labs73-i18n -->
+## 💬 마담들의 방 — labs73
+
+[chat.html](https://gucras0.github.io/sala-de-agentes/chat.html) · [📖 Google 튜토리얼 — 무료 키와 방 전체, 휴대폰에서 단계별](docs/i18n/ko.md) · [CHANGELOG.ko.md](CHANGELOG.ko.md)
+
+1. 🔑 1. 내 API 넣기
+2. ✍️ 2. 주제 쓰기
+3. ▶ 방 열기: 그녀들이 알아서 대화
+4. 📋 Muse에 붙여넣을 로그 복사

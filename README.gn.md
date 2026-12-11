@@ -120,3 +120,12 @@ Sitio ?v=labs39, 37 ñe'ẽ. Software oĩma aty oha'ã hag̃ua: paquete ñemohen
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
 - Qwen (Alibaba)
+<!-- labs73-i18n -->
+## 💬 Madame-kuéra koty — labs73
+
+[chat.html](https://gucras0.github.io/sala-de-agentes/chat.html) · [📖 Google ñemoarandu — llave rei ha Koty tuichakue, ñepyrũ ñepyrũ rehegua celular-pe](docs/i18n/gn.md) · [CHANGELOG.gn.md](CHANGELOG.gn.md)
+
+1. 🔑 1. Emoĩ che API-kuéra
+2. ✍️ 2. Ehai mba'e rehegua
+3. ▶ Eipe'a koty: oñe'ẽ ijehegui hikuái
+4. 📋 Ekopia log emboja hag̃ua Muse-pe

@@ -120,3 +120,12 @@ Sayt ?v=labs39, 37 dil. İcmanın test etməsi üçün hazır proqram: paketlər
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
 - Qwen (Alibaba)
+<!-- labs73-i18n -->
+## 💬 Xanımların otağı — labs73
+
+[chat.html](https://gucras0.github.io/sala-de-agentes/chat.html) · [📖 Google təlimatı — pulsuz açar və bütün Otaq, telefonda addım-addım](docs/i18n/az.md) · [CHANGELOG.az.md](CHANGELOG.az.md)
+
+1. 🔑 1. API-lərimi qoymaq
+2. ✍️ 2. Mövzunu yazmaq
+3. ▶ Otağı aç: onlar özləri söhbət edirlər
+4. 📋 Muse-a yapışdırmaq üçün jurnalı köçür

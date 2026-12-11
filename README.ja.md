@@ -120,3 +120,12 @@ Rubik's Cube Human Rights のプロジェクト。オープンソース。
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
 - Qwen (Alibaba)
+<!-- labs73-i18n -->
+## 💬 マダムたちの部屋 — labs73
+
+[chat.html](https://gucras0.github.io/sala-de-agentes/chat.html) · [📖 Googleチュートリアル — 無料キーとSala全体、携帯で一歩ずつ](docs/i18n/ja.md) · [CHANGELOG.ja.md](CHANGELOG.ja.md)
+
+1. 🔑 1. 私のAPIを入れる
+2. ✍️ 2. 話題を書く
+3. ▶ 部屋を開く：彼女たちが自分で話します
+4. 📋 Museに貼るためにログをコピー

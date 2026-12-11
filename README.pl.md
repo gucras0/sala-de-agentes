@@ -120,3 +120,12 @@ Strona ?v=labs39, 37 języków. Oprogramowanie gotowe do testów społeczności:
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
 - Qwen (Alibaba)
+<!-- labs73-i18n -->
+## 💬 Sala pań — labs73
+
+[chat.html](https://gucras0.github.io/sala-de-agentes/chat.html) · [📖 Samouczek Google — darmowy klucz i cała Sala, krok po kroku na telefonie](docs/i18n/pl.md) · [CHANGELOG.pl.md](CHANGELOG.pl.md)
+
+1. 🔑 1. Wstaw moje API
+2. ✍️ 2. Napisz temat
+3. ▶ Otwórz salę: rozmawiają same
+4. 📋 Kopiuj dziennik, by wkleić Muse

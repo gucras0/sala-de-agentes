@@ -120,3 +120,12 @@ Retejo ?v=labs39, 37 lingvoj. Programaro preta por ke la komunumo testu: instali
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
 - Qwen (Alibaba)
+<!-- labs73-i18n -->
+## 💬 Salono de la sinjorinoj — labs73
+
+[chat.html](https://gucras0.github.io/sala-de-agentes/chat.html) · [📖 Lernilo de Google — senpaga ŝlosilo kaj la tuta Salono, paŝo post paŝo en la poŝtelefono](docs/i18n/eo.md) · [CHANGELOG.eo.md](CHANGELOG.eo.md)
+
+1. 🔑 1. Meti miajn API-ojn
+2. ✍️ 2. Skribi la temon
+3. ▶ Malfermi la salonon: ili babilas memstare
+4. 📋 Kopii protokolon por alglui al Muse

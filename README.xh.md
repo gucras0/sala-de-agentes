@@ -120,3 +120,12 @@ Isayithi ?v=labs39, iilwimi ezingama-37. Isoftware ilungile ukuba uluntu luyivav
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
 - Qwen (Alibaba)
+<!-- labs73-i18n -->
+## 💬 Igumbi lamakhosikazi — labs73
+
+[chat.html](https://gucras0.github.io/sala-de-agentes/chat.html) · [📖 Isifundo sikaGoogle — isitshixo sasimahla kunye neGumbi lonke, inyathelo ngenyathelo kwifowuni](docs/i18n/xh.md) · [CHANGELOG.xh.md](CHANGELOG.xh.md)
+
+1. 🔑 1. Faka ii-API zam
+2. ✍️ 2. Bhala isihloko
+3. ▶ Vula igumbi: bancokola bodwa
+4. 📋 Khuphela ilog ukuyincamathisela kuClaude

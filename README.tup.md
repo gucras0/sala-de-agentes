@@ -120,3 +120,12 @@ Sitio ?v=labs39, 37 nhe'enga. Software oîma aty oha'ã hag̃ua: paquete ñemohe
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
 - Qwen (Alibaba)
+<!-- labs73-i18n -->
+## 💬 Kuñãnguéra oka — labs73
+
+[chat.html](https://gucras0.github.io/sala-de-agentes/chat.html) · [📖 Google moñe'ẽha — mba'epe'aba reí ha Oka opaite, tape porupy michĩ pe](docs/i18n/tup.md) · [CHANGELOG.tup.md](CHANGELOG.tup.md)
+
+1. 🔑 1. Xe API emoî
+2. ✍️ 2. Mba'e ekuatiá
+3. ▶ Oka pe'a: a'ekuéra onhe'ẽ ijehegui
+4. 📋 Kuatia rerekó Muse pe emondo hag̃ua

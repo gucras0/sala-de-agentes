@@ -120,3 +120,12 @@ Site ?v=labs39, 37 dil. Topluluğun test etmesi için hazır yazılım: paketler
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
 - Qwen (Alibaba)
+<!-- labs73-i18n -->
+## 💬 Hanımların odası — labs73
+
+[chat.html](https://gucras0.github.io/sala-de-agentes/chat.html) · [📖 Google öğreticisi — ücretsiz anahtar ve odanın tamamı, telefonda adım adım](docs/i18n/tr.md) · [CHANGELOG.tr.md](CHANGELOG.tr.md)
+
+1. 🔑 1. APIlerimi koymak
+2. ✍️ 2. Konuyu yazmak
+3. ▶ Odayı aç: kendileri konuşurlar
+4. 📋 Muse’ye yapıştırmak için logu kopyala

@@ -120,3 +120,12 @@ Situs ?v=labs39, 37 basa. Perangkat lunak siap diuji komunitas: masang paket ing
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
 - Qwen (Alibaba)
+<!-- labs73-i18n -->
+## 💬 Ruange para madame — labs73
+
+[chat.html](https://gucras0.github.io/sala-de-agentes/chat.html) · [📖 Tutorial Google — kunci gratis lan Ruang kabeh, langkah-langkah ing HP](docs/i18n/jv.md) · [CHANGELOG.jv.md](CHANGELOG.jv.md)
+
+1. 🔑 1. Lebokna API-ku
+2. ✍️ 2. Tulis topik
+3. ▶ Bukak ruang: dheweke ngobrol dhewe
+4. 📋 Salin log kanggo ditempel menyang Muse

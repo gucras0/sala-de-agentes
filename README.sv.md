@@ -120,3 +120,12 @@ Sajt ?v=labs39, 37 språk. Programvara klar för communityn att testa: att insta
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
 - Qwen (Alibaba)
+<!-- labs73-i18n -->
+## 💬 Damernas rum — labs73
+
+[chat.html](https://gucras0.github.io/sala-de-agentes/chat.html) · [📖 Google-guide — gratis nyckel och hela Rummet, steg för steg på mobilen](docs/i18n/sv.md) · [CHANGELOG.sv.md](CHANGELOG.sv.md)
+
+1. 🔑 1. Lägg in mina API:er
+2. ✍️ 2. Skriv ämnet
+3. ▶ Öppna rummet: de pratar själva
+4. 📋 Kopiera logg att klistra in till Muse

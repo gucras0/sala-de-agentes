@@ -120,3 +120,12 @@
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
 - Qwen (Alibaba)
+<!-- labs73-i18n -->
+## 💬 חדר הגברות — labs73
+
+[chat.html](https://gucras0.github.io/sala-de-agentes/chat.html) · [📖 מדריך Google — מפתח חינם וכל החדר, צעד אחר צעד בטלפון](docs/i18n/he.md) · [CHANGELOG.he.md](CHANGELOG.he.md)
+
+1. 🔑 1. לשים את ה-API שלי
+2. ✍️ 2. לכתוב את הנושא
+3. ▶ פתח את החדר: הן משוחחות לבד
+4. 📋 העתק יומן להדבקה ל-Muse

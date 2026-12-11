@@ -120,3 +120,12 @@ Trang ?v=labs39, 37 ngôn ngữ. Phần mềm sẵn sàng để cộng đồng t
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
 - Qwen (Alibaba)
+<!-- labs73-i18n -->
+## 💬 Phòng các quý cô — labs73
+
+[chat.html](https://gucras0.github.io/sala-de-agentes/chat.html) · [📖 Hướng dẫn Google — khóa miễn phí và toàn bộ phòng, từng bước trên điện thoại](docs/i18n/vi.md) · [CHANGELOG.vi.md](CHANGELOG.vi.md)
+
+1. 🔑 1. Đặt các API của tôi
+2. ✍️ 2. Viết chủ đề
+3. ▶ Mở phòng: các cô tự trò chuyện
+4. 📋 Sao chép log để dán cho Muse

@@ -120,3 +120,12 @@ Site ?v=labs39, 37 Sprachen. Fertige Software zum Testen durch die Community: Di
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
 - Qwen (Alibaba)
+<!-- labs73-i18n -->
+## 💬 Raum der Damen — labs73
+
+[chat.html](https://gucras0.github.io/sala-de-agentes/chat.html) · [📖 Google-Anleitung — kostenloser Schlüssel und die ganze Sala, Schritt für Schritt auf dem Handy](docs/i18n/de.md) · [CHANGELOG.de.md](CHANGELOG.de.md)
+
+1. 🔑 1. Meine APIs eingeben
+2. ✍️ 2. Das Thema schreiben
+3. ▶ Raum öffnen: Sie unterhalten sich allein
+4. 📋 Log kopieren, um es bei Muse einzufügen

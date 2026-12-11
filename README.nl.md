@@ -120,3 +120,12 @@ Site ?v=labs39, 37 talen. Software klaar voor de community om te testen: de pakk
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
 - Qwen (Alibaba)
+<!-- labs73-i18n -->
+## 💬 Kamer van de dames — labs73
+
+[chat.html](https://gucras0.github.io/sala-de-agentes/chat.html) · [📖 Google-handleiding — gratis sleutel en hele Kamer, stap voor stap op telefoon](docs/i18n/nl.md) · [CHANGELOG.nl.md](CHANGELOG.nl.md)
+
+1. 🔑 1. Mijn API's zetten
+2. ✍️ 2. Het onderwerp schrijven
+3. ▶ Open de kamer: zij praten alleen
+4. 📋 Kopieer logboek om bij Muse te plakken

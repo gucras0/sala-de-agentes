@@ -120,3 +120,12 @@ Sitio ?v=labs39, 37 idiomas. Software listo para que la comunidad lo pruebe: ins
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
 - Qwen (Alibaba)
+<!-- labs73-i18n -->
+## 💬 Sala de las madames — labs73
+
+[chat.html](https://gucras0.github.io/sala-de-agentes/chat.html) · [📖 Tutorial de Google — clave gratis y la Sala entera, paso a paso en el móvil](docs/i18n/es.md) · [CHANGELOG.es.md](CHANGELOG.es.md)
+
+1. 🔑 1. Poner mis API
+2. ✍️ 2. Escribir el tema
+3. ▶ Abrir la sala: conversan solas
+4. 📋 Copiar registro para pegar a Muse

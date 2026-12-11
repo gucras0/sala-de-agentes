@@ -120,3 +120,12 @@ Stran ?v=labs39, 37 jezikov. Pripravljena programska oprema za testiranje skupno
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
 - Qwen (Alibaba)
+<!-- labs73-i18n -->
+## 💬 Soba dam — labs73
+
+[chat.html](https://gucras0.github.io/sala-de-agentes/chat.html) · [📖 Googlov vodič — brezplačen ključ in celotna Sala, korak za korakom na telefonu](docs/i18n/sl.md) · [CHANGELOG.sl.md](CHANGELOG.sl.md)
+
+1. 🔑 1. Vnesi moje API-je
+2. ✍️ 2. Napiši temo
+3. ▶ Odpri sobo: pogovarjajo se same
+4. 📋 Kopiraj dnevnik za lepljenje Claudi

@@ -120,3 +120,12 @@ Isayithi ?v=labs39, izilimi ezingu-37. Isoftware isilungile ukuthi umphakathi uy
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
 - Qwen (Alibaba)
+<!-- labs73-i18n -->
+## 💬 Igumbi lezintokazi — labs73
+
+[chat.html](https://gucras0.github.io/sala-de-agentes/chat.html) · [📖 Isifundo se-Google — ukhiye wamahhala neGumbi lonke, isinyathelo ngesinyathelo ocingweni](docs/i18n/zu.md) · [CHANGELOG.zu.md](CHANGELOG.zu.md)
+
+1. 🔑 1. Faka ama-API ami
+2. ✍️ 2. Bhala isihloko
+3. ▶ Vula igumbi: zixoxa zodwa
+4. 📋 Kopisha ilogu ukuze unamathisele ku-Muse

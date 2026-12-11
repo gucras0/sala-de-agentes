@@ -120,3 +120,12 @@ Tapak ?v=labs39, 37 bahasa. Perisian siap diuji komuniti: memasang pakej pada me
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
 - Qwen (Alibaba)
+<!-- labs73-i18n -->
+## 💬 Bilik para madame — labs73
+
+[chat.html](https://gucras0.github.io/sala-de-agentes/chat.html) · [📖 Tutorial Google — kunci percuma dan seluruh Bilik, langkah demi langkah pada telefon](docs/i18n/ms.md) · [CHANGELOG.ms.md](CHANGELOG.ms.md)
+
+1. 🔑 1. Letakkan API saya
+2. ✍️ 2. Tulis topik
+3. ▶ Buka bilik: mereka berbual sendiri
+4. 📋 Salin log untuk tampal kepada Muse

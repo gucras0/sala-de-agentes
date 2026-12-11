@@ -120,3 +120,12 @@ Site ?v=labs39, 37 linguas. Software pront per che la cuminanza testia: installa
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
 - Qwen (Alibaba)
+<!-- labs73-i18n -->
+## 💬 Stanza da las dunnas — labs73
+
+[chat.html](https://gucras0.github.io/sala-de-agentes/chat.html) · [📖 Tutorial da Google — clav gratuita e l'entira Stanza, pass per pass sin il telefon](docs/i18n/rm.md) · [CHANGELOG.rm.md](CHANGELOG.rm.md)
+
+1. 🔑 1. Mettai mias APIs
+2. ✍️ 2. Scrivai il tema
+3. ▶ Avrir la stanza: ellas discurran sulettas
+4. 📋 Copiar il log per encollar a Muse

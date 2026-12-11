@@ -120,3 +120,12 @@ Ki ?v=labs39, 37 inim. Kin-igi til, lú-šà igi-šúm-šè: paquete é-kin zi-a
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
 - Qwen (Alibaba)
+<!-- labs73-i18n -->
+## 💬 Munus-e-ne e2 — labs73
+
+[chat.html](https://gucras0.github.io/sala-de-agentes/chat.html) · [📖 Google dub igi-ĝal2 — igi-ĝal2 nu-šum u3 E2 du3-a-bi, kaš4 ĝeš-kin-ti tur-a](docs/i18n/sux.md) · [CHANGELOG.sux.md](CHANGELOG.sux.md)
+
+1. 🔑 1. API-ĝu10 ĝar
+2. ✍️ 2. Inim sar
+3. ▶ E2 bad: e-ne ni2-te-a-ne-ne inim du11-ge-eš
+4. 📋 Dub sar-gibil Muse-še3 ĝar
