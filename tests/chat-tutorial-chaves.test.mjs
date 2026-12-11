@@ -13,7 +13,7 @@ for(const x of TUTORIAL_CHAVES){
   assert.ok(d.includes('## '+x.nome),'doc sem '+x.id);
 }
 for(const s of ['tutorial-chaves','tutorial-chaves-busca','tutorial-chaves-lista','Tutorial de chave de cada madame','nunca em chat, ticket ou print','docs/tutorial-chaves-madames.md'])assert.ok(h.includes(s),'chat '+s);
-assert.ok(j.includes("import('./tutorial-chaves.js?v=labs86')"),'lazy tutorial');
+assert.ok(j.includes("import('./tutorial-chaves.js?v=labs87')"),'lazy tutorial');
 assert.ok(filtrarTutorialChaves('gemini').some(x=>x.id==='gemini'));
 assert.ok(tutorialChavesHtml('claude').includes('paga'));
 assert.ok(!/(AIza|nvapi-|sk-ant-|sk-proj-|gsk_|xai-|pplx-|hf_)[0-9A-Za-z_-]{12,}/.test(h+d+JSON.stringify(TUTORIAL_CHAVES)),'sem chave real');

@@ -2,15 +2,15 @@
 // Rede de IA só pelo ponto único (callProvider/assertEgressUrl em
 // escola.js). GitHub: só api.github.com/raw.githubusercontent.com,
 // com o token da pessoa, pra ler arquivo do repo dela.
-import { PROVIDERS, detectProvider, stripProviderHint, callProvider } from './escola.js?v=labs86';
-import { createVoxelWorld, setVoxel, drawVoxels, VOXEL_VIEW_DEFAULT, clampVoxelView, panVoxelView, zoomVoxelViewAt } from './voxel.js?v=labs86';
-import { IRC_TOPIC, IRC_STAFF_CHECKLIST, ircSetupCommands } from './irc.js?v=labs86';
-import { runBenchmark, benchmarkReportMarkdown } from './benchmark-madames.js?v=labs86';
-import { runSummarizer, summaryMarkdown, opcoesSumarizadora, identidadeMadame, marcarResumoAnterior } from './sumarizadora.js?v=labs86';
-import { NVIDIA_MODELOS, buscarModelosNVIDIA, modeloNVIDIAConferido } from './nvidia-catalogo.js?v=labs86';
-import { coletarDiagnostico, diagHumano, DIAG_PLUGIN_KEY, iniciarHeatmap, obterHeatmap } from './diagnostico.js?v=labs86';
-import { lerZipSala, formatarZipParaMadames, previaZip, ZIP_LIMITES } from './zip-sala.js?v=labs86';
-export const CHAT_VERSION='labs86';
+import { PROVIDERS, detectProvider, stripProviderHint, callProvider } from './escola.js?v=labs87';
+import { createVoxelWorld, setVoxel, drawVoxels, VOXEL_VIEW_DEFAULT, clampVoxelView, panVoxelView, zoomVoxelViewAt } from './voxel.js?v=labs87';
+import { IRC_TOPIC, IRC_STAFF_CHECKLIST, ircSetupCommands } from './irc.js?v=labs87';
+import { runBenchmark, benchmarkReportMarkdown } from './benchmark-madames.js?v=labs87';
+import { runSummarizer, summaryMarkdown, opcoesSumarizadora, identidadeMadame, marcarResumoAnterior } from './sumarizadora.js?v=labs87';
+import { NVIDIA_MODELOS, buscarModelosNVIDIA, modeloNVIDIAConferido } from './nvidia-catalogo.js?v=labs87';
+import { coletarDiagnostico, diagHumano, DIAG_PLUGIN_KEY, iniciarHeatmap, obterHeatmap } from './diagnostico.js?v=labs87';
+import { lerZipSala, formatarZipParaMadames, previaZip, ZIP_LIMITES } from './zip-sala.js?v=labs87';
+export const CHAT_VERSION='labs87';
 
 export function parsePool(text){
   const out=[];
@@ -478,6 +478,26 @@ export function decisaoLimparDialogo({rodando=false,total=0}={}){
   if(!total)return 'vazio';
   return 'confirmar';
 }
+// Contador ao lado da conversa (Gustavo 11/12/2026 05:47): número
+// de chamadas e rodadas visível do lado da caixa onde elas falam.
+// Derivado do estado real, nunca inventado: planejado = logadas ×
+// rodadas cortado pelo teto; rodando/feito = sessão real.
+export function textoContadorConversa({logadas=0,rodadas=2,teto=6,modo='planejado',chamadas=0,planejadas=0,rodadaAtual=0,agentes=0}={}){
+  const r=Math.min(5,Math.max(1,+rodadas||1));
+  const t=Math.min(20,Math.max(1,+teto||6));
+  if(modo==='rodando'||modo==='feito'){
+    const total=Math.max(0,+planejadas||0);
+    const feitas=Math.max(0,+chamadas||0);
+    const quem=(+agentes||logadas||0);
+    const rodada=Math.min(r,Math.max(feitas?1:0,+rodadaAtual||0));
+    const verbo=modo==='rodando'?'Chamadas':'Chamadas feitas';
+    return '📞 '+verbo+' '+feitas+' de '+total+' · rodada '+rodada+' de '+r+' · teto '+t+(quem?' · '+quem+' madame(s)':'');
+  }
+  const n=Math.max(0,+logadas||0);
+  if(!n)return '📞 Chamadas: nenhuma madame logada ainda · rodadas '+r+' · teto '+t;
+  const vai=Math.min(t,r*n);
+  return '📞 Vai fazer até '+vai+' chamada(s) · '+n+' madame(s) × '+r+' rodada(s) · teto '+t;
+}
 export const DIALOGO_STORE_KEYS=['sala-chat-log','sala-chat-meta'];
 export function limparDialogoGuardado(store){
   for(const k of DIALOGO_STORE_KEYS){ try{store.removeItem(k);}catch{} }
@@ -503,6 +523,22 @@ if(typeof document!=='undefined'){
   let sessao={}; try{sessao=JSON.parse(localStorage.getItem('sala-chat-meta')||'{}');}catch{}
   const saveSessao=()=>{try{localStorage.setItem('sala-chat-meta',JSON.stringify(sessao));}catch{}};
   const saveLog=()=>{try{localStorage.setItem('sala-chat-log',JSON.stringify(log.slice(-200)));}catch{}};
+  // Contador labs87: modo planejado (antes de abrir / mudou teto,
+  // rodadas ou logadas), rodando, feito (última conversa). Limpar
+  // diálogo volta pro planejado.
+  let contadorModo=(sessao&&+sessao.chamadas>0)?'feito':'planejado';
+  function atualizarContador(){
+    const el=$('contador-conversa'); if(!el)return;
+    const logadas=pool().filter(k=>k.provider).length;
+    el.textContent=textoContadorConversa({
+      logadas,
+      rodadas:(contadorModo==='planejado'?($('rounds')?.value||2):(sessao.rodadas||$('rounds')?.value||2)),
+      teto:(contadorModo==='planejado'?($('maxcalls')?.value||6):(sessao.teto||$('maxcalls')?.value||6)),
+      modo:running?'rodando':contadorModo,
+      chamadas:sessao.chamadas||0, planejadas:sessao.planejadas||0,
+      rodadaAtual:sessao.rodada||0,
+      agentes:(sessao.agentes||[]).length||logadas});
+  }
   function say(author,text,kind='humano'){ log.push({author,text,kind,ts:Date.now()}); saveLog(); render(); }
   // Copiar labs63: por mensagem, log inteiro ou rascunho editado.
   async function copiarTexto(texto,recado){
@@ -554,6 +590,7 @@ if(typeof document!=='undefined'){
       for(const op of opcoesSumarizadora(p)){const o=document.createElement('option');o.value=op.valor;o.textContent=op.rotulo;selSum.append(o);}
       if(atual&&[...selSum.options].some(o=>o.value===atual))selSum.value=atual;}
     const m=$('madames-logadas');
+    atualizarContador();
     if(m)m.innerHTML=p.length?'<b>Madames logadas:</b> '+p.map(k=>escapeHtml(k.nick||k.name)).join(' · '):'<b>Madames logadas:</b> nenhuma ainda — aperte “Colocar APIs”.';
   }
   function escapeHtml(t){const d=document.createElement('div');d.textContent=String(t||'');return d.innerHTML;}
@@ -607,7 +644,7 @@ if(typeof document!=='undefined'){
   // Catálogo FreeLLMs labs63: todos os provedores, sem exceção.
   const sel=$('freellms-provider');
   if(sel){let FREELLMS_PROVIDERS=[],FREELLMS_URL='https://freellms.org/?free=1&nocard=1',freellmsById=()=>null;
-    const loadCat=async()=>{if(FREELLMS_PROVIDERS.length)return;const m=await import('./freellms-catalogo.js?v=labs86');FREELLMS_PROVIDERS=m.FREELLMS_PROVIDERS;FREELLMS_URL=m.FREELLMS_URL;freellmsById=m.freellmsById;for(const pr of FREELLMS_PROVIDERS){const o=document.createElement('option');o.value=pr.id;o.textContent=pr.name+' — '+pr.limit+' · rota/CORS não provados';sel.append(o);}sync();};
+    const loadCat=async()=>{if(FREELLMS_PROVIDERS.length)return;const m=await import('./freellms-catalogo.js?v=labs87');FREELLMS_PROVIDERS=m.FREELLMS_PROVIDERS;FREELLMS_URL=m.FREELLMS_URL;freellmsById=m.freellmsById;for(const pr of FREELLMS_PROVIDERS){const o=document.createElement('option');o.value=pr.id;o.textContent=pr.name+' — '+pr.limit+' · rota/CORS não provados';sel.append(o);}sync();};
     $('freellms')?.addEventListener('toggle',e=>{if(e.target.open)loadCat();});sel.addEventListener('focus',loadCat);
     const sync=()=>{const pr=freellmsById(sel.value);if(!pr)return;$('freellms-info').textContent=pr.name+': limite relatado '+pr.limit+'. '+(pr.endpoint?'Endereço OpenAI-compatível preenchido, CORS não provado.':'Sem endereço provado: cole a Base URL da página do modelo no catálogo.')+' Modelos de exemplo: '+pr.models.join(', ')+'. Qualquer outro modelo do catálogo: digite o ID.';
       $('freellms-model').value=pr.models[0]||'';$('freellms-base').value=pr.endpoint?pr.endpoint.replace(/\/chat\/completions$/,''):'';
@@ -659,10 +696,10 @@ if(typeof document!=='undefined'){
     if($('modo-restrito')?.checked){ say('sistema','modo restrito/Missão ligado: nada sai do aparelho, então nenhuma madame externa chamou API. Desligue só se o assunto puder sair.','sistema'); return; }
     if(!confirm(`As madames vão conversar: até ${planned} chamada(s) (${p.length} IA(s) × ${rounds} rodada(s), teto ${maxCalls}). O assunto, a ficha${zipAtual?', o conteúdo do ZIP "'+zipAtual.nomeZip+'" ('+zipAtual.arquivos.length+' arquivo(s), '+zipAtual.totalChars+' caracteres)':''} e as falas SAEM do aparelho pros provedores: ${p.map(k=>k.nick||k.name).join(', ')}. Sem chave, livro restrito ou documento pessoal. Cada chamada gasta token da sua chave${zipAtual?' e relê o ZIP inteiro':''}. Começar?`))return;
     const assunto=(String(textoHumano||'').trim()||($('assunto')?.value||'').trim());
-    sessao={versao:CHAT_VERSION,quando:new Date().toISOString(),assunto,ficha:($('ficha')?.value||'').trim(),agentes:p.map(k=>({nick:k.nick||k.name,name:k.name})),rodadas:rounds,planejadas:planned,teto:maxCalls,chamadas:0,parada:'conversando…',conclusao:''}; saveSessao();
+    sessao={versao:CHAT_VERSION,quando:new Date().toISOString(),assunto,ficha:($('ficha')?.value||'').trim(),agentes:p.map(k=>({nick:k.nick||k.name,name:k.name})),rodadas:rounds,planejadas:planned,teto:maxCalls,chamadas:0,rodada:0,parada:'conversando…',conclusao:''}; saveSessao();
     if(assunto&&log[log.length-1]?.text!==assunto)say($('nick').value||'gustavo',assunto);
     const campos=$('campos-api'); if(campos)campos.open=false; const mc=$('madames-chaves'); if(mc)mc.open=false; $('chatlog')?.scrollIntoView({block:'start'});
-    setRunning(true); stopRequested=false; $('ask').disabled=true; setPararDisabled(false);
+    contadorModo='rodando'; setRunning(true); stopRequested=false; $('ask').disabled=true; setPararDisabled(false); atualizarContador();
     let calls=0; const said=[];
     // Disparador: TODA fala vira pergunta disparadora pra próxima
     // (humano entrando também). Consenso não encerra nada.
@@ -670,6 +707,7 @@ if(typeof document!=='undefined'){
     if(disparador)say('sistema',`disparador: a fala de ${disparador.de} vira pergunta disparadora pra ${p[0].nick||p[0].name}`,'sistema');
     outer:
     for(let r=0;r<rounds;r++){
+     sessao.rodada=r+1; atualizarContador();
      const tentaram=new Set();
      for(let idx=0;idx<p.length;idx++){
       const k=p[idx];
@@ -683,7 +721,7 @@ if(typeof document!=='undefined'){
         say('sistema',(k.nick||k.name)+' pulada sem gastar chamada — erro de '+(madameBloqueada(bloqueiosSessao,k)==='auth'?'chave':'navegador/CORS')+' nesta sessão; troque a chave dela pra voltar','sistema');
         continue;
       }
-      calls++; sessao.chamadas=calls; saveSessao(); tentaram.add(idx);
+      calls++; sessao.chamadas=calls; saveSessao(); atualizarContador(); tentaram.add(idx);
       const restantes=p.length-tentaram.size;
       say('sistema',`chamada ${calls}/${planned}: ${k.nick||k.name} está digitando… (gasta token da sua chave)`,'sistema');
       try{
@@ -707,7 +745,7 @@ if(typeof document!=='undefined'){
      }
     }
     if(sessao.parada==='conversando…'){sessao.parada='chamadas planejadas acabaram (rodadas completas, sem consenso)';saveSessao();}
-    setRunning(false); $('ask').disabled=false; setPararDisabled(true);
+    contadorModo=calls>0?'feito':'planejado'; setRunning(false); $('ask').disabled=false; setPararDisabled(true); atualizarContador();
   }
   // Interface organizada pelo agente: prévia não salva, aplicar salva
   // neste aparelho, desfazer volta ao anterior/padrão.
@@ -749,7 +787,7 @@ if(typeof document!=='undefined'){
   restaurarChaves();bindAgentInputs();renderPool();
   $('keys').addEventListener('input',()=>{renderPool();salvarChaves();});
   if($('abrir-chaves'))$('abrir-chaves').onclick=abrirChaves;
-  if($('tutorial-chaves'))$('tutorial-chaves').addEventListener('toggle',async e=>{if(!e.target.open)return;try{const m=await import('./tutorial-chaves.js?v=labs86');m.montarTutorialChaves(document);}catch{const c=$('tutorial-chaves-lista');if(c)c.textContent='Tutorial não carregou. Recarregue a página e tente de novo.';}});
+  if($('tutorial-chaves'))$('tutorial-chaves').addEventListener('toggle',async e=>{if(!e.target.open)return;try{const m=await import('./tutorial-chaves.js?v=labs87');m.montarTutorialChaves(document);}catch{const c=$('tutorial-chaves-lista');if(c)c.textContent='Tutorial não carregou. Recarregue a página e tente de novo.';}});
   if($('abrir-tutorial'))$('abrir-tutorial').onclick=()=>{const m=$('mais-opcoes');if(m)m.open=true;const t=$('tutorial-google');if(t){t.open=true;t.scrollIntoView({block:'start'});}};
   if($('apagar-chaves'))$('apagar-chaves').onclick=()=>{if(!confirm('Apagar todas as chaves guardadas neste aparelho?'))return;try{localStorage.removeItem(KEYS_STORE);}catch{}document.querySelectorAll('.agent-key,.agent-project').forEach(el=>el.value='');if($('keys'))$('keys').value='';if($('freellms-key'))$('freellms-key').value='';if($('proprio-chave'))$('proprio-chave').value='';bloqueiosSessao.clear();renderPool();const st=$('chaves-status');if(st)st.textContent='Chaves apagadas deste aparelho.';say('sistema','chaves apagadas deste aparelho','sistema');};
 
@@ -785,8 +823,9 @@ if(typeof document!=='undefined'){
   if($('humano-enviar'))$('humano-enviar').onclick=()=>{ const v=$('humano-input').value; if(decisaoEntradaHumano({rodando:running,texto:v})!=='nada')$('humano-input').value=''; entrarHumano(v); };
   $('send').onclick=()=>{ const v=$('msg').value.trim(); if(!v)return; $('msg').value=''; entrarHumano(v); };
   $('msg').addEventListener('keydown',e=>{ if(e.key==='Enter')$('send').click(); });
+  for(const id of ['rounds','maxcalls']){ const el=$(id); if(el)el.addEventListener('input',()=>{ if(!running)contadorModo='planejado'; atualizarContador(); }); }
   $('ask').onclick=()=>askAll();
-  if($('stop'))$('stop').onclick=()=>{ stopRequested=true; say('sistema','parar pedido — a chamada que já saiu pode terminar, nenhuma nova sai','sistema'); };
+  if($('stop'))$('stop').onclick=()=>{ stopRequested=true; atualizarContador(); say('sistema','parar pedido — a chamada que já saiu pode terminar, nenhuma nova sai','sistema'); };
   // Botões embaixo da caixa do assunto: copiar, colar, apagar, parar.
   // Apagar limpa SÓ a caixa — chave e log não são mexidos.
   const assuntoStatus=t=>{ const el=$('assunto-status'); if(el)el.textContent=t; };
@@ -870,12 +909,12 @@ if(typeof document!=='undefined'){
     if(decisao==='rodando'){ if(st)st.textContent='Conversa rodando — aperte Parar tudo primeiro, depois limpe o diálogo.'; return; }
     if(decisao==='vazio'){ if(st)st.textContent='O diálogo já está vazio — nada pra limpar.'; return; }
     if(!confirm('Limpar todo o diálogo ('+log.length+' mensagem(ns))?\n\nApaga a conversa da tela e a guardada neste aparelho (não volta ao reabrir), o rascunho do log e o resumo.\nNÃO apaga: suas chaves, o assunto nem o ZIP colocado.'))return;
-    log=[]; sessao={}; humanoPendente=null; logEditado=false;
+    log=[]; sessao={}; humanoPendente=null; logEditado=false; contadorModo='planejado';
     limparDialogoGuardado(localStorage);
     if($('log-edit'))$('log-edit').value='';
     if($('sum-texto'))$('sum-texto').value='';
     if($('sum-status'))$('sum-status').textContent='Sem resumo ainda. Logue uma madame, converse, e aperte Resumir.';
-    render();
+    render(); atualizarContador();
     if(st)st.textContent='Diálogo limpo. Chaves, assunto e ZIP ficaram.';
     $('limpar-dialogo')?.focus();
   };
@@ -1219,13 +1258,13 @@ if(typeof document!=='undefined'){
    if(mt){try{mt.checked=localStorage.getItem('sala-musica-on')!=='0';}catch{}
     let music=null,musicP=null;
     const loadMusic=()=>{if(music||musicP||!mt.checked)return;
-      musicP=import('./musica.js?v=labs86').then(m=>{music=m.createMusic({bgMount:$('music')});music.setEnabled(mt.checked);}).catch(()=>{});};
+      musicP=import('./musica.js?v=labs87').then(m=>{music=m.createMusic({bgMount:$('music')});music.setEnabled(mt.checked);}).catch(()=>{});};
     mt.onchange=()=>{try{localStorage.setItem('sala-musica-on',mt.checked?'1':'0');}catch{}
       if(mt.checked)loadMusic();else music?.setEnabled(false);};
     if(mt.checked){const idle=window.requestIdleCallback||(f=>setTimeout(f,1200));idle(loadMusic);
       const first=()=>{window.__interacted=true;loadMusic();
         for(const ev of['pointerdown','keydown'])window.removeEventListener(ev,first);};
       for(const ev of['pointerdown','keydown'])window.addEventListener(ev,first,{passive:true});}}}
-  renderPool(); render(); lines();
-  import('./atualizacao.js?v=labs86').then(m=>{m.restaurarRascunho();m.vigiarAtualizacao();}).catch(()=>{});
+  renderPool(); render(); lines(); atualizarContador();
+  import('./atualizacao.js?v=labs87').then(m=>{m.restaurarRascunho();m.vigiarAtualizacao();}).catch(()=>{});
 }
