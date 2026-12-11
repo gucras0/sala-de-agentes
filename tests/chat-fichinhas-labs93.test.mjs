@@ -56,4 +56,4 @@ for(const f of langs){
   const d=JSON.parse(readFileSync(new URL('../assets/i18n-chat/'+f,import.meta.url),'utf8'));
   for(const frag of frags)assert.ok(d[frag]&&(f==='pt.json'||d[frag]!==frag),`${f} sem tradução de "${frag}"`);
 }
-console.log('chat-fichinhas-labs101 ok');
+console.log('chat-fichinhas-labs102 ok');
