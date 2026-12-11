@@ -1,3 +1,6 @@
+## labs71 (11/12/2026)
+- [x] labs71 Sala nas 37 línguas: seletor pt→gn→en, RTL, 522 textos/língua, README/tutorial/changelog/tickets traduzidos. Android pendente.
+
 ## labs67 (11/12/2026)
 - [x] labs67 KISS radical: frente só assunto → madames logadas → abrir sala → copiar log; resto em Mais opções recolhido; tutorial dentro do app um toque; chaves guardadas no aparelho com apagar. Android pendente.
 
@@ -285,3 +288,19 @@ Sem implementar sem decisão do Gustavo.
 
 ## labs69 (11/12/2026)
 - [x] Toda a família Claude atual na Sala: Fable 5.2, Opus 5.5, Sonnet 5.5, Haiku 5.5 com IDs/preços oficiais Anthropic conferidos, aviso API paga sem grátis/trial, CORS navegador com bloqueio ZDR/CMEK possível. Mythos fora (verificadas). Android pendente de campo.
+
+## Perplexity 20 perguntas — propostas não adotadas (11/12/2026)
+- [ ] Propostas da Perplexity pras 20 perguntas (alma/legal/eficiência/cinemática) registradas no diário como NÃO adotadas: memória por assunto, tela Minha memória, Android antes da Libera, baseline 5 repetições, teto inicial 3 rodadas/6 chamadas (chute), fala a fala + Pular, vilarejo depois do Android. Nada vira regra sem Gustavo/medição.
+- [ ] Ordem de reuniões sugerida (opinião): 1) campo moto g15 + cinemática, 2) alma, 3) benchmark, 4) legal/Libera, 5) vilarejo. Escolha da primeira reunião continua do Gustavo.
+
+## Perplexity cluster/paralelo/OCR — 11/12/2026 (propostas não adotadas)
+- [ ] Propostas registradas no diário, nenhuma adotada: paraleliza rede, serializa CPU/memória; pipeline página a página hipótese de continuidade; feedback agregado opt-in em faixas sem identificar; ML depois de regra simples e volume provado; uma chave por provedor/pessoa sem contas p/ cota (conferir termos). Nada sem Gustavo/medição moto g15.
+- [ ] Experimento OCR 1 página decide cluster/paralelo: renderMs × reconhecerMs, t0–t5, gabarito, aba ≤5s/6s. Pergunta Perplexity pendente: medir só OCR sem tocar em chaves?
+
+## Decisão 11/12/2026 — cinemática primeiro
+- [x] Gustavo decidiu (02:37): primeira sessão de campo no moto g15 = cinemática da Sala, antes da ficha DÚVIDA-001 do Tradutor. Recomendação Qwen/Perplexity era opinião; decisão é dele.
+- [ ] Sessão de cinemática com critério escrito antes: conversa no meio da tela legível sem cansar a vista, todas as madames visíveis/enquadradas (câmera do vilarejo inclusa), copiar log 1 toque inteiro sem chave, fala a fala × tudo de uma vez, aba viva ≤5s/6s. Ata "não validado em campo" até passar. Sem empurrar se exausto/com dor de cabeça.
+- [ ] DÚVIDA-001 do Tradutor depois da cinemática, na ordem dele — não cancelada.
+
+## Qwen 02:38 — propostas não adotadas
+Ficha cinemática 10 itens (item log sem chave crítico), pré-registro benchmark n=5/Jaccard≥0,85/gabarito hash antes, alma campos mínimos, conferir script×iframe terceiros vs chave guardada. Decisão cinemática primeiro = Gustavo 02:37. Nada vira regra sem adoção/medição.

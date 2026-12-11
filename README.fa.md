@@ -120,3 +120,12 @@
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
 - Qwen (Alibaba)
+<!-- labs73-i18n -->
+## 💬 اتاق خانم‌ها — labs73
+
+[chat.html](https://gucras0.github.io/sala-de-agentes/chat.html) · [📖 آموزش Google — کلید رایگان و کل اتاق، گام‌به‌گام در گوشی](docs/i18n/fa.md) · [CHANGELOG.fa.md](CHANGELOG.fa.md)
+
+1. 🔑 ۱. گذاشتن APIهای من
+2. ✍️ ۲. نوشتن موضوع
+3. ▶ باز کردن اتاق: خودشان گفتگو می‌کنند
+4. 📋 کپی لاگ برای چسباندن به Muse

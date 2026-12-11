@@ -183,12 +183,74 @@ export function shade(hex,f){
  const c=v=>Math.max(0,Math.min(255,Math.round(v*f)));
  return `rgb(${c(n>>16&255)},${c(n>>8&255)},${c(n&255)})`;
 }
+// Câmera automática (Gustavo, 11/12/2026: "não dá pra ver" —
+// céu azul e casinha minúscula no rodapé; "reconhecimento pra
+// todas ficarem na câmera"): enquadra a cena inteira — blocos E
+// todas as agentes online — no centro do canvas, com o maior
+// zoom que couber. Segue as agentes: se elas andam pra borda, o
+// enquadramento recalcula e ninguém sai da câmera.
+export function voxelCameraFrame(world,players=[],{width=640,height=360}={}){
+ const unit=(x,y,z)=>[(x-z)/2,(x+z)/4-y*.775];
+ let minX=Infinity,maxX=-Infinity,minY=Infinity,maxY=-Infinity;
+ const grow=(x,y,rx,ry)=>{minX=Math.min(minX,x-rx);maxX=Math.max(maxX,x+rx);
+  minY=Math.min(minY,y-ry);maxY=Math.max(maxY,y+ry);};
+ for(const b of world?.cells?.values?.()||[]){const [x,y]=unit(b.x,b.y,b.z);grow(x,y,.55,.55);}
+ for(const p of players||[]){
+  if(!p?.online||!p.position||!Number.isFinite(p.position.x)||
+   !Number.isFinite(p.position.y)||!Number.isFinite(p.position.z))continue;
+  const [x,y]=unit(p.position.x,p.position.y+1,p.position.z);
+  grow(x,y,1.25,1.35); // cabeça, corpo e nome legível dentro do quadro
+ }
+ if(!Number.isFinite(minX)){minX=-3;maxX=3;minY=-2;maxY=2;}
+ const margin=Math.max(10,Math.min(24,width*.035));
+ const tw=Math.max(4,Math.min(72,(width-margin*2)/Math.max(1,maxX-minX),
+  (height-margin*2)/Math.max(1,maxY-minY)));
+ return {tw,th:tw/2,ox:width/2-(minX+maxX)/2*tw,
+  oy:height/2-(minY+maxY)/2*tw,margin,
+  bounds:{minX,maxX,minY,maxY}};
+}
+// Câmera na mão da pessoa (Gustavo 02:39: "pôr um jeito da pessoa
+// mexer a tela, pra baixo, pra cima, pro lado, pro outro, poder ver
+// cada coisa"): vista manual = zoom + deslocamento sobre o
+// enquadramento automático de todas. Sem vista (ou zoom 1 e pan 0),
+// vale a câmera automática que mantém todas no quadro; "Ver todas"
+// volta pra ela. Pan tem teto pra cena não sumir da tela.
+export const VOXEL_VIEW_DEFAULT=Object.freeze({zoom:1,panX:0,panY:0});
+export function clampVoxelView(view={},width=640,height=360){
+ const zoom=Math.max(.6,Math.min(4,Number.isFinite(view.zoom)?view.zoom:1));
+ const maxX=Math.max(80,width*.85),maxY=Math.max(60,height*.85);
+ const panX=Math.max(-maxX,Math.min(maxX,Number.isFinite(view.panX)?view.panX:0));
+ const panY=Math.max(-maxY,Math.min(maxY,Number.isFinite(view.panY)?view.panY:0));
+ return {zoom,panX,panY};
+}
+export function panVoxelView(view,dx,dy,width=640,height=360){
+ const v=clampVoxelView(view,width,height);
+ return clampVoxelView({zoom:v.zoom,panX:v.panX+(Number.isFinite(dx)?dx:0),
+  panY:v.panY+(Number.isFinite(dy)?dy:0)},width,height);
+}
+// Zoom em volta de um ponto da tela (pinça/roda): o ponto sob os
+// dedos fica no mesmo lugar, o resto cresce em volta dele.
+export function zoomVoxelViewAt(view,factor,cx,cy,width=640,height=360){
+ const v=clampVoxelView(view,width,height);
+ const zoom=Math.max(.6,Math.min(4,v.zoom*(Number.isFinite(factor)&&factor>0?factor:1)));
+ const ratio=zoom/v.zoom;
+ const px=Number.isFinite(cx)?cx:width/2,py=Number.isFinite(cy)?cy:height/2;
+ return clampVoxelView({zoom,
+  panX:px-width/2-(px-width/2-v.panX)*ratio,
+  panY:py-height/2-(py-height/2-v.panY)*ratio},width,height);
+}
 // Desenho isométrico leve: ordena por profundidade, pula cubo com
 // as três faces visíveis tampadas e desenha os jogadores no mundo.
-export function drawVoxels(ctx,world,players=[],{width=640,height=360,tick=0,camera='iso'}={}){
- const tw=Math.max(10,Math.min(30,width/26)),th=tw/2;
- const sway=camera==='mosca'?Math.sin(tick/2)*16:camera==='orbita'?Math.sin(tick/3)*22:0;
- const ox=width/2+sway,oy=height*.86;
+export function drawVoxels(ctx,world,players=[],{width=640,height=360,tick=0,camera='iso',playersOnTop=false,offsetY=0,view=null}={}){
+ const frame=voxelCameraFrame(world,players,{width,height});
+ const v=clampVoxelView(view||VOXEL_VIEW_DEFAULT,width,height);
+ const tw=Math.min(160,frame.tw*v.zoom),th=tw/2;
+ const swayMax=Math.min(16,frame.margin/2);
+ const sway=(camera==='mosca'?Math.sin(tick/2)*swayMax:
+  camera==='orbita'?Math.sin(tick/3)*swayMax:0)*v.zoom;
+ // zoom em volta do centro da área de desenho + pan da pessoa
+ const ox=width/2+(frame.ox-width/2)*v.zoom+v.panX+sway;
+ const oy=offsetY+height/2+(frame.oy-height/2)*v.zoom+v.panY;
  const proj=(x,y,z)=>[ox+(x-z)*tw/2,oy+(x+z)*th/2-y*th*1.55];
  // vidro é transparente: não tampa a face do vizinho
  const opaqueAt=(x,y,z)=>{const v=getVoxel(world,x,y,z);
@@ -205,22 +267,29 @@ export function drawVoxels(ctx,world,players=[],{width=640,height=360,tick=0,cam
     Number.isFinite(p.position.x)&&Number.isFinite(p.position.y)&&
     Number.isFinite(p.position.z))
    .map(p=>({depth:p.position.x+p.position.z,y:p.position.y,player:p})),
- ].sort((a,b)=>a.depth-b.depth||a.y-b.y);
+ ].sort((a,b)=>(playersOnTop?(a.player?1:0)-(b.player?1:0):0)||
+  a.depth-b.depth||a.y-b.y);
  let drawn=0;
  for(const item of queue){
   if(item.player){
    const p=item.player;
    const [cx,cy]=proj(p.position.x,p.position.y+1,p.position.z);
-   ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(cx,cy-th,Math.max(5,tw*.34),0,Math.PI*2);ctx.fill();
-   ctx.fillRect(cx-tw*.22,cy-th,tw*.44,th*1.15);
-   ctx.fillStyle='#fff';ctx.font='9px system-ui';ctx.textAlign='center';
-   ctx.fillText(p.username,cx,cy+th*1.7);
+   ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(cx,cy-th,Math.max(8,tw*.38),0,Math.PI*2);ctx.fill();
+   ctx.fillRect(cx-tw*.25,cy-th,tw*.5,th*1.35);
+   const fontPx=Math.max(12,Math.min(20,tw*.42));
+   ctx.font=`800 ${fontPx}px system-ui`;ctx.textAlign='center';
+   const label=String(p.username||'');
+   const labelW=Math.max(44,label.length*fontPx*.62+12);
+   ctx.fillStyle='rgba(0,0,0,.78)';
+   ctx.fillRect(cx-labelW/2,cy+th*.72,labelW,fontPx+8);
+   ctx.fillStyle='#fff';
+   ctx.fillText(label,cx,cy+th*.72+fontPx+2);
    continue;
   }
   const b=item.block;
   if(opaqueAt(b.x,b.y+1,b.z)&&opaqueAt(b.x+1,b.y,b.z)&&opaqueAt(b.x,b.y,b.z+1))continue;
   const [cx,cy]=proj(b.x,b.y,b.z);
-  if(cx<-tw||cx>width+tw||cy<-tw*2||cy>height+tw)continue;
+  if(cx<-tw||cx>width+tw||cy<offsetY-tw*2||cy>height+offsetY+tw)continue;
   const base=VOXEL_MATERIALS[b.material]||'#999999';
   poly([[cx,cy-th],[cx+tw/2,cy-th/2],[cx,cy],[cx-tw/2,cy-th/2]],shade(base,1.18));
   poly([[cx-tw/2,cy-th/2],[cx,cy],[cx,cy+th],[cx-tw/2,cy+th/2]],shade(base,.82));

@@ -120,3 +120,12 @@ AI มีค่าใช้จ่ายเปียโนสองหลัง�
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
 - Qwen (Alibaba)
+<!-- labs73-i18n -->
+## 💬 ห้องของเหล่ามาดาม — labs73
+
+[chat.html](https://gucras0.github.io/sala-de-agentes/chat.html) · [📖 บทสอน Google — คีย์ฟรีและห้องทั้งหมด ทีละขั้นบนมือถือ](docs/i18n/th.md) · [CHANGELOG.th.md](CHANGELOG.th.md)
+
+1. 🔑 1. ใส่ API ของฉัน
+2. ✍️ 2. เขียนหัวข้อ
+3. ▶ เปิดห้อง: พวกเธอคุยกันเอง
+4. 📋 คัดลอก log ไปวางให้ Muse

@@ -120,3 +120,12 @@ Rubik's Cube Human Rights का एक प्रोजेक्ट। ओपन
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
 - Qwen (Alibaba)
+<!-- labs73-i18n -->
+## 💬 महिलाओं का कक्ष — labs73
+
+[chat.html](https://gucras0.github.io/sala-de-agentes/chat.html) · [📖 Google ट्यूटोरियल — मुफ़्त कुंजी और पूरा कक्ष, फ़ोन पर चरण-दर-चरण](docs/i18n/hi.md) · [CHANGELOG.hi.md](CHANGELOG.hi.md)
+
+1. 🔑 1. मेरे API डालना
+2. ✍️ 2. विषय लिखना
+3. ▶ कक्ष खोलें: वे खुद बात करती हैं
+4. 📋 Muse को चिपकाने के लिए लॉग कॉपी करें

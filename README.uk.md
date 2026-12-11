@@ -120,3 +120,12 @@
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
 - Qwen (Alibaba)
+<!-- labs73-i18n -->
+## 💬 Кімната пані — labs73
+
+[chat.html](https://gucras0.github.io/sala-de-agentes/chat.html) · [📖 Посібник Google — безкоштовний ключ і вся Sala, крок за кроком на телефоні](docs/i18n/uk.md) · [CHANGELOG.uk.md](CHANGELOG.uk.md)
+
+1. 🔑 1. Вставити мої API
+2. ✍️ 2. Написати тему
+3. ▶ Відкрити кімнату: вони розмовляють самі
+4. 📋 Скопіювати журнал, щоб вставити Muse

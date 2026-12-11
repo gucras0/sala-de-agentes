@@ -120,3 +120,12 @@
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
 - Qwen (Alibaba)
+<!-- labs73-i18n -->
+## 💬 غرفة السيدات — labs73
+
+[chat.html](https://gucras0.github.io/sala-de-agentes/chat.html) · [📖 درس Google — مفتاح مجاني والغرفة كلها، خطوة بخطوة على الهاتف](docs/i18n/ar.md) · [CHANGELOG.ar.md](CHANGELOG.ar.md)
+
+1. 🔑 1. وضع واجهات API الخاصة بي
+2. ✍️ 2. كتابة الموضوع
+3. ▶ افتح الغرفة: يتحدثن وحدهن
+4. 📋 انسخ السجل للصقه لـ Muse
