@@ -89,6 +89,15 @@ export function decisaoAposConclusao({conclusao=null,restantes=0,chamadas=0,teto
  if(conclusao!=='resolvido'&&conclusao!=='medir no aparelho'&&conclusao!=='decisao do gustavo')return 'seguir';
  return (restantes>0&&chamadas<teto)?'disparar':'parar';
 }
+// Humano entra depois (Gustavo 11/12/2026): caixa visível pra
+// colocar input no meio/fim e continuar interagindo. Conversando,
+// o texto entra como turno humano entre chamadas/rodadas e as
+// madames respondem dentro do teto; parada, o botão reabre a sala
+// com o texto como novo turno humano. Parar tudo segue mandando.
+export function decisaoEntradaHumano({rodando=false,texto=''}={}){
+ if(!String(texto||'').trim())return 'nada';
+ return rodando?'enfileirar':'continuar';
+}
 export function disparadorPrompt({conclusao='',de='',para=''}={}){
  return `Pergunta disparadora pra você, ${para||'próxima madame'}: ${de||'a madame anterior'} concluiu "${conclusao}" — trate o que ela disse como uma pergunta disparadora, não como ponto final. O que mais você pode dizer e contribuir pro assunto, pra conversa? Traga contribuição nova: confirme com prova, discorde com prova ou complete o elo que falta. Não repita o que já foi dito (anti-eco): repetir encerra a conversa. Se nada novo houver, diga isso em uma linha.`;
 }
@@ -530,8 +539,8 @@ if(typeof document!=='undefined'){
     document.querySelector('.agents').append(div);$('proprio-chave').value='';bindAgentInputs(div);renderPool();salvarChaves();
     say('sistema',v.nick+' ('+v.name+', '+v.model+') entrou na sala com sua chave','sistema');
   });
-  let stopRequested=false;
-  async function askAll(){
+  let stopRequested=false; let humanoPendente=null;
+  async function askAll(textoHumano=''){
     if(running)return;
     const p=pool().filter(k=>k.provider);
     if(!p.length){ say('sistema','coloque pelo menos uma API no campo dela pra logar uma madame — ou veja a demo simulada, sem chave','sistema'); return; }
@@ -540,7 +549,7 @@ if(typeof document!=='undefined'){
     const planned=Math.min(maxCalls,rounds*p.length);
     if($('modo-restrito')?.checked){ say('sistema','modo restrito/Missão ligado: nada sai do aparelho, então nenhuma madame externa chamou API. Desligue só se o assunto puder sair.','sistema'); return; }
     if(!confirm(`As madames vão conversar: até ${planned} chamada(s) (${p.length} IA(s) × ${rounds} rodada(s), teto ${maxCalls}). O assunto, a ficha e as falas SAEM do aparelho pros provedores: ${p.map(k=>k.nick||k.name).join(', ')}. Sem chave, livro restrito ou documento pessoal. Cada chamada gasta token da sua chave. Começar?`))return;
-    const assunto=($('assunto')?.value||'').trim();
+    const assunto=(String(textoHumano||'').trim()||($('assunto')?.value||'').trim());
     sessao={versao:CHAT_VERSION,quando:new Date().toISOString(),assunto,ficha:($('ficha')?.value||'').trim(),agentes:p.map(k=>({nick:k.nick||k.name,name:k.name})),rodadas:rounds,planejadas:planned,teto:maxCalls,chamadas:0,parada:'conversando…',conclusao:''}; saveSessao();
     if(assunto&&log[log.length-1]?.text!==assunto)say($('nick').value||'gustavo',assunto);
     const campos=$('campos-api'); if(campos)campos.open=false; const mc=$('madames-chaves'); if(mc)mc.open=false; $('chatlog')?.scrollIntoView({block:'start'});
@@ -556,6 +565,7 @@ if(typeof document!=='undefined'){
       const k=p[idx];
       if(stopRequested){ sessao.parada='parado pelo Gustavo (Parar tudo)'; saveSessao(); say('sistema','parado por você — nenhuma chamada nova saiu','sistema'); break outer; }
       if(calls>=maxCalls){ sessao.parada='teto de chamadas atingido'+(disparador?' (sem consenso: nem todas falaram)':''); saveSessao(); say('sistema',`teto de ${maxCalls} chamada(s) atingido — conversa parada pelo freio`,'sistema'); break outer; }
+      if(humanoPendente){ say($('nick').value||'gustavo',humanoPendente); humanoPendente=null; disparador=null; say('sistema','você entrou na conversa — as madames respondem a você dentro do teto','sistema'); }
       calls++; sessao.chamadas=calls; saveSessao(); tentaram.add(idx);
       const restantes=p.length-tentaram.size;
       say('sistema',`chamada ${calls}/${planned}: ${k.nick||k.name} está digitando… (gasta token da sua chave)`,'sistema');
@@ -643,9 +653,18 @@ if(typeof document!=='undefined'){
   if($('tutorial-chaves'))$('tutorial-chaves').addEventListener('toggle',async e=>{if(!e.target.open)return;try{const m=await import('./tutorial-chaves.js?v=labs79');m.montarTutorialChaves(document);}catch{const c=$('tutorial-chaves-lista');if(c)c.textContent='Tutorial não carregou. Recarregue a página e tente de novo.';}});
   if($('abrir-tutorial'))$('abrir-tutorial').onclick=()=>{const m=$('mais-opcoes');if(m)m.open=true;const t=$('tutorial-google');if(t){t.open=true;t.scrollIntoView({block:'start'});}};
   if($('apagar-chaves'))$('apagar-chaves').onclick=()=>{if(!confirm('Apagar todas as chaves guardadas neste aparelho?'))return;try{localStorage.removeItem(KEYS_STORE);}catch{}document.querySelectorAll('.agent-key,.agent-project').forEach(el=>el.value='');if($('keys'))$('keys').value='';if($('freellms-key'))$('freellms-key').value='';if($('proprio-chave'))$('proprio-chave').value='';renderPool();const st=$('chaves-status');if(st)st.textContent='Chaves apagadas deste aparelho.';say('sistema','chaves apagadas deste aparelho','sistema');};
-  $('send').onclick=()=>{ const v=$('msg').value.trim(); if(!v)return; say($('nick').value||'gustavo',v); $('msg').value=''; };
+  const entrarHumano=v=>{
+    const decisao=decisaoEntradaHumano({rodando:running,texto:v});
+    const st=$('humano-status');
+    if(decisao==='nada'){ if(st)st.textContent='Escreva alguma coisa pra entrar na conversa.'; return; }
+    if(decisao==='enfileirar'){ humanoPendente=v.trim(); if(st)st.textContent='Guardado: você entra entre uma fala e outra, dentro do teto. Parar tudo cancela as próximas chamadas.'; return; }
+    if(st)st.textContent='Você entrou — reabrindo a sala pra elas responderem dentro do teto.';
+    askAll(v.trim());
+  };
+  if($('humano-enviar'))$('humano-enviar').onclick=()=>{ const v=$('humano-input').value; if(decisaoEntradaHumano({rodando:running,texto:v})!=='nada')$('humano-input').value=''; entrarHumano(v); };
+  $('send').onclick=()=>{ const v=$('msg').value.trim(); if(!v)return; $('msg').value=''; entrarHumano(v); };
   $('msg').addEventListener('keydown',e=>{ if(e.key==='Enter')$('send').click(); });
-  $('ask').onclick=askAll;
+  $('ask').onclick=()=>askAll();
   if($('stop'))$('stop').onclick=()=>{ stopRequested=true; say('sistema','parar pedido — a chamada que já saiu pode terminar, nenhuma nova sai','sistema'); };
   // Botões embaixo da caixa do assunto: copiar, colar, apagar, parar.
   // Apagar limpa SÓ a caixa — chave e log não são mexidos.
