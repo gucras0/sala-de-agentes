@@ -8,7 +8,7 @@
 // o cache do navegador não têm assinatura da Sala (limite dito no
 // tutorial). Erro sobe honesto —
 // este worker nunca chama API de empresa.
-import { MODELOS_LOCAIS, carregarMotorVerificado } from './madame-local.js?v=labs122';
+import { MODELOS_LOCAIS, carregarMotorVerificado } from './madame-local.js?v=labs123';
 
 let webllm = null, engine = null, modeloAtual = '';
 const permitido = (modelId) => MODELOS_LOCAIS.some(m => m.modelId === modelId);

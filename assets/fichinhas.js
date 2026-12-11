@@ -164,9 +164,16 @@ export function registrarChamadaComCap(store,grupo,{capDia=CAP_DIA_PADRAO,capJan
   if(!pre.ok)throw Object.assign(new Error(pre.motivo==='cap-janela'
     ?'pausa de segurança: teto de chamadas na última hora neste aparelho — nenhuma chamada saiu'
     :'pausa de segurança: teto do dia desta chave/empresa neste aparelho — nenhuma chamada saiu'),
-    {name:'CapLocalError',motivo:pre.motivo});
+    {name:'CapLocalError',code:'CAP_LOCAL',motivo:pre.motivo});
+  const antesBolso=lerOrcamentoBolso(store,grupo,agora);
   registrarChamadaDia(store,agora);
   const bolso=registrarChamadaBolso(store,grupo,agora);
   const janela=registrarChamadaJanela(store,agora.getTime());
+  // Q1/Q2: setItem engolido (storage cheio/modo privado) fazia o
+  // contador mentir "salvou" e o cap furava silencioso no próximo
+  // call. Verifica a escrita: não salvou, lança e a chamada não sai.
+  if(lerOrcamentoBolso(store,grupo,agora)<=antesBolso)
+    throw Object.assign(new Error('storage não salvou o contador (cheio/modo privado) — cap não garantido; nenhuma chamada saiu'),
+      {name:'StorageNaoSalvouError',code:'STORAGE_NAO_SALVOU'});
   return {bolso,janela};
 }

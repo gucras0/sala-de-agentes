@@ -23,4 +23,4 @@ for (const c of ['a\r\nb  \n\n','  x  ','','tabela\t| col\n','verso\nlinha\nlinh
   assert.equal(sanitizeTicket(sanitizeTicket(c)), sanitizeTicket(c), JSON.stringify(c));
 assert.ok(sanitizeTicket('tabela\t| col').includes('|'));
 assert.ok(sanitizeTicket('verso\nlinha').includes('\n'));
-console.log('arquitetura d7-d10 labs122 ok');
+console.log('arquitetura d7-d10 labs123 ok');

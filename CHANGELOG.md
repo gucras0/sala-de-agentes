@@ -1,3 +1,8 @@
+## labs123 — 11/12/2026
+
+- PT: labs123 — Q1–Q6 da auditoria: erro de cap reconhecido no chat (`CapLocalError`/`CAP_LOCAL`, antes caía no caminho genérico), chamada bloqueada pelo cap não conta no contador (pré-checagem antes de contar, outra assume), storage que não salvou o contador lança `StorageNaoSalvouError` em vez de mentir "salvou" (cap por bolso mantido, decisão atual), idle timeout longo no carregar da madame local (10× o do gerar; mudo total não pendura a fila) e aviso "baixando de novo" quando o cache foi despejado. Teste vermelho antes/verde depois (`chat-q1q6-labs123`). Tickets conferidos antes (#1–#7, topo #7). Android/moto g15 não validado sem campo novo.
+- EN: labs123 — cap error recognized in chat, cap-blocked calls no longer counted, unsaved counter storage throws instead of lying, long idle timeout while loading the local model, and a "downloading again" notice when cache was evicted. Android unproven.
+
 ## labs122 — 11/12/2026
 
 - PT: labs122 — D7–D10: escola registra com o mesmo cap que lança (dia+bolso+janela) da conversa/benchmark/sumarizadora/teste de chave; teste de arquitetura proíbe fetch direto fora de escola.js; sanitizer idempotente. Android não validado sem campo novo.

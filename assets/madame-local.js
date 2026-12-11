@@ -192,7 +192,7 @@ export function criarClienteMadameLocal({ WorkerImpl = globalThis.Worker, worker
     if (worker) return worker;
     if (typeof WorkerImpl !== 'function')
       throw new Error('este navegador não tem Web Worker — a madame local não roda aqui; nenhuma API externa foi chamada');
-    const w = new WorkerImpl(workerUrl || new URL('./madame-local-worker.js?v=labs122', import.meta.url),
+    const w = new WorkerImpl(workerUrl || new URL('./madame-local-worker.js?v=labs123', import.meta.url),
       { type: 'module' });
     worker = w;
     w.onmessage = (e) => {
@@ -287,16 +287,22 @@ export function criarClienteMadameLocal({ WorkerImpl = globalThis.Worker, worker
         try { w = garantirWorker(); } catch (e) { assentar(reject, e); return; }
         estado.wAtual = w;
         const armarOcioso = () => {
-          if (tipo !== 'gerar' || !(ociosoMs > 0) || estado.assentada) return;
+          // Q4: gerar 30s sem sinal; carregar (download/compilação
+          // de shader) teto longo 10x — mudo total não pendura a
+          // fila pra sempre, mas download lento legítimo não morre
+          // no teto do gerar. Progresso rearma nos dois.
+          const msEfetivo = tipo === 'gerar' ? ociosoMs
+            : tipo === 'carregar' ? ociosoMs * 10 : 0;
+          if (!(msEfetivo > 0) || estado.assentada) return;
           if (estado.timerOcioso != null) { try { cancelarTimer(estado.timerOcioso); } catch {} }
           estado.timerOcioso = agendar(() => {
             estado.timerOcioso = null;
             if (estado.assentada || !estado.wAtual) return;
             encerrarGeracao(estado.wAtual, Object.assign(
-              new Error('sem sinal do modelo local por ' + Math.round(ociosoMs / 1000) +
-                's — worker travado antes do primeiro pedaço ou entre pedaços; desliguei o worker pra fila não travar. Nenhuma API externa foi chamada'),
+              new Error('sem sinal do modelo local por ' + Math.round(msEfetivo / 1000) +
+                's (' + tipo + ') — worker travado; desliguei o worker pra fila não travar. Nenhuma API externa foi chamada'),
               { name: 'IdleTimeoutError' }));
-          }, ociosoMs);
+          }, msEfetivo);
         };
         pendentes.set(id, {
           sinalDeVida: armarOcioso,
