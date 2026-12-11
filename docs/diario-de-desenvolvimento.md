@@ -1006,3 +1006,80 @@ Fontes novas: Cheng et al. 2023 batch prompting, Google cache oficial, Li et al.
 
 ## labs100 — usage/cache
 Problema: Anthropic apontou usage não lido; auditoria achou leitura parcial labs95, faltava total_cached_tokens, prompt/resposta guardados e critério cache>0 explícito. Decisão: ler campos, guardar, dizer acertou/não/sem prova. Alternativa estimativa recusada como prova. Teste chat-usage-cache-labs100. Limite: campo moto g15 pendente, cache não reduz requisição.
+
+## 11/12/2026 09:36–09:37 — Dia inteiro, cloud e correção Anthropic (entrada incorporada sem duplicar)
+Data: 11/12/2026, 09:36–09:37 America/Sao_Paulo.
+
+## Meta declarada por Gustavo
+
+Gustavo declarou que a meta é continuar pensando num jeito de fazer as pessoas passarem o dia inteiro no site da Sala de Agentes, ouvindo a música dele. Nas palavras dele: “É a meta do milênio, a gente tá aqui no congresso da IBM”. Ele pediu revisão bibliográfica disso e ajuda para formular perguntas que tirem mais informação das outras IAs. Também perguntou o que dá para fazer com cloud e pediu explicitamente para colocar tudo no diário de desenvolvimento.
+
+## Correção da Anthropic sobre labs101
+
+A Anthropic leu o código labs101, commit `1d302a8`, não rodou no celular e relatou 159 de 160 testes passando, sem ver qual falhou.
+
+Ela corrigiu a análise anterior: se o site é para as pessoas ficarem olhando, e não conversarem com a IA, os riscos diminuem. Quem só assiste não digita nada e não manda texto a provedor nenhum; a moderação fica com quem escolhe o que passa. O desenho de espectador é mais seguro que o de conversa. Ela continuou contra o rótulo “clínica/reabilitação” e registrou que não existe prova de que ficar olhando IA conversar muda alguém; isso é hipótese.
+
+Fatos relatados por ela no código:
+
+- labs101 gera a rodada inteira numa chamada, com uma madame escrevendo as falas das outras em formato `=== NOME ===`, rodízio entre empresas e log honesto de vozes representadas. Corta requisições por construção; “mesmo resultado” continua hipótese até medição 3 e 3.
+- A demo sem chave tem 10 falas fixas sobre o próprio projeto, repetidas a cada 10 passos; para o dia inteiro, enjoa em minutos. O selo “AO VIVO · DEMO” pode confundir e deve virar só “DEMO”.
+- Não havia reprise de conversa das madames no código lido; só reprise do vilarejo/voxel. A reprise é o item que dá o dia inteiro a custo zero de requisição.
+- Conversa gravada precisa ser curada antes: sem chave, sem nome, sem texto de terceiros.
+- O contador opt-in com faixas de tempo de sessão pode mostrar se alguém fica, sem rastreio.
+
+Critério proposto antes da mudança: botão “Ver conversa gravada” reproduz JSON em ritmo humano, selo “gravada, não ao vivo” sempre visível, roda 5 minutos sem chamada de rede e com contador de chamadas em 0. Depois de publicar, o contador opt-in mostra se alguém fica mais de 5 minutos; se ninguém fica, o formato ou o conteúdo não serve.
+
+## Cloud: possibilidades e limites formulados pela Muse
+
+Atribuição corrigida em 11/12/2026 após conferência da Anthropic: esta seção não é da Anthropic. Gustavo perguntou o que dá para fazer com cloud; a Muse formulou as possibilidades e limites abaixo. A Anthropic depois apenas observou, pelo código, que a Sala já usa Worker na Cloudflare para o contador opt-in e que, para reprise gravada, o GitHub Pages em princípio basta, dependendo dos limites oficiais de tamanho e banda.
+
+- O site já está em cloud estática no GitHub Pages.
+- Cloud pode guardar biblioteca de reprises, gerar conversa nova de vez em quando para curadoria e reprise, manter contador agregado opt-in e, depois, sala compartilhada.
+- Cloud não cria fala grátis do nada: gerar no servidor gasta chave/cota de alguém e abre custo e abuso.
+- Caminho preferido discutido: gerar uma vez, curar, reprise para todos a custo zero de requisição, com a música de Gustavo rolando.
+- Não fingir ao vivo, não burlar cota, não prometer reabilitação.
+
+## Trabalho disparado
+
+- Frente de reprise gravada já rodando; recebeu a correção do selo da demo e o critério de 5 minutos/contador 0.
+- Frente de alinhamento de versão/testes já rodando; recebeu o relato 159/160 para identificar a falha restante.
+- Revisão bibliográfica dia inteiro + cloud e próximo input para as outras IAs disparados, com a pergunta permanente: “o que a gente não está vendo nesse negócio?”
+- Esta entrada deve ser incorporada ao diário oficial da Sala sem duplicar, coordenando com as frentes paralelas antes da publicação final.
+
+## Complemento pronto para incorporar sem duplicar
+
+Revisão bibliográfica + cloud concluída em `~/workspace/your_files/revisao-bibliografica-dia-inteiro-sala-cloud.md`; próximo input em `~/workspace/your_files/input-anthropic-dia-inteiro-cloud.md`; pacote com revisão, input e código real em `~/workspace/your_files/pacote-anthropic-dia-inteiro-cloud.zip`. Palavra final: `FIM-ANTHROPIC-DIA-INTEIRO-CLOUD`. Assunto curto: “Analisem o ZIP: dia inteiro na Sala com reprise, música e cloud, o que não estamos vendo?”
+
+Conclusão registrada: cloud não cria fala grátis; GitHub Pages já é cloud estática; caminho preferido é gerar uma vez com teto, curar, publicar reprise JSON rotulada “gravada, não ao vivo” e medir permanência só com opt-in agregado. Worker/KV/R2/D1/Durable Objects/Queues/Cron/push/sincronizar alma só depois de medição provar necessidade. Geração agendada, se um dia aprovada, é rascunho com teto duro e kill switch, fila e curadoria humana antes de publicar; chave de usuário nunca no servidor. Sala compartilhada ao vivo é outro produto, com moderação/custo/abuso próprios.
+
+Fatos de código lidos sem editar a árvore: batch labs101 corta requisição por construção e “mesmo resultado” segue hipótese 3×; demo tem 10 falas fixas; reprise local labs102 em andamento guarda conversa do próprio aparelho saneada e rotulada, ainda não é biblioteca pública curada; contador opt-in para em `5min-mais` e ainda não conta clique na reprise, logo não mede dia inteiro nem atenção. Literatura sustenta mídia lenta/ambiente, cautela com música com letra durante leitura, variedade contra repetição contínua, agentes com memória como desenho assistível, risco parassocial em companhia íntima, curadoria contra risco ao vivo e retenção sem dark pattern. Não sustenta clínica/reabilitação, foco garantido, consciência ou permanência automática.
+
+Ordem: reprise curada estática → critério 5 minutos, chamadas de IA 0, selo visível, parar fácil → medição opt-in com ação/faixas de reprise → biblioteca pequena → cloud de arquivo só se limite apertar → geração agendada curada só com custo aprovado → sala ao vivo só se presença simultânea for pedido provado.
+
+Coordenação: diário oficial conferido em leitura; topo ainda labs101 e esta entrada ainda não consta. Árvore local já em labs102 com frentes reprise/versão em andamento, por isso esta entrada não foi inserida diretamente para não duplicar nem atropelar publicação. Incorporar uma única vez quando a árvore estiver livre, junto da versão que publicar reprise/medição ou como entrada de pesquisa sem bump.
+
+## Segunda conferência da Anthropic e pergunta de medida
+
+A Anthropic leu esta entrada e confirmou a correção do espectador, os fatos labs101 e o critério de 5 minutos/contador 0. Ela apontou que a seção de cloud não era dela; a atribuição foi corrigida acima. Ela não escreveu no repositório, por acesso somente leitura.
+
+Precedente citado por ela, a verificar na fonte antes de tratar como fato fechado: *Nothing, Forever*, paródia de Seinfeld gerada por IA na Twitch, suspensa por 14 dias após piadas transfóbicas; segundo os criadores citados pelo TechCrunch em 2023, houve problema no modelo principal, troca de modelo e falha em reaplicar a moderação. Relevância para a Sala: labs101 roda a geração entre empresas com filtros diferentes; em transmissão pública contínua, isso é ponto frágil. Reforça gerar, curar e só então reproduzir.
+
+A Anthropic declarou não ter lido estudo sobre tempo no site e bem-estar, só títulos em busca; portanto não afirmou conclusão.
+
+Pergunta aberta dela, registrada como pergunta e não conclusão: a meta de tempo no site mede atenção, não melhora; o público que Gustavo quer ajudar pode ser justamente o mais prejudicado por ficar horas online. Que medida mostraria que o site faz bem a alguém, em vez de só prendê-lo? Decisão de Gustavo pendente.
+
+Perguntas dela para as outras IAs, sempre com fonte autor/ano/link e fato separado de hipótese:
+
+1. Evidência sobre tempo em sites e bem-estar, especialmente comunidades anônimas; que medida é melhor que tempo de sessão?
+2. Outras transmissões contínuas de IA, como moderaram e o que deu errado?
+3. Regras atuais de autoplay de áudio no Chrome Android e iOS, e o que muda com música incorporada do YouTube?
+4. Direitos e licenças da música de um autor tocada num site AGPL?
+5. Limites oficiais do GitHub Pages para guardar muitas reprises e quando outra hospedagem seria necessária?
+
+## labs102 — reprise de conversa gravada + selo DEMO (11/12/2026, 09:32 -03)
+- **Problema:** cota do dia do Gemini acabou (500/dia, volta em ~20h); quem só quer olhar as madames conversando e ouvir a música fica sem nada por 20 horas. Demo sem chave tinha 10 falas fixas e selo "AO VIVO · DEMO" que pode confundir (correção Anthropic).
+- **Decisão:** reprise gravada rotulada sempre "Conversa gravada — não é ao vivo. Sem chave, sem chamada, sem gastar fichinha." Módulo `assets/reprise.js` sem fetch/XHR/WebSocket (zero requisição por construção): conteúdo curado original de 12 falas (sem nome, sem chave, sem texto de terceiros) quando não há conversa guardada; botão guardar a conversa atual saneada (saneador tira chave de provedor/Bearer/e-mail/CPF/telefone, falas de sistema fora, teto 100 falas) só neste aparelho; apagar remove; ritmo humano 1,2–4s por fala; repete em laço até Parar. Selo da demo vira só "DEMO" nas 37 línguas. Alternativas descartadas: fingir ao vivo (mentira), gerar no servidor/cloud (gasta chave/cota de alguém, custo/abuso), reprise sem saneador (risco de chave guardada). Cloud segue: Pages estático; biblioteca de reprises/contador opt-in depois, sem prometer reabilitação nem retenção sem contador opt-in/campo.
+- **Implementação:** caixa #reprise abaixo do limpar diálogo, 4 botões, status e log próprios; 10 strings novas nas 37 línguas (846 chat; gn/tup/sux melhor esforço); bump labs102. Tickets #1–#7 conferidos antes, todos do Gustavo, nenhum estranho. Backup `~/workspace/backups/sala-pre-labs102-reprise-20261211-0932.tgz`.
+- **Testes:** `tests/chat-reprise-labs102.test.mjs` (saneador, sistema fora, ritmo, guardar/ler/apagar, zero rede no módulo, selo DEMO sem AO VIVO, 37 línguas 846) + CI local inteiro.
+- **Limite honesto:** Android/moto g15 não validado. Critério de campo: abrir link de sempre, ver labs102, tocar "Ver uma conversa gravada", deixar 5 minutos, contador de chamadas em 0, selo gravada sempre visível, Parar para e Apagar remove a guardada. Retenção (ficar o dia inteiro) é hipótese — só contador opt-in/campo prova; não declarar sem isso.
