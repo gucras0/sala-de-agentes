@@ -1,3 +1,7 @@
+## labs104 — 11/12/2026
+- EN: labs104 — Madame Meta / Muse Spark field: own API key field, muse-spark-1.3, official api.meta.ai endpoint, LLM_ key detection and meta: prefix, sanitizers, tutorial, honest pay-as-you-go pricing, 37 languages. Browser CORS and Android unproven without field test.
+- EN: labs104 quota audit fixes: useful requests split from useful speeches (batch 1 call/3 voices = 1 useful request), empty/off-format replies count as waste, same-denominator summary, decide on clean debates, before/after never mixes batch with normal, batch generator quota death hands the round to another company inside the ceiling, daily budget counts conversation/summary/benchmark/key test/interface after local validation.
+
 ## labs103 — 11/12/2026
 - EN: labs103 — version aligned in one place (CHAT_VERSION) and tests no longer pin version/string counts, only to measure quota saving 3x3. Site unchanged in scope per Gustavo. Android unproven.
 
