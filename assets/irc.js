@@ -66,7 +66,8 @@ export function sanitizeIrcLine(text){
   .replace(/hf_[\w]{10,}/g,'[chave apagada]')
   .replace(/\b[\w-]{3,}(?:\*{3,}|[•·]{3,})[\w-]+\b/g,'[chave apagada]')
   .replace(/(^|\s)(?:\*{3,}|[•·]{3,})[\w-]{3,}\b/g,'$1[chave apagada]')
-  .replace(/((?:incorrect|invalid) api key(?: provided)?|api key not valid|chave(?: de api)? (?:inválida|incorreta))(\s*:\s*)\S+/gi,'$1$2[chave apagada]')
+  .replace(/((?:incorrect|invalid) api key(?: provided)?|api key not valid|chave(?: de api)? (?:inválida|incorreta))(\s*:\s*)(?!\[chave apagada\])\S+/gi,'$1$2[chave apagada]')
+  .replace(/\[chave apagada\](?:\s*apagada\])+/g,'[chave apagada]')
   .replace(/([?&](?:api[_-]?key|key|token|secret|password|passwd|auth|access_token)=)[^&\s]+/gi,'$1[chave apagada]')
   .replace(/\s+/g,' ').trim();
 }

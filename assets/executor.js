@@ -4,13 +4,13 @@
 // cota, bloqueio de sessão nem próxima madame: isso é orquestração
 // do chat.js com planner + espera-cota. Erro do provedor sobe
 // intacto (status/mensagem) pra decisão de cota não mudar.
-import { parseBatch } from './batch-rodada.js?v=labs117';
+import { parseBatch } from './batch-rodada.js?v=labs118';
 
 // tipo: 'util' | 'vazio' | 'formato' | 'eco'
 // vozes: batch parseado ou [{nome,texto}] da madame; null em
 // vazio/formato/eco. uso: usage real informado pelo provedor.
 export async function executarTentativa({madame={},prompt='',batch=false,
-  nomes=[],said=[],callProvider,signal=null,onChamada=null,podeChamar=null,
+  nomes=[],said=[],callProvider,signal=null,onChamada=null,onProgress=null,podeChamar=null,
   isEcho=()=>false}={}){
   if(typeof callProvider!=='function')throw new Error('executor sem callProvider injetado');
   // Breaker local antes do provedor: cap estourado = 0 chamada,
@@ -23,7 +23,7 @@ export async function executarTentativa({madame={},prompt='',batch=false,
     apiKey:madame.key,model:madame.model,endpoint:madame.endpoint,
     projectId:madame.projectId,prompt,signal,
     maxTokens:batch?4000:2000,
-    onUsage:u=>{uso=u;},onChamada});
+    onUsage:u=>{uso=u;},onChamada,onProgress});
   if(isEcho(text,said))return {tipo:'eco',text,vozes:null,uso};
   const vozes=batch?parseBatch(text,nomes):null;
   const vazio=!String(text||'').trim();

@@ -1,4 +1,4 @@
-// Madame Local (labs117, pedido do Gustavo): IA gratuita rodada no
+// Madame Local (labs118, pedido do Gustavo): IA gratuita rodada no
 // próprio computador/celular, via WebLLM + WebGPU, num Web Worker
 // isolado. Desligada por padrão: nada baixa sem a pessoa apertar o
 // botão "De graça, sem fichinha", escolher o modelo e confirmar o
@@ -21,7 +21,7 @@ export const WEBLLM_VERSAO = '0.2.89';
 // o SHA-256 fixado abaixo ANTES de importar: baixou, conferiu,
 // importou via blob. Divergiu: erro honesto, nada executa. Self-host
 // dos 6,8 MB no repo foi descartado por ora: incha clone/Pages e a
-// publicação labs117 já estourou 413 em lotes; hash fixado dá a
+// publicação labs118 já estourou 413 em lotes; hash fixado dá a
 // integridade sem vendorizar. Pesos do modelo continuam vindo do
 // Hugging Face pelo próprio WebLLM. Limite honesto: o WebLLM
 // 0.2.89 aceita integridade opcional pra config/WASM/tokenizer,
@@ -107,16 +107,20 @@ export async function detectarWebGPU(nav = globalThis.navigator) {
   return { ok: true, webgpu: true, shaderF16: true,
     motivo: 'WebGPU com shader-f16 detectado, sem baixar nada' };
 }
-// Contexto do modelo pequeno é 4k tokens: prompt gigante (mula/ZIP/
-// log) é cortado com marca honesta, guardando começo e fim. A
+// Contexto do modelo pequeno é 4k tokens e o prefill no celular
+// fraco é lento (campo labs118: revisão gigante, 2 min sem fala e
+// a pessoa parou). Prompt local teto 4500 caracteres (~1,1k
+// tokens estimados) + resposta teto 400 tokens: prompt gigante
+// (mula/ZIP/log/revisão) é cortado com marca honesta, começo e fim. A
 // instrução de português vai sempre, porque modelo pequeno erra a
 // língua fácil. Qualidade fraca é dita, nunca disfarçada.
-export const PROMPT_LOCAL_MAX_CHARS = 9000;
+export const PROMPT_LOCAL_MAX_CHARS = 4500;
+export const MAX_TOKENS_LOCAL = 400;
 export function promptLocal(prompt = '') {
   let texto = String(prompt || '');
   if (texto.length > PROMPT_LOCAL_MAX_CHARS) {
-    const cabeca = texto.slice(0, 3500);
-    const cauda = texto.slice(-(PROMPT_LOCAL_MAX_CHARS - 3500 - 120));
+    const cabeca = texto.slice(0, 1600);
+    const cauda = texto.slice(-(PROMPT_LOCAL_MAX_CHARS - 1600 - 120));
     texto = cabeca + '\n\n[…corte honesto da madame local: o meio não coube no modelo pequeno…]\n\n' + cauda;
   }
   return 'Responda em português simples e curto. Você é um modelo pequeno rodando no aparelho da pessoa: se não souber, diga que não sabe; não invente fato, número nem fonte.\n\n' + texto;
@@ -179,15 +183,15 @@ export function criarClienteMadameLocal({ WorkerImpl = globalThis.Worker, worker
     if (worker) return worker;
     if (typeof WorkerImpl !== 'function')
       throw new Error('este navegador não tem Web Worker — a madame local não roda aqui; nenhuma API externa foi chamada');
-    const w = new WorkerImpl(workerUrl || new URL('./madame-local-worker.js?v=labs117', import.meta.url),
+    const w = new WorkerImpl(workerUrl || new URL('./madame-local-worker.js?v=labs118', import.meta.url),
       { type: 'module' });
     worker = w;
     w.onmessage = (e) => {
       if (worker !== w) return; // mensagem tardia de worker morto
-      const { id, tipo, texto, progresso, erro, uso } = e.data || {};
+      const { id, tipo, texto, progresso, erro, uso, fase, chars, pedacos, decorridoMs, primeiroTokenMs } = e.data || {};
       const p = pendentes.get(id);
       if (!p) return;
-      if (tipo === 'progresso') { p.onProgress?.({ texto, progresso }); return; }
+      if (tipo === 'progresso') { p.onProgress?.({ texto, progresso, fase, chars, pedacos, decorridoMs, primeiroTokenMs }); return; }
       pendentes.delete(id);
       if (tipo === 'erro') p.reject(new Error(erro || 'madame local falhou sem dizer o motivo'));
       else p.resolve({ texto, uso: uso || null });
@@ -293,12 +297,12 @@ export function criarClienteMadameLocal({ WorkerImpl = globalThis.Worker, worker
       modeloCarregado = m;
       return m;
     },
-    async gerar({ prompt = '', maxTokens = 700, signal = null, onUsage = null } = {}) {
+    async gerar({ prompt = '', maxTokens = 350, signal = null, onUsage = null, onProgress = null } = {}) {
       if (!modeloCarregado)
         throw new Error('madame local não está carregada — aperte “De graça, sem fichinha”, escolha o modelo e confirme o download; nenhuma API externa foi chamada no lugar dela');
       const r = await chamar('gerar',
-        { prompt: promptLocal(prompt), maxTokens: Math.max(16, Math.min(1200, +maxTokens || 700)) },
-        { signal });
+        { prompt: promptLocal(prompt), maxTokens: Math.max(16, Math.min(MAX_TOKENS_LOCAL, +maxTokens || 350)) },
+        { signal, onProgress });
       try { onUsage?.(r.uso); } catch {}
       return String(r.texto || '');
     },

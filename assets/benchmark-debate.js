@@ -64,7 +64,7 @@ export function registroDebate({versao='',chamadas=0,chamadasApi=null,chamadasLo
   if(!/^labs\d+$/.test(versao))return null;
   const total=Math.max(0,+chamadas||0);
   if(!total)return null; // debate de 0 chamadas não entra em média nenhuma
-  // API × local separados (labs117): fichinha só conta API; geração
+  // API × local separados (labs118): fichinha só conta API; geração
   // local entra no registro sem contaminar requisição de empresa.
   const localN=Math.min(total,Math.max(0,+chamadasLocal||+chamadasLocais||0));
   const apiN=chamadasApi==null?total-localN:Math.min(total,Math.max(0,+chamadasApi||0));
