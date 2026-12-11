@@ -1,3 +1,8 @@
+## labs137 — 11/12/2026 — estável
+
+- PT: labs137 estável (decisão do Gustavo 15:58 -03: publicar o catálogo local, avisar que se der alguma coisa tem que submeter o ticket, e todos os sites vão pra estável). Catálogo local completo: 66 modelos de chat do WebLLM 0.2.89 ordenados por peso/memória estimada, licença escrita em cada item, padrão SmolLM2 360M, download só com confirmação, um por vez. Rodapé da Sala diz “Versão estável labs137. Se der alguma coisa, submeta o ticket”. Tickets vistos antes da versão: Sala #1–#7, nenhum de estranho. Limite honesto: estável é o canal decidido pelo Gustavo, não validação Android completa; nenhum modelo novo foi baixado/provado no moto g15, gigante em celular pode fechar a aba e a confirmação avisa tamanho/memória.
+- EN: labs137 stable channel with the full 66-model local catalog ordered by weight; if anything happens, submit the ticket. Android field validation remains incomplete.
+
 ## labs136 — 11/12/2026
 
 - PT: labs136 — provedor simulado de ensaio (madame campo-que-decide): sem rede, sem chave, zero requisição real; injeta 2xx, 429 de minuto, 429 de cota diária, timeout, erro de rede e aba morta entre solicitada e desfecho rodando a máquina real intenção→solicitada→desfecho (fichinhas+espera-cota); 429 diário marca cota morta do ensaio e a próxima intenção é recusada antes de registrar (nem simulada sai); aba morta deixa solicitada que reconcilia pra sem-desfecho permanente. Teste `chat-provedor-simulado-ensaio-labs136` vermelho antes (módulo ausente)/verde depois 8/8. Limite: ensaio prova ordem/bloqueio local, NÃO cota/painel do provedor, Android, pessoa de fora nem qualidade; campo moto g15 segue decidindo.

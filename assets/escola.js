@@ -1,5 +1,5 @@
 let qualidadeP=null;
-function loadQualidade(){if(!qualidadeP)qualidadeP=import('./qualidade.js?v=labs136');return qualidadeP;}
+function loadQualidade(){if(!qualidadeP)qualidadeP=import('./qualidade.js?v=labs137');return qualidadeP;}
 // Simples: barata; difícil: forte; falha/curta sobe de sala.
 export const PROVIDERS = {
   gemini:{name:'Google Gemini',api:'gemini',chatUrl:'https://gemini.google.com/app',tiers:{cheap:'gemini-2.5-flash-lite',mid:'gemini-3.5-flash-lite',strong:'gemini-3.8-flash'},cost:{cheap:1,mid:3,strong:12}},
@@ -234,7 +234,7 @@ async function callProviderInner({provider,apiKey,model,endpoint,projectId,promp
   if(!apiKey&&!p.noKey)throw new Error('Falta a chave de '+p.name);
   // sem registro, não sai
   const registrar=async tipo=>{if(typeof onChamada!=='function')throw new Error('callProvider exige onChamada: sem registro, a chamada não sai.');return await onChamada({tipo,provider,endpoint:endpoint||p.endpoint||''});};
-  // labs136: solicitada gravada antes do fetch; falhou, não sai.
+  // labs137: solicitada gravada antes do fetch; falhou, não sai.
   const solicitar=async r=>{if(!r?.pendenteId)return;
     if(typeof onSolicitada!=='function')throw new Error('sem onSolicitada com pending, a chamada não sai.');
     await onSolicitada(r.pendenteId);};

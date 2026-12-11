@@ -4,7 +4,7 @@
 // cota, bloqueio de sessão nem próxima madame: isso é orquestração
 // do chat.js com planner + espera-cota. Erro do provedor sobe
 // intacto (status/mensagem) pra decisão de cota não mudar.
-import { parseBatch } from './batch-rodada.js?v=labs136';
+import { parseBatch } from './batch-rodada.js?v=labs137';
 
 // tipo: 'util' | 'vazio' | 'formato' | 'eco'
 // vozes: batch parseado ou [{nome,texto}] da madame; null em
