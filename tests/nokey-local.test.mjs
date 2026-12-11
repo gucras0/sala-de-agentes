@@ -11,6 +11,6 @@ test('rota só inclui ollama depois de colado',()=>{
 });
 test('chamada local sem Authorization no endpoint colado',async()=>{
  let url,headers;const fetchImpl=async(u,o)=>{url=u;headers=o.headers;return{ok:true,json:async()=>({choices:[{message:{content:'ok'}}]})}};
- assert.equal(await callProvider({provider:'ollama',apiKey:'',model:'llama3.1',endpoint:'http://192.168.0.9:1234/v1/chat/completions',prompt:'oi',fetchImpl}),'ok');
+ assert.equal(await callProvider({onChamada:()=>{},provider:'ollama',apiKey:'',model:'llama3.1',endpoint:'http://192.168.0.9:1234/v1/chat/completions',prompt:'oi',fetchImpl}),'ok');
  assert.match(url,/192\.168/);assert.equal(headers.Authorization,undefined);
 });

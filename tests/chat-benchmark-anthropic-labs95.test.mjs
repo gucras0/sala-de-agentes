@@ -28,7 +28,7 @@ assert.equal(usoTokensDaResposta({candidates:[]}),null);
 // callProvider entrega o uso sem mudar o retorno de texto.
 let uso=null;
 const fetchImpl=async()=>({ok:true,json:async()=>({candidates:[{content:{parts:[{text:'oi'}]}}],usageMetadata:{promptTokenCount:7,candidatesTokenCount:1,totalTokenCount:8}})});
-assert.equal(await callProvider({provider:'gemini',apiKey:'chave-falsa-de-teste',model:'m',prompt:'p',fetchImpl,onUsage:u=>{uso=u;}}),'oi');
+assert.equal(await callProvider({onChamada:()=>{},provider:'gemini',apiKey:'chave-falsa-de-teste',model:'m',prompt:'p',fetchImpl,onUsage:u=>{uso=u;}}),'oi');
 assert.equal(uso.totalTokens,8);
 
 // Registro: limpo × com desperdício, fonte dos tokens dita.

@@ -14,7 +14,7 @@ assert.equal(detectProvider('A'.repeat(40)),'cloudflare');
 assert.equal(stripProviderHint('sambanova:abc123').key,'abc123');
 for(const id of ['cerebras','sambanova','github','cloudflare','huggingface'])
   assert.ok(PROVIDERS[id].endpoint.startsWith('https://'),id);
-let seen='';await callProvider({provider:'cloudflare',apiKey:'x'.repeat(40),model:'@cf/meta/llama-3.1-8b-instruct',projectId:'conta123',prompt:'oi',
+let seen='';await callProvider({onChamada:()=>{},provider:'cloudflare',apiKey:'x'.repeat(40),model:'@cf/meta/llama-3.1-8b-instruct',projectId:'conta123',prompt:'oi',
   fetchImpl:async(url)=>{seen=url;return{ok:true,status:200,json:async()=>({choices:[{message:{content:'olá'}}]})}}});
 assert.ok(seen.includes('/accounts/conta123/ai/v1/chat/completions'),seen);
 const env=createMinetesterEnv({seed:'t',goal:1});

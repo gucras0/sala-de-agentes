@@ -1,8 +1,10 @@
-import {PROVIDERS,detectProvider,stripProviderHint,localEndpoint,runSchool,classify,buildPrompt,trainSchool,memoryPrompt,examSchool,reportCard,notebookMarkdown,graduated,EXAMPLE_SCHOOL} from './escola.js?v=labs119';
+import {PROVIDERS,detectProvider,stripProviderHint,localEndpoint,runSchool,classify,buildPrompt,trainSchool,memoryPrompt,examSchool,reportCard,notebookMarkdown,graduated,EXAMPLE_SCHOOL} from './escola.js?v=labs120';
+// fichinhas lazy: carrega no clique
+let fichinhasP=null;const carregarRegistroDia=async()=>{if(!fichinhasP)fichinhasP=import('./fichinhas.js?v=labs120');const m=await fichinhasP;return()=>m.registrarChamadaDia(localStorage);};
 const SPOTIFY_PLAYLIST_URL='https://open.spotify.com/playlist/4FcsvqnYYddP4p4T5T4K4C';
 let fundo=null,fundoP=null;
 function loadFundo(){if(fundo)return Promise.resolve(fundo);
- if(!fundoP)fundoP=import('./fundo.js?v=labs119').then(m=>fundo=m);
+ if(!fundoP)fundoP=import('./fundo.js?v=labs120').then(m=>fundo=m);
  return fundoP;}
 const idle=fn=>{if('requestIdleCallback'in window)requestIdleCallback(fn,{timeout:2500});
  else setTimeout(fn,1200);};
@@ -23,12 +25,8 @@ function applyDict(){
   renderRooms();renderStats();renderLibrary();renderSessionLibrary();renderMemory();renderVoxelSide();if($('#moreSchool')?.open)renderRoomCards();
 }
 let langToken=0;
-// Idioma escolhido fica (campo: "website muda idioma sozinho").
-// Causas corrigidas: fetch do dicionário que falhava/expirava
-// aplicava dicionário vazio (tela virava nome de chave) e ainda
-// gravava a preferência por cima; código salvo com região
-// (pt-BR, he-IL) caía pra pt e sobrescrevia a escolha; abrir o
-// site gravava o idioma do sistema como se fosse escolha.
+// Idioma escolhido fica: dicionário que falha não apaga a escolha,
+// código com região (pt-BR) não sobrescreve, abrir não grava sistema.
 function normalizeLang(code){
   const raw=String(code||'').trim();if(!raw)return null;
   const exact=LANGS.find(l=>l[0]===raw);if(exact)return exact[0];
@@ -39,7 +37,7 @@ function normalizeLang(code){
 async function fetchDict(code){
   for(let attempt=0;attempt<2;attempt++){
     try{const ctl=new AbortController();const timer=setTimeout(()=>ctl.abort(),4000);
-     const r=await fetch(`assets/i18n/${code}.json?v=labs119`,{signal:ctl.signal});
+     const r=await fetch(`assets/i18n/${code}.json?v=labs120`,{signal:ctl.signal});
      clearTimeout(timer);
      if(!r.ok)continue;
      const loaded=await r.json();
@@ -84,9 +82,7 @@ async function copyText(text){
     document.body.append(ta);ta.select();const ok=document.execCommand('copy');ta.remove();return ok;}catch{return false;}}
 function renderRooms(){
   const box=$('#rooms');if(!box)return;box.replaceChildren();
-  // Um campo só de API: colou a chave, a empresa é detectada pelo
-  // formato dela e a chave entra na sala certa. Colou outra, entra
-  // outra empresa na escola — sem seletor, sem várias opções.
+  // Um campo só: empresa detectada pelo formato da chave.
   const k=document.createElement('input');k.type='password';k.autocomplete='off';k.spellcheck=false;
   k.placeholder=t('keys');k.setAttribute('aria-label',t('keys'));k.value=lastKeyRaw;
   const status=document.createElement('p');status.className='status';status.setAttribute('aria-live','polite');
@@ -146,7 +142,7 @@ let lastAnswer='',lastPrompt='';
 let livros=[];
 async function addBooks(files){
  const status=$('#booksStatus');const falhas=[];
- const {extractBookText}=await import('./livros.js?v=labs119');
+ const {extractBookText}=await import('./livros.js?v=labs120');
  // Extração local em paralelo (ordem preservada): vários livros
  // não esperam um pelo outro; imagem sem texto falha sem fingir.
  const extracted=await Promise.all(files.map(async f=>{
@@ -207,7 +203,8 @@ async function send(){
   tick();const clock=setInterval(tick,1000);
   document.querySelectorAll('.room .status').forEach(e=>e.textContent=t('waiting'));
   try{
-    const res=await runSchool({task:task+memoryPrompt(memory(),task),code,difficulty:$('#difficulty').value,keys,models,endpoints,projectId,
+    const registrarDia=await carregarRegistroDia();
+    const res=await runSchool({task:task+memoryPrompt(memory(),task),code,difficulty:$('#difficulty').value,keys,models,endpoints,projectId,onChamada:registrarDia,
       onEvent:ev=>{bgProgress(ev.type==='done'?'pronto':'traduzir',ev.type==='done'?90:45);if(ev.type==='start'){who=ev.model;tick();}const el=document.querySelector(`#room-${ev.provider} .status`);if(!el)return;
         el.textContent=ev.type==='start'?`${t('working')} ${ev.model}`:ev.type==='done'?`${t('done')} · ${ev.model}`:`${t('failed')} (${ev.error||t('answer')})`;
         document.querySelector(`#room-${ev.provider}`)?.classList.toggle('active',ev.type==='start');}});
@@ -377,7 +374,7 @@ const iaLabsOn=$('#iaLabsOn');if(iaLabsOn){iaLabsOn.checked=voxelOn;iaLabsOn.onc
     $('#moreSchool').open=false;document.querySelector('#rooms input')?.focus();return;}
   $('#train').disabled=true;$('#trainStatus').textContent=t('working');
   const ev=ev=>{const el=document.querySelector(`#room-${ev.provider} .status`);if(el)el.textContent=ev.type==='start'?`${t('working')} ${ev.model}`:ev.type==='done'?t('done'):t('failed');};
-  try{const r=await trainSchool({topic,keys,models,endpoints,projectId,onEvent:ev,teacherParams});
+  try{const r=await trainSchool({topic,keys,models,endpoints,projectId,onEvent:ev,onChamada:await carregarRegistroDia(),teacherParams});
    $('#studentOut').textContent=r.student.answer||r.prompt||'';
    $('#teacherOut').textContent=r.teacher?.answer||t('noKey');
    if(r.example){const m=memory();m.examples.push(r.example);
@@ -396,7 +393,7 @@ $('#loadExample').onclick=()=>{renderSubjects();const topic=lang==='pt'?EXAMPLE_
     $('#moreSchool').open=false;document.querySelector('#rooms input')?.focus();return;}
   $('#exam').disabled=true;$('#examStatus').textContent=t('working');
   const ev=ev=>{const el=document.querySelector(`#room-${ev.provider} .status`);if(el)el.textContent=ev.type==='start'?`${t('working')} ${ev.model}`:ev.type==='done'?t('done'):t('failed');};
-  try{const r=await examSchool({topic,keys,models,endpoints,projectId,onEvent:ev,teacherParams});
+  try{const r=await examSchool({topic,keys,models,endpoints,projectId,onEvent:ev,onChamada:await carregarRegistroDia(),teacherParams});
    $('#examOut').textContent=[r.questions?.answer,r.answers?.answer,r.grading?.answer].filter(Boolean).join('\n\n')||r.prompt||t('noKey');
    recordAttempts([...(r.questions?.attempts||[]),...(r.answers?.attempts||[]),...(r.grading?.attempts||[])]);
    if(r.score!=null){const a=exams();a.push({topic,score:r.score,grading:r.grading.answer,at:Date.now()});saveLocal('sala-exams',JSON.stringify(a.slice(-100)));}
@@ -411,7 +408,7 @@ $('#loadExample').onclick=()=>{renderSubjects();const topic=lang==='pt'?EXAMPLE_
   {const mt=$('#musicOn');try{mt.checked=localStorage.getItem('sala-musica-on')!=='0'}catch{}
    let music=null,musicP=null;
    const loadMusic=()=>{if(music||musicP||!mt.checked)return;
-     musicP=import('./musica.js?v=labs119').then(m=>{music=m.createMusic({bgMount:$('#music')});music.setEnabled(mt.checked);}).catch(()=>{});};
+     musicP=import('./musica.js?v=labs120').then(m=>{music=m.createMusic({bgMount:$('#music')});music.setEnabled(mt.checked);}).catch(()=>{});};
    mt.onchange=()=>{try{saveLocal('sala-musica-on',mt.checked?'1':'0')}catch{}
      if(mt.checked)loadMusic();else music?.setEnabled(false);};
    // Fora do caminho crítico: player do YouTube só no idle ou na
@@ -420,8 +417,8 @@ $('#loadExample').onclick=()=>{renderSubjects();const topic=lang==='pt'?EXAMPLE_
      const first=()=>{window.__interacted=true;loadMusic();
        for(const ev of['pointerdown','keydown'])window.removeEventListener(ev,first);};
      for(const ev of['pointerdown','keydown'])window.addEventListener(ev,first,{passive:true});}}
-  const rc=$('#repairCache');if(rc)rc.onclick=async()=>{const m=await import('./qualidade.js?v=labs119');await m.repairCache(window.caches,['sala-agentes-']);location.reload()};
-  import('./atualizacao.js?v=labs119').then(m=>m.vigiarAtualizacao()).catch(()=>{});
+  const rc=$('#repairCache');if(rc)rc.onclick=async()=>{const m=await import('./qualidade.js?v=labs120');await m.repairCache(window.caches,['sala-agentes-']);location.reload()};
+  import('./atualizacao.js?v=labs120').then(m=>m.vigiarAtualizacao()).catch(()=>{});
   {const fs=document.querySelector('#freeSearch');if(fs)fs.oninput=()=>{const q=fs.value.toLowerCase();document.querySelectorAll('#freeIndex li').forEach(li=>li.hidden=!li.dataset.free.includes(q));};}
   // Upload de parâmetros do professor: vale nas chamadas da
   // professora (treino/prova). Chave de API no arquivo é ignorada.

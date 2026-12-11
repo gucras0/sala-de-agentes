@@ -11,7 +11,7 @@ test('watson: IAM usa o fetch injetado, sem ReferenceError', async () => {
       return { ok: true, status: 200, json: async () => ({ access_token: 'tok', expires_in: 3600 }) };
     return { ok: true, status: 200, json: async () => ({ choices: [{ message: { content: 'resposta watson' } }] }) };
   };
-  const out = await callProvider({ provider: 'watson', apiKey: 'chave-teste-watson', model: 'ibm/granite-3-3-8b-instruct', projectId: 'proj', prompt: 'oi', fetchImpl });
+  const out = await callProvider({onChamada:()=>{}, provider: 'watson', apiKey: 'chave-teste-watson', model: 'ibm/granite-3-3-8b-instruct', projectId: 'proj', prompt: 'oi', fetchImpl });
   assert.equal(out, 'resposta watson');
   assert.ok(urls[0].includes('iam.cloud.ibm.com'));
   assert.ok(urls[1].includes('ml.cloud.ibm.com'));
@@ -56,7 +56,7 @@ test('deepseek-reasoner sem temperature, com max_tokens', async () => {
   let body;
   const fetchImpl = async (url, opts) => { body = JSON.parse(opts.body);
     return { ok: true, status: 200, json: async () => ({ choices: [{ message: { content: 'ok' } }] }) }; };
-  await callProvider({ provider: 'deepseek', apiKey: 'sk-teste', model: 'deepseek-reasoner', prompt: 'oi', maxTokens: 100, fetchImpl });
+  await callProvider({onChamada:()=>{}, provider: 'deepseek', apiKey: 'sk-teste', model: 'deepseek-reasoner', prompt: 'oi', maxTokens: 100, fetchImpl });
   assert.equal('temperature' in body, false);
   assert.equal(body.max_tokens, 100);
 });

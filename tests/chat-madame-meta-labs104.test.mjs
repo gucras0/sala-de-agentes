@@ -16,7 +16,7 @@ test('meta: deteccao LLM_ e prefixo meta:',()=>{
 test('meta: chamada Bearer no endpoint oficial, sem rede de verdade',async()=>{
  let visto=null;
  const fetchImpl=async(url,opts)=>{visto={url,opts};return{ok:true,status:200,json:async()=>({choices:[{message:{content:'oi'}}],usage:{prompt_tokens:3,completion_tokens:1,total_tokens:4}})};};
- const out=await callProvider({provider:'meta',apiKey:FAKE,prompt:'oi',fetchImpl});
+ const out=await callProvider({onChamada:()=>{},provider:'meta',apiKey:FAKE,prompt:'oi',fetchImpl});
  assert.equal(out,'oi');assert.equal(visto.url,'https://api.meta.ai/v1/chat/completions');
  assert.equal(visto.opts.headers.Authorization,'Bearer '+FAKE);
  assert.equal(JSON.parse(visto.opts.body).model,'muse-spark-1.3');});

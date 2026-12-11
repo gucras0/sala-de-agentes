@@ -21,7 +21,7 @@ const fake=async(url,opts)=>{
     candidates:[{content:{parts:[{text}]}}]})};
 };
 // treino: uma chave só já treina (aluna barata + professora forte)
-const tr=await trainSchool({topic:'frações',keys:{deepseek:'k'},fetchImpl:fake});
+const tr=await trainSchool({onChamada:()=>{},topic:'frações',keys:{deepseek:'k'},fetchImpl:fake});
 assert.ok(tr.student.answer.includes('Fração'),'aluna respondeu');
 assert.ok(tr.teacher.answer.includes('acertou'),'professora corrigiu com reforço específico');
 assert.ok(tr.learned.some(g=>g.term==='fracao'),'termo aprendido');
@@ -29,13 +29,13 @@ assert.ok(tr.example&&tr.example.topic==='frações','exemplo pra memória');
 assert.ok(seen.length>=2,'duas chamadas: aluna e professora');
 // prova completa com nota
 clearSchoolCache();
-const ex=await examSchool({topic:'frações',keys:{deepseek:'k'},fetchImpl:fake});
+const ex=await examSchool({onChamada:()=>{},topic:'frações',keys:{deepseek:'k'},fetchImpl:fake});
 assert.equal(ex.score,9,'prova corrigida com nota');
 // sem chave: prompt pronto, sem fingir resposta
 clearSchoolCache();
-const nk=await runSchool({task:'Explique frações sem chave',keys:{},fetchImpl:fake});
+const nk=await runSchool({onChamada:()=>{},task:'Explique frações sem chave',keys:{},fetchImpl:fake});
 assert.equal(nk.answer,'');assert.ok(nk.prompt.includes('Explique frações'),'prompt pra copiar');
-const trNk=await trainSchool({topic:'frações',keys:{},fetchImpl:fake});
+const trNk=await trainSchool({onChamada:()=>{},topic:'frações',keys:{},fetchImpl:fake});
 assert.equal(trNk.teacher,null);assert.ok(trNk.prompt,'treino sem chave devolve prompt, não silêncio');
 // tela: erro legível pt/en pra falta de chave, matéria e tarefa
 const app=fs.readFileSync(new URL('../assets/app.js',import.meta.url),'utf8');

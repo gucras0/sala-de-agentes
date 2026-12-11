@@ -23,7 +23,7 @@ assert.equal(agents.length, 2);
 assert.deepEqual(agents.map(a=>a.model), ['claude-fable-5-2','claude-haiku-5-5']);
 
 let seen;
-await callProvider({provider:'claude',apiKey:'sk-ant-teste',model:'claude-fable-5-2',prompt:'oi',maxTokens:20,
+await callProvider({onChamada:()=>{},provider:'claude',apiKey:'sk-ant-teste',model:'claude-fable-5-2',prompt:'oi',maxTokens:20,
   fetchImpl: async (url, init) => { seen={url,init}; return {ok:true,json:async()=>({content:[{type:'text',text:'ok'}]})}; }});
 assert.equal(seen.url, 'https://api.anthropic.com/v1/messages');
 assert.equal(seen.init.headers['anthropic-dangerous-direct-browser-access'], 'true');

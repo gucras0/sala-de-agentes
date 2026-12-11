@@ -28,6 +28,6 @@ assert.ok(chatSrc.includes('plano.bloqueioCap'),'labs107: preflight hard cap ant
 assert.ok(chatSrc.includes('abortAtual?.abort()'),'Parar aborta em voo');
 const html105=fs.readFileSync(new URL('../chat.html',import.meta.url),'utf8');
 assert.ok(html105.includes('id="rounds" type="number" value="1"')&&html105.includes('id="maxcalls" type="number" value="4"'),'default HTML 1/4');
-await assert.rejects(()=>callProvider({provider:'custom',apiKey:'x',model:'m',endpoint:'https://exemplo.invalid/v1/chat/completions',prompt:'oi',fetchImpl:async()=>({ok:false,status:429,headers:{get:h=>h==='retry-after'?'37':null},json:async()=>({error:{message:'quota'}})})}),/Retry-After: 37/);
-await assert.rejects(()=>callProvider({provider:'custom',apiKey:'x',model:'m',endpoint:'https://exemplo.invalid/v1/chat/completions',prompt:'oi',fetchImpl:async()=>({ok:true,status:200,headers:{get:()=>null},json:async()=>({choices:[{message:{content:''},finish_reason:'content_filter'}]})})}),/content_filter/);
+await assert.rejects(()=>callProvider({onChamada:()=>{},provider:'custom',apiKey:'x',model:'m',endpoint:'https://exemplo.invalid/v1/chat/completions',prompt:'oi',fetchImpl:async()=>({ok:false,status:429,headers:{get:h=>h==='retry-after'?'37':null},json:async()=>({error:{message:'quota'}})})}),/Retry-After: 37/);
+await assert.rejects(()=>callProvider({onChamada:()=>{},provider:'custom',apiKey:'x',model:'m',endpoint:'https://exemplo.invalid/v1/chat/completions',prompt:'oi',fetchImpl:async()=>({ok:true,status:200,headers:{get:()=>null},json:async()=>({choices:[{message:{content:''},finish_reason:'content_filter'}]})})}),/content_filter/);
 console.log('labs105 extra ok');

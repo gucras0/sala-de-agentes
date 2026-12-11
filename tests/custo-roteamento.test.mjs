@@ -39,7 +39,7 @@ assert.equal(miss.override.applied, false, 'sobrescrita sem candidata registrada
 
 const fetchOk = async () => ({ ok: true, status: 200,
   json: async () => ({ candidates: [{ content: { parts: [{ text: 'resposta longa o bastante para passar no guardrail da escola' }] } }] }) });
-const res = await runSchool({ task: 'Explique frações', keys: { gemini: 'k' }, fetchImpl: fetchOk });
+const res = await runSchool({onChamada:()=>{}, task: 'Explique frações', keys: { gemini: 'k' }, fetchImpl: fetchOk });
 assert.ok(res.routing.reason && res.routing.factors !== undefined);
 assert.ok(res.estimate.tokens.total.max > res.estimate.tokens.total.min);
 assert.equal(res.estimate.price.known, false);

@@ -5,7 +5,7 @@ assert.equal(retryAfterSegundos('23'),23);
 assert.equal(retryAfterSegundos(new Date(Date.now()+45000).toUTCString())>=44,true);
 // Header Retry-After manda mesmo se mensagem só diz retry; data HTTP conta.
 let erro;
-try{await callProvider({provider:'openrouter',apiKey:'sk-or-fake',model:'openrouter/free',prompt:'oi',
+try{await callProvider({onChamada:()=>{},provider:'openrouter',apiKey:'sk-or-fake',model:'openrouter/free',prompt:'oi',
   fetchImpl:async()=>({ok:false,status:429,headers:{get:h=>h==='retry-after'?new Date(Date.now()+45000).toUTCString():h==='x-ratelimit-remaining'?'0':null},
     json:async()=>({error:{message:'429 rate limit, retry later'}})})});}catch(e){erro=e;}
 assert.match(erro.message,/Retry-After: 4[45]/); assert.equal(erro.rateLimitRestante,'0');

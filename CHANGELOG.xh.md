@@ -1,3 +1,7 @@
+## labs120 — 11/12/2026
+
+- Fichinha call sites: IBM Watson IAM token request now registers like the chat request (2 fetches = 2 records; cached token = no IAM fetch, no record), and callProvider refuses to fetch without onChamada registration. Android unproven.
+
 ## labs118 — 11/12/2026
 
 - 🆓 Local madame field fixes: streaming progress (chars/elapsed/first chunk), 4500-char prompt cap with marked cut, 400-token reply cap, ready announced once, idempotent sanitizer. Android unproven.

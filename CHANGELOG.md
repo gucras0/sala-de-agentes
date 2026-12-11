@@ -1,3 +1,8 @@
+## labs120 — 11/12/2026
+
+- PT: labs120 — call sites das fichinhas: requisição de token IAM da IBM Watson registra igual à do chat (2 fetches = 2 registros; token em cache = sem fetch IAM, sem registro) e callProvider recusa fetch sem onChamada (ninguém gasta fichinha escondida). Escola/app registram o dia igual ao chat. Teste fetch falso vermelho/verde (`chat-call-sites-fichinhas-labs120`). Android/moto g15 não validado sem campo novo.
+- EN: labs120 — fichinha call sites: IBM Watson IAM token request registers like chat (2 fetches = 2 records; cached token = no IAM fetch, no record); callProvider refuses to fetch without onChamada. Android unproven.
+
 ## labs119 — 11/12/2026
 
 - PT: labs119 — heartbeat de prefill da madame local: sinal "preparando/prefill" a cada 2s antes do primeiro token (compilação de shader/prefill longo não fica mudo), progresso com fase na tela. Auditoria DeepSeek/Google 11/12/2026, teste vermelho antes/verde depois (`chat-heartbeat-prefill-labs119`). Android/moto g15 não validado sem campo novo.

@@ -15,10 +15,10 @@ for(const bad of ['http://8.8.8.8:11434/v1','http://172.32.0.5:11434/v1','http:/
   assert.equal(validateOwnProvider({name:'X',baseUrl:bad,model:'m',key:'k'}).ok,false,bad);
 // Chamada LAN declara espaço local pro Chrome pedir permissão.
 let opts;const fetchImpl=async(u,o)=>{opts=o;return{ok:true,json:async()=>({choices:[{message:{content:'ok'}}]})}};
-assert.equal(await callProvider({provider:'custom',apiKey:'ollama',model:'m',endpoint:lan.endpoint,prompt:'oi',fetchImpl}),'ok');
+assert.equal(await callProvider({onChamada:()=>{},provider:'custom',apiKey:'ollama',model:'m',endpoint:lan.endpoint,prompt:'oi',fetchImpl}),'ok');
 assert.equal(opts.targetAddressSpace,'local');
 let opts2;const fetch2=async(u,o)=>{opts2=o;return{ok:true,json:async()=>({choices:[{message:{content:'ok'}}]})}};
-await callProvider({provider:'custom',apiKey:'ollama',model:'m',endpoint:'http://localhost:11434/v1/chat/completions',prompt:'oi',fetchImpl:fetch2});
+await callProvider({onChamada:()=>{},provider:'custom',apiKey:'ollama',model:'m',endpoint:'http://localhost:11434/v1/chat/completions',prompt:'oi',fetchImpl:fetch2});
 assert.equal(opts2.targetAddressSpace,'loopback');
 assert.ok(html.includes('connect-src https: http:'));
 assert.ok(html.includes('docs/api-local-computador-celular.md'));
