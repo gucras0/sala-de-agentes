@@ -79,7 +79,7 @@ assert.deepEqual(ev.diag, { etapa: 'conversa', erro: 'auth', tela: 'pequena',
 assert.equal(validarDiagBenchmark({ ...diagParaBenchmark(diag), chave: 'x' }), null);
 assert.equal(validarDiagBenchmark({ ...diagParaBenchmark(diag), tela: '360px' }), null);
 assert.deepEqual(benchEvent('clicou-ticket', { versao: 'labs102', dia: '2026-12-11' }),
-  { event: 'benchmark-pagina', site: 'sala', acao: 'clicou-ticket', dia: '2026-12-11', versao: 'labs102' },
+  { event: 'benchmark-pagina', site: 'sala', protocol_id:'campo-v1', schema_version:1, consent_version:1, acao: 'clicou-ticket', dia: '2026-12-11', versao: 'labs102' },
   'sem diag, evento de antes intacto');
 
 // Tela: interruptor visível do plugin ao lado do não-gravar.
