@@ -27,10 +27,10 @@ assert.equal(calls,1);assert.equal(teto.stopped,'teto de chamadas');
 const parado=await runBenchmark({agents,assunto:'x',ficha:'y',shouldStop:()=>true,call:async()=>{calls++;return 'nunca';}});
 assert.equal(parado.results.length,0);assert.equal(parado.stopped,'parado pela pessoa');
 // relatório copiável: critérios, sem chave, sem vencedor, palavra final
-const md=benchmarkReportMarkdown({results,assunto:'OCR lento',ficha:'DÚVIDA: onde demora?',planned,totalAgents:3,version:'labs101'});
-for(const need of ['| Madame |','Tempo','Tokens entrada','Conclusão','Eco','Erro','429','SALA-BENCH-FIM labs101','sem inventar vencedor','preço em dinheiro desconhecido'])assert.ok(md.includes(need),need);
+const md=benchmarkReportMarkdown({results,assunto:'OCR lento',ficha:'DÚVIDA: onde demora?',planned,totalAgents:3,version:'labs102'});
+for(const need of ['| Madame |','Tempo','Tokens entrada','Conclusão','Eco','Erro','429','SALA-BENCH-FIM labs102','sem inventar vencedor','preço em dinheiro desconhecido'])assert.ok(md.includes(need),need);
 assert.ok(!md.includes('SEGREDO'));
 assert.equal(parseBenchConclusion('CONCLUSAO: resolvido'),'resolvido');
 assert.ok(similarity('palavra outra coisa diferente aqui agora mesmo','palavra outra coisa diferente aqui agora mesmo')>=0.85);
 assert.ok(benchmarkPrompt('a','f').includes('MESMA ficha'));
-console.log('chat-benchmark-madames-labs101.test OK');
+console.log('chat-benchmark-madames-labs102.test OK');

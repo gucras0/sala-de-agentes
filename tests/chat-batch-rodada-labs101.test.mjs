@@ -9,8 +9,8 @@ test('batch: roda entre empresas pulando indisponível, planejadas=rodadas',()=>
  assert.equal(escolherBatch(3,1,i=>i!==1),2);assert.equal(escolherBatch(3,0,()=>false),-1);
  assert.equal(planejadasBatch(5,4),4);});
 test('batch: benchmark não mistura batch com normal',()=>{
- const a=registroDebate({versao:'labs101',chamadas:1,rodadas:1,teto:4,madames:3,planejadas:1,batch:true,conclusao:'medir no aparelho',novidades:[1]});
- const b=registroDebate({versao:'labs101',chamadas:3,rodadas:1,teto:4,madames:3,planejadas:1,batch:false,conclusao:'medir no aparelho',novidades:[1]});
+ const a=registroDebate({versao:'labs102',chamadas:1,rodadas:1,teto:4,madames:3,planejadas:1,batch:true,conclusao:'medir no aparelho',novidades:[1]});
+ const b=registroDebate({versao:'labs102',chamadas:3,rodadas:1,teto:4,madames:3,planejadas:1,batch:false,conclusao:'medir no aparelho',novidades:[1]});
  assert.equal(resumoPorVersao([a,b]).length,2);});
 test('batch: UI opcional e honesta, i18n 37',()=>{
  const html=fs.readFileSync(new URL('../chat.html',import.meta.url),'utf8');
