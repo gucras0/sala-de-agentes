@@ -1,3 +1,8 @@
+## labs114 — 11/12/2026
+
+- EN: labs114 — ask the server for quota before talking, only where official docs report it without generation (OpenRouter key/free-model remaining, DeepSeek balance); other providers say not reported instead of inventing. Touch consent, restricted mode blocks, dedupe and 12-query cap, erase clears status. Android/CORS unproven.
+- PT: labs114 — perguntar cota ao servidor antes de conversar, só onde a documentação oficial informa sem gerar texto (OpenRouter chave/modelos grátis restantes, DeepSeek saldo); outros provedores dizem que não informam em vez de inventar. Toque é consentimento, modo restrito bloqueia, dedupe e teto de 12 consultas, apagar limpa o status. Android/CORS não provados.
+
 ## labs113 — 11/12/2026
 - Camadas com critérios antes: aviso 80% do cap do bolso/dia na UI não bloqueia; sub-orçamento esgotado pula madame e bolso segue só no normal, não batch; utilidade/repetição de intenção é heurística local 0 chamada; topologia grupos/contexto esparso muda entrada, leitura separada, saída token separada e não finge economia de requisição; teto de latência mock desperdiça sem contar útil; Retry-After vale porque callProvider expõe header desde labs112. Benchmark saída separada requisições × tokens. Android não validado por CI.
 - EN: labs113 — 80% pocket-cap warning without blocking; mock layers for sub-budget skipping, latency ceiling, sparse topology token output separate from requests, and local utility/intent-repetition stop. Android unproven.
