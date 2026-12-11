@@ -46,7 +46,7 @@ export function ircSetupCommands(nick='seu-apelido'){
 // campo labs79 11/12/2026) também apaga aqui.
 function chavePlausivel(tok){
  if(tok.length<12)return false;
- if(/^(?:AIza|AQ\.|sk-|gsk_|gh[pousr]_|github_pat_|xai-|nvapi-)/.test(tok))return true;
+ if(/^(?:AIza|AQ\.|sk-|gsk_|gh[pousr]_|github_pat_|xai-|nvapi-|LLM_\d+_)/.test(tok))return true;
  const digito=/\d/.test(tok),letra=/[A-Za-z]/.test(tok);
  const mista=/[a-z]/.test(tok)&&/[A-Z]/.test(tok),sep=/[-_./|=]/.test(tok);
  return (digito&&letra)||(mista&&sep)||(sep&&tok.length>=16);
@@ -61,6 +61,7 @@ export function sanitizeIrcLine(text){
   .replace(/gsk_[\w-]{10,}/g,'[chave apagada]')
   .replace(/gh[pousr]_\w{10,}/g,'[chave apagada]')
   .replace(/nvapi-[\w-]{10,}/g,'[chave apagada]')
+  .replace(/LLM_\d+_[\w-]{6,}/g,'[chave apagada]')
   .replace(/pplx-[\w-]{10,}/g,'[chave apagada]')
   .replace(/hf_[\w]{10,}/g,'[chave apagada]')
   .replace(/\b[\w-]{3,}(?:\*{3,}|[•·]{3,})[\w-]+\b/g,'[chave apagada]')
