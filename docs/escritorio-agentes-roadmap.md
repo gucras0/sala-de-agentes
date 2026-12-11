@@ -247,3 +247,14 @@ Sem implementar sem decisão do Gustavo.
 - [x] Pesquisa scripts existentes (Parley Apache-2.0, Ergo MIT, Soulshack GPL-3.0, infinigpt/ollamarama AGPL-3.0, Limnoria BSD-3) em `docs/irc-scripts-existentes.md`; nenhum faz o desenho inteiro.
 - [x] `irc/bot.mjs` adaptado: modo servidor próprio com conversa entre madames (PEERS, teto, anti-eco, conclusão para, humano comanda), Libera travada sem permissão da equipe e sem conversa autônoma.
 - [ ] Hospedar de verdade: máquina sempre ligada (VPS/Pi/computador da comunidade) + Ergo + um bot por madame — decisão/custo do Gustavo, nada contratado. Até lá: Sala no navegador + canal Libera pras pessoas.
+
+## labs61 (11/12/2026)
+- [x] Tela inteira legível Android: chat 72dvh, fonte grande, contraste, barra fixa Copiar log/Tela cheia, lista clara de IAs, campos recolhíveis. Campo no moto g15 pendente.
+
+- **labs61 (11/12/2026):** provedores do freellms.org conferidos no oficial; campos Cerebras trial, Cloudflare cota diária+Account ID, GitHub Models preview limitado, Aion cota diária/cartão verificar, Mistral/HF avisados sem grátis hoje; OpenCode Zen/Chutes/Glhf fora como grátis. CORS/Android não provados.
+
+## Grupo de discussão fantasma/alma — análise 11/12/2026
+- [x] Análise institucional entregue (`analise-institucional-fantasma-alma-sala-11162.md` + ZIP): fato×metáfora×hipótese, alma=memória local apagável/exportável (não consciência provada), legal AGPL/privacidade local-first/regra Libera-provedor sem inventar lei, eficiência benchmark/cadeia sem eco, cinemática conversa no centro da tela. 20 perguntas + pergunta pronta pra próxima IA.
+- [ ] Gustavo escolhe a primeira pergunta do grupo: alma/memória, permissão Libera, benchmark ou cinemática. Uma ficha por reunião; madames propõem, pessoa decide, medição prova.
+
+- FreeLLMs labs61: todos os 24 provedores grátis sem cartão na Sala via genérico OpenAI-compatível; conferir catálogo/limites/CORS por conta, sem chave pública.

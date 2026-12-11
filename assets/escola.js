@@ -2,7 +2,7 @@
 // qualidade.js (23,9 KB, mesmo arquivo nos dois repos) só entra
 // quando há chamada de verdade — fora do caminho da abertura.
 let qualidadeP=null;
-function loadQualidade(){if(!qualidadeP)qualidadeP=import('./qualidade.js?v=labs58');return qualidadeP;}
+function loadQualidade(){if(!qualidadeP)qualidadeP=import('./qualidade.js?v=labs61');return qualidadeP;}
 // Tarefa simples vai pra IA barata; difícil, pra forte. Se a barata
 // falhar ou responder curto demais, a próxima sala assume.
 export const PROVIDERS = {
@@ -16,12 +16,13 @@ export const PROVIDERS = {
   openrouter:{name:'OpenRouter',api:'openai-compatible',endpoint:'https://openrouter.ai/api/v1/chat/completions',chatUrl:'https://openrouter.ai/chat',tiers:{cheap:'openai/gpt-4.1-nano',mid:'openai/gpt-4.1-mini',strong:'anthropic/claude-sonnet-4.5'},cost:{cheap:1,mid:2,strong:12}},
   xai:{name:'xAI / Grok',api:'openai-compatible',endpoint:'https://api.x.ai/v1/chat/completions',chatUrl:'https://grok.com/',tiers:{cheap:'grok-4-fast',mid:'grok-4-fast',strong:'grok-4'},cost:{cheap:2,mid:2,strong:12}},
   watson:{name:'IBM Watson (watsonx.ai)',api:'watsonx',maxTokens:8192,endpoint:'https://us-south.ml.cloud.ibm.com',chatUrl:'https://dataplatform.cloud.ibm.com/',tiers:{cheap:'ibm/granite-3-3-8b-instruct',mid:'ibm/granite-3-3-8b-instruct',strong:'ibm/granite-3-3-8b-instruct'},cost:{cheap:1,mid:1,strong:1},needsProjectId:true,projectLabel:'Project ID do IBM Watson (watsonx.ai)'},
-  cerebras:{name:'Cerebras',api:'openai-compatible',endpoint:'https://api.cerebras.ai/v1/chat/completions',chatUrl:'https://cloud.cerebras.ai/',tiers:{cheap:'llama3.1-8b',mid:'llama-3.3-70b',strong:'llama-3.3-70b'},cost:{cheap:1,mid:1,strong:1}},
+  cerebras:{name:'Cerebras',api:'openai-compatible',endpoint:'https://api.cerebras.ai/v1/chat/completions',chatUrl:'https://cloud.cerebras.ai/',tiers:{cheap:'gpt-oss-120b',mid:'gpt-oss-120b',strong:'qwen-3.8-27b'},cost:{cheap:1,mid:1,strong:1}},
   sambanova:{name:'SambaNova',api:'openai-compatible',endpoint:'https://api.sambanova.ai/v1/chat/completions',chatUrl:'https://cloud.sambanova.ai/',tiers:{cheap:'Meta-Llama-3.1-8B-Instruct',mid:'Meta-Llama-3.3-70B-Instruct',strong:'Meta-Llama-3.3-70B-Instruct'},cost:{cheap:1,mid:1,strong:1}},
   github:{name:'GitHub Models',api:'openai-compatible',endpoint:'https://models.github.ai/inference/chat/completions',chatUrl:'https://github.com/marketplace/models',tiers:{cheap:'openai/gpt-4.1-nano',mid:'openai/gpt-4.1-mini',strong:'openai/gpt-4.1'},cost:{cheap:1,mid:1,strong:2}},
   cloudflare:{name:'Cloudflare Workers AI',api:'openai-compatible',endpoint:'https://api.cloudflare.com/client/v4/accounts/{accountId}/ai/v1/chat/completions',chatUrl:'https://dash.cloudflare.com/',tiers:{cheap:'@cf/meta/llama-3.1-8b-instruct',mid:'@cf/meta/llama-3.1-8b-instruct',strong:'@cf/meta/llama-3.3-70b-instruct-fp8-fast'},cost:{cheap:1,mid:1,strong:1},needsProjectId:true,projectLabel:'Account ID da Cloudflare'},
   huggingface:{name:'Hugging Face',api:'openai-compatible',endpoint:'https://router.huggingface.co/v1/chat/completions',chatUrl:'https://huggingface.co/chat/',tiers:{cheap:'meta-llama/Llama-3.1-8B-Instruct',mid:'meta-llama/Llama-3.3-70B-Instruct',strong:'meta-llama/Llama-3.3-70B-Instruct'},cost:{cheap:1,mid:1,strong:1}},
   ollama:{name:'Ollama (local, sem chave)',api:'openai-compatible',endpoint:'http://localhost:11434/v1/chat/completions',chatUrl:'https://ollama.com/',noKey:true,tiers:{cheap:'llama3.1',mid:'llama3.1',strong:'llama3.1'},cost:{cheap:0,mid:0,strong:0}},
+  aion:{name:'Aion Labs',api:'openai-compatible',endpoint:'https://api.aionlabs.ai/v1/chat/completions',tiers:{cheap:'aion-labs/aion-rp-llama-3.1-8b',mid:'aion-labs/aion-rp-llama-3.1-8b',strong:'aion-labs/aion-rp-llama-3.1-8b'},cost:{cheap:1,mid:1,strong:1}},
   custom:{name:'API compatível com OpenAI',api:'openai-compatible',endpoint:'',chatUrl:'',tiers:{cheap:'',mid:'',strong:''},cost:{cheap:2,mid:2,strong:2}},
 };
 // Um campo só: a empresa é detectada pelo formato/prefixo da chave.
@@ -30,7 +31,7 @@ export const PROVIDERS = {
 // na tela), nunca chutada pra outra empresa.
 export function stripProviderHint(raw=''){
   const k=String(raw||'').trim().replace(/^Bearer\s+/i,'');
-  const m=k.match(/^(gemini|cerebras|sambanova|github|cloudflare|huggingface|mistral|watson):(.+)$/i);
+  const m=k.match(/^(gemini|cerebras|sambanova|github|cloudflare|huggingface|mistral|watson|ollamacloud|kilo|agnes|ovh|modelscope|llm7|zai|aion|cohere|glhf|siliconflow|chutes|opencodezen|openrouter|nvidia|groq|xai|deepseek|chatgpt|claude|custom|aion):(.+)$/i);
   return m?{provider:m[1].toLowerCase(),key:m[2].trim()}:{provider:null,key:k};
 }
 
