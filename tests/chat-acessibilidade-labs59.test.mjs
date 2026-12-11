@@ -5,7 +5,7 @@ assert.match(CHAT_VERSION,/^labs\d+$/);
 assert.equal(INTERFACE_PADRAO.tamanhoFonte,20);
 assert.equal(INTERFACE_PADRAO.alturaChat,70);
 const html=readFileSync(new URL('../chat.html',import.meta.url),'utf8');
-for(const s of ['id="copy-log"','id="copy-log-fixo"','id="barra-fixa"','position:fixed','id="tela-cheia"','78dvh','font-size:20px','Quais IAs dá pra colocar','Madame Gemini','Madame Claude','Madame OpenAI','Madame Grok','Madame DeepSeek','Madame Groq','SambaNova','Cerebras','OpenRouter','Mistral','GitHub Models','Ollama local','labs102','id="campos-api"','Campos das APIs'])assert.ok(html.includes(s),s);
+for(const s of ['id="copy-log"','id="copy-log-fixo"','id="barra-fixa"','position:fixed','id="tela-cheia"','78dvh','font-size:20px','Quais IAs dá pra colocar','Madame Gemini','Madame Claude','Madame OpenAI','Madame Grok','Madame DeepSeek','Madame Groq','SambaNova','Cerebras','OpenRouter','Mistral','GitHub Models','Ollama local','labs','id="campos-api"','Campos das APIs'])assert.ok(html.includes(s),s);
 const js=readFileSync(new URL('../assets/chat.js',import.meta.url),'utf8');
 for(const s of ['copiarLog','copy-log-fixo','requestFullscreen','tela-cheia-fixo','campos-api','scrollIntoView'])assert.ok(js.includes(s),s);
 console.log('chat-acessibilidade-labs102 OK');

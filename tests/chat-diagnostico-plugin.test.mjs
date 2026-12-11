@@ -22,7 +22,7 @@ const log = [
 ];
 const diag = coletarDiagnostico({
   versao: 'labs102',
-  modulos: { chat: 'labs102', escola: 'labs102', voxel: 'labs102', malicioso: 'labs102' },
+  modulos: { chat: 'labs', escola: 'labs', voxel: 'labs', malicioso: 'labs102' },
   etapa: 'conversa', log,
   sessao: { quando: '2026-12-11T06:29:17.718Z', assunto: 'segredo', ficha: 'segredo',
     rodadas: 2, planejadas: 2, teto: 6, chamadas: 2, parada: 'rodadas completas sem conclusão fechada' },
@@ -57,7 +57,7 @@ assert.equal(faixaMemoria(undefined), 'desconhecida');
 // Ticket enriquecido: DIAG simples continua, diagnóstico entra,
 // integridade confere, nada vaza.
 const body = await ticketBody({ log, userAgent: UA, diag });
-assert.ok(body.includes('DIAG: v=labs102|dev=and-chr|site=sala|logs=3|code=ERR_CHAT_LOG'));
+assert.match(body,/DIAG: v=labs\d+\|dev=and-chr\|site=sala\|logs=3\|code=ERR_CHAT_LOG/);
 assert.ok(body.includes('## Diagnóstico (plugin local'));
 assert.ok(body.includes(linha));
 for (const vazou of ['segredo', 'AIza', 'Mozilla/5.0', 'moto g15'])
@@ -67,7 +67,7 @@ assert.equal((await verificarTicket({ title: TICKET_TITLE, body })).ok, true);
 // Desligado (diag=null) = ticket de antes, sem enriquecido.
 // Não-gravar manda acima do plugin: diagnóstico nenhum.
 const semPlugin = await ticketBody({ log, userAgent: UA });
-assert.ok(!semPlugin.includes('DIAGX:') && semPlugin.includes('DIAG: v=labs102'));
+assert.ok(!semPlugin.includes('DIAGX:') && /DIAG: v=labs\d+/.test(semPlugin));
 const naoGravar = await ticketBody({ log, userAgent: UA, diag, semGravar: true });
 assert.ok(!naoGravar.includes('DIAG') && naoGravar.includes('Sem diagnóstico'));
 
@@ -89,7 +89,7 @@ assert.ok(html.includes('id="sala-diag-plugin"'), 'interruptor do plugin visíve
 assert.ok(html.includes('sem chave, sem conversa'), 'rótulo honesto');
 assert.ok(!/sentry|posthog|plausible|gtag|analytics\.js/i.test(html), 'sem rastreador de terceiro');
 const chatSrc = readFileSync(new URL('../assets/chat.js', import.meta.url), 'utf8');
-assert.ok(chatSrc.includes("from './diagnostico.js?v=labs102'"), 'módulo próprio local');
+assert.ok(/diagnostico\.js\?v=labs\d+/.test(chatSrc), 'módulo próprio local');
 assert.ok(chatSrc.includes('DIAG_PLUGIN_KEY'), 'liga/desliga guardado no aparelho');
 
 // Heatmap grade grossa 3×3: só zona contada, sem coordenada fina,

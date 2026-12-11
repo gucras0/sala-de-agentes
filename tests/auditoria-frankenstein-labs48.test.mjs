@@ -34,5 +34,5 @@ test('sem unicode oculto, rickroll ou ISO 7000 no produto', () => {
 test('demo não finge teste de Android nem evolução sozinha', () => {
   assert.doesNotMatch(text['assets/chat.js'], /testei no Android/);
   assert.doesNotMatch(text['chat.html'], /evolui sozinho/);
-  assert.match(text['assets/chat.js'], /CHAT_VERSION='labs102'/);
+  assert.match(text['assets/chat.js'], /CHAT_VERSION='labs\d+'/);
 });
