@@ -12,10 +12,10 @@ for(const raw of texts){
 const campo=['🧹 Limpar diálogo','Limpar diálogo apaga a conversa da tela e a guardada neste aparelho. Não apaga suas chaves, o assunto nem o ZIP colocado.','Você entra na conversa','🙋 Entrar na conversa e continuar','📋 Copiar texto','📌 Colar texto','🗑 Apagar tudo','🗜 Colocar ZIP pras madames analisarem','🐴 Mula de código — contexto igual pra todas','Usar a mula nesta rodada','📋 Copiar esta mensagem','🧹 Tirar chaves que não funcionam'];
 for(const l of langs){
  const d=JSON.parse(readFileSync(`assets/i18n-chat/${l}.json`,'utf8'));
- assert.equal(Object.keys(d).length,710,l);
+ assert.equal(Object.keys(d).length,836,l);
  if(l!=='pt')for(const k of campo)if(!(l==='es'&&k==='📋 Copiar texto'))assert.notEqual(d[k],k,l+' vazou '+k);
  const e=JSON.parse(readFileSync(`assets/i18n/${l}.json`,'utf8'));
- assert.equal(Object.keys(e).length,162,l+' escola');
+ assert.equal(Object.keys(e).length,163,l+' escola');
  for(const k of ['tutorialGoogleTitle','tutorialGoogle2','ticketsTitle','ticketMain','seeTickets','suggestIdea','salaChatLink','noscript'])assert.ok(e[k],l+' escola sem '+k);
  if(l!=='pt'&&l!=='en')for(const k of ['tutorialGoogleTitle','ticketsTitle','ticketMain'])assert.notEqual(e[k],JSON.parse(readFileSync('assets/i18n/pt.json','utf8'))[k],l+' escola vazou '+k);
 }
@@ -23,5 +23,5 @@ for(const l of langs){
 const idx=readFileSync('index.html','utf8');
 const escPt=JSON.parse(readFileSync('assets/i18n/pt.json','utf8'));
 for(const m of idx.matchAll(/data-i18n(?:-ph|-aria|-title)?="([^"]+)"/g))assert.ok(m[1] in escPt,'escola sem chave '+m[1]);
-assert.match(readFileSync('chat.html','utf8'),/labs96/);
-console.log('chat-vazamento-i18n-labs96 ok');
+assert.match(readFileSync('chat.html','utf8'),/labs101/);
+console.log('chat-vazamento-i18n-labs101 ok');

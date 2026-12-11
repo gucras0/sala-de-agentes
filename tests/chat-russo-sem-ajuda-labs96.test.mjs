@@ -14,5 +14,5 @@ assert(chat.includes('cn.saveData')&&vis.includes('cn.saveData'));
 // offline: i18n do chat no pré-cache; seletor de língua legível sem dicionário
 assert(sw.includes('i18n-chat.js?v=${VERSION}'));
 assert(i18n.includes('Язык'));
-assert(html.includes('labs96')&&chat.includes("CHAT_VERSION='labs96'"));
-console.log('russo sem ajuda labs96 ok');
+assert(html.includes('labs101')&&chat.includes("CHAT_VERSION='labs101'"));
+console.log('russo sem ajuda labs101 ok');

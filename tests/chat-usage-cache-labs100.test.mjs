@@ -1,0 +1,11 @@
+import assert from 'node:assert';
+import {usoTokensDaResposta} from '../assets/escola.js';
+import {registroDebate,textoResumoDebate} from '../assets/benchmark-debate.js';
+assert.equal(usoTokensDaResposta({usage:{total_cached_tokens:9,prompt_tokens:10,completion_tokens:2}}).cachedTokens,9);
+const r=registroDebate({versao:'labs101',chamadas:3,tokensReais:100,tokensCache:40,tokensPromptReais:80,tokensRespostaReais:20,chamadasComUso:3,conclusao:'resolvido',novidades:[1,.5,.4]});
+assert.equal(r.cacheAcertou,true); assert.match(textoResumoDebate([r]),/prefixo acertou/);
+const z=registroDebate({versao:'labs101',chamadas:3,tokensReais:100,tokensCache:0,chamadasComUso:3,conclusao:'resolvido',novidades:[1,.5]});
+assert.equal(z.cacheAcertou,false); assert.match(textoResumoDebate([z]),/não acertou/);
+const n=registroDebate({versao:'labs101',chamadas:3,conclusao:'resolvido',novidades:[1,.5]});
+assert.equal(n.cacheAcertou,null); assert.match(textoResumoDebate([n]),/sem prova/);
+console.log('ok labs101');
