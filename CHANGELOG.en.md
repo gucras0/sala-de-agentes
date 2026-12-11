@@ -1,3 +1,7 @@
+## labs118 — 11/12/2026
+
+- 🆓 Local madame field fixes: streaming progress (chars/elapsed/first chunk), 4500-char prompt cap with marked cut, 400-token reply cap, ready announced once, idempotent sanitizer. Android unproven.
+
 ## labs117 — 11/12/2026
 
 - 🆓 Free, no quota — local madame on your device: SmolLM2 360M (~210 MB) · Qwen2.5 0.5B (~270 MB) · Qwen2.5 1.5B (~880 MB), Apache-2.0, WebGPU, zero API. Android unproven.

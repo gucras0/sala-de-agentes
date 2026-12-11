@@ -1,3 +1,8 @@
+## labs118 — 11/12/2026
+
+- PT: labs118 — campo da madame local: geração em streaming com progresso ao vivo (caracteres, tempo, primeiro pedaço), prompt local teto 4500 caracteres com corte marcado e resposta teto 400 tokens (revisão gigante não trava 2 min sem sinal), "madame local pronta" anunciada uma vez por modelo, sanitizer idempotente (sem "[chave apagada] apagada]" repetido). Android/moto g15 não validado sem campo novo.
+- EN: labs118 — local madame field fixes: streaming generation with live progress (chars, elapsed, first chunk), local prompt capped at 4500 chars with marked cut and 400-token reply cap, "local madame ready" announced once per model, idempotent sanitizer. Android/moto g15 unproven without new field test.
+
 ## labs117 — 11/12/2026
 
 - PT: labs117 — madame local no aparelho: botão visível “De graça, sem fichinha”, modelos pequeno/médio/grande Apache-2.0 (SmolLM2 360M padrão ~210 MB, Qwen2.5 0.5B ~270 MB, Qwen2.5 1.5B ~880 MB), detecção WebGPU sem baixar, download só com confirmação, um por vez, apagar cache, conversa/resumo/benchmark locais sem fichinha, planner/benchmark API×local separados, Parar tudo cancela, erro honesto sem fallback pra API. Android/moto g15 não validado sem campo.

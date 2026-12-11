@@ -1,3 +1,7 @@
+## labs118 — 11/12/2026
+
+- 🆓 Local madame field fixes: streaming progress (chars/elapsed/first chunk), 4500-char prompt cap with marked cut, 400-token reply cap, ready announced once, idempotent sanitizer. Android unproven.
+
 ## labs116 — 11/12/2026
 
 - PT: labs116 — API local no computador/celular: provedor próprio aceita http em localhost e IP privado da rede local (192.168/10/172.16–31) pra celular chamar Ollama/LM Studio no computador no mesmo Wi-Fi; endereço público continua https. Chamada declara espaço local/loopback pro Chrome pedir permissão de rede local; guia docs/api-local-computador-celular.md com CORS, firewall, autenticação, Termux/moto g15 e teste teto 1. Android/CORS/LAN não validados sem campo.
