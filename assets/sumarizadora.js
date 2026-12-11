@@ -117,7 +117,7 @@ export async function runSummarizer({ log = [], assunto = '', call,
 // resumo, teto/chamadas e palavra final (sem ela, veio cortado).
 export function summaryMarkdown({ summary = '', assunto = '', nick = '',
   provider = '', version = 'labs95', calls = 0, planned = 0, teto = 0,
-  chunks = 0, reduced = false, stopped = null, when = '' } = {}) {
+  chunks = 0, reduced = false, stopped = null, when = '', metricas = null } = {}) {
   const cell = s => String(s ?? '').replace(/\s+/g, ' ').trim();
   const lines = [
     '# Sala de Agentes — resumo da conversa (Madame Sumarizadora)',
@@ -132,6 +132,7 @@ export function summaryMarkdown({ summary = '', assunto = '', nick = '',
       ' · pedaços da conversa: ' + chunks + ' · redução final: ' + (reduced ? 'sim' : 'não') +
       (stopped ? ' · parada: ' + stopped : ''),
     '- Tokens de entrada estimados por tamanho; custo em dinheiro não inventado. Chave nunca vai neste registro.',
+    metricas ? '- ' + textoMetricasResumo(metricas) : null,
     '',
     '## Resumo',
     String(summary || '(sem resumo)'),
@@ -176,6 +177,48 @@ export function marcarResumoAnterior(texto = '', { estado = 'andamento',
       (hora ? ' desde ' + hora : '') +
       '. O texto abaixo é o resumo velho, ainda não atualizado.';
   return marca + '\n\n' + (limpo || '(sem resumo anterior)');
+}
+
+// Métricas locais do resumo, sem gastar API (auditoria Google
+// 11/12/2026): compressão, ROUGE-1 (palavras do resumo que existem
+// no original e vice-versa), entidades novas (nome capitalizado no
+// resumo que não estava na conversa = sinal de invenção) e
+// integridade de pontuação. É régua barata, não prova de qualidade:
+// leitura humana continua decidindo.
+const palavrasMetrica = (t) => String(t || '').toLowerCase()
+  .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+  .match(/[\p{L}\p{N}]+/gu) || [];
+export function metricasResumo(original = '', resumo = '') {
+  const orig = String(original || ''), res = String(resumo || '');
+  const po = palavrasMetrica(orig), pr = palavrasMetrica(res);
+  const conta = (arr) => arr.reduce((m, p) => m.set(p, (m.get(p) || 0) + 1), new Map());
+  const co = conta(po), cr = conta(pr);
+  let comuns = 0;
+  for (const [p, n] of cr) comuns += Math.min(n, co.get(p) || 0);
+  const rougePrecisao = pr.length ? comuns / pr.length : 0;
+  const rougeCobertura = po.length ? comuns / po.length : 0;
+  const origMinusculo = new Set(po);
+  const entidadesNovas = [...new Set(
+    (res.match(/(?<![.!?…]\s|^|\n)[\p{Lu}][\p{Ll}]{2,}/gu) || [])
+      .map(p => palavrasMetrica(p)[0]).filter(p => p && !origMinusculo.has(p)))];
+  const abre = (res.match(/[(“"]/g) || []).length, fecha = (res.match(/[)”"]/g) || []).length;
+  return {
+    charsOriginal: orig.length, charsResumo: res.length,
+    compressao: orig.length ? res.length / orig.length : 0,
+    rouge1Precisao: rougePrecisao, rouge1Cobertura: rougeCobertura,
+    entidadesNovas,
+    pontuacaoIntegra: abre === fecha && /[.!?…]["”)]?\s*$/.test(res.trim()),
+  };
+}
+export function textoMetricasResumo(m) {
+  if (!m) return '';
+  const pct = (x) => Math.round(x * 100) + '%';
+  return 'Métricas locais do resumo (régua barata, sem API; não é prova de qualidade): ' +
+    'compressão ' + pct(m.compressao) + ' dos caracteres · palavras do resumo presentes na conversa ' +
+    pct(m.rouge1Precisao) + ' · cobertura da conversa ' + pct(m.rouge1Cobertura) +
+    ' · nomes novos fora da conversa: ' +
+    (m.entidadesNovas.length ? m.entidadesNovas.slice(0, 12).join(', ') : 'nenhum') +
+    ' · pontuação ' + (m.pontuacaoIntegra ? 'fechada' : 'aberta/cortada') + '.';
 }
 
 export { estTokens };

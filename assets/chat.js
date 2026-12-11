@@ -6,7 +6,7 @@ import { PROVIDERS, detectProvider, stripProviderHint, callProvider } from './es
 import { createVoxelWorld, setVoxel, drawVoxels, VOXEL_VIEW_DEFAULT, clampVoxelView, panVoxelView, zoomVoxelViewAt } from './voxel.js?v=labs117';
 import { IRC_TOPIC, IRC_STAFF_CHECKLIST, ircSetupCommands } from './irc.js?v=labs117';
 import { runBenchmark, benchmarkReportMarkdown } from './benchmark-madames.js?v=labs117';
-import { runSummarizer, summaryMarkdown, opcoesSumarizadora, identidadeMadame, marcarResumoAnterior } from './sumarizadora.js?v=labs117';
+import { runSummarizer, summaryMarkdown, opcoesSumarizadora, identidadeMadame, marcarResumoAnterior, metricasResumo } from './sumarizadora.js?v=labs117';
 import { NVIDIA_MODELOS, buscarModelosNVIDIA, modeloNVIDIAConferido } from './nvidia-catalogo.js?v=labs117';
 import { coletarDiagnostico, diagHumano, DIAG_PLUGIN_KEY, iniciarHeatmap, obterHeatmap } from './diagnostico.js?v=labs117';
 import { lerZipSala, formatarZipParaMadames, previaZip, ZIP_LIMITES } from './zip-sala.js?v=labs117';
@@ -21,6 +21,7 @@ import { criarTransporteDom } from './transporte.js?v=labs117';
 import { consultarCotaServidor, provedorInformaCota } from './cota-servidor.js?v=labs117';
 import { registroDebate, guardarRegistroDebate, lerHistoricoDebate, textoResumoDebate, enviarFeedbackAgregado, classificarDesperdicio, impressaoEntrada, BENCH_DEBATE_KEY } from './benchmark-debate.js?v=labs117';
 import { MODELOS_LOCAIS, MODELO_LOCAL_PADRAO, modeloLocalPorId, ehMadameLocal, agenteMadameLocal, detectarWebGPU, textoConfirmacaoDownload, criarClienteMadameLocal } from './madame-local.js?v=labs117';
+import { REPRISE_KEY } from './reprise.js?v=labs117';
 export const CHAT_VERSION='labs117';
 export const KEYS_STORE='sala-chat-keys-v1';
 
@@ -443,7 +444,7 @@ export function apagarChavesGuardadas(store,valores=[]){
   };
   let chaves=[];
   try{ chaves=Array.from({length:store.length||0},(_,i)=>store.key(i)).filter(Boolean); }catch{}
-  if(!chaves.length)chaves=['sala-chat-log','sala-chat-meta','sala-reprise-v1','sala-benchmark-debate','sala-rascunho-atualizacao','sala-chat-interface','sala-chat-code'];
+  if(!chaves.length)chaves=['sala-chat-log','sala-chat-meta',REPRISE_KEY,'sala-benchmark-debate','sala-rascunho-atualizacao','sala-chat-interface','sala-chat-code'];
   let saneadas=0;
   for(const k of chaves){
     if(k===KEYS_STORE||!String(k).startsWith('sala-'))continue;
@@ -1590,7 +1591,8 @@ if(typeof document!=='undefined'){
       const md=sanitizeTicket(summaryMarkdown({summary:r.summary,assunto,
         nick:k.nick||k.name,provider:ehMadameLocal(k)?k.name+' · resumo local no aparelho, zero API/fichinha; modelo pequeno pode errar':k.name,version:CHAT_VERSION,
         calls:r.calls,planned:r.planned,teto,chunks:r.chunks,
-        reduced:r.reduced,stopped:r.stopped,when:new Date().toLocaleString('pt-BR')}));
+        reduced:r.reduced,stopped:r.stopped,when:new Date().toLocaleString('pt-BR'),
+        metricas:metricasResumo(logLimpo.map(m=>m.author+': '+m.text).join('\n'),r.summary)}));
       if($('sum-texto'))$('sum-texto').value=md;
       st.textContent='resumo pronto · tentativa '+tentativa+' · '+hora()+' · '+r.calls+' chamada(s), '+r.chunks+' pedaço(s)'+(r.reduced?', com redução final':'')+(r.stopped?' · parada: '+r.stopped:'')+' — copie e cole pra Muse. Resumo de IA não é prova.';
       say('sistema','resumo da conversa pronto (tentativa '+tentativa+', '+r.calls+' chamada(s) da '+(k.nick||k.name)+') — campo abaixo da conversa, copie e cole pra Muse','sistema');

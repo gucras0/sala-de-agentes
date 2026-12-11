@@ -3,22 +3,40 @@
 // importa o motor WebLLM (versão fixada, Apache-2.0) depois que a
 // pessoa confirmou o download na tela, e só aceita os modelos do
 // catálogo da Sala. Geração é local (WebGPU); rede só no download
-// dos pesos/motor e na leitura do cache. Erro sobe honesto — este
-// worker nunca chama API de empresa.
-import { MODELOS_LOCAIS, WEBLLM_RUNTIME_URL } from './madame-local.js?v=labs117';
+// dos pesos/motor e na leitura do cache. Só o motor JS tem hash
+// fixado pela Sala; pesos/WASM/tokenizer/config do Hugging Face e
+// o cache do navegador não têm assinatura da Sala (limite dito no
+// tutorial). Erro sobe honesto —
+// este worker nunca chama API de empresa.
+import { MODELOS_LOCAIS, carregarMotorVerificado } from './madame-local.js?v=labs117';
 
 let webllm = null, engine = null, modeloAtual = '';
 const permitido = (modelId) => MODELOS_LOCAIS.some(m => m.modelId === modelId);
 async function motor() {
-  if (!webllm) webllm = await import(WEBLLM_RUNTIME_URL);
+  // Sem import() direto de CDN: baixa o arquivo estático do pacote,
+  // confere o SHA-256 fixado e só então importa (blob). Hash
+  // divergiu, nada executa.
+  if (!webllm) webllm = await carregarMotorVerificado();
   return webllm;
 }
 const responder = (id, tipo, extra = {}) => self.postMessage({ id, tipo, ...extra });
 
-self.onmessage = async (e) => {
-  const { id, tipo, modelId, prompt, maxTokens } = e.data || {};
+// Fila serial também no worker (defesa em profundidade): mesmo se
+// chegarem dois pedidos juntos, carregar/gerar/cache/descarregar
+// rodam um de cada vez — o motor tem uma geração por vez.
+// 'interromper' fura a fila de propósito: é o Parar tudo.
+let filaWorker = Promise.resolve();
+self.onmessage = (e) => {
+  if (e.data?.tipo === 'interromper') {
+    try { engine?.interruptGenerate?.(); } catch {}
+    return;
+  }
+  const processar = () => tratarPedido(e.data || {});
+  filaWorker = filaWorker.then(processar, processar);
+};
+async function tratarPedido(dados) {
+  const { id, tipo, modelId, prompt, maxTokens } = dados;
   try {
-    if (tipo === 'interromper') { try { engine?.interruptGenerate?.(); } catch {} return; }
     if (tipo === 'descarregar') {
       try { await engine?.unload?.(); } catch {}
       engine = null; modeloAtual = '';
@@ -87,4 +105,4 @@ self.onmessage = async (e) => {
         ' — nenhuma API externa foi chamada no lugar dela',
     });
   }
-};
+}

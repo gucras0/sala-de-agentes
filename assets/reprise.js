@@ -18,13 +18,24 @@ export function sanitizeReprise(text){
     .replace(/\b\d{3}\.?\d{3}\.?\d{3}-?\d{2}\b/g,'[documento removido]')
     .replace(/(?:\+?55[\s-]?)?(?:\(?\d{2}\)?[\s-]?)?9?\d{4}[- ]\d{4}\b/g,'[telefone removido]');
 }
+// Corte por ponto de código (Array.from), nunca no meio de um
+// emoji/par substituto; reticências marcam que cortou. Re-ler o
+// já cortado não corta de novo (idempotente no teto).
+export function cortarTexto(text,max){
+  const s=String(text||'');
+  if(s.length<=max)return s;
+  return Array.from(s).slice(0,Math.max(0,max-1)).join('')+'…';
+}
 // Só falas de madame/humano entram; sistema/erro fica fora.
+// kind da Sala é só ia/humano/sistema; apelidos antigos de outro
+// módulo (usuario/user, ai/assistant) caem no lado certo.
 export function prepararReprise(log){
   return (Array.isArray(log)?log:[])
-    .filter(m=>m&&m.kind!=='sistema'&&String(m.text||'').trim())
+    .filter(m=>m&&m.kind!=='sistema'&&m.kind!=='system'&&String(m.text||'').trim())
     .slice(-100)
-    .map(m=>({author:sanitizeReprise(m.author).slice(0,60)||'madame',
-      text:sanitizeReprise(m.text).slice(0,4000),kind:m.kind==='ia'?'ia':'humano'}));
+    .map(m=>({author:cortarTexto(sanitizeReprise(m.author),60)||'madame',
+      text:cortarTexto(sanitizeReprise(m.text),4000),
+      kind:['ia','ai','assistant'].includes(m.kind)?'ia':'humano'}));
 }
 // Ritmo humano: fala curta espera pouco, longa um pouco mais.
 export function ritmoMs(text){
@@ -81,9 +92,17 @@ if(typeof document!=='undefined'&&document.querySelector('#reprise')){
     parar();$('reprise-ver').disabled=true;
     const box=$('reprise-log');box.innerHTML='';
     status('Reproduzindo conversa gravada — não é ao vivo.');
-    let i=0;
+    let i=0,voltas=0;
     const passo=()=>{
-      if(i>=falas.length){i=0;box.innerHTML='';} // loop até Parar: assistir o dia inteiro, contador de chamadas em 0
+      if(i>=falas.length){i=0;voltas++;box.innerHTML='';
+        // loop até Parar (assistir o dia inteiro, chamadas em 0),
+        // mas recomeço tem sinal visível e no aria-live, sem fingir
+        // conversa nova: mesma frase traduzida + ↺N da volta.
+        status(`Reproduzindo conversa gravada — não é ao vivo. ↺${voltas}`);
+        const sep=document.createElement('div');sep.className='msg sistema';
+        const ss=document.createElement('span');ss.className='msg-text msg-sistema-text';
+        ss.textContent=`↺${voltas} Reproduzindo conversa gravada — não é ao vivo.`;
+        sep.append(ss);box.append(sep);} 
       const m=falas[i++];
       const d=document.createElement('div');d.className='msg '+m.kind;
       const span=document.createElement('span');span.className='msg-text';
