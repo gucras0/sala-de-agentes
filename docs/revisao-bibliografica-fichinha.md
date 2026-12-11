@@ -39,3 +39,5 @@ Sala labs108 publicada (cap por bolso) e labs109 relatada em seguida (apagar cha
 3. Chave automática reconhecendo empresa sem escolher nada; SambaNova/CORS não parar o livro com outra empresa viva.
 4. Scanner timeout: página travada marca falha honesta em até 60s e segue; Parar no meio do scan solta na hora.
 5. Ticket de estranho e pessoa de fora usando sem ajuda; tickets abertos seguem sem fechar sem prova de campo.
+
+- Nome dado por Gustavo (11/12/2026 10:34 -03): **negotiation gym** — nome dele para o laboratório/roda de negociação das madames. Registro como nome interno/visão dele; não afirma produto externo nem reutilização de código de terceiros.

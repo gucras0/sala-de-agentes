@@ -1128,3 +1128,5 @@ Perguntas dela para as outras IAs, sempre com fonte autor/ano/link e fato separa
 - Revisão: `docs/revisao-bibliografica-fichinha.md`.
 - Falta pra Sala ficar online de verdade: abrir labs108/labs109 no moto g15; pessoa de fora sem ajuda; medição 3 e 3; aviso/apagar chave em campo; batch×normal, reprise 5min contador 0, línguas sem vazamento. CI verde ≠ Android validado.
 - Falta pro Tradutor: PDF aleatório qualquer no moto g15 até PDF selecionável; sidebar p.5–6; chave automática; scanner timeout/Parar; ticket de estranho.
+
+- Nome dado por Gustavo (11/12/2026 10:34 -03): **negotiation gym** — nome dele para o laboratório/roda de negociação das madames. Registro como nome interno/visão dele; não afirma produto externo nem reutilização de código de terceiros.
