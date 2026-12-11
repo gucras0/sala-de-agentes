@@ -1,3 +1,7 @@
+## labs117 — 11/12/2026
+
+- 🆓 Saor in aisce, gan chuóta — madame áitiúil ar do ghléas: SmolLM2 360M (~210 MB) · Qwen2.5 0.5B (~270 MB) · Qwen2.5 1.5B (~880 MB), Apache-2.0, WebGPU, zero API. Android unproven.
+
 ## labs116 — 11/12/2026
 
 - PT: labs116 — API local no computador/celular: provedor próprio aceita http em localhost e IP privado da rede local (192.168/10/172.16–31) pra celular chamar Ollama/LM Studio no computador no mesmo Wi-Fi; endereço público continua https. Chamada declara espaço local/loopback pro Chrome pedir permissão de rede local; guia docs/api-local-computador-celular.md com CORS, firewall, autenticação, Termux/moto g15 e teste teto 1. Android/CORS/LAN não validados sem campo.
