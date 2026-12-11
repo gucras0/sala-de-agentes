@@ -12,5 +12,5 @@ assert.ok(h.indexOf('id="copy-log"')<h.indexOf('id="mais-opcoes-canal"'),'resto 
 assert.ok(h.indexOf('id="sec-canal"')<h.indexOf('id="sec-tickets"'),'ticket fora da frente');
 assert.ok(!h.includes('<details id="campos-api" open>')&&!h.includes('<details id="provedor-proprio" open>')&&!h.includes('<details id="freellms" open>')&&!h.includes('<details id="tutorial-google" open>'),'tudo recolhido ao abrir');
 // Chaves guardadas no aparelho, com apagar; nunca no log
-for(const s of ['sala-chat-keys-v1','salvarChaves','restaurarChaves','apagar-chaves','localStorage.removeItem(KEYS_STORE)','abrir-tutorial','madames-logadas'])assert.ok(js.includes(s),s);
+for(const s of ['sala-chat-keys-v1','salvarChaves','restaurarChaves','apagar-chaves','apagarChavesGuardadas(localStorage,valores)','abrir-tutorial','madames-logadas'])assert.ok(js.includes(s),s);
 console.log('chat-kiss-labs102 OK');
