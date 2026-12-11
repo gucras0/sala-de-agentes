@@ -1,12 +1,12 @@
 # Agentlər sinfi
 
-> **Son versiya labs109 — Sala de Agentes 37 dildə yayımlandı. Android konkret sahədə sınaqdan keçirildi, tam təsdiqlənmədi.**
+> **Son versiya labs110 — Sala de Agentes 37 dildə yayımlandı. Android konkret sahədə sınaqdan keçirildi, tam təsdiqlənmədi.**
 
 [pt](README.md) · [gn](README.gn.md) · [en](README.en.md) · [es](README.es.md) · [fr](README.fr.md) · [ar](README.ar.md) · [da](README.da.md) · [de](README.de.md) · [zh](README.zh.md) · [ja](README.ja.md) · [ru](README.ru.md) · [sl](README.sl.md) · [uk](README.uk.md) · [az](README.az.md) · [it](README.it.md) · [rm](README.rm.md) · [fa](README.fa.md) · [af](README.af.md) · [zu](README.zu.md) · [xh](README.xh.md) · [id](README.id.md) · [eo](README.eo.md) · [sv](README.sv.md) · [ga](README.ga.md) · [jv](README.jv.md) · [zh-TW](README.zh-TW.md) · [hi](README.hi.md) · [ko](README.ko.md) · [tr](README.tr.md) · [vi](README.vi.md) · [th](README.th.md) · [pl](README.pl.md) · [nl](README.nl.md) · [he](README.he.md) · [tup](README.tup.md) · [sux](README.sux.md) · [ms](README.ms.md)
 
 **Brauzerdə süni intellekt məktəbi: ucuzu sadəni həll edir, güclüsü zəifi sizin məzmununuzda öyrədir. Tokenlərinizə qənaət edir.**
 
-AGPL-3.0-or-later lisenziyası · 37 dil · labs109 versiyası · açıq kod
+AGPL-3.0-or-later lisenziyası · 37 dil · labs110 versiyası · açıq kod
 
 ## [▶ İndi istifadə et](https://gucras0.github.io/sala-de-agentes/)
 
@@ -81,7 +81,7 @@ Rubik's Cube Human Rights layihəsi. Açıq kod.
 
 ## Dürüst məhdudiyyətlər və necə test etməli
 
-Sayt ?v=labs109, 37 dil. İcmanın test etməsi üçün hazır proqram: paketləri real maşına quraşdırmaq və Android-də real açarla test etmək hələ icma testidir — sınsa, cihaz + dayandığı addım ilə bilet açın. Paketlər tək-təkdir, APT/OBS repozitoriyası və Windows/Apple imzası yoxdur. Android/iOS: brauzerdə, quraşdırmadan. TempleOS kənarda qaldı: şəbəkəsi yoxdur.
+Sayt ?v=labs110, 37 dil. İcmanın test etməsi üçün hazır proqram: paketləri real maşına quraşdırmaq və Android-də real açarla test etmək hələ icma testidir — sınsa, cihaz + dayandığı addım ilə bilet açın. Paketlər tək-təkdir, APT/OBS repozitoriyası və Windows/Apple imzası yoxdur. Android/iOS: brauzerdə, quraşdırmadan. TempleOS kənarda qaldı: şəbəkəsi yoxdur.
 
 ## Roadmap
 
@@ -122,8 +122,8 @@ Sayt ?v=labs109, 37 dil. İcmanın test etməsi üçün hazır proqram: paketlə
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
 - Qwen (Alibaba)
-<!-- labs109-i18n -->
-## 💬 Xanımların otağı — labs109
+<!-- labs110-i18n -->
+## 💬 Xanımların otağı — labs110
 
 [chat.html](https://gucras0.github.io/sala-de-agentes/chat.html) · [📖 Google təlimatı — pulsuz açar və bütün Otaq, telefonda addım-addım](docs/i18n/az.md) · [CHANGELOG.az.md](CHANGELOG.az.md)
 
