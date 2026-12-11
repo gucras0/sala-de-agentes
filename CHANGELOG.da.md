@@ -1,3 +1,8 @@
+## labs116 — 11/12/2026
+
+- PT: labs116 — API local no computador/celular: provedor próprio aceita http em localhost e IP privado da rede local (192.168/10/172.16–31) pra celular chamar Ollama/LM Studio no computador no mesmo Wi-Fi; endereço público continua https. Chamada declara espaço local/loopback pro Chrome pedir permissão de rede local; guia docs/api-local-computador-celular.md com CORS, firewall, autenticação, Termux/moto g15 e teste teto 1. Android/CORS/LAN não validados sem campo.
+- EN: labs116 — local API on computer/phone: own provider accepts http on localhost and private LAN IPs so a phone can call Ollama/LM Studio on a computer on the same Wi-Fi; public addresses still require https. Calls declare local/loopback address space for Chrome local-network permission; guide covers CORS, firewall, authentication, Termux/moto g15 and ceiling-1 test. Android/CORS/LAN unproven.
+
 ## labs115 — 11/12/2026
 
 - EN: labs115 — cap messages in human language (“your key already used X of Y calls today (local day) on this device”), real capDia from the planner, plural wording for two keys from the same provider, and baseline corrected: scenario A is cost of producing speeches (unequal speeches), coordination only when speeches are equal; sequential growing pool, estimated tokens labeled separately, prefix-cache limitation written, quality outside the mock. Proof order: baseline > outside person > mock > human reading > 3-and-3. Android unproven.
