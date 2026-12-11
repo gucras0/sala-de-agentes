@@ -1,4 +1,4 @@
-// labs81: ticket DIRETO pro GitHub (correção do Gustavo 19:40).
+// labs82: ticket DIRETO pro GitHub (correção do Gustavo 19:40).
 // Um toque em "Não funcionou? Clique aqui" vai direto pra issue
 // pré-preenchida e sanitizada: sem relay na página, sem reserva,
 // sem copiar/prévia/caixa/status técnico. DIAG invisível no corpo,
@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { CHAT_VERSION, TICKET_TITLE, sanitizeTicket, salaDiagLine, ticketBody, ticketUrl, verificarTicket } from '../assets/chat.js';
 
-assert.equal(CHAT_VERSION, 'labs81');
+assert.equal(CHAT_VERSION, 'labs82');
 
 const CHAVE = 'gemini:AIzaSyChaveSecreta1234567890';
 const EMAIL = 'pessoa@exemplo.com';
@@ -22,14 +22,14 @@ const body = await ticketBody({ log, userAgent: UA });
 
 // DIAG invisível no corpo: formato fechado, só contagem do log.
 const diag = salaDiagLine({ log, userAgent: UA });
-assert.equal(diag, 'DIAG: v=labs81|dev=and-chr|site=sala|logs=2|code=ERR_CHAT_LOG');
+assert.equal(diag, 'DIAG: v=labs82|dev=and-chr|site=sala|logs=2|code=ERR_CHAT_LOG');
 assert.ok(body.includes(diag), 'corpo leva a linha DIAG');
 // Sem conversa, sem chave, sem e-mail, sem user-agent inteiro.
 for (const vazou of [CONVERSA, 'AIza', EMAIL, 'Mozilla/5.0'])
   assert.ok(!body.includes(vazou), 'não vaza: ' + vazou);
 // Toque sem escrever nada gera corpo válido (nada exigido).
 assert.ok((await ticketBody({ log: [], userAgent: '' }))
-  .includes('DIAG: v=labs81|dev=other|site=sala|logs=0|code=NO_PROOF'));
+  .includes('DIAG: v=labs82|dev=other|site=sala|logs=0|code=NO_PROOF'));
 
 // Não-gravar respeitado no conteúdo: sem DIAG/contagem/aparelho.
 const bodySemGravar = await ticketBody({ log, userAgent: UA, semGravar: true });
@@ -71,7 +71,7 @@ assert.ok(hrefBody.includes('Integridade: sha256:') || body.includes('Integridad
 const html = readFileSync(new URL('../chat.html', import.meta.url), 'utf8');
 assert.ok(html.includes('<button id="ticket" class="ticket-principal" type="button">❌ Não funcionou? Clique aqui</button>'));
 assert.ok(html.includes('id="sala-sem-gravar"'), 'não-gravar visível');
-assert.ok(html.includes('assets/chat.js?v=labs81'));
+assert.ok(html.includes('assets/chat.js?v=labs82'));
 assert.ok(html.includes('#ticket{min-height:56px'), 'alvo de dedo grande');
 for (const fora of ['ticket-box', 'ticket-preview', 'ticket-copiar', 'ticket-preparar',
   'ticket-tentou', 'ticket-aconteceu', 'ticket-status', 'ticket-github',
@@ -79,7 +79,7 @@ for (const fora of ['ticket-box', 'ticket-preview', 'ticket-copiar', 'ticket-pre
   assert.ok(!html.includes(fora), 'fora da tela: ' + fora);
 
 // Handler: toque = navegação direta pro GitHub. Sem relay/rede.
-// (clipboard labs81 é só o botão Copiar log das madames, não ticket.)
+// (clipboard labs82 é só o botão Copiar log das madames, não ticket.)
 const chatSrc = readFileSync(new URL('../assets/chat.js', import.meta.url), 'utf8');
 assert.ok(chatSrc.includes('window.location.href=ticketUrl(body)'),
   'toque vai direto pro GitHub');
@@ -91,14 +91,14 @@ for (const fora of ['ticket-relay', 'ticketUmToque', 'ticket-status', 'ticket-gi
 assert.ok(!existsSync(new URL('../assets/ticket-relay.js', import.meta.url)),
   'módulo do relay removido');
 
-// sw.js: versão do registro (?v=labs81), cache próprio, sem relay.
+// sw.js: versão do registro (?v=labs82), cache próprio, sem relay.
 const sw = readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
-assert.ok(sw.includes("const VERSION='labs81'") && sw.includes('sala-agentes-${VERSION}'));
+assert.ok(sw.includes("const VERSION='labs82'") && sw.includes('sala-agentes-${VERSION}'));
 assert.ok(!sw.includes('ticket-relay'), 'relay fora do pré-cache');
 const appSrc = readFileSync(new URL('../assets/app.js', import.meta.url), 'utf8');
-assert.ok(appSrc.includes("atualizacao.js?v=labs81"), 'vigia de atualização labs81');
+assert.ok(appSrc.includes("atualizacao.js?v=labs82"), 'vigia de atualização labs82');
 // Contador de visitas intocado nesta versão (decisão do Gustavo).
 const visitas = readFileSync(new URL('../assets/visitas.js', import.meta.url), 'utf8');
 assert.ok(html.includes('contadorVisitas("sala"') && visitas.length > 0);
 
-console.log('ticket-direto-github-labs81.test OK');
+console.log('ticket-direto-github-labs82.test OK');

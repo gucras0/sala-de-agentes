@@ -2,14 +2,14 @@
 // Rede de IA só pelo ponto único (callProvider/assertEgressUrl em
 // escola.js). GitHub: só api.github.com/raw.githubusercontent.com,
 // com o token da pessoa, pra ler arquivo do repo dela.
-import { PROVIDERS, detectProvider, stripProviderHint, callProvider } from './escola.js?v=labs81';
-import { createVoxelWorld, setVoxel, drawVoxels, VOXEL_VIEW_DEFAULT, clampVoxelView, panVoxelView, zoomVoxelViewAt } from './voxel.js?v=labs81';
-import { IRC_TOPIC, IRC_STAFF_CHECKLIST, ircSetupCommands } from './irc.js?v=labs81';
-import { runBenchmark, benchmarkReportMarkdown } from './benchmark-madames.js?v=labs81';
-import { runSummarizer, summaryMarkdown, opcoesSumarizadora, identidadeMadame, marcarResumoAnterior } from './sumarizadora.js?v=labs81';
-import { NVIDIA_MODELOS, buscarModelosNVIDIA, modeloNVIDIAConferido } from './nvidia-catalogo.js?v=labs81';
-import { coletarDiagnostico, diagHumano, DIAG_PLUGIN_KEY, iniciarHeatmap, obterHeatmap } from './diagnostico.js?v=labs81';
-export const CHAT_VERSION='labs81';
+import { PROVIDERS, detectProvider, stripProviderHint, callProvider } from './escola.js?v=labs82';
+import { createVoxelWorld, setVoxel, drawVoxels, VOXEL_VIEW_DEFAULT, clampVoxelView, panVoxelView, zoomVoxelViewAt } from './voxel.js?v=labs82';
+import { IRC_TOPIC, IRC_STAFF_CHECKLIST, ircSetupCommands } from './irc.js?v=labs82';
+import { runBenchmark, benchmarkReportMarkdown } from './benchmark-madames.js?v=labs82';
+import { runSummarizer, summaryMarkdown, opcoesSumarizadora, identidadeMadame, marcarResumoAnterior } from './sumarizadora.js?v=labs82';
+import { NVIDIA_MODELOS, buscarModelosNVIDIA, modeloNVIDIAConferido } from './nvidia-catalogo.js?v=labs82';
+import { coletarDiagnostico, diagHumano, DIAG_PLUGIN_KEY, iniciarHeatmap, obterHeatmap } from './diagnostico.js?v=labs82';
+export const CHAT_VERSION='labs82';
 
 export function parsePool(text){
   const out=[];
@@ -97,6 +97,42 @@ export function decisaoAposConclusao({conclusao=null,restantes=0,chamadas=0,teto
 export function decisaoEntradaHumano({rodando=false,texto=''}={}){
  if(!String(texto||'').trim())return 'nada';
  return rodando?'enfileirar':'continuar';
+}
+// Erro que não se cura sozinho (campo labs80, 11/12/2026): humano
+// entrou 2x, Gemini respondeu, disparador chamou as outras e cada
+// entrada nova repetia o mesmo loop de 6 chamadas — chave
+// incorreta/inválida e NVIDIA/CORS errando de novo, gastando o
+// teto inteiro sem ninguém novo falar. Regra: madame com erro de
+// autenticação ou de navegador/CORS fica fora das próximas
+// chamadas DESTA sessão (página aberta), até a chave trocar.
+// Erro temporário (high demand, 429, 5xx, timeout) NÃO bloqueia:
+// pode passar na próxima. Bloqueio é por provedor+endereço+
+// impressão da chave (hash, nunca a chave guardada): madames
+// repetidas com a mesma chave/endereço (GLM, NVIDIA, NVIDIA 2…)
+// caem juntas; chave trocada = impressão nova = destrava sozinha.
+export function classeErroBloqueante(mensagem=''){
+ const t=String(mensagem||'').toLowerCase();
+ if(/api key not valid|invalid api key|incorrect api key|unauthorized|forbidden|autentica|\b401\b/.test(t))return 'auth';
+ if(/não respondeu do navegador|nao respondeu do navegador|cors|failed to fetch|networkerror|load failed/.test(t))return 'rede-cors';
+ return null;
+}
+export function impressaoChave(chave=''){
+ const s=String(chave||''); let h=0x811c9dc5;
+ for(let i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,0x01000193)>>>0; }
+ return s.length+':'+h.toString(16);
+}
+export function chaveBloqueioMadame(k={}){
+ return [k.provider||'',k.endpoint||'',impressaoChave(k.key)].join('|');
+}
+export function madameBloqueada(bloqueios,k={}){
+ if(!bloqueios||typeof bloqueios.get!=='function')return null;
+ return bloqueios.get(chaveBloqueioMadame(k))||null;
+}
+export function registrarBloqueio(bloqueios,k={},mensagem=''){
+ const classe=classeErroBloqueante(mensagem);
+ if(!classe||!bloqueios||typeof bloqueios.set!=='function')return null;
+ bloqueios.set(chaveBloqueioMadame(k),classe);
+ return classe;
 }
 export function disparadorPrompt({conclusao='',de='',para=''}={}){
  return `Pergunta disparadora pra você, ${para||'próxima madame'}: ${de||'a madame anterior'} concluiu "${conclusao}" — trate o que ela disse como uma pergunta disparadora, não como ponto final. O que mais você pode dizer e contribuir pro assunto, pra conversa? Traga contribuição nova: confirme com prova, discorde com prova ou complete o elo que falta. Não repita o que já foi dito (anti-eco): repetir encerra a conversa. Se nada novo houver, diga isso em uma linha.`;
@@ -515,7 +551,7 @@ if(typeof document!=='undefined'){
   // Catálogo FreeLLMs labs63: todos os provedores, sem exceção.
   const sel=$('freellms-provider');
   if(sel){let FREELLMS_PROVIDERS=[],FREELLMS_URL='https://freellms.org/?free=1&nocard=1',freellmsById=()=>null;
-    const loadCat=async()=>{if(FREELLMS_PROVIDERS.length)return;const m=await import('./freellms-catalogo.js?v=labs81');FREELLMS_PROVIDERS=m.FREELLMS_PROVIDERS;FREELLMS_URL=m.FREELLMS_URL;freellmsById=m.freellmsById;for(const pr of FREELLMS_PROVIDERS){const o=document.createElement('option');o.value=pr.id;o.textContent=pr.name+' — '+pr.limit+' · rota/CORS não provados';sel.append(o);}sync();};
+    const loadCat=async()=>{if(FREELLMS_PROVIDERS.length)return;const m=await import('./freellms-catalogo.js?v=labs82');FREELLMS_PROVIDERS=m.FREELLMS_PROVIDERS;FREELLMS_URL=m.FREELLMS_URL;freellmsById=m.freellmsById;for(const pr of FREELLMS_PROVIDERS){const o=document.createElement('option');o.value=pr.id;o.textContent=pr.name+' — '+pr.limit+' · rota/CORS não provados';sel.append(o);}sync();};
     $('freellms')?.addEventListener('toggle',e=>{if(e.target.open)loadCat();});sel.addEventListener('focus',loadCat);
     const sync=()=>{const pr=freellmsById(sel.value);if(!pr)return;$('freellms-info').textContent=pr.name+': limite relatado '+pr.limit+'. '+(pr.endpoint?'Endereço OpenAI-compatível preenchido, CORS não provado.':'Sem endereço provado: cole a Base URL da página do modelo no catálogo.')+' Modelos de exemplo: '+pr.models.join(', ')+'. Qualquer outro modelo do catálogo: digite o ID.';
       $('freellms-model').value=pr.models[0]||'';$('freellms-base').value=pr.endpoint?pr.endpoint.replace(/\/chat\/completions$/,''):'';
@@ -550,10 +586,17 @@ if(typeof document!=='undefined'){
     say('sistema',v.nick+' ('+v.name+', '+v.model+') entrou na sala com sua chave','sistema');
   });
   let stopRequested=false; let humanoPendente=null;
+  // Bloqueios da sessão (auth/CORS): só memória da página aberta,
+  // nunca guardado; trocar a chave destrava (impressão nova).
+  const bloqueiosSessao=new Map();
   async function askAll(textoHumano=''){
     if(running)return;
-    const p=pool().filter(k=>k.provider);
-    if(!p.length){ say('sistema','coloque pelo menos uma API no campo dela pra logar uma madame — ou veja a demo simulada, sem chave','sistema'); return; }
+    const logadas=pool().filter(k=>k.provider);
+    if(!logadas.length){ say('sistema','coloque pelo menos uma API no campo dela pra logar uma madame — ou veja a demo simulada, sem chave','sistema'); return; }
+    const p=logadas.filter(k=>!madameBloqueada(bloqueiosSessao,k));
+    const fora=logadas.filter(k=>madameBloqueada(bloqueiosSessao,k));
+    if(fora.length)say('sistema','fora desta rodada, sem gastar chamada: '+fora.map(k=>(k.nick||k.name)+' ('+(madameBloqueada(bloqueiosSessao,k)==='auth'?'chave recusada':'navegador/CORS')+')').join(', ')+' — erro que não se cura sozinho nesta sessão; troque a chave dela pra voltar','sistema');
+    if(!p.length){ say('sistema','todas as madames logadas estão fora por erro de chave/CORS nesta sessão — troque uma chave pelo tutorial e tente de novo, nenhuma chamada saiu','sistema'); return; }
     const rounds=Math.min(5,Math.max(1,+$('rounds').value||1));
     const maxCalls=Math.min(20,Math.max(1,+$('maxcalls')?.value||6));
     const planned=Math.min(maxCalls,rounds*p.length);
@@ -576,6 +619,18 @@ if(typeof document!=='undefined'){
       if(stopRequested){ sessao.parada='parado pelo Gustavo (Parar tudo)'; saveSessao(); say('sistema','parado por você — nenhuma chamada nova saiu','sistema'); break outer; }
       if(calls>=maxCalls){ sessao.parada='teto de chamadas atingido'+(disparador?' (sem consenso: nem todas falaram)':''); saveSessao(); say('sistema',`teto de ${maxCalls} chamada(s) atingido — conversa parada pelo freio`,'sistema'); break outer; }
       if(humanoPendente){ say($('nick').value||'gustavo',humanoPendente); humanoPendente=null; disparador=null; say('sistema','você entrou na conversa — as madames respondem a você dentro do teto','sistema'); }
+      // Errou auth/CORS nesta sessão (rodada anterior ou madame
+      // repetida com a mesma chave): pula sem gastar chamada.
+      if(madameBloqueada(bloqueiosSessao,k)){
+        tentaram.add(idx);
+        say('sistema',(k.nick||k.name)+' pulada sem gastar chamada — erro de '+(madameBloqueada(bloqueiosSessao,k)==='auth'?'chave':'navegador/CORS')+' nesta sessão; troque a chave dela pra voltar','sistema');
+        if(disparador&&p.length-tentaram.size===0){
+          sessao.parada='conclusão: '+disparador.conclusao+' (restantes fora por erro, sem consenso)'; saveSessao();
+          say('sistema','conclusão: '+disparador.conclusao+' — quem restava está fora por erro de chave/CORS, cadeia para aqui sem consenso','sistema');
+          break outer;
+        }
+        continue;
+      }
       calls++; sessao.chamadas=calls; saveSessao(); tentaram.add(idx);
       const restantes=p.length-tentaram.size;
       say('sistema',`chamada ${calls}/${planned}: ${k.nick||k.name} está digitando… (gasta token da sua chave)`,'sistema');
@@ -606,7 +661,8 @@ if(typeof document!=='undefined'){
           break outer;
         }
       }catch(e){
-        say('sistema','erro '+(k.nick||k.name)+': '+sanitizeTicket(e.message),'sistema');
+        const classeBloqueio=registrarBloqueio(bloqueiosSessao,k,e.message);
+        say('sistema','erro '+(k.nick||k.name)+': '+sanitizeTicket(e.message)+(classeBloqueio?' — fica fora das próximas chamadas desta sessão até trocar a chave, pra não repetir o loop gastando o teto':''),'sistema');
         // Erro não é fala: o disparador segue pra próxima que restar;
         // se não resta ninguém, a conclusão encerra mesmo assim.
         if(disparador&&restantes===0){
@@ -660,9 +716,9 @@ if(typeof document!=='undefined'){
   restaurarChaves();bindAgentInputs();renderPool();
   $('keys').addEventListener('input',()=>{renderPool();salvarChaves();});
   if($('abrir-chaves'))$('abrir-chaves').onclick=abrirChaves;
-  if($('tutorial-chaves'))$('tutorial-chaves').addEventListener('toggle',async e=>{if(!e.target.open)return;try{const m=await import('./tutorial-chaves.js?v=labs81');m.montarTutorialChaves(document);}catch{const c=$('tutorial-chaves-lista');if(c)c.textContent='Tutorial não carregou. Recarregue a página e tente de novo.';}});
+  if($('tutorial-chaves'))$('tutorial-chaves').addEventListener('toggle',async e=>{if(!e.target.open)return;try{const m=await import('./tutorial-chaves.js?v=labs82');m.montarTutorialChaves(document);}catch{const c=$('tutorial-chaves-lista');if(c)c.textContent='Tutorial não carregou. Recarregue a página e tente de novo.';}});
   if($('abrir-tutorial'))$('abrir-tutorial').onclick=()=>{const m=$('mais-opcoes');if(m)m.open=true;const t=$('tutorial-google');if(t){t.open=true;t.scrollIntoView({block:'start'});}};
-  if($('apagar-chaves'))$('apagar-chaves').onclick=()=>{if(!confirm('Apagar todas as chaves guardadas neste aparelho?'))return;try{localStorage.removeItem(KEYS_STORE);}catch{}document.querySelectorAll('.agent-key,.agent-project').forEach(el=>el.value='');if($('keys'))$('keys').value='';if($('freellms-key'))$('freellms-key').value='';if($('proprio-chave'))$('proprio-chave').value='';renderPool();const st=$('chaves-status');if(st)st.textContent='Chaves apagadas deste aparelho.';say('sistema','chaves apagadas deste aparelho','sistema');};
+  if($('apagar-chaves'))$('apagar-chaves').onclick=()=>{if(!confirm('Apagar todas as chaves guardadas neste aparelho?'))return;try{localStorage.removeItem(KEYS_STORE);}catch{}document.querySelectorAll('.agent-key,.agent-project').forEach(el=>el.value='');if($('keys'))$('keys').value='';if($('freellms-key'))$('freellms-key').value='';if($('proprio-chave'))$('proprio-chave').value='';bloqueiosSessao.clear();renderPool();const st=$('chaves-status');if(st)st.textContent='Chaves apagadas deste aparelho.';say('sistema','chaves apagadas deste aparelho','sistema');};
   const entrarHumano=v=>{
     const decisao=decisaoEntradaHumano({rodando:running,texto:v});
     const st=$('humano-status');
@@ -1061,7 +1117,7 @@ if(typeof document!=='undefined'){
    if(mt){try{mt.checked=localStorage.getItem('sala-musica-on')!=='0';}catch{}
     let music=null,musicP=null;
     const loadMusic=()=>{if(music||musicP||!mt.checked)return;
-      musicP=import('./musica.js?v=labs81').then(m=>{music=m.createMusic({bgMount:$('music')});music.setEnabled(mt.checked);}).catch(()=>{});};
+      musicP=import('./musica.js?v=labs82').then(m=>{music=m.createMusic({bgMount:$('music')});music.setEnabled(mt.checked);}).catch(()=>{});};
     mt.onchange=()=>{try{localStorage.setItem('sala-musica-on',mt.checked?'1':'0');}catch{}
       if(mt.checked)loadMusic();else music?.setEnabled(false);};
     if(mt.checked){const idle=window.requestIdleCallback||(f=>setTimeout(f,1200));idle(loadMusic);
@@ -1069,5 +1125,5 @@ if(typeof document!=='undefined'){
         for(const ev of['pointerdown','keydown'])window.removeEventListener(ev,first);};
       for(const ev of['pointerdown','keydown'])window.addEventListener(ev,first,{passive:true});}}}
   renderPool(); render(); lines();
-  import('./atualizacao.js?v=labs81').then(m=>{m.restaurarRascunho();m.vigiarAtualizacao();}).catch(()=>{});
+  import('./atualizacao.js?v=labs82').then(m=>{m.restaurarRascunho();m.vigiarAtualizacao();}).catch(()=>{});
 }

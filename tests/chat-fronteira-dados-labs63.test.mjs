@@ -6,4 +6,4 @@ assert.match(html,/outro envio a terceiro/);assert.match(html,/id="modo-restrito
 assert.match(html,/Alma = memória local, não consciência/);
 assert.match(js,/modo restrito\/Missão ligado: nada sai do aparelho/);
 assert.match(js,/SAEM do aparelho pros provedores/);assert.match(js,/benchmark bloqueado/);
-assert.match(html,/labs81/);console.log('ok fronteira dados labs81');
+assert.match(html,/labs82/);console.log('ok fronteira dados labs82');
