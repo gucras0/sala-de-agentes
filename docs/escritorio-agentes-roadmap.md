@@ -1,3 +1,6 @@
+## labs63 (11/12/2026)
+- [x] labs63 música Rubik's Cube Human Rights rolando também no #sala (player único últimos 3 CDs, ON/OFF) + Deezer oficial certificado (artista 298489131, 21 álbuns, último CD 1140508301) como link visível; Deezer deslogado só prévia curta, sem segundo player. Android pendente de campo.
+
 ## labs62 (11/12/2026)
 - [x] labs62 ticket fácil: botões visíveis Não funcionou (direto GitHub) + Ver tickets + Sugerir ideia no #sala, Sala e rodapé, sem detalhe técnico. Android pendente de campo.
 - [x] Conversa grande no centro, selecionável, copiar por mensagem e rascunho do log editável antes de copiar/baixar. Campo Android pendente.
@@ -262,3 +265,8 @@ Sem implementar sem decisão do Gustavo.
 - [ ] Gustavo escolhe a primeira pergunta do grupo: alma/memória, permissão Libera, benchmark ou cinemática. Uma ficha por reunião; madames propõem, pessoa decide, medição prova.
 
 - FreeLLMs labs61: todos os 24 provedores grátis sem cartão na Sala via genérico OpenAI-compatível; conferir catálogo/limites/CORS por conta, sem chave pública.
+
+## Fronteira de dados — resposta IA fantasma/alma 11/12/2026 (labs63)
+- Conferido: risco maior é fronteira mal entendida. Local-first ≠ nada sai: cada fala vai ao provedor logado; log copiado/colado em outra IA é segundo envio a terceiro. Restrito/Missão incompatível com madame externa.
+- Implementado Sala labs63: aviso visível antes de abrir sala (provedor recebe assunto/ficha/falas; log colado = outro envio; conferir/editar rascunho; alma=memória local não consciência), confirmações de conversa/benchmark nomeiam saída do aparelho, checkbox Modo restrito/Missão bloqueia conversa e benchmark externos (nenhuma chamada). Tickets Sala conferidos antes: nenhum aberto. Android não validado.
+- Pendente: termos de cada provedor sobre chave no navegador, parecer jurídico Malta/LGPD antes de estranho, validação moto g15 antes de reunião alma (pergunta da IA, decisão Gustavo).

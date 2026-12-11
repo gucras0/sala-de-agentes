@@ -2,11 +2,11 @@
 // Rede de IA só pelo ponto único (callProvider/assertEgressUrl em
 // escola.js). GitHub: só api.github.com/raw.githubusercontent.com,
 // com o token da pessoa, pra ler arquivo do repo dela.
-import { PROVIDERS, detectProvider, stripProviderHint, callProvider } from './escola.js?v=labs62';
-import { createVoxelWorld, setVoxel, drawVoxels } from './voxel.js?v=labs62';
-import { IRC_TOPIC, IRC_STAFF_REQUEST, ircSetupCommands } from './irc.js?v=labs62';
-import { runBenchmark, benchmarkReportMarkdown } from './benchmark-madames.js?v=labs62';
-export const CHAT_VERSION='labs62';
+import { PROVIDERS, detectProvider, stripProviderHint, callProvider } from './escola.js?v=labs63';
+import { createVoxelWorld, setVoxel, drawVoxels } from './voxel.js?v=labs63';
+import { IRC_TOPIC, IRC_STAFF_REQUEST, ircSetupCommands } from './irc.js?v=labs63';
+import { runBenchmark, benchmarkReportMarkdown } from './benchmark-madames.js?v=labs63';
+export const CHAT_VERSION='labs63';
 
 export function parsePool(text){
   const out=[];
@@ -17,7 +17,7 @@ export function parsePool(text){
   }
   return out;
 }
-// Tela labs62: um campo de API por madame, apelido próprio.
+// Tela labs63: um campo de API por madame, apelido próprio.
 // Campo vazio não entra; apelido repetido ganha número; chave em
 // campo conhecido entra mesmo se o formato não denuncia a empresa.
 export function collectAgents(rows=[],extraText=''){
@@ -52,7 +52,7 @@ export function parseConclusion(text){
  const m=String(text||'').match(/CONCLUSAO:\s*(resolvido|nao resolvido|medir no aparelho|decisao do gustavo)/i);
  return m?normalizeText(m[1]):null;
 }
-// Log labs62: formato único que o Gustavo copia e cola pra Muse
+// Log labs63: formato único que o Gustavo copia e cola pra Muse
 // ler. Cabeçalho sem chave, turnos numerados, teto/parada/conclusão
 // e palavra final — se a palavra final não veio, o log veio cortado.
 export function exportLogMarkdown(log=[],ficha='',meta={}){
@@ -324,7 +324,7 @@ if(typeof document!=='undefined'){
   const saveSessao=()=>{try{localStorage.setItem('sala-chat-meta',JSON.stringify(sessao));}catch{}};
   const saveLog=()=>{try{localStorage.setItem('sala-chat-log',JSON.stringify(log.slice(-200)));}catch{}};
   function say(author,text,kind='humano'){ log.push({author,text,kind,ts:Date.now()}); saveLog(); render(); }
-  // Copiar labs62: por mensagem, log inteiro ou rascunho editado.
+  // Copiar labs63: por mensagem, log inteiro ou rascunho editado.
   async function copiarTexto(texto,recado){
     try{ await navigator.clipboard.writeText(texto); say('sistema',recado,'sistema'); return true; }
     catch{ const ta=document.createElement('textarea'); ta.value=texto; document.body.append(ta); ta.select();
@@ -357,10 +357,10 @@ if(typeof document!=='undefined'){
     $('pool').textContent=p.length?p.map((k,i)=>`#${i+1} <${k.nick||k.name}> ${k.name}${k.provider?'':' (não reconhecida — prefixe empresa:CHAVE)'}`).join('\n'):'ninguém logado ainda — coloque cada API no campo dela';
   }
 
-  // Catálogo FreeLLMs labs62: todos os provedores, sem exceção.
+  // Catálogo FreeLLMs labs63: todos os provedores, sem exceção.
   const sel=$('freellms-provider');
   if(sel){let FREELLMS_PROVIDERS=[],FREELLMS_URL='https://freellms.org/?free=1&nocard=1',freellmsById=()=>null;
-    const loadCat=async()=>{if(FREELLMS_PROVIDERS.length)return;const m=await import('./freellms-catalogo.js?v=labs62');FREELLMS_PROVIDERS=m.FREELLMS_PROVIDERS;FREELLMS_URL=m.FREELLMS_URL;freellmsById=m.freellmsById;for(const pr of FREELLMS_PROVIDERS){const o=document.createElement('option');o.value=pr.id;o.textContent=pr.name+' — '+pr.limit+' · rota/CORS não provados';sel.append(o);}sync();};
+    const loadCat=async()=>{if(FREELLMS_PROVIDERS.length)return;const m=await import('./freellms-catalogo.js?v=labs63');FREELLMS_PROVIDERS=m.FREELLMS_PROVIDERS;FREELLMS_URL=m.FREELLMS_URL;freellmsById=m.freellmsById;for(const pr of FREELLMS_PROVIDERS){const o=document.createElement('option');o.value=pr.id;o.textContent=pr.name+' — '+pr.limit+' · rota/CORS não provados';sel.append(o);}sync();};
     $('freellms')?.addEventListener('toggle',e=>{if(e.target.open)loadCat();});sel.addEventListener('focus',loadCat);
     const sync=()=>{const pr=freellmsById(sel.value);if(!pr)return;$('freellms-info').textContent=pr.name+': limite relatado '+pr.limit+'. '+(pr.endpoint?'Endereço OpenAI-compatível preenchido, CORS não provado.':'Sem endereço provado: cole a Base URL da página do modelo no catálogo.')+' Modelos de exemplo: '+pr.models.join(', ')+'. Qualquer outro modelo do catálogo: digite o ID.';
       $('freellms-model').value=pr.models[0]||'';$('freellms-base').value=pr.endpoint?pr.endpoint.replace(/\/chat\/completions$/,''):'';
@@ -388,7 +388,8 @@ if(typeof document!=='undefined'){
     const rounds=Math.min(5,Math.max(1,+$('rounds').value||1));
     const maxCalls=Math.min(20,Math.max(1,+$('maxcalls')?.value||6));
     const planned=Math.min(maxCalls,rounds*p.length);
-    if(!confirm(`As madames vão conversar: até ${planned} chamada(s) (${p.length} IA(s) × ${rounds} rodada(s), teto ${maxCalls}). Cada chamada gasta token da sua chave. Começar?`))return;
+    if($('modo-restrito')?.checked){ say('sistema','modo restrito/Missão ligado: nada sai do aparelho, então nenhuma madame externa chamou API. Desligue só se o assunto puder sair.','sistema'); return; }
+    if(!confirm(`As madames vão conversar: até ${planned} chamada(s) (${p.length} IA(s) × ${rounds} rodada(s), teto ${maxCalls}). O assunto, a ficha e as falas SAEM do aparelho pros provedores: ${p.map(k=>k.nick||k.name).join(', ')}. Sem chave, livro restrito ou documento pessoal. Cada chamada gasta token da sua chave. Começar?`))return;
     const assunto=($('assunto')?.value||'').trim();
     sessao={versao:CHAT_VERSION,quando:new Date().toISOString(),assunto,ficha:($('ficha')?.value||'').trim(),agentes:p.map(k=>({nick:k.nick||k.name,name:k.name})),rodadas:rounds,planejadas:planned,teto:maxCalls,chamadas:0,parada:'conversando…',conclusao:''}; saveSessao();
     if(assunto&&log[log.length-1]?.text!==assunto)say($('nick').value||'gustavo',assunto);
@@ -460,7 +461,7 @@ if(typeof document!=='undefined'){
   $('ask').onclick=askAll;
   if($('stop'))$('stop').onclick=()=>{ stopRequested=true; say('sistema','parar pedido — a chamada que já saiu pode terminar, nenhuma nova sai','sistema'); };
   const logAtual=()=>exportLogMarkdown(log,($('ficha')?.value||sessao.ficha||''),{...sessao,versao:CHAT_VERSION,assunto:($('assunto')?.value||'').trim()||sessao.assunto||'',agentes:(sessao.agentes&&sessao.agentes.length?sessao.agentes:pool().filter(k=>k.provider).map(k=>({nick:k.nick||k.name,name:k.name})))});
-  // Rascunho editável labs62: a pessoa edita o log antes de copiar;
+  // Rascunho editável labs63: a pessoa edita o log antes de copiar;
   // rascunho editado manda no copiar/baixar até atualizar de novo.
   let logEditado=false;
   const atualizarRascunho=()=>{ const ta=$('log-edit'); if(ta){ ta.value=logAtual(); logEditado=false; } };
@@ -586,7 +587,7 @@ if(typeof document!=='undefined'){
     $('bench-result').textContent=benchReport({providers:results,firstMoveMs});
     say('sistema','benchmark de chaves medido: '+results.filter(r=>r.ok).length+'/'+results.length+' responderam','sistema');
     $('bench-keys').disabled=false; };
-  // Benchmark das madames (labs62): mesma ficha pra todas, uma
+  // Benchmark das madames (labs63): mesma ficha pra todas, uma
   // chamada cada em sequência, critérios tempo/tokens estimados/
   // conclusão/eco/erro, registro copiável sem chave, sem ranking.
   // Teto = 1 chamada por madame; Parar tudo para entre chamadas.
@@ -596,7 +597,8 @@ if(typeof document!=='undefined'){
     if(!p.length){ $('bench-result').textContent='coloque pelo menos uma API no campo dela pra logar uma madame no benchmark'; return; }
     const assunto=($('assunto')?.value||'').trim(), ficha=($('ficha')?.value||'').trim();
     if(!assunto&&!ficha){ $('bench-result').textContent='escreva o assunto ou a ficha de dúvida na sala — é a mesma ficha que todas vão receber'; return; }
-    if(!confirm('Benchmark das madames: '+p.length+' chamada(s), uma por madame ('+p.map(k=>k.nick||k.name).join(', ')+'), mesma ficha pra todas. Cada chamada gasta token da sua chave. Começar?'))return;
+    if($('modo-restrito')?.checked){ $('bench-result').textContent='modo restrito/Missão ligado: nada sai do aparelho, benchmark bloqueado — nenhuma chamada saiu.'; return; }
+    if(!confirm('Benchmark das madames: '+p.length+' chamada(s), uma por madame ('+p.map(k=>k.nick||k.name).join(', ')+'), mesma ficha pra todas. A ficha SAI do aparelho pra cada provedor. Sem chave, livro restrito ou documento pessoal. Cada chamada gasta token da sua chave. Começar?'))return;
     running=true; stopRequested=false; $('bench-madames').disabled=true; $('ask').disabled=true;
     if($('stop'))$('stop').disabled=false;
     say('sistema','benchmark começou: mesma ficha pra '+p.length+' madame(s), uma chamada cada','sistema');
@@ -635,5 +637,21 @@ if(typeof document!=='undefined'){
   ircCopy('irc-copy-topic','/topic ##sala-de-agentes '+IRC_TOPIC,'tópico copiado — cole no canal depois de registrar');
   ircCopy('irc-copy-commands',ircSetupCommands($('nick')?.value||'seu-apelido'),'comandos copiados — um por vez no webchat; senha/e-mail são seus');
   ircCopy('irc-copy-staff',IRC_STAFF_REQUEST,'pedido copiado — mande pra support@libera.chat (humano pedindo, nunca o bot)');
+
+  // Música de fundo no #sala (labs63): mesmo player único da Sala
+  // (últimos 3 CDs, shuffle/loop), preguiçoso no idle/1ª interação,
+  // ON/OFF lembrado. Deezer é link oficial no rodapé: deslogado só
+  // prévia curta, segundo player quebrava o autoplay.
+  {const mt=$('musicOn');
+   if(mt){try{mt.checked=localStorage.getItem('sala-musica-on')!=='0';}catch{}
+    let music=null,musicP=null;
+    const loadMusic=()=>{if(music||musicP||!mt.checked)return;
+      musicP=import('./musica.js?v=labs63').then(m=>{music=m.createMusic({bgMount:$('music')});music.setEnabled(mt.checked);}).catch(()=>{});};
+    mt.onchange=()=>{try{localStorage.setItem('sala-musica-on',mt.checked?'1':'0');}catch{}
+      if(mt.checked)loadMusic();else music?.setEnabled(false);};
+    if(mt.checked){const idle=window.requestIdleCallback||(f=>setTimeout(f,1200));idle(loadMusic);
+      const first=()=>{window.__interacted=true;loadMusic();
+        for(const ev of['pointerdown','keydown'])window.removeEventListener(ev,first);};
+      for(const ev of['pointerdown','keydown'])window.addEventListener(ev,first,{passive:true});}}}
   renderPool(); render(); lines();
 }

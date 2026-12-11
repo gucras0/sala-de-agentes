@@ -1,3 +1,12 @@
+## labs63 — 11/12/2026
+- **Música no #sala + Deezer certificado (pedido do Gustavo 02:04):** o chat não tinha player, só link pra Sala — agora a música Rubik's Cube Human Rights rola de fundo também no #sala (mesmo player único, últimos 3 CDs um de cada vez, shuffle/loop, ON/OFF lembrado, preguiçoso no idle/1ª interação, CSP do chat liberando só youtube.com). Deezer conferido 11/12/2026 na página/API oficial: artista 298489131, 21 álbuns, últimos 3 CDs presentes (1140508301 de 19/09/2026, 1125531792 de 14/09/2026, 1034471432 de 02/06/2026); link oficial do artista e do último CD visível no #sala e na Sala. Honesto: Deezer deslogado tocava só prévia de 30s por faixa (teste 07/12/2026, decisão dele pelo YouTube), então Deezer é link oficial sem segundo player — segundo player quebrava o autoplay e prévia curta não é a música rolando. Tickets abertos conferidos antes: nenhum. Android/moto g15 não validado sem campo dele.
+- EN: labs63 — background music now also plays in #sala chat (same single player, latest 3 albums); official Deezer artist/latest-album links verified 2026-12-11 (artist 298489131, 21 albums); Deezer stays a link because logged-out playback is only a short preview. Android unproven.
+
+## labs63 — 11/12/2026
+
+- **Fronteira de dados (resposta IA fantasma/alma):** aviso visível que local-first não é nada sai — assunto/ficha/falas vão ao provedor logado e log colado em outra IA é outro envio a terceiro; confirmações nomeiam a saída; **Modo restrito/Missão** bloqueia conversa/benchmark externos. Alma = memória local, não consciência. Tickets conferidos: nenhum. Android não validado.
+- EN: labs63 — data-boundary warning and restricted/Mission mode blocking external agent calls. Android unproven.
+
 ## labs62 — 11/12/2026
 
 - **Copiar e editar a conversa (Gustavo 02:03: madames conversam sobre aquilo, pessoa copia e cola o que falam, editando):** conversa grande no meio da tela (centro, fonte maior, texto selecionável no celular), botão **“Copiar esta mensagem”** em cada fala, e **rascunho do log editável** — “Editar log antes de copiar” traz o log inteiro pra caixa, a pessoa apaga/corta/acrescenta e “Copiar rascunho editado”/“Copiar log”/baixar .md/.txt usam o texto editado; “Atualizar rascunho” volta pra conversa atual. Tickets abertos conferidos antes: nenhum. Android/moto g15 não validado sem campo dele.
