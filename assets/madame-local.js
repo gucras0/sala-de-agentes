@@ -143,8 +143,12 @@ export function textoConfirmacaoDownload(modelo = MODELO_LOCAL_PADRAO) {
 // ao localStorage (chaves guardadas ficam fora do alcance dele);
 // recebe só o prompt e devolve texto. Um worker, um modelo por vez.
 export const WATCHDOG_ABORT_MS = 15000;
+// Aula JS 11/12/2026 (D2): ociosidade no gerar — heartbeat de
+// prefill chega a cada 2s; 30s sem NENHUM sinal = worker travado
+// antes do primeiro pedaço (watchdog antigo só armava no Parar).
+export const OCIOSO_GERAR_MS = 30000;
 export function criarClienteMadameLocal({ WorkerImpl = globalThis.Worker, workerUrl = null,
-  watchdogAbortMs = WATCHDOG_ABORT_MS,
+  watchdogAbortMs = WATCHDOG_ABORT_MS, ociosoMs = OCIOSO_GERAR_MS,
   agendar = (fn, ms) => setTimeout(fn, ms),
   cancelarTimer = (t) => clearTimeout(t) } = {}) {
   let worker = null, seq = 0, modeloCarregado = null, geracao = 0;
@@ -188,7 +192,7 @@ export function criarClienteMadameLocal({ WorkerImpl = globalThis.Worker, worker
     if (worker) return worker;
     if (typeof WorkerImpl !== 'function')
       throw new Error('este navegador não tem Web Worker — a madame local não roda aqui; nenhuma API externa foi chamada');
-    const w = new WorkerImpl(workerUrl || new URL('./madame-local-worker.js?v=labs120', import.meta.url),
+    const w = new WorkerImpl(workerUrl || new URL('./madame-local-worker.js?v=labs122', import.meta.url),
       { type: 'module' });
     worker = w;
     w.onmessage = (e) => {
@@ -196,7 +200,7 @@ export function criarClienteMadameLocal({ WorkerImpl = globalThis.Worker, worker
       const { id, tipo, texto, progresso, erro, uso, fase, chars, pedacos, decorridoMs, primeiroTokenMs } = e.data || {};
       const p = pendentes.get(id);
       if (!p) return;
-      if (tipo === 'progresso') { p.onProgress?.({ texto, progresso, fase, chars, pedacos, decorridoMs, primeiroTokenMs }); return; }
+      if (tipo === 'progresso') { p.sinalDeVida?.(); p.onProgress?.({ texto, progresso, fase, chars, pedacos, decorridoMs, primeiroTokenMs }); return; }
       pendentes.delete(id);
       if (tipo === 'erro') p.reject(new Error(erro || 'madame local falhou sem dizer o motivo'));
       else p.resolve({ texto, uso: uso || null });
@@ -218,7 +222,7 @@ export function criarClienteMadameLocal({ WorkerImpl = globalThis.Worker, worker
     const id = ++seq;
     return new Promise((resolve, reject) => {
       const estado = { iniciou: false, encerrada: false, assentada: false,
-        wAtual: null, timerWatchdog: null, reject };
+        wAtual: null, timerWatchdog: null, timerOcioso: null, reject };
       const armarWatchdog = () => {
         if (estado.assentada || estado.timerWatchdog != null || !(watchdogAbortMs > 0)) return;
         estado.timerWatchdog = agendar(() => {
@@ -263,6 +267,10 @@ export function criarClienteMadameLocal({ WorkerImpl = globalThis.Worker, worker
             try { cancelarTimer(estado.timerWatchdog); } catch {}
             estado.timerWatchdog = null;
           }
+          if (estado.timerOcioso != null) {
+            try { cancelarTimer(estado.timerOcioso); } catch {}
+            estado.timerOcioso = null;
+          }
           signal?.removeEventListener?.('abort', aoAbortar);
           if (!estado.encerrada) { estado.encerrada = true; fn(valor); }
           liberarFila();
@@ -278,11 +286,25 @@ export function criarClienteMadameLocal({ WorkerImpl = globalThis.Worker, worker
         let w;
         try { w = garantirWorker(); } catch (e) { assentar(reject, e); return; }
         estado.wAtual = w;
+        const armarOcioso = () => {
+          if (tipo !== 'gerar' || !(ociosoMs > 0) || estado.assentada) return;
+          if (estado.timerOcioso != null) { try { cancelarTimer(estado.timerOcioso); } catch {} }
+          estado.timerOcioso = agendar(() => {
+            estado.timerOcioso = null;
+            if (estado.assentada || !estado.wAtual) return;
+            encerrarGeracao(estado.wAtual, Object.assign(
+              new Error('sem sinal do modelo local por ' + Math.round(ociosoMs / 1000) +
+                's — worker travado antes do primeiro pedaço ou entre pedaços; desliguei o worker pra fila não travar. Nenhuma API externa foi chamada'),
+              { name: 'IdleTimeoutError' }));
+          }, ociosoMs);
+        };
         pendentes.set(id, {
+          sinalDeVida: armarOcioso,
           onProgress: estado.encerrada ? null : onProgress, geracao,
           resolve: (v) => assentar(resolve, v),
           reject: (e) => assentar(reject, e),
         });
+        armarOcioso();
         try { w.postMessage({ id, tipo, ...dados }); }
         catch (e) {
           pendentes.delete(id);

@@ -151,3 +151,22 @@ export function registrarChamadaBolso(store,grupo,agora=new Date()){
   try{store?.setItem(ORCAMENTO_BOLSOS_KEY,JSON.stringify({dia:diaLocal(agora),bolsos}));}catch{}
   return bolsos[g];
 }
+// Aula JS 11/12/2026 (D4/D10): registro ÚNICO com cap que LANÇA.
+// Antes, conversa registrava dia+bolso+janela sem checar no disparo
+// (preflight era separado) e benchmark/sumarizadora/teste/interface
+// registravam só o dia — furavam cap por empresa e janela. Agora
+// todo caminho passa por aqui: estourou bolso do dia ou janela da
+// hora, lança ANTES de registrar e o fetch não sai (callProvider
+// chama onChamada antes do fetch). Não estourou: registra os três.
+export function registrarChamadaComCap(store,grupo,{capDia=CAP_DIA_PADRAO,capJanela=CAP_JANELA_PADRAO,agora=new Date()}={}){
+  const pre=preflightCapLocal({hoje:lerOrcamentoBolso(store,grupo,agora),planejadas:1,
+    tetoDia:capDia,usadasJanela:lerJanelaChamadas(store,agora.getTime()),capJanela});
+  if(!pre.ok)throw Object.assign(new Error(pre.motivo==='cap-janela'
+    ?'pausa de segurança: teto de chamadas na última hora neste aparelho — nenhuma chamada saiu'
+    :'pausa de segurança: teto do dia desta chave/empresa neste aparelho — nenhuma chamada saiu'),
+    {name:'CapLocalError',motivo:pre.motivo});
+  registrarChamadaDia(store,agora);
+  const bolso=registrarChamadaBolso(store,grupo,agora);
+  const janela=registrarChamadaJanela(store,agora.getTime());
+  return {bolso,janela};
+}

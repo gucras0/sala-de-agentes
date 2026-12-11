@@ -1,3 +1,13 @@
+## labs122 — 11/12/2026
+
+- PT: labs122 — D7–D10: escola registra com o mesmo cap que lança (dia+bolso+janela) da conversa/benchmark/sumarizadora/teste de chave; teste de arquitetura proíbe fetch direto fora de escola.js; sanitizer idempotente. Android não validado sem campo novo.
+- EN: labs122 — school uses same cap-enforcing registration; architecture test forbids direct fetch outside escola.js; idempotent sanitizer. Android unproven.
+
+## labs121 — 11/12/2026
+
+- PT: labs121 — aula de JavaScript incorporada: registro único com cap que lança antes do fetch (conversa, benchmark, sumarizadora, teste de chave e interface registram dia+bolso+janela igual; estourou, nenhuma chamada sai) e timeout de ociosidade de 30s no gerar da madame local (worker mudo antes do primeiro pedaço é desligado, fila não trava). Testes determinísticos relógio/store/worker falsos (`chat-aula-js-labs121`). Android/moto g15 não validado sem campo novo.
+- EN: labs121 — JS lesson incorporated: single cap-enforcing registration before fetch across chat/benchmark/summarizer/key-test/interface, plus 30s idle timeout on local generation. Android unproven.
+
 ## labs120 — 11/12/2026
 
 - PT: labs120 — call sites das fichinhas: requisição de token IAM da IBM Watson registra igual à do chat (2 fetches = 2 registros; token em cache = sem fetch IAM, sem registro) e callProvider recusa fetch sem onChamada (ninguém gasta fichinha escondida). Escola/app registram o dia igual ao chat. Teste fetch falso vermelho/verde (`chat-call-sites-fichinhas-labs120`). Android/moto g15 não validado sem campo novo.
