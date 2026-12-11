@@ -2,11 +2,11 @@
 // Rede de IA só pelo ponto único (callProvider/assertEgressUrl em
 // escola.js). GitHub: só api.github.com/raw.githubusercontent.com,
 // com o token da pessoa, pra ler arquivo do repo dela.
-import { PROVIDERS, detectProvider, stripProviderHint, callProvider } from './escola.js?v=labs67';
-import { createVoxelWorld, setVoxel, drawVoxels } from './voxel.js?v=labs67';
-import { IRC_TOPIC, IRC_STAFF_REQUEST, ircSetupCommands } from './irc.js?v=labs67';
-import { runBenchmark, benchmarkReportMarkdown } from './benchmark-madames.js?v=labs67';
-export const CHAT_VERSION='labs67';
+import { PROVIDERS, detectProvider, stripProviderHint, callProvider } from './escola.js?v=labs68';
+import { createVoxelWorld, setVoxel, drawVoxels } from './voxel.js?v=labs68';
+import { IRC_TOPIC, IRC_STAFF_CHECKLIST, ircSetupCommands } from './irc.js?v=labs68';
+import { runBenchmark, benchmarkReportMarkdown } from './benchmark-madames.js?v=labs68';
+export const CHAT_VERSION='labs68';
 
 export function parsePool(text){
   const out=[];
@@ -356,7 +356,7 @@ if(typeof document!=='undefined'){
   }
   function render(){
     const box=$('chatlog'); box.innerHTML='';
-    if(!log.length){ // labs67: nunca tela preta vazia (print do Gustavo)
+    if(!log.length){ // labs68: nunca tela preta vazia (print do Gustavo)
       const v=document.createElement('div'); v.id='estado-vazio';
       v.innerHTML='<p class="grande">👋 A sala está vazia — é aqui, no meio da tela, que elas vão conversar.</p><ol><li><b>Coloque uma API</b> no campo dela (chave grátis, sem cartão).</li><li><b>Escreva o assunto</b> logo abaixo desta caixa.</li><li>Aperte <b>“Abrir a sala”</b> e olhe elas conversando.</li></ol><button id="vazio-chaves" type="button">🔑 1. Colocar minhas APIs</button><button id="vazio-assunto" type="button">✍️ 2. Escrever o assunto</button><button id="vazio-demo" type="button">▶ Sem chave? Ver a demo simulada</button><p>Demo é encenação rotulada, sem rede e sem gastar token. Com sua chave, quem conversa são as IAs de verdade.</p>';
       box.append(v); bindVazio(); return;
@@ -388,7 +388,7 @@ if(typeof document!=='undefined'){
   }
   function escapeHtml(t){const d=document.createElement('div');d.textContent=String(t||'');return d.innerHTML;}
   function abrirChaves(){const m=$('madames-chaves');if(m)m.open=true;const f=$('campos-api');if(f)f.open=true;$('sec-chaves')?.scrollIntoView({block:'start'});document.querySelector('.agent-key')?.focus({preventScroll:true});}
-  // KISS labs67: chaves guardadas neste aparelho (pedido do Gustavo),
+  // KISS labs68: chaves guardadas neste aparelho (pedido do Gustavo),
   // com apagar. Nunca no log/ticket/canal.
   const KEYS_STORE='sala-chat-keys-v1';
   function salvarChaves(){
@@ -425,7 +425,7 @@ if(typeof document!=='undefined'){
   // Catálogo FreeLLMs labs63: todos os provedores, sem exceção.
   const sel=$('freellms-provider');
   if(sel){let FREELLMS_PROVIDERS=[],FREELLMS_URL='https://freellms.org/?free=1&nocard=1',freellmsById=()=>null;
-    const loadCat=async()=>{if(FREELLMS_PROVIDERS.length)return;const m=await import('./freellms-catalogo.js?v=labs67');FREELLMS_PROVIDERS=m.FREELLMS_PROVIDERS;FREELLMS_URL=m.FREELLMS_URL;freellmsById=m.freellmsById;for(const pr of FREELLMS_PROVIDERS){const o=document.createElement('option');o.value=pr.id;o.textContent=pr.name+' — '+pr.limit+' · rota/CORS não provados';sel.append(o);}sync();};
+    const loadCat=async()=>{if(FREELLMS_PROVIDERS.length)return;const m=await import('./freellms-catalogo.js?v=labs68');FREELLMS_PROVIDERS=m.FREELLMS_PROVIDERS;FREELLMS_URL=m.FREELLMS_URL;freellmsById=m.freellmsById;for(const pr of FREELLMS_PROVIDERS){const o=document.createElement('option');o.value=pr.id;o.textContent=pr.name+' — '+pr.limit+' · rota/CORS não provados';sel.append(o);}sync();};
     $('freellms')?.addEventListener('toggle',e=>{if(e.target.open)loadCat();});sel.addEventListener('focus',loadCat);
     const sync=()=>{const pr=freellmsById(sel.value);if(!pr)return;$('freellms-info').textContent=pr.name+': limite relatado '+pr.limit+'. '+(pr.endpoint?'Endereço OpenAI-compatível preenchido, CORS não provado.':'Sem endereço provado: cole a Base URL da página do modelo no catálogo.')+' Modelos de exemplo: '+pr.models.join(', ')+'. Qualquer outro modelo do catálogo: digite o ID.';
       $('freellms-model').value=pr.models[0]||'';$('freellms-base').value=pr.endpoint?pr.endpoint.replace(/\/chat\/completions$/,''):'';
@@ -446,7 +446,7 @@ if(typeof document!=='undefined'){
     });
   }
 
-  // Provedor próprio labs67: entra na conversa/benchmark/log como
+  // Provedor próprio labs68: entra na conversa/benchmark/log como
   // qualquer madame, com a chave da pessoa (campo limpo ao entrar).
   $('proprio-add')?.addEventListener('click',()=>{
     const v=validateOwnProvider({name:$('proprio-nome').value,nick:$('proprio-apelido').value,baseUrl:$('proprio-base').value,model:$('proprio-modelo').value,key:$('proprio-chave').value});
@@ -719,7 +719,7 @@ if(typeof document!=='undefined'){
   const ircCopy=(id,text,msg)=>{const b=$(id);if(b)b.onclick=()=>{const box=$('irc-text');box.value=text;box.focus();box.select();$('irc-status').textContent=msg+' — texto selecionado acima, aperte Copiar';};};
   ircCopy('irc-copy-topic','/topic ##sala-de-agentes '+IRC_TOPIC,'tópico copiado — cole no canal depois de registrar');
   ircCopy('irc-copy-commands',ircSetupCommands($('nick')?.value||'seu-apelido'),'comandos copiados — um por vez no webchat; senha/e-mail são seus');
-  ircCopy('irc-copy-staff',IRC_STAFF_REQUEST,'pedido copiado — mande pra support@libera.chat (humano pedindo, nunca o bot)');
+  ircCopy('irc-copy-staff',IRC_STAFF_CHECKLIST,'checklist copiada — escreva o pedido com suas palavras e mande você mesmo pra support@libera.chat (pedido via LLM é proibido pela Libera)');
 
   // Música de fundo no #sala (labs63): mesmo player único da Sala
   // (últimos 3 CDs, shuffle/loop), preguiçoso no idle/1ª interação,
@@ -729,7 +729,7 @@ if(typeof document!=='undefined'){
    if(mt){try{mt.checked=localStorage.getItem('sala-musica-on')!=='0';}catch{}
     let music=null,musicP=null;
     const loadMusic=()=>{if(music||musicP||!mt.checked)return;
-      musicP=import('./musica.js?v=labs67').then(m=>{music=m.createMusic({bgMount:$('music')});music.setEnabled(mt.checked);}).catch(()=>{});};
+      musicP=import('./musica.js?v=labs68').then(m=>{music=m.createMusic({bgMount:$('music')});music.setEnabled(mt.checked);}).catch(()=>{});};
     mt.onchange=()=>{try{localStorage.setItem('sala-musica-on',mt.checked?'1':'0');}catch{}
       if(mt.checked)loadMusic();else music?.setEnabled(false);};
     if(mt.checked){const idle=window.requestIdleCallback||(f=>setTimeout(f,1200));idle(loadMusic);

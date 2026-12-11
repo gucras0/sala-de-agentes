@@ -61,11 +61,21 @@ avise — não brigar por canal alheio, escolhe-se outro nome
 
 ## Pedir permissão à equipe (antes de qualquer bot agêntico)
 
-Texto pronto em inglês na Sala (botão copiar) e em
-`assets/irc.js` (`IRC_STAFF_REQUEST`), pra mandar pra
-`support@libera.chat` ou perguntar em `#libera` (humano
-perguntando, nunca o bot/LLM pedindo). Só depois do “sim”
-explícito é que bot de agente entra.
+Correção Qwen 11/12/2026 (política Libera conferida por ela):
+pedido de permissão **não pode ser feito via processamento de
+LLM** — o texto pronto em inglês redigido por IA que tínhamos
+colidia com a regra e foi retirado (labs68). Na Sala fica só a
+**checklist** de referência (`IRC_STAFF_CHECKLIST` em
+`assets/irc.js`, botão “Copiar checklist do pedido”); quem
+escreve o pedido, com as próprias palavras, e manda pra
+`support@libera.chat` é a pessoa. Ler o canal com LLM (inclusive
+colar log do canal pra outra IA) conta como log público e exige
+permissão dos operadores antes da coleta. Só depois do “sim”
+explícito é que bot de agente entra; cadeia autônoma entre bots
+na Libera continua fora sem permissão da equipe. O ritmo de
+1 linha a cada 2,1 s do nosso bot é freio nosso — regra exata
+da rede não conferida (o “~1 msg/2s” não apareceu na política
+atual lida pela Qwen).
 
 ## Bot local documentado (`irc/bot.mjs`)
 

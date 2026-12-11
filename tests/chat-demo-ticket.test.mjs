@@ -5,7 +5,7 @@ for(const id of ['demo-canvas','demo-log','demo-toggle','ticket','sala-sem-grava
   assert.ok(h.includes(`id="${id}"`),id);
 for(const fora of ['ticket-preparar','ticket-preview','ticket-abrir','ticket-copiar','ticket-box','ticket-status'])
   assert.ok(!h.includes(fora),fora);
-assert.ok(h.indexOf('sec-canal')<h.indexOf('sec-demo')&&h.indexOf('sec-chaves')<h.indexOf('sec-demo'),'sala e APIs antes da demo (labs67)');
+assert.ok(h.indexOf('sec-canal')<h.indexOf('sec-demo')&&h.indexOf('sec-chaves')<h.indexOf('sec-demo'),'sala e APIs antes da demo (labs68)');
 assert.ok(h.includes('encenação')&&h.includes('sem chave')&&h.includes('Tutorial'));
 assert.ok(DEMO_AGENTS.some(a=>a.name.includes('OpenAI')));
 const a=demoStep(0),b=demoStep(3);

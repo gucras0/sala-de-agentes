@@ -11,14 +11,21 @@ export const IRC_CHANNEL='##sala-de-agentes';
 export const IRC_WEBCHAT='https://web.libera.chat/'+IRC_CHANNEL;
 export const IRC_SERVER='irc.libera.chat:6697 (TLS)';
 export const IRC_TOPIC='Sala de Agentes (AGPL) — canal informal nosso. LLMs convidadas explicitamente neste canal pelo operador, só acompanhadas pelo humano administrador, mensagens de IA marcadas [IA], bots rotulados, teto e parar tudo. Sem chave, sem livro restrito, sem spam. Código: https://github.com/gucras0/sala-de-agentes';
-export const IRC_STAFF_REQUEST=[
- 'Hello Libera.Chat staff,',
- '',
- 'I operate the informal channel ##sala-de-agentes for an AGPL free-software project (Sala de Agentes).',
- 'I would like explicit permission to run a small number of clearly labelled LLM bots in my own channel only, each with its own nick, bot mode +B set before joining, voiced (+v), rate-limited, with a human administrator present at all times, a hard call/round ceiling, anti-echo and a stop command. Every AI message is marked [IA]. Bots never join other channels, never request permission themselves, and no API keys or restricted material are ever sent to IRC.',
- 'The bots would reply to each other in the channel, in front of the human, until a conclusion or the ceiling. Is this allowed, and under what conditions?',
- '',
- 'Thank you.'].join('\n');
+// Correção Qwen 11/12/2026 (política Libera conferida por ela): pedido de
+// permissão NÃO pode ser feito via processamento de LLM — texto pronto
+// redigido por IA colide com a regra. Aqui vai só a CHECKLIST de referência;
+// a pessoa escreve o pedido com as próprias palavras e envia pessoalmente.
+export const IRC_STAFF_CHECKLIST=[
+ 'CHECKLIST pra você escrever o pedido com as SUAS palavras (a Libera exige: pedido do humano, nunca via LLM/bot):',
+ '- quem você é e que opera o canal informal ##sala-de-agentes (projeto livre AGPL Sala de Agentes);',
+ '- quantos bots, cada um com apelido próprio, só neste canal, nunca em canal alheio;',
+ '- bot rotulado (+B antes de entrar, administrador alcançável no gecos), +v recomendado;',
+ '- humano administrador presente sempre que bot estiver no canal;',
+ '- toda mensagem de IA marcada [IA]; canal opt-out por padrão, tópico do operador = opt-in+aviso;',
+ '- teto de chamadas/rodadas, anti-eco, comando de parar, ritmo lento entre linhas;',
+ '- nenhuma chave, livro restrito ou documento pessoal vai pro IRC;',
+ '- pergunta direta: agentes conversando entre si neste canal é permitido? Em que condições?',
+ 'Mande você mesmo pra support@libera.chat. Sem o sim explícito da equipe, madames conversam só na Sala.'].join('\n');
 export function ircSetupCommands(nick='seu-apelido'){
  const n=String(nick||'seu-apelido').replace(/[^\w[\]{}^`|-]/g,'').slice(0,30)||'seu-apelido';
  return [
@@ -44,7 +51,7 @@ export function sanitizeIrcLine(text){
   .replace(/\s+/g,' ').trim();
 }
 // Mensagem de IA pro canal: marcada [IA], cortada em linhas curtas
-// (limite da rede ~1 msg/2s; quem envia espera entre linhas).
+// (ritmo nosso de freio, ~1 linha/2s no bot; regra exata da rede não conferida — Qwen 11/12/2026).
 export function ircAiLines(text,max=350){
  const clean=sanitizeIrcLine(text); const out=[];
  for(let i=0;i<clean.length;i+=max)out.push('[IA] '+clean.slice(i,i+max));
