@@ -8,7 +8,7 @@ const size=p=>fs.statSync(new URL('../'+p,import.meta.url)).size;
 const html=read('index.html'),app=read('assets/app.js'),css=read('assets/app.css'),sw=read('sw.js');
 // 1) Só escola.js é import estático; resto é lazy sob demanda
 const staticImports=[...app.matchAll(/^import .*from '([^']+)'/gm)].map(m=>m[1]);
-assert.deepEqual(staticImports,['./escola.js?v=labs89'],'um import estático só');
+assert.deepEqual(staticImports,['./escola.js?v=labs91'],'um import estático só');
 for(const lazy of ["import('./fundo.js","import('./musica.js","import('./livros.js"])
   assert.ok(app.includes(lazy),lazy+' lazy');
 assert.ok(read('assets/escola.js').includes("import('./qualidade.js"),'qualidade lazy');
@@ -17,7 +17,7 @@ assert.ok(!/^import .*qualidade/m.test(read('assets/escola.js')),'qualidade fora
 const jsCritico=size('assets/app.js')+size('assets/escola.js');
 assert.ok(jsCritico<75000,`JS crítico ${jsCritico} < 75000 (antes 131554 com fundo/voxel/música/livros/qualidade)`);
 const abertura=size('index.html')+size('assets/app.css')+jsCritico+size('assets/i18n/pt.json');
-assert.ok(abertura<105000,`abertura ${abertura} < 105000 (antes 162178)`);
+assert.ok(abertura<108000,`abertura ${abertura} < 108000 (antes 162178; labs91 +27 strings escola traduzidas, dicionários compactados)`);
 // 3) Pré-cache só do crítico; 37 dicionários e módulos pesados fora
 assert.ok(!sw.includes('assets/voxel.js')&&!sw.includes('assets/fundo.js')
   &&!sw.includes('assets/musica.js')&&!sw.includes('assets/livros.js'),'pesados fora do pré-cache');

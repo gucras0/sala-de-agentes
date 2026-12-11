@@ -4,13 +4,13 @@ assert.equal(langs.length,37);
 const leak=["🧠 Madame Sumarizadora — mastiga, analisa e resume a conversa","Quem resume","Teto de chamadas do resumo:","🧠 Resumir a conversa","📋 Copiar resumo","Sem resumo ainda. Logue uma madame, converse, e aperte Resumir.","O resumo aparece aqui, pronto pra copiar e colar pra Muse.","madame sumarizadora","resumo da conversa pra copiar","sai do aparelho"];
 for(const l of langs){
  const d=JSON.parse(readFileSync(`assets/i18n-chat/${l}.json`,'utf8'));
- assert.equal(Object.keys(d).length,560,l);
+ assert.equal(Object.keys(d).length,699,l);
  if(l!=='pt')for(const k of leak)assert.notEqual(d[k],k,l+' vazou '+k);
- const e=JSON.parse(readFileSync(`assets/i18n/${l}.json`,'utf8'));assert.equal(Object.keys(e).length,135,l+' escola');
- const r=readFileSync(l==='pt'?'README.md':`README.${l}.md`,'utf8');assert.match(r,/labs89/,l+' readme');assert.doesNotMatch(r,/labs39|Licen[çc]a MIT|License MIT/,l+' readme velho');
- const c=readFileSync(`CHANGELOG.${l}.md`,'utf8');assert.match(c,/labs89/,l+' changelog');
+ const e=JSON.parse(readFileSync(`assets/i18n/${l}.json`,'utf8'));assert.equal(Object.keys(e).length,162,l+' escola');
+ const r=readFileSync(l==='pt'?'README.md':`README.${l}.md`,'utf8');assert.match(r,/labs91/,l+' readme');assert.doesNotMatch(r,/labs39|Licen[çc]a MIT|License MIT/,l+' readme velho');
+ const c=readFileSync(`CHANGELOG.${l}.md`,'utf8');assert.match(c,/labs91/,l+' changelog');
 }
 const js=readFileSync('assets/i18n-chat.js','utf8');
 assert.ok(js.indexOf("'pt'")<js.indexOf("'gn'")&&js.indexOf("'gn'")<js.indexOf("'en'"));
-assert.match(js,/RTL.*ar.*fa.*he/);assert.match(readFileSync('chat.html','utf8'),/labs89/);
+assert.match(js,/RTL.*ar.*fa.*he/);assert.match(readFileSync('chat.html','utf8'),/labs91/);
 console.log('chat-final-37-labs89 ok');
