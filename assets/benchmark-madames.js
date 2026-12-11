@@ -1,4 +1,4 @@
-// Benchmark das madames (labs62, pedido do Gustavo 01:53): a Sala
+// Benchmark das madames (labs63, pedido do Gustavo 01:53): a Sala
 // vira plataforma de benchmark — TODAS recebem a MESMA ficha de
 // dúvida/assunto, uma chamada cada, em sequência (paralelo
 // misturaria tempo e 429). Mede o que dá pra medir neste aparelho:
@@ -87,7 +87,7 @@ export async function runBenchmark({ agents = [], assunto = '', ficha = '',
 // Sem chave nunca: só apelido/provedor. Sem vencedor: os números
 // são de 1 amostra, nesta rede, nesta ordem.
 export function benchmarkReportMarkdown({ results = [], assunto = '', ficha = '',
-  version = 'labs62', planned = results.length, totalAgents = results.length,
+  version = 'labs63', planned = results.length, totalAgents = results.length,
   stopped = null, when = '' } = {}) {
   const cell = s => String(s ?? '').replace(/\|/g, '/').replace(/\s+/g, ' ').trim();
   const lines = [
