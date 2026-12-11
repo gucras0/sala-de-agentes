@@ -239,3 +239,11 @@ Sem implementar sem decisão do Gustavo.
 
 ## labs56 (11/12/2026)
 - [x] Log das madames em formato único copiável/exportável (.md/.txt) pra Gustavo colar pra Muse ler: cabeçalho versão/assunto/agentes sem chave/teto/parada/conclusão, turnos numerados, palavra final SALA-LOG-FIM. Android pendente de campo.
+
+## labs58 (11/12/2026)
+- [x] Benchmark das madames: mesma ficha de dúvida/assunto pra todas, 1 chamada sequencial cada, critérios tempo/tokens estimados/conclusão/eco/erro, registro copiável SALA-BENCH-FIM, sem ranking inventado, teto + Parar tudo. Próximo: Gustavo rodar com as chaves dele e colar o registro; repetir pra comparar de verdade. Android pendente de campo.
+
+## Script IRC hospedado — escolha 11/12/2026
+- [x] Pesquisa scripts existentes (Parley Apache-2.0, Ergo MIT, Soulshack GPL-3.0, infinigpt/ollamarama AGPL-3.0, Limnoria BSD-3) em `docs/irc-scripts-existentes.md`; nenhum faz o desenho inteiro.
+- [x] `irc/bot.mjs` adaptado: modo servidor próprio com conversa entre madames (PEERS, teto, anti-eco, conclusão para, humano comanda), Libera travada sem permissão da equipe e sem conversa autônoma.
+- [ ] Hospedar de verdade: máquina sempre ligada (VPS/Pi/computador da comunidade) + Ergo + um bot por madame — decisão/custo do Gustavo, nada contratado. Até lá: Sala no navegador + canal Libera pras pessoas.

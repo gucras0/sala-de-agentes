@@ -2,10 +2,11 @@
 // Rede de IA só pelo ponto único (callProvider/assertEgressUrl em
 // escola.js). GitHub: só api.github.com/raw.githubusercontent.com,
 // com o token da pessoa, pra ler arquivo do repo dela.
-import { PROVIDERS, detectProvider, stripProviderHint, callProvider } from './escola.js?v=labs56';
-import { createVoxelWorld, setVoxel, drawVoxels } from './voxel.js?v=labs56';
-import { IRC_TOPIC, IRC_STAFF_REQUEST, ircSetupCommands } from './irc.js?v=labs56';
-export const CHAT_VERSION='labs56';
+import { PROVIDERS, detectProvider, stripProviderHint, callProvider } from './escola.js?v=labs58';
+import { createVoxelWorld, setVoxel, drawVoxels } from './voxel.js?v=labs58';
+import { IRC_TOPIC, IRC_STAFF_REQUEST, ircSetupCommands } from './irc.js?v=labs58';
+import { runBenchmark, benchmarkReportMarkdown } from './benchmark-madames.js?v=labs58';
+export const CHAT_VERSION='labs58';
 
 export function parsePool(text){
   const out=[];
@@ -16,7 +17,7 @@ export function parsePool(text){
   }
   return out;
 }
-// Tela labs56: um campo de API por madame, apelido próprio.
+// Tela labs58: um campo de API por madame, apelido próprio.
 // Campo vazio não entra; apelido repetido ganha número; chave em
 // campo conhecido entra mesmo se o formato não denuncia a empresa.
 export function collectAgents(rows=[],extraText=''){
@@ -30,7 +31,7 @@ export function collectAgents(rows=[],extraText=''){
     const key=String(row?.key||'').trim(); if(!key)continue;
     const provider=detectProvider(key)||(PROVIDERS[row?.provider]?row.provider:null);
     if(!provider){out.push({provider:null,name:'desconhecida',nick:cleanNick(row?.nick,'desconhecida'),key});continue;}
-    out.push({provider,name:PROVIDERS[provider].name,nick:cleanNick(row?.nick,PROVIDERS[provider].name),key:stripProviderHint(key).key});
+    out.push({provider,name:PROVIDERS[provider].name,nick:cleanNick(row?.nick,PROVIDERS[provider].name),key:stripProviderHint(key).key,...(row?.model?{model:String(row.model)}:{})});
   }
   for(const k of parsePool(extraText))out.push({...k,nick:cleanNick(k.nick,k.name)});
   return out;
@@ -51,7 +52,7 @@ export function parseConclusion(text){
  const m=String(text||'').match(/CONCLUSAO:\s*(resolvido|nao resolvido|medir no aparelho|decisao do gustavo)/i);
  return m?normalizeText(m[1]):null;
 }
-// Log labs56: formato único que o Gustavo copia e cola pra Muse
+// Log labs58: formato único que o Gustavo copia e cola pra Muse
 // ler. Cabeçalho sem chave, turnos numerados, teto/parada/conclusão
 // e palavra final — se a palavra final não veio, o log veio cortado.
 export function exportLogMarkdown(log=[],ficha='',meta={}){
@@ -319,8 +320,8 @@ if(typeof document!=='undefined'){
   }
   function pool(){
     const rows=[...document.querySelectorAll('.agent-key')].map(input=>({
-      provider:input.dataset.provider,key:input.value,
-      nick:document.querySelector('.agent-nick[data-provider="'+input.dataset.provider+'"]')?.value||''}));
+      provider:input.dataset.provider,key:input.value,model:input.dataset.model||'',
+      nick:input.closest('.agent')?.querySelector('.agent-nick')?.value||''}));
     return collectAgents(rows,$('keys')?.value||'');
   }
   function renderPool(){
@@ -348,7 +349,7 @@ if(typeof document!=='undefined'){
       calls++; sessao.chamadas=calls; saveSessao();
       say('sistema',`chamada ${calls}/${planned}: ${k.nick||k.name} está digitando… (gasta token da sua chave)`,'sistema');
       try{
-        const text=await callProvider({provider:k.provider,apiKey:k.key,prompt:chatPrompt(log,k.nick||k.name,$('editor').value,$('filename').value,(assunto?'Assunto inicial: '+assunto+'\n\n':'')+($('ficha')?.value||'')),maxTokens:2000});
+        const text=await callProvider({provider:k.provider,apiKey:k.key,model:k.model,prompt:chatPrompt(log,k.nick||k.name,$('editor').value,$('filename').value,(assunto?'Assunto inicial: '+assunto+'\n\n':'')+($('ficha')?.value||'')),maxTokens:2000});
         if(isEcho(text,said)){ sessao.parada='anti-eco: repetiu o anterior'; saveSessao(); say('sistema',`${k.nick||k.name} repetiu o anterior (eco) — conversa parada pelo anti-eco`,'sistema'); break outer; }
         said.push(text); say(k.nick||k.name,text,'ia');
         const code=extractCode(text);
@@ -503,7 +504,7 @@ if(typeof document!=='undefined'){
     const results=await Promise.all(p.map(async k=>{
       const s=performance.now();
       try{
-        const reply=await callProvider({provider:k.provider,apiKey:k.key,
+        const reply=await callProvider({provider:k.provider,apiKey:k.key,model:k.model,
           prompt:'Responda só: ok',maxTokens:8});
         const ms=performance.now()-s;
         if(firstMoveMs==null){ firstMoveMs=performance.now()-t0; demoTick(); }
@@ -514,6 +515,48 @@ if(typeof document!=='undefined'){
     $('bench-result').textContent=benchReport({providers:results,firstMoveMs});
     say('sistema','benchmark de chaves medido: '+results.filter(r=>r.ok).length+'/'+results.length+' responderam','sistema');
     $('bench-keys').disabled=false; };
+  // Benchmark das madames (labs58): mesma ficha pra todas, uma
+  // chamada cada em sequência, critérios tempo/tokens estimados/
+  // conclusão/eco/erro, registro copiável sem chave, sem ranking.
+  // Teto = 1 chamada por madame; Parar tudo para entre chamadas.
+  if($('bench-madames'))$('bench-madames').onclick=async()=>{
+    if(running){ $('bench-result').textContent='a sala já está rodando — pare tudo antes do benchmark'; return; }
+    const p=pool().filter(k=>k.provider);
+    if(!p.length){ $('bench-result').textContent='coloque pelo menos uma API no campo dela pra logar uma madame no benchmark'; return; }
+    const assunto=($('assunto')?.value||'').trim(), ficha=($('ficha')?.value||'').trim();
+    if(!assunto&&!ficha){ $('bench-result').textContent='escreva o assunto ou a ficha de dúvida na sala — é a mesma ficha que todas vão receber'; return; }
+    if(!confirm('Benchmark das madames: '+p.length+' chamada(s), uma por madame ('+p.map(k=>k.nick||k.name).join(', ')+'), mesma ficha pra todas. Cada chamada gasta token da sua chave. Começar?'))return;
+    running=true; stopRequested=false; $('bench-madames').disabled=true; $('ask').disabled=true;
+    if($('stop'))$('stop').disabled=false;
+    say('sistema','benchmark começou: mesma ficha pra '+p.length+' madame(s), uma chamada cada','sistema');
+    try{
+      const bench=await runBenchmark({agents:p,assunto,ficha,
+        shouldStop:()=>stopRequested,
+        onEvent:e=>{ if(e.type==='start')$('bench-result').textContent='benchmark '+e.index+'/'+e.planned+': '+(e.agent.nick||e.agent.name)+' respondendo a mesma ficha…';
+          if(e.type==='done')say(e.result.nick,e.result.ok?e.result.text:'FALHOU: '+e.result.error,e.result.ok?'ia':'sistema'); },
+        call:(k,prompt)=>callProvider({provider:k.provider,apiKey:k.key,model:k.model,prompt,maxTokens:2000})});
+      const md=sanitizeTicket(benchmarkReportMarkdown({results:bench.results,assunto,ficha,
+        version:CHAT_VERSION,planned:bench.planned,totalAgents:bench.totalAgents,
+        stopped:bench.stopped,when:new Date().toLocaleString('pt-BR')}));
+      if($('bench-text'))$('bench-text').value=md;
+      $('bench-result').textContent=bench.results.map(r=>r.ok
+        ?`${r.nick}: ${Math.round(r.ms)}ms · tokens saída est. ${r.tokensOutEst} · conclusão ${r.conclusao||'sem declarar'} · eco ${r.eco?'SIM':'não'}`
+        :`${r.nick}: FALHOU em ${Math.round(r.ms)}ms — ${r.error}`).join('\n')
+        +'\nSem ranking: 1 amostra por madame. Copie o registro abaixo e cole pra Muse.';
+      say('sistema','benchmark pronto: '+bench.results.filter(r=>r.ok).length+'/'+bench.results.length+' responderam'+(bench.stopped?' · parada: '+bench.stopped:'')+' — copie o registro e cole pra Muse','sistema');
+    }finally{
+      running=false; $('bench-madames').disabled=false; $('ask').disabled=false;
+      if($('stop'))$('stop').disabled=true;
+    }
+  };
+  if($('bench-copy'))$('bench-copy').onclick=async()=>{
+    const md=$('bench-text')?.value||'';
+    if(!md){ $('bench-result').textContent='rode o benchmark das madames primeiro — o registro aparece aqui pra copiar'; return; }
+    try{ await navigator.clipboard.writeText(md); say('sistema','registro do benchmark copiado — cole pra Muse','sistema'); }
+    catch{ const ta=$('bench-text'); ta.focus(); ta.select();
+      try{document.execCommand('copy'); say('sistema','registro do benchmark copiado — cole pra Muse','sistema');}
+      catch{ say('sistema','copiar automático falhou — o registro está selecionado, aperte Copiar','sistema'); } }
+  };
 
   // IRC real: só copiar textos prontos (nenhuma conexão automática
   // de agente — política da Libera exige permissão da equipe).
