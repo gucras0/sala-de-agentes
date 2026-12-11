@@ -1,5 +1,5 @@
 let qualidadeP=null;
-function loadQualidade(){if(!qualidadeP)qualidadeP=import('./qualidade.js?v=labs123');return qualidadeP;}
+function loadQualidade(){if(!qualidadeP)qualidadeP=import('./qualidade.js?v=labs124');return qualidadeP;}
 // Tarefa simples: IA barata; difícil: forte. Se a barata
 // falhar ou responder curto demais, a próxima sala assume.
 export const PROVIDERS = {
@@ -168,7 +168,7 @@ export function routeDecision({difficulty='simple',keys={},models={},endpoints={
 let watsonToken={key:'',token:'',exp:0};
 async function watsonIam(apiKey,fetchImpl=fetch,onFetch=null){
   if(watsonToken.key===apiKey&&watsonToken.token&&Date.now()<watsonToken.exp-300000)return watsonToken.token;
-  onFetch?.(); // IAM conta igual ao chat (labs123)
+  onFetch?.(); // IAM conta igual ao chat (labs124)
   const r=await fetchImpl('https://iam.cloud.ibm.com/identity/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded',Accept:'application/json'},body:new URLSearchParams({grant_type:'urn:ibm:params:oauth:grant-type:apikey',apikey:apiKey}).toString()});
   const d=await r.json().catch(()=>({}));
   if(!r.ok||!d.access_token)throw new Error(d.errorMessage||`IBM Watson recusou a chave (${r.status}).`);
@@ -231,7 +231,7 @@ export async function callProvider({provider,apiKey,model,endpoint,projectId,pro
   const maxCap=p.api==='gemini'?65536:(p.maxTokens||32768);
   const effMax=mRaw!=null&&Number(mRaw)>0?Math.min(maxCap,Math.floor(Number(mRaw))):p.maxTokens;
   if(!apiKey&&!p.noKey)throw new Error('Falta a chave de '+p.name);
-  // labs123: sem registro antes do fetch, não sai (egress antes).
+  // labs124: sem registro antes do fetch, não sai (egress antes).
   const registrar=tipo=>{if(typeof onChamada!=='function')throw new Error('callProvider exige onChamada: sem registro, a chamada não sai.');onChamada({tipo,provider,endpoint:endpoint||p.endpoint||''});};
   let r;
   if(p.api==='gemini'){

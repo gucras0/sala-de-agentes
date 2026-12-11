@@ -1,3 +1,8 @@
+## labs124 — 11/12/2026
+
+- PT: labs124 — novidade e anti-eco Unicode: russo, chinês e hebraico não somem mais da régua (antes fala nessas línguas tinha novidade 0 sempre e a conversa parava por "nada muda" em 2 falas; chinês entra por bigramas de caracteres, hebraico com/sem niqqud conta igual, ё=е). Os três contadores de storage (dia/bolso/janela) são conferidos antes e depois de gravar — falha em qualquer um lança e nenhuma chamada sai (antes só o bolso era conferido). Teste vermelho antes/verde depois (`chat-unicode-novidade-labs124`). Tickets conferidos antes (topo #7). Android/moto g15 não validado sem campo novo.
+- EN: labs124 — Unicode novelty/anti-echo: Russian, Chinese and Hebrew no longer vanish from the ruler (Chinese via character bigrams, Hebrew with/without niqqud counts the same); all three storage counters (day/pocket/window) are write-probed and verified, failure in any throws before any call. Android unproven.
+
 ## labs123 — 11/12/2026
 
 - PT: labs123 — Q1–Q6 da auditoria: erro de cap reconhecido no chat (`CapLocalError`/`CAP_LOCAL`, antes caía no caminho genérico), chamada bloqueada pelo cap não conta no contador (pré-checagem antes de contar, outra assume), storage que não salvou o contador lança `StorageNaoSalvouError` em vez de mentir "salvou" (cap por bolso mantido, decisão atual), idle timeout longo no carregar da madame local (10× o do gerar; mudo total não pendura a fila) e aviso "baixando de novo" quando o cache foi despejado. Teste vermelho antes/verde depois (`chat-q1q6-labs123`). Tickets conferidos antes (#1–#7, topo #7). Android/moto g15 não validado sem campo novo.

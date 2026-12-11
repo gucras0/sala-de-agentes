@@ -10,6 +10,7 @@
 // Gustavo/medição repetida. Teto de chamadas e parar entre
 // chamadas; a chamada já enviada pode terminar (dito na tela).
 import { estTokens } from './escola.js';
+import { normalizarTexto, palavrasRelevantes } from './fichinhas.js';
 
 export function benchmarkPrompt(assunto = '', ficha = '', zipTexto = '') {
   return ['Benchmark da Sala de Agentes: todas as IAs recebem esta MESMA ficha, sem ver a resposta das outras.',
@@ -21,10 +22,9 @@ export function benchmarkPrompt(assunto = '', ficha = '', zipTexto = '') {
   ...(zipTexto ? ['', String(zipTexto)] : [])].join('\n');
 }
 
-const norm = s => String(s || '').toLowerCase().normalize('NFD')
-  .replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]+/g, ' ')
-  .replace(/\s+/g, ' ').trim();
-const words = s => new Set(norm(s).split(' ').filter(w => w.length > 3));
+// Unicode (labs124): mesma régua de fichinhas.js.
+const norm = normalizarTexto;
+const words = palavrasRelevantes;
 // Semelhança 0..1 pelas palavras relevantes (mesma régua do
 // anti-eco da conversa: >=0.85 é eco).
 export function similarity(a, b) {

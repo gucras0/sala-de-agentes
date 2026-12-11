@@ -16,7 +16,45 @@ export function chamadasPlanejadasEconomia({logadas=0,rodadas=PADRAO_ECONOMIA.ro
   const t=Math.min(20,Math.max(1,+teto||PADRAO_ECONOMIA.teto));
   return Math.min(t,r*n);
 }
-const palavras=t=>new Set(String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]+/g,' ').split(' ').filter(w=>w.length>3));
+// Palavras relevantes Unicode (labs124): antes [^a-z0-9] apagava
+// russo/chinês/hebraico inteiros — novidade 0 sempre nessas
+// línguas (parada por "nada muda" em 2 falas, eco invisível).
+// Normaliza caixa e marcas vocálicas (acento latino/cirílico,
+// niqqud hebraico, harakat árabe), guarda letras/números de
+// qualquer escrita. Chinês/japonês/tailandês não separam por
+// espaço: a régua usa bigramas de caracteres do trecho CJK.
+// Palavra alfabética relevante: 3+ letras (hebraico/russo têm
+// palavra curta que importa). Régua descritiva, não prova.
+export function normalizarTexto(s){
+  return String(s||'').toLowerCase().normalize('NFD')
+    .replace(/[\u0300-\u036f\u05b0-\u05c7\u064b-\u065f\u0670]/g,'')
+    .replace(/[^\p{L}\p{M}\p{N}]+/gu,' ').replace(/\s+/g,' ').trim();
+}
+const CJK=/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Thai}]/u;
+export function palavrasRelevantes(t){
+  const out=new Set();
+  for(const tok of normalizarTexto(t).split(' ')){
+    if(!tok)continue;
+    let run='',runCJK=null;
+    const fecha=()=>{
+      if(!run)return;
+      const chars=[...run];
+      if(runCJK){
+        if(chars.length===1)out.add(run);
+        else for(let i=0;i+1<chars.length;i++)out.add(chars[i]+chars[i+1]);
+      }else if(chars.length>=3)out.add(run);
+      run='';runCJK=null;
+    };
+    for(const ch of tok){
+      const c=CJK.test(ch);
+      if(runCJK===null||c===runCJK){run+=ch;runCJK=c;}
+      else{fecha();run=ch;runCJK=c;}
+    }
+    fecha();
+  }
+  return out;
+}
+const palavras=palavrasRelevantes;
 // Novidade de uma fala: fração das palavras dela que ainda não
 // apareceram nas falas anteriores. Fala curta/sem palavra = 0.
 export function novidadeFala(texto='',anteriores=[]){
@@ -165,15 +203,35 @@ export function registrarChamadaComCap(store,grupo,{capDia=CAP_DIA_PADRAO,capJan
     ?'pausa de segurança: teto de chamadas na última hora neste aparelho — nenhuma chamada saiu'
     :'pausa de segurança: teto do dia desta chave/empresa neste aparelho — nenhuma chamada saiu'),
     {name:'CapLocalError',code:'CAP_LOCAL',motivo:pre.motivo});
+  const antesDia=lerOrcamentoDia(store,agora);
   const antesBolso=lerOrcamentoBolso(store,grupo,agora);
+  const antesJanela=lerJanelaChamadas(store,agora.getTime());
+  const naoSalvou=()=>Object.assign(new Error('storage não salvou o contador (cheio/modo privado) — cap não garantido; nenhuma chamada saiu'),
+    {name:'StorageNaoSalvouError',code:'STORAGE_NAO_SALVOU'});
+  // labs124: os TRÊS contadores conferidos (antes só o bolso —
+  // dia/janela falhando furava cap silencioso). Sonda de escrita
+  // nas três chaves antes de incrementar qualquer uma: storage
+  // cheio lança sem deixar contador pela metade.
+  try{
+    for(const [chave,padrao] of [[ORCAMENTO_DIA_KEY,JSON.stringify({dia:diaLocal(agora),chamadas:antesDia})],
+        [ORCAMENTO_BOLSOS_KEY,JSON.stringify({dia:diaLocal(agora),bolsos:lerOrcamentosBolsos(store,agora)})],
+        [JANELA_KEY,'[]']])
+      store.setItem(chave,store.getItem(chave)??padrao);
+  }catch{throw naoSalvou();}
   registrarChamadaDia(store,agora);
   const bolso=registrarChamadaBolso(store,grupo,agora);
   const janela=registrarChamadaJanela(store,agora.getTime());
   // Q1/Q2: setItem engolido (storage cheio/modo privado) fazia o
   // contador mentir "salvou" e o cap furava silencioso no próximo
-  // call. Verifica a escrita: não salvou, lança e a chamada não sai.
-  if(lerOrcamentoBolso(store,grupo,agora)<=antesBolso)
-    throw Object.assign(new Error('storage não salvou o contador (cheio/modo privado) — cap não garantido; nenhuma chamada saiu'),
-      {name:'StorageNaoSalvouError',code:'STORAGE_NAO_SALVOU'});
+  // call. Verifica a escrita dos três: não salvou, lança e a
+  // chamada não sai. Janela truncada em 200 (slice) não cresce
+  // no número — aí vale o timestamp gravado ser o de agora.
+  let janelaGravada=false;
+  try{const r=JSON.parse(store?.getItem(JANELA_KEY)||'[]');
+    janelaGravada=Array.isArray(r)&&r.includes(agora.getTime());}catch{}
+  if(lerOrcamentoDia(store,agora)<=antesDia
+      ||lerOrcamentoBolso(store,grupo,agora)<=antesBolso
+      ||!(lerJanelaChamadas(store,agora.getTime())>antesJanela||(antesJanela>=200&&janelaGravada)))
+    throw naoSalvou();
   return {bolso,janela};
 }
