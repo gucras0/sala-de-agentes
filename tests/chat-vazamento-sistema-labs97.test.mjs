@@ -16,7 +16,7 @@ const langs=['pt','gn','en','es','fr','ar','da','de','zh','ja','ru','sl','uk','a
 const campo=['<sistema>','📋 Copiar esta mensagem','teto de ',' chamada(s) atingido — conversa parada pelo freio','log copiado — agora cole pra Muse aqui no chat','está digitando… (gasta token da sua chave)','disparador: a fala de ','parado por você — nenhuma chamada nova saiu','Apagar todas as chaves guardadas neste aparelho?'];
 for(const l of langs){
  const d=JSON.parse(readFileSync(`assets/i18n-chat/${l}.json`,'utf8'));
- assert.equal(Object.keys(d).length,857,l);
+ assert.equal(Object.keys(d).length,874,l);
  if(l!=='pt')for(const k of campo)assert.ok(d[k]&&(d[k]!==k||(k==='<sistema>'&&['es','it'].includes(l))),l+' vazou '+k); // es/it: sistema é cognato legítimo
 }
 // simula a troca de fragmentos do campo russo

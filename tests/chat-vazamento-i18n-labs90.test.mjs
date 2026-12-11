@@ -12,7 +12,7 @@ for(const raw of texts){
 const campo=['🧹 Limpar diálogo','Limpar diálogo apaga a conversa da tela e a guardada neste aparelho. Não apaga suas chaves, o assunto nem o ZIP colocado.','Você entra na conversa','🙋 Entrar na conversa e continuar','📋 Copiar texto','📌 Colar texto','🗑 Apagar tudo','🗜 Colocar ZIP pras madames analisarem','🐴 Mula de código — contexto igual pra todas','Usar a mula nesta rodada','📋 Copiar esta mensagem','🧹 Tirar chaves que não funcionam'];
 for(const l of langs){
  const d=JSON.parse(readFileSync(`assets/i18n-chat/${l}.json`,'utf8'));
- assert.equal(Object.keys(d).length,857,l);
+ assert.equal(Object.keys(d).length,874,l);
  if(l!=='pt')for(const k of campo)if(!(l==='es'&&k==='📋 Copiar texto'))assert.notEqual(d[k],k,l+' vazou '+k);
  const e=JSON.parse(readFileSync(`assets/i18n/${l}.json`,'utf8'));
  assert.ok(Object.keys(e).length>0,l+' escola');
