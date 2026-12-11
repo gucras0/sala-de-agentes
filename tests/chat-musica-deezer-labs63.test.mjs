@@ -25,7 +25,7 @@ assert.match(chat, /id="music"/);
 assert.match(chatJs, /import\('\.\/musica\.js\?v=labs\d+'\)/);
 assert.match(chatJs, /sala-musica-on/);
 // CSP do chat libera só o player do YouTube, nada além.
-assert.match(chat, /script-src 'self' https:\/\/www\.youtube\.com/);
+assert.match(chat, /script-src 'self' 'wasm-unsafe-eval' https:\/\/www\.youtube\.com https:\/\/cdn\.jsdelivr\.net;worker-src 'self' blob:/); // labs117: worker isolado da madame local
 assert.match(chat, /frame-src 'self' https:\/\/www\.youtube\.com/);
 assert.match(chat,/labs\d+/);
 console.log('chat-musica-deezer-labs102 OK');

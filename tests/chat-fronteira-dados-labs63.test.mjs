@@ -5,5 +5,5 @@ assert.match(html,/Fronteira de dados/);assert.match(html,/não<\/b> quer dizer 
 assert.match(html,/outro envio a terceiro/);assert.match(html,/id="modo-restrito"/);
 assert.match(html,/Alma = memória local, não consciência/);
 assert.match(js,/modo restrito\/Missão ligado: nada sai do aparelho/);
-assert.match(js,/SAEM do aparelho pros provedores/);assert.match(js,/benchmark bloqueado/);
+assert.match(js,/SAEM do aparelho pros provedores/);assert.match(js,/benchmark de empresa bloqueado/);
 assert.match(html,/labs\d+/);console.log('ok fronteira dados labs102');
