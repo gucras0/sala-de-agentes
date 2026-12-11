@@ -70,6 +70,30 @@ export function textoOrcamentoDia({hoje=0,planejadas=0}={}){
   const h=Math.max(0,+hoje||0),p=Math.max(0,+planejadas||0);
   return '🪙 Orçamento do dia neste aparelho: '+h+' chamada(s) hoje'+(p?' · esta conversa vai fazer até '+p+' (total até '+(h+p)+')':'');
 }
+// Mensagens de limite em linguagem de pessoa (labs115, DeepSeek):
+// ninguém pensa em "bolso/cap/planned". O número é contagem local
+// deste aparelho e limite de segurança da Sala — nunca cota que o
+// provedor informou. Fragmentos estáveis traduzem nas 37 línguas.
+const n0=v=>Math.max(0,Math.round(+v||0));
+export function textoSuaChaveHoje({rotulo='Sua chave',empresa='',hoje=0,capDia=CAP_DIA_PADRAO}={}){
+  return rotulo+' já usou '+n0(hoje)+' de '+n0(capDia)+' chamadas hoje (dia local) neste aparelho'+(empresa&&rotulo==='Sua chave'?' ('+empresa+')':'')+'.';
+}
+export function textoChaveForaConversa({rotulo,empresa='',hoje=0,planejadas=0,capDia=CAP_DIA_PADRAO,nomes='',outraLivre=true}={}){
+  return '⛔ '+textoSuaChaveHoje({rotulo,empresa,hoje,capDia})+' Esta conversa faria mais '+n0(planejadas)+' com ela, então '+(nomes||empresa||'ela')+' ficou fora sem gastar chamada.'+(outraLivre?' Outra chave livre continua.':'')+' É o limite de segurança da Sala neste aparelho, não uma cota informada pelo provedor.';
+}
+export function textoAvisoChave80({rotulo,empresa='',hoje=0,planejadas=0,capDia=CAP_DIA_PADRAO,percentual=null}={}){
+  const total=n0(hoje)+n0(planejadas),pct=percentual==null?(capDia?Math.round(total/capDia*100):0):n0(percentual);
+  return '⚠️ '+textoSuaChaveHoje({rotulo,empresa,hoje,capDia})+' Com esta conversa iria a '+total+' de '+n0(capDia)+' ('+pct+'%). É só um aviso e não bloqueia.';
+}
+export function textoSemChaveLivreHoje(detalhes=[]){
+  return detalhes.join(' ')+' Nenhuma chamada saiu. Volte amanhã, reduza rodadas/madames ou use outra chave.';
+}
+export function textoPausaUltimaHora({usadas=0,planejadas=0,capJanela=CAP_JANELA_PADRAO}={}){
+  return '⛔ Pausa de segurança da Sala: já foram '+n0(usadas)+' de '+n0(capJanela)+' chamadas na última hora neste aparelho, e esta conversa faria até '+n0(planejadas)+'. Nenhuma chamada saiu. Espere um pouco ou reduza rodadas/madames.';
+}
+export function textoPausaMeioConversa({rotulo,empresa='',hoje=0,capDia=CAP_DIA_PADRAO}={}){
+  return '⛔ Pausa de segurança da Sala no meio da conversa: nenhuma chamada nova saiu. '+textoSuaChaveHoje({rotulo,empresa,hoje,capDia});
+}
 // Breaker local clean-room (ideia de janela do Parley, código nosso,
 // labs107): cap duro ANTES de chamar — conversa que não cabe no cap
 // do dia ou da janela não sai com chamada parcial nem extra.
