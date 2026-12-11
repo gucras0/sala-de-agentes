@@ -1,3 +1,8 @@
+## labs115 — 11/12/2026
+
+- EN: labs115 — cap messages in human language (“your key already used X of Y calls today (local day) on this device”), real capDia from the planner, plural wording for two keys from the same provider, and baseline corrected: scenario A is cost of producing speeches (unequal speeches), coordination only when speeches are equal; sequential growing pool, estimated tokens labeled separately, prefix-cache limitation written, quality outside the mock. Proof order: baseline > outside person > mock > human reading > 3-and-3. Android unproven.
+- PT: labs115 — mensagens de limite em linguagem de pessoa (“sua chave já usou X de Y chamadas hoje (dia local) neste aparelho”), capDia real do planner, plural para duas chaves do mesmo provedor, e baseline corrigida: cenário A é custo de produzir falas (falas desiguais), coordenação só igualando falas; pool sequencial crescente, token estimado rotulado separado, limitação de cache de prefixo escrita, qualidade fora do mock. Ordem de prova: baseline > pessoa de fora > mock > leitura humana > 3 e 3. Android não validado por CI.
+
 ## labs114 — 11/12/2026
 
 - EN: labs114 — ask the server for quota before talking, only where official docs report it without generation (OpenRouter key/free-model remaining, DeepSeek balance); other providers say not reported instead of inventing. Touch consent, restricted mode blocks, dedupe and 12-query cap, erase clears status. Android/CORS unproven.
