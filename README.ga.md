@@ -1,12 +1,12 @@
 # Seomra na nGníomhairí
 
-> **Leagan deiridh labs112 — Sala de Agentes foilsithe i 37 teanga. Android tástáilte i réimse ar leith, ní bailíochtaithe go hiomlán.**
+> **Leagan deiridh labs113 — Sala de Agentes foilsithe i 37 teanga. Android tástáilte i réimse ar leith, ní bailíochtaithe go hiomlán.**
 
 [pt](README.md) · [gn](README.gn.md) · [en](README.en.md) · [es](README.es.md) · [fr](README.fr.md) · [ar](README.ar.md) · [da](README.da.md) · [de](README.de.md) · [zh](README.zh.md) · [ja](README.ja.md) · [ru](README.ru.md) · [sl](README.sl.md) · [uk](README.uk.md) · [az](README.az.md) · [it](README.it.md) · [rm](README.rm.md) · [fa](README.fa.md) · [af](README.af.md) · [zu](README.zu.md) · [xh](README.xh.md) · [id](README.id.md) · [eo](README.eo.md) · [sv](README.sv.md) · [ga](README.ga.md) · [jv](README.jv.md) · [zh-TW](README.zh-TW.md) · [hi](README.hi.md) · [ko](README.ko.md) · [tr](README.tr.md) · [vi](README.vi.md) · [th](README.th.md) · [pl](README.pl.md) · [nl](README.nl.md) · [he](README.he.md) · [tup](README.tup.md) · [sux](README.sux.md) · [ms](README.ms.md)
 
 **Scoil AI sa bhrabhsálaí: réitíonn an ceann saor an rud simplí, traenálann an ceann láidir an ceann lag ar d'ábhar. Sábhálann sé do chomharthaí.**
 
-Ceadúnas AGPL-3.0-or-later · 37 teanga · leagan labs112 · foinse oscailte
+Ceadúnas AGPL-3.0-or-later · 37 teanga · leagan labs113 · foinse oscailte
 
 ## [▶ Úsáid anois](https://gucras0.github.io/sala-de-agentes/)
 
@@ -81,7 +81,7 @@ Tionscadal de chuid Rubik's Cube Human Rights. Foinse oscailte.
 
 ## Teorainneacha macánta agus conas tástáil a dhéanamh
 
-Láithreán ?v=labs112, 37 teanga. Bogearraí réidh don phobal le tástáil: is tástáil phobail fós é na pacáistí a shuiteáil ar fhíormheaisín agus tástáil le fíoreochair ar Android — bhris sé, oscail ticéad le gléas + an chéim ar stop sé. Pacáistí scaoilte, gan stór APT/OBS agus gan síniú Windows/Apple. Android/iOS: sa bhrabhsálaí, gan suiteáil. D'fhan TempleOS amuigh: níl líonra aige.
+Láithreán ?v=labs113, 37 teanga. Bogearraí réidh don phobal le tástáil: is tástáil phobail fós é na pacáistí a shuiteáil ar fhíormheaisín agus tástáil le fíoreochair ar Android — bhris sé, oscail ticéad le gléas + an chéim ar stop sé. Pacáistí scaoilte, gan stór APT/OBS agus gan síniú Windows/Apple. Android/iOS: sa bhrabhsálaí, gan suiteáil. D'fhan TempleOS amuigh: níl líonra aige.
 
 ## Roadmap
 
@@ -122,8 +122,8 @@ Láithreán ?v=labs112, 37 teanga. Bogearraí réidh don phobal le tástáil: is
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
 - Qwen (Alibaba)
-<!-- labs112-i18n -->
-## 💬 Seomra na mban uasal — labs112
+<!-- labs113-i18n -->
+## 💬 Seomra na mban uasal — labs113
 
 [chat.html](https://gucras0.github.io/sala-de-agentes/chat.html) · [📖 Teagasc Google — eochair saor in aisce agus an Seomra ar fad, céim ar chéim ar an bhfón](docs/i18n/ga.md) · [CHANGELOG.ga.md](CHANGELOG.ga.md)
 
