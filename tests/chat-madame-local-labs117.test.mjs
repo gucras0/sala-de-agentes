@@ -9,15 +9,18 @@ import { planejarConversa } from '../assets/planner.js';
 import { registroDebate, textoResumoDebate } from '../assets/benchmark-debate.js';
 import { criarRecorderDebate } from '../assets/recorder.js';
 
-// Catálogo: pequeno/médio/grande, só Apache-2.0, padrão é o menor,
-// download do padrão ≤250 MB, um por vez (cliente guarda um modelo).
-assert.equal(MODELOS_LOCAIS.length, 3);
-assert.deepEqual(MODELOS_LOCAIS.map(m => m.porte), ['pequeno', 'médio', 'grande']);
-assert.ok(MODELOS_LOCAIS.every(m => m.licenca === 'Apache-2.0'));
+// Catálogo (Gustavo 11/12/2026: todas do mercado, por ordem de
+// peso): famílias de chat do WebLLM 0.2.89 ordenadas pela memória
+// estimada; licença do modelo escrita (nem tudo é Apache-2.0);
+// padrão continua SmolLM2 360M, download ≤250 MB, um por vez.
+assert.equal(MODELOS_LOCAIS.length, 66);
+assert.ok(MODELOS_LOCAIS.every((m, i) => i === 0 || MODELOS_LOCAIS[i - 1].memoriaMB <= m.memoriaMB), 'ordenado por peso');
+assert.equal(new Set(MODELOS_LOCAIS.map(m => m.modelId)).size, 66);
+assert.equal(new Set(MODELOS_LOCAIS.map(m => m.id)).size, 66);
+assert.ok(MODELOS_LOCAIS.every(m => m.licenca && m.downloadMB > 0 && m.memoriaMB > 0));
+assert.ok(MODELOS_LOCAIS.some(m => /Llama/.test(m.nome)) && MODELOS_LOCAIS.some(m => /Gemma/.test(m.nome)) && MODELOS_LOCAIS.some(m => /Phi/.test(m.nome)) && MODELOS_LOCAIS.some(m => /Mistral/.test(m.nome)) && MODELOS_LOCAIS.some(m => /DeepSeek/.test(m.nome)));
 assert.equal(MODELO_LOCAL_PADRAO.id, 'smollm2-360m');
 assert.ok(MODELO_LOCAL_PADRAO.downloadMB <= 250);
-assert.ok(MODELOS_LOCAIS[0].downloadMB < MODELOS_LOCAIS[1].downloadMB);
-assert.ok(MODELOS_LOCAIS[1].downloadMB < MODELOS_LOCAIS[2].downloadMB);
 assert.match(WEBLLM_RUNTIME_URL, /@mlc-ai\/web-llm@0\.2\.89\/lib\/index\.js$/);
 assert.doesNotMatch(WEBLLM_RUNTIME_URL, /\+esm/); // gerado na hora: sem SRI confiável
 assert.match(WEBLLM_RUNTIME_SHA256, /^[0-9a-f]{64}$/);
