@@ -1,3 +1,9 @@
+# CHANGELOG — labs89
+
+## labs89 — 11/12/2026
+
+- labs89 — končna različica, celoten prevod vmesnika v 37 jezikov, izbirnik portugalščina/gvaranščina/angleščina najprej, hebrejščina RTL.
+
 # CHANGELOG — labs71
 
 ## labs71 — 11/12/2026

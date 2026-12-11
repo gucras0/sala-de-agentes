@@ -1,3 +1,9 @@
+# CHANGELOG — labs89
+
+## labs89 — 11/12/2026
+
+- labs89 — til-la, igi-sag 37 eme-a ba-an-sar, eme portugueš/guarani/ingliš igi-šum2, hebreo RTL.
+
 # CHANGELOG — labs71
 
 ## labs71 — 11/12/2026

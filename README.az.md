@@ -1,10 +1,12 @@
 # Agentlər sinfi
 
+> **Son versiya labs89 — Sala de Agentes 37 dildə yayımlandı. Android konkret sahədə sınaqdan keçirildi, tam təsdiqlənmədi.**
+
 [pt](README.md) · [gn](README.gn.md) · [en](README.en.md) · [es](README.es.md) · [fr](README.fr.md) · [ar](README.ar.md) · [da](README.da.md) · [de](README.de.md) · [zh](README.zh.md) · [ja](README.ja.md) · [ru](README.ru.md) · [sl](README.sl.md) · [uk](README.uk.md) · [az](README.az.md) · [it](README.it.md) · [rm](README.rm.md) · [fa](README.fa.md) · [af](README.af.md) · [zu](README.zu.md) · [xh](README.xh.md) · [id](README.id.md) · [eo](README.eo.md) · [sv](README.sv.md) · [ga](README.ga.md) · [jv](README.jv.md) · [zh-TW](README.zh-TW.md) · [hi](README.hi.md) · [ko](README.ko.md) · [tr](README.tr.md) · [vi](README.vi.md) · [th](README.th.md) · [pl](README.pl.md) · [nl](README.nl.md) · [he](README.he.md) · [tup](README.tup.md) · [sux](README.sux.md) · [ms](README.ms.md)
 
 **Brauzerdə süni intellekt məktəbi: ucuzu sadəni həll edir, güclüsü zəifi sizin məzmununuzda öyrədir. Tokenlərinizə qənaət edir.**
 
-MIT lisenziyası · 37 dil · labs39 versiyası · açıq kod
+AGPL-3.0-or-later lisenziyası · 37 dil · labs89 versiyası · açıq kod
 
 ## [▶ İndi istifadə et](https://gucras0.github.io/sala-de-agentes/)
 
@@ -33,7 +35,7 @@ Hər il minlərlə RPG kitabı, manqa və oyun onları sevəcək insanlara heç 
 
 Biz çıxışı qurduq. **Rubik's Cube Human Rights Translator** tamamilə brauzerinizdə işləyir — quraşdırma yoxdur, qeydiyyat yoxdur, kitabınızı oxuyan server yoxdur. PDF-i yükləyin, öz süni intellekt açarınızı yapışdırın, Yer üzündə istənilən dili seçin, bir düyməni basın. Kitab o biri dildə çıxır, səhifə-səhifə düzülmüş, orijinal ölçüdə, şəkillər yerində, çap üçün hazır. Manqa öz danışıq qabarcıqlarını və səs təqlidlərini saxlayır. Subtitrlar öz vaxtlarını saxlayır. Bütün kitabxana siz yatarkən növbədə tərcümə olunur.
 
-Və o uydurmur: lüğətiniz və istinad kitablarınız hər termini idarə edir, üz qabığından indeksə qədər yoxlanılır, bir dənə də əlavə süni intellekt çağırışı xərclənmədən əvvəl yerli düzəlişlərlə. 37 interfeys dili — quarani ikinci, ivrit və ərəb sağdan sola, tupi və şumer daxildir. Android, iOS, Linux, Windows, macOS. MIT açıq mənbə.
+Və o uydurmur: lüğətiniz və istinad kitablarınız hər termini idarə edir, üz qabığından indeksə qədər yoxlanılır, bir dənə də əlavə süni intellekt çağırışı xərclənmədən əvvəl yerli düzəlişlərlə. 37 interfeys dili — quarani ikinci, ivrit və ərəb sağdan sola, tupi və şumer daxildir. Android, iOS, Linux, Windows, macOS. AGPL-3.0-or-later açıq mənbə.
 
 Onun yanında **Agentlər sinfi**: bir otaqda bir neçə süni intellekt, ucuz olan sadə işi görür, güclü olan zəif olanı sizin məzmununuz üzərində məşq etdirir — qiymət cədvəli, imtahan, məzuniyyət — hətta arxa planda Minecraft oynayır, kitabınızdan sitat gətirən dünyalar qurur.
 
@@ -79,7 +81,7 @@ Rubik's Cube Human Rights layihəsi. Açıq kod.
 
 ## Dürüst məhdudiyyətlər və necə test etməli
 
-Sayt ?v=labs39, 37 dil. İcmanın test etməsi üçün hazır proqram: paketləri real maşına quraşdırmaq və Android-də real açarla test etmək hələ icma testidir — sınsa, cihaz + dayandığı addım ilə bilet açın. Paketlər tək-təkdir, APT/OBS repozitoriyası və Windows/Apple imzası yoxdur. Android/iOS: brauzerdə, quraşdırmadan. TempleOS kənarda qaldı: şəbəkəsi yoxdur.
+Sayt ?v=labs89, 37 dil. İcmanın test etməsi üçün hazır proqram: paketləri real maşına quraşdırmaq və Android-də real açarla test etmək hələ icma testidir — sınsa, cihaz + dayandığı addım ilə bilet açın. Paketlər tək-təkdir, APT/OBS repozitoriyası və Windows/Apple imzası yoxdur. Android/iOS: brauzerdə, quraşdırmadan. TempleOS kənarda qaldı: şəbəkəsi yoxdur.
 
 ## Roadmap
 
@@ -120,8 +122,8 @@ Sayt ?v=labs39, 37 dil. İcmanın test etməsi üçün hazır proqram: paketlər
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
 - Qwen (Alibaba)
-<!-- labs73-i18n -->
-## 💬 Xanımların otağı — labs73
+<!-- labs89-i18n -->
+## 💬 Xanımların otağı — labs89
 
 [chat.html](https://gucras0.github.io/sala-de-agentes/chat.html) · [📖 Google təlimatı — pulsuz açar və bütün Otaq, telefonda addım-addım](docs/i18n/az.md) · [CHANGELOG.az.md](CHANGELOG.az.md)
 

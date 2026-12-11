@@ -1,10 +1,12 @@
 # Agenten-Klassenzimmer
 
+> **Endversion labs89 — Sala de Agentes in 37 Sprachen veröffentlicht. Android in einem bestimmten Bereich getestet, nicht vollständig validiert.**
+
 [pt](README.md) · [gn](README.gn.md) · [en](README.en.md) · [es](README.es.md) · [fr](README.fr.md) · [ar](README.ar.md) · [da](README.da.md) · [de](README.de.md) · [zh](README.zh.md) · [ja](README.ja.md) · [ru](README.ru.md) · [sl](README.sl.md) · [uk](README.uk.md) · [az](README.az.md) · [it](README.it.md) · [rm](README.rm.md) · [fa](README.fa.md) · [af](README.af.md) · [zu](README.zu.md) · [xh](README.xh.md) · [id](README.id.md) · [eo](README.eo.md) · [sv](README.sv.md) · [ga](README.ga.md) · [jv](README.jv.md) · [zh-TW](README.zh-TW.md) · [hi](README.hi.md) · [ko](README.ko.md) · [tr](README.tr.md) · [vi](README.vi.md) · [th](README.th.md) · [pl](README.pl.md) · [nl](README.nl.md) · [he](README.he.md) · [tup](README.tup.md) · [sux](README.sux.md) · [ms](README.ms.md)
 
 **KI-Schule im Browser: Die günstige löst das Einfache, die starke trainiert die schwache mit deinem Inhalt. Spart deine Tokens.**
 
-MIT-Lizenz · 37 Sprachen · Version labs39 · Open Source
+AGPL-3.0-or-later-Lizenz · 37 Sprachen · Version labs89 · Open Source
 
 ## [▶ Jetzt nutzen](https://gucras0.github.io/sala-de-agentes/)
 
@@ -33,7 +35,7 @@ Jedes Jahr erreichen Tausende von RPG-Büchern, Manga und Spielen nie die Mensch
 
 Wir haben den Ausweg gebaut. **Rubik's Cube Human Rights Translator** läuft ganz in deinem Browser — keine Installation, keine Anmeldung, kein Server, der dein Buch liest. Lade die PDF hoch, füge deinen eigenen KI-Schlüssel ein, wähle irgendeine Sprache der Erde, drücke einen Knopf. Heraus kommt das Buch in der anderen Sprache, Seite für Seite gesetzt, Originalgröße, Bilder an ihrem Platz, bereit zum Drucken. Manga behält seine Sprechblasen und Lautmalereien. Untertitel behalten ihre Zeiten. Eine ganze Bibliothek übersetzt sich in einer Warteschlange, während du schläfst.
 
-Und er erfindet nichts: Dein Glossar und deine Referenzbücher bestimmen jeden Begriff, geprüft vom Umschlag bis zum Index, mit lokalen Korrekturen, bevor ein einziger zusätzlicher KI-Aufruf ausgegeben wird. 37 Oberflächensprachen — Guaraní an zweiter Stelle, Hebräisch und Arabisch von rechts nach links, Tupi und Sumerisch dabei. Android, iOS, Linux, Windows, macOS. MIT Open Source.
+Und er erfindet nichts: Dein Glossar und deine Referenzbücher bestimmen jeden Begriff, geprüft vom Umschlag bis zum Index, mit lokalen Korrekturen, bevor ein einziger zusätzlicher KI-Aufruf ausgegeben wird. 37 Oberflächensprachen — Guaraní an zweiter Stelle, Hebräisch und Arabisch von rechts nach links, Tupi und Sumerisch dabei. Android, iOS, Linux, Windows, macOS. AGPL-3.0-or-later Open Source.
 
 Daneben das **Agenten-Klassenzimmer**: mehrere KIs in einem Raum, die billige erledigt die einfache Arbeit, die starke trainiert die schwache an deinem Inhalt — Zeugnis, Prüfung, Abschluss — sogar Minecraft im Hintergrund spielend, Welten bauend, die dein Buch zitieren.
 
@@ -79,7 +81,7 @@ Ein Projekt von Rubik's Cube Human Rights. Open Source.
 
 ## Ehrliche Einschränkungen und wie du testest
 
-Site ?v=labs39, 37 Sprachen. Fertige Software zum Testen durch die Community: Die Pakete auf einer echten Maschine zu installieren und mit echtem Schlüssel auf Android zu testen, ist noch Community-Test — geht etwas kaputt, öffne ein Ticket mit Gerät + Schritt, an dem es stehen blieb. Lose Pakete, kein APT/OBS-Repository und keine Windows/Apple-Signatur. Android/iOS: im Browser, nichts installieren. TempleOS blieb draußen: Es hat kein Netzwerk.
+Site ?v=labs89, 37 Sprachen. Fertige Software zum Testen durch die Community: Die Pakete auf einer echten Maschine zu installieren und mit echtem Schlüssel auf Android zu testen, ist noch Community-Test — geht etwas kaputt, öffne ein Ticket mit Gerät + Schritt, an dem es stehen blieb. Lose Pakete, kein APT/OBS-Repository und keine Windows/Apple-Signatur. Android/iOS: im Browser, nichts installieren. TempleOS blieb draußen: Es hat kein Netzwerk.
 
 ## Roadmap
 
@@ -120,8 +122,8 @@ Site ?v=labs39, 37 Sprachen. Fertige Software zum Testen durch die Community: Di
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
 - Qwen (Alibaba)
-<!-- labs73-i18n -->
-## 💬 Raum der Damen — labs73
+<!-- labs89-i18n -->
+## 💬 Raum der Damen — labs89
 
 [chat.html](https://gucras0.github.io/sala-de-agentes/chat.html) · [📖 Google-Anleitung — kostenloser Schlüssel und die ganze Sala, Schritt für Schritt auf dem Handy](docs/i18n/de.md) · [CHANGELOG.de.md](CHANGELOG.de.md)
 

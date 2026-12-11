@@ -1,10 +1,12 @@
 # Agenternes klasseværelse
 
+> **Endelig version labs89 — Sala de Agentes udgivet på 37 sprog. Android testet på et specifikt område, ikke fuldt valideret.**
+
 [pt](README.md) · [gn](README.gn.md) · [en](README.en.md) · [es](README.es.md) · [fr](README.fr.md) · [ar](README.ar.md) · [da](README.da.md) · [de](README.de.md) · [zh](README.zh.md) · [ja](README.ja.md) · [ru](README.ru.md) · [sl](README.sl.md) · [uk](README.uk.md) · [az](README.az.md) · [it](README.it.md) · [rm](README.rm.md) · [fa](README.fa.md) · [af](README.af.md) · [zu](README.zu.md) · [xh](README.xh.md) · [id](README.id.md) · [eo](README.eo.md) · [sv](README.sv.md) · [ga](README.ga.md) · [jv](README.jv.md) · [zh-TW](README.zh-TW.md) · [hi](README.hi.md) · [ko](README.ko.md) · [tr](README.tr.md) · [vi](README.vi.md) · [th](README.th.md) · [pl](README.pl.md) · [nl](README.nl.md) · [he](README.he.md) · [tup](README.tup.md) · [sux](README.sux.md) · [ms](README.ms.md)
 
 **AI-skole i browseren: den billige klarer det enkle, den stærke træner den svage i dit indhold. Sparer dine tokens.**
 
-MIT-licens · 37 sprog · version labs39 · åben kildekode
+AGPL-3.0-or-later-licens · 37 sprog · version labs89 · åben kildekode
 
 ## [▶ Brug den nu](https://gucras0.github.io/sala-de-agentes/)
 
@@ -33,7 +35,7 @@ Hvert år når tusindvis af RPG-bøger, manga og spil aldrig frem til de mennesk
 
 Vi byggede udvejen. **Rubik's Cube Human Rights Translator** kører helt i din browser — ingen installation, ingen tilmelding, ingen server, der læser din bog. Upload PDF'en, indsæt din egen AI-nøgle, vælg et hvilket som helst sprog på Jorden, tryk på én knap. Ud kommer bogen på det andet sprog, sat op side for side, original størrelse, billeder på plads, klar til at trykke. Manga beholder sine talebobler og lydeffekter. Undertekster beholder deres tider. Et helt bibliotek oversættes i en kø, mens du sover.
 
-Og den finder ikke på: din ordliste og dine opslagsbøger styrer hvert eneste begreb, revideret fra omslag til register, med lokale rettelser, før et eneste ekstra AI-kald bruges. 37 grænsefladesprog — guarani som nummer to, hebraisk og arabisk fra højre mod venstre, tupi og sumerisk med. Android, iOS, Linux, Windows, macOS. MIT open source.
+Og den finder ikke på: din ordliste og dine opslagsbøger styrer hvert eneste begreb, revideret fra omslag til register, med lokale rettelser, før et eneste ekstra AI-kald bruges. 37 grænsefladesprog — guarani som nummer to, hebraisk og arabisk fra højre mod venstre, tupi og sumerisk med. Android, iOS, Linux, Windows, macOS. AGPL-3.0-or-later open source.
 
 Ved siden af den, **Agenternes klasseværelse**: flere AI'er i ét rum, den billige laver det simple arbejde, den stærke træner den svage på dit indhold — karakterbog, eksamen, afslutning — endda mens den spiller Minecraft i baggrunden og bygger verdener, der citerer din bog.
 
@@ -79,7 +81,7 @@ Et projekt af Rubik's Cube Human Rights. Åben kildekode.
 
 ## Ærlige begrænsninger og sådan tester du
 
-Site ?v=labs39, 37 sprog. Færdig software, som fællesskabet kan teste: at installere pakkerne på en rigtig maskine og teste med en rigtig nøgle på Android er stadig fællesskabets test — går det i stykker, så åbn en ticket med enhed + trinnet, hvor den stoppede. Løse pakker, intet APT/OBS-arkiv og ingen Windows/Apple-signatur. Android/iOS: i browseren, ingen installation. TempleOS blev ude: det har intet netværk.
+Site ?v=labs89, 37 sprog. Færdig software, som fællesskabet kan teste: at installere pakkerne på en rigtig maskine og teste med en rigtig nøgle på Android er stadig fællesskabets test — går det i stykker, så åbn en ticket med enhed + trinnet, hvor den stoppede. Løse pakker, intet APT/OBS-arkiv og ingen Windows/Apple-signatur. Android/iOS: i browseren, ingen installation. TempleOS blev ude: det har intet netværk.
 
 ## Roadmap
 
@@ -120,8 +122,8 @@ Site ?v=labs39, 37 sprog. Færdig software, som fællesskabet kan teste: at inst
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
 - Qwen (Alibaba)
-<!-- labs73-i18n -->
-## 💬 Madame'ernes rum — labs73
+<!-- labs89-i18n -->
+## 💬 Madame'ernes rum — labs89
 
 [chat.html](https://gucras0.github.io/sala-de-agentes/chat.html) · [📖 Google-vejledning — gratis nøgle og hele Rummet, trin for trin på telefonen](docs/i18n/da.md) · [CHANGELOG.da.md](CHANGELOG.da.md)
 

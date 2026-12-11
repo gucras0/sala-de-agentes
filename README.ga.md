@@ -1,10 +1,12 @@
 # Seomra na nGníomhairí
 
+> **Leagan deiridh labs89 — Sala de Agentes foilsithe i 37 teanga. Android tástáilte i réimse ar leith, ní bailíochtaithe go hiomlán.**
+
 [pt](README.md) · [gn](README.gn.md) · [en](README.en.md) · [es](README.es.md) · [fr](README.fr.md) · [ar](README.ar.md) · [da](README.da.md) · [de](README.de.md) · [zh](README.zh.md) · [ja](README.ja.md) · [ru](README.ru.md) · [sl](README.sl.md) · [uk](README.uk.md) · [az](README.az.md) · [it](README.it.md) · [rm](README.rm.md) · [fa](README.fa.md) · [af](README.af.md) · [zu](README.zu.md) · [xh](README.xh.md) · [id](README.id.md) · [eo](README.eo.md) · [sv](README.sv.md) · [ga](README.ga.md) · [jv](README.jv.md) · [zh-TW](README.zh-TW.md) · [hi](README.hi.md) · [ko](README.ko.md) · [tr](README.tr.md) · [vi](README.vi.md) · [th](README.th.md) · [pl](README.pl.md) · [nl](README.nl.md) · [he](README.he.md) · [tup](README.tup.md) · [sux](README.sux.md) · [ms](README.ms.md)
 
 **Scoil AI sa bhrabhsálaí: réitíonn an ceann saor an rud simplí, traenálann an ceann láidir an ceann lag ar d'ábhar. Sábhálann sé do chomharthaí.**
 
-Ceadúnas MIT · 37 teanga · leagan labs39 · foinse oscailte
+Ceadúnas AGPL-3.0-or-later · 37 teanga · leagan labs89 · foinse oscailte
 
 ## [▶ Úsáid anois](https://gucras0.github.io/sala-de-agentes/)
 
@@ -33,7 +35,7 @@ Gach bliain, ní shroicheann na mílte leabhar RPG, manga agus cluichí na daoin
 
 Thógamar an bealach amach. Oibríonn **Rubik's Cube Human Rights Translator** go hiomlán i do bhrabhsálaí — gan suiteáil, gan clárú, gan freastalaí ag léamh do leabhair. Uaslódáil an PDF, greamaigh d'eochair AI féin, roghnaigh aon teanga ar domhan, brúigh cnaipe amháin. Tagann an leabhar amach sa teanga eile, leagtha amach leathanach ar leathanach, méid bunaidh, ealaín ina háit, réidh le priontáil. Coinníonn manga a boilgeoga cainte agus a onamataipé. Coinníonn fotheidil a gcuid amanna. Aistrítear leabharlann iomlán i scuaine agus tú i do chodladh.
 
-Agus ní chumann sé: rialaíonn do ghluais agus do leabhair thagartha gach téarma, iniúchta ón gclúdach go dtí an t-innéacs, le ceartúcháin áitiúla sula gcaitear glao breise AI amháin fiú. 37 teanga comhéadain — Guaraní sa dara háit, Eabhrais agus Araibis ó dheas go clé, Tupi agus Súiméiris san áireamh. Android, iOS, Linux, Windows, macOS. Foinse oscailte MIT.
+Agus ní chumann sé: rialaíonn do ghluais agus do leabhair thagartha gach téarma, iniúchta ón gclúdach go dtí an t-innéacs, le ceartúcháin áitiúla sula gcaitear glao breise AI amháin fiú. 37 teanga comhéadain — Guaraní sa dara háit, Eabhrais agus Araibis ó dheas go clé, Tupi agus Súiméiris san áireamh. Android, iOS, Linux, Windows, macOS. Foinse oscailte AGPL-3.0-or-later.
 
 In aice leis, **Seomra na nGníomhairí**: roinnt AI i seomra amháin, an ceann saor ag déanamh na hoibre simplí, an ceann láidir ag traenáil an chinn lag ar d'ábhar — cárta tuairisce, scrúdú, céimniú — fiú ag imirt Minecraft sa chúlra, ag tógáil domhan a luann do leabhar.
 
@@ -79,7 +81,7 @@ Tionscadal de chuid Rubik's Cube Human Rights. Foinse oscailte.
 
 ## Teorainneacha macánta agus conas tástáil a dhéanamh
 
-Láithreán ?v=labs39, 37 teanga. Bogearraí réidh don phobal le tástáil: is tástáil phobail fós é na pacáistí a shuiteáil ar fhíormheaisín agus tástáil le fíoreochair ar Android — bhris sé, oscail ticéad le gléas + an chéim ar stop sé. Pacáistí scaoilte, gan stór APT/OBS agus gan síniú Windows/Apple. Android/iOS: sa bhrabhsálaí, gan suiteáil. D'fhan TempleOS amuigh: níl líonra aige.
+Láithreán ?v=labs89, 37 teanga. Bogearraí réidh don phobal le tástáil: is tástáil phobail fós é na pacáistí a shuiteáil ar fhíormheaisín agus tástáil le fíoreochair ar Android — bhris sé, oscail ticéad le gléas + an chéim ar stop sé. Pacáistí scaoilte, gan stór APT/OBS agus gan síniú Windows/Apple. Android/iOS: sa bhrabhsálaí, gan suiteáil. D'fhan TempleOS amuigh: níl líonra aige.
 
 ## Roadmap
 
@@ -120,8 +122,8 @@ Láithreán ?v=labs39, 37 teanga. Bogearraí réidh don phobal le tástáil: is 
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
 - Qwen (Alibaba)
-<!-- labs73-i18n -->
-## 💬 Seomra na mban uasal — labs73
+<!-- labs89-i18n -->
+## 💬 Seomra na mban uasal — labs89
 
 [chat.html](https://gucras0.github.io/sala-de-agentes/chat.html) · [📖 Teagasc Google — eochair saor in aisce agus an Seomra ar fad, céim ar chéim ar an bhfón](docs/i18n/ga.md) · [CHANGELOG.ga.md](CHANGELOG.ga.md)
 

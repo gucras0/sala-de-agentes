@@ -1,10 +1,12 @@
 # Agentekamer
 
+> **Finale weergawe labs89 — Sala de Agentes gepubliseer in 37 tale. Android in spesifieke veld getoets, nie volledig gevalideer nie.**
+
 [pt](README.md) · [gn](README.gn.md) · [en](README.en.md) · [es](README.es.md) · [fr](README.fr.md) · [ar](README.ar.md) · [da](README.da.md) · [de](README.de.md) · [zh](README.zh.md) · [ja](README.ja.md) · [ru](README.ru.md) · [sl](README.sl.md) · [uk](README.uk.md) · [az](README.az.md) · [it](README.it.md) · [rm](README.rm.md) · [fa](README.fa.md) · [af](README.af.md) · [zu](README.zu.md) · [xh](README.xh.md) · [id](README.id.md) · [eo](README.eo.md) · [sv](README.sv.md) · [ga](README.ga.md) · [jv](README.jv.md) · [zh-TW](README.zh-TW.md) · [hi](README.hi.md) · [ko](README.ko.md) · [tr](README.tr.md) · [vi](README.vi.md) · [th](README.th.md) · [pl](README.pl.md) · [nl](README.nl.md) · [he](README.he.md) · [tup](README.tup.md) · [sux](README.sux.md) · [ms](README.ms.md)
 
 **KI-skool in die blaaier: die goedkope los die eenvoudige op, die sterk een oefen die swak een op jou inhoud. Spaar jou tokens.**
 
-MIT-lisensie · 37 tale · weergawe labs39 · oop bron
+AGPL-3.0-or-later-lisensie · 37 tale · weergawe labs89 · oop bron
 
 ## [▶ Gebruik dit nou](https://gucras0.github.io/sala-de-agentes/)
 
@@ -33,7 +35,7 @@ Elke jaar bereik duisende RPG-boeke, manga en speletjies nooit die mense wat hul
 
 Ons het die uitweg gebou. **Rubik's Cube Human Rights Translator** loop heeltemal in jou blaaier — geen installasie, geen aanmelding, geen bediener wat jou boek lees nie. Laai die PDF op, plak jou eie KI-sleutel, kies enige taal op Aarde, druk een knoppie. Uit kom die boek in die ander taal, bladsy vir bladsy uitgelê, oorspronklike grootte, kuns op sy plek, gereed om te druk. Manga behou sy spraakborrels en klanknabootsings. Onderskrifte behou hulle tye. 'n Hele biblioteek vertaal in 'n tou terwyl jy slaap.
 
-En dit versin nie: jou woordelys en verwysingsboeke regeer elke term, geouditeer van omslag tot indeks, met plaaslike regstellings voordat een enkele ekstra KI-oproep bestee word. 37 koppelvlaktale — Guarani tweede, Hebreeus en Arabies regs na links, Tupi en Sumeries ingesluit. Android, iOS, Linux, Windows, macOS. MIT oop bron.
+En dit versin nie: jou woordelys en verwysingsboeke regeer elke term, geouditeer van omslag tot indeks, met plaaslike regstellings voordat een enkele ekstra KI-oproep bestee word. 37 koppelvlaktale — Guarani tweede, Hebreeus en Arabies regs na links, Tupi en Sumeries ingesluit. Android, iOS, Linux, Windows, macOS. AGPL-3.0-or-later oop bron.
 
 Daarlangs die **Agentekamer**: verskeie KI's in een kamer, die goedkoop een doen die eenvoudige werk, die sterk een oefen die swak een op jou inhoud — rapportkaart, eksamen, graduering — selfs Minecraft in die agtergrond speel, wêrelde bou wat jou boek aanhaal.
 
@@ -79,7 +81,7 @@ Net een veld, een sleutel op 'n slag: die maatskappy word aan die sleutel se for
 
 ## Eerlike beperkings en hoe om te toets
 
-Webwerf ?v=labs39, 37 tale. Sagteware gereed vir die gemeenskap om te toets: om die pakkette op 'n regte masjien te installeer en met 'n regte sleutel op Android te toets is nog gemeenskapstoets — breek dit, maak 'n kaartjie oop met toestel + stap waar dit gestop het. Los pakkette, geen APT/OBS-bewaarplek en geen Windows/Apple-handtekening nie. Android/iOS: in die blaaier, sonder om te installeer. TempleOS het uitgebly: dit het geen netwerk nie.
+Webwerf ?v=labs89, 37 tale. Sagteware gereed vir die gemeenskap om te toets: om die pakkette op 'n regte masjien te installeer en met 'n regte sleutel op Android te toets is nog gemeenskapstoets — breek dit, maak 'n kaartjie oop met toestel + stap waar dit gestop het. Los pakkette, geen APT/OBS-bewaarplek en geen Windows/Apple-handtekening nie. Android/iOS: in die blaaier, sonder om te installeer. TempleOS het uitgebly: dit het geen netwerk nie.
 
 ## Roadmap
 
@@ -120,8 +122,8 @@ Webwerf ?v=labs39, 37 tale. Sagteware gereed vir die gemeenskap om te toets: om 
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
 - Qwen (Alibaba)
-<!-- labs73-i18n -->
-## 💬 Kamer van die dames — labs73
+<!-- labs89-i18n -->
+## 💬 Kamer van die dames — labs89
 
 [chat.html](https://gucras0.github.io/sala-de-agentes/chat.html) · [📖 Google-handleiding — gratis sleutel en die hele Kamer, stap vir stap op die foon](docs/i18n/af.md) · [CHANGELOG.af.md](CHANGELOG.af.md)
 

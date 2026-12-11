@@ -1,3 +1,9 @@
+# CHANGELOG — labs89
+
+## labs89 — 11/12/2026
+
+- labs89 — mba'e paha, interface ñembohasa opaite 37 ñe'ẽme, ñe'ẽ porabohára portugués/guarani/inglés tenonderã, hebreo RTL.
+
 # CHANGELOG — labs71
 
 ## labs71 — 11/12/2026

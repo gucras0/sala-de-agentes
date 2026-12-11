@@ -1,3 +1,9 @@
+# CHANGELOG — labs89
+
+## labs89 — 11/12/2026
+
+- labs89 — son sürüm, arayüzün 37 dilde tam çevirisi, seçici Portekizce/Guarani/İngilizce önce, İbranice RTL.
+
 # CHANGELOG — labs71
 
 ## labs71 — 11/12/2026

@@ -1,3 +1,9 @@
+# CHANGELOG — labs89
+
+## labs89 — 11/12/2026
+
+- labs89 — phiên bản cuối, dịch toàn bộ giao diện sang 37 ngôn ngữ, bộ chọn tiếng Bồ Đào Nha/Guarani/tiếng Anh trước, tiếng Do Thái RTL.
+
 # CHANGELOG — labs71
 
 ## labs71 — 11/12/2026

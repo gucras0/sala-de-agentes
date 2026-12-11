@@ -1,3 +1,9 @@
+# CHANGELOG — labs89
+
+## labs89 — 11/12/2026
+
+- labs89 — slutversion, total översättning av gränssnittet på de 37 språken, väljare portugisiska/guarani/engelska först, hebreiska RTL.
+
 # CHANGELOG — labs71
 
 ## labs71 — 11/12/2026

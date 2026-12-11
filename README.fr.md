@@ -1,10 +1,12 @@
 # Salle des Agents
 
+> **Version finale labs89 — Sala de Agentes publiée en 37 langues. Android testé sur un terrain précis, non validé complètement.**
+
 [pt](README.md) · [gn](README.gn.md) · [en](README.en.md) · [es](README.es.md) · [fr](README.fr.md) · [ar](README.ar.md) · [da](README.da.md) · [de](README.de.md) · [zh](README.zh.md) · [ja](README.ja.md) · [ru](README.ru.md) · [sl](README.sl.md) · [uk](README.uk.md) · [az](README.az.md) · [it](README.it.md) · [rm](README.rm.md) · [fa](README.fa.md) · [af](README.af.md) · [zu](README.zu.md) · [xh](README.xh.md) · [id](README.id.md) · [eo](README.eo.md) · [sv](README.sv.md) · [ga](README.ga.md) · [jv](README.jv.md) · [zh-TW](README.zh-TW.md) · [hi](README.hi.md) · [ko](README.ko.md) · [tr](README.tr.md) · [vi](README.vi.md) · [th](README.th.md) · [pl](README.pl.md) · [nl](README.nl.md) · [he](README.he.md) · [tup](README.tup.md) · [sux](README.sux.md) · [ms](README.ms.md)
 
 **École d'IA dans le navigateur : la pas chère règle le simple, la forte entraîne la faible sur votre contenu. Économise vos jetons.**
 
-Licence MIT · 37 langues · version labs39 · code ouvert
+Licence AGPL-3.0-or-later · 37 langues · version labs89 · code ouvert
 
 ## [▶ Utiliser maintenant](https://gucras0.github.io/sala-de-agentes/)
 
@@ -33,7 +35,7 @@ Chaque année, des milliers de livres de RPG, de manga et de jeux n'arrivent jam
 
 Nous avons construit la sortie. **Rubik's Cube Human Rights Translator** fonctionne entièrement dans votre navigateur — sans installation, sans inscription, sans serveur lisant votre livre. Déposez le PDF, collez votre propre clé d'IA, choisissez n'importe quelle langue de la Terre, appuyez sur un bouton. Le livre ressort dans l'autre langue, mis en page page par page, taille d'origine, illustrations en place, prêt à imprimer. Le manga garde ses bulles et ses onomatopées. Les sous-titres gardent leurs temps. Une bibliothèque entière se traduit dans une file pendant que vous dormez.
 
-Et il n'invente rien : votre glossaire et vos livres de référence commandent chaque terme, audités de la couverture à l'index, avec des corrections locales avant de dépenser un seul appel d'IA supplémentaire. 37 langues d'interface — le guarani en deuxième, l'hébreu et l'arabe de droite à gauche, le tupi et le sumérien inclus. Android, iOS, Linux, Windows, macOS. Code ouvert MIT.
+Et il n'invente rien : votre glossaire et vos livres de référence commandent chaque terme, audités de la couverture à l'index, avec des corrections locales avant de dépenser un seul appel d'IA supplémentaire. 37 langues d'interface — le guarani en deuxième, l'hébreu et l'arabe de droite à gauche, le tupi et le sumérien inclus. Android, iOS, Linux, Windows, macOS. Code ouvert AGPL-3.0-or-later.
 
 À côté, la **Salle des Agents** : plusieurs IA dans une même pièce, la bon marché faisant le travail simple, la forte entraînant la faible sur votre contenu — bulletin, examen, remise de diplôme — même en jouant à Minecraft en arrière-plan, en construisant des mondes qui citent votre livre.
 
@@ -79,7 +81,7 @@ Un projet de Rubik's Cube Human Rights. Code ouvert.
 
 ## Limites honnêtes et comment tester
 
-Site ?v=labs39, 37 langues. Logiciel prêt à tester par la communauté : installer les paquets sur une vraie machine et tester avec une vraie clé sur Android reste un test de la communauté — si ça casse, ouvrez un ticket avec appareil + étape où ça s'est arrêté. Paquets libres, sans dépôt APT/OBS et sans signature Windows/Apple. Android/iOS : par le navigateur, sans installer. TempleOS est resté dehors : pas de réseau.
+Site ?v=labs89, 37 langues. Logiciel prêt à tester par la communauté : installer les paquets sur une vraie machine et tester avec une vraie clé sur Android reste un test de la communauté — si ça casse, ouvrez un ticket avec appareil + étape où ça s'est arrêté. Paquets libres, sans dépôt APT/OBS et sans signature Windows/Apple. Android/iOS : par le navigateur, sans installer. TempleOS est resté dehors : pas de réseau.
 
 ## Roadmap
 
@@ -120,8 +122,8 @@ Site ?v=labs39, 37 langues. Logiciel prêt à tester par la communauté : instal
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
 - Qwen (Alibaba)
-<!-- labs73-i18n -->
-## 💬 Salle des madames — labs73
+<!-- labs89-i18n -->
+## 💬 Salle des madames — labs89
 
 [chat.html](https://gucras0.github.io/sala-de-agentes/chat.html) · [📖 Tutoriel Google — clé gratuite et toute la Salle, pas à pas sur le téléphone](docs/i18n/fr.md) · [CHANGELOG.fr.md](CHANGELOG.fr.md)
 

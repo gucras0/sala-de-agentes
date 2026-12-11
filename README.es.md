@@ -1,10 +1,12 @@
 # Sala de Agentes
 
+> **Versión final labs89 — Sala de Agentes publicada en 37 idiomas. Android probado en un campo específico, no validado por completo.**
+
 [pt](README.md) · [gn](README.gn.md) · [en](README.en.md) · [es](README.es.md) · [fr](README.fr.md) · [ar](README.ar.md) · [da](README.da.md) · [de](README.de.md) · [zh](README.zh.md) · [ja](README.ja.md) · [ru](README.ru.md) · [sl](README.sl.md) · [uk](README.uk.md) · [az](README.az.md) · [it](README.it.md) · [rm](README.rm.md) · [fa](README.fa.md) · [af](README.af.md) · [zu](README.zu.md) · [xh](README.xh.md) · [id](README.id.md) · [eo](README.eo.md) · [sv](README.sv.md) · [ga](README.ga.md) · [jv](README.jv.md) · [zh-TW](README.zh-TW.md) · [hi](README.hi.md) · [ko](README.ko.md) · [tr](README.tr.md) · [vi](README.vi.md) · [th](README.th.md) · [pl](README.pl.md) · [nl](README.nl.md) · [he](README.he.md) · [tup](README.tup.md) · [sux](README.sux.md) · [ms](README.ms.md)
 
 **Escuela de IA en el navegador: la barata resuelve lo simple, la fuerte entrena a la débil con tu contenido. Ahorra fichas.**
 
-Licencia MIT · 37 idiomas · versión labs39 · código abierto
+Licencia AGPL-3.0-or-later · 37 idiomas · versión labs89 · código abierto
 
 ## [▶ Usar ahora](https://gucras0.github.io/sala-de-agentes/)
 
@@ -33,7 +35,7 @@ Cada año, miles de libros de RPG, manga y juegos nunca llegan a las personas qu
 
 Construimos la salida. **Rubik's Cube Human Rights Translator** funciona entero en tu navegador — sin instalar, sin registro, sin un servidor leyendo tu libro. Sube el PDF, pega tu propia clave de IA, elige cualquier lengua de la Tierra, aprieta un botón. Sale el libro en la otra lengua, maquetado página por página, tamaño original, arte en su lugar, listo para imprimir. El manga conserva sus globos y onomatopeyas. Los subtítulos conservan sus tiempos. Una biblioteca entera se traduce en una cola mientras duermes.
 
-Y no inventa: tu glosario y tus libros de referencia mandan en cada término, auditados de la portada al índice, con correcciones locales antes de gastar una sola llamada extra de IA. 37 lenguas de interfaz — guaraní en segundo lugar, hebreo y árabe de derecha a izquierda, tupí y sumerio incluidos. Android, iOS, Linux, Windows, macOS. Código abierto MIT.
+Y no inventa: tu glosario y tus libros de referencia mandan en cada término, auditados de la portada al índice, con correcciones locales antes de gastar una sola llamada extra de IA. 37 lenguas de interfaz — guaraní en segundo lugar, hebreo y árabe de derecha a izquierda, tupí y sumerio incluidos. Android, iOS, Linux, Windows, macOS. Código abierto AGPL-3.0-or-later.
 
 A su lado, la **Sala de Agentes**: varias IA en una sola sala, la barata haciendo el trabajo simple, la fuerte entrenando a la débil en tu contenido — boletín, examen, graduación — incluso jugando Minecraft de fondo, construyendo mundos que citan tu libro.
 
@@ -79,7 +81,7 @@ Un proyecto de Rubik's Cube Human Rights. Código abierto.
 
 ## Limitaciones honestas y cómo probar
 
-Sitio ?v=labs39, 37 idiomas. Software listo para que la comunidad lo pruebe: instalar los paquetes en una máquina de verdad y probar con clave real en Android sigue siendo prueba de la comunidad — si se rompe, abre un ticket con aparato + paso donde se detuvo. Paquetes sueltos, sin repositorio APT/OBS y sin firma Windows/Apple. Android/iOS: por el navegador, sin instalar. TempleOS quedó fuera: no tiene red.
+Sitio ?v=labs89, 37 idiomas. Software listo para que la comunidad lo pruebe: instalar los paquetes en una máquina de verdad y probar con clave real en Android sigue siendo prueba de la comunidad — si se rompe, abre un ticket con aparato + paso donde se detuvo. Paquetes sueltos, sin repositorio APT/OBS y sin firma Windows/Apple. Android/iOS: por el navegador, sin instalar. TempleOS quedó fuera: no tiene red.
 
 ## Roadmap
 
@@ -120,8 +122,8 @@ Sitio ?v=labs39, 37 idiomas. Software listo para que la comunidad lo pruebe: ins
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
 - Qwen (Alibaba)
-<!-- labs73-i18n -->
-## 💬 Sala de las madames — labs73
+<!-- labs89-i18n -->
+## 💬 Sala de las madames — labs89
 
 [chat.html](https://gucras0.github.io/sala-de-agentes/chat.html) · [📖 Tutorial de Google — clave gratis y la Sala entera, paso a paso en el móvil](docs/i18n/es.md) · [CHANGELOG.es.md](CHANGELOG.es.md)
 
