@@ -41,9 +41,10 @@ const r3=[limpo,registroDebate({versao:'labs102',chamadas:4,uteis:4,entrada,toke
   registroDebate({versao:'labs102',chamadas:3,uteis:3,entrada,tokensReais:800,chamadasComUso:3,conclusao:'medir no aparelho',novidades:[.5]})];
 let resumo=resumoPorVersao([...r3,sujo]);
 assert.equal(resumo.length,1); assert.equal(resumo[0].debates,4); assert.equal(resumo[0].limpos,3);
-assert.equal(resumo[0].decide,true); assert.deepEqual(resumo[0].variacaoRequisicoes,[3,4]);
-assert.equal(resumo[0].requisicoesPorDebate,3.33); // média dos limpos, sujo fora
-assert.match(textoResumoDebate([...r3,sujo]),/porteiro passa 4\/4 · repetição 4\/3 — decide/);
+assert.equal(resumo[0].decide,true); assert.deepEqual(resumo[0].variacaoRequisicoes,[3,5]);
+assert.equal(resumo[0].requisicoesPorDebate,3.75); // mesmo denominador: todos
+assert.equal(resumo[0].requisicoesLimposPorDebate,3.33); // limpos a parte, pra comparar
+assert.match(textoResumoDebate([...r3,sujo]),/porteiro passa 4\/4 · repetição 3\/3 — decide/);
 resumo=resumoPorVersao([limpo]);
 assert.equal(resumo[0].decide,false);
 assert.match(textoResumoDebate([limpo]),/ainda não decide/);
@@ -61,7 +62,7 @@ assert.match(js,/classificarDesperdicio/); assert.match(js,/impressaoEntrada/); 
 assert.match(chat,/Qualidade é porteiro passa\/reprova, não nota/);
 for(const f of readdirSync('assets/i18n-chat').filter(x=>x.endsWith('.json'))){
   const d=JSON.parse(readFileSync('assets/i18n-chat/'+f,'utf8'));
-  assert.equal(Object.keys(d).length,846,f);
+  assert.equal(Object.keys(d).length,853,f);
   const k=Object.keys(d).find(x=>x.startsWith('Qualidade é porteiro'));
   assert.ok(k&&d[k],f);
   if(f!=='pt.json')assert.notEqual(d[k],k,f);
@@ -77,7 +78,7 @@ assert.equal(qualidadeDebate({conclusao:'medir no aparelho',novidades:[1,.2],fal
 const cfg={entrada,rodadas:1,teto:4,madames:3,planejadas:3,conclusao:'medir no aparelho',novidades:[.5]};
 const antes=[0,1,2].map(()=>registroDebate({versao:'labs94',chamadas:6,uteis:6,tokensReais:2000,chamadasComUso:6,tempoMs:60000,...cfg}));
 const depois=[0,1,2].map(()=>registroDebate({versao:'labs102',chamadas:3,uteis:3,tokensReais:900,tokensCache:300,chamadasComUso:3,tempoMs:30000,...cfg}));
-assert.match(comparacaoAntesDepois([...antes,...depois]),/labs94 → labs102 · requisições\/debate 6 → 3 \(-3\)/);
+assert.match(comparacaoAntesDepois([...antes,...depois]),/labs94 → labs102 · requisições\/debate limpo 6 → 3 \(-3\)/);
 assert.match(comparacaoAntesDepois([antes[0],...depois]),/sem antes comparável/);
 assert.equal(resumoPorVersao([...depois,registroDebate({versao:'labs102',chamadas:6,uteis:6,...cfg,rodadas:2,planejadas:6})]).length,2);
 assert.equal(resumoPorVersao(depois)[0].tokensCachePorDebate,300);

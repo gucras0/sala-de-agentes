@@ -263,6 +263,15 @@ Registrado em 11/12/2026, local sem deploy. Lista de diretório é pista; vale o
 - **Onde colar:** API MiniMax, prefixo minimax:.
 - **Fonte:** oficial/relato datado; conferir na conta; conferir na conta.
 
+## Madame Meta / Muse Spark
+
+- **Custo honesto:** ⚠️ paga por uso (pay-as-you-go): US$ 1.25 entrada / US$ 0.15 cache / US$ 4.25 saída por 1M tokens, modelo muse-spark-1.3. Não é grátis.
+- **Cartão:** pagamento/créditos na conta Meta; conferir.
+- **Site oficial:** https://dev.meta.ai/ — docs https://dev.meta.ai/docs/quickstart e https://dev.meta.ai/docs/authentication.
+- **Passo curto:** Dashboard dev.meta.ai → API keys → Create API key → copiar a chave LLM_… inteira.
+- **Onde colar:** API Madame Meta / Muse Spark (ou outras chaves com prefixo meta:).
+- **Fonte:** docs oficiais Meta conferidas 11/12/2026; preço/limite mudam, conferir na conta. CORS do navegador não provado.
+
 ## Família Madame Claude
 
 - **Custo honesto:** ⚠️ paga, sem API grátis/trial self-serve relatado.

@@ -14,8 +14,8 @@ assert.equal(agents[1].nick,'Madame Gemini 2');
 assert.equal(agents[2].provider,'groq'); // campo conhecido entra
 assert.equal(agents[3].provider,'sambanova');
 const html=readFileSync(new URL('../chat.html',import.meta.url),'utf8');
-assert.equal((html.match(/class="agent-key"/g)||[]).length,25);
-assert.equal((html.match(/class="agent-nick"/g)||[]).length,25);
+assert.equal((html.match(/class="agent-key"/g)||[]).length,26);
+assert.equal((html.match(/class="agent-nick"/g)||[]).length,26);
 for(const s of ['id="assunto"','Cada API no seu campo','elas conversam sozinhas','id="stop"','id="maxcalls"','manifest.webmanifest','labs','AGPL-3.0'])assert.ok(html.includes(s),s);
 // ordem da tela: APIs -> canal/assunto -> código; demo/IRC depois
 assert.ok(html.indexOf('sec-canal')<html.indexOf('sec-chaves'));
