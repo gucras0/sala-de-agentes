@@ -1,12 +1,12 @@
 # Agente-kuéra Koty
 
-> **Versión paha labs92 — Agente Sala oñemosarambi 37 ñe'ẽme. Android oñeha'ã campo peteĩme, ndoñemoneĩri opaite.**
+> **Versión paha labs93 — Agente Sala oñemosarambi 37 ñe'ẽme. Android oñeha'ã campo peteĩme, ndoñemoneĩri opaite.**
 
 [pt](README.md) · [gn](README.gn.md) · [en](README.en.md) · [es](README.es.md) · [fr](README.fr.md) · [ar](README.ar.md) · [da](README.da.md) · [de](README.de.md) · [zh](README.zh.md) · [ja](README.ja.md) · [ru](README.ru.md) · [sl](README.sl.md) · [uk](README.uk.md) · [az](README.az.md) · [it](README.it.md) · [rm](README.rm.md) · [fa](README.fa.md) · [af](README.af.md) · [zu](README.zu.md) · [xh](README.xh.md) · [id](README.id.md) · [eo](README.eo.md) · [sv](README.sv.md) · [ga](README.ga.md) · [jv](README.jv.md) · [zh-TW](README.zh-TW.md) · [hi](README.hi.md) · [ko](README.ko.md) · [tr](README.tr.md) · [vi](README.vi.md) · [th](README.th.md) · [pl](README.pl.md) · [nl](README.nl.md) · [he](README.he.md) · [tup](README.tup.md) · [sux](README.sux.md) · [ms](README.ms.md)
 
 **IA-kuéra mbo'ehao navegador-pe: ibaratóva ojapo mba'e hasý'ỹva, imbaretéva ombo'e ipy'ỹvape nde mba'e rehe. Oñongatu nde fichinha.**
 
-Licencia AGPL-3.0-or-later · 37 ñe'ẽ · versión labs92 · código ojepe'áva
+Licencia AGPL-3.0-or-later · 37 ñe'ẽ · versión labs93 · código ojepe'áva
 
 ## [▶ Eiporu ko'ágã](https://gucras0.github.io/sala-de-agentes/)
 
@@ -81,7 +81,7 @@ Rubik's Cube Human Rights rembiapo. Código ojepe'áva.
 
 ## Mbovymi añetéva ha mba'éichapa eha'ã
 
-Sitio ?v=labs92, 37 ñe'ẽ. Software oĩma aty oha'ã hag̃ua: paquete ñemohenda máquina añetévape ha ñeha'ã llave añetéva ndive Android-pe ha'e gueteri aty ñeha'ã — oñembyai ramo, eipe'a peteĩ ticket tembiporu + paso moõpa opyta ndive. Paquete sãso, repositorio APT/OBS'ỹre ha firma Windows/Apple'ỹre. Android/iOS: navegador rupive, ñemohenda'ỹre. TempleOS opyta okápe: ndaipóri red.
+Sitio ?v=labs93, 37 ñe'ẽ. Software oĩma aty oha'ã hag̃ua: paquete ñemohenda máquina añetévape ha ñeha'ã llave añetéva ndive Android-pe ha'e gueteri aty ñeha'ã — oñembyai ramo, eipe'a peteĩ ticket tembiporu + paso moõpa opyta ndive. Paquete sãso, repositorio APT/OBS'ỹre ha firma Windows/Apple'ỹre. Android/iOS: navegador rupive, ñemohenda'ỹre. TempleOS opyta okápe: ndaipóri red.
 
 ## Roadmap
 
@@ -122,8 +122,8 @@ Sitio ?v=labs92, 37 ñe'ẽ. Software oĩma aty oha'ã hag̃ua: paquete ñemohen
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
 - Qwen (Alibaba)
-<!-- labs92-i18n -->
-## 💬 Madame-kuéra koty — labs92
+<!-- labs93-i18n -->
+## 💬 Madame-kuéra koty — labs93
 
 [chat.html](https://gucras0.github.io/sala-de-agentes/chat.html) · [📖 Google ñemoarandu — llave rei ha Koty tuichakue, ñepyrũ ñepyrũ rehegua celular-pe](docs/i18n/gn.md) · [CHANGELOG.gn.md](CHANGELOG.gn.md)
 

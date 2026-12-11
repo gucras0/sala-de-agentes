@@ -1,12 +1,12 @@
 # 에이전트 교실
 
-> **최종 버전 labs92 — Sala de Agentes가 37개 언어로 게시되었습니다. Android는 특정 현장에서 테스트되었으며 완전히 검증되지는 않았습니다.**
+> **최종 버전 labs93 — Sala de Agentes가 37개 언어로 게시되었습니다. Android는 특정 현장에서 테스트되었으며 완전히 검증되지는 않았습니다.**
 
 [pt](README.md) · [gn](README.gn.md) · [en](README.en.md) · [es](README.es.md) · [fr](README.fr.md) · [ar](README.ar.md) · [da](README.da.md) · [de](README.de.md) · [zh](README.zh.md) · [ja](README.ja.md) · [ru](README.ru.md) · [sl](README.sl.md) · [uk](README.uk.md) · [az](README.az.md) · [it](README.it.md) · [rm](README.rm.md) · [fa](README.fa.md) · [af](README.af.md) · [zu](README.zu.md) · [xh](README.xh.md) · [id](README.id.md) · [eo](README.eo.md) · [sv](README.sv.md) · [ga](README.ga.md) · [jv](README.jv.md) · [zh-TW](README.zh-TW.md) · [hi](README.hi.md) · [ko](README.ko.md) · [tr](README.tr.md) · [vi](README.vi.md) · [th](README.th.md) · [pl](README.pl.md) · [nl](README.nl.md) · [he](README.he.md) · [tup](README.tup.md) · [sux](README.sux.md) · [ms](README.ms.md)
 
 **브라우저 속 AI 학교: 저렴한 AI가 쉬운 일을 맡고, 강한 AI가 당신의 콘텐츠로 약한 AI를 훈련합니다. 토큰을 아껴 줍니다.**
 
-AGPL-3.0-or-later 라이선스 · 37개 언어 · 버전 labs92 · 오픈 소스
+AGPL-3.0-or-later 라이선스 · 37개 언어 · 버전 labs93 · 오픈 소스
 
 ## [▶ 지금 사용하기](https://gucras0.github.io/sala-de-agentes/)
 
@@ -81,7 +81,7 @@ Rubik's Cube Human Rights 프로젝트. 오픈 소스.
 
 ## 솔직한 한계와 테스트 방법
 
-사이트 ?v=labs92, 37개 언어. 커뮤니티가 테스트할 완성된 소프트웨어입니다: 실제 기기에 패키지를 설치하는 것과 실제 키로 Android에서 테스트하는 것은 아직 커뮤니티 테스트입니다 — 깨지면 기기 + 멈춘 단계를 적어 티켓을 여세요. 패키지는 낱개이며 APT/OBS 저장소도 Windows/Apple 서명도 없습니다. Android/iOS: 브라우저에서, 설치 없이. TempleOS는 밖에 남았습니다: 네트워크가 없습니다.
+사이트 ?v=labs93, 37개 언어. 커뮤니티가 테스트할 완성된 소프트웨어입니다: 실제 기기에 패키지를 설치하는 것과 실제 키로 Android에서 테스트하는 것은 아직 커뮤니티 테스트입니다 — 깨지면 기기 + 멈춘 단계를 적어 티켓을 여세요. 패키지는 낱개이며 APT/OBS 저장소도 Windows/Apple 서명도 없습니다. Android/iOS: 브라우저에서, 설치 없이. TempleOS는 밖에 남았습니다: 네트워크가 없습니다.
 
 ## Roadmap
 
@@ -122,8 +122,8 @@ Rubik's Cube Human Rights 프로젝트. 오픈 소스.
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
 - Qwen (Alibaba)
-<!-- labs92-i18n -->
-## 💬 마담들의 방 — labs92
+<!-- labs93-i18n -->
+## 💬 마담들의 방 — labs93
 
 [chat.html](https://gucras0.github.io/sala-de-agentes/chat.html) · [📖 Google 튜토리얼 — 무료 키와 방 전체, 휴대폰에서 단계별](docs/i18n/ko.md) · [CHANGELOG.ko.md](CHANGELOG.ko.md)
 
