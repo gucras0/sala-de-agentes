@@ -11,8 +11,11 @@ assert.equal(decisaoAposConclusao({conclusao:'medir no aparelho',restantes:2,cha
 assert.equal(decisaoAposConclusao({conclusao:'decisao do gustavo',restantes:0,chamadas:2,teto:6}),'parar');
 // Teto no limite: freio manda, não dispara chamada nova.
 assert.equal(decisaoAposConclusao({conclusao:'decisao do gustavo',restantes:1,chamadas:6,teto:6}),'parar');
-// Outras conclusões não disparam (resolvido segue encerrando no laço).
-assert.equal(decisaoAposConclusao({conclusao:'resolvido',restantes:1,chamadas:1,teto:6}),'seguir');
+// Resolvido dispara as outras (decisão Gustavo 11/12 04:42; campo
+// labs79: 8 logadas, 1 chamada, resolvido calou as outras 7).
+assert.equal(decisaoAposConclusao({conclusao:'resolvido',restantes:7,chamadas:1,teto:6}),'disparar');
+assert.equal(decisaoAposConclusao({conclusao:'resolvido',restantes:0,chamadas:3,teto:6}),'parar');
+assert.equal(decisaoAposConclusao({conclusao:'resolvido',restantes:2,chamadas:6,teto:6}),'parar');
 assert.equal(decisaoAposConclusao({conclusao:null,restantes:1,chamadas:1,teto:6}),'seguir');
 assert.equal(decisaoAposConclusao({conclusao:'nao resolvido',restantes:1,chamadas:1,teto:6}),'seguir');
 
@@ -37,7 +40,10 @@ assert.ok(!sem.includes('Pergunta disparadora pra você'));
 // conclusão só encerra quando todas da rodada falaram.
 const src=readFileSync(new URL('../assets/chat.js',import.meta.url),'utf8');
 assert.ok(src.includes("say('sistema',`disparador:"));
-assert.ok(src.includes('todas as madames da rodada contribuíram'));
+assert.ok(src.includes('todas as madames da rodada falaram e contribuíram'));
+assert.ok(src.includes('ainda não há consenso'));
+assert.ok(src.includes('sem consenso: nem todas falaram'));
+assert.ok(!src.includes("sessao.parada='conclusão resolvido'"));
 assert.ok(src.includes('todas as madames da rodada já falaram'));
 assert.ok(src.includes("sessao.parada='anti-eco: repetiu o anterior'"));
 assert.ok(src.includes("sessao.parada='teto de chamadas atingido'"));

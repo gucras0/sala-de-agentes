@@ -1,4 +1,4 @@
-// Auditoria Frankenstein (labs78): sem piadinha escondida nem afirmação falsa.
+// Auditoria Frankenstein (labs79): sem piadinha escondida nem afirmação falsa.
 // Varre produto (html/js da raiz e assets) por unicode oculto, rickroll,
 // ISO 7000 inventado e frases que fingem teste não feito.
 import test from 'node:test';
@@ -19,7 +19,7 @@ test('licença única AGPL no site e nos README pt/en', () => {
     // fora dessa linha, licença do produto é só AGPL.
     const semUniversalBrain = text[f].split('\n').filter(l => !l.includes('Universal Brain')).join('\n');
     assert.doesNotMatch(semUniversalBrain, /\bMIT\b/, f);
-    assert.match(text[f], /labs78/, f);
+    assert.match(text[f], /labs79/, f);
   }
 });
 
@@ -34,5 +34,5 @@ test('sem unicode oculto, rickroll ou ISO 7000 no produto', () => {
 test('demo não finge teste de Android nem evolução sozinha', () => {
   assert.doesNotMatch(text['assets/chat.js'], /testei no Android/);
   assert.doesNotMatch(text['chat.html'], /evolui sozinho/);
-  assert.match(text['assets/chat.js'], /CHAT_VERSION='labs78'/);
+  assert.match(text['assets/chat.js'], /CHAT_VERSION='labs79'/);
 });

@@ -2,14 +2,14 @@
 // Rede de IA só pelo ponto único (callProvider/assertEgressUrl em
 // escola.js). GitHub: só api.github.com/raw.githubusercontent.com,
 // com o token da pessoa, pra ler arquivo do repo dela.
-import { PROVIDERS, detectProvider, stripProviderHint, callProvider } from './escola.js?v=labs78';
-import { createVoxelWorld, setVoxel, drawVoxels, VOXEL_VIEW_DEFAULT, clampVoxelView, panVoxelView, zoomVoxelViewAt } from './voxel.js?v=labs78';
-import { IRC_TOPIC, IRC_STAFF_CHECKLIST, ircSetupCommands } from './irc.js?v=labs78';
-import { runBenchmark, benchmarkReportMarkdown } from './benchmark-madames.js?v=labs78';
-import { runSummarizer, summaryMarkdown, opcoesSumarizadora, identidadeMadame, marcarResumoAnterior } from './sumarizadora.js?v=labs78';
-import { NVIDIA_MODELOS, buscarModelosNVIDIA, modeloNVIDIAConferido } from './nvidia-catalogo.js?v=labs78';
-import { coletarDiagnostico, diagHumano, DIAG_PLUGIN_KEY, iniciarHeatmap, obterHeatmap } from './diagnostico.js?v=labs78';
-export const CHAT_VERSION='labs78';
+import { PROVIDERS, detectProvider, stripProviderHint, callProvider } from './escola.js?v=labs79';
+import { createVoxelWorld, setVoxel, drawVoxels, VOXEL_VIEW_DEFAULT, clampVoxelView, panVoxelView, zoomVoxelViewAt } from './voxel.js?v=labs79';
+import { IRC_TOPIC, IRC_STAFF_CHECKLIST, ircSetupCommands } from './irc.js?v=labs79';
+import { runBenchmark, benchmarkReportMarkdown } from './benchmark-madames.js?v=labs79';
+import { runSummarizer, summaryMarkdown, opcoesSumarizadora, identidadeMadame, marcarResumoAnterior } from './sumarizadora.js?v=labs79';
+import { NVIDIA_MODELOS, buscarModelosNVIDIA, modeloNVIDIAConferido } from './nvidia-catalogo.js?v=labs79';
+import { coletarDiagnostico, diagHumano, DIAG_PLUGIN_KEY, iniciarHeatmap, obterHeatmap } from './diagnostico.js?v=labs79';
+export const CHAT_VERSION='labs79';
 
 export function parsePool(text){
   const out=[];
@@ -77,13 +77,16 @@ export function parseConclusion(text){
 // "decisao do gustavo" e a GLM logada nunca foi chamada (1 de 4
 // planejadas). Desenho dele: dizer pra próxima que o que a outra
 // disse era uma pergunta disparadora e pedir o que mais ela pode
-// dizer e contribuir pro assunto, pra conversa. Só vale pra
-// "medir no aparelho"/"decisao do gustavo" e só enquanto houver
+// dizer e contribuir pro assunto, pra conversa. Vale pra
+// "resolvido"/"medir no aparelho"/"decisao do gustavo" (decisão
+// dele 11/12/2026 04:42: resolvido dispara as outras — campo
+// labs78: 8 logadas, 1 chamada, "resolvido" calou as outras 7 e
+// parecia consenso sem ninguém mais opinar) e só enquanto houver
 // madame logada que ainda não falou NESTA rodada e teto sobrando;
-// teto, anti-eco e Parar tudo seguem mandando. Quando todas da
-// rodada falaram (ou o teto acaba), a conclusão encerra.
+// teto, anti-eco e Parar tudo seguem mandando. Consenso só depois
+// que todas da rodada falaram; teto/eco param sem consenso.
 export function decisaoAposConclusao({conclusao=null,restantes=0,chamadas=0,teto=0}={}){
- if(conclusao!=='medir no aparelho'&&conclusao!=='decisao do gustavo')return 'seguir';
+ if(conclusao!=='resolvido'&&conclusao!=='medir no aparelho'&&conclusao!=='decisao do gustavo')return 'seguir';
  return (restantes>0&&chamadas<teto)?'disparar':'parar';
 }
 export function disparadorPrompt({conclusao='',de='',para=''}={}){
@@ -493,7 +496,7 @@ if(typeof document!=='undefined'){
   // Catálogo FreeLLMs labs63: todos os provedores, sem exceção.
   const sel=$('freellms-provider');
   if(sel){let FREELLMS_PROVIDERS=[],FREELLMS_URL='https://freellms.org/?free=1&nocard=1',freellmsById=()=>null;
-    const loadCat=async()=>{if(FREELLMS_PROVIDERS.length)return;const m=await import('./freellms-catalogo.js?v=labs78');FREELLMS_PROVIDERS=m.FREELLMS_PROVIDERS;FREELLMS_URL=m.FREELLMS_URL;freellmsById=m.freellmsById;for(const pr of FREELLMS_PROVIDERS){const o=document.createElement('option');o.value=pr.id;o.textContent=pr.name+' — '+pr.limit+' · rota/CORS não provados';sel.append(o);}sync();};
+    const loadCat=async()=>{if(FREELLMS_PROVIDERS.length)return;const m=await import('./freellms-catalogo.js?v=labs79');FREELLMS_PROVIDERS=m.FREELLMS_PROVIDERS;FREELLMS_URL=m.FREELLMS_URL;freellmsById=m.freellmsById;for(const pr of FREELLMS_PROVIDERS){const o=document.createElement('option');o.value=pr.id;o.textContent=pr.name+' — '+pr.limit+' · rota/CORS não provados';sel.append(o);}sync();};
     $('freellms')?.addEventListener('toggle',e=>{if(e.target.open)loadCat();});sel.addEventListener('focus',loadCat);
     const sync=()=>{const pr=freellmsById(sel.value);if(!pr)return;$('freellms-info').textContent=pr.name+': limite relatado '+pr.limit+'. '+(pr.endpoint?'Endereço OpenAI-compatível preenchido, CORS não provado.':'Sem endereço provado: cole a Base URL da página do modelo no catálogo.')+' Modelos de exemplo: '+pr.models.join(', ')+'. Qualquer outro modelo do catálogo: digite o ID.';
       $('freellms-model').value=pr.models[0]||'';$('freellms-base').value=pr.endpoint?pr.endpoint.replace(/\/chat\/completions$/,''):'';
@@ -552,35 +555,34 @@ if(typeof document!=='undefined'){
      for(let idx=0;idx<p.length;idx++){
       const k=p[idx];
       if(stopRequested){ sessao.parada='parado pelo Gustavo (Parar tudo)'; saveSessao(); say('sistema','parado por você — nenhuma chamada nova saiu','sistema'); break outer; }
-      if(calls>=maxCalls){ sessao.parada='teto de chamadas atingido'; saveSessao(); say('sistema',`teto de ${maxCalls} chamada(s) atingido — conversa parada pelo freio`,'sistema'); break outer; }
+      if(calls>=maxCalls){ sessao.parada='teto de chamadas atingido'+(disparador?' (sem consenso: nem todas falaram)':''); saveSessao(); say('sistema',`teto de ${maxCalls} chamada(s) atingido — conversa parada pelo freio`,'sistema'); break outer; }
       calls++; sessao.chamadas=calls; saveSessao(); tentaram.add(idx);
       const restantes=p.length-tentaram.size;
       say('sistema',`chamada ${calls}/${planned}: ${k.nick||k.name} está digitando… (gasta token da sua chave)`,'sistema');
       try{
         const text=await callProvider({provider:k.provider,apiKey:k.key,model:k.model,endpoint:k.endpoint,projectId:k.projectId,prompt:chatPrompt(log,k.nick||k.name,$('editor').value,$('filename').value,(assunto?'Assunto inicial: '+assunto+'\n\n':'')+($('ficha')?.value||''),disparador?{...disparador,para:k.nick||k.name}:null),maxTokens:2000});
-        if(isEcho(text,said)){ sessao.parada='anti-eco: repetiu o anterior'; saveSessao(); say('sistema',`${k.nick||k.name} repetiu o anterior (eco) — conversa parada pelo anti-eco`,'sistema'); break outer; }
+        if(isEcho(text,said)){ sessao.parada='anti-eco: repetiu o anterior'+(disparador?' (sem consenso: eco parou a cadeia)':''); saveSessao(); say('sistema',`${k.nick||k.name} repetiu o anterior (eco) — conversa parada pelo anti-eco`,'sistema'); break outer; }
         said.push(text); say(k.nick||k.name,text,'ia');
         const code=extractCode(text);
         if(code){ $('proposal').value=code; $('apply').disabled=false; say('sistema',`${k.nick||k.name} propôs código novo — confira e aperte Aplicar se quiser`,'sistema'); }
         const iface=extractInterface(text);
         if(iface&&/```interface/.test(text)){ $('iface-proposal').value=JSON.stringify(iface,null,2); say('sistema',`${k.nick||k.name} propôs interface — confira e aperte Prévia`,'sistema'); }
         const concl=parseConclusion(text);
-        if(concl==='resolvido'){ sessao.conclusao='resolvido (na conversa; prova ainda é medição/teste)'; sessao.parada='conclusão resolvido'; saveSessao(); say('sistema','conclusão: resolvido na conversa — prova de verdade ainda é medição/teste, consenso não é prova','sistema'); break outer; }
-        if(concl==='medir no aparelho'||concl==='decisao do gustavo'){
-          sessao.conclusao=concl; saveSessao();
+        if(concl==='resolvido'||concl==='medir no aparelho'||concl==='decisao do gustavo'){
+          sessao.conclusao=concl==='resolvido'?'resolvido (na conversa; prova ainda é medição/teste)':concl; saveSessao();
           if(decisaoAposConclusao({conclusao:concl,restantes,chamadas:calls,teto:maxCalls})==='disparar'){
             disparador={conclusao:concl,de:k.nick||k.name};
             const proximas=p.slice(idx+1).map(x=>x.nick||x.name).join(', ');
-            say('sistema',`disparador: ${k.nick||k.name} concluiu "${concl}" — isso vira pergunta disparadora pra ${proximas}: o que mais você pode dizer e contribuir pro assunto, pra conversa?`,'sistema');
+            say('sistema',`disparador: ${k.nick||k.name} concluiu "${concl}" — ainda não há consenso, faltam ${restantes} madame(s) falar(em); isso vira pergunta disparadora pra ${proximas}: o que mais você pode dizer e contribuir pro assunto, pra conversa?`,'sistema');
             continue;
           }
-          sessao.parada='conclusão: '+concl; saveSessao();
-          say('sistema','conclusão: '+concl+(restantes>0?' — teto de chamadas no limite, cadeia para aqui':' — todas as madames da rodada já falaram, cadeia para aqui, não gasta mais fichinha'),'sistema');
+          sessao.parada='conclusão: '+concl+(restantes>0?' (teto, sem consenso: nem todas falaram)':' (todas falaram)'); saveSessao();
+          say('sistema','conclusão: '+concl+(restantes>0?' — teto de chamadas no limite, cadeia para aqui sem consenso, nem todas falaram':' — todas as madames da rodada já falaram, cadeia para aqui, não gasta mais fichinha; consenso na conversa não é prova, prova é medição/teste'),'sistema');
           break outer;
         }
         if(disparador&&restantes===0){
-          sessao.parada='conclusão: '+disparador.conclusao+' (todas contribuíram)'; saveSessao();
-          say('sistema','conclusão: '+disparador.conclusao+' — todas as madames da rodada contribuíram, cadeia para aqui, não gasta mais fichinha','sistema');
+          sessao.parada='conclusão: '+disparador.conclusao+' (todas falaram)'; saveSessao();
+          say('sistema','conclusão: '+disparador.conclusao+' — todas as madames da rodada falaram e contribuíram, cadeia para aqui, não gasta mais fichinha; consenso na conversa não é prova, prova é medição/teste','sistema');
           break outer;
         }
       }catch(e){
@@ -588,7 +590,7 @@ if(typeof document!=='undefined'){
         // Erro não é fala: o disparador segue pra próxima que restar;
         // se não resta ninguém, a conclusão encerra mesmo assim.
         if(disparador&&restantes===0){
-          sessao.parada='conclusão: '+disparador.conclusao+' (última madame errou)'; saveSessao();
+          sessao.parada='conclusão: '+disparador.conclusao+' (última madame errou, sem consenso)'; saveSessao();
           say('sistema','conclusão: '+disparador.conclusao+' — não resta madame na rodada, cadeia para aqui','sistema');
           break outer;
         }
@@ -638,7 +640,7 @@ if(typeof document!=='undefined'){
   restaurarChaves();bindAgentInputs();renderPool();
   $('keys').addEventListener('input',()=>{renderPool();salvarChaves();});
   if($('abrir-chaves'))$('abrir-chaves').onclick=abrirChaves;
-  if($('tutorial-chaves'))$('tutorial-chaves').addEventListener('toggle',async e=>{if(!e.target.open)return;try{const m=await import('./tutorial-chaves.js?v=labs78');m.montarTutorialChaves(document);}catch{const c=$('tutorial-chaves-lista');if(c)c.textContent='Tutorial não carregou. Recarregue a página e tente de novo.';}});
+  if($('tutorial-chaves'))$('tutorial-chaves').addEventListener('toggle',async e=>{if(!e.target.open)return;try{const m=await import('./tutorial-chaves.js?v=labs79');m.montarTutorialChaves(document);}catch{const c=$('tutorial-chaves-lista');if(c)c.textContent='Tutorial não carregou. Recarregue a página e tente de novo.';}});
   if($('abrir-tutorial'))$('abrir-tutorial').onclick=()=>{const m=$('mais-opcoes');if(m)m.open=true;const t=$('tutorial-google');if(t){t.open=true;t.scrollIntoView({block:'start'});}};
   if($('apagar-chaves'))$('apagar-chaves').onclick=()=>{if(!confirm('Apagar todas as chaves guardadas neste aparelho?'))return;try{localStorage.removeItem(KEYS_STORE);}catch{}document.querySelectorAll('.agent-key,.agent-project').forEach(el=>el.value='');if($('keys'))$('keys').value='';if($('freellms-key'))$('freellms-key').value='';if($('proprio-chave'))$('proprio-chave').value='';renderPool();const st=$('chaves-status');if(st)st.textContent='Chaves apagadas deste aparelho.';say('sistema','chaves apagadas deste aparelho','sistema');};
   $('send').onclick=()=>{ const v=$('msg').value.trim(); if(!v)return; say($('nick').value||'gustavo',v); $('msg').value=''; };
@@ -1030,7 +1032,7 @@ if(typeof document!=='undefined'){
    if(mt){try{mt.checked=localStorage.getItem('sala-musica-on')!=='0';}catch{}
     let music=null,musicP=null;
     const loadMusic=()=>{if(music||musicP||!mt.checked)return;
-      musicP=import('./musica.js?v=labs78').then(m=>{music=m.createMusic({bgMount:$('music')});music.setEnabled(mt.checked);}).catch(()=>{});};
+      musicP=import('./musica.js?v=labs79').then(m=>{music=m.createMusic({bgMount:$('music')});music.setEnabled(mt.checked);}).catch(()=>{});};
     mt.onchange=()=>{try{localStorage.setItem('sala-musica-on',mt.checked?'1':'0');}catch{}
       if(mt.checked)loadMusic();else music?.setEnabled(false);};
     if(mt.checked){const idle=window.requestIdleCallback||(f=>setTimeout(f,1200));idle(loadMusic);
@@ -1038,5 +1040,5 @@ if(typeof document!=='undefined'){
         for(const ev of['pointerdown','keydown'])window.removeEventListener(ev,first);};
       for(const ev of['pointerdown','keydown'])window.addEventListener(ev,first,{passive:true});}}}
   renderPool(); render(); lines();
-  import('./atualizacao.js?v=labs78').then(m=>{m.restaurarRascunho();m.vigiarAtualizacao();}).catch(()=>{});
+  import('./atualizacao.js?v=labs79').then(m=>{m.restaurarRascunho();m.vigiarAtualizacao();}).catch(()=>{});
 }

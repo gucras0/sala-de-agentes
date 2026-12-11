@@ -11,4 +11,4 @@ const a=collectAgents([{provider:'custom',name:'Kilo Code',nick:'Madame Kilo',ke
 assert.equal(a[0].name,'Kilo Code');assert.equal(a[0].endpoint,'https://api.kilo.ai/api/gateway/chat/completions');
 const html=readFileSync(new URL('../chat.html',import.meta.url),'utf8');
 assert.match(html,/Todas as IAs grátis sem cartão/);assert.match(html,/sem chave pública/);assert.match(html,/CORS <b>não provados<\/b>/);
-console.log('freellms todas labs78 ok',FREELLMS_PROVIDERS.length);
+console.log('freellms todas labs79 ok',FREELLMS_PROVIDERS.length);
