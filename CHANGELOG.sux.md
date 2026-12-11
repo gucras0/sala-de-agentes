@@ -1,0 +1,9 @@
+# CHANGELOG — labs71
+
+## labs71 — 11/12/2026
+
+- 💬 Munus-e-ne e2: 37 · 📖 Google dub igi-ĝal2 — igi-ĝal2 nu-šum u3 E2 du3-a-bi, kaš4 ĝeš-kin-ti tur-a
+- ❌ Nu-du? Ki-bi-a šu tag · 👀 Dub-lu2 igi bar · 💡 Ĝeštu2 ĝar
+- 🏁 Munus benchmark (dub diš, token gu7)
+
+[CHANGELOG pt/en](CHANGELOG.md)

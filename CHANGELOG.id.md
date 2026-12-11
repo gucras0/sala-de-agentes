@@ -1,0 +1,9 @@
+# CHANGELOG — labs71
+
+## labs71 — 11/12/2026
+
+- 💬 Ruang para madame: 37 · 📖 Tutorial Google — kunci gratis dan seluruh Ruang, langkah demi langkah di ponsel
+- ❌ Tidak berfungsi? Klik di sini · 👀 Lihat tiket · 💡 Usulkan ide
+- 🏁 Benchmark para madame (kartu sama, menghabiskan token)
+
+[CHANGELOG pt/en](CHANGELOG.md)

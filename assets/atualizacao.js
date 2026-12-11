@@ -1,4 +1,4 @@
-// Atualização automática (labs70, pedido do Gustavo: clicou, é a
+// Atualização automática (labs71, pedido do Gustavo: clicou, é a
 // versão mais nova). O service worker é registrado SEM ?v= na URL:
 // assim o navegador compara os bytes de sw.js a cada abertura e
 // descobre versão nova sozinho. Antes o registro era sw.js?v=<velha>

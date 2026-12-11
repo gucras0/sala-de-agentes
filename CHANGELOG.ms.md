@@ -1,0 +1,9 @@
+# CHANGELOG — labs71
+
+## labs71 — 11/12/2026
+
+- 💬 Bilik para madame: 37 · 📖 Tutorial Google — kunci percuma dan seluruh Bilik, langkah demi langkah pada telefon
+- ❌ Tidak berfungsi? Klik di sini · 👀 Lihat tiket · 💡 Cadangkan idea
+- 🏁 Benchmark para madame (kad sama, belanja token)
+
+[CHANGELOG pt/en](CHANGELOG.md)

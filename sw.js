@@ -1,8 +1,8 @@
-// Versão DENTRO do arquivo e registro sem ?v= (labs70): o navegador
+// Versão DENTRO do arquivo e registro sem ?v= (labs71): o navegador
 // compara os bytes de sw.js a cada abertura; mudou a versão aqui,
 // ele instala o worker novo sozinho. Registro com ?v=<velha> fazia a
 // página velha procurar só o worker velho, pra sempre.
-const VERSION='labs70';
+const VERSION='labs73';
 const V=`sala-agentes-${VERSION}`;
 // Pré-cache só do caminho crítico da tela única. Antes eram
 // os 37 dicionários (~400 KB) + todos os módulos na instalação,

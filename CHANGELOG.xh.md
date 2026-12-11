@@ -1,0 +1,9 @@
+# CHANGELOG — labs71
+
+## labs71 — 11/12/2026
+
+- 💬 Igumbi lamakhosikazi: 37 · 📖 Isifundo sikaGoogle — isitshixo sasimahla kunye neGumbi lonke, inyathelo ngenyathelo kwifowuni
+- ❌ Ayisebenzanga? Cofa apha · 👀 Bona amatikiti · 💡 Phakamisa umbono
+- 🏁 Ibenchmark yamakhosikazi (ikhadi elinye, ichitha iithokheni)
+
+[CHANGELOG pt/en](CHANGELOG.md)
