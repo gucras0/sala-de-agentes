@@ -1,12 +1,12 @@
 # کلاس عامل‌ها
 
-> **نسخه نهایی labs108 — Sala de Agentes در ۳۷ زبان منتشر شد. Android در حوزه‌ای مشخص آزموده شد، به‌طور کامل تأیید نشده است.**
+> **نسخه نهایی labs109 — Sala de Agentes در ۳۷ زبان منتشر شد. Android در حوزه‌ای مشخص آزموده شد، به‌طور کامل تأیید نشده است.**
 
 [pt](README.md) · [gn](README.gn.md) · [en](README.en.md) · [es](README.es.md) · [fr](README.fr.md) · [ar](README.ar.md) · [da](README.da.md) · [de](README.de.md) · [zh](README.zh.md) · [ja](README.ja.md) · [ru](README.ru.md) · [sl](README.sl.md) · [uk](README.uk.md) · [az](README.az.md) · [it](README.it.md) · [rm](README.rm.md) · [fa](README.fa.md) · [af](README.af.md) · [zu](README.zu.md) · [xh](README.xh.md) · [id](README.id.md) · [eo](README.eo.md) · [sv](README.sv.md) · [ga](README.ga.md) · [jv](README.jv.md) · [zh-TW](README.zh-TW.md) · [hi](README.hi.md) · [ko](README.ko.md) · [tr](README.tr.md) · [vi](README.vi.md) · [th](README.th.md) · [pl](README.pl.md) · [nl](README.nl.md) · [he](README.he.md) · [tup](README.tup.md) · [sux](README.sux.md) · [ms](README.ms.md)
 
 **مدرسه هوش مصنوعی در مرورگر: ارزان ساده‌ها را حل می‌کند، قوی ضعیف را با محتوای شما آموزش می‌دهد. توکن‌هایتان را ذخیره می‌کند.**
 
-مجوز AGPL-3.0-or-later · 37 زبان · نسخه labs108 · متن‌باز
+مجوز AGPL-3.0-or-later · 37 زبان · نسخه labs109 · متن‌باز
 
 ## [▶ همین حالا استفاده کنید](https://gucras0.github.io/sala-de-agentes/)
 
@@ -81,7 +81,7 @@
 
 ## محدودیت‌های صادقانه و چطور آزمایش کنیم
 
-سایت ?v=labs108، 37 زبان. نرم‌افزار آماده آزمایش جامعه است: نصب بسته‌ها روی دستگاه واقعی و آزمایش با کلید واقعی روی Android هنوز آزمایش جامعه است — خراب شد، تیکتی با دستگاه + گامی که در آن متوقف شد باز کنید. بسته‌ها جدا هستند، بدون مخزن APT/OBS و بدون امضای Windows/Apple. Android/iOS: در مرورگر، بدون نصب. TempleOS بیرون ماند: شبکه ندارد.
+سایت ?v=labs109، 37 زبان. نرم‌افزار آماده آزمایش جامعه است: نصب بسته‌ها روی دستگاه واقعی و آزمایش با کلید واقعی روی Android هنوز آزمایش جامعه است — خراب شد، تیکتی با دستگاه + گامی که در آن متوقف شد باز کنید. بسته‌ها جدا هستند، بدون مخزن APT/OBS و بدون امضای Windows/Apple. Android/iOS: در مرورگر، بدون نصب. TempleOS بیرون ماند: شبکه ندارد.
 
 ## Roadmap
 
@@ -122,8 +122,8 @@
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
 - Qwen (Alibaba)
-<!-- labs108-i18n -->
-## 💬 اتاق خانم‌ها — labs108
+<!-- labs109-i18n -->
+## 💬 اتاق خانم‌ها — labs109
 
 [chat.html](https://gucras0.github.io/sala-de-agentes/chat.html) · [📖 آموزش Google — کلید رایگان و کل اتاق، گام‌به‌گام در گوشی](docs/i18n/fa.md) · [CHANGELOG.fa.md](CHANGELOG.fa.md)
 
