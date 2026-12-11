@@ -1152,3 +1152,7 @@ Perguntas dela para as outras IAs, sempre com fonte autor/ano/link e fato separa
 - Auditoria callProvider: Retry-After numérico já entrava na mensagem; usage/cache real já lido. Defeito: Retry-After data HTTP ignorado; header exato sumia se mensagem dissesse retry sem tempo. Conserto: header manda, mensagem fallback, erro com retryAfterSegundos/rateLimitRestante/reset.
 - Mock seguro planner: sub-orçamento por madame soma teto e bloqueia quem gastou; parada utilidade local por novidade 0 chamada; custo cache prefixo só usage real cachedTokens + preços fornecidos, senão custo=null sem promessa. Cache token/preço, não requisição.
 - Testes chat-docs-apis-labs112. Tickets #1–#7 antes. Backup sala-pre-labs112-docs-apis-20261211-1041.tgz. Android não validado por CI.
+
+## labs113 — camadas critérios antes (11/12/2026)
+- Critérios escritos no planner: aviso80 cap bolso/dia UI não bloqueia; sub-orçamento esgotou pula madame, bolso segue, só normal não batch; utilidade/repetição intenção heurística local; topologia grupos/contexto esparso muda entrada, leitura separada, token separado, sem fingir economia requisição; Retry-After só porque callProvider expõe header labs112; benchmark saída requisições×tokens separada.
+- Implementação: planner avisosCap80 + chat avisa sem bloquear; simularCamadasMock teto latência/sub-orçamento/topologia/repetição. Teste chat-camadas-labs113. Backup sala-pre-labs113-camadas-mock-20261211-1042.tgz. Android não validado por CI.

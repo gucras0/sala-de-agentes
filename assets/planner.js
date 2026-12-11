@@ -3,8 +3,8 @@
 // estado; teste injeta mock. Coordenador aqui NÃO chama API: é regra
 // local determinística, zero fichinha. Message pool = histórico
 // compartilhado; rodada cega só muda visibilidade, nunca nº chamadas.
-import { PADRAO_ECONOMIA, chamadasPlanejadasEconomia, novidadeFala, LIMIAR_NOVIDADE, preflightCapLocal, CAP_DIA_PADRAO, CAP_JANELA_PADRAO } from './fichinhas.js?v=labs112';
-import { parseBatch, planejadasBatch, escolherBatch } from './batch-rodada.js?v=labs112';
+import { PADRAO_ECONOMIA, chamadasPlanejadasEconomia, novidadeFala, LIMIAR_NOVIDADE, preflightCapLocal, CAP_DIA_PADRAO, CAP_JANELA_PADRAO } from './fichinhas.js?v=labs113';
+import { parseBatch, planejadasBatch, escolherBatch } from './batch-rodada.js?v=labs113';
 
 const clamp=(v,min,max,padrao)=>Math.min(max,Math.max(min,+v||padrao));
 // Grupo = bolso: empresa+endpoint custom. Chave nunca entra aqui.
@@ -72,7 +72,11 @@ export function planejarConversa({logadas=[],rodadas,teto,orcamentoDia=0,orcamen
   const preflightJanela=preflightCapLocal({hoje:0,planejadas,tetoDia:Number.MAX_SAFE_INTEGER,usadasJanela,capJanela});
   const bloqueioCap=!preflightJanela.ok?'cap-janela'
     :(disponiveis.length===0&&bolsosBloqueados.length?'cap-dia':null);
-  return {rodadas:r,teto:t,batch:usarBatch,planejadas,disponiveis,
+  const avisosCap80=Object.entries(dist.porBolso).flatMap(([grupo,planejadasBolso])=>{
+    const hoje=hojeBolso(grupo);
+    return hoje!=null&&hoje+planejadasBolso>=capDia*0.8
+      ?[{grupo,hoje,planejadasBolso,capDia,percentual:Math.round((hoje+planejadasBolso)/capDia*100),bloqueia:false}]:[];});
+  return {rodadas:r,teto:t,batch:usarBatch,planejadas,disponiveis,avisosCap80,
     fora:[...fora,...foraCap],foraCap,bolsosBloqueados,
     planejadasPorBolso:dist.porBolso,
     grupos:[...grupos],outraEmpresa:grupos.size>1,
@@ -322,4 +326,67 @@ export function custoCachePrefixoMock({usage=null,precoEntradaPorMilhao=null,pre
   const economia=(+cached/1e6)*(+precoEntradaPorMilhao-+precoCachePorMilhao);
   return {custo:economia,cachedTokens:+cached,promessa:'so-com-usage-real',
     nota:'cache economiza token/preço, não requisição'};
+}
+
+
+// Camadas labs113 — critérios antes, só mock/aviso seguro:
+// aviso 80% cap bolso/dia na UI NÃO bloqueia; sub-orçamento
+// esgotado pula madame e bolso segue, só normal (não batch);
+// utilidade/repetição é heurística local; topologia muda entrada,
+// leitura separada e NÃO finge economia de requisição (token é
+// outra saída); Retry-After só vale porque callProvider expõe
+// header (labs112), senão seria contrato sem prova.
+export const CRITERIOS_CAMADAS_LABS113={
+  aviso80:{bloqueia:false,saida:'aviso-ui'},
+  subOrcamento:{esgotou:'pula-madame',bolsoSegue:true,soNormal:true,batch:false},
+  utilidadeRepeticao:{heuristicaLocal:true,chamadasExtras:0},
+  topologia:{mudaEntrada:true,leituraSeparada:true,economiaRequisicao:false,saidaTokenSeparada:true},
+  retryAfter:{contrato:'callProvider expoe header labs112'},
+  benchmarkSaida:{requisicoes:'tentadas/uteis/desperdicio',tokens:'usage real ou estimativa rotulada, separado'}};
+export function topologiaEsparsaMock({madames=[],contexto=[],grupoTamanho=2}={}){
+  const lista=Array.isArray(madames)?madames:[],fatos=Array.isArray(contexto)?contexto:[];
+  const grupos=[];
+  for(let i=0;i<lista.length;i+=Math.max(1,grupoTamanho))grupos.push(lista.slice(i,i+Math.max(1,grupoTamanho)));
+  const porMadame=lista.map((m,idx)=>{
+    const visivel=fatos.filter((_,i)=>i%lista.length===idx);
+    return {nome:m.nick||m.name||m.provider,grupo:Math.floor(idx/Math.max(1,grupoTamanho)),
+      contextoVisivel:visivel,tokensEntradaEstimados:Math.ceil(visivel.join(' ').length/4)};});
+  return {grupos:grupos.map(g=>g.map(m=>m.nick||m.name||m.provider)),porMadame,
+    requisicoesPlanejadas:lista.length,economiaRequisicao:false,
+    tokensEntradaEstimados:porMadame.reduce((a,x)=>a+x.tokensEntradaEstimados,0),
+    leituraSeparada:true};
+}
+export function repeticaoIntencaoLocalMock({falas=[]}={}){
+  const lista=(falas||[]).map(String).filter(Boolean);
+  if(lista.length<2)return {parar:false,motivo:'sem-historico',chamadasExtras:0};
+  const intencao=t=>new Set(t.toLowerCase().match(/[\p{L}\p{N}]{4,}/gu)||[]);
+  const a=intencao(lista.at(-2)),b=intencao(lista.at(-1));
+  const comuns=[...b].filter(x=>a.has(x)).length;
+  const jaccard=b.size?comuns/new Set([...a,...b]).size:0;
+  const util=paradaUtilidadeLocalMock({falas:lista});
+  return {parar:util.parar||jaccard>=0.8,jaccard,utilidade:util,
+    motivo:jaccard>=0.8?'repeticao-intencao-local':util.motivo,chamadasExtras:0};
+}
+export async function simularCamadasMock({madames=[],contexto=[],teto=4,batch=false,
+  tetoLatenciaMs=30000,gastoPorMadame={},responder}={}){
+  const lista=Array.isArray(madames)?madames:[];
+  const sub=subOrcamentoMadamesMock({madames:lista,teto,gastoPorMadame});
+  const topo=topologiaEsparsaMock({madames:lista,contexto});
+  let tentadas=0,uteis=0,puladasSub=0,desperdicioLatencia=0;const falas=[];
+  for(let i=0;i<lista.length;i++){
+    if(tentadas>=teto)break;
+    if(!batch&&sub[i]?.bloqueada){puladasSub++;continue;}
+    if(repeticaoIntencaoLocalMock({falas}).parar)break;
+    tentadas++;
+    const r=await responder({...lista[i],contextoVisivel:topo.porMadame[i].contextoVisivel},falas,i);
+    const texto=typeof r==='string'?r:r?.texto||'';
+    const latencia=typeof r==='object'?+r.latenciaMs||0:0;
+    if(latencia>tetoLatenciaMs){desperdicioLatencia++;continue;}
+    if(String(texto).trim()){uteis++;falas.push(String(texto));}
+    if(batch)break;
+  }
+  return {criterios:CRITERIOS_CAMADAS_LABS113,subOrcamento:sub,topologia:topo,
+    benchmark:{requisicoes:{tentadas,uteis,puladasSub,desperdicioLatencia},
+      tokens:{entradaEstimados:topo.tokensEntradaEstimados,fonte:'estimativa-local-separada'}},
+    ligadoReal:false};
 }
