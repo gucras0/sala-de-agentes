@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync,readdirSync} from 'node:fs';
 import {registroDebate,resumoPorVersao,textoResumoDebate,eventoAgregadoDebate,enviarFeedbackAgregado,qualidadeDebate} from '../assets/benchmark-debate.js';
+const baseChatKeys=Object.keys(JSON.parse(readFileSync('assets/i18n-chat/pt.json','utf8'))).length;
 const r1=registroDebate({versao:'labs92',chamadas:6,planejadas:6,teto:6,rodadas:2,madames:3,promptChars:48000,respostaChars:8000,tempoMs:60000,conclusao:'medir no aparelho',novidades:[.5,.4,.3],erros:0});
 const r2=registroDebate({versao:'labs102',chamadas:3,planejadas:3,teto:4,rodadas:1,madames:3,promptChars:24000,respostaChars:4000,tempoMs:30000,conclusao:'medir no aparelho',novidades:[.5,.4,.3],erros:0});
 assert.equal(r1.tokensEstimados,14000); assert.equal(r2.chamadas,3);
@@ -22,7 +23,7 @@ assert.match(chat,/bench-debate-resumo/); assert.match(chat,/Sem cookie de rastr
 assert.match(js,/registroDebate/); assert.ok(!/document\.cookie/.test(mod+js));
 for(const f of readdirSync('assets/i18n-chat').filter(x=>x.endsWith('.json'))){
   const d=JSON.parse(readFileSync('assets/i18n-chat/'+f,'utf8'));
-  assert.equal(Object.keys(d).length,874,f);
+  assert.equal(Object.keys(d).length,baseChatKeys,f);
   assert.ok(d['Benchmark do debate (requisições, tokens, tempo, qualidade)'],f);
 }
 const ru=JSON.parse(readFileSync('assets/i18n-chat/ru.json','utf8'));

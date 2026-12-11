@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {readFileSync,readdirSync} from 'node:fs';
 import {registroDebate,resumoPorVersao,textoResumoDebate,comparacaoAntesDepois,eventoAgregadoDebate,qualidadeDebate,classificarDesperdicio,impressaoEntrada} from '../assets/benchmark-debate.js';
 import {usoTokensDaResposta,callProvider} from '../assets/escola.js';
+const baseChatKeys=Object.keys(JSON.parse(readFileSync('assets/i18n-chat/pt.json','utf8'))).length;
 
 // Útil × desperdiçada: 429/cota, erro e eco separados; retomada à parte.
 assert.equal(classificarDesperdicio({status:429,mensagem:'x'}),'cota');
@@ -62,7 +63,7 @@ assert.match(js,/classificarDesperdicio/); assert.match(js,/impressaoEntrada/); 
 assert.match(chat,/Qualidade é porteiro passa\/reprova, não nota/);
 for(const f of readdirSync('assets/i18n-chat').filter(x=>x.endsWith('.json'))){
   const d=JSON.parse(readFileSync('assets/i18n-chat/'+f,'utf8'));
-  assert.equal(Object.keys(d).length,874,f);
+  assert.equal(Object.keys(d).length,baseChatKeys,f);
   const k=Object.keys(d).find(x=>x.startsWith('Qualidade é porteiro'));
   assert.ok(k&&d[k],f);
   if(f!=='pt.json')assert.notEqual(d[k],k,f);

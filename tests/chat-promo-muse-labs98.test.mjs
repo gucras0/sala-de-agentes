@@ -1,4 +1,5 @@
 import assert from 'node:assert';import{readFileSync}from'node:fs';
+const baseChatKeys=Object.keys(JSON.parse(readFileSync('assets/i18n-chat/pt.json','utf8'))).length;
 // labs102: promo code Muse discreto no rodapé (autorizado pelo
 // Gustavo), string i18n nas 37 línguas nos dois dicionários.
 const PT='promo code muse inscreva assim até quarenta e oito horas: LIEYSY';
@@ -6,7 +7,7 @@ const langs=['pt','gn','en','es','fr','ar','da','de','zh','ja','ru','sl','uk','a
 assert.equal(langs.length,37);
 for(const l of langs){
  const chat=JSON.parse(readFileSync(`assets/i18n-chat/${l}.json`,'utf8'));
- assert.equal(Object.keys(chat).length,874,l+' chat');
+ assert.equal(Object.keys(chat).length,baseChatKeys,l+' chat');
  assert.ok(chat[PT]&&chat[PT].includes('LIEYSY')&&chat[PT].includes('Muse')||chat[PT].includes('muse'),l+' chat promo');
  if(l!=='pt')assert.notEqual(chat[PT],PT,l+' chat vazou pt');
  const esc=JSON.parse(readFileSync(`assets/i18n/${l}.json`,'utf8'));

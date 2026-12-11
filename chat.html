@@ -1,5 +1,5 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self';script-src 'self' https://www.youtube.com;style-src 'self' 'unsafe-inline';img-src 'self' data: blob:;connect-src https: http://localhost:* http://127.0.0.1:*;object-src 'none';base-uri 'self';form-action 'self';frame-src 'self' https://www.youtube.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self';script-src 'self' 'wasm-unsafe-eval' https://www.youtube.com https://cdn.jsdelivr.net;worker-src 'self' blob:;style-src 'self' 'unsafe-inline';img-src 'self' data: blob:;connect-src https: http:;object-src 'none';base-uri 'self';form-action 'self';frame-src 'self' https://www.youtube.com">
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#17243d">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>#sala — IA Lab · Sala de Agentes</title>
@@ -36,7 +36,7 @@ body[data-densidade=compacta] .card{padding:6px;margin:5px 0}body[data-densidade
 <button id="tela-cheia" type="button">⛶ Tela cheia</button>
 <p id="contador-conversa" aria-live="polite" style="font-size:1.3em;font-weight:900;background:#000;color:#7CFC9A;border:3px solid #7CFC9A;border-radius:12px;padding:12px 14px;margin:8px auto;text-align:center">📞 Chamadas: conferindo as madames logadas…</p>
 <div id="relogio-cota" role="timer" aria-live="polite" hidden style="background:#000;color:#FFD166;border:3px solid #FFD166;border-radius:12px;padding:12px 14px;margin:8px auto;text-align:center"><p style="font-size:1.2em;font-weight:800;margin:0">⏳ Cota lotada — esperando pra retomar sozinho. Parar tudo cancela a espera.</p><p id="relogio-cota-numero" aria-hidden="true" style="font-size:3.5em;font-weight:900;font-family:ui-monospace,monospace;line-height:1.1;margin:4px 0">00:00</p></div>
-<div id="chatlog" aria-live="polite"><div id="estado-vazio"><p class="grande">👋 A sala está vazia — é aqui, no meio da tela, que elas vão conversar.</p><ol><li><b>Coloque uma API</b> no campo dela (chave grátis, sem cartão).</li><li><b>Escreva o assunto</b> abaixo.</li><li>Aperte <b>“Abrir a sala”</b> e olhe elas conversando.</li></ol><button id="vazio-chaves" type="button">🔑 1. Colocar minhas APIs</button><button id="vazio-assunto" type="button">✍️ 2. Escrever o assunto</button><button id="vazio-demo" type="button">▶ Sem chave? Ver a demo simulada</button><button id="vazio-tutorial" type="button">🔑 Tutorial de chave de cada madame — grátis, trial ou paga, sem mentir</button><p>Demo é encenação rotulada, sem rede e sem gastar token. Com sua chave, quem conversa são as IAs de verdade.</p></div></div>
+<div id="chatlog" aria-live="polite"><div id="estado-vazio"><p class="grande">👋 A sala está vazia — é aqui, no meio da tela, que elas vão conversar.</p><ol><li><b>Coloque uma API</b> no campo dela (chave grátis, sem cartão).</li><li><b>Escreva o assunto</b> abaixo.</li><li>Aperte <b>“Abrir a sala”</b> e olhe elas conversando.</li></ol><button id="vazio-local" type="button">🆓 De graça, sem fichinha — madame local no seu aparelho</button><button id="vazio-chaves" type="button">🔑 1. Colocar minhas APIs</button><button id="vazio-assunto" type="button">✍️ 2. Escrever o assunto</button><button id="vazio-demo" type="button">▶ Sem chave? Ver a demo simulada</button><button id="vazio-tutorial" type="button">🔑 Tutorial de chave de cada madame — grátis, trial ou paga, sem mentir</button><p>Demo é encenação rotulada, sem rede e sem gastar token. Com sua chave, quem conversa são as IAs de verdade.</p></div></div>
 <button id="limpar-dialogo" type="button" style="width:100%;font-size:1.15em;padding:16px;margin:8px 0">🧹 Limpar diálogo</button>
 <p id="limpar-dialogo-status" aria-live="polite">Limpar diálogo apaga a conversa da tela e a guardada neste aparelho. Não apaga suas chaves, o assunto nem o ZIP colocado.</p>
 <div id="reprise" class="card">
@@ -55,7 +55,7 @@ body[data-densidade=compacta] .card{padding:6px;margin:5px 0}body[data-densidade
 <p id="humano-status" aria-live="polite"></p>
 <div id="sumarizadora" class="card">
 <h3>🧠 Madame Sumarizadora — mastiga, analisa e resume a conversa</h3>
-<p>Uma IA da Sala lê a conversa acima e entrega o resumo: o que foi discutido, decisões, dúvidas abertas e próximo passo. Conversa grande é resumida em pedaços e depois junta tudo, dentro do teto. ⚠️ O log <b>sai do aparelho</b> pro provedor da madame escolhida, nos termos dela — sem chave, livro restrito ou documento pessoal na conversa. Modo restrito/Missão bloqueia. Resumo de IA não é prova: confira no log.</p>
+<p>Uma IA da Sala lê a conversa acima e entrega o resumo: o que foi discutido, decisões, dúvidas abertas e próximo passo. Conversa grande é resumida em pedaços e depois junta tudo, dentro do teto. ⚠️ Com madame de empresa, o log <b>sai do aparelho</b> pro provedor dela, nos termos dela — sem chave, livro restrito ou documento pessoal na conversa. Com a <b>madame local</b>, o resumo roda neste aparelho, sem fichinha (modelo pequeno pode errar). Modo restrito/Missão bloqueia empresa e libera só a local já baixada. Resumo de IA não é prova: confira no log.</p>
 <label>Quem resume<select id="sum-madame" aria-label="madame sumarizadora" style="width:100%;padding:14px;font:inherit"></select></label>
 <label>Teto de chamadas do resumo: <input id="sum-teto" type="number" value="3" min="1" max="10" style="width:80px"></label>
 <button id="sum-resumir" type="button">🧠 Resumir a conversa</button>
@@ -89,6 +89,23 @@ body[data-densidade=compacta] .card{padding:6px;margin:5px 0}body[data-densidade
 <p id="mula-status" aria-live="polite"></p>
 </div>
 <p id="madames-logadas" aria-live="polite"><b>Madames logadas:</b> nenhuma ainda.</p>
+<button id="madame-local-abrir" type="button" style="width:100%;font-size:1.25em;padding:18px;background:#15803d">🆓 De graça, sem fichinha — madame local no seu aparelho</button>
+<div id="madame-local" class="card" hidden>
+<h3>🆓 Madame Local — IA gratuita no seu computador/celular</h3>
+<p>Roda <b>neste aparelho</b> (WebGPU), sem chave e <b>sem gastar fichinha</b>: conversa e faz resumo local. Desligada até você confirmar o download. Modelo pequeno erra mais e pode escrever português fraco — qualidade honesta, sem promessa. Erro dela nunca chama API de empresa escondido.</p>
+<label>Escolha o modelo (um por vez; comece pelo menor)<select id="madame-local-modelo" style="width:100%;padding:14px;font:inherit">
+<option value="smollm2-360m" selected>Pequeno — SmolLM2 360M · download ~210 MB · memória ~376 MB · Apache-2.0</option>
+<option value="qwen2.5-0.5b">Médio — Qwen2.5 0.5B · download ~270 MB · memória ~945 MB · Apache-2.0</option>
+<option value="qwen2.5-1.5b">Grande — Qwen2.5 1.5B · download ~880 MB · memória ~1,6 GB · Apache-2.0</option>
+</select></label>
+<p id="madame-local-info" aria-live="polite">Padrão: o menor modelo. Aparelho fraco pode ficar lento, esquentar ou fechar a aba — sem promessa pra celular fraco.</p>
+<button id="madame-local-detectar" type="button">🔎 Ver se este aparelho aguenta (sem baixar nada)</button>
+<button id="madame-local-baixar" type="button" style="background:#15803d">⬇ Baixar e ligar a madame local</button>
+<button id="madame-local-apagar" type="button" style="background:#b91c1c">🗑 Apagar cache do modelo local</button>
+<label><input type="checkbox" id="madame-local-usar" disabled> <b>Usar a madame local na conversa e no resumo</b> (só liga depois de baixar/carregar)</label>
+<p id="madame-local-status" aria-live="polite">Madame local desligada. Nada foi baixado.</p>
+<p>Guia simples: <a href="docs/tutorial-modelo-local.md">docs/tutorial-modelo-local.md</a>. Depois do download, a geração local funciona offline pelo cache do navegador; apagar o cache pede download de novo.</p>
+</div>
 <button id="tirar-chaves-ruins" type="button" style="width:100%;font-size:1.15em;padding:16px">🧹 Tirar chaves que não funcionam</button><p id="tirar-chaves-status" aria-live="polite"></p>
 <div class="row"><button id="abrir-chaves" type="button">🔑 Colocar APIs</button><button id="abrir-tutorial" type="button">📖 Tutorial rápido</button></div>
 <button id="ask">▶ Abrir a sala: elas conversam sozinhas</button>
@@ -100,7 +117,7 @@ body[data-densidade=compacta] .card{padding:6px;margin:5px 0}body[data-densidade
 <label><b>Ficha de dúvida</b> (opcional) (pergunta exata; sem chave, sem livro restrito, sem documento pessoal)
 <textarea id="ficha" rows="4" placeholder="DÚVIDA: …&#10;FATO: …&#10;HIPÓTESE: …&#10;O QUE REPROVA: …"></textarea></label>
 <p id="aviso-fronteira" role="note"><b>⚠️ Fronteira de dados:</b> “local-first” aqui quer dizer sem servidor nosso e chave no seu aparelho — <b>não</b> quer dizer que nada sai. Cada fala/assunto/ficha vai pro provedor da madame que você logou, nos termos dele. Copiar o log e colar em outra IA (ex.: Muse) é <b>outro envio a terceiro</b>: confira/edite o rascunho antes, sem chave, livro restrito ou documento pessoal. Alma = memória local, não consciência.</p>
-<label><input type="checkbox" id="modo-restrito"> <b>Modo restrito/Missão: nada sai do aparelho</b> — com ele ligado, as madames externas não chamam API nenhuma (conversa e benchmark bloqueados).</label>
+<label><input type="checkbox" id="modo-restrito"> <b>Modo restrito/Missão: nada sai do aparelho</b> — com ele ligado, as madames externas não chamam API nenhuma; só a madame local já baixada pode conversar/resumir no aparelho.</label>
 <button id="edit-log" type="button">✏️ Editar log antes de copiar</button>
 <button id="export-log">⬇ Baixar log (.md)</button>
 <button id="export-log-txt">⬇ Baixar log (.txt)</button>
@@ -136,6 +153,7 @@ body[data-densidade=compacta] .card{padding:6px;margin:5px 0}body[data-densidade
 <textarea id="keys" rows="3" placeholder="sambanova:…&#10;cerebras:…&#10;openrouter:…"></textarea></details>
 <details id="provedor-proprio"><summary>🏢 Seu provedor próprio — entre com o seu negócio</summary>
 <p>Tem sua empresa, seu servidor ou uma IA que não está na lista? Ponha aqui: nome, endereço, modelo e <b>sua</b> chave — sem chave pública, ninguém entra com a chave de outro. Precisa ser API <b>OpenAI-compatível</b> (<code>/chat/completions</code>). ⚠️ <b>Os dados saem do aparelho</b> pro endereço que você pôs, nos termos dele: confira o endereço antes, não use com livro restrito nem documento pessoal. Se o navegador bloquear (CORS), a Sala diz, sem fingir chamada.</p>
+<p>Guia pra baixar: <a href="docs/tutorial-modelo-local.md">docs/tutorial-modelo-local.md</a> · <a href="docs/api-local-computador-celular.md">docs/api-local-computador-celular.md</a>.</p>
 <label>Nome do seu provedor<input id="proprio-nome" autocomplete="off" placeholder="Ex.: Minha Empresa IA"></label>
 <label>Apelido na sala<input id="proprio-apelido" autocomplete="off" placeholder="Ex.: Madame Minha Empresa"></label>
 <label>Base URL (OpenAI-compatível)<input id="proprio-base" autocomplete="off" placeholder="https://api.suaempresa.com/v1"></label>
@@ -253,7 +271,7 @@ body[data-densidade=compacta] .card{padding:6px;margin:5px 0}body[data-densidade
 <label><input type="checkbox" id="musicOn" checked> Música Rubik's Cube Human Rights ON/OFF</label>
 <div id="music" role="region" aria-label="Música: Rubik's Cube Human Rights"></div></section></details><p>Tickets vistos todo dia ~9h44 (Brasília)</p><button id="ticket" class="ticket-principal" type="button">❌ Não funcionou? Clique aqui</button><div class="ticket-secundarios"><a class="btn-link" href="https://github.com/gucras0/sala-de-agentes/issues" target="_blank" rel="noopener">👀 Ver tickets</a> <button id="sugerir-rodape" class="btn-link sugerir" type="button">💡 Sugerir ideia</button></div><label><input type="checkbox" id="sala-diag-plugin" checked> Plugin de diagnóstico no ticket (versão, etapa, erro e faixas do aparelho — sem chave, sem conversa)</label><label><input type="checkbox" id="sala-sem-gravar"> Não gravar: ticket sem diagnóstico</label></footer>
 <div id="barra-fixa"><button id="copy-log-fixo" type="button">📋 Copiar log</button><button id="tela-cheia-fixo" type="button">⛶ Tela cheia</button></div>
-<script type="module" src="assets/i18n-chat.js?v=labs115"></script><script type="module" src="assets/chat.js?v=labs115"></script>
-<script type="module" src="assets/benchmark-pagina.js?v=labs115"></script><script type="module" src="assets/reprise.js?v=labs115"></script>
+<script type="module" src="assets/i18n-chat.js?v=labs117"></script><script type="module" src="assets/chat.js?v=labs117"></script>
+<script type="module" src="assets/benchmark-pagina.js?v=labs117"></script><script type="module" src="assets/reprise.js?v=labs117"></script>
 <script type="module">import{contadorVisitas}from"./assets/visitas.js";contadorVisitas("sala",document.querySelector("[data-visitas]"));</script>
 </body></html>

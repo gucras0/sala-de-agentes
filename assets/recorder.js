@@ -3,13 +3,14 @@
 // mock. Requisição útil ≠ fala útil (batch 1 chamada/3 vozes =
 // úteis 1, falas 3); vazio/formato/eco/cota/erro são desperdício
 // separado; retomada conta à parte e dentro do teto.
-import { novidadeFala } from './fichinhas.js?v=labs115';
+import { novidadeFala } from './fichinhas.js?v=labs117';
 
 export function criarRecorderDebate({inicio=Date.now()}={}){
   const estado={inicio,reqUteis:0,falasUteis:0,desperdicioCota:0,
     desperdicioErro:0,desperdicioEco:0,retomadas:0,erros:0,eco:false,
     promptChars:0,respostaChars:0,tokensReais:0,tokensCache:0,
     tokensPromptReais:0,tokensRespostaReais:0,chamadasComUso:0,
+    chamadasLocais:0,tokensLocaisReais:0,promptCharsLocais:0,respostaCharsLocais:0,
     said:[],historicoNovidade:[]};
   const registrarVoz=(texto)=>{
     estado.historicoNovidade.push(novidadeFala(texto,estado.said));
@@ -21,7 +22,14 @@ export function criarRecorderDebate({inicio=Date.now()}={}){
     get historicoNovidade(){return estado.historicoNovidade;},
     // Uso real da API quando informado; sem uso, chars p/ estimativa
     // rotulada (nunca mistura os dois na mesma chamada).
-    registrarUso({uso=null,prompt='',texto=''}={}){
+    registrarUso({uso=null,prompt='',texto='',local=false}={}){
+      // Madame local à parte (labs117): geração no aparelho não é
+      // requisição de API nem token cobrado; benchmark separa.
+      if(local){ estado.chamadasLocais++;
+        if(uso?.totalTokens!=null)estado.tokensLocaisReais+=uso.totalTokens;
+        else{ estado.promptCharsLocais+=String(prompt||'').length;
+          estado.respostaCharsLocais+=String(texto||'').length; }
+        return; }
       if(uso?.totalTokens!=null){
         estado.tokensReais+=uso.totalTokens;
         estado.tokensCache+=uso.cachedTokens||0;
@@ -61,7 +69,9 @@ export function criarRecorderDebate({inicio=Date.now()}={}){
         tokensCache:estado.tokensCache,
         tokensPromptReais:estado.tokensPromptReais,
         tokensRespostaReais:estado.tokensRespostaReais,
-        chamadasComUso:estado.chamadasComUso,
+        chamadasComUso:estado.chamadasComUso,chamadasLocais:estado.chamadasLocais,
+        tokensLocaisReais:estado.tokensLocaisReais,promptCharsLocais:estado.promptCharsLocais,
+        respostaCharsLocais:estado.respostaCharsLocais,
         tempoMs:Math.max(0,agora-estado.inicio),
         novidades:[...estado.historicoNovidade],
         erros:estado.erros,eco:estado.eco};

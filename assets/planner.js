@@ -3,8 +3,8 @@
 // estado; teste injeta mock. Coordenador aqui NÃO chama API: é regra
 // local determinística, zero fichinha. Message pool = histórico
 // compartilhado; rodada cega só muda visibilidade, nunca nº chamadas.
-import { PADRAO_ECONOMIA, chamadasPlanejadasEconomia, novidadeFala, LIMIAR_NOVIDADE, preflightCapLocal, CAP_DIA_PADRAO, CAP_JANELA_PADRAO } from './fichinhas.js?v=labs115';
-import { parseBatch, planejadasBatch, escolherBatch } from './batch-rodada.js?v=labs115';
+import { PADRAO_ECONOMIA, chamadasPlanejadasEconomia, novidadeFala, LIMIAR_NOVIDADE, preflightCapLocal, CAP_DIA_PADRAO, CAP_JANELA_PADRAO } from './fichinhas.js?v=labs117';
+import { parseBatch, planejadasBatch, escolherBatch } from './batch-rodada.js?v=labs117';
 
 const clamp=(v,min,max,padrao)=>Math.min(max,Math.max(min,+v||padrao));
 // Grupo = bolso: empresa+endpoint custom. Chave nunca entra aqui.
@@ -30,21 +30,27 @@ export function planejarConversa({logadas=[],rodadas,teto,orcamentoDia=0,orcamen
     if(!orcamentosBolso&&gruposDisp.size===1&&(+orcamentoDia||0)>0)return +orcamentoDia;
     return null;
   };
+  // Madame local (labs117): geração no aparelho, zero API/fichinha.
+  // Conta no teto de gerações da conversa, mas NUNCA no cap de bolso
+  // nem no breaker de janela (esses protegem cota de empresa).
+  const ehLocal=(idx)=>!!(lista[idx]?.local||lista[idx]?.provider==='local-webllm');
   const distribuir=(disp,usarBatch)=>{
-    const porBolso={}; let total=0;
+    const porBolso={}; let total=0,totalApi=0,totalLocal=0;
+    const contar=(idx)=>{ total++; if(ehLocal(idx))totalLocal++;
+      else{ totalApi++; const g=grupoMadame(lista[idx]); porBolso[g]=(porBolso[g]||0)+1; } };
     if(usarBatch){
       for(let rodada=0;rodada<r&&total<t;rodada++){
         const idx=escolherBatch(lista.length,rodada,i=>disp.includes(i));
         if(idx<0)break;
-        const g=grupoMadame(lista[idx]); porBolso[g]=(porBolso[g]||0)+1; total++;
+        contar(idx);
       }
     }else{
       outer:for(let rodada=0;rodada<r;rodada++)for(const idx of disp){
         if(total>=t)break outer;
-        const g=grupoMadame(lista[idx]); porBolso[g]=(porBolso[g]||0)+1; total++;
+        contar(idx);
       }
     }
-    return {porBolso,total};
+    return {porBolso,total,totalApi,totalLocal};
   };
   const bolsosBloqueados=[]; const foraCap=[];
   let usarBatch=!!batch&&disponiveis.length>1;
@@ -65,18 +71,18 @@ export function planejarConversa({logadas=[],rodadas,teto,orcamentoDia=0,orcamen
     usarBatch=!!batch&&disponiveis.length>1;
     dist=distribuir(disponiveis,usarBatch);
   }
-  const planejadas=dist.total;
+  const planejadas=dist.total, planejadasApi=dist.totalApi, planejadasLocal=dist.totalLocal;
   const grupos=new Set(disponiveis.map(i=>grupoMadame(lista[i])));
   // Breaker de janela é do aparelho (anti-loop): planned total que
   // não cabe na janela bloqueia a conversa com 0 chamadas.
-  const preflightJanela=preflightCapLocal({hoje:0,planejadas,tetoDia:Number.MAX_SAFE_INTEGER,usadasJanela,capJanela});
+  const preflightJanela=preflightCapLocal({hoje:0,planejadas:planejadasApi,tetoDia:Number.MAX_SAFE_INTEGER,usadasJanela,capJanela});
   const bloqueioCap=!preflightJanela.ok?'cap-janela'
     :(disponiveis.length===0&&bolsosBloqueados.length?'cap-dia':null);
   const avisosCap80=Object.entries(dist.porBolso).flatMap(([grupo,planejadasBolso])=>{
     const hoje=hojeBolso(grupo);
     return hoje!=null&&hoje+planejadasBolso>=capDia*0.8
       ?[{grupo,hoje,planejadasBolso,capDia,percentual:Math.round((hoje+planejadasBolso)/capDia*100),bloqueia:false}]:[];});
-  return {rodadas:r,teto:t,batch:usarBatch,planejadas,disponiveis,avisosCap80,
+  return {rodadas:r,teto:t,batch:usarBatch,planejadas,planejadasApi,planejadasLocal,disponiveis,avisosCap80,
     fora:[...fora,...foraCap],foraCap,bolsosBloqueados,
     planejadasPorBolso:dist.porBolso,
     grupos:[...grupos],outraEmpresa:grupos.size>1,
@@ -146,7 +152,7 @@ export function simularCascataMock({itens=[],limiar=LIMIAR_NOVIDADE}={}){
 }
 
 
-// Baseline afiada (mock, correção labs115): A NÃO é custo de
+// Baseline afiada (mock, correção labs116): A NÃO é custo de
 // coordenação — mesmo teto produz falas desiguais (única 1 × debate
 // 3), então +2 é custo de PRODUZIR falas. Coordenação só no B,
 // igualando falas. Debate da Sala é SEQUENCIAL, não partição

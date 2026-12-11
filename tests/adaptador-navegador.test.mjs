@@ -14,7 +14,7 @@ await assert.rejects(() => callProvider({ provider: 'claude', apiKey: 'k', model
   fetchImpl: async () => { throw new TypeError('Failed to fetch'); } }), /bloqueio CORS/);
 // LAN http: conteúdo misto dito na mensagem
 await assert.rejects(() => callProvider({ provider: 'ollama', apiKey: '', model: 'm', endpoint: 'http://192.168.0.9:11434/v1/chat/completions', prompt: 'oi',
-  fetchImpl: async () => { throw new TypeError('Failed to fetch'); } }), /conteúdo misto/);
+  fetchImpl: async () => { throw new TypeError('Failed to fetch'); } }), /mesmo Wi-Fi/);
 // teto por empresa: parâmetro gigante não vira 400 no Claude
 let body;
 await callProvider({ provider: 'claude', apiKey: 'k', model: 'm', prompt: 'oi', maxTokens: 200000,

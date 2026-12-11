@@ -1,4 +1,5 @@
 import assert from 'node:assert';import{readFileSync}from'node:fs';
+const baseChatKeys=Object.keys(JSON.parse(readFileSync('assets/i18n-chat/pt.json','utf8'))).length;
 const langs=['pt','gn','en','es','fr','ar','da','de','zh','ja','ru','sl','uk','az','it','rm','fa','af','zu','xh','id','eo','sv','ga','jv','zh-TW','hi','ko','tr','vi','th','pl','nl','he','tup','sux','ms'];
 const pt=JSON.parse(readFileSync('assets/i18n-chat/pt.json','utf8'));
 // toda string visível estática do chat.html tem chave no dicionário
@@ -12,7 +13,7 @@ for(const raw of texts){
 const campo=['🧹 Limpar diálogo','Limpar diálogo apaga a conversa da tela e a guardada neste aparelho. Não apaga suas chaves, o assunto nem o ZIP colocado.','Você entra na conversa','🙋 Entrar na conversa e continuar','📋 Copiar texto','📌 Colar texto','🗑 Apagar tudo','🗜 Colocar ZIP pras madames analisarem','🐴 Mula de código — contexto igual pra todas','Usar a mula nesta rodada','📋 Copiar esta mensagem','🧹 Tirar chaves que não funcionam'];
 for(const l of langs){
  const d=JSON.parse(readFileSync(`assets/i18n-chat/${l}.json`,'utf8'));
- assert.equal(Object.keys(d).length,874,l);
+ assert.equal(Object.keys(d).length,baseChatKeys,l);
  if(l!=='pt')for(const k of campo)if(!(l==='es'&&k==='📋 Copiar texto'))assert.notEqual(d[k],k,l+' vazou '+k);
  const e=JSON.parse(readFileSync(`assets/i18n/${l}.json`,'utf8'));
  assert.ok(Object.keys(e).length>0,l+' escola');
