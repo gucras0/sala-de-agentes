@@ -1,12 +1,12 @@
 # Ruang Agen
 
-> **Versi pungkasan labs96 — Sala de Agentes diterbitake ing 37 basa. Android diuji ing lapangan tartamtu, durung divalidasi kanthi lengkap.**
+> **Versi pungkasan labs101 — Sala de Agentes diterbitake ing 37 basa. Android diuji ing lapangan tartamtu, durung divalidasi kanthi lengkap.**
 
 [pt](README.md) · [gn](README.gn.md) · [en](README.en.md) · [es](README.es.md) · [fr](README.fr.md) · [ar](README.ar.md) · [da](README.da.md) · [de](README.de.md) · [zh](README.zh.md) · [ja](README.ja.md) · [ru](README.ru.md) · [sl](README.sl.md) · [uk](README.uk.md) · [az](README.az.md) · [it](README.it.md) · [rm](README.rm.md) · [fa](README.fa.md) · [af](README.af.md) · [zu](README.zu.md) · [xh](README.xh.md) · [id](README.id.md) · [eo](README.eo.md) · [sv](README.sv.md) · [ga](README.ga.md) · [jv](README.jv.md) · [zh-TW](README.zh-TW.md) · [hi](README.hi.md) · [ko](README.ko.md) · [tr](README.tr.md) · [vi](README.vi.md) · [th](README.th.md) · [pl](README.pl.md) · [nl](README.nl.md) · [he](README.he.md) · [tup](README.tup.md) · [sux](README.sux.md) · [ms](README.ms.md)
 
 **Sekolah AI ing browser: sing murah ngrampungake sing prasaja, sing kuwat nglatih sing ringkih nganggo konten sampeyan. Ngirit token sampeyan.**
 
-Lisensi AGPL-3.0-or-later · 37 basa · versi labs96 · sumber terbuka
+Lisensi AGPL-3.0-or-later · 37 basa · versi labs101 · sumber terbuka
 
 ## [▶ Gunakake saiki](https://gucras0.github.io/sala-de-agentes/)
 
@@ -81,7 +81,7 @@ Proyek Rubik's Cube Human Rights. Kode terbuka.
 
 ## Watesan jujur lan cara nguji
 
-Situs ?v=labs96, 37 basa. Perangkat lunak siap diuji komunitas: masang paket ing mesin tenanan lan nguji kanthi kunci tenanan ing Android isih uji komunitas — rusak, bukak tiket kanthi piranti + langkah papan mandhege. Paket lepas, tanpa repositori APT/OBS lan tanpa tandha tangan Windows/Apple. Android/iOS: ing browser, tanpa masang. TempleOS tetep ing njaba: ora duwe jaringan.
+Situs ?v=labs101, 37 basa. Perangkat lunak siap diuji komunitas: masang paket ing mesin tenanan lan nguji kanthi kunci tenanan ing Android isih uji komunitas — rusak, bukak tiket kanthi piranti + langkah papan mandhege. Paket lepas, tanpa repositori APT/OBS lan tanpa tandha tangan Windows/Apple. Android/iOS: ing browser, tanpa masang. TempleOS tetep ing njaba: ora duwe jaringan.
 
 ## Roadmap
 
@@ -122,8 +122,8 @@ Situs ?v=labs96, 37 basa. Perangkat lunak siap diuji komunitas: masang paket ing
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
 - Qwen (Alibaba)
-<!-- labs96-i18n -->
-## 💬 Ruange para madame — labs96
+<!-- labs101-i18n -->
+## 💬 Ruange para madame — labs101
 
 [chat.html](https://gucras0.github.io/sala-de-agentes/chat.html) · [📖 Tutorial Google — kunci gratis lan Ruang kabeh, langkah-langkah ing HP](docs/i18n/jv.md) · [CHANGELOG.jv.md](CHANGELOG.jv.md)
 

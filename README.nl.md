@@ -1,12 +1,12 @@
 # Agentenklas
 
-> **Finale versie labs96 — Agentenzaal gepubliceerd in 37 talen. Android getest in specifiek veldwerk, niet volledig gevalideerd.**
+> **Finale versie labs101 — Agentenzaal gepubliceerd in 37 talen. Android getest in specifiek veldwerk, niet volledig gevalideerd.**
 
 [pt](README.md) · [gn](README.gn.md) · [en](README.en.md) · [es](README.es.md) · [fr](README.fr.md) · [ar](README.ar.md) · [da](README.da.md) · [de](README.de.md) · [zh](README.zh.md) · [ja](README.ja.md) · [ru](README.ru.md) · [sl](README.sl.md) · [uk](README.uk.md) · [az](README.az.md) · [it](README.it.md) · [rm](README.rm.md) · [fa](README.fa.md) · [af](README.af.md) · [zu](README.zu.md) · [xh](README.xh.md) · [id](README.id.md) · [eo](README.eo.md) · [sv](README.sv.md) · [ga](README.ga.md) · [jv](README.jv.md) · [zh-TW](README.zh-TW.md) · [hi](README.hi.md) · [ko](README.ko.md) · [tr](README.tr.md) · [vi](README.vi.md) · [th](README.th.md) · [pl](README.pl.md) · [nl](README.nl.md) · [he](README.he.md) · [tup](README.tup.md) · [sux](README.sux.md) · [ms](README.ms.md)
 
 **AI-school in de browser: de goedkope lost het eenvoudige op, de sterke traint de zwakke op jouw inhoud. Bespaart je tokens.**
 
-AGPL-3.0-or-later-licentie · 37 talen · versie labs96 · open source
+AGPL-3.0-or-later-licentie · 37 talen · versie labs101 · open source
 
 ## [▶ Nu gebruiken](https://gucras0.github.io/sala-de-agentes/)
 
@@ -81,7 +81,7 @@ Een project van Rubik's Cube Human Rights. Open source.
 
 ## Eerlijke beperkingen en hoe te testen
 
-Site ?v=labs96, 37 talen. Software klaar voor de community om te testen: de pakketten op een echte machine installeren en met een echte sleutel op Android testen is nog communitytest — kapot, open een ticket met apparaat + stap waar het stopte. Losse pakketten, geen APT/OBS-repository en geen Windows/Apple-handtekening. Android/iOS: in de browser, zonder te installeren. TempleOS bleef buiten: het heeft geen netwerk.
+Site ?v=labs101, 37 talen. Software klaar voor de community om te testen: de pakketten op een echte machine installeren en met een echte sleutel op Android testen is nog communitytest — kapot, open een ticket met apparaat + stap waar het stopte. Losse pakketten, geen APT/OBS-repository en geen Windows/Apple-handtekening. Android/iOS: in de browser, zonder te installeren. TempleOS bleef buiten: het heeft geen netwerk.
 
 ## Roadmap
 
@@ -122,8 +122,8 @@ Site ?v=labs96, 37 talen. Software klaar voor de community om te testen: de pakk
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
 - Qwen (Alibaba)
-<!-- labs96-i18n -->
-## 💬 Kamer van de dames — labs96
+<!-- labs101-i18n -->
+## 💬 Kamer van de dames — labs101
 
 [chat.html](https://gucras0.github.io/sala-de-agentes/chat.html) · [📖 Google-handleiding — gratis sleutel en hele Kamer, stap voor stap op telefoon](docs/i18n/nl.md) · [CHANGELOG.nl.md](CHANGELOG.nl.md)
 
