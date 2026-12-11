@@ -21,8 +21,8 @@ assert.equal(guard({PERMISSAO_EQUIPE_LIBERA:'sim',ADMIN_NICK:'a',IRC_NICK:'b-bot
 // tela: link real, sem conexão automática de agente
 const html=readFileSync(new URL('../chat.html',import.meta.url),'utf8');
 assert.match(html,/web\.libera\.chat\/##sala-de-agentes/);
-assert.match(html,/labs55/);
+assert.match(html,/labs56/);
 const bot=readFileSync(new URL('../irc/bot.mjs',import.meta.url),'utf8');
 assert.match(bot,/MODE '\+env\.IRC_NICK\+' \+B/);
 assert.ok(bot.indexOf("+B")<bot.indexOf("JOIN '+CHANNEL"),'+B antes de entrar');
-console.log('chat-irc-libera-labs55 ok');
+console.log('chat-irc-libera-labs56 ok');

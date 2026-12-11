@@ -2,10 +2,10 @@
 // Rede de IA só pelo ponto único (callProvider/assertEgressUrl em
 // escola.js). GitHub: só api.github.com/raw.githubusercontent.com,
 // com o token da pessoa, pra ler arquivo do repo dela.
-import { PROVIDERS, detectProvider, stripProviderHint, callProvider } from './escola.js?v=labs55';
-import { createVoxelWorld, setVoxel, drawVoxels } from './voxel.js?v=labs55';
-import { IRC_TOPIC, IRC_STAFF_REQUEST, ircSetupCommands } from './irc.js?v=labs55';
-export const CHAT_VERSION='labs55';
+import { PROVIDERS, detectProvider, stripProviderHint, callProvider } from './escola.js?v=labs56';
+import { createVoxelWorld, setVoxel, drawVoxels } from './voxel.js?v=labs56';
+import { IRC_TOPIC, IRC_STAFF_REQUEST, ircSetupCommands } from './irc.js?v=labs56';
+export const CHAT_VERSION='labs56';
 
 export function parsePool(text){
   const out=[];
@@ -16,7 +16,7 @@ export function parsePool(text){
   }
   return out;
 }
-// Tela labs55: um campo de API por madame, apelido próprio.
+// Tela labs56: um campo de API por madame, apelido próprio.
 // Campo vazio não entra; apelido repetido ganha número; chave em
 // campo conhecido entra mesmo se o formato não denuncia a empresa.
 export function collectAgents(rows=[],extraText=''){
@@ -51,9 +51,35 @@ export function parseConclusion(text){
  const m=String(text||'').match(/CONCLUSAO:\s*(resolvido|nao resolvido|medir no aparelho|decisao do gustavo)/i);
  return m?normalizeText(m[1]):null;
 }
-export function exportLogMarkdown(log=[],ficha=''){
- const lines=['# Sala de Agentes — registro da conversa','', '## Ficha de dúvida', String(ficha||'(sem ficha)'),'', '## Quem disse o quê'];
- for(const m of log)lines.push(`- <${m.author}> ${m.text}`);
+// Log labs56: formato único que o Gustavo copia e cola pra Muse
+// ler. Cabeçalho sem chave, turnos numerados, teto/parada/conclusão
+// e palavra final — se a palavra final não veio, o log veio cortado.
+export function exportLogMarkdown(log=[],ficha='',meta={}){
+ if(ficha&&typeof ficha==='object'){meta=ficha;ficha=meta.ficha||'';}
+ const clean=s=>sanitizeTicket(String(s??'')).trim();
+ const agentes=(meta.agentes||[]).map(a=>clean(a.nick||a.name||'agente')+(a.name&&a.nick&&a.name!==a.nick?' ('+clean(a.name)+')':'')).filter(Boolean);
+ const concl=clean(meta.conclusao||'')||(()=>{for(const m of [...log].reverse()){const c=parseConclusion(m.text);if(c)return c;}return '';})();
+ const lines=[
+ '# Sala de Agentes — log das madames','',
+ '> Gustavo: copie este log inteiro e cole pra Muse. Muse: leia o cabeçalho, os turnos numerados e a conclusão/dúvida; separe fato×relato×hipótese, confira no código/medição e diga o próximo passo único. Consenso das madames não é prova.','',
+ '## Cabeçalho',
+ '- Versão: '+clean(meta.versao||CHAT_VERSION),
+ '- Data/hora: '+clean(meta.quando||'(não registrada)'),
+ '- Assunto: '+(clean(meta.assunto||'')||'(sem assunto inicial)'),
+ '- Agentes (sem chaves): '+(agentes.length?agentes.join(' · '):'(não registrados)'),
+ '- Teto: rodadas '+(meta.rodadas??'?')+' · chamadas planejadas '+(meta.planejadas??'?')+' de teto '+(meta.teto??'?')+' · chamadas feitas '+(meta.chamadas??'?'),
+ '- Parada: '+clean(meta.parada||'conversa ainda aberta ou parada não registrada'),
+ '- Conclusão/dúvida: '+(concl||'não fechada — dúvida continua aberta'),'',
+ '## Ficha de dúvida',clean(ficha)||'(sem ficha)','',
+ '## Turnos (quem disse o quê)'];
+ if(!log.length)lines.push('(nenhum turno ainda)');
+ log.forEach((m,i)=>{
+   const tipo=m.kind==='ia'?'IA':m.kind==='sistema'?'sistema':'humano';
+   const hora=m.ts?new Date(m.ts).toISOString().slice(11,16)+' UTC ':'';
+   const texto=clean(m.text).split('\n').join('\n   ');
+   lines.push(`${i+1}. [${tipo}] ${hora}<${clean(m.author)||'?'}> ${texto}`);
+ });
+ lines.push('','## Fim do log','SALA-LOG-FIM '+clean(meta.versao||CHAT_VERSION));
  return lines.join('\n')+'\n';
 }
 export function chatPrompt(log, persona, code, filename, ficha=''){
@@ -278,6 +304,8 @@ if(typeof document!=='undefined'){
   const $=id=>document.getElementById(id);
   let log=[]; try{log=JSON.parse(localStorage.getItem('sala-chat-log')||'[]');}catch{}
   let running=false;
+  let sessao={}; try{sessao=JSON.parse(localStorage.getItem('sala-chat-meta')||'{}');}catch{}
+  const saveSessao=()=>{try{localStorage.setItem('sala-chat-meta',JSON.stringify(sessao));}catch{}};
   const saveLog=()=>{try{localStorage.setItem('sala-chat-log',JSON.stringify(log.slice(-200)));}catch{}};
   function say(author,text,kind='humano'){ log.push({author,text,kind,ts:Date.now()}); saveLog(); render(); }
   function render(){
@@ -309,28 +337,30 @@ if(typeof document!=='undefined'){
     const planned=Math.min(maxCalls,rounds*p.length);
     if(!confirm(`As madames vão conversar: até ${planned} chamada(s) (${p.length} IA(s) × ${rounds} rodada(s), teto ${maxCalls}). Cada chamada gasta token da sua chave. Começar?`))return;
     const assunto=($('assunto')?.value||'').trim();
+    sessao={versao:CHAT_VERSION,quando:new Date().toISOString(),assunto,ficha:($('ficha')?.value||'').trim(),agentes:p.map(k=>({nick:k.nick||k.name,name:k.name})),rodadas:rounds,planejadas:planned,teto:maxCalls,chamadas:0,parada:'conversando…',conclusao:''}; saveSessao();
     if(assunto&&log[log.length-1]?.text!==assunto)say($('nick').value||'gustavo',assunto);
     running=true; stopRequested=false; $('ask').disabled=true; if($('stop'))$('stop').disabled=false;
     let calls=0; const said=[];
     outer:
     for(let r=0;r<rounds;r++) for(const k of p){
-      if(stopRequested){ say('sistema','parado por você — nenhuma chamada nova saiu','sistema'); break outer; }
-      if(calls>=maxCalls){ say('sistema',`teto de ${maxCalls} chamada(s) atingido — conversa parada pelo freio`,'sistema'); break outer; }
-      calls++;
+      if(stopRequested){ sessao.parada='parado pelo Gustavo (Parar tudo)'; saveSessao(); say('sistema','parado por você — nenhuma chamada nova saiu','sistema'); break outer; }
+      if(calls>=maxCalls){ sessao.parada='teto de chamadas atingido'; saveSessao(); say('sistema',`teto de ${maxCalls} chamada(s) atingido — conversa parada pelo freio`,'sistema'); break outer; }
+      calls++; sessao.chamadas=calls; saveSessao();
       say('sistema',`chamada ${calls}/${planned}: ${k.nick||k.name} está digitando… (gasta token da sua chave)`,'sistema');
       try{
         const text=await callProvider({provider:k.provider,apiKey:k.key,prompt:chatPrompt(log,k.nick||k.name,$('editor').value,$('filename').value,(assunto?'Assunto inicial: '+assunto+'\n\n':'')+($('ficha')?.value||'')),maxTokens:2000});
-        if(isEcho(text,said)){ say('sistema',`${k.nick||k.name} repetiu o anterior (eco) — conversa parada pelo anti-eco`,'sistema'); break outer; }
+        if(isEcho(text,said)){ sessao.parada='anti-eco: repetiu o anterior'; saveSessao(); say('sistema',`${k.nick||k.name} repetiu o anterior (eco) — conversa parada pelo anti-eco`,'sistema'); break outer; }
         said.push(text); say(k.nick||k.name,text,'ia');
         const code=extractCode(text);
         if(code){ $('proposal').value=code; $('apply').disabled=false; say('sistema',`${k.nick||k.name} propôs código novo — confira e aperte Aplicar se quiser`,'sistema'); }
         const iface=extractInterface(text);
         if(iface&&/```interface/.test(text)){ $('iface-proposal').value=JSON.stringify(iface,null,2); say('sistema',`${k.nick||k.name} propôs interface — confira e aperte Prévia`,'sistema'); }
         const concl=parseConclusion(text);
-        if(concl==='resolvido'){ say('sistema','conclusão: resolvido na conversa — prova de verdade ainda é medição/teste, consenso não é prova','sistema'); break outer; }
-        if(concl==='medir no aparelho'||concl==='decisao do gustavo'){ say('sistema','conclusão: '+concl+' — cadeia para aqui, não gasta mais fichinha','sistema'); break outer; }
+        if(concl==='resolvido'){ sessao.conclusao='resolvido (na conversa; prova ainda é medição/teste)'; sessao.parada='conclusão resolvido'; saveSessao(); say('sistema','conclusão: resolvido na conversa — prova de verdade ainda é medição/teste, consenso não é prova','sistema'); break outer; }
+        if(concl==='medir no aparelho'||concl==='decisao do gustavo'){ sessao.conclusao=concl; sessao.parada='conclusão: '+concl; saveSessao(); say('sistema','conclusão: '+concl+' — cadeia para aqui, não gasta mais fichinha','sistema'); break outer; }
       }catch(e){ say('sistema','erro '+(k.nick||k.name)+': '+e.message,'sistema'); }
     }
+    if(sessao.parada==='conversando…'){sessao.parada='rodadas completas sem conclusão fechada';saveSessao();}
     running=false; $('ask').disabled=false; if($('stop'))$('stop').disabled=true;
   }
   // Interface organizada pelo agente: prévia não salva, aplicar salva
@@ -375,7 +405,11 @@ if(typeof document!=='undefined'){
   $('msg').addEventListener('keydown',e=>{ if(e.key==='Enter')$('send').click(); });
   $('ask').onclick=askAll;
   if($('stop'))$('stop').onclick=()=>{ stopRequested=true; say('sistema','parar pedido — a chamada que já saiu pode terminar, nenhuma nova sai','sistema'); };
-  if($('export-log'))$('export-log').onclick=()=>{ const md=sanitizeTicket(exportLogMarkdown(log,(($('assunto')?.value||'').trim()?'Assunto inicial: '+$('assunto').value.trim()+'\n\n':'')+($('ficha')?.value||''))); const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([md],{type:'text/markdown'})); a.download='sala-registro.md'; a.click(); };
+  const logAtual=()=>exportLogMarkdown(log,($('ficha')?.value||sessao.ficha||''),{...sessao,versao:CHAT_VERSION,assunto:($('assunto')?.value||'').trim()||sessao.assunto||'',agentes:(sessao.agentes&&sessao.agentes.length?sessao.agentes:pool().filter(k=>k.provider).map(k=>({nick:k.nick||k.name,name:k.name})))});
+  const baixarLog=(ext,tipo)=>{ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([logAtual()],{type:tipo})); a.download='sala-log-madames.'+ext; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); };
+  if($('export-log'))$('export-log').onclick=()=>baixarLog('md','text/markdown');
+  if($('export-log-txt'))$('export-log-txt').onclick=()=>baixarLog('txt','text/plain');
+  if($('copy-log'))$('copy-log').onclick=async()=>{ const md=logAtual(); try{ await navigator.clipboard.writeText(md); say('sistema','log copiado — agora cole pra Muse aqui no chat','sistema'); }catch{ const ta=document.createElement('textarea'); ta.value=md; document.body.append(ta); ta.select(); try{document.execCommand('copy'); say('sistema','log copiado — agora cole pra Muse aqui no chat','sistema');}catch{ say('sistema','copiar automático falhou neste navegador — baixe o .md/.txt e mande o arquivo','sistema'); } ta.remove(); } };
   $('apply').onclick=()=>{ $('editor').value=$('proposal').value; $('apply').disabled=true; say('sistema','código aplicado no editor (ainda não salvo no GitHub)','sistema'); lines(); };
   // GitHub: ler arquivo do repo (público ou com token da pessoa).
   $('ghload').onclick=async()=>{

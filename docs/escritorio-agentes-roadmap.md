@@ -236,3 +236,6 @@ Sem implementar sem decisão do Gustavo.
 
 ## labs55 (11/12/2026)
 - [x] Tela simples pedida pelo Gustavo: campo separado por API com apelido de cada agente no topo, sala de chat com todos, assunto inicial puxado pela pessoa, elas conversam sozinhas com teto/anti-eco/parar tudo/registro. Android pendente de campo dele.
+
+## labs56 (11/12/2026)
+- [x] Log das madames em formato único copiável/exportável (.md/.txt) pra Gustavo colar pra Muse ler: cabeçalho versão/assunto/agentes sem chave/teto/parada/conclusão, turnos numerados, palavra final SALA-LOG-FIM. Android pendente de campo.

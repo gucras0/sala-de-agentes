@@ -45,7 +45,10 @@ body[data-densidade=compacta] .card{padding:6px;margin:5px 0}body[data-densidade
 <textarea id="ficha" rows="4" placeholder="DÚVIDA: …&#10;FATO: …&#10;HIPÓTESE: …&#10;O QUE REPROVA: …"></textarea></label>
 <button id="ask">▶ Abrir a sala: elas conversam sozinhas</button>
 <button id="stop" disabled>⏹ Parar tudo</button>
-<button id="export-log">⬇ Baixar registro (.md)</button>
+<button id="copy-log">📋 Copiar log pra colar pra Muse</button>
+<button id="export-log">⬇ Baixar log (.md)</button>
+<button id="export-log-txt">⬇ Baixar log (.txt)</button>
+<p><b>Pra Muse ler:</b> aperte “Copiar log”, cole inteiro na conversa com a Muse. Vai cabeçalho (versão, assunto, agentes sem chave, teto e parada), turnos numerados de quem disse o quê, conclusão/dúvida e a palavra final <code>SALA-LOG-FIM</code> — sem ela, o log veio cortado.</p>
 <p id="freios" aria-live="polite">Freios: teto de chamadas e rodadas abaixo; anti-eco para se repetir; “Parar tudo” impede a próxima chamada (a que já saiu pode terminar). Consenso de IA não é prova — quem decide é medição/Gustavo.</p>
 <details open><summary>Rodadas e teto (elas conversando entre si)</summary>
 <label>Rodadas: <input id="rounds" type="number" value="2" min="1" max="5" style="width:80px"></label>
@@ -105,7 +108,7 @@ body[data-densidade=compacta] .card{padding:6px;margin:5px 0}body[data-densidade
 
 
 <details><summary>Como funciona?</summary><div class="card"><p>Sem servidor: log e código ficam neste aparelho. Cada IA recebe só o log + código aberto, direto do seu navegador, com a sua chave.</p></div></details>
-<footer><p><span data-visitas aria-live="polite"></span></p><p>Sala de Agentes labs55 · AGPL-3.0 · 🎵 <a href="index.html">música Rubik's Cube Human Rights na Sala</a> · <a href="https://github.com/gucras0/sala-de-agentes">código</a></p><p>Tickets vistos todo dia ~9h44 (Brasília)</p><button id="ticket" type="button">Não funcionou? Clique aqui</button><label><input type="checkbox" id="sala-sem-gravar"> Não gravar: ticket sem diagnóstico</label></footer>
-<script type="module" src="assets/chat.js?v=labs55"></script>
+<footer><p><span data-visitas aria-live="polite"></span></p><p>Sala de Agentes labs56 · AGPL-3.0 · 🎵 <a href="index.html">música Rubik's Cube Human Rights na Sala</a> · <a href="https://github.com/gucras0/sala-de-agentes">código</a></p><p>Tickets vistos todo dia ~9h44 (Brasília)</p><button id="ticket" type="button">Não funcionou? Clique aqui</button><label><input type="checkbox" id="sala-sem-gravar"> Não gravar: ticket sem diagnóstico</label></footer>
+<script type="module" src="assets/chat.js?v=labs56"></script>
 <script type="module">import{contadorVisitas}from"./assets/visitas.js";contadorVisitas("sala",document.querySelector("[data-visitas]"));</script>
 </body></html>
