@@ -2,28 +2,28 @@
 // Rede de IA só pelo ponto único (callProvider/assertEgressUrl em
 // escola.js). GitHub: só api.github.com/raw.githubusercontent.com,
 // com o token da pessoa, pra ler arquivo do repo dela.
-import { PROVIDERS, detectProvider, stripProviderHint, callProvider } from './escola.js?v=labs133';
-import { createVoxelWorld, setVoxel, drawVoxels, VOXEL_VIEW_DEFAULT, clampVoxelView, panVoxelView, zoomVoxelViewAt } from './voxel.js?v=labs133';
-import { IRC_TOPIC, IRC_STAFF_CHECKLIST, ircSetupCommands } from './irc.js?v=labs133';
-import { runBenchmark, benchmarkReportMarkdown } from './benchmark-madames.js?v=labs133';
-import { runSummarizer, summaryMarkdown, opcoesSumarizadora, identidadeMadame, marcarResumoAnterior, metricasResumo } from './sumarizadora.js?v=labs133';
-import { NVIDIA_MODELOS, buscarModelosNVIDIA, modeloNVIDIAConferido } from './nvidia-catalogo.js?v=labs133';
-import { coletarDiagnostico, diagHumano, DIAG_PLUGIN_KEY, iniciarHeatmap, obterHeatmap } from './diagnostico.js?v=labs133';
-import { lerZipSala, formatarZipParaMadames, previaZip, ZIP_LIMITES } from './zip-sala.js?v=labs133';
-import { montarPacoteMula, linhaLogMula } from './mula-contexto.js?v=labs133';
-import { registrarLedger } from './ledger-local.js?v=labs133';
-import { decisaoEsperaCota, textoRelogioCota, ateQuandoCotaMorta, textoDuracaoCota, ROTULO_COTA_MORTA } from './espera-cota.js?v=labs133';
-import { PADRAO_ECONOMIA, decisaoNadaMuda, lerOrcamentoDia, registrarChamadaDia, textoOrcamentoDia, preflightCapLocal, lerJanelaChamadas, registrarChamadaJanela, lerOrcamentosBolsos, lerOrcamentoBolso, registrarChamadaBolso, registrarChamadaComCapSerializado, lerChamadasPendentes, confirmarChamadaPendente, reconciliarChamadasPendentes, textoChaveForaConversa, textoAvisoChave80, textoSemChaveLivreHoje, textoPausaUltimaHora, textoPausaMeioConversa, CAP_DIA_PADRAO, CAP_JANELA_PADRAO, normalizarTexto, palavrasRelevantes } from './fichinhas.js?v=labs133';
-import { instrucaoBatch, escolherBatch } from './batch-rodada.js?v=labs133';
-import { planejarConversa, outraEmpresaLivrePlano } from './planner.js?v=labs133';
-import { executarTentativa } from './executor.js?v=labs133';
-import { criarRecorderDebate } from './recorder.js?v=labs133';
-import { criarTransporteDom } from './transporte.js?v=labs133';
-import { consultarCotaServidor, provedorInformaCota } from './cota-servidor.js?v=labs133';
-import { criarProtocoloBenchmark, registroDebate, guardarRegistroDebate, lerHistoricoDebate, textoResumoDebate, enviarFeedbackAgregado, classificarDesperdicio, impressaoEntrada, BENCH_DEBATE_KEY } from './benchmark-debate.js?v=labs133';
-import { MODELOS_LOCAIS, MODELO_LOCAL_PADRAO, modeloLocalPorId, ehMadameLocal, agenteMadameLocal, detectarWebGPU, pedirPersistenciaCache, textoConfirmacaoDownload, criarClienteMadameLocal } from './madame-local.js?v=labs133';
-import { REPRISE_KEY } from './reprise.js?v=labs133';
-export const CHAT_VERSION='labs133';
+import { PROVIDERS, detectProvider, stripProviderHint, callProvider } from './escola.js?v=labs136';
+import { createVoxelWorld, setVoxel, drawVoxels, VOXEL_VIEW_DEFAULT, clampVoxelView, panVoxelView, zoomVoxelViewAt } from './voxel.js?v=labs136';
+import { IRC_TOPIC, IRC_STAFF_CHECKLIST, ircSetupCommands } from './irc.js?v=labs136';
+import { runBenchmark, benchmarkReportMarkdown } from './benchmark-madames.js?v=labs136';
+import { runSummarizer, summaryMarkdown, opcoesSumarizadora, identidadeMadame, marcarResumoAnterior, metricasResumo } from './sumarizadora.js?v=labs136';
+import { NVIDIA_MODELOS, buscarModelosNVIDIA, modeloNVIDIAConferido } from './nvidia-catalogo.js?v=labs136';
+import { coletarDiagnostico, diagHumano, DIAG_PLUGIN_KEY, iniciarHeatmap, obterHeatmap } from './diagnostico.js?v=labs136';
+import { lerZipSala, formatarZipParaMadames, previaZip, ZIP_LIMITES } from './zip-sala.js?v=labs136';
+import { montarPacoteMula, linhaLogMula } from './mula-contexto.js?v=labs136';
+import { registrarLedger } from './ledger-local.js?v=labs136';
+import { decisaoEsperaCota, textoRelogioCota, ateQuandoCotaMorta, textoDuracaoCota, ROTULO_COTA_MORTA } from './espera-cota.js?v=labs136';
+import { PADRAO_ECONOMIA, decisaoNadaMuda, lerOrcamentoDia, registrarChamadaDia, textoOrcamentoDia, preflightCapLocal, lerJanelaChamadas, registrarChamadaJanela, lerOrcamentosBolsos, lerOrcamentoBolso, registrarChamadaBolso, registrarChamadaComCapSerializado, lerChamadasPendentes, confirmarChamadaPendente, marcarChamadaSolicitada, reconciliarChamadasPendentes, textoChaveForaConversa, textoAvisoChave80, textoSemChaveLivreHoje, textoPausaUltimaHora, textoPausaMeioConversa, CAP_DIA_PADRAO, CAP_JANELA_PADRAO, normalizarTexto, palavrasRelevantes } from './fichinhas.js?v=labs136';
+import { instrucaoBatch, escolherBatch } from './batch-rodada.js?v=labs136';
+import { planejarConversa, outraEmpresaLivrePlano } from './planner.js?v=labs136';
+import { executarTentativa } from './executor.js?v=labs136';
+import { criarRecorderDebate } from './recorder.js?v=labs136';
+import { criarTransporteDom } from './transporte.js?v=labs136';
+import { consultarCotaServidor, provedorInformaCota } from './cota-servidor.js?v=labs136';
+import { criarProtocoloBenchmark, registroDebate, guardarRegistroDebate, lerHistoricoDebate, textoResumoDebate, enviarFeedbackAgregado, classificarDesperdicio, impressaoEntrada, BENCH_DEBATE_KEY } from './benchmark-debate.js?v=labs136';
+import { MODELOS_LOCAIS, MODELO_LOCAL_PADRAO, modeloLocalPorId, ehMadameLocal, agenteMadameLocal, detectarWebGPU, pedirPersistenciaCache, textoConfirmacaoDownload, criarClienteMadameLocal } from './madame-local.js?v=labs136';
+import { REPRISE_KEY } from './reprise.js?v=labs136';
+export const CHAT_VERSION='labs136';
 export const KEYS_STORE='sala-chat-keys-v1';
 
 export function parsePool(text){
@@ -652,6 +652,8 @@ if(typeof document!=='undefined'){
   const pendentesInicio=reconciliarChamadasPendentes(localStorage);
   for(let i=0;i<pendentesInicio.orfaosNovos;i++)registrarLedger(localStorage,{tipo:'pending',resultado:'sem-desfecho'});
   const confirmarPendente=(id,resultado='ok')=>{ if(confirmarChamadaPendente(localStorage,id))registrarLedger(localStorage,{tipo:'outcome',resultado}); atualizarContador(); };
+  // labs136: solicitada gravada imediatamente antes do fetch.
+  const marcarSolicitada=id=>{ marcarChamadaSolicitada(localStorage,id); atualizarContador(); };
   function atualizarContador(){
     const el=$('contador-conversa'); if(!el)return;
     const logadas=pool().filter(k=>k.provider).length;
@@ -726,7 +728,7 @@ if(typeof document!=='undefined'){
   // pelo callProvider de sempre. Erro local nunca vira API externa.
   async function chamarMadame(k,{prompt='',maxTokens=2000,signal=null,onChamada=null,onUsage=null,onProgress=null}={}){
     if(ehMadameLocal(k))return clienteLocal.gerar({prompt,maxTokens,signal,onUsage,onProgress});
-    return callProvider({provider:k.provider,apiKey:k.key,model:k.model,endpoint:k.endpoint,projectId:k.projectId,prompt,maxTokens,signal,onChamada,onUsage,onResultado:confirmarPendente});
+    return callProvider({provider:k.provider,apiKey:k.key,model:k.model,endpoint:k.endpoint,projectId:k.projectId,prompt,maxTokens,signal,onChamada,onUsage,onSolicitada:marcarSolicitada,onResultado:confirmarPendente});
   }
   const statusLocal=t=>{const el=$('madame-local-status');if(el)el.textContent=t;};
   async function abrirMadameLocal(){
@@ -854,7 +856,7 @@ if(typeof document!=='undefined'){
   // Catálogo FreeLLMs labs63: todos os provedores, sem exceção.
   const sel=$('freellms-provider');
   if(sel){let FREELLMS_PROVIDERS=[],FREELLMS_URL='https://freellms.org/?free=1&nocard=1',freellmsById=()=>null;
-    const loadCat=async()=>{if(FREELLMS_PROVIDERS.length)return;const m=await import('./freellms-catalogo.js?v=labs133');FREELLMS_PROVIDERS=m.FREELLMS_PROVIDERS;FREELLMS_URL=m.FREELLMS_URL;freellmsById=m.freellmsById;for(const pr of FREELLMS_PROVIDERS){const o=document.createElement('option');o.value=pr.id;o.textContent=pr.name+' — '+pr.limit+' · rota/CORS não provados';sel.append(o);}sync();};
+    const loadCat=async()=>{if(FREELLMS_PROVIDERS.length)return;const m=await import('./freellms-catalogo.js?v=labs136');FREELLMS_PROVIDERS=m.FREELLMS_PROVIDERS;FREELLMS_URL=m.FREELLMS_URL;freellmsById=m.freellmsById;for(const pr of FREELLMS_PROVIDERS){const o=document.createElement('option');o.value=pr.id;o.textContent=pr.name+' — '+pr.limit+' · rota/CORS não provados';sel.append(o);}sync();};
     $('freellms')?.addEventListener('toggle',e=>{if(e.target.open)loadCat();});sel.addEventListener('focus',loadCat);
     const sync=()=>{const pr=freellmsById(sel.value);if(!pr)return;$('freellms-info').textContent=pr.name+': limite relatado '+pr.limit+'. '+(pr.endpoint?'Endereço OpenAI-compatível preenchido, CORS não provado.':'Sem endereço provado: cole a Base URL da página do modelo no catálogo.')+' Modelos de exemplo: '+pr.models.join(', ')+'. Qualquer outro modelo do catálogo: digite o ID.';
       $('freellms-model').value=pr.models[0]||'';$('freellms-base').value=pr.endpoint?pr.endpoint.replace(/\/chat\/completions$/,''):'';
@@ -940,7 +942,7 @@ if(typeof document!=='undefined'){
     say('sistema',linhaLogMula(mulaTexto),'sistema');
     if(assunto&&log[log.length-1]?.text!==assunto)say($('nick').value||'gustavo',assunto);
     const campos=$('campos-api'); if(campos)campos.open=false; const mc=$('madames-chaves'); if(mc)mc.open=false; $('chatlog')?.scrollIntoView({block:'start'});
-    contadorModo='rodando'; setRunning(true); stopRequested=false; abortAtual=typeof AbortController!=='undefined'?new AbortController():null; $('ask').disabled=true; setPararDisabled(false); atualizarContador();
+    contadorModo='rodando'; setRunning(true); stopRequested=false; registrarLedger(localStorage,{tipo:'tarefa',resultado:'iniciou'}); abortAtual=typeof AbortController!=='undefined'?new AbortController():null; $('ask').disabled=true; setPararDisabled(false); atualizarContador();
     let calls=0, chamadasApi=0, chamadasLocal=0; const recorder=criarRecorderDebate(); const said=recorder.said; const historicoNovidade=recorder.historicoNovidade;
     // Benchmark labs95: útil × desperdiçada (cota/erro/eco), retomada
     // à parte, tokens reais da API quando ela informa, mesma entrada
@@ -1089,7 +1091,7 @@ if(typeof document!=='undefined'){
     }
     if(sessao.parada==='conversando…'){sessao.parada='chamadas planejadas acabaram (rodadas completas, sem consenso)';saveSessao();}
     try{const reg=registroDebate({versao:CHAT_VERSION,chamadas:calls,chamadasApi,chamadasLocal,planejadas:planned,planejadasApi:plano.planejadasApi,planejadasLocal:plano.planejadasLocal,teto:maxCalls,rodadas:rounds,madames:p.length,...recorder.snapshot(),conclusao:sessao.conclusao,parada:sessao.parada,entrada:benchEntrada,protocolo:protocoloBenchmark,batch:batchRodada,lingua:document.documentElement.lang||''});const hist=guardarRegistroDebate(localStorage,reg);const el=$('bench-debate-resumo');if(el)el.textContent=textoResumoDebate(hist);if(chamadasApi>0)enviarFeedbackAgregado(reg,{store:localStorage,restrito:!!$('modo-restrito')?.checked});}catch{}
-    contadorModo=calls>0?'feito':'planejado'; {const el=$('geracao-local-status');if(el)el.hidden=true;} setRunning(false); $('ask').disabled=false; setPararDisabled(true); atualizarContador();
+    registrarLedger(localStorage,{tipo:'tarefa',resultado:stopRequested?'abandonou':'completou'}); contadorModo=calls>0?'feito':'planejado'; {const el=$('geracao-local-status');if(el)el.hidden=true;} setRunning(false); $('ask').disabled=false; setPararDisabled(true); atualizarContador();
   }
   // Interface organizada pelo agente: prévia não salva, aplicar salva
   // neste aparelho, desfazer volta ao anterior/padrão.
@@ -1119,7 +1121,7 @@ if(typeof document!=='undefined'){
     if(!k){ say('sistema','cole uma chave reconhecida pra IA organizar a interface (a madame local não organiza interface)','sistema'); return; }
     say('sistema',k.name+' organizando a interface… (gasta token da sua chave)','sistema');
     try{
-      const text=await callProvider({provider:k.provider,apiKey:k.key,model:k.model,endpoint:k.endpoint,projectId:k.projectId,prompt:interfacePrompt(ifaceAtual),maxTokens:600,onChamada:()=>registrarComCap(k),onResultado:confirmarPendente});
+      const text=await callProvider({provider:k.provider,apiKey:k.key,model:k.model,endpoint:k.endpoint,projectId:k.projectId,prompt:interfacePrompt(ifaceAtual),maxTokens:600,onChamada:()=>registrarComCap(k),onSolicitada:marcarSolicitada,onResultado:confirmarPendente});
       const obj=extractInterface(text);
       if(!obj){ say(k.name,text,'ia'); say('sistema','a IA não devolveu JSON de interface','sistema'); return; }
       $('iface-proposal').value=JSON.stringify(obj,null,2);
@@ -1131,7 +1133,7 @@ if(typeof document!=='undefined'){
   restaurarChaves();bindAgentInputs();renderPool();
   $('keys').addEventListener('input',()=>{renderPool();salvarChaves();});
   if($('abrir-chaves'))$('abrir-chaves').onclick=abrirChaves;
-  if($('tutorial-chaves'))$('tutorial-chaves').addEventListener('toggle',async e=>{if(!e.target.open)return;try{const m=await import('./tutorial-chaves.js?v=labs133');m.montarTutorialChaves(document);}catch{const c=$('tutorial-chaves-lista');if(c)c.textContent='Tutorial não carregou. Recarregue a página e tente de novo.';}});
+  if($('tutorial-chaves'))$('tutorial-chaves').addEventListener('toggle',async e=>{if(!e.target.open)return;try{const m=await import('./tutorial-chaves.js?v=labs136');m.montarTutorialChaves(document);}catch{const c=$('tutorial-chaves-lista');if(c)c.textContent='Tutorial não carregou. Recarregue a página e tente de novo.';}});
   if($('abrir-tutorial'))$('abrir-tutorial').onclick=()=>{const m=$('mais-opcoes');if(m)m.open=true;const t=$('tutorial-google');if(t){t.open=true;t.scrollIntoView({block:'start'});}};
   if($('apagar-chaves'))$('apagar-chaves').onclick=()=>{
     if(!confirmar('Apagar todas as chaves guardadas neste aparelho?'))return;
@@ -1518,7 +1520,7 @@ if(typeof document!=='undefined'){
       const s=performance.now();
       try{
         const reply=await callProvider({provider:k.provider,apiKey:k.key,model:k.model,endpoint:k.endpoint,projectId:k.projectId,
-          prompt:'Responda só: ok',maxTokens:8,onChamada:()=>registrarComCap(k),onResultado:confirmarPendente});
+          prompt:'Responda só: ok',maxTokens:8,onChamada:()=>registrarComCap(k),onSolicitada:marcarSolicitada,onResultado:confirmarPendente});
         const ms=performance.now()-s;
         if(firstMoveMs==null){ firstMoveMs=performance.now()-t0; demoTick(); }
         return {name:k.nick||k.name,index:k.index,ok:true,ms,reply:String(reply).trim()};
@@ -1664,7 +1666,7 @@ if(typeof document!=='undefined'){
    if(mt){try{mt.checked=localStorage.getItem('sala-musica-on')!=='0';}catch{}
     let music=null,musicP=null;
     const loadMusic=()=>{if(music||musicP||!mt.checked)return;const cn=navigator.connection;if(cn&&(cn.saveData||/^(slow-)?2g$/.test(cn.effectiveType||'')))return;
-      musicP=import('./musica.js?v=labs133').then(m=>{music=m.createMusic({bgMount:$('music')});music.setEnabled(mt.checked);}).catch(()=>{});};
+      musicP=import('./musica.js?v=labs136').then(m=>{music=m.createMusic({bgMount:$('music')});music.setEnabled(mt.checked);}).catch(()=>{});};
     mt.onchange=()=>{try{localStorage.setItem('sala-musica-on',mt.checked?'1':'0');}catch{}
       if(mt.checked)loadMusic();else music?.setEnabled(false);};
     if(mt.checked){const idle=window.requestIdleCallback||(f=>setTimeout(f,1200));idle(loadMusic);
@@ -1672,5 +1674,5 @@ if(typeof document!=='undefined'){
         for(const ev of['pointerdown','keydown'])window.removeEventListener(ev,first);};
       for(const ev of['pointerdown','keydown'])window.addEventListener(ev,first,{passive:true});}}}
   ligarMadameLocal(); renderPool(); render(); lines(); atualizarContador();
-  import('./atualizacao.js?v=labs133').then(m=>{m.restaurarRascunho();m.vigiarAtualizacao();}).catch(()=>{});
+  import('./atualizacao.js?v=labs136').then(m=>{m.restaurarRascunho();m.vigiarAtualizacao();}).catch(()=>{});
 }

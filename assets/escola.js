@@ -1,7 +1,6 @@
 let qualidadeP=null;
-function loadQualidade(){if(!qualidadeP)qualidadeP=import('./qualidade.js?v=labs133');return qualidadeP;}
-// Tarefa simples: IA barata; difícil: forte. Se a barata
-// falhar ou responder curto demais, a próxima sala assume.
+function loadQualidade(){if(!qualidadeP)qualidadeP=import('./qualidade.js?v=labs136');return qualidadeP;}
+// Simples: barata; difícil: forte; falha/curta sobe de sala.
 export const PROVIDERS = {
   gemini:{name:'Google Gemini',api:'gemini',chatUrl:'https://gemini.google.com/app',tiers:{cheap:'gemini-2.5-flash-lite',mid:'gemini-3.5-flash-lite',strong:'gemini-3.8-flash'},cost:{cheap:1,mid:3,strong:12}},
   meta:{name:'Meta / Muse Spark',api:'openai-compatible',endpoint:'https://api.meta.ai/v1/chat/completions',chatUrl:'https://dev.meta.ai/',tiers:{cheap:'muse-spark-1.3',mid:'muse-spark-1.3',strong:'muse-spark-1.3'},cost:{cheap:2,mid:2,strong:2},maxTokens:8192},
@@ -105,10 +104,7 @@ export function buildPrompt(task,code=''){
   return ['Você é um agente de código. Responda direto, sem enrolação, só o necessário.','', '## Tarefa',task, ...(code?['','## Código / contexto','```',code,'```']:[])].join('\n');
 }
 export const estTokens=s=>Math.max(1,Math.ceil(String(s||'').length/4));
-// Estimativa em faixa, nunca exato fingido; cost é peso, não dinheiro.
-// preço de verdade só entra por prices injetado
-// ({[providerOuModelo]:{inputPer1M,outputPer1M,asOf,currency}}),
-// senão custo é null e a tela diz desconhecido.
+// Estimativa em faixa; cost é peso, não dinheiro (prices injetado ou null).
 export const PRICE_TABLE_AS_OF='2026-12-07';
 export const MODEL_PRICES={};
 export function estimateTokenRange(text=''){
@@ -137,9 +133,7 @@ export function classifyWithReason(task='',code=''){
   else if(SIMPLE.test(task)&&text.length<800)factors.push('pedido simples e curto');
   return{difficulty:classify(task,code),factors};
 }
-// Decisão de roteamento registrada. override da pessoa
-// ({provider,tier,model,reason}) vai pra frente da fila e fica
-// registrado: quem trocou, de quem pra quem, por quê e quando.
+// Roteamento registrado; override da pessoa vai pra frente, com motivo.
 export function routeDecision({difficulty='simple',keys={},models={},endpoints={},override=null}={}){
   const candidates=route({difficulty,keys,models,endpoints});
   const auto=candidates[0]||null;
@@ -220,7 +214,7 @@ export async function callProvider(args){const pendentes=[];let resultado='ok';
   const r=await args.onChamada(meta);if(r?.pendenteId)pendentes.push(r.pendenteId);return r;}});}
  catch(e){resultado=args.signal?.aborted?'abortada':(e?.status===429?'429':(/timeout|demorou demais/i.test(e?.message||'')?'timeout':(e?.name==='AbortError'?'abortada':'erro')));throw e;}
  finally{for(const id of pendentes)try{await args.onResultado?.(id,resultado);}catch{}}}
-async function callProviderInner({provider,apiKey,model,endpoint,projectId,prompt,temperature,maxTokens,params,restricted,localOnly,egressMeta,onUsage,onChamada,signal,fetchImpl=fetch}){
+async function callProviderInner({provider,apiKey,model,endpoint,projectId,prompt,temperature,maxTokens,params,restricted,localOnly,egressMeta,onUsage,onChamada,onSolicitada,signal,fetchImpl=fetch}){
   const {assertEgressUrl}=await loadQualidade();
   const egress=egressMeta||{restricted,localOnly};
   const F=(url,opts)=>withTimeout(fetchImpl,url,opts,signal),uso=d=>{try{onUsage?.(usoTokensDaResposta(d));}catch{}};
@@ -239,28 +233,32 @@ async function callProviderInner({provider,apiKey,model,endpoint,projectId,promp
   const effMax=mRaw!=null&&Number(mRaw)>0?Math.min(maxCap,Math.floor(Number(mRaw))):p.maxTokens;
   if(!apiKey&&!p.noKey)throw new Error('Falta a chave de '+p.name);
   // sem registro, não sai
-  const registrar=async tipo=>{if(typeof onChamada!=='function')throw new Error('callProvider exige onChamada: sem registro, a chamada não sai.');await onChamada({tipo,provider,endpoint:endpoint||p.endpoint||''});};
+  const registrar=async tipo=>{if(typeof onChamada!=='function')throw new Error('callProvider exige onChamada: sem registro, a chamada não sai.');return await onChamada({tipo,provider,endpoint:endpoint||p.endpoint||''});};
+  // labs136: solicitada gravada antes do fetch; falhou, não sai.
+  const solicitar=async r=>{if(!r?.pendenteId)return;
+    if(typeof onSolicitada!=='function')throw new Error('sem onSolicitada com pending, a chamada não sai.');
+    await onSolicitada(r.pendenteId);};
   let r;
   if(p.api==='gemini'){
     assertEgressUrl(egress,'https://generativelanguage.googleapis.com');
-    await registrar('chat');r=await browserCall(p.name,F,`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':apiKey},body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{temperature:effTemp,...(effMax?{maxOutputTokens:effMax}:{})}})});
+    await solicitar(await registrar('chat'));r=await browserCall(p.name,F,`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':apiKey},body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{temperature:effTemp,...(effMax?{maxOutputTokens:effMax}:{})}})});
     const d=await r.json().catch(()=>({})); if(!r.ok)throw httpError(d.error?.message||`Gemini respondeu ${r.status}.`,r.status,r); uso(d);
     return vazioComMotivo(d.candidates?.[0]?.content?.parts?.map(x=>x.text||'').join('')||'',d.candidates?.[0]?.finishReason||d.promptFeedback?.blockReason);
   }
   if(p.api==='anthropic'){
     assertEgressUrl(egress,'https://api.anthropic.com/v1/messages');
-    await registrar('chat');r=await browserCall(p.name,F,'https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json','x-api-key':apiKey,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model,max_tokens:effMax||8192,messages:[{role:'user',content:prompt}]})});
+    await solicitar(await registrar('chat'));r=await browserCall(p.name,F,'https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json','x-api-key':apiKey,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model,max_tokens:effMax||8192,messages:[{role:'user',content:prompt}]})});
     const d=await r.json().catch(()=>({})); if(!r.ok)throw httpError(d.error?.message||`Claude respondeu ${r.status}.`,r.status,r); uso(d);
     return vazioComMotivo(d.content?.filter(b=>b.type==='text').map(b=>b.text).join('')||'',d.stop_reason);
   }
   if(p.api==='watsonx'){
     assertEgressUrl(egress,'https://iam.cloud.ibm.com/identity/token');
     if(!projectId)throw new Error('Falta o Project ID do IBM Watson.');
-    const token=await watsonIam(apiKey,F,()=>registrar('iam'));
+    const token=await watsonIam(apiKey,F,async()=>solicitar(await registrar('iam')));
     // Endpoint/região da pessoa vence o padrão (us-south).
     const base=(endpoint||p.endpoint).replace(/\/+$/,'');
     assertEgressUrl(egress,base);
-    await registrar('chat');
+    await solicitar(await registrar('chat'));
     r=await browserCall(p.name,F,`${base}/ml/v1/text/chat?version=2024-03-14`,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json',Authorization:`Bearer ${token}`},body:JSON.stringify({model_id:model,project_id:projectId,messages:[{role:'user',content:prompt}],max_tokens:effMax||8192,temperature:effTemp})});
     const d=await r.json().catch(()=>({})); if(!r.ok)throw httpError(d.errors?.[0]?.message||d.message||`IBM Watson respondeu ${r.status}.`,r.status,r); uso(d);
     return vazioComMotivo(textFromContent(d.choices?.[0]?.message?.content),d.choices?.[0]?.finish_reason);
@@ -269,7 +267,7 @@ async function callProviderInner({provider,apiKey,model,endpoint,projectId,promp
   if(url.includes('{accountId}')){if(!projectId)throw new Error('Falta o '+(p.projectLabel||'Account ID')+': cole no campo que abriu abaixo da chave.');url=url.replace('{accountId}',encodeURIComponent(projectId));}
   assertEgressUrl(egress,url);
   if(!/^https:\/\//i.test(url)&&!/^http:\/\/(localhost|127\.0\.0\.1|192\.168\.|10\.|172\.(1[6-9]|2\d|3[01])\.)/i.test(url))throw new Error('O endereço da API precisa ser https, pra chave não viajar aberta.');
-  await registrar('chat');
+  await solicitar(await registrar('chat'));
   const reasoning=/^(o\d|gpt-5)/i.test(model||'');
   const noTemp=reasoning||/reasoner/i.test(model||'');
   r=await browserCall(p.name,F,url,{method:'POST',headers:{'Content-Type':'application/json',...(apiKey?{Authorization:`Bearer ${apiKey}`}:{})},body:JSON.stringify({model,messages:[{role:'user',content:prompt}],...(noTemp?{}:{temperature:effTemp}),...(effMax?{[reasoning?'max_completion_tokens':'max_tokens']:effMax}:{})})});
@@ -297,9 +295,7 @@ export function boardState(attempts=[],chosen=null){
   }
   return board;
 }
-// Cache de resposta SÓ na memória da aba (nunca storage, nunca a
-// chave na assinatura): mesma tarefa+mesmas salas em 10 min volta
-// sem chamar a IA de novo nem gastar fichinha. Teto de 20 entradas.
+// Cache só na memória da aba (10 min, teto 20): sem gastar fichinha.
 const answerCache=new Map();const inFlight=new Map();
 export function clearSchoolCache(){answerCache.clear();inFlight.clear();}
 export function schoolCacheSize(){return answerCache.size;}
@@ -307,8 +303,7 @@ const CACHE_TTL_MS=10*60*1000,CACHE_MAX=20;
 function cacheKey(prompt,candidates,params){
   return [prompt,candidates.map(c=>c.provider+':'+c.model).join('|'),
     params?.model||'',params?.temperature??'',params?.maxTokens??''].join('\u0000');}
-// Clique duplicado reaproveita a chamada em andamento
-// (uma chamada só); resposta boa repetida vem do cache da aba.
+// Clique duplicado reaproveita a chamada em andamento.
 export async function runSchool(args){
   const {task,code='',difficulty,keys={},models={},endpoints={},override=null,params=null}=args;
   const diff0=difficulty&&difficulty!=='auto'?difficulty:classify(task,code);
@@ -329,7 +324,7 @@ export async function runSchool(args){
     },()=>inFlight.delete(key));}
   return run;
 }
-async function runSchoolInner({task,code='',difficulty,keys={},models={},endpoints={},projectId='',fetchImpl=fetch,onEvent=()=>{},onChamada=null,onResultado=null,override=null,prices=MODEL_PRICES,params=null,restricted,localOnly,egressMeta}){
+async function runSchoolInner({task,code='',difficulty,keys={},models={},endpoints={},projectId='',fetchImpl=fetch,onEvent=()=>{},onChamada=null,onSolicitada=null,onResultado=null,override=null,prices=MODEL_PRICES,params=null,restricted,localOnly,egressMeta}){
   const classified=classifyWithReason(task,code);
   const diff=difficulty&&difficulty!=='auto'?difficulty:classified.difficulty;
   const decision=routeDecision({difficulty:diff,keys,models,endpoints,override});
@@ -353,7 +348,7 @@ async function runSchoolInner({task,code='',difficulty,keys={},models={},endpoin
     onEvent({type:'start',...c,difficulty:diff});
     const attemptT0=Date.now();
     try{
-      const answer=await callProvider({provider:c.provider,apiKey:keys[c.provider],model:(params?.model&&(!params.provider||params.provider===c.provider))?params.model:c.model,endpoint:endpoints[c.provider],projectId,prompt,temperature:params?.temperature,maxTokens:params?.maxTokens,params,restricted,localOnly,egressMeta,fetchImpl,onChamada,onResultado});
+      const answer=await callProvider({provider:c.provider,apiKey:keys[c.provider],model:(params?.model&&(!params.provider||params.provider===c.provider))?params.model:c.model,endpoint:endpoints[c.provider],projectId,prompt,temperature:params?.temperature,maxTokens:params?.maxTokens,params,restricted,localOnly,egressMeta,fetchImpl,onChamada,onSolicitada,onResultado});
       trace.push('guardrail');const ok=guardrailAnswer(answer,task).ok;
       attempts.push({...c,ok,chars:answer.length,ms:Date.now()-attemptT0});if(!ok&&answer.trim()&&(!bestShort||answer.length>bestShort.answer.length))bestShort={answer,c};
       onEvent({type:ok?'done':'short',...c,chars:answer.length});
@@ -379,9 +374,7 @@ async function runSchoolInner({task,code='',difficulty,keys={},models={},endpoin
   return {answer:'',difficulty:diff,chosen:null,attempts,prompt,tokens:estTokens(prompt),saved:0,escalated:attempts.length>1,trace,board:boardState(attempts,null),routing,estimate,elapsedMs:Date.now()-t0,cached:false};
 }
 
-// Treinamento: a professora (forte) corrige a aluna (barata);
-// exemplos corrigidos e termos viram memória+glossário no aparelho,
-// injetados nas próximas tarefas pra errar menos e gastar menos.
+// Treinamento: forte corrige barata; memória+glossário no aparelho.
 const escRe=s=>String(s).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 export function memoryPrompt(memory={examples:[],glossary:[]},task=''){
   // Termo curto ("ia", "api") só entra como palavra inteira, não como
@@ -410,12 +403,12 @@ export function parseLearned(text=''){
   }
   return glossary.slice(0,30);
 }
-export async function trainSchool({topic,keys={},models={},endpoints={},projectId='',fetchImpl=fetch,onEvent=()=>{},onChamada=null,onResultado=null,teacherParams=null,restricted,localOnly,egressMeta}){
+export async function trainSchool({topic,keys={},models={},endpoints={},projectId='',fetchImpl=fetch,onEvent=()=>{},onChamada=null,onSolicitada=null,onResultado=null,teacherParams=null,restricted,localOnly,egressMeta}){
   const studentTask=`Explique e dê um exemplo prático sobre: ${topic}. Seja curta e direta.`;
-  const student=await runSchool({task:studentTask,difficulty:'simple',keys,models,endpoints,projectId,fetchImpl,onEvent,onChamada,onResultado,restricted,localOnly,egressMeta});
+  const student=await runSchool({task:studentTask,difficulty:'simple',keys,models,endpoints,projectId,fetchImpl,onEvent,onChamada,onSolicitada,onResultado,restricted,localOnly,egressMeta});
   if(!student.answer)return{student,teacher:null,learned:[],prompt:student.prompt};
   const teacherTask=`Você é a professora. Corrija a resposta da aluna sobre "${topic}": comece com reforço positivo específico pelo que ela acertou na tarefa e no processo (não elogio vazio à pessoa), diga onde ela está e qual é o próximo passo, aponte erros com calma, reescreva corrigida e curta, e termine com uma lista de termos no formato "termo = significado", um por linha.\n\nResposta da aluna:\n${student.answer}`;
-  const teacher=await runSchool({task:teacherTask,difficulty:'hard',keys,models,endpoints,projectId,fetchImpl,onEvent,onChamada,onResultado,params:teacherParams,restricted,localOnly,egressMeta});
+  const teacher=await runSchool({task:teacherTask,difficulty:'hard',keys,models,endpoints,projectId,fetchImpl,onEvent,onChamada,onSolicitada,onResultado,params:teacherParams,restricted,localOnly,egressMeta});
   const learned=teacher.answer?parseLearned(teacher.answer):[];
   return{student,teacher,learned,
     example:teacher.answer?{topic,correction:teacher.answer,at:Date.now()}:null};
@@ -431,12 +424,12 @@ export function reportCard(attempts=[]){
 }
 export function parseScore(text=''){const m=String(text).match(/nota\s*[:=]?\s*(\d+(?:[.,]\d+)?)/i)||String(text).match(/\b(\d+(?:[.,]\d+)?)\s*\/\s*10\b/);
   if(!m)return null;const v=parseFloat(m[1].replace(',','.'));return v>=0&&v<=10?v:null;}
-export async function examSchool({topic,keys={},models={},endpoints={},projectId='',fetchImpl=fetch,onEvent=()=>{},onChamada=null,onResultado=null,teacherParams=null,restricted,localOnly,egressMeta}){
-  const q=await runSchool({params:teacherParams,task:`Você é a professora. Faça uma prova curta (3 perguntas) sobre "${topic}". Só as perguntas, numeradas.`,difficulty:'hard',keys,models,endpoints,projectId,fetchImpl,onEvent,onChamada,onResultado,restricted,localOnly,egressMeta});
+export async function examSchool({topic,keys={},models={},endpoints={},projectId='',fetchImpl=fetch,onEvent=()=>{},onChamada=null,onSolicitada=null,onResultado=null,teacherParams=null,restricted,localOnly,egressMeta}){
+  const q=await runSchool({params:teacherParams,task:`Você é a professora. Faça uma prova curta (3 perguntas) sobre "${topic}". Só as perguntas, numeradas.`,difficulty:'hard',keys,models,endpoints,projectId,fetchImpl,onEvent,onChamada,onSolicitada,onResultado,restricted,localOnly,egressMeta});
   if(!q.answer)return{questions:q,answers:null,grading:null,score:null,prompt:q.prompt};
-  const a=await runSchool({task:`Responda a prova sobre "${topic}", direto e curto:\n\n${q.answer}`,difficulty:'simple',keys,models,endpoints,projectId,fetchImpl,onEvent,onChamada,onResultado,restricted,localOnly,egressMeta});
+  const a=await runSchool({task:`Responda a prova sobre "${topic}", direto e curto:\n\n${q.answer}`,difficulty:'simple',keys,models,endpoints,projectId,fetchImpl,onEvent,onChamada,onSolicitada,onResultado,restricted,localOnly,egressMeta});
   if(!a.answer)return{questions:q,answers:a,grading:null,score:null};
-  const g=await runSchool({params:teacherParams,task:`Você é a professora. Corrija a prova sobre "${topic}", dê reforço positivo específico pelo que acertou na tarefa, diga o que errou e termine com "Nota: X/10".\n\nPerguntas:\n${q.answer}\n\nRespostas da aluna:\n${a.answer}`,difficulty:'hard',keys,models,endpoints,projectId,fetchImpl,onEvent,onChamada,onResultado,restricted,localOnly,egressMeta});
+  const g=await runSchool({params:teacherParams,task:`Você é a professora. Corrija a prova sobre "${topic}", dê reforço positivo específico pelo que acertou na tarefa, diga o que errou e termine com "Nota: X/10".\n\nPerguntas:\n${q.answer}\n\nRespostas da aluna:\n${a.answer}`,difficulty:'hard',keys,models,endpoints,projectId,fetchImpl,onEvent,onChamada,onSolicitada,onResultado,restricted,localOnly,egressMeta});
   return{questions:q,answers:a,grading:g,score:g.answer?parseScore(g.answer):null};
 }
 export function notebookMarkdown({memory={examples:[],glossary:[]},exams=[],report=[]}={}){

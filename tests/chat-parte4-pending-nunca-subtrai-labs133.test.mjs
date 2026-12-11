@@ -1,19 +1,21 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { PENDENTES_KEY, lerChamadasPendentes, reconciliarChamadasPendentes,
-  registrarChamadaComCap, confirmarChamadaPendente, lerOrcamentoDia, lerOrcamentoBolso } from '../assets/fichinhas.js';
+  registrarChamadaComCap, confirmarChamadaPendente, marcarChamadaSolicitada, lerOrcamentoDia, lerOrcamentoBolso } from '../assets/fichinhas.js';
 import { callProvider } from '../assets/escola.js';
 import { ledgerEvento } from '../assets/ledger-local.js';
 
 const store=()=>{const m=new Map();return{getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,String(v)),removeItem:k=>m.delete(k)};};
 
-// Estado explícito: intent nasce 'enviada'; órfão reconciliado vira
+// Estado explícito (labs135): intent nasce 'intencao', solicitada
+// antes do fetch; órfão solicitada reconciliado vira
 // 'sem-desfecho' permanente — nunca some, nunca subtrai contador.
 let s=store();
 const r=registrarChamadaComCap(s,'gemini');
 let pend=lerChamadasPendentes(s);
 assert.equal(pend.length,1);
-assert.equal(pend[0].estado,'enviada','intent tem estado explícito enviada');
+assert.equal(pend[0].estado,'intencao','intent não finge enviada');
+marcarChamadaSolicitada(s,r.pendenteId);
 const diaAntes=lerOrcamentoDia(s), bolsoAntes=lerOrcamentoBolso(s,'gemini');
 let rec=reconciliarChamadasPendentes(s,{agora:Date.now()+10**12});
 assert.equal(rec.pendentes[0].estado,'sem-desfecho','órfão vira sem-desfecho');
@@ -41,7 +43,7 @@ assert.equal(lerChamadasPendentes(s).length,206,'pending antigo não é cortado 
 async function outcomeDe(fetchImpl,signal){
   const vistos=[];
   try{await callProvider({provider:'gemini',apiKey:'chave-falsa',model:'m',prompt:'oi',
-    fetchImpl,signal,onChamada:async()=>({pendenteId:'p1'}),onResultado:(id,res)=>vistos.push([id,res])});}catch{}
+    fetchImpl,signal,onChamada:async()=>({pendenteId:'p1'}),onSolicitada:async()=>{},onResultado:(id,res)=>vistos.push([id,res])});}catch{}
   return vistos;
 }
 assert.deepEqual(await outcomeDe(async()=>{throw new Error('A IA demorou demais e a sala desistiu dela (timeout).');}),[['p1','timeout']],'timeout classificado');

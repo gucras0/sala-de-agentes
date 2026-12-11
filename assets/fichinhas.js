@@ -57,7 +57,7 @@ export function palavrasRelevantes(t){
 // labs127 D3: negação/afirmação curta inverte sentido e não some
 // pela régua de 3 letras (не/לא executado: novidade 0 com sentido
 // invertido). Lista curta e explícita, formas já normalizadas.
-const CURTAS_QUE_IMPORTAM=new Set(['не','да','לא','כן','את','no','si','ja','nao']);
+const CURTAS_QUE_IMPORTAM=new Set(['не','да','לא','כן','את','no','si','ja','nao','لا','لم','لن','ні','так']);
 const _palavrasBase=palavrasRelevantes;
 export function palavrasComCurtas(t){const out=_palavrasBase(t);
   for(const tok of normalizarTexto(t).split(' '))if(CURTAS_QUE_IMPORTAM.has(tok))out.add(tok);
@@ -76,8 +76,27 @@ export function novidadeFala(texto='',anteriores=[]){
   let novas=0; for(const x of w)if(!vistas.has(x))novas++;
   return novas/w.size;
 }
+// Parte 5 (Hayaku): "nada novo" só em português parava/prolongava
+// conversa em russo/hebraico/árabe/chinês sem ninguém perceber.
+// Lista explícita por língua, comparada no texto normalizado
+// (caixa/marcas fora). Fixture por língua no teste labs135.
+const NADA_NOVO=[
+  'nada novo','sem novidade','nada a acrescentar','nada mais a dizer','sem contribuicao',
+  'nothing new','nothing to add','nada nuevo','nada que anadir','rien de nouveau',
+  'ничего нового','нечего добавить','нічого нового','нема чого додати',
+  'אין חדש','אין מה להוסיף','لا جديد','لا شيء جديد','没有新内容','没什么新','无新内容',
+];
+// labs135 (Hayaku): fronteira dos dois lados — substring sem fim
+// de palavra casava "nada novos"/"sem novidades" (falso positivo).
+// CJK/tailandês não separa por espaço: frase CJK casa como
+// substring dentro do trecho (我觉得没有新内容了), senão falso
+// negativo no meio da frase. Guarani ausente: precisa revisor.
 export function dizNadaNovo(texto=''){
-  return /\b(nada novo|sem novidade|nada a acrescentar|nada mais a dizer|sem contribui)/i.test(String(texto||''));
+  const t=' '+normalizarTexto(texto)+' ';
+  return NADA_NOVO.some(f=>{
+    const nf=normalizarTexto(f);
+    return CJK.test(nf)?t.includes(nf):t.includes(' '+nf+' ');
+  });
 }
 // Parada quando nada muda (critério da revisão teórica, declarado
 // antes): duas falas seguidas sem novidade que importe — novidade
@@ -217,18 +236,60 @@ export function lerChamadasPendentes(store){
     if(Array.isArray(r))return r.filter(x=>x&&x.id);}catch{}
   return [];
 }
-// Parte4 (labs133): estado explícito enviada→sem-desfecho; pending
-// nunca subtrai contador nem some com o tempo (sem prazo/reembolso),
-// lista sem corte silencioso. Hayaku (labs132): órfão de aba
-// morta — reconcilia UMA vez (marca reconciliadoEm), continua
-// visível como gasto presumido/desfecho desconhecido, sem reembolso
-// e sem contar de novo a cada reabertura. Não apaga: teto já contou.
+// Parte4 (labs133) + Hayaku diff (labs135): três estados honestos.
+// 'intencao' = registrada antes de qualquer fetch (conta no teto,
+// conservador, sem reembolso — mas NÃO é gasto presumido: fetch
+// pode nunca ter saído). 'solicitada' = marcada imediatamente
+// antes de fetch(), gravada antes: fronteira verificável do app
+// (não prova que provedor cobrou). Órfã solicitada (aba morta)
+// vira 'sem-desfecho' permanente, gasto presumido, nunca subtrai
+// contador nem some com o tempo, lista sem corte silencioso.
+// Legado labs133/134 gravava 'enviada' antes do fetch: normaliza
+// pra sem-desfecho na reconciliação (conservador, já contava).
+export const SOLICITADAS_KEY='sala-chamadas-solicitadas';
+export function lerContadorSolicitadas(store,agora=new Date()){
+  try{
+    const r=JSON.parse(store?.getItem(SOLICITADAS_KEY)||'null');
+    if(r&&r.dia===diaLocal(agora)&&Number.isFinite(+r.solicitadas))return Math.max(0,+r.solicitadas);
+  }catch{}
+  return 0;
+}
+// Marca solicitada uma vez por id, gravando ANTES do fetch: se a
+// gravação falhar, lança e o fetch não sai (erro superconta,
+// nunca subconta). Id ausente/já solicitada/sem-desfecho: não
+// duplica contador. Retorna true se o estado ficou solicitada+.
+export function marcarChamadaSolicitada(store,id,{agora=new Date()}={}){
+  const lista=lerChamadasPendentes(store);
+  const alvo=lista.find(x=>x.id===id);
+  if(!alvo)throw Object.assign(new Error('storage não salvou a marcação de chamada solicitada — nenhuma chamada saiu'),
+    {name:'StorageNaoSalvouError',code:'STORAGE_NAO_SALVOU'});
+  if(alvo.estado==='solicitada'||alvo.estado==='sem-desfecho')return true;
+  const nova=lista.map(x=>x.id===id?{...x,estado:'solicitada',solicitadaEm:agora.getTime()}:x);
+  const antes=lerContadorSolicitadas(store,agora);
+  try{
+    store.setItem(PENDENTES_KEY,JSON.stringify(nova));
+    store.setItem(SOLICITADAS_KEY,JSON.stringify({dia:diaLocal(agora),solicitadas:antes+1}));
+  }catch{throw Object.assign(new Error('storage não salvou a marcação de chamada solicitada — nenhuma chamada saiu'),
+    {name:'StorageNaoSalvouError',code:'STORAGE_NAO_SALVOU'});}
+  if(lerChamadasPendentes(store).find(x=>x.id===id)?.estado!=='solicitada'
+      ||lerContadorSolicitadas(store,agora)<=antes)
+    throw Object.assign(new Error('storage não salvou a marcação de chamada solicitada — nenhuma chamada saiu'),
+      {name:'StorageNaoSalvouError',code:'STORAGE_NAO_SALVOU'});
+  return true;
+}
 export function reconciliarChamadasPendentes(store,{agora=Date.now()}={}){
   const lista=lerChamadasPendentes(store);
   let orfaosNovos=0;
-  const nova=lista.map(x=>x.reconciliadoEm?{...x,estado:'sem-desfecho'}:(orfaosNovos++,{...x,estado:'sem-desfecho',reconciliadoEm:agora}));
-  if(orfaosNovos){try{store?.setItem(PENDENTES_KEY,JSON.stringify(nova));}catch{return{pendentes:lista,orfaosNovos:0,orfaos:lista.filter(x=>x.reconciliadoEm).length,salvou:false};}}
-  const pendentes=lerChamadasPendentes(store);
+  // Intenção órfã fica intenção (fetch não provado); solicitada/
+  // legado 'enviada' órfã vira sem-desfecho uma vez. Estado
+  // normalizado na leitura, não só quando há gravação nova.
+  const nova=lista.map(x=>{
+    if(x.estado==='intencao')return x;
+    if(x.reconciliadoEm)return {...x,estado:'sem-desfecho'};
+    orfaosNovos++;return {...x,estado:'sem-desfecho',reconciliadoEm:agora};
+  });
+  if(orfaosNovos){try{store?.setItem(PENDENTES_KEY,JSON.stringify(nova));}catch{return{pendentes:nova,orfaosNovos:0,orfaos:nova.filter(x=>x.reconciliadoEm).length,salvou:false};}}
+  const pendentes=orfaosNovos?lerChamadasPendentes(store):nova;
   return {pendentes,orfaosNovos,orfaos:pendentes.filter(x=>x.reconciliadoEm).length,salvou:true};
 }
 export function confirmarChamadaPendente(store,id){
@@ -279,7 +340,7 @@ export function registrarChamadaComCap(store,grupo,{capDia=CAP_DIA_PADRAO,capJan
   // chamada não sai. Janela truncada em 200 (slice) não cresce
   // no número — aí vale o timestamp gravado ser o de agora.
   try{store.setItem(PENDENTES_KEY,JSON.stringify(
-    [...lerChamadasPendentes(store),{id:pendenteId,grupo:String(grupo||''),em:agora.getTime(),estado:'enviada'}]));}catch{}
+    [...lerChamadasPendentes(store),{id:pendenteId,grupo:String(grupo||''),em:agora.getTime(),estado:'intencao'}]));}catch{}
   let janelaGravada=false;
   try{const r=JSON.parse(store?.getItem(JANELA_KEY)||'[]');
     janelaGravada=Array.isArray(r)&&r.includes(agora.getTime());}catch{}

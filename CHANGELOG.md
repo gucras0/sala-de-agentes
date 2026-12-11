@@ -1,3 +1,18 @@
+## labs136 — 11/12/2026
+
+- PT: labs136 — provedor simulado de ensaio (madame campo-que-decide): sem rede, sem chave, zero requisição real; injeta 2xx, 429 de minuto, 429 de cota diária, timeout, erro de rede e aba morta entre solicitada e desfecho rodando a máquina real intenção→solicitada→desfecho (fichinhas+espera-cota); 429 diário marca cota morta do ensaio e a próxima intenção é recusada antes de registrar (nem simulada sai); aba morta deixa solicitada que reconcilia pra sem-desfecho permanente. Teste `chat-provedor-simulado-ensaio-labs136` vermelho antes (módulo ausente)/verde depois 8/8. Limite: ensaio prova ordem/bloqueio local, NÃO cota/painel do provedor, Android, pessoa de fora nem qualidade; campo moto g15 segue decidindo.
+- EN: labs136 — simulated rehearsal provider: no network/key/real request; injects 2xx, minute/daily 429, timeout, network error and dead tab through the real intent→requested→outcome machine; daily 429 refuses the next intent before registering. Rehearsal proves local order/blocking only, not provider quota/Android/quality.
+
+## labs135 — 11/12/2026
+
+- PT: labs135 — intenção ≠ solicitada ≠ desfecho (revisão Hayaku do diff): registro antes do fetch nasce 'intencao' (antes 'enviada' mentia), 'solicitada' marcada e gravada imediatamente antes do fetch (chat/escola IAM+chat/app; marcação falhou = fetch não sai, pending sem onSolicitada lança), contador de solicitadas do dia separado e idempotente por id; intenção órfã não vira gasto presumido, solicitada órfã vira sem-desfecho permanente, legado 'enviada' normaliza na reconciliação. palavrasComCurtas já ligado na novidade (не/да contam, teste prova). dizNadaNovo com fronteira dos dois lados ("nada novos"/"sem novidades" não casam) e CJK sem espaço casa no meio da frase (我觉得没有新内容了). Teste `chat-intencao-solicitada-labs135` vermelho antes/verde depois. Limite: solicitada não prova cobrança do provedor; gabarito de língua (ru/zh/he/gn/ar) segue pendente de revisor; Android/moto g15 não validado sem campo.
+- EN: labs135 — intent ≠ requested ≠ outcome; boundary-aware multilingual "nothing new" incl. CJK substring. Android unproven.
+
+## labs134 — 11/12/2026
+
+- PT: labs134 — partes 5-8 (Hayaku): "nada novo" reconhecido em russo/ucraniano/hebraico/árabe/chinês/inglês/espanhol/francês (antes só português parava/prolongava conversa sem perceber), negação curta árabe/ucraniana conta na novidade; denominador explícito no ledger opt-in (tarefa iniciou/completou/abandonou/recusou, enum fechado, tarefa sem resultado válido recusada, DNT/GPC zero escrita) ligado ao início/fim/Parar da conversa; NOTICE.md com licença+hash do motor WebLLM e limite honesto (pesos sem hash fixado). Teste `chat-partes5-8-labs134` vermelho antes/verde depois. Android/moto g15 não validado sem campo.
+- EN: labs134 — parts 5-8: multilingual "nothing new", explicit task denominator in the opt-in ledger, NOTICE.md with license+engine hash and honest limits. Android unproven.
+
 ## labs133 — 11/12/2026
 
 - PT: labs133 — parte 4 (fichinha/cota): pending com estado explícito enviada→sem-desfecho permanente, nunca subtrai contador nem some com o tempo, lista sem corte silencioso slice(-200); outcome timeout classificado (ok/429/erro/timeout/abortada) e ledger aceita timeout/sem-desfecho; contador rotulado local neste aparelho/navegador — outra ferramenta/aparelho com a mesma chave não aparece, não é cota do provedor. Teste `chat-parte4-pending-nunca-subtrai-labs133` vermelho antes/verde depois. Android/moto g15 não validado sem campo.
