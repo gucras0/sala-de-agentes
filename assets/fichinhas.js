@@ -56,10 +56,11 @@ export function palavrasRelevantes(t){
 }
 const palavras=palavrasRelevantes;
 // Novidade de uma fala: fração das palavras dela que ainda não
-// apareceram nas falas anteriores. Fala curta/sem palavra = 0.
+// apareceram nas falas anteriores. Fala curta nova (russo/chinês
+// com 3 tokens) conta: limiar antigo de 6 zerava e parava debate.
 export function novidadeFala(texto='',anteriores=[]){
   const w=palavras(texto);
-  if(w.size<6)return 0;
+  if(w.size<3)return 0;
   const vistas=new Set();
   for(const a of anteriores||[])for(const x of palavras(a))vistas.add(x);
   let novas=0; for(const x of w)if(!vistas.has(x))novas++;
@@ -145,10 +146,13 @@ export const JANELA_KEY='sala-janela-chamadas';
 export function preflightCapLocal({hoje=0,planejadas=0,tetoDia=CAP_DIA_PADRAO,usadasJanela=0,capJanela=CAP_JANELA_PADRAO}={}){
   const h=Math.max(0,+hoje||0),p=Math.max(0,+planejadas||0);
   const td=Math.max(0,+tetoDia||0),uj=Math.max(0,+usadasJanela||0);
-  const cj=capJanela==null?null:Math.max(0,+capJanela||0);
-  const restamDia=Math.max(0,td-h),restamJanela=cj==null?null:Math.max(0,cj-uj);
+  // labs126: capJanela null NÃO desliga o teto em silêncio — cai
+  // no padrão. "Sem teto de janela" não é opção escondida: quem
+  // quer janela maior passa número maior, explícito.
+  const cj=capJanela==null?CAP_JANELA_PADRAO:Math.max(0,+capJanela||0);
+  const restamDia=Math.max(0,td-h),restamJanela=Math.max(0,cj-uj);
   if(p>restamDia)return {ok:false,motivo:'cap-dia',restamDia,restamJanela};
-  if(cj!=null&&p>restamJanela)return {ok:false,motivo:'cap-janela',restamDia,restamJanela};
+  if(p>restamJanela)return {ok:false,motivo:'cap-janela',restamDia,restamJanela};
   return {ok:true,motivo:null,restamDia,restamJanela};
 }
 // Janela: só timestamps da última hora neste aparelho, sem chave,
@@ -234,4 +238,16 @@ export function registrarChamadaComCap(store,grupo,{capDia=CAP_DIA_PADRAO,capJan
       ||!(lerJanelaChamadas(store,agora.getTime())>antesJanela||(antesJanela>=200&&janelaGravada)))
     throw naoSalvou();
   return {bolso,janela};
+}
+
+// DeepSeek: duas abas lendo/escrevendo o contador ao mesmo tempo
+// furavam o cap (read-modify-write sem trava). Web Lock serializa
+// preflight+escrita+conferência entre abas da mesma origem; sem
+// navigator.locks, degrada pro registro direto (melhor esforço dito).
+export async function registrarChamadaComCapSerializado(store,grupo,{locks=null,...opts}={}){
+  const L=locks??globalThis.navigator?.locks;
+  if(!L?.request)return registrarChamadaComCap(store,grupo,opts);
+  let entrou=false;
+  try{return await L.request('sala-cap-registro',async()=>{entrou=true;return registrarChamadaComCap(store,grupo,opts);});}
+  catch(e){if(entrou)throw e;return registrarChamadaComCap(store,grupo,opts);}
 }

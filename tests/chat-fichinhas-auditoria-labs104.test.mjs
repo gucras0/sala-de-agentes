@@ -31,6 +31,8 @@ test('auditoria: fiacao batch assume/cooldown e orcamento em tudo',()=>{
  const js=fs.readFileSync(new URL('../assets/chat.js',import.meta.url),'utf8');
  assert.match(js,/disponivelAgora\(p\[i\]\)/);
  assert.match(js,/outra empresa assume a rodada agora/);
- assert.equal((js.match(/onChamada:\(\)=>\{registrarChamadaDia/g)||[]).length,4); // labs117: conversa registra só empresa (madame local isenta, zero fichinha)
- assert.match(js,/onChamada:\(\)=>\{if\(ehMadameLocal\(k\)\)return;registrarChamadaDia/);
+ // labs121: registro único com cap que lança nos 5 caminhos
+ assert.equal((js.match(/onChamada:\(\)=>registrarComCap\(k\)/g)||[]).length,5);
+ assert.match(js,/function registrarComCap\(k\)\{ if\(ehMadameLocal\(k\)\)return;/);
+ assert.match(js,/registrarChamadaComCapSerializado\(localStorage,chaveBloqueioMadame\(k\)\)/);
  assert.ok(!/calls\+\+; registrarChamadaDia/.test(js));});

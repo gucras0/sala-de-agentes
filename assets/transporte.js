@@ -7,7 +7,7 @@
 // Nada de código copiado de Parley/Pantalk/Zchat/AgentChat/
 // Muaddib/Smalltalk: só a ideia transporte≠orquestração,
 // reimplementada aqui.
-import { ircAiLines } from './irc.js?v=labs124';
+import { ircAiLines } from './irc.js?v=labs126';
 
 // Interface: {tipo, ligado, enviar(autor,texto,kind), mensagens()}
 // DOM: chat.js injeta o say real (log+render+storage ficam lá).

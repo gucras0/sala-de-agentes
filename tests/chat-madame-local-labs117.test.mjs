@@ -2,7 +2,7 @@ import assert from 'node:assert';
 import { readFileSync } from 'node:fs';
 import { MODELOS_LOCAIS, MODELO_LOCAL_PADRAO, modeloLocalPorId, ehMadameLocal,
   agenteMadameLocal, detectarWebGPU, promptLocal, textoConfirmacaoDownload,
-  criarClienteMadameLocal, WEBLLM_RUNTIME_URL, WEBLLM_RUNTIME_SHA256,
+  criarClienteMadameLocal, pedirPersistenciaCache, WEBLLM_RUNTIME_URL, WEBLLM_RUNTIME_SHA256,
   carregarMotorVerificado, sha256Hex } from '../assets/madame-local.js';
 import { metricasResumo, textoMetricasResumo, summaryMarkdown } from '../assets/sumarizadora.js';
 import { planejarConversa } from '../assets/planner.js';
@@ -324,13 +324,23 @@ for (const l of langs) {
   await micro();
   ctl.abort();
   await assert.rejects(q1, /Parar tudo/);
-  assert.equal(timers.length, 1); assert.equal(timers[0].ms, 15000);
+  // labs121: timer de ociosidade (30000) + watchdog do abort (15000)
+  const watchdog = timers.filter(t => t.ms === 15000);
+  assert.equal(watchdog.length, 1);
   assert.equal(WorkerCongelado.instancias[0].morto, undefined); // ainda na graça
-  timers[0].fn(); // watchdog dispara: worker morto, fila anda
+  watchdog[0].fn(); // watchdog dispara: worker morto, fila anda
   assert.equal(WorkerCongelado.instancias[0].morto, true);
   await assert.rejects(q2, /não está carregada/); // worker novo sem modelo: honesto, sem travar
   assert.equal(c2.pronta, false);
   c2.terminar();
 }
 
+console.log('chat-madame-local-labs117 ok');
+
+// Auditoria revisão: pré-teste separa WebGPU ausente de buffer; persist mitiga sem garantir.
+const comLimites = await detectarWebGPU({ gpu: { requestAdapter: async () => ({ features: new Set(['shader-f16']), limits: { maxBufferSize: 268435456 } }) } });
+assert.equal(comLimites.limites.maxBufferSize, 268435456);
+assert.equal((await pedirPersistenciaCache({})).persistente, false);
+assert.equal((await pedirPersistenciaCache({ storage: { persist: async () => true, persisted: async () => false } })).persistente, true);
+assert.match((await pedirPersistenciaCache({ storage: { persist: async () => false } })).motivo, /despejar/);
 console.log('chat-madame-local-labs117 ok');

@@ -1,3 +1,13 @@
+## labs126 — 11/12/2026
+
+- PT: labs126 — DeepSeek: fala curta nova em russo/chinês não tem mais novidade 0 (limiar de 6 tokens zerava e parava o debate por "nada muda"; agora 3 tokens contam, repetida segue 0) e o cap entre duas abas é serializado com Web Lock (`registrarChamadaComCapSerializado`, `callProvider` aguarda o registro antes do fetch, IAM incluído; sem navigator.locks degrada dito). Teste vermelho antes/verde depois (`chat-deepseek-curta-locks-labs126`). Tickets conferidos antes (topo #7). Android/moto g15 não validado sem campo novo.
+- EN: labs126 — short new Russian/Chinese speeches no longer score zero novelty; the call cap is serialized across tabs with a Web Lock before any fetch. Android unproven.
+
+## labs125 — 11/12/2026
+
+- PT: labs125 — capJanela null não desliga mais o teto da última hora em silêncio: antes `preflightCapLocal({capJanela:null})` pulava a checagem da janela (furo latente, nenhum chamador passava null); agora null cai no padrão de 20 chamadas/hora e "sem teto" deixou de ser opção escondida — janela maior só com número explícito. Teste vermelho antes/verde depois (`chat-capjanela-null-labs125`). Tickets conferidos antes (topo #7). Android/moto g15 não validado sem campo novo.
+- EN: labs125 — capJanela:null no longer silently disables the hourly cap; null falls back to the default 20 calls/hour, a larger window requires an explicit number. Android unproven.
+
 ## labs124 — 11/12/2026
 
 - PT: labs124 — novidade e anti-eco Unicode: russo, chinês e hebraico não somem mais da régua (antes fala nessas línguas tinha novidade 0 sempre e a conversa parava por "nada muda" em 2 falas; chinês entra por bigramas de caracteres, hebraico com/sem niqqud conta igual, ё=е). Os três contadores de storage (dia/bolso/janela) são conferidos antes e depois de gravar — falha em qualquer um lança e nenhuma chamada sai (antes só o bolso era conferido). Teste vermelho antes/verde depois (`chat-unicode-novidade-labs124`). Tickets conferidos antes (topo #7). Android/moto g15 não validado sem campo novo.

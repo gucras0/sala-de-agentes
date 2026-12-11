@@ -1,3 +1,7 @@
+## labs121 — 11/12/2026
+
+- JS lesson incorporated: single cap-enforcing registration before fetch across chat/benchmark/summarizer/key-test/interface (day+pocket+window; over cap, no call leaves), plus 30s idle timeout on local generation (silent worker is shut down, queue never deadlocks). Android unproven.
+
 ## labs120 — 11/12/2026
 
 - Fichinha call sites: IBM Watson IAM token request now registers like the chat request (2 fetches = 2 records; cached token = no IAM fetch, no record), and callProvider refuses to fetch without onChamada registration. Android unproven.
