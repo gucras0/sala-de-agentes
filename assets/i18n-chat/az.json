@@ -707,6 +707,6 @@
  "Sem cookie de rastreio. Feedback só com opt-in agregado, sem nome, chave, conversa, IP ou fingerprint. Do Not Track/Global Privacy Control desligam sempre.": "İzləmə kukisi yoxdur. Rəy yalnız aqreqat opt-in ilə, ad, açar, söhbət, IP və ya barmaq izi olmadan. Do Not Track/Global Privacy Control həmişə söndürür.",
  "Copiar medição do debate": "Debat ölçməsini kopyala",
  "sem medição ainda — abra a sala e o número aparece aqui, medido neste aparelho.": "hələ ölçmə yoxdur — otağı açın və rəqəm burada, bu cihazda ölçülmüş şəkildə görünəcək.",
- "Qualidade: conclusão válida, novidade das falas, sem eco nem erro. Tokens são estimativa por caracteres, nunca medição do provedor.": "Keyfiyyət: etibarlı nəticə, çıxışların yeniliyi, əks-səda və xəta olmadan. Tokenlər simvollara görə təxmindir, heç vaxt provayder ölçməsi deyil.",
+ "Qualidade é porteiro passa/reprova, não nota. Requisição útil separada da desperdiçada (cota, erro, eco); mesma entrada repetida 3 vezes pra decidir. Tokens reais da API quando ela informa; senão, estimativa por caracteres.": "Keyfiyyət keçdi/keçmədi qapıçısıdır, qiymət deyil. Faydalı sorğu israf olunandan (kvota, xəta, əks-səda) ayrıdır; qərar üçün eyni giriş 3 dəfə təkrarlanır. API bildirdikdə real API tokenləri; əks halda, simvollara görə təxmin.",
  "Antes/depois por versão, neste aparelho": "Versiyaya görə əvvəl/sonra, bu cihazda"
 }

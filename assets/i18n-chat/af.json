@@ -707,6 +707,6 @@
  "Sem cookie de rastreio. Feedback só com opt-in agregado, sem nome, chave, conversa, IP ou fingerprint. Do Not Track/Global Privacy Control desligam sempre.": "Geen naspoor-koekie nie. Terugvoer slegs met saamgevoegde opt-in, sonder naam, sleutel, gesprek, IP of vingerafdruk. Do Not Track/Global Privacy Control skakel altyd af.",
  "Copiar medição do debate": "Kopieer debatmeting",
  "sem medição ainda — abra a sala e o número aparece aqui, medido neste aparelho.": "nog geen meting nie — maak die kamer oop en die getal verskyn hier, op hierdie toestel gemeet.",
- "Qualidade: conclusão válida, novidade das falas, sem eco nem erro. Tokens são estimativa por caracteres, nunca medição do provedor.": "Gehalte: geldige gevolgtrekking, nuwigheid van uitsprake, sonder eggo of fout. Tokens is 'n skatting volgens karakters, nooit 'n meting van die verskaffer nie.",
+ "Qualidade é porteiro passa/reprova, não nota. Requisição útil separada da desperdiçada (cota, erro, eco); mesma entrada repetida 3 vezes pra decidir. Tokens reais da API quando ela informa; senão, estimativa por caracteres.": "Kwaliteit is ’n hekwagter slaag/druip, nie ’n punt nie. Nuttige versoek geskei van vermorste (kwota, fout, eggo); dieselfde inset 3 keer herhaal om te besluit. Werklike API-tokens wanneer dit dit meld; anders, skatting volgens karakters.",
  "Antes/depois por versão, neste aparelho": "Voor/na per weergawe, op hierdie toestel"
 }

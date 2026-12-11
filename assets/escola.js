@@ -2,7 +2,7 @@
 // qualidade.js (23,9 KB, mesmo arquivo nos dois repos) só entra
 // quando há chamada de verdade — fora do caminho da abertura.
 let qualidadeP=null;
-function loadQualidade(){if(!qualidadeP)qualidadeP=import('./qualidade.js?v=labs94');return qualidadeP;}
+function loadQualidade(){if(!qualidadeP)qualidadeP=import('./qualidade.js?v=labs96');return qualidadeP;}
 // Tarefa simples vai pra IA barata; difícil, pra forte. Se a barata
 // falhar ou responder curto demais, a próxima sala assume.
 export const PROVIDERS = {
@@ -213,10 +213,21 @@ async function browserCall(name,F,url,opts){
     throw new Error(`${name} não respondeu do navegador (conexão ou bloqueio CORS).${lan?' Endereço http na rede local a partir de página https é bloqueado pelo navegador (conteúdo misto): use localhost neste aparelho ou https no servidor local.':''}`);
   }
 }
-export async function callProvider({provider,apiKey,model,endpoint,projectId,prompt,temperature,maxTokens,params,restricted,localOnly,egressMeta,fetchImpl=fetch}){
+// Uso real de tokens da API (benchmark): usageMetadata/usage,
+// incl. cache. Sem uso = null; quem mede rotula estimativa.
+export function usoTokensDaResposta(d){
+  const u=d?.usageMetadata||d?.usage; if(!u)return null;
+  const n=(...vs)=>{for(const v of vs)if(Number.isFinite(+v)&&+v>=0)return Math.round(+v);return null;};
+  const prompt=n(u.promptTokenCount,u.prompt_tokens,u.input_tokens),resposta=n(u.candidatesTokenCount,u.completion_tokens,u.output_tokens);
+  let total=n(u.totalTokenCount,u.total_tokens);
+  if(total==null&&prompt!=null&&resposta!=null)total=prompt+resposta;
+  if(total==null&&prompt==null&&resposta==null)return null;
+  return {promptTokens:prompt,respostaTokens:resposta,totalTokens:total,cachedTokens:n(u.cachedContentTokenCount,u.cache_read_input_tokens,u.prompt_tokens_details?.cached_tokens,u.input_tokens_details?.cached_tokens)};
+}
+export async function callProvider({provider,apiKey,model,endpoint,projectId,prompt,temperature,maxTokens,params,restricted,localOnly,egressMeta,onUsage,fetchImpl=fetch}){
   const {assertEgressUrl}=await loadQualidade();
   const egress=egressMeta||{restricted,localOnly};
-  const F=(url,opts)=>withTimeout(fetchImpl,url,opts);
+  const F=(url,opts)=>withTimeout(fetchImpl,url,opts),uso=d=>{try{onUsage?.(usoTokensDaResposta(d));}catch{}};
   const p=PROVIDERS[provider]; if(!p)throw new Error('IA desconhecida: '+provider);
   // Parâmetros do professor valem: topo ou params, vencem o padrão.
   // Modelo de outra empresa (params.provider) não vaza pra esta:
@@ -235,13 +246,13 @@ export async function callProvider({provider,apiKey,model,endpoint,projectId,pro
   if(p.api==='gemini'){
     assertEgressUrl(egress,'https://generativelanguage.googleapis.com');
     r=await browserCall(p.name,F,`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':apiKey},body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{temperature:effTemp,...(effMax?{maxOutputTokens:effMax}:{})}})});
-    const d=await r.json().catch(()=>({})); if(!r.ok)throw httpError(d.error?.message||`Gemini respondeu ${r.status}.`,r.status);
+    const d=await r.json().catch(()=>({})); if(!r.ok)throw httpError(d.error?.message||`Gemini respondeu ${r.status}.`,r.status); uso(d);
     return d.candidates?.[0]?.content?.parts?.map(x=>x.text||'').join('')||'';
   }
   if(p.api==='anthropic'){
     assertEgressUrl(egress,'https://api.anthropic.com/v1/messages');
     r=await browserCall(p.name,F,'https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json','x-api-key':apiKey,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model,max_tokens:effMax||8192,messages:[{role:'user',content:prompt}]})});
-    const d=await r.json().catch(()=>({})); if(!r.ok)throw httpError(d.error?.message||`Claude respondeu ${r.status}.`,r.status);
+    const d=await r.json().catch(()=>({})); if(!r.ok)throw httpError(d.error?.message||`Claude respondeu ${r.status}.`,r.status); uso(d);
     return d.content?.filter(b=>b.type==='text').map(b=>b.text).join('')||'';
   }
   if(p.api==='watsonx'){
@@ -252,7 +263,7 @@ export async function callProvider({provider,apiKey,model,endpoint,projectId,pro
     const base=(endpoint||p.endpoint).replace(/\/+$/,'');
     assertEgressUrl(egress,base);
     r=await browserCall(p.name,F,`${base}/ml/v1/text/chat?version=2024-03-14`,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json',Authorization:`Bearer ${token}`},body:JSON.stringify({model_id:model,project_id:projectId,messages:[{role:'user',content:prompt}],max_tokens:effMax||8192,temperature:effTemp})});
-    const d=await r.json().catch(()=>({})); if(!r.ok)throw httpError(d.errors?.[0]?.message||d.message||`IBM Watson respondeu ${r.status}.`,r.status);
+    const d=await r.json().catch(()=>({})); if(!r.ok)throw httpError(d.errors?.[0]?.message||d.message||`IBM Watson respondeu ${r.status}.`,r.status); uso(d);
     return textFromContent(d.choices?.[0]?.message?.content);
   }
   let url=endpoint||p.endpoint; if(!url)throw new Error('Falta o endereço da API.');
@@ -262,7 +273,7 @@ export async function callProvider({provider,apiKey,model,endpoint,projectId,pro
   const reasoning=/^(o\d|gpt-5)/i.test(model||'');
   const noTemp=reasoning||/reasoner/i.test(model||'');
   r=await browserCall(p.name,F,url,{method:'POST',headers:{'Content-Type':'application/json',...(apiKey?{Authorization:`Bearer ${apiKey}`}:{})},body:JSON.stringify({model,messages:[{role:'user',content:prompt}],...(noTemp?{}:{temperature:effTemp}),...(effMax?{[reasoning?'max_completion_tokens':'max_tokens']:effMax}:{})})});
-  const d=await r.json().catch(()=>({})); if(!r.ok)throw httpError(d.error?.message||d.detail||`${p.name} respondeu ${r.status}. Confira a chave e os créditos.`,r.status);
+  const d=await r.json().catch(()=>({})); if(!r.ok)throw httpError(d.error?.message||d.detail||`${p.name} respondeu ${r.status}. Confira a chave e os créditos.`,r.status); uso(d);
   return textFromContent(d.choices?.[0]?.message?.content);
 }
 // Conceitos aproveitados de frameworks FOSS avaliados (ver docs/README.md),

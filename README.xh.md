@@ -1,12 +1,12 @@
 # Igumbi Lee-arhente
 
-> **Inguqulelo yokugqibela labs94 — Sala de Agentes ipapashwe ngeelwimi ezingama-37. I-Android ivavanywe kwindawo ethile, ayiqinisekiswanga ngokupheleleyo.**
+> **Inguqulelo yokugqibela labs96 — Sala de Agentes ipapashwe ngeelwimi ezingama-37. I-Android ivavanywe kwindawo ethile, ayiqinisekiswanga ngokupheleleyo.**
 
 [pt](README.md) · [gn](README.gn.md) · [en](README.en.md) · [es](README.es.md) · [fr](README.fr.md) · [ar](README.ar.md) · [da](README.da.md) · [de](README.de.md) · [zh](README.zh.md) · [ja](README.ja.md) · [ru](README.ru.md) · [sl](README.sl.md) · [uk](README.uk.md) · [az](README.az.md) · [it](README.it.md) · [rm](README.rm.md) · [fa](README.fa.md) · [af](README.af.md) · [zu](README.zu.md) · [xh](README.xh.md) · [id](README.id.md) · [eo](README.eo.md) · [sv](README.sv.md) · [ga](README.ga.md) · [jv](README.jv.md) · [zh-TW](README.zh-TW.md) · [hi](README.hi.md) · [ko](README.ko.md) · [tr](README.tr.md) · [vi](README.vi.md) · [th](README.th.md) · [pl](README.pl.md) · [nl](README.nl.md) · [he](README.he.md) · [tup](README.tup.md) · [sux](README.sux.md) · [ms](README.ms.md)
 
 **Isikolo see-AI kwisikhangeli: esinexabiso eliphantsi sisombulula okulula, esomeleleyo siqeqesha esibuthathaka ngomxholo wakho. Sigcina ii-token zakho.**
 
-Ilayisensi ye-AGPL-3.0-or-later · iilwimi ezingama-37 · inguqulelo labs94 · umthombo ovulekileyo
+Ilayisensi ye-AGPL-3.0-or-later · iilwimi ezingama-37 · inguqulelo labs96 · umthombo ovulekileyo
 
 ## [▶ Sebenzisa ngoku](https://gucras0.github.io/sala-de-agentes/)
 
@@ -81,7 +81,7 @@ Iprojekthi ye-Rubik's Cube Human Rights. Ikhowudi evulekileyo.
 
 ## Imida enyanisekileyo nendlela yokuvavanya
 
-Isayithi ?v=labs94, iilwimi ezingama-37. Isoftware ilungile ukuba uluntu luyivavanye: ukufaka iipakethe kumatshini wokwenene nokuvavanya ngesitshixo sokwenene kwi-Android kuseluvavanyo loluntu — yaphuke, vula itikiti nesixhobo + inyathelo apho ime khona. Iipakethe ezikhululekileyo, akukho ndawo yokugcina ye-APT/OBS kwaye akukho tyikityo lwe-Windows/Apple. Android/iOS: kwisikhangeli, ngaphandle kokufaka. I-TempleOS yahlala ngaphandle: ayinayo inethiwekhi.
+Isayithi ?v=labs96, iilwimi ezingama-37. Isoftware ilungile ukuba uluntu luyivavanye: ukufaka iipakethe kumatshini wokwenene nokuvavanya ngesitshixo sokwenene kwi-Android kuseluvavanyo loluntu — yaphuke, vula itikiti nesixhobo + inyathelo apho ime khona. Iipakethe ezikhululekileyo, akukho ndawo yokugcina ye-APT/OBS kwaye akukho tyikityo lwe-Windows/Apple. Android/iOS: kwisikhangeli, ngaphandle kokufaka. I-TempleOS yahlala ngaphandle: ayinayo inethiwekhi.
 
 ## Roadmap
 
@@ -122,8 +122,8 @@ Isayithi ?v=labs94, iilwimi ezingama-37. Isoftware ilungile ukuba uluntu luyivav
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
 - Qwen (Alibaba)
-<!-- labs94-i18n -->
-## 💬 Igumbi lamakhosikazi — labs94
+<!-- labs96-i18n -->
+## 💬 Igumbi lamakhosikazi — labs96
 
 [chat.html](https://gucras0.github.io/sala-de-agentes/chat.html) · [📖 Isifundo sikaGoogle — isitshixo sasimahla kunye neGumbi lonke, inyathelo ngenyathelo kwifowuni](docs/i18n/xh.md) · [CHANGELOG.xh.md](CHANGELOG.xh.md)
 

@@ -707,6 +707,6 @@
  "Sem cookie de rastreio. Feedback só com opt-in agregado, sem nome, chave, conversa, IP ou fingerprint. Do Not Track/Global Privacy Control desligam sempre.": "Sin cookies de rastreo. Comentarios solo con opt-in agregado, sin nombre, clave, conversación, IP ni huella digital. Do Not Track/Global Privacy Control siempre lo desactivan.",
  "Copiar medição do debate": "Copiar medición del debate",
  "sem medição ainda — abra a sala e o número aparece aqui, medido neste aparelho.": "aún sin medición — abre la sala y el número aparecerá aquí, medido en este dispositivo.",
- "Qualidade: conclusão válida, novidade das falas, sem eco nem erro. Tokens são estimativa por caracteres, nunca medição do provedor.": "Calidad: conclusión válida, novedad de los mensajes, sin eco ni error. Los tokens son una estimación por caracteres, nunca una medición del proveedor.",
+ "Qualidade é porteiro passa/reprova, não nota. Requisição útil separada da desperdiçada (cota, erro, eco); mesma entrada repetida 3 vezes pra decidir. Tokens reais da API quando ela informa; senão, estimativa por caracteres.": "La calidad es un portero aprueba/reprueba, no una nota. Solicitud útil separada de la desperdiciada (cuota, error, eco); misma entrada repetida 3 veces para decidir. Tokens reales de la API cuando los informa; si no, estimación por caracteres.",
  "Antes/depois por versão, neste aparelho": "Antes/después por versión, en este dispositivo"
 }

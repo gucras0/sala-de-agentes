@@ -1,23 +1,17 @@
-import {PROVIDERS,detectProvider,stripProviderHint,localEndpoint,runSchool,classify,buildPrompt,trainSchool,memoryPrompt,examSchool,reportCard,notebookMarkdown,graduated,EXAMPLE_SCHOOL} from './escola.js?v=labs94';
-// Leve na abertura (teste de campo: demora + complexidade): só a
-// escola entra no caminho crítico. Música, livros e fundo/voxel
-// carregam sob demanda — idle, interação ou uso de verdade — e
-// nunca seguram a primeira tela nem o scroll.
+import {PROVIDERS,detectProvider,stripProviderHint,localEndpoint,runSchool,classify,buildPrompt,trainSchool,memoryPrompt,examSchool,reportCard,notebookMarkdown,graduated,EXAMPLE_SCHOOL} from './escola.js?v=labs96';
 const SPOTIFY_PLAYLIST_URL='https://open.spotify.com/playlist/4FcsvqnYYddP4p4T5T4K4C';
 let fundo=null,fundoP=null;
 function loadFundo(){if(fundo)return Promise.resolve(fundo);
- if(!fundoP)fundoP=import('./fundo.js?v=labs94').then(m=>fundo=m);
+ if(!fundoP)fundoP=import('./fundo.js?v=labs96').then(m=>fundo=m);
  return fundoP;}
 const idle=fn=>{if('requestIdleCallback'in window)requestIdleCallback(fn,{timeout:2500});
  else setTimeout(fn,1200);};
-// português, guarani em segundo, inglês em terceiro
 export const LANGS=[['pt','Português'],['gn',"Avañe'ẽ (guarani)"],['en','English'],['es','Español'],['fr','Français'],['ar','العربية'],['da','Dansk'],['de','Deutsch'],['zh','中文'],['ja','日本語'],['ru','Русский'],['sl','Slovenščina'],['uk','Українська'],['az','Azərbaycan'],['it','Italiano'],['rm','Rumantsch'],['fa','فارسی'],['af','Afrikaans'],['zu','isiZulu'],['xh','isiXhosa'],['id','Bahasa Indonesia'],['eo','Esperanto'],['sv','Svenska'],['ga','Gaeilge'],['jv','Basa Jawa'],['zh-TW','繁體中文'],['hi','हिन्दी'],['ko','한국어'],['tr','Türkçe'],['vi','Tiếng Việt'],['th','ไทย'],['pl','Polski'],['nl','Nederlands'],['he','עברית'],['tup','Tupi (tupinambá)'],['sux','Eme-ĝir15 (sumério)'],['ms','Bahasa Melayu']];
 const RTL=new Set(['ar','fa','he']);
 const $=s=>document.querySelector(s);
 let dict={},lang='pt';
 const t=k=>dict[k]||k;
 const msg=(pt,en)=>lang==='en'?en:pt; // erro legível pt/en, nunca silêncio
-// Quota cheia não pode derrubar clique nenhum: guardar é best-effort.
 function saveLocal(key,value){try{localStorage.setItem(key,value);return true;}catch{return false;}}
 function applyDict(){
   document.documentElement.lang=lang;document.documentElement.dir=RTL.has(lang)?'rtl':'ltr';
@@ -45,7 +39,7 @@ function normalizeLang(code){
 async function fetchDict(code){
   for(let attempt=0;attempt<2;attempt++){
     try{const ctl=new AbortController();const timer=setTimeout(()=>ctl.abort(),4000);
-     const r=await fetch(`assets/i18n/${code}.json?v=labs94`,{signal:ctl.signal});
+     const r=await fetch(`assets/i18n/${code}.json?v=labs96`,{signal:ctl.signal});
      clearTimeout(timer);
      if(!r.ok)continue;
      const loaded=await r.json();
@@ -152,7 +146,7 @@ let lastAnswer='',lastPrompt='';
 let livros=[];
 async function addBooks(files){
  const status=$('#booksStatus');const falhas=[];
- const {extractBookText}=await import('./livros.js?v=labs94');
+ const {extractBookText}=await import('./livros.js?v=labs96');
  // Extração local em paralelo (ordem preservada): vários livros
  // não esperam um pelo outro; imagem sem texto falha sem fingir.
  const extracted=await Promise.all(files.map(async f=>{
@@ -417,7 +411,7 @@ $('#loadExample').onclick=()=>{renderSubjects();const topic=lang==='pt'?EXAMPLE_
   {const mt=$('#musicOn');try{mt.checked=localStorage.getItem('sala-musica-on')!=='0'}catch{}
    let music=null,musicP=null;
    const loadMusic=()=>{if(music||musicP||!mt.checked)return;
-     musicP=import('./musica.js?v=labs94').then(m=>{music=m.createMusic({bgMount:$('#music')});music.setEnabled(mt.checked);}).catch(()=>{});};
+     musicP=import('./musica.js?v=labs96').then(m=>{music=m.createMusic({bgMount:$('#music')});music.setEnabled(mt.checked);}).catch(()=>{});};
    mt.onchange=()=>{try{saveLocal('sala-musica-on',mt.checked?'1':'0')}catch{}
      if(mt.checked)loadMusic();else music?.setEnabled(false);};
    // Fora do caminho crítico: player do YouTube só no idle ou na
@@ -426,8 +420,8 @@ $('#loadExample').onclick=()=>{renderSubjects();const topic=lang==='pt'?EXAMPLE_
      const first=()=>{window.__interacted=true;loadMusic();
        for(const ev of['pointerdown','keydown'])window.removeEventListener(ev,first);};
      for(const ev of['pointerdown','keydown'])window.addEventListener(ev,first,{passive:true});}}
-  const rc=$('#repairCache');if(rc)rc.onclick=async()=>{const m=await import('./qualidade.js?v=labs94');await m.repairCache(window.caches,['sala-agentes-']);location.reload()};
-  import('./atualizacao.js?v=labs94').then(m=>m.vigiarAtualizacao()).catch(()=>{});
+  const rc=$('#repairCache');if(rc)rc.onclick=async()=>{const m=await import('./qualidade.js?v=labs96');await m.repairCache(window.caches,['sala-agentes-']);location.reload()};
+  import('./atualizacao.js?v=labs96').then(m=>m.vigiarAtualizacao()).catch(()=>{});
   {const fs=document.querySelector('#freeSearch');if(fs)fs.oninput=()=>{const q=fs.value.toLowerCase();document.querySelectorAll('#freeIndex li').forEach(li=>li.hidden=!li.dataset.free.includes(q));};}
   // Upload de parâmetros do professor: vale nas chamadas da
   // professora (treino/prova). Chave de API no arquivo é ignorada.

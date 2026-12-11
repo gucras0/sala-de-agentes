@@ -707,6 +707,6 @@
  "Sem cookie de rastreio. Feedback só com opt-in agregado, sem nome, chave, conversa, IP ou fingerprint. Do Not Track/Global Privacy Control desligam sempre.": "Sen spura kuketo. Retrosciigo nur kun agregita opt-in, sen nomo, ŝlosilo, konversacio, IP aŭ fingrospuro. Do Not Track/Global Privacy Control ĉiam malŝaltas.",
  "Copiar medição do debate": "Kopii mezuron de la debato",
  "sem medição ainda — abra a sala e o número aparece aqui, medido neste aparelho.": "ankoraŭ neniu mezuro — malfermu la salonon kaj la nombro aperos ĉi tie, mezurita en ĉi tiu aparato.",
- "Qualidade: conclusão válida, novidade das falas, sem eco nem erro. Tokens são estimativa por caracteres, nunca medição do provedor.": "Kvalito: valida konkludo, noveco de la diroj, sen eĥo nek eraro. Ĵetonoj estas takso laŭ signoj, neniam mezuro de la provizanto.",
+ "Qualidade é porteiro passa/reprova, não nota. Requisição útil separada da desperdiçada (cota, erro, eco); mesma entrada repetida 3 vezes pra decidir. Tokens reais da API quando ela informa; senão, estimativa por caracteres.": "Kvalito estas pordisto sukcesas/malsukcesas, ne noto. Utila peto apartigita de malŝparita (kvoto, eraro, eĥo); sama enigo ripetita 3 fojojn por decidi. Realaj API-ĵetonoj kiam ĝi informas; alie, takso laŭ signoj.",
  "Antes/depois por versão, neste aparelho": "Antaŭe/poste laŭ versio, en ĉi tiu aparato"
 }

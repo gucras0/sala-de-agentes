@@ -707,6 +707,6 @@
  "Sem cookie de rastreio. Feedback só com opt-in agregado, sem nome, chave, conversa, IP ou fingerprint. Do Not Track/Global Privacy Control desligam sempre.": "لا ملفات تعريف ارتباط للتتبع. الملاحظات فقط بموافقة مجمّعة، دون اسم أو مفتاح أو محادثة أو عنوان IP أو بصمة. إعدادا Do Not Track وGlobal Privacy Control يعطّلانه دائمًا.",
  "Copiar medição do debate": "نسخ قياس النقاش",
  "sem medição ainda — abra a sala e o número aparece aqui, medido neste aparelho.": "لا قياس بعد — افتح الغرفة وسيظهر الرقم هنا، مقاسًا على هذا الجهاز.",
- "Qualidade: conclusão válida, novidade das falas, sem eco nem erro. Tokens são estimativa por caracteres, nunca medição do provedor.": "الجودة: استنتاج صالح، وجدّة الرسائل، دون صدى أو خطأ. الرموز تقدير من الأحرف، وليست أبدًا قياسًا من المزوّد.",
+ "Qualidade é porteiro passa/reprova, não nota. Requisição útil separada da desperdiçada (cota, erro, eco); mesma entrada repetida 3 vezes pra decidir. Tokens reais da API quando ela informa; senão, estimativa por caracteres.": "الجودة هي بوّاب ناجح/راسب، وليست درجة. الطلب المفيد منفصل عن المهدر (الحصة، الخطأ، الصدى)؛ نفس الإدخال مكرر 3 مرات للقرار. رموز API الحقيقية عندما تُبلغ عنها؛ وإلا، تقدير حسب الأحرف.",
  "Antes/depois por versão, neste aparelho": "قبل/بعد حسب الإصدار، على هذا الجهاز"
 }

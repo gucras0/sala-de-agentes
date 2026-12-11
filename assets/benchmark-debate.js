@@ -1,40 +1,87 @@
-// Benchmark do debate (Gustavo 11/12/2026): medir requisições por
-// debate antes/depois, tokens estimados, tempo e qualidade, com a
+// Benchmark do debate (Gustavo 11/12/2026; auditoria Anthropic
+// labs94→labs95): medir requisições por debate antes/depois com a
 // versão anotada — pra decidir economia de fichinha com número, não
-// chute. Justificativa (revisão teórica, fato×hipótese): fato — a
-// cota que acabou em campo é de requisições/dia (500/dia), então só
-// menos chamadas garante economia nela; Du et al. 2023 propõe debate
-// em várias rodadas (resumo lido, sem número ideal conferido).
-// Hipótese até medir: cache de prefixo/corte de ZIP economiza token
-// (doc de cache não promete reduzir contagem de requisições) e ganho
-// por rodada extra cai depressa. Qualidade, critério declarado antes:
-// conclusão válida + novidade média das falas + sem eco nem erro.
-// Feedback do usuário (ex.: o russo) SEM cookie de rastreio e sem
-// ticket: só com opt-in agregado já ligado, só faixas fechadas, sem
-// nome/chave/conversa/assunto/IP/fingerprint/user-agent. DNT/GPC
-// desligam sempre. Malta/LGPD, leitura mais protetiva: desligado por
-// padrão, nada sai sem a pessoa ligar. Histórico fica neste aparelho.
+// chute. Correções da auditoria, fato×hipótese: fato — a cota que
+// acabou em campo é de requisições/dia (500/dia), só menos chamadas
+// garante economia nela. Debate com 429/erro não se compara com
+// debate limpo: requisição útil (fala aproveitada) separada da
+// desperdiçada (cota 429, outro erro, eco; retomada contada à
+// parte). O modelo responde diferente a cada rodada, então 1 debate
+// antes e 1 depois não decide: repetição da MESMA entrada (tema,
+// ficha, ZIP, língua, madames e modelos — só a impressão digital
+// fica guardada, nunca o texto) pelo menos 3× por versão, com a
+// variação mostrada. Tokens reais da API quando ela informa o uso;
+// sem isso, estimativa por caracteres, rotulada estimativa. Qualidade
+// é porteiro passa/reprova (conclusão no formato, sem eco, fala útil
+// presente), nunca nota: formato certo não prova acerto e novidade
+// alta pode premiar ruído — novidade fica descritiva. Desempate é a
+// pessoa ler os debates. Feedback do usuário (ex.: o russo) SEM
+// cookie de rastreio e sem ticket: só com opt-in agregado já ligado,
+// só faixas fechadas, sem nome/chave/conversa/assunto/IP/fingerprint/
+// user-agent. DNT/GPC desligam sempre. Malta/LGPD, leitura mais
+// protetiva: desligado por padrão, nada sai sem a pessoa ligar.
+// Histórico fica neste aparelho.
 export const BENCH_DEBATE_KEY='sala-benchmark-debate';
 export const BENCH_OPTIN_KEY='sala-benchmark-optin';
+export const REPETICOES_MINIMAS=3;
 const API='https://tradutor-livros-rpg-api.guca0.workers.dev';
 export function tokensEstimados(chars){return Math.max(0,Math.round((+chars||0)/4));}
-export function qualidadeDebate({conclusao='',novidades=[],erros=0,eco=false}={}){
-  const nov=(novidades||[]).filter(Number.isFinite);
-  const novidadeMedia=nov.length?nov.reduce((a,b)=>a+b,0)/nov.length:0;
-  const conclusaoValida=/^(resolvido|nao resolvido|medir no aparelho|decisao do gustavo)$/.test(String(conclusao||'').trim());
-  // Nota 0–100 declarada antes: conclusão 40, novidade até 40,
-  // sem erro/eco 20. Não é verdade do conteúdo — é o critério.
-  const nota=Math.round((conclusaoValida?40:0)+Math.min(40,novidadeMedia*100)+(eco||erros>0?0:20));
-  return {nota,conclusaoValida,novidadeMedia:+novidadeMedia.toFixed(3),erros:Math.max(0,+erros||0),eco:!!eco};
+// 429/cota é desperdício de um tipo; o resto é erro comum.
+export function classificarDesperdicio({status=0,mensagem=''}={}){
+  return (+status===429||/\b429\b|quota|cota|rate.?limit|too many requests/i.test(String(mensagem||'')))?'cota':'erro';
 }
-export function registroDebate({versao='',chamadas=0,planejadas=0,teto=0,rodadas=0,madames=0,promptChars=0,respostaChars=0,tempoMs=0,conclusao='',novidades=[],erros=0,eco=false,parada='',dia=new Date().toISOString().slice(0,10)}={}){
+// Impressão digital da entrada: mesma entrada = mesmo código, sem
+// guardar assunto/ficha/nome de ZIP (hash local, não sai do aparelho
+// nem no evento agregado).
+export function impressaoEntrada({assunto='',ficha='',zipNome='',zipChars=0,zipArquivos=0,lingua='',madames=[]}={}){
+  const base=[String(assunto||'').trim(),String(ficha||'').trim(),String(zipNome||''),+zipChars||0,+zipArquivos||0,String(lingua||''),
+    (madames||[]).map(m=>String(m?.provider||m?.empresa||'')+':'+String(m?.model||m?.modelo||'')).join('|')].join('\n');
+  let h=0x811c9dc5;
+  for(let i=0;i<base.length;i++){h^=base.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0;}
+  return h.toString(16).padStart(8,'0');
+}
+// Porteira, não nota: passa/reprova com motivo. Erro/429 não reprova
+// sozinho (isso é desperdício, contado à parte); eco reprova.
+export function qualidadeDebate({conclusao='',novidades=[],erros=0,eco=false,falasUteis=null}={}){
+  // Primeira fala tem novidade 1 por construção (sem anterior):
+  // fora da média, senão qualidade satura sem dizer nada.
+  const nov=(novidades||[]).filter(Number.isFinite).slice(1);
+  const novidadeMedia=nov.length?+(nov.reduce((a,b)=>a+b,0)/nov.length).toFixed(3):null;
+  const conclusaoValida=/^(resolvido|nao resolvido|medir no aparelho|decisao do gustavo)$/.test(String(conclusao||'').trim());
+  const uteis=falasUteis==null?nov.length:Math.max(0,+falasUteis||0);
+  const motivos=[];
+  if(!conclusaoValida)motivos.push('conclusao-fora-do-formato');
+  if(eco)motivos.push('eco');
+  if(!uteis)motivos.push('sem-fala-util');
+  return {passa:!motivos.length,motivos,conclusaoValida,novidadeMedia,
+    erros:Math.max(0,+erros||0),eco:!!eco,falasUteis:uteis};
+}
+export function registroDebate({versao='',chamadas=0,planejadas=0,teto=0,rodadas=0,madames=0,
+  uteis=null,desperdicioCota=0,desperdicioErro=0,desperdicioEco=0,retomadas=0,
+  promptChars=0,respostaChars=0,tokensReais=0,tokensCache=0,chamadasComUso=0,tempoMs=0,
+  conclusao='',novidades=[],erros=0,eco=false,parada='',entrada='',lingua='',
+  dia=new Date().toISOString().slice(0,10)}={}){
   if(!/^labs\d+$/.test(versao))return null;
-  const q=qualidadeDebate({conclusao,novidades,erros,eco});
-  return {versao,dia,chamadas:Math.max(0,+chamadas||0),planejadas:Math.max(0,+planejadas||0),
-    teto:Math.max(0,+teto||0),rodadas:Math.max(0,+rodadas||0),madames:Math.max(0,+madames||0),
-    tokensEstimados:tokensEstimados(promptChars)+tokensEstimados(respostaChars),
+  const total=Math.max(0,+chamadas||0);
+  if(!total)return null; // debate de 0 chamadas não entra em média nenhuma
+  const cota=Math.max(0,+desperdicioCota||0), erro=Math.max(0,+desperdicioErro||0), ecoN=Math.max(0,+desperdicioEco||0);
+  const desperdicadas=cota+erro+ecoN;
+  const uteisN=uteis==null?Math.max(0,total-desperdicadas):Math.max(0,+uteis||0);
+  const q=qualidadeDebate({conclusao,novidades,erros,eco,falasUteis:uteisN});
+  const reais=Math.max(0,Math.round(+tokensReais||0)), comUso=Math.max(0,+chamadasComUso||0);
+  const estimados=tokensEstimados(promptChars)+tokensEstimados(respostaChars);
+  // promptChars/respostaChars contam só chamadas SEM uso informado:
+  // token real da API + estimativa do resto, fonte dita sem fingir.
+  const tokensFonte=reais>0?(estimados>0?'mista':'api'):'estimativa';
+  return {versao,dia,entrada:/^[0-9a-f]{8}$/.test(entrada)?entrada:'',lingua:String(lingua||'').slice(0,12),
+    chamadas:total,uteis:uteisN,desperdicadas,desperdicio:{cota,erro,eco:ecoN},
+    retomadas:Math.max(0,+retomadas||0),limpo:desperdicadas===0,
+    planejadas:Math.max(0,+planejadas||0),teto:Math.max(0,+teto||0),
+    rodadas:Math.max(0,+rodadas||0),madames:Math.max(0,+madames||0),
+    tokens:reais+estimados,tokensReais:reais,tokensCache:Math.max(0,Math.round(+tokensCache||0)),tokensEstimados:estimados,tokensFonte,chamadasComUso:comUso,
     tempoSegundos:Math.max(0,Math.round((+tempoMs||0)/1000)),
-    qualidade:q.nota,conclusaoValida:q.conclusaoValida,novidadeMedia:q.novidadeMedia,
+    porteiro:q.passa?'passa':'reprova',porteiroMotivos:q.motivos,
+    conclusaoValida:q.conclusaoValida,novidadeMedia:q.novidadeMedia,
     erros:q.erros,eco:q.eco,parada:String(parada||'').slice(0,80)};
 }
 export function lerHistoricoDebate(store){
@@ -46,24 +93,67 @@ export function guardarRegistroDebate(store,reg){
   try{store?.setItem(BENCH_DEBATE_KEY,JSON.stringify(h));}catch{}
   return h;
 }
-// Antes/depois por versão: média de requisições/debate, tokens
-// estimados, tempo e qualidade. Versão sem debate não entra.
+// Antes/depois por versão E mesma entrada: média só dos debates
+// limpos quando há limpo (com 429 não se compara), variação entre
+// repetições e repetição n/3 — abaixo de 3, ainda não decide.
 export function resumoPorVersao(historico=[]){
   const por={};
-  for(const r of historico||[]){(por[r.versao] ||= []).push(r);}
+  // Rodadas/teto/madames/planejadas diferentes não se misturam:
+  // config diferente é outro experimento, outra linha.
+  for(const r of historico||[]){if(!(+r.chamadas>0))continue;
+    const k=[r.versao,r.entrada||'',r.rodadas||0,r.teto||0,r.madames||0,r.planejadas||0].join('|');(por[k] ||= []).push(r);}
   const media=(xs,f)=>xs.length?+(xs.reduce((a,x)=>a+(+f(x)||0),0)/xs.length).toFixed(2):0;
-  return Object.entries(por).sort((a,b)=>a[0].localeCompare(b[0],undefined,{numeric:true})).map(([versao,xs])=>({
-    versao,debates:xs.length,
-    requisicoesPorDebate:media(xs,x=>x.chamadas),
-    tokensEstimadosPorDebate:media(xs,x=>x.tokensEstimados),
-    tempoSegundosPorDebate:media(xs,x=>x.tempoSegundos),
-    qualidadeMedia:media(xs,x=>x.qualidade),
-  }));
+  return Object.entries(por).sort((a,b)=>a[0].localeCompare(b[0],undefined,{numeric:true})).map(([k,xs])=>{
+    const [versao,entrada,rodadas,teto,madames,planejadas]=k.split('|');
+    const limpos=xs.filter(x=>x.limpo!==false&&!(+x.desperdicadas>0));
+    const base=limpos.length?limpos:xs;
+    const reqs=base.map(x=>+x.chamadas||0);
+    return {versao,entrada:entrada||'',rodadas:+rodadas,teto:+teto,madames:+madames,planejadas:+planejadas,debates:xs.length,limpos:limpos.length,
+      repeticoes:xs.length,decide:xs.length>=REPETICOES_MINIMAS,
+      requisicoesPorDebate:media(base,x=>x.chamadas),
+      uteisPorDebate:media(base,x=>x.uteis??x.chamadas),
+      desperdicadasPorDebate:media(xs,x=>x.desperdicadas),
+      desperdicioCotaPorDebate:media(xs,x=>x.desperdicio?.cota),
+      desperdicioErroPorDebate:media(xs,x=>x.desperdicio?.erro),
+      desperdicioEcoPorDebate:media(xs,x=>x.desperdicio?.eco),
+      variacaoRequisicoes:reqs.length?[Math.min(...reqs),Math.max(...reqs)]:[0,0],
+      variacaoTokens:base.length?[Math.min(...base.map(x=>x.tokens??x.tokensEstimados??0)),Math.max(...base.map(x=>x.tokens??x.tokensEstimados??0))]:[0,0],
+      variacaoTempo:base.length?[Math.min(...base.map(x=>x.tempoSegundos||0)),Math.max(...base.map(x=>x.tempoSegundos||0))]:[0,0],
+      tokensCachePorDebate:media(base,x=>x.tokensCache),
+      tokensPorDebate:media(base,x=>x.tokens??x.tokensEstimados),
+      tokensFonte:base.some(x=>x.tokensFonte==='api')&&base.every(x=>x.tokensFonte==='api')?'api'
+        :base.some(x=>x.tokensFonte==='api'||x.tokensFonte==='mista')?'mista':'estimativa',
+      tempoSegundosPorDebate:media(base,x=>x.tempoSegundos),
+      porteiroPassa:xs.filter(x=>x.porteiro==='passa').length,
+      porteiroTotal:xs.filter(x=>x.porteiro==='passa'||x.porteiro==='reprova').length};
+  });
 }
 export function textoResumoDebate(historico=[]){
   const linhas=resumoPorVersao(historico);
   if(!linhas.length)return '';
-  return linhas.map(l=>`${l.versao}: ${l.debates} debate(s) · ${l.requisicoesPorDebate} requisição(ões)/debate · ~${l.tokensEstimadosPorDebate} tokens estimados/debate · ${l.tempoSegundosPorDebate}s/debate · qualidade ${l.qualidadeMedia}/100`).join('\n');
+  const corpo=linhas.map(l=>`${l.versao}${l.entrada?' entrada '+l.entrada:''} (${l.madames} madame(s) × ${l.rodadas} rodada(s), teto ${l.teto}): ${l.debates} debate(s) (${l.limpos} limpo(s)) · ${l.requisicoesPorDebate} requisição(ões)/debate limpo (${l.uteisPorDebate} úteis + ${l.desperdicadasPorDebate} desperdiçada(s)/debate: cota ${l.desperdicioCotaPorDebate}, erro ${l.desperdicioErroPorDebate}, eco ${l.desperdicioEcoPorDebate}) · variação requisições ${l.variacaoRequisicoes[0]}–${l.variacaoRequisicoes[1]}, tokens ${l.variacaoTokens[0]}–${l.variacaoTokens[1]}, tempo ${l.variacaoTempo[0]}–${l.variacaoTempo[1]}s · ${l.tokensFonte==='api'?'':'~'}${l.tokensPorDebate} tokens (${l.tokensFonte}${l.tokensCachePorDebate?', cache '+l.tokensCachePorDebate:''})/debate · ${l.tempoSegundosPorDebate}s/debate · porteiro passa ${l.porteiroPassa}/${l.porteiroTotal} · repetição ${l.repeticoes}/${REPETICOES_MINIMAS}${l.decide?' — decide':' — ainda não decide (ruído entre rodadas)'}`).join('\n');
+  const comp=comparacaoAntesDepois(historico);
+  return comp?corpo+'\n'+comp:corpo;
+}
+// Antes/depois de verdade: mesma entrada e mesma config, versão
+// mais antiga × mais nova, só decide com 3+ limpos dos dois lados.
+// Sem antes comparável, diz isso — não inventa economia.
+export function comparacaoAntesDepois(historico=[]){
+  const linhas=resumoPorVersao(historico).filter(l=>l.entrada);
+  const grupos={};
+  for(const l of linhas){const k=[l.entrada,l.rodadas,l.teto,l.madames,l.planejadas].join('|');(grupos[k] ||= []).push(l);}
+  const saidas=[];
+  for(const g of Object.values(grupos)){
+    if(g.length<2)continue;
+    const antes=g[0],depois=g[g.length-1];
+    if(antes.limpos<REPETICOES_MINIMAS||depois.limpos<REPETICOES_MINIMAS){
+      saidas.push(`antes/depois entrada ${antes.entrada}: sem antes comparável ainda (${antes.versao} ${antes.limpos} limpo(s), ${depois.versao} ${depois.limpos} limpo(s); precisa ${REPETICOES_MINIMAS}+ de cada lado)`);
+      continue;
+    }
+    const delta=(a,b)=>+(b-a).toFixed(2);
+    saidas.push(`antes/depois entrada ${antes.entrada}: ${antes.versao} → ${depois.versao} · requisições/debate ${antes.requisicoesPorDebate} → ${depois.requisicoesPorDebate} (${delta(antes.requisicoesPorDebate,depois.requisicoesPorDebate)}) · tokens/debate ${antes.tokensPorDebate} → ${depois.tokensPorDebate} (${delta(antes.tokensPorDebate,depois.tokensPorDebate)}) · tempo/debate ${antes.tempoSegundosPorDebate}s → ${depois.tempoSegundosPorDebate}s (${delta(antes.tempoSegundosPorDebate,depois.tempoSegundosPorDebate)}s)`);
+  }
+  return saidas.join('\n');
 }
 // Evento agregado fechado: só faixas, nunca número fino nem texto.
 export function faixa(n,cortes){for(const [lim,nome] of cortes)if(n<=lim)return nome;return cortes[cortes.length-1][1]+'+';}
@@ -71,9 +161,11 @@ export function eventoAgregadoDebate(reg){
   if(!reg)return null;
   return {event:'benchmark-pagina',site:'sala',acao:'debate-benchmark',dia:reg.dia,versao:reg.versao,
     faixaRequisicoes:faixa(reg.chamadas,[[1,'1'],[3,'2-3'],[6,'4-6'],[10,'7-10'],[20,'11-20']]),
-    faixaTokens:faixa(reg.tokensEstimados,[[1000,'ate-1k'],[5000,'1-5k'],[20000,'5-20k'],[50000,'20-50k']]),
+    faixaUteis:faixa(reg.uteis??reg.chamadas,[[0,'0'],[1,'1'],[3,'2-3'],[6,'4-6'],[10,'7-10'],[20,'11-20']]),
+    faixaDesperdicadas:faixa(reg.desperdicadas||0,[[0,'0'],[1,'1'],[3,'2-3'],[6,'4-6']]),
+    limpo:!!reg.limpo,porteiro:reg.porteiro||'sem-porteiro',tokensFonte:reg.tokensFonte||'estimativa',
+    faixaTokens:faixa(reg.tokens??reg.tokensEstimados,[[1000,'ate-1k'],[5000,'1-5k'],[20000,'5-20k'],[50000,'20-50k']]),
     faixaTempo:reg.tempoSegundos<10?'ate-10s':reg.tempoSegundos<60?'10s-1min':reg.tempoSegundos<300?'1-5min':'5min-mais',
-    faixaQualidade:faixa(reg.qualidade,[[39,'0-39'],[69,'40-69'],[100,'70-100']]),
     conclusaoValida:!!reg.conclusaoValida,teveErro:reg.erros>0||!!reg.eco};
 }
 export function privacidadeBloqueiaDebate(nav=globalThis.navigator){
