@@ -1,5 +1,5 @@
 let qualidadeP=null;
-function loadQualidade(){if(!qualidadeP)qualidadeP=import('./qualidade.js?v=labs126');return qualidadeP;}
+function loadQualidade(){if(!qualidadeP)qualidadeP=import('./qualidade.js?v=labs130');return qualidadeP;}
 // Tarefa simples: IA barata; difícil: forte. Se a barata
 // falhar ou responder curto demais, a próxima sala assume.
 export const PROVIDERS = {
@@ -213,7 +213,13 @@ export function usoTokensDaResposta(d){
   if(total==null&&prompt==null&&resposta==null)return null;
   return {promptTokens:prompt,respostaTokens:resposta,totalTokens:total,cachedTokens:n(u.cachedContentTokenCount,u.total_cached_tokens,u.cache_read_input_tokens,u.prompt_tokens_details?.cached_tokens,u.input_tokens_details?.cached_tokens)};
 }
-export async function callProvider({provider,apiKey,model,endpoint,projectId,prompt,temperature,maxTokens,params,restricted,localOnly,egressMeta,onUsage,onChamada,signal,fetchImpl=fetch}){
+// Perplexity #3: outcome no finally, fora do lock (lock só registro).
+export async function callProvider(args){const pendentes=[];
+ try{return await callProviderInner({...args,onChamada:async meta=>{
+  if(typeof args.onChamada!=='function')throw new Error('callProvider exige onChamada: sem registro, a chamada não sai.');
+  const r=await args.onChamada(meta);if(r?.pendenteId)pendentes.push(r.pendenteId);return r;}});}
+ finally{for(const id of pendentes)try{await args.onResultado?.(id);}catch{}}}
+async function callProviderInner({provider,apiKey,model,endpoint,projectId,prompt,temperature,maxTokens,params,restricted,localOnly,egressMeta,onUsage,onChamada,signal,fetchImpl=fetch}){
   const {assertEgressUrl}=await loadQualidade();
   const egress=egressMeta||{restricted,localOnly};
   const F=(url,opts)=>withTimeout(fetchImpl,url,opts,signal),uso=d=>{try{onUsage?.(usoTokensDaResposta(d));}catch{}};
@@ -322,7 +328,7 @@ export async function runSchool(args){
     },()=>inFlight.delete(key));}
   return run;
 }
-async function runSchoolInner({task,code='',difficulty,keys={},models={},endpoints={},projectId='',fetchImpl=fetch,onEvent=()=>{},onChamada=null,override=null,prices=MODEL_PRICES,params=null,restricted,localOnly,egressMeta}){
+async function runSchoolInner({task,code='',difficulty,keys={},models={},endpoints={},projectId='',fetchImpl=fetch,onEvent=()=>{},onChamada=null,onResultado=null,override=null,prices=MODEL_PRICES,params=null,restricted,localOnly,egressMeta}){
   const classified=classifyWithReason(task,code);
   const diff=difficulty&&difficulty!=='auto'?difficulty:classified.difficulty;
   const decision=routeDecision({difficulty:diff,keys,models,endpoints,override});
@@ -346,7 +352,7 @@ async function runSchoolInner({task,code='',difficulty,keys={},models={},endpoin
     onEvent({type:'start',...c,difficulty:diff});
     const attemptT0=Date.now();
     try{
-      const answer=await callProvider({provider:c.provider,apiKey:keys[c.provider],model:(params?.model&&(!params.provider||params.provider===c.provider))?params.model:c.model,endpoint:endpoints[c.provider],projectId,prompt,temperature:params?.temperature,maxTokens:params?.maxTokens,params,restricted,localOnly,egressMeta,fetchImpl,onChamada});
+      const answer=await callProvider({provider:c.provider,apiKey:keys[c.provider],model:(params?.model&&(!params.provider||params.provider===c.provider))?params.model:c.model,endpoint:endpoints[c.provider],projectId,prompt,temperature:params?.temperature,maxTokens:params?.maxTokens,params,restricted,localOnly,egressMeta,fetchImpl,onChamada,onResultado});
       trace.push('guardrail');const ok=guardrailAnswer(answer,task).ok;
       attempts.push({...c,ok,chars:answer.length,ms:Date.now()-attemptT0});if(!ok&&answer.trim()&&(!bestShort||answer.length>bestShort.answer.length))bestShort={answer,c};
       onEvent({type:ok?'done':'short',...c,chars:answer.length});
@@ -403,12 +409,12 @@ export function parseLearned(text=''){
   }
   return glossary.slice(0,30);
 }
-export async function trainSchool({topic,keys={},models={},endpoints={},projectId='',fetchImpl=fetch,onEvent=()=>{},onChamada=null,teacherParams=null,restricted,localOnly,egressMeta}){
+export async function trainSchool({topic,keys={},models={},endpoints={},projectId='',fetchImpl=fetch,onEvent=()=>{},onChamada=null,onResultado=null,teacherParams=null,restricted,localOnly,egressMeta}){
   const studentTask=`Explique e dê um exemplo prático sobre: ${topic}. Seja curta e direta.`;
-  const student=await runSchool({task:studentTask,difficulty:'simple',keys,models,endpoints,projectId,fetchImpl,onEvent,onChamada,restricted,localOnly,egressMeta});
+  const student=await runSchool({task:studentTask,difficulty:'simple',keys,models,endpoints,projectId,fetchImpl,onEvent,onChamada,onResultado,restricted,localOnly,egressMeta});
   if(!student.answer)return{student,teacher:null,learned:[],prompt:student.prompt};
   const teacherTask=`Você é a professora. Corrija a resposta da aluna sobre "${topic}": comece com reforço positivo específico pelo que ela acertou na tarefa e no processo (não elogio vazio à pessoa), diga onde ela está e qual é o próximo passo, aponte erros com calma, reescreva corrigida e curta, e termine com uma lista de termos no formato "termo = significado", um por linha.\n\nResposta da aluna:\n${student.answer}`;
-  const teacher=await runSchool({task:teacherTask,difficulty:'hard',keys,models,endpoints,projectId,fetchImpl,onEvent,onChamada,params:teacherParams,restricted,localOnly,egressMeta});
+  const teacher=await runSchool({task:teacherTask,difficulty:'hard',keys,models,endpoints,projectId,fetchImpl,onEvent,onChamada,onResultado,params:teacherParams,restricted,localOnly,egressMeta});
   const learned=teacher.answer?parseLearned(teacher.answer):[];
   return{student,teacher,learned,
     example:teacher.answer?{topic,correction:teacher.answer,at:Date.now()}:null};
@@ -424,12 +430,12 @@ export function reportCard(attempts=[]){
 }
 export function parseScore(text=''){const m=String(text).match(/nota\s*[:=]?\s*(\d+(?:[.,]\d+)?)/i)||String(text).match(/\b(\d+(?:[.,]\d+)?)\s*\/\s*10\b/);
   if(!m)return null;const v=parseFloat(m[1].replace(',','.'));return v>=0&&v<=10?v:null;}
-export async function examSchool({topic,keys={},models={},endpoints={},projectId='',fetchImpl=fetch,onEvent=()=>{},onChamada=null,teacherParams=null,restricted,localOnly,egressMeta}){
-  const q=await runSchool({params:teacherParams,task:`Você é a professora. Faça uma prova curta (3 perguntas) sobre "${topic}". Só as perguntas, numeradas.`,difficulty:'hard',keys,models,endpoints,projectId,fetchImpl,onEvent,onChamada,restricted,localOnly,egressMeta});
+export async function examSchool({topic,keys={},models={},endpoints={},projectId='',fetchImpl=fetch,onEvent=()=>{},onChamada=null,onResultado=null,teacherParams=null,restricted,localOnly,egressMeta}){
+  const q=await runSchool({params:teacherParams,task:`Você é a professora. Faça uma prova curta (3 perguntas) sobre "${topic}". Só as perguntas, numeradas.`,difficulty:'hard',keys,models,endpoints,projectId,fetchImpl,onEvent,onChamada,onResultado,restricted,localOnly,egressMeta});
   if(!q.answer)return{questions:q,answers:null,grading:null,score:null,prompt:q.prompt};
-  const a=await runSchool({task:`Responda a prova sobre "${topic}", direto e curto:\n\n${q.answer}`,difficulty:'simple',keys,models,endpoints,projectId,fetchImpl,onEvent,onChamada,restricted,localOnly,egressMeta});
+  const a=await runSchool({task:`Responda a prova sobre "${topic}", direto e curto:\n\n${q.answer}`,difficulty:'simple',keys,models,endpoints,projectId,fetchImpl,onEvent,onChamada,onResultado,restricted,localOnly,egressMeta});
   if(!a.answer)return{questions:q,answers:a,grading:null,score:null};
-  const g=await runSchool({params:teacherParams,task:`Você é a professora. Corrija a prova sobre "${topic}", dê reforço positivo específico pelo que acertou na tarefa, diga o que errou e termine com "Nota: X/10".\n\nPerguntas:\n${q.answer}\n\nRespostas da aluna:\n${a.answer}`,difficulty:'hard',keys,models,endpoints,projectId,fetchImpl,onEvent,onChamada,restricted,localOnly,egressMeta});
+  const g=await runSchool({params:teacherParams,task:`Você é a professora. Corrija a prova sobre "${topic}", dê reforço positivo específico pelo que acertou na tarefa, diga o que errou e termine com "Nota: X/10".\n\nPerguntas:\n${q.answer}\n\nRespostas da aluna:\n${a.answer}`,difficulty:'hard',keys,models,endpoints,projectId,fetchImpl,onEvent,onChamada,onResultado,restricted,localOnly,egressMeta});
   return{questions:q,answers:a,grading:g,score:g.answer?parseScore(g.answer):null};
 }
 export function notebookMarkdown({memory={examples:[],glossary:[]},exams=[],report=[]}={}){

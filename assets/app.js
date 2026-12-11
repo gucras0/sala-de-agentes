@@ -1,10 +1,12 @@
-import {PROVIDERS,detectProvider,stripProviderHint,localEndpoint,runSchool,classify,buildPrompt,trainSchool,memoryPrompt,examSchool,reportCard,notebookMarkdown,graduated,EXAMPLE_SCHOOL} from './escola.js?v=labs126';
+import {PROVIDERS,detectProvider,stripProviderHint,localEndpoint,runSchool,classify,buildPrompt,trainSchool,memoryPrompt,examSchool,reportCard,notebookMarkdown,graduated,EXAMPLE_SCHOOL} from './escola.js?v=labs130';
 // fichinhas lazy: carrega no clique
-let fichinhasP=null;const carregarRegistroDia=async()=>{if(!fichinhasP)fichinhasP=import('./fichinhas.js?v=labs126');const m=await fichinhasP;return meta=>m.registrarChamadaComCapSerializado(localStorage,(meta?.provider||'')+'|'+(meta?.endpoint||''));};
+let fichinhasP=null;const carregarFichinhas=async()=>fichinhasP??=import('./fichinhas.js?v=labs130');
+const carregarRegistroDia=async()=>{const m=await carregarFichinhas();return meta=>m.registrarChamadaComCapSerializado(localStorage,(meta?.provider||'')+'|'+(meta?.endpoint||''));};
+const carregarConfirmarPendente=async()=>{const m=await carregarFichinhas();return id=>m.confirmarChamadaPendente(localStorage,id);};
 const SPOTIFY_PLAYLIST_URL='https://open.spotify.com/playlist/4FcsvqnYYddP4p4T5T4K4C';
 let fundo=null,fundoP=null;
 function loadFundo(){if(fundo)return Promise.resolve(fundo);
- if(!fundoP)fundoP=import('./fundo.js?v=labs126').then(m=>fundo=m);
+ if(!fundoP)fundoP=import('./fundo.js?v=labs130').then(m=>fundo=m);
  return fundoP;}
 const idle=fn=>{if('requestIdleCallback'in window)requestIdleCallback(fn,{timeout:2500});
  else setTimeout(fn,1200);};
@@ -37,7 +39,7 @@ function normalizeLang(code){
 async function fetchDict(code){
   for(let attempt=0;attempt<2;attempt++){
     try{const ctl=new AbortController();const timer=setTimeout(()=>ctl.abort(),4000);
-     const r=await fetch(`assets/i18n/${code}.json?v=labs126`,{signal:ctl.signal});
+     const r=await fetch(`assets/i18n/${code}.json?v=labs130`,{signal:ctl.signal});
      clearTimeout(timer);
      if(!r.ok)continue;
      const loaded=await r.json();
@@ -142,7 +144,7 @@ let lastAnswer='',lastPrompt='';
 let livros=[];
 async function addBooks(files){
  const status=$('#booksStatus');const falhas=[];
- const {extractBookText}=await import('./livros.js?v=labs126');
+ const {extractBookText}=await import('./livros.js?v=labs130');
  // Extração local em paralelo (ordem preservada): vários livros
  // não esperam um pelo outro; imagem sem texto falha sem fingir.
  const extracted=await Promise.all(files.map(async f=>{
@@ -204,7 +206,7 @@ async function send(){
   document.querySelectorAll('.room .status').forEach(e=>e.textContent=t('waiting'));
   try{
     const registrarDia=await carregarRegistroDia();
-    const res=await runSchool({task:task+memoryPrompt(memory(),task),code,difficulty:$('#difficulty').value,keys,models,endpoints,projectId,onChamada:registrarDia,
+    const res=await runSchool({task:task+memoryPrompt(memory(),task),code,difficulty:$('#difficulty').value,keys,models,endpoints,projectId,onChamada:registrarDia,onResultado:await carregarConfirmarPendente(),
       onEvent:ev=>{bgProgress(ev.type==='done'?'pronto':'traduzir',ev.type==='done'?90:45);if(ev.type==='start'){who=ev.model;tick();}const el=document.querySelector(`#room-${ev.provider} .status`);if(!el)return;
         el.textContent=ev.type==='start'?`${t('working')} ${ev.model}`:ev.type==='done'?`${t('done')} · ${ev.model}`:`${t('failed')} (${ev.error||t('answer')})`;
         document.querySelector(`#room-${ev.provider}`)?.classList.toggle('active',ev.type==='start');}});
@@ -374,7 +376,7 @@ const iaLabsOn=$('#iaLabsOn');if(iaLabsOn){iaLabsOn.checked=voxelOn;iaLabsOn.onc
     $('#moreSchool').open=false;document.querySelector('#rooms input')?.focus();return;}
   $('#train').disabled=true;$('#trainStatus').textContent=t('working');
   const ev=ev=>{const el=document.querySelector(`#room-${ev.provider} .status`);if(el)el.textContent=ev.type==='start'?`${t('working')} ${ev.model}`:ev.type==='done'?t('done'):t('failed');};
-  try{const r=await trainSchool({topic,keys,models,endpoints,projectId,onEvent:ev,onChamada:await carregarRegistroDia(),teacherParams});
+  try{const r=await trainSchool({topic,keys,models,endpoints,projectId,onEvent:ev,onChamada:await carregarRegistroDia(),onResultado:await carregarConfirmarPendente(),teacherParams});
    $('#studentOut').textContent=r.student.answer||r.prompt||'';
    $('#teacherOut').textContent=r.teacher?.answer||t('noKey');
    if(r.example){const m=memory();m.examples.push(r.example);
@@ -393,7 +395,7 @@ $('#loadExample').onclick=()=>{renderSubjects();const topic=lang==='pt'?EXAMPLE_
     $('#moreSchool').open=false;document.querySelector('#rooms input')?.focus();return;}
   $('#exam').disabled=true;$('#examStatus').textContent=t('working');
   const ev=ev=>{const el=document.querySelector(`#room-${ev.provider} .status`);if(el)el.textContent=ev.type==='start'?`${t('working')} ${ev.model}`:ev.type==='done'?t('done'):t('failed');};
-  try{const r=await examSchool({topic,keys,models,endpoints,projectId,onEvent:ev,onChamada:await carregarRegistroDia(),teacherParams});
+  try{const r=await examSchool({topic,keys,models,endpoints,projectId,onEvent:ev,onChamada:await carregarRegistroDia(),onResultado:await carregarConfirmarPendente(),teacherParams});
    $('#examOut').textContent=[r.questions?.answer,r.answers?.answer,r.grading?.answer].filter(Boolean).join('\n\n')||r.prompt||t('noKey');
    recordAttempts([...(r.questions?.attempts||[]),...(r.answers?.attempts||[]),...(r.grading?.attempts||[])]);
    if(r.score!=null){const a=exams();a.push({topic,score:r.score,grading:r.grading.answer,at:Date.now()});saveLocal('sala-exams',JSON.stringify(a.slice(-100)));}
@@ -408,7 +410,7 @@ $('#loadExample').onclick=()=>{renderSubjects();const topic=lang==='pt'?EXAMPLE_
   {const mt=$('#musicOn');try{mt.checked=localStorage.getItem('sala-musica-on')!=='0'}catch{}
    let music=null,musicP=null;
    const loadMusic=()=>{if(music||musicP||!mt.checked)return;
-     musicP=import('./musica.js?v=labs126').then(m=>{music=m.createMusic({bgMount:$('#music')});music.setEnabled(mt.checked);}).catch(()=>{});};
+     musicP=import('./musica.js?v=labs130').then(m=>{music=m.createMusic({bgMount:$('#music')});music.setEnabled(mt.checked);}).catch(()=>{});};
    mt.onchange=()=>{try{saveLocal('sala-musica-on',mt.checked?'1':'0')}catch{}
      if(mt.checked)loadMusic();else music?.setEnabled(false);};
    // Fora do caminho crítico: player do YouTube só no idle ou na
@@ -417,8 +419,8 @@ $('#loadExample').onclick=()=>{renderSubjects();const topic=lang==='pt'?EXAMPLE_
      const first=()=>{window.__interacted=true;loadMusic();
        for(const ev of['pointerdown','keydown'])window.removeEventListener(ev,first);};
      for(const ev of['pointerdown','keydown'])window.addEventListener(ev,first,{passive:true});}}
-  const rc=$('#repairCache');if(rc)rc.onclick=async()=>{const m=await import('./qualidade.js?v=labs126');await m.repairCache(window.caches,['sala-agentes-']);location.reload()};
-  import('./atualizacao.js?v=labs126').then(m=>m.vigiarAtualizacao()).catch(()=>{});
+  const rc=$('#repairCache');if(rc)rc.onclick=async()=>{const m=await import('./qualidade.js?v=labs130');await m.repairCache(window.caches,['sala-agentes-']);location.reload()};
+  import('./atualizacao.js?v=labs130').then(m=>m.vigiarAtualizacao()).catch(()=>{});
   {const fs=document.querySelector('#freeSearch');if(fs)fs.oninput=()=>{const q=fs.value.toLowerCase();document.querySelectorAll('#freeIndex li').forEach(li=>li.hidden=!li.dataset.free.includes(q));};}
   // Upload de parâmetros do professor: vale nas chamadas da
   // professora (treino/prova). Chave de API no arquivo é ignorada.

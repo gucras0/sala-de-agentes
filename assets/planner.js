@@ -3,8 +3,8 @@
 // estado; teste injeta mock. Coordenador aqui NÃO chama API: é regra
 // local determinística, zero fichinha. Message pool = histórico
 // compartilhado; rodada cega só muda visibilidade, nunca nº chamadas.
-import { PADRAO_ECONOMIA, chamadasPlanejadasEconomia, novidadeFala, LIMIAR_NOVIDADE, preflightCapLocal, CAP_DIA_PADRAO, CAP_JANELA_PADRAO } from './fichinhas.js?v=labs126';
-import { parseBatch, planejadasBatch, escolherBatch } from './batch-rodada.js?v=labs126';
+import { PADRAO_ECONOMIA, chamadasPlanejadasEconomia, novidadeFala, LIMIAR_NOVIDADE, preflightCapLocal, CAP_DIA_PADRAO, CAP_JANELA_PADRAO } from './fichinhas.js?v=labs130';
+import { parseBatch, planejadasBatch, escolherBatch } from './batch-rodada.js?v=labs130';
 
 const clamp=(v,min,max,padrao)=>Math.min(max,Math.max(min,+v||padrao));
 // Grupo = bolso: empresa+endpoint custom. Chave nunca entra aqui.
@@ -139,7 +139,7 @@ export function simularCascataMock({itens=[],limiar=LIMIAR_NOVIDADE}={}){
   const lista=Array.isArray(itens)?itens:[];
   let escaladasLocal=0,escaladasModelo=0;
   for(const it of lista){
-    if(novidadeFala(it.texto||'',it.anteriores||[])<limiar)escaladasLocal++;
+    const _nov=novidadeFala(it.texto||'',it.anteriores||[]);if(_nov!=null&&_nov<limiar)escaladasLocal++;
     if(it.confiancaBaixa)escaladasModelo++;
   }
   const n=lista.length;
@@ -254,7 +254,7 @@ export function autoAjustePromptLocal({promptBase='',falas=[],limiar=LIMIAR_NOVI
   const lista=(falas||[]).map(String).filter(Boolean);
   const ultima=lista.at(-1)||'';
   const novidade=lista.length>1?novidadeFala(ultima,lista.slice(0,-1)):1;
-  const ajustar=lista.length>1&&novidade<limiar;
+  const ajustar=lista.length>1&&novidade!=null&&novidade<limiar;
   return {chamadasExtras:0,novidade,ajustou:ajustar,
     prompt:ajustar?String(promptBase)+'\n[auto-ajuste local: traga fato novo, discorde com prova ou diga nada novo; não repita]'
       :String(promptBase),
@@ -309,7 +309,7 @@ export async function simularGovernancaMock({madames=[],contexto=[],entrada='',t
     if(tentadas>=teto)break; // teto: parada primária
     if(tentadas>=2&&falas.length>=2){
       const nov=novidadeFala(falas.at(-1),falas.slice(0,-1));
-      if(nov<LIMIAR_NOVIDADE){bloqueadasConfianca++;break;}
+      if(nov!=null&&nov<LIMIAR_NOVIDADE){bloqueadasConfianca++;break;}
     }
     const ajuste=autoAjustePromptLocal({promptBase:entrada,falas});
     tentadas++;
@@ -343,7 +343,7 @@ export function paradaUtilidadeLocalMock({falas=[],limiar=LIMIAR_NOVIDADE}={}){
   const lista=(falas||[]).map(String).filter(Boolean);
   if(lista.length<2)return {parar:false,motivo:'sem-historico',chamadasExtras:0};
   const novidade=novidadeFala(lista.at(-1),lista.slice(0,-1));
-  return {parar:novidade<limiar,motivo:novidade<limiar?'utilidade-local-baixa':'novidade-suficiente',
+  return {parar:novidade!=null&&novidade<limiar,motivo:novidade==null?'nao-mensuravel':novidade<limiar?'utilidade-local-baixa':'novidade-suficiente',
     novidade,chamadasExtras:0};
 }
 export function custoCachePrefixoMock({usage=null,precoEntradaPorMilhao=null,precoCachePorMilhao=null}={}){

@@ -25,6 +25,26 @@ export const BENCH_DEBATE_KEY='sala-benchmark-debate';
 export const BENCH_OPTIN_KEY='sala-benchmark-optin';
 export const REPETICOES_MINIMAS=3;
 const API='https://tradutor-livros-rpg-api.guca0.workers.dev';
+// Campo PROTOCOLO (labs130): limiares pré-registrados ANTES da
+// rodada, congelados — fechar só preenche contadores
+// (gerados=falas úteis, enviados=requisições de API, falhos=
+// desperdiçadas), nunca reescreve o limiar depois de ver o
+// resultado. Sem protocolo entregue, registro marca
+// preRegistro:false em vez de fingir pré-registro.
+export function criarProtocoloBenchmark({repeticoesMinimas=REPETICOES_MINIMAS,falhosMaximo=0,preRegistro=true}={}){
+  return Object.freeze({campo:'PROTOCOLO',versao:1,preRegistro:!!preRegistro,
+    limiares:Object.freeze({repeticoesMinimas:Math.max(1,Math.round(+repeticoesMinimas||REPETICOES_MINIMAS)),
+      falhosMaximo:Math.max(0,Math.round(+falhosMaximo||0))}),
+    contadores:Object.freeze({gerados:0,enviados:0,falhos:0})});
+}
+export function fecharProtocoloBenchmark(protocolo,{gerados=0,enviados=0,falhos=0}={}){
+  const base=protocolo?.campo==='PROTOCOLO'?protocolo:criarProtocoloBenchmark({preRegistro:false});
+  const contadores={gerados:Math.max(0,Math.round(+gerados||0)),
+    enviados:Math.max(0,Math.round(+enviados||0)),falhos:Math.max(0,Math.round(+falhos||0))};
+  return {campo:'PROTOCOLO',versao:1,preRegistro:!!base.preRegistro,
+    limiares:{...base.limiares},contadores,
+    veredito:contadores.falhos<=base.limiares.falhosMaximo?'dentro-do-limiar':'fora-do-limiar'};
+}
 export function tokensEstimados(chars){return Math.max(0,Math.round((+chars||0)/4));}
 // 429/cota é desperdício de um tipo; o resto é erro comum.
 export function classificarDesperdicio({status=0,mensagem=''}={}){
@@ -59,7 +79,7 @@ export function qualidadeDebate({conclusao='',novidades=[],erros=0,eco=false,fal
 export function registroDebate({versao='',chamadas=0,chamadasApi=null,chamadasLocal=0,planejadas=0,planejadasApi=null,planejadasLocal=0,teto=0,rodadas=0,madames=0,
   uteis=null,falasUteis=null,desperdicioCota=0,desperdicioErro=0,desperdicioEco=0,retomadas=0,
   promptChars=0,respostaChars=0,tokensReais=0,tokensCache=0,tokensPromptReais=0,tokensRespostaReais=0,chamadasComUso=0,chamadasLocais=0,tokensLocaisReais=0,promptCharsLocais=0,respostaCharsLocais=0,tempoMs=0,
-  conclusao='',novidades=[],erros=0,eco=false,parada='',entrada='',batch=false,lingua='',
+  conclusao='',novidades=[],erros=0,eco=false,parada='',entrada='',batch=false,lingua='',protocolo=null,
   dia=new Date().toISOString().slice(0,10)}={}){
   if(!/^labs\d+$/.test(versao))return null;
   const total=Math.max(0,+chamadas||0);
@@ -88,7 +108,8 @@ export function registroDebate({versao='',chamadas=0,chamadasApi=null,chamadasLo
     tempoSegundos:Math.max(0,Math.round((+tempoMs||0)/1000)),
     porteiro:q.passa?'passa':'reprova',porteiroMotivos:q.motivos,
     conclusaoValida:q.conclusaoValida,novidadeMedia:q.novidadeMedia,
-    erros:q.erros,eco:q.eco,parada:String(parada||'').slice(0,80)};
+    erros:q.erros,eco:q.eco,parada:String(parada||'').slice(0,80),
+    protocolo:fecharProtocoloBenchmark(protocolo,{gerados:falasN,enviados:apiN,falhos:desperdicadas})};
 }
 export function lerHistoricoDebate(store){
   try{const r=JSON.parse(store?.getItem(BENCH_DEBATE_KEY)||'[]');return Array.isArray(r)?r.filter(x=>x&&/^labs\d+$/.test(x.versao)).slice(-100):[];}catch{return[];}
@@ -107,7 +128,7 @@ export function resumoPorVersao(historico=[]){
   // Rodadas/teto/madames/planejadas diferentes não se misturam:
   // config diferente é outro experimento, outra linha.
   for(const r of historico||[]){if(!(+r.chamadas>0))continue;
-    const k=[r.versao,r.entrada||'',r.rodadas||0,r.teto||0,r.madames||0,r.planejadas||0,r.batch?1:0].join('|');(por[k] ||= []).push(r);}
+    const k=[r.versao,r.entrada||'',r.rodadas||0,r.teto||0,r.madames||0,r.planejadas||0,r.batch?1:0,r.protocolo?.limiares?.repeticoesMinimas??'',r.protocolo?.limiares?.falhosMaximo??''].join('|');(por[k] ||= []).push(r);}
   const media=(xs,f)=>xs.length?+(xs.reduce((a,x)=>a+(+f(x)||0),0)/xs.length).toFixed(2):0;
   return Object.entries(por).sort((a,b)=>a[0].localeCompare(b[0],undefined,{numeric:true})).map(([k,xs])=>{
     const [versao,entrada,rodadas,teto,madames,planejadas,batch]=k.split('|');
@@ -134,13 +155,14 @@ export function resumoPorVersao(historico=[]){
         :base.some(x=>x.tokensFonte==='api'||x.tokensFonte==='mista')?'mista':'estimativa',
       tempoSegundosPorDebate:media(base,x=>x.tempoSegundos),
       porteiroPassa:xs.filter(x=>x.porteiro==='passa').length,
-      porteiroTotal:xs.filter(x=>x.porteiro==='passa'||x.porteiro==='reprova').length};
+      porteiroTotal:xs.filter(x=>x.porteiro==='passa'||x.porteiro==='reprova').length,
+      protocolo:xs[xs.length-1].protocolo||null};
   });
 }
 export function textoResumoDebate(historico=[]){
   const linhas=resumoPorVersao(historico);
   if(!linhas.length)return '';
-  const corpo=linhas.map(l=>`${l.versao}${l.entrada?' entrada '+l.entrada:''} (${l.madames} madame(s) × ${l.rodadas} rodada(s), teto ${l.teto}): ${l.debates} debate(s) (${l.limpos} limpo(s)) · ${l.requisicoesApiPorDebate} requisição(ões) de API/debate${l.geracoesLocaisPorDebate?' + '+l.geracoesLocaisPorDebate+' geração(ões) local(is) sem fichinha':''} (${l.uteisPorDebate} úteis + ${l.desperdicadasPorDebate} desperdiçada(s)/debate, mesmo denominador: cota ${l.desperdicioCotaPorDebate}, erro ${l.desperdicioErroPorDebate}, eco ${l.desperdicioEcoPorDebate}) · variação requisições ${l.variacaoRequisicoes[0]}–${l.variacaoRequisicoes[1]}, tokens ${l.variacaoTokens[0]}–${l.variacaoTokens[1]}, tempo ${l.variacaoTempo[0]}–${l.variacaoTempo[1]}s · ${l.tokensFonte==='api'?'':'~'}${l.tokensPorDebate} tokens (${l.tokensFonte}${l.cacheAcertou===true?', cache '+l.tokensCachePorDebate+' (>0: prefixo acertou)':l.cacheAcertou===false?', cache 0 (prefixo não acertou)':', cache sem prova (provedor não informou uso)'})/debate · ${l.tempoSegundosPorDebate}s/debate · porteiro passa ${l.porteiroPassa}/${l.porteiroTotal} · repetição ${l.repeticoes}/${REPETICOES_MINIMAS}${l.decide?' — decide':' — ainda não decide (ruído entre rodadas)'}`).join('\n');
+  const corpo=linhas.map(l=>`${l.versao}${l.entrada?' entrada '+l.entrada:''} (${l.madames} madame(s) × ${l.rodadas} rodada(s), teto ${l.teto}): ${l.debates} debate(s) (${l.limpos} limpo(s)) · ${l.requisicoesApiPorDebate} requisição(ões) de API/debate${l.geracoesLocaisPorDebate?' + '+l.geracoesLocaisPorDebate+' geração(ões) local(is) sem fichinha':''} (${l.uteisPorDebate} úteis + ${l.desperdicadasPorDebate} desperdiçada(s)/debate, mesmo denominador: cota ${l.desperdicioCotaPorDebate}, erro ${l.desperdicioErroPorDebate}, eco ${l.desperdicioEcoPorDebate}) · variação requisições ${l.variacaoRequisicoes[0]}–${l.variacaoRequisicoes[1]}, tokens ${l.variacaoTokens[0]}–${l.variacaoTokens[1]}, tempo ${l.variacaoTempo[0]}–${l.variacaoTempo[1]}s · ${l.tokensFonte==='api'?'':'~'}${l.tokensPorDebate} tokens (${l.tokensFonte}${l.cacheAcertou===true?', cache '+l.tokensCachePorDebate+' (>0: prefixo acertou)':l.cacheAcertou===false?', cache 0 (prefixo não acertou)':', cache sem prova (provedor não informou uso)'})/debate · ${l.tempoSegundosPorDebate}s/debate · porteiro passa ${l.porteiroPassa}/${l.porteiroTotal} · repetição ${l.repeticoes}/${REPETICOES_MINIMAS}${l.decide?' — decide':' — ainda não decide (ruído entre rodadas)'}${l.protocolo?` · PROTOCOLO ${l.protocolo.preRegistro?'pré-registro':'sem pré-registro'} (limiares repetição ≥${l.protocolo.limiares.repeticoesMinimas}, falhos ≤${l.protocolo.limiares.falhosMaximo}): gerados ${l.protocolo.contadores.gerados} · enviados ${l.protocolo.contadores.enviados} · falhos ${l.protocolo.contadores.falhos} · ${l.protocolo.veredito}`:''}`).join('\n');
   const comp=comparacaoAntesDepois(historico);
   return comp?corpo+'\n'+comp:corpo;
 }
@@ -175,7 +197,8 @@ export function eventoAgregadoDebate(reg){
     limpo:!!reg.limpo,porteiro:reg.porteiro||'sem-porteiro',tokensFonte:reg.tokensFonte||'estimativa',
     faixaTokens:faixa(reg.tokens??reg.tokensEstimados,[[1000,'ate-1k'],[5000,'1-5k'],[20000,'5-20k'],[50000,'20-50k'],[Infinity,'50k+']]),
     faixaTempo:reg.tempoSegundos<10?'ate-10s':reg.tempoSegundos<60?'10s-1min':reg.tempoSegundos<300?'1-5min':'5min-mais',
-    conclusaoValida:!!reg.conclusaoValida,teveErro:reg.erros>0||!!reg.eco};
+    conclusaoValida:!!reg.conclusaoValida,teveErro:reg.erros>0||!!reg.eco,
+    protocoloVeredito:reg.protocolo?.veredito||'sem-protocolo'};
 }
 export function privacidadeBloqueiaDebate(nav=globalThis.navigator){
   return nav?.doNotTrack==='1'||nav?.globalPrivacyControl===true;

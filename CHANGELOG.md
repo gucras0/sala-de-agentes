@@ -1,3 +1,23 @@
+## labs130 — 11/12/2026
+
+- PT: labs130 — campo PROTOCOLO no benchmark do debate: limiares pré-registrados e congelados antes da rodada (repetição ≥3, falhos ≤0), contadores gerados/enviados/falhos e veredito no registro e no resumo; evento agregado só com veredito, sem contador fino. Teste `chat-protocolo-benchmark-labs130`. Android/moto g15 não validado sem campo.
+- EN: labs130 — PROTOCOLO field in the debate benchmark: thresholds pre-registered and frozen before the round, generated/sent/failed counters and verdict in record and summary; aggregate event carries verdict only. Android unproven.
+
+## labs129 — 11/12/2026
+
+- PT: labs129 — ledger local opt-in (data mining honesto): contadores fechados intent/outcome/pending só neste aparelho, allowlist dura de enums (conteúdo/chave/nome/id descartados na porta), desligado por padrão via opt-in do benchmark, DNT/GPC mandam, sem fetch/cookie, apagável. Teste `chat-ledger-local-labs129`. Tickets conferidos antes (topo #7). Android/moto g15 não validado sem campo.
+- EN: labs129 — local opt-in ledger: closed intent/outcome/pending counters on-device only, hard enum allowlist, off by default, DNT/GPC win, no fetch/cookie. Android unproven.
+
+## labs128 — 11/12/2026
+
+- PT: labs128 — Perplexity #3 auditada: contador pending separado do teto (intent conta já no registro, sem reembolso; pending visível no contador até o outcome confirmar no finally, aba morta no meio deixa pending à mostra em vez de "confirmado" fingido), lock só no registro e nunca segurando o fetch (teste estático), fala curta repetida segue parando e curta nova não para (regressão labs127). Teste vermelho antes/verde depois (`chat-perplexity3-pending-curta-labs128`). Tickets conferidos antes (topo #7). Android/moto g15 não validado sem campo novo.
+- EN: labs128 — separate pending counter (intent counts against the cap immediately, no refund; pending stays visible until outcome confirms in finally), lock covers registration only, never the fetch; short repeated speech still stops, short new speech does not. Android unproven.
+
+## labs127 — 11/12/2026
+
+- PT: labs127 — D1/D3/D4: pós-checagem de cap sem locks (corrida entre abas que passa duas no cap-1 lança em quem vê contador acima do teto, nenhuma chamada sai; garantia exata segue o Web Lock serializado da labs126), fala sem palavra relevante é não-mensurável (null, não 0 fingindo nada-novo; negação curta не/לא conta e inverte sentido; curta repetida segue parando) e capJanela explícito acima de 200 bloqueia de verdade (limite da janela derivado do cap, não slice fixo). Teste vermelho antes/verde depois (`chat-d1d3d4-labs127`). Android/moto g15 não validado sem campo novo.
+- EN: labs127 — cap post-check without locks, unmeasurable speech is null (short negations count), explicit hourly cap above 200 actually blocks. Android unproven.
+
 ## labs126 — 11/12/2026
 
 - PT: labs126 — DeepSeek: fala curta nova em russo/chinês não tem mais novidade 0 (limiar de 6 tokens zerava e parava o debate por "nada muda"; agora 3 tokens contam, repetida segue 0) e o cap entre duas abas é serializado com Web Lock (`registrarChamadaComCapSerializado`, `callProvider` aguarda o registro antes do fetch, IAM incluído; sem navigator.locks degrada dito). Teste vermelho antes/verde depois (`chat-deepseek-curta-locks-labs126`). Tickets conferidos antes (topo #7). Android/moto g15 não validado sem campo novo.

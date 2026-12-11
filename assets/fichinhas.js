@@ -54,13 +54,23 @@ export function palavrasRelevantes(t){
   }
   return out;
 }
-const palavras=palavrasRelevantes;
+// labs127 D3: negação/afirmação curta inverte sentido e não some
+// pela régua de 3 letras (не/לא executado: novidade 0 com sentido
+// invertido). Lista curta e explícita, formas já normalizadas.
+const CURTAS_QUE_IMPORTAM=new Set(['не','да','לא','כן','את','no','si','ja','nao']);
+const _palavrasBase=palavrasRelevantes;
+export function palavrasComCurtas(t){const out=_palavrasBase(t);
+  for(const tok of normalizarTexto(t).split(' '))if(CURTAS_QUE_IMPORTAM.has(tok))out.add(tok);
+  return out;}
+const palavras=palavrasComCurtas;
 // Novidade de uma fala: fração das palavras dela que ainda não
 // apareceram nas falas anteriores. Fala curta nova (russo/chinês
 // com 3 tokens) conta: limiar antigo de 6 zerava e parava debate.
 export function novidadeFala(texto='',anteriores=[]){
   const w=palavras(texto);
-  if(w.size<3)return 0;
+  // labs127 D3: sem palavra relevante = não-mensurável (null),
+  // nunca 0 — 0 fingia "nada novo" e parava fala curta que avança.
+  if(w.size===0)return null;
   const vistas=new Set();
   for(const a of anteriores||[])for(const x of palavras(a))vistas.add(x);
   let novas=0; for(const x of w)if(!vistas.has(x))novas++;
@@ -76,11 +86,13 @@ export function dizNadaNovo(texto=''){
 // uma madame fraca, a próxima ainda pode trazer algo.
 export const LIMIAR_NOVIDADE=0.15;
 export function decisaoNadaMuda({historicoNovidade=[],texto=''}={}){
-  const semNovidade=dizNadaNovo(texto)||(historicoNovidade.length&&historicoNovidade[historicoNovidade.length-1]<LIMIAR_NOVIDADE);
+  // null = não-mensurável: não conta como sem-novidade nem reseta.
+  const med=(historicoNovidade||[]).filter(v=>Number.isFinite(v));
+  const semNovidade=dizNadaNovo(texto)||(med.length&&med[med.length-1]<LIMIAR_NOVIDADE);
   if(!semNovidade)return {parar:false,seguidas:0};
   let seguidas=1;
-  for(let i=historicoNovidade.length-2;i>=0;i--){
-    if(historicoNovidade[i]<LIMIAR_NOVIDADE)seguidas++;else break;
+  for(let i=med.length-2;i>=0;i--){
+    if(med[i]<LIMIAR_NOVIDADE)seguidas++;else break;
   }
   return {parar:seguidas>=2,seguidas};
 }
@@ -146,7 +158,7 @@ export const JANELA_KEY='sala-janela-chamadas';
 export function preflightCapLocal({hoje=0,planejadas=0,tetoDia=CAP_DIA_PADRAO,usadasJanela=0,capJanela=CAP_JANELA_PADRAO}={}){
   const h=Math.max(0,+hoje||0),p=Math.max(0,+planejadas||0);
   const td=Math.max(0,+tetoDia||0),uj=Math.max(0,+usadasJanela||0);
-  // labs126: capJanela null NÃO desliga o teto em silêncio — cai
+  // labs127: capJanela null NÃO desliga o teto em silêncio — cai
   // no padrão. "Sem teto de janela" não é opção escondida: quem
   // quer janela maior passa número maior, explícito.
   const cj=capJanela==null?CAP_JANELA_PADRAO:Math.max(0,+capJanela||0);
@@ -164,11 +176,13 @@ export function lerJanelaChamadas(store,agora=Date.now()){
   }catch{}
   return 0;
 }
-export function registrarChamadaJanela(store,agora=Date.now()){
+export function registrarChamadaJanela(store,agora=Date.now(),limite=200){
   let lista=[];
   try{const r=JSON.parse(store?.getItem(JANELA_KEY)||'[]');if(Array.isArray(r))lista=r.filter(t=>Number.isFinite(+t)&&agora-+t<JANELA_CAP_MS);}catch{}
   lista.push(agora);
-  try{store?.setItem(JANELA_KEY,JSON.stringify(lista.slice(-200)));}catch{}
+  // labs127 D4: limite derivado do cap explícito — slice(-200) fixo
+  // tornava capJanela>200 inócuo (nunca bloqueava).
+  try{store?.setItem(JANELA_KEY,JSON.stringify(lista.slice(-Math.max(200,+limite||0))));}catch{}
   return lista.length;
 }
 // Orçamento por bolso (labs108, correção DeepSeek): cota é por
@@ -192,6 +206,23 @@ export function registrarChamadaBolso(store,grupo,agora=new Date()){
   const g=String(grupo||''); bolsos[g]=(+bolsos[g]||0)+1;
   try{store?.setItem(ORCAMENTO_BOLSOS_KEY,JSON.stringify({dia:diaLocal(agora),bolsos}));}catch{}
   return bolsos[g];
+}
+// Perplexity #3 (labs130): pending SEPARADO do teto. Intent conta
+// no teto já no registro (conservador, sem reembolso); pending é a
+// lista do que saiu e ainda não teve outcome — aba morta no meio
+// deixa pending visível, não some nem vira "confirmado" fingido.
+export const PENDENTES_KEY='sala-chamadas-pendentes';
+export function lerChamadasPendentes(store){
+  try{const r=JSON.parse(store?.getItem(PENDENTES_KEY)||'[]');
+    if(Array.isArray(r))return r.filter(x=>x&&x.id);}catch{}
+  return [];
+}
+export function confirmarChamadaPendente(store,id){
+  const lista=lerChamadasPendentes(store);
+  const nova=lista.filter(x=>x.id!==id);
+  if(nova.length===lista.length)return false;
+  try{store?.setItem(PENDENTES_KEY,JSON.stringify(nova));}catch{return false;}
+  return lerChamadasPendentes(store).length===nova.length;
 }
 // Aula JS 11/12/2026 (D4/D10): registro ÚNICO com cap que LANÇA.
 // Antes, conversa registrava dia+bolso+janela sem checar no disparo
@@ -219,25 +250,43 @@ export function registrarChamadaComCap(store,grupo,{capDia=CAP_DIA_PADRAO,capJan
   try{
     for(const [chave,padrao] of [[ORCAMENTO_DIA_KEY,JSON.stringify({dia:diaLocal(agora),chamadas:antesDia})],
         [ORCAMENTO_BOLSOS_KEY,JSON.stringify({dia:diaLocal(agora),bolsos:lerOrcamentosBolsos(store,agora)})],
-        [JANELA_KEY,'[]']])
+        [JANELA_KEY,'[]'],
+        [PENDENTES_KEY,'[]']])
       store.setItem(chave,store.getItem(chave)??padrao);
   }catch{throw naoSalvou();}
+  const pendenteId=(globalThis.crypto?.randomUUID?.()||(agora.getTime()+'-'+Math.random().toString(36).slice(2)));
   registrarChamadaDia(store,agora);
   const bolso=registrarChamadaBolso(store,grupo,agora);
-  const janela=registrarChamadaJanela(store,agora.getTime());
+  const cjEf=capJanela==null?CAP_JANELA_PADRAO:Math.max(0,+capJanela||0);
+  const janela=registrarChamadaJanela(store,agora.getTime(),cjEf);
   // Q1/Q2: setItem engolido (storage cheio/modo privado) fazia o
   // contador mentir "salvou" e o cap furava silencioso no próximo
   // call. Verifica a escrita dos três: não salvou, lança e a
   // chamada não sai. Janela truncada em 200 (slice) não cresce
   // no número — aí vale o timestamp gravado ser o de agora.
+  try{store.setItem(PENDENTES_KEY,JSON.stringify(
+    [...lerChamadasPendentes(store),{id:pendenteId,grupo:String(grupo||''),em:agora.getTime()}].slice(-200)));}catch{}
   let janelaGravada=false;
   try{const r=JSON.parse(store?.getItem(JANELA_KEY)||'[]');
     janelaGravada=Array.isArray(r)&&r.includes(agora.getTime());}catch{}
   if(lerOrcamentoDia(store,agora)<=antesDia
       ||lerOrcamentoBolso(store,grupo,agora)<=antesBolso
-      ||!(lerJanelaChamadas(store,agora.getTime())>antesJanela||(antesJanela>=200&&janelaGravada)))
-    throw naoSalvou();
-  return {bolso,janela};
+      ||!(lerJanelaChamadas(store,agora.getTime())>antesJanela||(antesJanela>=Math.max(200,cjEf)&&janelaGravada))
+      ||!lerChamadasPendentes(store).some(x=>x.id===pendenteId)){
+    confirmarChamadaPendente(store,pendenteId); // não saiu: sem pending órfão
+    throw naoSalvou();}
+  // labs127 D1 pós-checagem (melhor esforço SEM locks; garantia
+  // exata é o wrapper serializado): corrida entre abas pode passar
+  // duas no cap-1; quem vê contador ACIMA do teto lança e não
+  // busca. Conservador: tentativa fica contada, nunca libera
+  // acima do teto neste caminho. Dia total não entra: é soma de
+  // bolsos legítimos, teto é por bolso+janela.
+  if(lerOrcamentoBolso(store,grupo,agora)>Math.max(0,+capDia||0)
+      ||lerJanelaChamadas(store,agora.getTime())>cjEf){
+    confirmarChamadaPendente(store,pendenteId); // não saiu: sem pending órfão
+    throw Object.assign(new Error('pausa de segurança: corrida entre abas detectada após registro — nenhuma chamada saiu'),
+      {name:'CapLocalError',code:'CAP_LOCAL',motivo:'cap-corrida'});}
+  return {bolso,janela,pendenteId};
 }
 
 // DeepSeek: duas abas lendo/escrevendo o contador ao mesmo tempo
