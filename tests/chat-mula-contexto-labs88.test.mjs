@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import { montarPacoteMula, linhaLogMula, MULA_LIMITES } from '../assets/mula-contexto.js';
 import { CHAT_VERSION, chatPrompt, exportLogMarkdown } from '../assets/chat.js';
 
-assert.equal(CHAT_VERSION, 'labs89');
+assert.equal(CHAT_VERSION, 'labs91');
 const pacote = montarPacoteMula({
   assunto: 'travou por high demand, o que faz?',
   ficha: 'FATO: 503 na parte 19/20',
@@ -29,7 +29,7 @@ assert.ok(p1.includes(pacote) && p2.includes(pacote));
 // Log registra que entrou, sem despejar pacote/chave.
 assert.match(linhaLogMula(pacote), /mula de código entrou: pacote de contexto de \d+ caracteres, igual pra todas/);
 assert.match(linhaLogMula(''), /desligada/);
-const log = exportLogMarkdown([], '', { versao: 'labs89', mulaChars: pacote.length });
+const log = exportLogMarkdown([], '', { versao: 'labs91', mulaChars: pacote.length });
 assert.match(log, /Mula de contexto: \d+ caracteres, igual pra todas \(sem chave\)/);
 // Na tela: caixa visível/editável + ligar/desligar + montar de novo.
 const html = readFileSync(new URL('../chat.html', import.meta.url), 'utf8');
@@ -38,4 +38,4 @@ for (const s of ['id="mula-contexto"', 'id="mula-usar" checked', 'id="mula-monta
 const js = readFileSync(new URL('../assets/chat.js', import.meta.url), 'utf8');
 for (const s of ['atualizarMula()', 'linhaLogMula(mulaTexto)', 'mulaEditada=true', 'zipTextoAtual(),mulaTexto'])
   assert.ok(js.includes(s), s);
-console.log('mula contexto labs89 ok');
+console.log('mula contexto labs91 ok');

@@ -1,7 +1,7 @@
 import assert from 'node:assert';
 import { readFileSync } from 'node:fs';
 import { CHAT_VERSION } from '../assets/chat.js';
-assert.equal(CHAT_VERSION,'labs89');
+assert.equal(CHAT_VERSION,'labs91');
 const html=readFileSync(new URL('../chat.html',import.meta.url),'utf8');
 // Submeter ticket é o botão principal (Gustavo 02:26): gigante,
 // largura inteira, nos dois lugares; ver/sugerir secundários.
@@ -14,4 +14,4 @@ assert.ok(idx.includes('class="ticket-principal" href="chat.html#sec-tickets"'),
 assert.ok(idx.includes('class="ticket-secundarios"'),'index secundários');
 const css=readFileSync(new URL('../assets/app.css',import.meta.url),'utf8');
 assert.ok(css.includes('.ticket-principal{display:block;width:100%'),'css principal index');
-console.log('chat-ticket-principal-labs89 OK');
+console.log('chat-ticket-principal-labs91 OK');
