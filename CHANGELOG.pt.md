@@ -1,3 +1,6 @@
+## labs91 — 11/12/2026
+- ⏳ Cota lotada — esperando pra retomar sozinho. Parar tudo cancela a espera. · 699+162
+
 ## labs90 — 11/12/2026
 - i18n: 🧹 Limpar diálogo · ZIP · 698+162
 

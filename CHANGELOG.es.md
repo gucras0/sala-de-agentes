@@ -1,3 +1,6 @@
+## labs91 — 11/12/2026
+- ⏳ Cuota llena — esperando para reanudar solo. Detener todo cancela la espera. · 699+162
+
 ## labs90 — 11/12/2026
 - i18n: 🧹 Limpiar diálogo · ZIP · 698+162
 

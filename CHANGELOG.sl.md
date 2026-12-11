@@ -1,3 +1,6 @@
+## labs91 — 11/12/2026
+- ⏳ Kvota je polna — čakanje na samodejno nadaljevanje. Ustavi vse prekliče čakanje. · 699+162
+
 ## labs90 — 11/12/2026
 - i18n: 🧹 Počisti dialog · ZIP · 698+162
 

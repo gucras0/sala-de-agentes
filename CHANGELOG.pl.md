@@ -1,3 +1,6 @@
+## labs91 — 11/12/2026
+- ⏳ Limit wyczerpany — czekanie na automatyczne wznowienie. Zatrzymaj wszystko anuluje oczekiwanie. · 699+162
+
 ## labs90 — 11/12/2026
 - i18n: 🧹 Wyczyść dialog · ZIP · 698+162
 

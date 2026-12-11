@@ -1,3 +1,6 @@
+## labs91 — 11/12/2026
+- ⏳ Quota esaurita — in attesa di riprendere da solo. Ferma tutto annulla l’attesa. · 699+162
+
 ## labs90 — 11/12/2026
 - i18n: 🧹 Cancella dialogo · ZIP · 698+162
 

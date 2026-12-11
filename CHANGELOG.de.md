@@ -1,3 +1,6 @@
+## labs91 — 11/12/2026
+- ⏳ Kontingent voll — wartet, um von selbst weiterzumachen. Alles stoppen bricht das Warten ab. · 699+162
+
 ## labs90 — 11/12/2026
 - i18n: 🧹 Dialog löschen · ZIP · 698+162
 

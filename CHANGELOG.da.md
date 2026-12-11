@@ -1,3 +1,6 @@
+## labs91 — 11/12/2026
+- ⏳ Kvoten er fuld — venter på at fortsætte af sig selv. Stop alt annullerer ventetiden. · 699+162
+
 ## labs90 — 11/12/2026
 - i18n: 🧹 Ryd dialog · ZIP · 698+162
 

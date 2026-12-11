@@ -1,3 +1,6 @@
+## labs91 — 11/12/2026
+- ⏳ Quota plaina — spetga da cuntinuar da sasez. Fermar tut annulla la spetga. · 699+162
+
 ## labs90 — 11/12/2026
 - i18n: 🧹 Stizzar il dialog · ZIP · 698+162
 

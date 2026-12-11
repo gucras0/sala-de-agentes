@@ -1,12 +1,12 @@
 # Stanza dals agents
 
-> **Versiun finala labs90 — Sala de Agentes publitgada en 37 linguas. Android testà en in champ specific, betg validà cumplettamain.**
+> **Versiun finala labs91 — Sala de Agentes publitgada en 37 linguas. Android testà en in champ specific, betg validà cumplettamain.**
 
 [pt](README.md) · [gn](README.gn.md) · [en](README.en.md) · [es](README.es.md) · [fr](README.fr.md) · [ar](README.ar.md) · [da](README.da.md) · [de](README.de.md) · [zh](README.zh.md) · [ja](README.ja.md) · [ru](README.ru.md) · [sl](README.sl.md) · [uk](README.uk.md) · [az](README.az.md) · [it](README.it.md) · [rm](README.rm.md) · [fa](README.fa.md) · [af](README.af.md) · [zu](README.zu.md) · [xh](README.xh.md) · [id](README.id.md) · [eo](README.eo.md) · [sv](README.sv.md) · [ga](README.ga.md) · [jv](README.jv.md) · [zh-TW](README.zh-TW.md) · [hi](README.hi.md) · [ko](README.ko.md) · [tr](README.tr.md) · [vi](README.vi.md) · [th](README.th.md) · [pl](README.pl.md) · [nl](README.nl.md) · [he](README.he.md) · [tup](README.tup.md) · [sux](README.sux.md) · [ms](README.ms.md)
 
 **Scola da IA en il navigatur: la favuraivla schlia il simpel, la ferma trena la flaivla cun tes cuntegn. Spargna tes tokens.**
 
-Licenza AGPL-3.0-or-later · 37 linguas · versiun labs90 · code avert
+Licenza AGPL-3.0-or-later · 37 linguas · versiun labs91 · code avert
 
 ## [▶ Duvrar ussa](https://gucras0.github.io/sala-de-agentes/)
 
@@ -81,7 +81,7 @@ In project da Rubik's Cube Human Rights. Code avert.
 
 ## Limits onests e co testar
 
-Site ?v=labs90, 37 linguas. Software pront per che la cuminanza testia: installar ils pachets sin ina maschina vera e testar cun clav vera sin Android è anc test da la cuminanza — sche quai rumpe, avra in ticket cun apparata + pass nua ch'igl è sa fermà. Pachets libers, senza repositori APT/OBS e senza signatura Windows/Apple. Android/iOS: en il navigatur, senza installar. TempleOS è restà ora: el n'ha betg rait.
+Site ?v=labs91, 37 linguas. Software pront per che la cuminanza testia: installar ils pachets sin ina maschina vera e testar cun clav vera sin Android è anc test da la cuminanza — sche quai rumpe, avra in ticket cun apparata + pass nua ch'igl è sa fermà. Pachets libers, senza repositori APT/OBS e senza signatura Windows/Apple. Android/iOS: en il navigatur, senza installar. TempleOS è restà ora: el n'ha betg rait.
 
 ## Roadmap
 
@@ -122,8 +122,8 @@ Site ?v=labs90, 37 linguas. Software pront per che la cuminanza testia: installa
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
 - Qwen (Alibaba)
-<!-- labs90-i18n -->
-## 💬 Stanza da las dunnas — labs90
+<!-- labs91-i18n -->
+## 💬 Stanza da las dunnas — labs91
 
 [chat.html](https://gucras0.github.io/sala-de-agentes/chat.html) · [📖 Tutorial da Google — clav gratuita e l'entira Stanza, pass per pass sin il telefon](docs/i18n/rm.md) · [CHANGELOG.rm.md](CHANGELOG.rm.md)
 

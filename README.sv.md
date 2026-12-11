@@ -1,12 +1,12 @@
 # Agentklassrummet
 
-> **Slutversion labs90 — Sala de Agentes publicerad på 37 språk. Android testad i specifikt fält, inte helt validerad.**
+> **Slutversion labs91 — Sala de Agentes publicerad på 37 språk. Android testad i specifikt fält, inte helt validerad.**
 
 [pt](README.md) · [gn](README.gn.md) · [en](README.en.md) · [es](README.es.md) · [fr](README.fr.md) · [ar](README.ar.md) · [da](README.da.md) · [de](README.de.md) · [zh](README.zh.md) · [ja](README.ja.md) · [ru](README.ru.md) · [sl](README.sl.md) · [uk](README.uk.md) · [az](README.az.md) · [it](README.it.md) · [rm](README.rm.md) · [fa](README.fa.md) · [af](README.af.md) · [zu](README.zu.md) · [xh](README.xh.md) · [id](README.id.md) · [eo](README.eo.md) · [sv](README.sv.md) · [ga](README.ga.md) · [jv](README.jv.md) · [zh-TW](README.zh-TW.md) · [hi](README.hi.md) · [ko](README.ko.md) · [tr](README.tr.md) · [vi](README.vi.md) · [th](README.th.md) · [pl](README.pl.md) · [nl](README.nl.md) · [he](README.he.md) · [tup](README.tup.md) · [sux](README.sux.md) · [ms](README.ms.md)
 
 **AI-skola i webbläsaren: den billiga löser det enkla, den starka tränar den svaga på ditt innehåll. Sparar dina tokens.**
 
-AGPL-3.0-or-later-licens · 37 språk · version labs90 · öppen källkod
+AGPL-3.0-or-later-licens · 37 språk · version labs91 · öppen källkod
 
 ## [▶ Använd nu](https://gucras0.github.io/sala-de-agentes/)
 
@@ -81,7 +81,7 @@ Ett projekt av Rubik's Cube Human Rights. Öppen källkod.
 
 ## Ärliga begränsningar och hur du testar
 
-Sajt ?v=labs90, 37 språk. Programvara klar för communityn att testa: att installera paketen på en riktig maskin och testa med riktig nyckel på Android är fortfarande communitytest — går det sönder, öppna en ticket med enhet + steget där den stannade. Lösa paket, inget APT/OBS-arkiv och ingen Windows/Apple-signatur. Android/iOS: i webbläsaren, utan att installera. TempleOS blev ute: det har inget nätverk.
+Sajt ?v=labs91, 37 språk. Programvara klar för communityn att testa: att installera paketen på en riktig maskin och testa med riktig nyckel på Android är fortfarande communitytest — går det sönder, öppna en ticket med enhet + steget där den stannade. Lösa paket, inget APT/OBS-arkiv och ingen Windows/Apple-signatur. Android/iOS: i webbläsaren, utan att installera. TempleOS blev ute: det har inget nätverk.
 
 ## Roadmap
 
@@ -122,8 +122,8 @@ Sajt ?v=labs90, 37 språk. Programvara klar för communityn att testa: att insta
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
 - Qwen (Alibaba)
-<!-- labs90-i18n -->
-## 💬 Damernas rum — labs90
+<!-- labs91-i18n -->
+## 💬 Damernas rum — labs91
 
 [chat.html](https://gucras0.github.io/sala-de-agentes/chat.html) · [📖 Google-guide — gratis nyckel och hela Rummet, steg för steg på mobilen](docs/i18n/sv.md) · [CHANGELOG.sv.md](CHANGELOG.sv.md)
 

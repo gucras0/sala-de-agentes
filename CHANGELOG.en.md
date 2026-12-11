@@ -1,3 +1,6 @@
+## labs91 — 11/12/2026
+- ⏳ Quota full — waiting to resume on its own. Stop everything cancels the wait. · 699+162
+
 ## labs90 — 11/12/2026
 - i18n: 🧹 Clear dialogue · ZIP · 698+162
 

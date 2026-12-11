@@ -1,3 +1,6 @@
+## labs91 — 11/12/2026
+- ⏳ Quota plein — en attente de reprise automatique. Tout arrêter annule l’attente. · 699+162
+
 ## labs90 — 11/12/2026
 - i18n: 🧹 Effacer le dialogue · ZIP · 698+162
 
