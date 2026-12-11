@@ -330,3 +330,23 @@ Ficha cinemática 10 itens (item log sem chave crítico), pré-registro benchmar
 - [ ] Câmera C1/C2 conserto pontual só se ficha/teste "cabe" pedirem; vilarejo maior bloqueado até prova "todas no quadro" (teste sintético + log cabe/tw).
 - [ ] OCR: instrumento t_worker_pronto, rota local forçada, língua fixa, nativa×renderizada, congelou×recarregou; O1/O2 pontuais depois da medição; N páginas só se 1 passar.
 - [ ] Ata com versão exibida + versão do módulo no log; congelar deploy na janela de campo (proposta).
+
+## Gym/Minetest 03:17 — resposta truncada, propostas não adotadas
+- [ ] Completar a resposta cortada (fim do episódio mínimo, ordem mínima, o que não fazer, fecho) via `input-gym-minetest-continuacao-11162.md`; não reconstruir o que não chegou.
+- [ ] Se um dia chamar de formato Gymnasium: ajustar `createMinetesterEnv` — `reset` devolver (observação, info) e `step` devolver terminated/truncated separados (hoje: só observação e `done`, conferido em `assets/voxel.js:465-512`). Até lá, dizer "inspirado", não "é o Gym".
+- [ ] Episódio mínimo proposto: 3 blocos à praça em dupla, observação texto janela pequena/coordenada relativa, `AÇÃO`+`FALA` separados, inválida = esperar + erro registrado, recompensa no estado com verificador independente, métricas separadas, teto de passos da demo sem chave, teto de chamadas por episódio, replay = ações gravadas (não refaz IA), export limpo de chave.
+- [ ] Memória/alma do episódio só com A/B cego mesma seed com × sem lição; benchmark mesma seed sem ranking/média escondida; ponte Minetest só com servidor/custo/moderação decididos pelo Gustavo e chave fora do servidor (navegador chama provedor, manda só ação em texto).
+- [ ] Ordem: cinemática primeiro; nada disso implementado nem adotado sem Gustavo/medição no moto g15.
+
+## Claude README labs76 (11/12/2026 03:20) — propostas não adotadas
+- Contradição chave CONFIRMADA: README escola/index "só nesta aba" × chat guarda em localStorage com apagar (labs67). Corrigir texto separando superfícies; teste chave falsa inclui fechar/reabrir aba, marcador AIzaTESTE-FAKE-123.
+- "39 chaves" no Tradutor = partes em voo, rótulo errado provado; AIMD furado não provado.
+- Licença AGPL-3.0-or-later (Sala) × AGPL-3.0 (Tradutor): escolher uma, decisão pendente.
+- Pergunta pendente Gustavo: 4 frentes (Minetest/Escritório/Universal Brain/Dust2-memorial) marcadas "bloqueado até a ficha passar"?
+- HTML5 legibilidade CSS só depois do experimento OCR; Gym ordem determinístico→1 madame→2→A/B memória→Luanti. Nada adotado.
+
+## Plugin de diagnóstico / ticket enriquecido (11/12/2026, 03:30) — pronto local, NÃO publicado
+- [x] Módulo próprio `assets/diagnostico.js` whitelist fechada (etapa/erro/parada enums, contagens, provedores por ID, faixas tela/memória/duração, família navegador/SO, idioma, restrito/bench), ticket com seção humana + `DIAGX:` minerável, interruptor ligável/desligável no rodapé, não-gravar acima de tudo, recorte fechado pro benchmark opt-in. Testes locais verdes. Doc: `docs/diagnostico-plugin.md`.
+- [ ] Publicar só depois do teste da chave falsa labs76 terminar (deploy durante contamina), conferindo antes tickets abertos da Sala; bump e campo moto g15 na publicação. Android não validado.
+- [ ] Worker de estatísticas aceitar o recorte do benchmark (hoje descarta campo novo) pra contador de etapa/erro/tela/memória existir de verdade.
+- [x] Heatmap local grade grossa 3×3 no plugin (03:32): só zona contada em memória da sessão, invisível na tela, campo de chave/texto não conta, só sai no ticket clicado ou benchmark opt-in (zona mais clicada), não-gravar/DNT/GPC zeram. Junto do plugin, aguardando publicação pós-teste chave falsa.
