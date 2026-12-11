@@ -1,12 +1,11 @@
-// Escola das IAs — roteamento que economiza fichinha.
-// qualidade.js (23,9 KB, mesmo arquivo nos dois repos) só entra
-// quando há chamada de verdade — fora do caminho da abertura.
+// Escola das IAs — roteamento que economiza fichinha. qualidade.js só entra com chamada de verdade.
 let qualidadeP=null;
-function loadQualidade(){if(!qualidadeP)qualidadeP=import('./qualidade.js?v=labs103');return qualidadeP;}
+function loadQualidade(){if(!qualidadeP)qualidadeP=import('./qualidade.js?v=labs104');return qualidadeP;}
 // Tarefa simples vai pra IA barata; difícil, pra forte. Se a barata
 // falhar ou responder curto demais, a próxima sala assume.
 export const PROVIDERS = {
   gemini:{name:'Google Gemini',api:'gemini',chatUrl:'https://gemini.google.com/app',tiers:{cheap:'gemini-2.5-flash-lite',mid:'gemini-3.5-flash-lite',strong:'gemini-3.8-flash'},cost:{cheap:1,mid:3,strong:12}},
+  meta:{name:'Meta / Muse Spark',api:'openai-compatible',endpoint:'https://api.meta.ai/v1/chat/completions',chatUrl:'https://dev.meta.ai/',tiers:{cheap:'muse-spark-1.3',mid:'muse-spark-1.3',strong:'muse-spark-1.3'},cost:{cheap:2,mid:2,strong:2},maxTokens:8192},
   claude:{name:'Claude',api:'anthropic',maxTokens:8192,chatUrl:'https://claude.ai/new',tiers:{cheap:'claude-haiku-5-5',mid:'claude-sonnet-5-5',strong:'claude-opus-5-5'},cost:{cheap:1,mid:12,strong:24}},
   chatgpt:{name:'ChatGPT / OpenAI',api:'openai-compatible',endpoint:'https://api.openai.com/v1/chat/completions',chatUrl:'https://chatgpt.com/',tiers:{cheap:'gpt-4.1-nano',mid:'gpt-4.1-mini',strong:'gpt-4.1'},cost:{cheap:1,mid:2,strong:8}},
   deepseek:{name:'DeepSeek',api:'openai-compatible',endpoint:'https://api.deepseek.com/chat/completions',chatUrl:'https://chat.deepseek.com/',tiers:{cheap:'deepseek-chat',mid:'deepseek-chat',strong:'deepseek-reasoner'},cost:{cheap:1,mid:1,strong:2}},
@@ -27,19 +26,14 @@ export const PROVIDERS = {
   custom:{name:'API compatível com OpenAI',api:'openai-compatible',endpoint:'',chatUrl:'',tiers:{cheap:'',mid:'',strong:''},cost:{cheap:2,mid:2,strong:2}},
 };
 for(const[id,endpoint,model]of[['perplexity','https://api.perplexity.ai','sonar'],['qwen','https://dashscope-intl.aliyuncs.com/compatible-mode/v1','qwen-flash'],['kimi','https://api.moonshot.ai/v1','kimi-k3.1-pro'],['minimax','https://api.minimax.io/v1','MiniMax-M2.7'],['fireworks','https://api.fireworks.ai/inference/v1','accounts/fireworks/models/gpt-oss-120b'],['scaleway','https://api.scaleway.ai/v1','gpt-oss-120b']])PROVIDERS[id]={name:id,api:'openai-compatible',endpoint:endpoint+'/chat/completions',tiers:{cheap:model,mid:model,strong:model},cost:{cheap:2,mid:2,strong:2}};
-// Um campo só: a empresa é detectada pelo formato/prefixo da chave.
-// Sem seletor. Chave nunca sai da aba; detecção é local, sem sondar
-// empresa nenhuma com a chave da pessoa. Desconhecida = null (dito
-// na tela), nunca chutada pra outra empresa.
+// Um campo só: empresa detectada pelo formato/prefixo, local, sem sondar ninguém. Desconhecida = null, sem chute.
 export function stripProviderHint(raw=''){
   const k=String(raw||'').trim().replace(/^Bearer\s+/i,'');
-  const m=k.match(/^(telekom|tsystems|aifs|gemini|cerebras|sambanova|github|cloudflare|huggingface|mistral|watson|ollamacloud|kilo|agnes|ovh|modelscope|llm7|zai|aion|cohere|glhf|siliconflow|chutes|opencodezen|perplexity|qwen|kimi|minimax|fireworks|scaleway|openrouter|nvidia|groq|xai|deepseek|chatgpt|claude|custom|aion):(.+)$/i);
+  const m=k.match(/^(meta|telekom|tsystems|aifs|gemini|cerebras|sambanova|github|cloudflare|huggingface|mistral|watson|ollamacloud|kilo|agnes|ovh|modelscope|llm7|zai|aion|cohere|glhf|siliconflow|chutes|opencodezen|perplexity|qwen|kimi|minimax|fireworks|scaleway|openrouter|nvidia|groq|xai|deepseek|chatgpt|claude|custom|aion):(.+)$/i);
   return m?{provider:({tsystems:'telekom',aifs:'telekom'})[m[1].toLowerCase()]||m[1].toLowerCase(),key:m[2].trim()}:{provider:null,key:k};
 }
 
-// Servidor local colado no campo (Ollama, LM Studio, LAN): a URL é
-// o endpoint, não uma chave. Normaliza pra /v1/chat/completions
-// quando a pessoa cola só a raiz ou /v1. '' = padrão do provedor.
+// Servidor local colado: URL é endpoint, normaliza pra /v1/chat/completions.
 export function localEndpoint(raw=''){
   const k=String(raw||'').trim();
   if(!/^https?:\/\/(localhost|127\.0\.0\.1|192\.168\.|10\.|172\.(1[6-9]|2\d|3[01])\.)/i.test(k))return '';
@@ -54,7 +48,8 @@ export function detectProvider(raw=''){
   if(hint)return hint;
   if(/^ollama$/i.test(k)||localEndpoint(k))return 'ollama';
   if(k.length<8)return null;
-  if(/^AIza[\w-]{20,}$/.test(k)||/^AQ\.[\w-]{20,}$/.test(k))return 'gemini'; // AIza = chave antiga; AQ. = chave de autorização nova do AI Studio (desde 28/05/2026), vai no x-goog-api-key
+  if(/^AIza[\w-]{20,}$/.test(k)||/^AQ\.[\w-]{20,}$/.test(k))return 'gemini'; // AIza antiga; AQ. nova do AI Studio, x-goog-api-key
+  if(/^LLM_\d+_/.test(k))return 'meta'; // Meta: LLM_+ID+segredo
   if(/^sk-ant-/.test(k))return 'claude';
   if(/^sk-or-/.test(k))return 'openrouter';
   if(/^nvapi-/.test(k))return 'nvidia';
@@ -224,7 +219,7 @@ export function usoTokensDaResposta(d){
   if(total==null&&prompt==null&&resposta==null)return null;
   return {promptTokens:prompt,respostaTokens:resposta,totalTokens:total,cachedTokens:n(u.cachedContentTokenCount,u.total_cached_tokens,u.cache_read_input_tokens,u.prompt_tokens_details?.cached_tokens,u.input_tokens_details?.cached_tokens)};
 }
-export async function callProvider({provider,apiKey,model,endpoint,projectId,prompt,temperature,maxTokens,params,restricted,localOnly,egressMeta,onUsage,fetchImpl=fetch}){
+export async function callProvider({provider,apiKey,model,endpoint,projectId,prompt,temperature,maxTokens,params,restricted,localOnly,egressMeta,onUsage,onChamada,fetchImpl=fetch}){
   const {assertEgressUrl}=await loadQualidade();
   const egress=egressMeta||{restricted,localOnly};
   const F=(url,opts)=>withTimeout(fetchImpl,url,opts),uso=d=>{try{onUsage?.(usoTokensDaResposta(d));}catch{}};
@@ -245,19 +240,20 @@ export async function callProvider({provider,apiKey,model,endpoint,projectId,pro
   let r;
   if(p.api==='gemini'){
     assertEgressUrl(egress,'https://generativelanguage.googleapis.com');
-    r=await browserCall(p.name,F,`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':apiKey},body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{temperature:effTemp,...(effMax?{maxOutputTokens:effMax}:{})}})});
+    onChamada?.();r=await browserCall(p.name,F,`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':apiKey},body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{temperature:effTemp,...(effMax?{maxOutputTokens:effMax}:{})}})});
     const d=await r.json().catch(()=>({})); if(!r.ok)throw httpError(d.error?.message||`Gemini respondeu ${r.status}.`,r.status); uso(d);
     return d.candidates?.[0]?.content?.parts?.map(x=>x.text||'').join('')||'';
   }
   if(p.api==='anthropic'){
     assertEgressUrl(egress,'https://api.anthropic.com/v1/messages');
-    r=await browserCall(p.name,F,'https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json','x-api-key':apiKey,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model,max_tokens:effMax||8192,messages:[{role:'user',content:prompt}]})});
+    onChamada?.();r=await browserCall(p.name,F,'https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json','x-api-key':apiKey,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model,max_tokens:effMax||8192,messages:[{role:'user',content:prompt}]})});
     const d=await r.json().catch(()=>({})); if(!r.ok)throw httpError(d.error?.message||`Claude respondeu ${r.status}.`,r.status); uso(d);
     return d.content?.filter(b=>b.type==='text').map(b=>b.text).join('')||'';
   }
   if(p.api==='watsonx'){
     assertEgressUrl(egress,'https://iam.cloud.ibm.com/identity/token');
     if(!projectId)throw new Error('Falta o Project ID do IBM Watson.');
+    onChamada?.();
     const token=await watsonIam(apiKey,F);
     // Endpoint/região da pessoa vence o padrão (us-south).
     const base=(endpoint||p.endpoint).replace(/\/+$/,'');
@@ -270,6 +266,7 @@ export async function callProvider({provider,apiKey,model,endpoint,projectId,pro
   if(url.includes('{accountId}')){if(!projectId)throw new Error('Falta o '+(p.projectLabel||'Account ID')+': cole no campo que abriu abaixo da chave.');url=url.replace('{accountId}',encodeURIComponent(projectId));}
   assertEgressUrl(egress,url);
   if(!/^https:\/\//i.test(url)&&!/^http:\/\/(localhost|127\.0\.0\.1|192\.168\.|10\.|172\.(1[6-9]|2\d|3[01])\.)/i.test(url))throw new Error('O endereço da API precisa ser https, pra chave não viajar aberta.');
+  onChamada?.();
   const reasoning=/^(o\d|gpt-5)/i.test(model||'');
   const noTemp=reasoning||/reasoner/i.test(model||'');
   r=await browserCall(p.name,F,url,{method:'POST',headers:{'Content-Type':'application/json',...(apiKey?{Authorization:`Bearer ${apiKey}`}:{})},body:JSON.stringify({model,messages:[{role:'user',content:prompt}],...(noTemp?{}:{temperature:effTemp}),...(effMax?{[reasoning?'max_completion_tokens':'max_tokens']:effMax}:{})})});

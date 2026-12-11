@@ -35,7 +35,7 @@ export const DIAG_SOS = ['android', 'ios', 'windows', 'macos', 'linux', 'outro']
 export const DIAG_TEMPOS = ['ate-10s', '10s-1min', '1-5min', '5min-mais', 'desconhecido'];
 // Provedores conhecidos: só o ID entra, contado. Nome digitado pela
 // pessoa (provedor próprio) NUNCA entra — vira 'custom'.
-export const DIAG_PROVEDORES = ['gemini', 'claude', 'openai', 'grok', 'deepseek', 'groq', 'nvidia', 'telekom', 'custom', 'desconhecida', 'outro'];
+export const DIAG_PROVEDORES = ['gemini', 'meta', 'claude', 'openai', 'grok', 'deepseek', 'groq', 'nvidia', 'telekom', 'custom', 'desconhecida', 'outro'];
 
 const umDe = (v, lista, padrao) => (lista.includes(v) ? v : padrao);
 const conta = (v, teto = 999) => {
@@ -127,7 +127,7 @@ function contarProvedores(provedores = []) {
 export function modeloOk(m) {
   const s = String(m || '').trim().toLowerCase();
   if (!/^[a-z0-9][a-z0-9._/-]{1,60}$/.test(s)) return null;
-  if (/^(aiza|nvapi|sk-|gsk_|xai-|hf_)/.test(s)) return null;
+  if (/^(aiza|nvapi|sk-|gsk_|xai-|hf_|llm_\d+_)/.test(s)) return null;
   return s;
 }
 function contarModelos(modelos = []) {

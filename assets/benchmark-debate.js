@@ -57,7 +57,7 @@ export function qualidadeDebate({conclusao='',novidades=[],erros=0,eco=false,fal
     erros:Math.max(0,+erros||0),eco:!!eco,falasUteis:uteis};
 }
 export function registroDebate({versao='',chamadas=0,planejadas=0,teto=0,rodadas=0,madames=0,
-  uteis=null,desperdicioCota=0,desperdicioErro=0,desperdicioEco=0,retomadas=0,
+  uteis=null,falasUteis=null,desperdicioCota=0,desperdicioErro=0,desperdicioEco=0,retomadas=0,
   promptChars=0,respostaChars=0,tokensReais=0,tokensCache=0,tokensPromptReais=0,tokensRespostaReais=0,chamadasComUso=0,tempoMs=0,
   conclusao='',novidades=[],erros=0,eco=false,parada='',entrada='',batch=false,lingua='',
   dia=new Date().toISOString().slice(0,10)}={}){
@@ -66,15 +66,16 @@ export function registroDebate({versao='',chamadas=0,planejadas=0,teto=0,rodadas
   if(!total)return null; // debate de 0 chamadas não entra em média nenhuma
   const cota=Math.max(0,+desperdicioCota||0), erro=Math.max(0,+desperdicioErro||0), ecoN=Math.max(0,+desperdicioEco||0);
   const desperdicadas=cota+erro+ecoN;
-  const uteisN=uteis==null?Math.max(0,total-desperdicadas):Math.max(0,+uteis||0);
-  const q=qualidadeDebate({conclusao,novidades,erros,eco,falasUteis:uteisN});
+  const uteisN=Math.min(Math.max(0,total-desperdicadas),uteis==null?total-desperdicadas:Math.max(0,+uteis||0));
+  const falasN=falasUteis==null?uteisN:Math.max(0,+falasUteis||0);
+  const q=qualidadeDebate({conclusao,novidades,erros,eco,falasUteis:falasN});
   const reais=Math.max(0,Math.round(+tokensReais||0)), comUso=Math.max(0,+chamadasComUso||0);
   const estimados=tokensEstimados(promptChars)+tokensEstimados(respostaChars);
   // promptChars/respostaChars contam só chamadas SEM uso informado:
   // token real da API + estimativa do resto, fonte dita sem fingir.
   const tokensFonte=reais>0?(estimados>0?'mista':'api'):'estimativa';
   return {versao,dia,entrada:/^[0-9a-f]{8}$/.test(entrada)?entrada:'',lingua:String(lingua||'').slice(0,12),
-    chamadas:total,uteis:uteisN,desperdicadas,desperdicio:{cota,erro,eco:ecoN},
+    chamadas:total,uteis:uteisN,falasUteis:falasN,desperdicadas,desperdicio:{cota,erro,eco:ecoN},
     retomadas:Math.max(0,+retomadas||0),limpo:desperdicadas===0,
     planejadas:Math.max(0,+planejadas||0),teto:Math.max(0,+teto||0),
     rodadas:Math.max(0,+rodadas||0),madames:Math.max(0,+madames||0),batch:!!batch,
@@ -106,10 +107,11 @@ export function resumoPorVersao(historico=[]){
   return Object.entries(por).sort((a,b)=>a[0].localeCompare(b[0],undefined,{numeric:true})).map(([k,xs])=>{
     const [versao,entrada,rodadas,teto,madames,planejadas,batch]=k.split('|');
     const limpos=xs.filter(x=>x.limpo!==false&&!(+x.desperdicadas>0));
-    const base=limpos.length?limpos:xs;
+    const base=xs;
     const reqs=base.map(x=>+x.chamadas||0);
     return {versao,entrada:entrada||'',rodadas:+rodadas,teto:+teto,madames:+madames,planejadas:+planejadas,batch:batch==='1',debates:xs.length,limpos:limpos.length,
-      repeticoes:xs.length,decide:xs.length>=REPETICOES_MINIMAS,
+      repeticoes:limpos.length,decide:limpos.length>=REPETICOES_MINIMAS,
+      requisicoesLimposPorDebate:media(limpos,x=>x.chamadas),tokensLimposPorDebate:media(limpos,x=>x.tokens??x.tokensEstimados),tempoLimposPorDebate:media(limpos,x=>x.tempoSegundos),
       requisicoesPorDebate:media(base,x=>x.chamadas),
       uteisPorDebate:media(base,x=>x.uteis??x.chamadas),
       desperdicadasPorDebate:media(xs,x=>x.desperdicadas),
@@ -131,7 +133,7 @@ export function resumoPorVersao(historico=[]){
 export function textoResumoDebate(historico=[]){
   const linhas=resumoPorVersao(historico);
   if(!linhas.length)return '';
-  const corpo=linhas.map(l=>`${l.versao}${l.entrada?' entrada '+l.entrada:''} (${l.madames} madame(s) × ${l.rodadas} rodada(s), teto ${l.teto}): ${l.debates} debate(s) (${l.limpos} limpo(s)) · ${l.requisicoesPorDebate} requisição(ões)/debate limpo (${l.uteisPorDebate} úteis + ${l.desperdicadasPorDebate} desperdiçada(s)/debate: cota ${l.desperdicioCotaPorDebate}, erro ${l.desperdicioErroPorDebate}, eco ${l.desperdicioEcoPorDebate}) · variação requisições ${l.variacaoRequisicoes[0]}–${l.variacaoRequisicoes[1]}, tokens ${l.variacaoTokens[0]}–${l.variacaoTokens[1]}, tempo ${l.variacaoTempo[0]}–${l.variacaoTempo[1]}s · ${l.tokensFonte==='api'?'':'~'}${l.tokensPorDebate} tokens (${l.tokensFonte}${l.cacheAcertou===true?', cache '+l.tokensCachePorDebate+' (>0: prefixo acertou)':l.cacheAcertou===false?', cache 0 (prefixo não acertou)':', cache sem prova (provedor não informou uso)'})/debate · ${l.tempoSegundosPorDebate}s/debate · porteiro passa ${l.porteiroPassa}/${l.porteiroTotal} · repetição ${l.repeticoes}/${REPETICOES_MINIMAS}${l.decide?' — decide':' — ainda não decide (ruído entre rodadas)'}`).join('\n');
+  const corpo=linhas.map(l=>`${l.versao}${l.entrada?' entrada '+l.entrada:''} (${l.madames} madame(s) × ${l.rodadas} rodada(s), teto ${l.teto}): ${l.debates} debate(s) (${l.limpos} limpo(s)) · ${l.requisicoesPorDebate} requisição(ões)/debate (${l.uteisPorDebate} úteis + ${l.desperdicadasPorDebate} desperdiçada(s)/debate, mesmo denominador: cota ${l.desperdicioCotaPorDebate}, erro ${l.desperdicioErroPorDebate}, eco ${l.desperdicioEcoPorDebate}) · variação requisições ${l.variacaoRequisicoes[0]}–${l.variacaoRequisicoes[1]}, tokens ${l.variacaoTokens[0]}–${l.variacaoTokens[1]}, tempo ${l.variacaoTempo[0]}–${l.variacaoTempo[1]}s · ${l.tokensFonte==='api'?'':'~'}${l.tokensPorDebate} tokens (${l.tokensFonte}${l.cacheAcertou===true?', cache '+l.tokensCachePorDebate+' (>0: prefixo acertou)':l.cacheAcertou===false?', cache 0 (prefixo não acertou)':', cache sem prova (provedor não informou uso)'})/debate · ${l.tempoSegundosPorDebate}s/debate · porteiro passa ${l.porteiroPassa}/${l.porteiroTotal} · repetição ${l.repeticoes}/${REPETICOES_MINIMAS}${l.decide?' — decide':' — ainda não decide (ruído entre rodadas)'}`).join('\n');
   const comp=comparacaoAntesDepois(historico);
   return comp?corpo+'\n'+comp:corpo;
 }
@@ -141,7 +143,7 @@ export function textoResumoDebate(historico=[]){
 export function comparacaoAntesDepois(historico=[]){
   const linhas=resumoPorVersao(historico).filter(l=>l.entrada);
   const grupos={};
-  for(const l of linhas){const k=[l.entrada,l.rodadas,l.teto,l.madames,l.planejadas].join('|');(grupos[k] ||= []).push(l);}
+  for(const l of linhas){const k=[l.entrada,l.rodadas,l.teto,l.madames,l.planejadas,l.batch?1:0].join('|');(grupos[k] ||= []).push(l);}
   const saidas=[];
   for(const g of Object.values(grupos)){
     if(g.length<2)continue;
@@ -151,7 +153,7 @@ export function comparacaoAntesDepois(historico=[]){
       continue;
     }
     const delta=(a,b)=>+(b-a).toFixed(2);
-    saidas.push(`antes/depois entrada ${antes.entrada}: ${antes.versao} → ${depois.versao} · requisições/debate ${antes.requisicoesPorDebate} → ${depois.requisicoesPorDebate} (${delta(antes.requisicoesPorDebate,depois.requisicoesPorDebate)}) · tokens/debate ${antes.tokensPorDebate} → ${depois.tokensPorDebate} (${delta(antes.tokensPorDebate,depois.tokensPorDebate)}) · tempo/debate ${antes.tempoSegundosPorDebate}s → ${depois.tempoSegundosPorDebate}s (${delta(antes.tempoSegundosPorDebate,depois.tempoSegundosPorDebate)}s)`);
+    saidas.push(`antes/depois entrada ${antes.entrada}: ${antes.versao} → ${depois.versao} · requisições/debate limpo ${antes.requisicoesLimposPorDebate} → ${depois.requisicoesLimposPorDebate} (${delta(antes.requisicoesLimposPorDebate,depois.requisicoesLimposPorDebate)}) · tokens/debate limpo ${antes.tokensLimposPorDebate} → ${depois.tokensLimposPorDebate} (${delta(antes.tokensLimposPorDebate,depois.tokensLimposPorDebate)}) · tempo/debate limpo ${antes.tempoLimposPorDebate}s → ${depois.tempoLimposPorDebate}s (${delta(antes.tempoLimposPorDebate,depois.tempoLimposPorDebate)}s)`);
   }
   return saidas.join('\n');
 }
