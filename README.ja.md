@@ -1,12 +1,12 @@
 # エージェント教室
 
-> **最終版 labs107 — Sala de Agentes を37言語で公開。Android は特定の現場でテスト済み、完全には検証されていません。**
+> **最終版 labs108 — Sala de Agentes を37言語で公開。Android は特定の現場でテスト済み、完全には検証されていません。**
 
 [pt](README.md) · [gn](README.gn.md) · [en](README.en.md) · [es](README.es.md) · [fr](README.fr.md) · [ar](README.ar.md) · [da](README.da.md) · [de](README.de.md) · [zh](README.zh.md) · [ja](README.ja.md) · [ru](README.ru.md) · [sl](README.sl.md) · [uk](README.uk.md) · [az](README.az.md) · [it](README.it.md) · [rm](README.rm.md) · [fa](README.fa.md) · [af](README.af.md) · [zu](README.zu.md) · [xh](README.xh.md) · [id](README.id.md) · [eo](README.eo.md) · [sv](README.sv.md) · [ga](README.ga.md) · [jv](README.jv.md) · [zh-TW](README.zh-TW.md) · [hi](README.hi.md) · [ko](README.ko.md) · [tr](README.tr.md) · [vi](README.vi.md) · [th](README.th.md) · [pl](README.pl.md) · [nl](README.nl.md) · [he](README.he.md) · [tup](README.tup.md) · [sux](README.sux.md) · [ms](README.ms.md)
 
 **ブラウザの中のAI学校：安いAIが簡単なことを片づけ、強いAIがあなたの内容で弱いAIを鍛えます。トークンの節約になります。**
 
-AGPL-3.0-or-laterライセンス · 37言語 · バージョン labs107 · オープンソース
+AGPL-3.0-or-laterライセンス · 37言語 · バージョン labs108 · オープンソース
 
 ## [▶ 今すぐ使う](https://gucras0.github.io/sala-de-agentes/)
 
@@ -81,7 +81,7 @@ Rubik's Cube Human Rights のプロジェクト。オープンソース。
 
 ## 正直な制限とテストの仕方
 
-サイト ?v=labs107、37言語。コミュニティがテストするための完成したソフトウェアです：実機にパッケージを入れること、本物のキーでAndroidでテストすることは、まだコミュニティのテストです——壊れたら、端末＋止まったステップを書いてチケットを開いてください。パッケージは単体で、APT/OBSリポジトリもWindows/Apple署名もありません。Android/iOS：ブラウザで、インストールなし。TempleOSは外に残りました：ネットワークがありません。
+サイト ?v=labs108、37言語。コミュニティがテストするための完成したソフトウェアです：実機にパッケージを入れること、本物のキーでAndroidでテストすることは、まだコミュニティのテストです——壊れたら、端末＋止まったステップを書いてチケットを開いてください。パッケージは単体で、APT/OBSリポジトリもWindows/Apple署名もありません。Android/iOS：ブラウザで、インストールなし。TempleOSは外に残りました：ネットワークがありません。
 
 ## Roadmap
 
@@ -122,8 +122,8 @@ Rubik's Cube Human Rights のプロジェクト。オープンソース。
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
 - Qwen (Alibaba)
-<!-- labs107-i18n -->
-## 💬 マダムたちの部屋 — labs107
+<!-- labs108-i18n -->
+## 💬 マダムたちの部屋 — labs108
 
 [chat.html](https://gucras0.github.io/sala-de-agentes/chat.html) · [📖 Googleチュートリアル — 無料キーとSala全体、携帯で一歩ずつ](docs/i18n/ja.md) · [CHANGELOG.ja.md](CHANGELOG.ja.md)
 

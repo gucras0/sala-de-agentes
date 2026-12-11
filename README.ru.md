@@ -1,12 +1,12 @@
 # Класс агентов
 
-> **Финальная версия labs107 — Sala de Agentes опубликована на 37 языках. Android протестирован в конкретной области, не полностью проверен.**
+> **Финальная версия labs108 — Sala de Agentes опубликована на 37 языках. Android протестирован в конкретной области, не полностью проверен.**
 
 [pt](README.md) · [gn](README.gn.md) · [en](README.en.md) · [es](README.es.md) · [fr](README.fr.md) · [ar](README.ar.md) · [da](README.da.md) · [de](README.de.md) · [zh](README.zh.md) · [ja](README.ja.md) · [ru](README.ru.md) · [sl](README.sl.md) · [uk](README.uk.md) · [az](README.az.md) · [it](README.it.md) · [rm](README.rm.md) · [fa](README.fa.md) · [af](README.af.md) · [zu](README.zu.md) · [xh](README.xh.md) · [id](README.id.md) · [eo](README.eo.md) · [sv](README.sv.md) · [ga](README.ga.md) · [jv](README.jv.md) · [zh-TW](README.zh-TW.md) · [hi](README.hi.md) · [ko](README.ko.md) · [tr](README.tr.md) · [vi](README.vi.md) · [th](README.th.md) · [pl](README.pl.md) · [nl](README.nl.md) · [he](README.he.md) · [tup](README.tup.md) · [sux](README.sux.md) · [ms](README.ms.md)
 
 **Школа ИИ в браузере: дешёвый решает простое, сильный тренирует слабого на вашем содержании. Экономит ваши токены.**
 
-Лицензия AGPL-3.0-or-later · 37 языков · версия labs107 · открытый код
+Лицензия AGPL-3.0-or-later · 37 языков · версия labs108 · открытый код
 
 ## [▶ Использовать сейчас](https://gucras0.github.io/sala-de-agentes/)
 
@@ -81,7 +81,7 @@
 
 ## Честные ограничения и как тестировать
 
-Сайт ?v=labs107, 37 языков. Готовое ПО для тестирования сообществом: установка пакетов на настоящей машине и тест с настоящим ключом на Android — всё ещё тест сообщества; сломалось — откройте тикет с устройством + шагом, на котором остановилось. Пакеты россыпью, без репозитория APT/OBS и без подписи Windows/Apple. Android/iOS: в браузере, без установки. TempleOS осталась снаружи: у неё нет сети.
+Сайт ?v=labs108, 37 языков. Готовое ПО для тестирования сообществом: установка пакетов на настоящей машине и тест с настоящим ключом на Android — всё ещё тест сообщества; сломалось — откройте тикет с устройством + шагом, на котором остановилось. Пакеты россыпью, без репозитория APT/OBS и без подписи Windows/Apple. Android/iOS: в браузере, без установки. TempleOS осталась снаружи: у неё нет сети.
 
 ## Roadmap
 
@@ -122,8 +122,8 @@
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
 - Qwen (Alibaba)
-<!-- labs107-i18n -->
-## 💬 Комната дам — labs107
+<!-- labs108-i18n -->
+## 💬 Комната дам — labs108
 
 [chat.html](https://gucras0.github.io/sala-de-agentes/chat.html) · [📖 Руководство Google — бесплатный ключ и вся Sala, шаг за шагом на телефоне](docs/i18n/ru.md) · [CHANGELOG.ru.md](CHANGELOG.ru.md)
 
