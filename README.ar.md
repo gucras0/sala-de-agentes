@@ -1,12 +1,12 @@
 # قاعة الوكلاء
 
-> **الإصدار النهائي labs108 — نُشرت Sala de Agentes بـ37 لغة. اختُبر Android في مجال محدد، ولم يُتحقق منه بالكامل.**
+> **الإصدار النهائي labs109 — نُشرت Sala de Agentes بـ37 لغة. اختُبر Android في مجال محدد، ولم يُتحقق منه بالكامل.**
 
 [pt](README.md) · [gn](README.gn.md) · [en](README.en.md) · [es](README.es.md) · [fr](README.fr.md) · [ar](README.ar.md) · [da](README.da.md) · [de](README.de.md) · [zh](README.zh.md) · [ja](README.ja.md) · [ru](README.ru.md) · [sl](README.sl.md) · [uk](README.uk.md) · [az](README.az.md) · [it](README.it.md) · [rm](README.rm.md) · [fa](README.fa.md) · [af](README.af.md) · [zu](README.zu.md) · [xh](README.xh.md) · [id](README.id.md) · [eo](README.eo.md) · [sv](README.sv.md) · [ga](README.ga.md) · [jv](README.jv.md) · [zh-TW](README.zh-TW.md) · [hi](README.hi.md) · [ko](README.ko.md) · [tr](README.tr.md) · [vi](README.vi.md) · [th](README.th.md) · [pl](README.pl.md) · [nl](README.nl.md) · [he](README.he.md) · [tup](README.tup.md) · [sux](README.sux.md) · [ms](README.ms.md)
 
 **مدرسة ذكاء اصطناعي في المتصفح: الرخيص يحل البسيط، والقوي يدرّب الضعيف على محتواك. يوفّر رموزك.**
 
-رخصة AGPL-3.0-or-later · 37 لغة · الإصدار labs108 · مفتوح المصدر
+رخصة AGPL-3.0-or-later · 37 لغة · الإصدار labs109 · مفتوح المصدر
 
 ## [▶ استخدمه الآن](https://gucras0.github.io/sala-de-agentes/)
 
@@ -81,7 +81,7 @@
 
 ## حدود صادقة وكيف تختبر
 
-الموقع ?v=labs108، 37 لغة. برنامج جاهز ليختبره المجتمع: تثبيت الحزم على جهاز حقيقي والاختبار بمفتاح حقيقي على Android ما زال اختبار المجتمع — إذا انكسر افتح تذكرة بالجهاز + الخطوة التي توقف عندها. حزم منفصلة، دون مستودع APT/OBS ودون توقيع Windows/Apple. Android/iOS: بالمتصفح، دون تثبيت. TempleOS بقي خارجًا: لا شبكة لديه.
+الموقع ?v=labs109، 37 لغة. برنامج جاهز ليختبره المجتمع: تثبيت الحزم على جهاز حقيقي والاختبار بمفتاح حقيقي على Android ما زال اختبار المجتمع — إذا انكسر افتح تذكرة بالجهاز + الخطوة التي توقف عندها. حزم منفصلة، دون مستودع APT/OBS ودون توقيع Windows/Apple. Android/iOS: بالمتصفح، دون تثبيت. TempleOS بقي خارجًا: لا شبكة لديه.
 
 ## Roadmap
 
@@ -122,8 +122,8 @@
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
 - Qwen (Alibaba)
-<!-- labs108-i18n -->
-## 💬 غرفة السيدات — labs108
+<!-- labs109-i18n -->
+## 💬 غرفة السيدات — labs109
 
 [chat.html](https://gucras0.github.io/sala-de-agentes/chat.html) · [📖 درس Google — مفتاح مجاني والغرفة كلها، خطوة بخطوة على الهاتف](docs/i18n/ar.md) · [CHANGELOG.ar.md](CHANGELOG.ar.md)
 

@@ -1,12 +1,12 @@
 # Agentekamer
 
-> **Finale weergawe labs108 — Sala de Agentes gepubliseer in 37 tale. Android in spesifieke veld getoets, nie volledig gevalideer nie.**
+> **Finale weergawe labs109 — Sala de Agentes gepubliseer in 37 tale. Android in spesifieke veld getoets, nie volledig gevalideer nie.**
 
 [pt](README.md) · [gn](README.gn.md) · [en](README.en.md) · [es](README.es.md) · [fr](README.fr.md) · [ar](README.ar.md) · [da](README.da.md) · [de](README.de.md) · [zh](README.zh.md) · [ja](README.ja.md) · [ru](README.ru.md) · [sl](README.sl.md) · [uk](README.uk.md) · [az](README.az.md) · [it](README.it.md) · [rm](README.rm.md) · [fa](README.fa.md) · [af](README.af.md) · [zu](README.zu.md) · [xh](README.xh.md) · [id](README.id.md) · [eo](README.eo.md) · [sv](README.sv.md) · [ga](README.ga.md) · [jv](README.jv.md) · [zh-TW](README.zh-TW.md) · [hi](README.hi.md) · [ko](README.ko.md) · [tr](README.tr.md) · [vi](README.vi.md) · [th](README.th.md) · [pl](README.pl.md) · [nl](README.nl.md) · [he](README.he.md) · [tup](README.tup.md) · [sux](README.sux.md) · [ms](README.ms.md)
 
 **KI-skool in die blaaier: die goedkope los die eenvoudige op, die sterk een oefen die swak een op jou inhoud. Spaar jou tokens.**
 
-AGPL-3.0-or-later-lisensie · 37 tale · weergawe labs108 · oop bron
+AGPL-3.0-or-later-lisensie · 37 tale · weergawe labs109 · oop bron
 
 ## [▶ Gebruik dit nou](https://gucras0.github.io/sala-de-agentes/)
 
@@ -81,7 +81,7 @@ Net een veld, een sleutel op 'n slag: die maatskappy word aan die sleutel se for
 
 ## Eerlike beperkings en hoe om te toets
 
-Webwerf ?v=labs108, 37 tale. Sagteware gereed vir die gemeenskap om te toets: om die pakkette op 'n regte masjien te installeer en met 'n regte sleutel op Android te toets is nog gemeenskapstoets — breek dit, maak 'n kaartjie oop met toestel + stap waar dit gestop het. Los pakkette, geen APT/OBS-bewaarplek en geen Windows/Apple-handtekening nie. Android/iOS: in die blaaier, sonder om te installeer. TempleOS het uitgebly: dit het geen netwerk nie.
+Webwerf ?v=labs109, 37 tale. Sagteware gereed vir die gemeenskap om te toets: om die pakkette op 'n regte masjien te installeer en met 'n regte sleutel op Android te toets is nog gemeenskapstoets — breek dit, maak 'n kaartjie oop met toestel + stap waar dit gestop het. Los pakkette, geen APT/OBS-bewaarplek en geen Windows/Apple-handtekening nie. Android/iOS: in die blaaier, sonder om te installeer. TempleOS het uitgebly: dit het geen netwerk nie.
 
 ## Roadmap
 
@@ -122,8 +122,8 @@ Webwerf ?v=labs108, 37 tale. Sagteware gereed vir die gemeenskap om te toets: om
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
 - Qwen (Alibaba)
-<!-- labs108-i18n -->
-## 💬 Kamer van die dames — labs108
+<!-- labs109-i18n -->
+## 💬 Kamer van die dames — labs109
 
 [chat.html](https://gucras0.github.io/sala-de-agentes/chat.html) · [📖 Google-handleiding — gratis sleutel en die hele Kamer, stap vir stap op die foon](docs/i18n/af.md) · [CHANGELOG.af.md](CHANGELOG.af.md)
 
