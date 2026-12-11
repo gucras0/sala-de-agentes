@@ -1,3 +1,6 @@
+## labs101 — 2026-12-11
+- Optional batch: whole round in one call, rotating between companies, honestly represented voices, no quota bypass. Android unproven.
+
 ## labs100 — 11/12/2026
 - Real usage/cache tokens; cache>0 criterion. Android unproven.
 

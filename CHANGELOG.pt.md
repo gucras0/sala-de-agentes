@@ -1,3 +1,6 @@
+## labs101 — 11/12/2026
+- Batch opcional: rodada inteira numa chamada só, rodando entre empresas, vozes representadas com honestidade, sem burlar cota. Android não validado sem campo.
+
 ## labs100 — 11/12/2026
 - Real usage/cache tokens; cache>0 criterion. Android unproven.
 

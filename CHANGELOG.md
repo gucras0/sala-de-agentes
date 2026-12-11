@@ -1,3 +1,7 @@
+## labs101 — 11/12/2026
+- **Rodada inteira numa chamada só (batch opcional, Anthropic dia inteiro):** caixa em Rodadas e teto; uma madame gera todas as vozes da rodada (formato === NOME ===), rodando entre empresas a cada rodada pra usar bolsos diferentes, sem burlar cota — teto, Parar tudo, cota-morta e anti-eco intactos. Honesto na tela e no log: as outras vozes são representadas por quem gerou, não são as outras empresas falando; sem formato, texto cru sem chamada extra. Benchmark marca batch e não mistura com normal. Mais bolsos já existiam (OpenRouter e outras empresas assumem quando uma morre); sessão/streaming não economiza requisição. Strings nas 37 línguas (836 chat; gn/tup/sux melhor esforço). Tickets #1–#7 conferidos antes, todos do Gustavo. Android não validado sem campo; mesmo resultado é hipótese até medir 3×.
+- EN: labs101 — optional whole-round batch in one call, rotating between companies, honest represented voices, benchmark separated. Android unproven; same result is a hypothesis until measured 3×.
+
 ## labs100 — 11/12/2026
 - **Tokens reais/cache auditados (Anthropic doc Google):** usageMetadata/cachedContentTokenCount e usage.total_cached_tokens lidos, prompt/resposta reais guardados no benchmark, critério explícito cache>0 prefixo acertou / cache 0 não acertou / sem uso sem prova. Requisições não mudam; cota 500/dia só cai com menos chamadas. Tickets #1–#7 Gustavo. Android não validado sem campo.
 - EN: labs100 — real usage/cache tokens read, explicit cache>0 criterion in benchmark. Android unproven.
