@@ -1,3 +1,7 @@
+## labs106 — 11/12/2026
+- EN: labs106 — pure planner + mock lab (no DOM/network/key): planning used by chat, 3-madame mock 1/4 vs 2/6 vs batch counting attempted/useful/wasted requests, blind round same call count. Fixes labs105 call to unimported planned function. Android unproven.
+- Cascata/mock: Trust or Escalate (Jung et al., ICLR 2025) economia é custo de juiz 78,5%/87,4%, não requisição bruta; Chatbot Arena do artigo ≠ ChatArena ambiente. Mock conta porteiro local novidade (0 chamada) × barato+escalada por bolso/total, escalada soma. Dublê manual: vazio 200 desperdício, batch 3 vozes/1 chamada útil, 429 primeira + segunda livre assume mesma rodada no teto, orçamento 500 guarda, default 1/4 planned 3 × 2/6 planned 6. Sem cascata real sem medição, sem servidor/framework pesado.
+
 ## labs105 — saneador/custom + guarda 500 + Parar aborta + Retry-After/safety + slugs aposentados rotulados (GitHub Models 30/07/2026, Sonar legado, deepseek-chat/reasoner, gpt-4.1-nano, grok-4-fast/grok-4, Llama velho SambaNova). CI inteiro verde. — 11/12/2026
 - EN: labs105 — sanitizer/custom-provider audit: letters-only company keys and URL token parameters are redacted in log/ticket/replay/IRC; own-provider Base URL rejects credentials/query/fragment; benchmark input fingerprint distinguishes custom endpoints. Android unproven.
 

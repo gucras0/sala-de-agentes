@@ -1,3 +1,6 @@
+## labs106 — 11/12/2026
+- EN: labs106 — pure planner + mock lab (no DOM/network/key): planning used by chat, 3-madame mock 1/4 vs 2/6 vs batch counting attempted/useful/wasted requests, blind round same call count. Fixes labs105 call to unimported planned function. Android unproven.
+
 ## labs105 — 11/12/2026
 - EN: labs105 — sanitizer/custom-provider audit: letters-only company keys and URL token parameters are redacted in log/ticket/replay/IRC; own-provider Base URL rejects credentials/query/fragment; benchmark input fingerprint distinguishes custom endpoints. Android unproven.
 

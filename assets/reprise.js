@@ -1,4 +1,4 @@
-// Reprise de conversa gravada (labs105, ideia Anthropic dia inteiro):
+// Reprise de conversa gravada (labs106, ideia Anthropic dia inteiro):
 // quem assiste não gasta fichinha — conversa gerada uma vez é
 // reproduzida neste aparelho, rotulada "gravada, não é ao vivo",
 // zero requisição, zero chave. Saneador próprio: chave/e-mail/
