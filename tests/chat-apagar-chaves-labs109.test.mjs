@@ -33,3 +33,18 @@ assert.deepEqual([reg.chamadas,reg.uteis,reg.falasUteis,reg.limpo],[1,1,3,true])
 const html=readFileSync(new URL('../chat.html',import.meta.url),'utf8');
 for(const s of ['As chaves ficam guardadas neste aparelho','Extensão, script ou cópia falsa do site pode ler a chave guardada','revogue no provedor','id="apagar-chaves"'])assert.ok(html.includes(s),s);
 console.log('ok apagar chaves labs109 + benchmark requisição útil');
+// labs110: impressão sem comprimento, bolso apagado, log saneado na entrada.
+import { impressaoChave, chaveBloqueioMadame } from '../assets/chat.js';
+assert.match(impressaoChave(puro),/^[0-9a-f]{16}$/);
+assert.ok(!chaveBloqueioMadame({provider:'gemini',key:puro}).includes(puro));
+const dados2=new Map([[KEYS_STORE,'{}'],
+ ['sala-orcamento-bolsos',JSON.stringify({dia:'2026-12-11',bolsos:{['gemini||'+impressaoChave(puro)]:3,'openrouter||outra':2}})],
+ ['sala-janela-chamadas','[1,2]']]);
+const store2={get length(){return dados2.size;},key:i=>[...dados2.keys()][i]||null,getItem:k=>dados2.get(k)??null,setItem:(k,v)=>dados2.set(k,String(v)),removeItem:k=>dados2.delete(k)};
+apagarChavesGuardadas(store2,[segredo]);
+assert.ok(!dados2.get('sala-orcamento-bolsos').includes(impressaoChave(puro)));
+assert.ok(dados2.get('sala-orcamento-bolsos').includes('outra'));
+assert.equal(dados2.get('sala-janela-chamadas'),'[1,2]');
+const js109=readFileSync(new URL('../assets/chat.js',import.meta.url),'utf8');
+assert.ok(js109.includes('text:sanitizeTicket(text)'));
+console.log('ok labs110 hash/bolso/log');

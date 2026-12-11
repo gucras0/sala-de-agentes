@@ -41,3 +41,12 @@ Sala labs108 publicada (cap por bolso) e labs109 relatada em seguida (apagar cha
 5. Ticket de estranho e pessoa de fora usando sem ajuda; tickets abertos seguem sem fechar sem prova de campo.
 
 - Nome dado por Gustavo (11/12/2026 10:34 -03): **negotiation gym** — nome dele para o laboratório/roda de negociação das madames. Registro como nome interno/visão dele; não afirma produto externo nem reutilização de código de terceiros.
+
+## Literatura MAD/NegotiationGym auditada (11/12/2026)
+- Fato: Motger et al. (2026), Multi-Agent Debate Strategies, arXiv:2607.26212 — 141 estudos, taxonomia participantes/interação/acordo; padrão estreito estático/totalmente conectado/troca literal/memória curta/votação; especificação executável e benchmarking consciente de custo como trabalho futuro. Planner puro da Sala é desenho nessa direção, não prova de qualidade.
+- Fato: Mangla et al. (2025), NegotiationGym, arXiv:2510.04368 — simulação multiagente negociação/cooperação, utilidade por agente, auto-otimização por rodadas. Gustavo chamou o laboratório da Sala de Negotiation Gym; nome registrado como dele, sem confundir com o projeto externo.
+- Fato: Park et al. (2026), TeamGym, arXiv:2610.37571 — distribuir informação pivotal baixa sucesso 22,9 p.p. vs um modelo com tudo; recuperar da fonte baixa mais 19,9 p.p. Daí baseline mock única todo contexto × debate distribuído mesmo orçamento.
+- Fato: Kaesberg et al. (ACL Findings 2025), Voting or Consensus? — votação +13,2% raciocínio, consenso +2,8% conhecimento vs outros protocolos; mais rodadas antes de votar reduz desempenho nas tarefas testadas. Não força consenso na Sala.
+- Fato: Chen, Zaharia & Zou, FrugalGPT (arXiv:2305.05176; TMLR 2024) — cascata até 98% menos custo nas tarefas testadas. Custo de modelo, não garantia de menos requisições; escalada pode somar chamada.
+- Preprint/não confirmado como fato fechado: cache-aware client-side 2026, até 60% custo cobrado em simulação do autor (DOI Zenodo citado); cache economiza token/preço, não cota de requisição. CostGuard IEEE 2026 33–82%/zero violação não localizado em fonte primária na busca; fica fora até fonte.
+- Implementado labs110 só mock baseline coordenação. Sem cascata/cache scheduler real sem medição.
