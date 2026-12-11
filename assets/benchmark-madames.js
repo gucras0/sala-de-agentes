@@ -11,13 +11,14 @@
 // chamadas; a chamada já enviada pode terminar (dito na tela).
 import { estTokens } from './escola.js';
 
-export function benchmarkPrompt(assunto = '', ficha = '') {
+export function benchmarkPrompt(assunto = '', ficha = '', zipTexto = '') {
   return ['Benchmark da Sala de Agentes: todas as IAs recebem esta MESMA ficha, sem ver a resposta das outras.',
   'Responda curto e direto. Confirme, corrija ou complete elo a elo — só concordar não resolve.',
   'Separe fato×relato×hipótese×opinião; sem inventar número, pacote, resultado ou capacidade.',
   'Termine com uma linha exata: CONCLUSAO: resolvido | nao resolvido | medir no aparelho | decisao do gustavo',
   '', 'Assunto: ' + String(assunto || '(sem assunto)').slice(0, 1000),
-  '', 'Ficha de dúvida:', String(ficha || '(sem ficha)').slice(0, 4000)].join('\n');
+  '', 'Ficha de dúvida:', String(ficha || '(sem ficha)').slice(0, 4000),
+  ...(zipTexto ? ['', String(zipTexto)] : [])].join('\n');
 }
 
 const norm = s => String(s || '').toLowerCase().normalize('NFD')
@@ -40,10 +41,10 @@ export function parseBenchConclusion(text) {
 // Uma chamada por madame, em sequência, mesmo prompt. `call` é
 // injetado (na tela: callProvider com a chave da pessoa; no teste:
 // função falsa) — este módulo não faz rede nenhuma.
-export async function runBenchmark({ agents = [], assunto = '', ficha = '',
+export async function runBenchmark({ agents = [], assunto = '', ficha = '', zipTexto = '',
   call, now = () => performance.now(), shouldStop = () => false,
   onEvent = () => {}, maxCalls = null } = {}) {
-  const prompt = benchmarkPrompt(assunto, ficha);
+  const prompt = benchmarkPrompt(assunto, ficha, zipTexto);
   const list = (agents || []).filter(a => a && a.provider);
   const teto = Math.max(0, Math.min(list.length,
     maxCalls == null ? list.length : Math.floor(maxCalls) || 0));

@@ -28,7 +28,7 @@ assert.equal(identidadeMadame(pool[1]), ops[1].valor);
 
 // Resumo velho não parece novo: marca em andamento, depois erro,
 // sem empilhar marca sobre marca.
-const velho = '# resumo antigo\nSALA-RESUMO-FIM labs84';
+const velho = '# resumo antigo\nSALA-RESUMO-FIM labs85';
 let marcado = marcarResumoAnterior(velho, { estado: 'andamento', hora: '03:53:10', tentativa: 2 });
 assert.match(marcado, /RESUMO ANTERIOR — tentativa 2 em andamento desde 03:53:10/);
 assert.ok(marcado.includes(velho));
