@@ -4,13 +4,24 @@
 
 **Escola de IAs no navegador: a barata resolve o simples, a forte treina a fraca no seu conteúdo. Economiza fichinha.**
 
-Licença AGPL-3.0-or-later · 37 línguas · versão labs65 · código aberto
+Licença AGPL-3.0-or-later · 37 línguas · versão labs66 · código aberto
 
 ## [▶ Usar agora](https://gucras0.github.io/sala-de-agentes/)
 
 1. Escreva a tarefa ou adicione livros.
 2. Cole sua chave de IA (opcional — fica só nesta aba).
 3. Mande e veja a resposta; boletim, prova e formatura ficam em Mais opções.
+
+## 📖 Tutorial do Google — Sala das madames no celular (labs66)
+
+1. **Chave grátis do Google, sem cartão:** abra [aistudio.google.com/apikey](https://aistudio.google.com/apikey) → entre com sua conta Google → **Get API key** → **Create API key** → copie (começa com `AIza` ou `AQ.`) → cole no campo **API Madame Gemini** da [Sala](https://gucras0.github.io/sala-de-agentes/chat.html). Nunca cole chave em ticket ou chat.
+2. **Mais madames:** Groq, SambaNova, OpenRouter, GitHub Models, Cloudflare, NVIDIA GLM trial e os 24 provedores do catálogo grátis sem cartão — chave sempre no site oficial de cada empresa, no campo dela. Campo vazio não entra; família Claude é API paga.
+3. **Assunto e conversa:** escreva o assunto, aperte **“Abrir a sala”**, confira o teto de chamadas e olhe elas conversando no meio da tela. Parar tudo para a próxima chamada. Sem chave, demo simulada rotulada.
+4. **Benchmark e log:** mesma ficha pra todas, sem ranking inventado; **Copiar log** (barra fixa) e cole pra Muse, editando antes se quiser.
+5. **Ticket fácil:** ❌ Não funcionou / 👀 Ver tickets / 💡 Sugerir ideia, um toque pro GitHub.
+6. **Sem letra miúda:** os dados saem do aparelho pro provedor de cada madame; Modo restrito/Missão bloqueia tudo; grátis tem cota, pago tem preço; música de fundo só os últimos 3 CDs da Rubik's Cube Human Rights.
+
+Tutorial completo, passo a passo: [docs/tutorial-google-sala-madames.md](docs/tutorial-google-sala-madames.md)
 
 | Plataforma | Como usar |
 |---|---|
@@ -33,7 +44,7 @@ Duas opções, sem mudar função nenhuma nesta rodada:
 
 | Opção | Onde | Para quem |
 |---|---|---|
-| **Versão atual** (branch `main`, esta página, `labs65`) | [Usar agora no site](https://gucras0.github.io/sala-de-agentes/) · [branch main](https://github.com/gucras0/sala-de-agentes/tree/main) | Quem quer usar hoje: é a versão que o GitHub Pages serve |
+| **Versão atual** (branch `main`, esta página, `labs66`) | [Usar agora no site](https://gucras0.github.io/sala-de-agentes/) · [branch main](https://github.com/gucras0/sala-de-agentes/tree/main) | Quem quer usar hoje: é a versão que o GitHub Pages serve |
 | **Experimental** (branch `experimental`) | [branch experimental no GitHub](https://github.com/gucras0/sala-de-agentes/tree/experimental) | Quem quer testar o que está nascendo: **pode quebrar**, roda local ou pelo pacote; o Pages serve um branch só, então não troca dentro da página. Nasce igual à versão atual e diverge daí em diante |
 
 A Sala acompanha o Tradutor de Livros RPG, que está na versão 1.1 em desenvolvimento com menu de várias línguas (386 línguas selecionáveis contadas, estimativa antes de gastar a chave, um ZIP com um PDF por língua), IA trabalhando ao vivo (timer, ETA em faixa, terminal de logs reais e prévia da página) e expansão das línguas de interface em ondas: [Tradutor](https://github.com/gucras0/Tradutor-ccxp-pax-tokyogameshow-vibecods). Cada alteração dos dois projetos fica registrada passo a passo, em português e inglês, no [diário de desenvolvimento](https://github.com/gucras0/Tradutor-ccxp-pax-tokyogameshow-vibecods/blob/main/docs/diario-de-desenvolvimento.md). **Decisão de 08/12/2026: a escola sai do Tradutor e a Sala continua separada, com a escola dela aqui** — treino, prova, boletim e formatura moram neste site, sem depender do Tradutor; **Minetest/voxel também saem do Tradutor: Sala, Minecraft e Minetest continuam separados aqui**, com o voxel opcional e desligado em toda abertura, sem travar a tela principal; o histórico de quando os dois andavam juntos fica registrado, sem apagar. Durante o desenvolvimento, textos novos só em português e inglês; a tradução total para as 37 línguas entra de uma vez no ritual “fechamos o produto” — por isso este README e o em inglês têm esta seção e os outros 35 ainda não.
@@ -90,7 +101,7 @@ Um projeto da Rubik's Cube Human Rights. Código aberto.
 
 ## Limitações honestas e como testar
 
-Site ?v=labs65, 37 línguas. Software publicado pra comunidade testar: instalar os pacotes numa máquina de verdade e testar com chave real no Android ainda é teste da comunidade — quebrou, aperte “Não funcionou? Clique aqui” no rodapé do #sala: um toque vai direto pro GitHub com a issue já preenchida (diagnóstico simples sanitizado, sem conversa nem chave). Pacotes soltos, sem repositório APT/OBS e sem assinatura Windows/Apple. Android/iOS: pelo navegador, sem instalar. TempleOS ficou de fora: não tem rede.
+Site ?v=labs66, 37 línguas. Software publicado pra comunidade testar: instalar os pacotes numa máquina de verdade e testar com chave real no Android ainda é teste da comunidade — quebrou, aperte “Não funcionou? Clique aqui” no rodapé do #sala: um toque vai direto pro GitHub com a issue já preenchida (diagnóstico simples sanitizado, sem conversa nem chave). Pacotes soltos, sem repositório APT/OBS e sem assinatura Windows/Apple. Android/iOS: pelo navegador, sem instalar. TempleOS ficou de fora: não tem rede.
 
 ## Roadmap
 

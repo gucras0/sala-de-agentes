@@ -1,3 +1,6 @@
+## labs66 (11/12/2026)
+- [x] labs66 tutorial do Google: chave grátis AI Studio passo a passo no celular, outras APIs, assunto/conversa/benchmark/log/ticket/limites/dados/música — seção aberta no #sala, README pt/en, docs/tutorial-google-sala-madames.md. Android pendente.
+
 ## labs65 (11/12/2026)
 - [x] labs65 provedor próprio: pessoa entra com o negócio dela (nome/apelido/Base URL/modelo/chave dela), https ou localhost, aviso dados saem, sem chave pública. Android pendente.
 
