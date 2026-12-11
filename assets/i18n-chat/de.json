@@ -702,5 +702,11 @@
  "Orçamento do dia neste aparelho": "Tagesbudget auf diesem Gerät",
  "chamada(s) hoje": "Anruf(e) heute",
  "esta conversa vai fazer até": "diese Konversation macht bis zu",
- "total até": "insgesamt bis zu"
+ "total até": "insgesamt bis zu",
+ "Benchmark do debate (requisições, tokens, tempo, qualidade)": "Debatten-Benchmark (Anfragen, Tokens, Zeit, Qualität)",
+ "Sem cookie de rastreio. Feedback só com opt-in agregado, sem nome, chave, conversa, IP ou fingerprint. Do Not Track/Global Privacy Control desligam sempre.": "Keine Tracking-Cookies. Feedback nur als aggregiertes Opt-in, ohne Name, Schlüssel, Gespräch, IP oder Fingerprint. Do Not Track/Global Privacy Control schalten es immer aus.",
+ "Copiar medição do debate": "Debattenmessung kopieren",
+ "sem medição ainda — abra a sala e o número aparece aqui, medido neste aparelho.": "noch keine Messung — öffnen Sie den Raum, dann erscheint die Zahl hier, auf diesem Gerät gemessen.",
+ "Qualidade: conclusão válida, novidade das falas, sem eco nem erro. Tokens são estimativa por caracteres, nunca medição do provedor.": "Qualität: gültiges Fazit, Neuheit der Nachrichten, kein Echo und kein Fehler. Tokens sind eine Schätzung nach Zeichen, niemals eine Messung des Anbieters.",
+ "Antes/depois por versão, neste aparelho": "Vorher/Nachher nach Version, auf diesem Gerät"
 }

@@ -702,5 +702,11 @@
  "Orçamento do dia neste aparelho": "このデバイスの本日の予算",
  "chamada(s) hoje": "本日の通話",
  "esta conversa vai fazer até": "この会話では最大で",
- "total até": "合計最大で"
+ "total até": "合計最大で",
+ "Benchmark do debate (requisições, tokens, tempo, qualidade)": "議論のベンチマーク（リクエスト、トークン、時間、品質）",
+ "Sem cookie de rastreio. Feedback só com opt-in agregado, sem nome, chave, conversa, IP ou fingerprint. Do Not Track/Global Privacy Control desligam sempre.": "追跡クッキーはありません。フィードバックは集計されたオプトインのみで、名前、キー、会話、IP、フィンガープリントは含まれません。Do Not Track/Global Privacy Control は常にこれをオフにします。",
+ "Copiar medição do debate": "議論の測定結果をコピー",
+ "sem medição ainda — abra a sala e o número aparece aqui, medido neste aparelho.": "まだ測定結果がありません — 部屋を開くと、このデバイスで測定された数値がここに表示されます。",
+ "Qualidade: conclusão válida, novidade das falas, sem eco nem erro. Tokens são estimativa por caracteres, nunca medição do provedor.": "品質：有効な結論、発言の新規性、エコーもエラーもなし。トークンは文字数からの推定であり、プロバイダーの測定値ではありません。",
+ "Antes/depois por versão, neste aparelho": "バージョンごとの前後比較、このデバイス上"
 }

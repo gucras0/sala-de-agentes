@@ -702,5 +702,11 @@
  "Orçamento do dia neste aparelho": "Dagbegroting op hierdie toestel",
  "chamada(s) hoje": "oproep(e) vandag",
  "esta conversa vai fazer até": "hierdie gesprek sal hoogstens doen tot",
- "total até": "totaal tot"
+ "total até": "totaal tot",
+ "Benchmark do debate (requisições, tokens, tempo, qualidade)": "Benchmark van die debat (versoeke, tokens, tyd, gehalte)",
+ "Sem cookie de rastreio. Feedback só com opt-in agregado, sem nome, chave, conversa, IP ou fingerprint. Do Not Track/Global Privacy Control desligam sempre.": "Geen naspoor-koekie nie. Terugvoer slegs met saamgevoegde opt-in, sonder naam, sleutel, gesprek, IP of vingerafdruk. Do Not Track/Global Privacy Control skakel altyd af.",
+ "Copiar medição do debate": "Kopieer debatmeting",
+ "sem medição ainda — abra a sala e o número aparece aqui, medido neste aparelho.": "nog geen meting nie — maak die kamer oop en die getal verskyn hier, op hierdie toestel gemeet.",
+ "Qualidade: conclusão válida, novidade das falas, sem eco nem erro. Tokens são estimativa por caracteres, nunca medição do provedor.": "Gehalte: geldige gevolgtrekking, nuwigheid van uitsprake, sonder eggo of fout. Tokens is 'n skatting volgens karakters, nooit 'n meting van die verskaffer nie.",
+ "Antes/depois por versão, neste aparelho": "Voor/na per weergawe, op hierdie toestel"
 }

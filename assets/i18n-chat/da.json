@@ -702,5 +702,11 @@
  "Orçamento do dia neste aparelho": "Dagens budget på denne enhed",
  "chamada(s) hoje": "opkald i dag",
  "esta conversa vai fazer até": "denne samtale vil foretage op til",
- "total até": "i alt op til"
+ "total até": "i alt op til",
+ "Benchmark do debate (requisições, tokens, tempo, qualidade)": "Debatbenchmark (forespørgsler, tokens, tid, kvalitet)",
+ "Sem cookie de rastreio. Feedback só com opt-in agregado, sem nome, chave, conversa, IP ou fingerprint. Do Not Track/Global Privacy Control desligam sempre.": "Ingen sporingscookies. Feedback kun som samlet opt-in, uden navn, nøgle, samtale, IP eller fingerprint. Do Not Track/Global Privacy Control slår det altid fra.",
+ "Copiar medição do debate": "Kopiér debatmåling",
+ "sem medição ainda — abra a sala e o número aparece aqui, medido neste aparelho.": "endnu ingen måling — åbn rummet, så vises tallet her, målt på denne enhed.",
+ "Qualidade: conclusão válida, novidade das falas, sem eco nem erro. Tokens são estimativa por caracteres, nunca medição do provedor.": "Kvalitet: gyldig konklusion, beskedenes nyhedsværdi, ingen ekko eller fejl. Tokens er et skøn ud fra tegn, aldrig en måling fra udbyderen.",
+ "Antes/depois por versão, neste aparelho": "Før/efter efter version, på denne enhed"
 }

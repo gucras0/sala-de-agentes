@@ -702,5 +702,11 @@
  "Orçamento do dia neste aparelho": "ميزانية اليوم على هذا الجهاز",
  "chamada(s) hoje": "مكالمة (مكالمات) اليوم",
  "esta conversa vai fazer até": "ستقوم هذه المحادثة بما يصل إلى",
- "total até": "المجموع حتى"
+ "total até": "المجموع حتى",
+ "Benchmark do debate (requisições, tokens, tempo, qualidade)": "قياس أداء النقاش (الطلبات، الرموز، الوقت، الجودة)",
+ "Sem cookie de rastreio. Feedback só com opt-in agregado, sem nome, chave, conversa, IP ou fingerprint. Do Not Track/Global Privacy Control desligam sempre.": "لا ملفات تعريف ارتباط للتتبع. الملاحظات فقط بموافقة مجمّعة، دون اسم أو مفتاح أو محادثة أو عنوان IP أو بصمة. إعدادا Do Not Track وGlobal Privacy Control يعطّلانه دائمًا.",
+ "Copiar medição do debate": "نسخ قياس النقاش",
+ "sem medição ainda — abra a sala e o número aparece aqui, medido neste aparelho.": "لا قياس بعد — افتح الغرفة وسيظهر الرقم هنا، مقاسًا على هذا الجهاز.",
+ "Qualidade: conclusão válida, novidade das falas, sem eco nem erro. Tokens são estimativa por caracteres, nunca medição do provedor.": "الجودة: استنتاج صالح، وجدّة الرسائل، دون صدى أو خطأ. الرموز تقدير من الأحرف، وليست أبدًا قياسًا من المزوّد.",
+ "Antes/depois por versão, neste aparelho": "قبل/بعد حسب الإصدار، على هذا الجهاز"
 }

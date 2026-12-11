@@ -702,5 +702,11 @@
  "Orçamento do dia neste aparelho": "Ára viru jeiporu ko tembiporúpe",
  "chamada(s) hoje": "ñehenói(kuéra) ko árape",
  "esta conversa vai fazer até": "ko ñemongeta ojapóta peve",
- "total até": "opaite peve"
+ "total até": "opaite peve",
+ "Benchmark do debate (requisições, tokens, tempo, qualidade)": "Benchmark ñe'ẽjojápe (jerure-kuéra, token, ára, calidad)",
+ "Sem cookie de rastreio. Feedback só com opt-in agregado, sem nome, chave, conversa, IP ou fingerprint. Do Not Track/Global Privacy Control desligam sempre.": "Cookie rastreo'ỹre. Feedback opt-in oñembojoajúva añónte, téra'ỹre, llave'ỹre, ñe'ẽ'ỹre, IP'ỹre ha fingerprint'ỹre. Do Not Track/Global Privacy Control ombogue tapiaite.",
+ "Copiar medição do debate": "Ekopia ñe'ẽjoja ñeha'ã",
+ "sem medição ainda — abra a sala e o número aparece aqui, medido neste aparelho.": "ñeha'ã ndaipóri gueteri — eipe'a koty ha papapy ojekuaáta ápe, oñeha'ãva ko mba'yrúpe.",
+ "Qualidade: conclusão válida, novidade das falas, sem eco nem erro. Tokens são estimativa por caracteres, nunca medição do provedor.": "Calidad: ñemohu'ã oĩ porãva, ñe'ẽ pyahu, eco'ỹre ha jejavy'ỹre. Token ha'e letra rehe oñembojojá, araka'eve proveedor ñeha'ã ndaha'éi.",
+ "Antes/depois por versão, neste aparelho": "Mboyve/upei versión rehe, ko mba'yrúpe"
 }

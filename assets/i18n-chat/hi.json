@@ -702,5 +702,11 @@
  "Orçamento do dia neste aparelho": "आज इस डिवाइस पर बजट",
  "chamada(s) hoje": "आज कॉल",
  "esta conversa vai fazer até": "यह बातचीत अधिकतम करेगी",
- "total até": "कुल अधिकतम"
+ "total até": "कुल अधिकतम",
+ "Benchmark do debate (requisições, tokens, tempo, qualidade)": "बहस का बेंचमार्क (अनुरोध, टोकन, समय, गुणवत्ता)",
+ "Sem cookie de rastreio. Feedback só com opt-in agregado, sem nome, chave, conversa, IP ou fingerprint. Do Not Track/Global Privacy Control desligam sempre.": "कोई ट्रैकिंग कुकी नहीं। फ़ीडबैक केवल समेकित opt-in के साथ, नाम, कुंजी, बातचीत, IP या fingerprint के बिना। Do Not Track/Global Privacy Control हमेशा बंद कर देते हैं।",
+ "Copiar medição do debate": "बहस का माप कॉपी करें",
+ "sem medição ainda — abra a sala e o número aparece aqui, medido neste aparelho.": "अभी कोई माप नहीं — कक्ष खोलें और संख्या यहाँ दिखाई देगी, इस डिवाइस पर मापी गई।",
+ "Qualidade: conclusão válida, novidade das falas, sem eco nem erro. Tokens são estimativa por caracteres, nunca medição do provedor.": "गुणवत्ता: मान्य निष्कर्ष, कथनों की नवीनता, न गूँज न त्रुटि। टोकन वर्णों के आधार पर अनुमान हैं, कभी भी प्रदाता का माप नहीं।",
+ "Antes/depois por versão, neste aparelho": "संस्करण के अनुसार पहले/बाद में, इस डिवाइस पर"
 }

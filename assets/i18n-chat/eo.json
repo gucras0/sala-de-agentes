@@ -702,5 +702,11 @@
  "Orçamento do dia neste aparelho": "Buĝeto de la tago en ĉi tiu aparato",
  "chamada(s) hoje": "voko(j) hodiaŭ",
  "esta conversa vai fazer até": "ĉi tiu konversacio faros ĝis",
- "total até": "totalo ĝis"
+ "total até": "totalo ĝis",
+ "Benchmark do debate (requisições, tokens, tempo, qualidade)": "Benchmark de la debato (petoj, ĵetonoj, tempo, kvalito)",
+ "Sem cookie de rastreio. Feedback só com opt-in agregado, sem nome, chave, conversa, IP ou fingerprint. Do Not Track/Global Privacy Control desligam sempre.": "Sen spura kuketo. Retrosciigo nur kun agregita opt-in, sen nomo, ŝlosilo, konversacio, IP aŭ fingrospuro. Do Not Track/Global Privacy Control ĉiam malŝaltas.",
+ "Copiar medição do debate": "Kopii mezuron de la debato",
+ "sem medição ainda — abra a sala e o número aparece aqui, medido neste aparelho.": "ankoraŭ neniu mezuro — malfermu la salonon kaj la nombro aperos ĉi tie, mezurita en ĉi tiu aparato.",
+ "Qualidade: conclusão válida, novidade das falas, sem eco nem erro. Tokens são estimativa por caracteres, nunca medição do provedor.": "Kvalito: valida konkludo, noveco de la diroj, sen eĥo nek eraro. Ĵetonoj estas takso laŭ signoj, neniam mezuro de la provizanto.",
+ "Antes/depois por versão, neste aparelho": "Antaŭe/poste laŭ versio, en ĉi tiu aparato"
 }

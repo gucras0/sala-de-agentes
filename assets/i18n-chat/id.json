@@ -702,5 +702,11 @@
  "Orçamento do dia neste aparelho": "Anggaran harian di perangkat ini",
  "chamada(s) hoje": "panggilan hari ini",
  "esta conversa vai fazer até": "percakapan ini akan melakukan hingga",
- "total até": "total hingga"
+ "total até": "total hingga",
+ "Benchmark do debate (requisições, tokens, tempo, qualidade)": "Benchmark debat (permintaan, token, waktu, kualitas)",
+ "Sem cookie de rastreio. Feedback só com opt-in agregado, sem nome, chave, conversa, IP ou fingerprint. Do Not Track/Global Privacy Control desligam sempre.": "Tanpa cookie pelacakan. Umpan balik hanya dengan opt-in agregat, tanpa nama, kunci, percakapan, IP, atau sidik jari. Do Not Track/Global Privacy Control selalu menonaktifkan.",
+ "Copiar medição do debate": "Salin pengukuran debat",
+ "sem medição ainda — abra a sala e o número aparece aqui, medido neste aparelho.": "belum ada pengukuran — buka ruang dan angkanya muncul di sini, diukur di perangkat ini.",
+ "Qualidade: conclusão válida, novidade das falas, sem eco nem erro. Tokens são estimativa por caracteres, nunca medição do provedor.": "Kualitas: kesimpulan yang valid, kebaruan ucapan, tanpa gema maupun kesalahan. Token adalah perkiraan berdasarkan karakter, tidak pernah pengukuran penyedia.",
+ "Antes/depois por versão, neste aparelho": "Sebelum/sesudah menurut versi, di perangkat ini"
 }

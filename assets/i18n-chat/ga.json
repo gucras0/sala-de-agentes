@@ -702,5 +702,11 @@
  "Orçamento do dia neste aparelho": "Buiséad an lae ar an ngléas seo",
  "chamada(s) hoje": "glao(glaonna) inniu",
  "esta conversa vai fazer até": "déanfaidh an comhrá seo suas le",
- "total até": "iomlán suas le"
+ "total até": "iomlán suas le",
+ "Benchmark do debate (requisições, tokens, tempo, qualidade)": "Tagarmharc na díospóireachta (iarratais, tóicíní, am, cáilíocht)",
+ "Sem cookie de rastreio. Feedback só com opt-in agregado, sem nome, chave, conversa, IP ou fingerprint. Do Not Track/Global Privacy Control desligam sempre.": "Gan fianán rianaithe. Aiseolas amháin le opt-in comhiomlán, gan ainm, eochair, comhrá, IP ná méarloirg. Múchann Do Not Track/Global Privacy Control i gcónaí.",
+ "Copiar medição do debate": "Cóipeáil tomhas na díospóireachta",
+ "sem medição ainda — abra a sala e o número aparece aqui, medido neste aparelho.": "gan tomhas fós — oscail an seomra agus beidh an uimhir le feiceáil anseo, tomhaiste ar an ngléas seo.",
+ "Qualidade: conclusão válida, novidade das falas, sem eco nem erro. Tokens são estimativa por caracteres, nunca medição do provedor.": "Cáilíocht: conclúid bhailí, nuacht na ráiteas, gan macalla ná earráid. Is meastachán de réir carachtar iad na tóicíní, ní tomhas ón soláthraí riamh.",
+ "Antes/depois por versão, neste aparelho": "Roimh/tar éis de réir leagan, ar an ngléas seo"
 }

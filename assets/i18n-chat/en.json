@@ -702,5 +702,11 @@
  "Orçamento do dia neste aparelho": "Daily budget on this device",
  "chamada(s) hoje": "call(s) today",
  "esta conversa vai fazer até": "this conversation will make up to",
- "total até": "total up to"
+ "total até": "total up to",
+ "Benchmark do debate (requisições, tokens, tempo, qualidade)": "Debate benchmark (requests, tokens, time, quality)",
+ "Sem cookie de rastreio. Feedback só com opt-in agregado, sem nome, chave, conversa, IP ou fingerprint. Do Not Track/Global Privacy Control desligam sempre.": "No tracking cookies. Feedback only as opt-in aggregate data, with no name, key, conversation, IP, or fingerprint. Do Not Track/Global Privacy Control always turn it off.",
+ "Copiar medição do debate": "Copy debate measurement",
+ "sem medição ainda — abra a sala e o número aparece aqui, medido neste aparelho.": "no measurement yet — open the room and the number will appear here, measured on this device.",
+ "Qualidade: conclusão válida, novidade das falas, sem eco nem erro. Tokens são estimativa por caracteres, nunca medição do provedor.": "Quality: valid conclusion, novelty of the messages, no echo or error. Tokens are estimated from characters, never measured by the provider.",
+ "Antes/depois por versão, neste aparelho": "Before/after by version, on this device"
 }

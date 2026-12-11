@@ -702,5 +702,11 @@
  "Orçamento do dia neste aparelho": "이 기기의 오늘 예산",
  "chamada(s) hoje": "오늘 통화",
  "esta conversa vai fazer até": "이 대화는 최대",
- "total até": "합계 최대"
+ "total até": "합계 최대",
+ "Benchmark do debate (requisições, tokens, tempo, qualidade)": "토론 벤치마크 (요청, 토큰, 시간, 품질)",
+ "Sem cookie de rastreio. Feedback só com opt-in agregado, sem nome, chave, conversa, IP ou fingerprint. Do Not Track/Global Privacy Control desligam sempre.": "추적 쿠키 없음. 피드백은 집계된 opt-in 경우에만, 이름, 키, 대화, IP 또는 fingerprint 없이 제공됩니다. Do Not Track/Global Privacy Control은 항상 끕니다.",
+ "Copiar medição do debate": "토론 측정 복사",
+ "sem medição ainda — abra a sala e o número aparece aqui, medido neste aparelho.": "아직 측정 없음 — 방을 열면 숫자가 여기에 표시되며, 이 기기에서 측정됩니다.",
+ "Qualidade: conclusão válida, novidade das falas, sem eco nem erro. Tokens são estimativa por caracteres, nunca medição do provedor.": "품질: 유효한 결론, 발언의 새로움, 메아리도 오류도 없음. 토큰은 문자 기준 추정치이며, 제공업체의 측정이 절대 아닙니다.",
+ "Antes/depois por versão, neste aparelho": "버전별 이전/이후, 이 기기에서"
 }
