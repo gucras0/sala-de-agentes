@@ -1,12 +1,12 @@
 # Ĉambro de Agentoj
 
-> **Fina versio labs107 — Sala de Agentes publikigita en 37 lingvoj. Android testita en specifa kampo, ne plene validigita.**
+> **Fina versio labs108 — Sala de Agentes publikigita en 37 lingvoj. Android testita en specifa kampo, ne plene validigita.**
 
 [pt](README.md) · [gn](README.gn.md) · [en](README.en.md) · [es](README.es.md) · [fr](README.fr.md) · [ar](README.ar.md) · [da](README.da.md) · [de](README.de.md) · [zh](README.zh.md) · [ja](README.ja.md) · [ru](README.ru.md) · [sl](README.sl.md) · [uk](README.uk.md) · [az](README.az.md) · [it](README.it.md) · [rm](README.rm.md) · [fa](README.fa.md) · [af](README.af.md) · [zu](README.zu.md) · [xh](README.xh.md) · [id](README.id.md) · [eo](README.eo.md) · [sv](README.sv.md) · [ga](README.ga.md) · [jv](README.jv.md) · [zh-TW](README.zh-TW.md) · [hi](README.hi.md) · [ko](README.ko.md) · [tr](README.tr.md) · [vi](README.vi.md) · [th](README.th.md) · [pl](README.pl.md) · [nl](README.nl.md) · [he](README.he.md) · [tup](README.tup.md) · [sux](README.sux.md) · [ms](README.ms.md)
 
 **Lernejo de AI en la retumilo: la malmultekosta solvas la simplan, la forta trejnas la malfortan per via enhavo. Ŝparas viajn ĵetonojn.**
 
-Licenco AGPL-3.0-or-later · 37 lingvoj · versio labs107 · malferma fonto
+Licenco AGPL-3.0-or-later · 37 lingvoj · versio labs108 · malferma fonto
 
 ## [▶ Uzu nun](https://gucras0.github.io/sala-de-agentes/)
 
@@ -81,7 +81,7 @@ Projekto de Rubik's Cube Human Rights. Malferma kodo.
 
 ## Honestaj limigoj kaj kiel testi
 
-Retejo ?v=labs107, 37 lingvoj. Programaro preta por ke la komunumo testu: instali la pakaĵojn en vera maŝino kaj testi per vera ŝlosilo en Android ankoraŭ estas komunuma testo — rompiĝis, malfermu bileton kun aparato + paŝo kie ĝi haltis. Pakaĵoj liberaj, sen deponejo APT/OBS kaj sen subskribo Windows/Apple. Android/iOS: en la retumilo, sen instali. TempleOS restis ekstere: ĝi ne havas reton.
+Retejo ?v=labs108, 37 lingvoj. Programaro preta por ke la komunumo testu: instali la pakaĵojn en vera maŝino kaj testi per vera ŝlosilo en Android ankoraŭ estas komunuma testo — rompiĝis, malfermu bileton kun aparato + paŝo kie ĝi haltis. Pakaĵoj liberaj, sen deponejo APT/OBS kaj sen subskribo Windows/Apple. Android/iOS: en la retumilo, sen instali. TempleOS restis ekstere: ĝi ne havas reton.
 
 ## Roadmap
 
@@ -122,8 +122,8 @@ Retejo ?v=labs107, 37 lingvoj. Programaro preta por ke la komunumo testu: instal
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
 - Qwen (Alibaba)
-<!-- labs107-i18n -->
-## 💬 Salono de la sinjorinoj — labs107
+<!-- labs108-i18n -->
+## 💬 Salono de la sinjorinoj — labs108
 
 [chat.html](https://gucras0.github.io/sala-de-agentes/chat.html) · [📖 Lernilo de Google — senpaga ŝlosilo kaj la tuta Salono, paŝo post paŝo en la poŝtelefono](docs/i18n/eo.md) · [CHANGELOG.eo.md](CHANGELOG.eo.md)
 
