@@ -1,12 +1,12 @@
 # Agent Classroom
 
-> **Final version labs118 — Sala de Agentes published in 37 languages. Android field-tested in specific flows, not fully validated.**
+> **Stable version labs137 — Sala de Agentes published in 37 languages. If anything happens, submit the ticket via “It didn't work? Click here”. Android field-tested in specific flows, not fully validated.**
 
 [pt](README.md) · [gn](README.gn.md) · [en](README.en.md) · [es](README.es.md) · [fr](README.fr.md) · [ar](README.ar.md) · [da](README.da.md) · [de](README.de.md) · [zh](README.zh.md) · [ja](README.ja.md) · [ru](README.ru.md) · [sl](README.sl.md) · [uk](README.uk.md) · [az](README.az.md) · [it](README.it.md) · [rm](README.rm.md) · [fa](README.fa.md) · [af](README.af.md) · [zu](README.zu.md) · [xh](README.xh.md) · [id](README.id.md) · [eo](README.eo.md) · [sv](README.sv.md) · [ga](README.ga.md) · [jv](README.jv.md) · [zh-TW](README.zh-TW.md) · [hi](README.hi.md) · [ko](README.ko.md) · [tr](README.tr.md) · [vi](README.vi.md) · [th](README.th.md) · [pl](README.pl.md) · [nl](README.nl.md) · [he](README.he.md) · [tup](README.tup.md) · [sux](README.sux.md) · [ms](README.ms.md)
 
 **An AI school in your browser: the cheap one handles the simple stuff, the strong one trains the weak one on your content. Saves your tokens.**
 
-AGPL-3.0-or-later license · 37 languages · version labs118 · open source
+AGPL-3.0-or-later license · 37 languages · stable version labs137 · open source
 
 ## [▶ Use it now](https://gucras0.github.io/sala-de-agentes/)
 
