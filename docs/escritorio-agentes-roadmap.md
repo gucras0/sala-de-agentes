@@ -1,3 +1,6 @@
+## labs67 (11/12/2026)
+- [x] labs67 KISS radical: frente só assunto → madames logadas → abrir sala → copiar log; resto em Mais opções recolhido; tutorial dentro do app um toque; chaves guardadas no aparelho com apagar. Android pendente.
+
 ## labs66 (11/12/2026)
 - [x] labs66 tutorial do Google: chave grátis AI Studio passo a passo no celular, outras APIs, assunto/conversa/benchmark/log/ticket/limites/dados/música — seção aberta no #sala, README pt/en, docs/tutorial-google-sala-madames.md. Android pendente.
 

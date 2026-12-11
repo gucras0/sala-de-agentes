@@ -2,11 +2,11 @@
 // Rede de IA só pelo ponto único (callProvider/assertEgressUrl em
 // escola.js). GitHub: só api.github.com/raw.githubusercontent.com,
 // com o token da pessoa, pra ler arquivo do repo dela.
-import { PROVIDERS, detectProvider, stripProviderHint, callProvider } from './escola.js?v=labs66';
-import { createVoxelWorld, setVoxel, drawVoxels } from './voxel.js?v=labs66';
-import { IRC_TOPIC, IRC_STAFF_REQUEST, ircSetupCommands } from './irc.js?v=labs66';
-import { runBenchmark, benchmarkReportMarkdown } from './benchmark-madames.js?v=labs66';
-export const CHAT_VERSION='labs66';
+import { PROVIDERS, detectProvider, stripProviderHint, callProvider } from './escola.js?v=labs67';
+import { createVoxelWorld, setVoxel, drawVoxels } from './voxel.js?v=labs67';
+import { IRC_TOPIC, IRC_STAFF_REQUEST, ircSetupCommands } from './irc.js?v=labs67';
+import { runBenchmark, benchmarkReportMarkdown } from './benchmark-madames.js?v=labs67';
+export const CHAT_VERSION='labs67';
 
 export function parsePool(text){
   const out=[];
@@ -350,13 +350,13 @@ if(typeof document!=='undefined'){
   }
   function bindVazio(){
     const c=$('vazio-chaves'),a=$('vazio-assunto'),d=$('vazio-demo');
-    if(c)c.onclick=()=>{const f=$('campos-api');if(f)f.open=true;$('sec-chaves')?.scrollIntoView({block:'start'});document.querySelector('.agent-key')?.focus({preventScroll:true});};
+    if(c)c.onclick=()=>abrirChaves();
     if(a)a.onclick=()=>{$('assunto')?.scrollIntoView({block:'center'});$('assunto')?.focus({preventScroll:true});};
-    if(d)d.onclick=()=>$('sec-demo')?.scrollIntoView({block:'start'});
+    if(d)d.onclick=()=>{const m=$('mais-opcoes');if(m)m.open=true;$('sec-demo')?.scrollIntoView({block:'start'});};
   }
   function render(){
     const box=$('chatlog'); box.innerHTML='';
-    if(!log.length){ // labs66: nunca tela preta vazia (print do Gustavo)
+    if(!log.length){ // labs67: nunca tela preta vazia (print do Gustavo)
       const v=document.createElement('div'); v.id='estado-vazio';
       v.innerHTML='<p class="grande">👋 A sala está vazia — é aqui, no meio da tela, que elas vão conversar.</p><ol><li><b>Coloque uma API</b> no campo dela (chave grátis, sem cartão).</li><li><b>Escreva o assunto</b> logo abaixo desta caixa.</li><li>Aperte <b>“Abrir a sala”</b> e olhe elas conversando.</li></ol><button id="vazio-chaves" type="button">🔑 1. Colocar minhas APIs</button><button id="vazio-assunto" type="button">✍️ 2. Escrever o assunto</button><button id="vazio-demo" type="button">▶ Sem chave? Ver a demo simulada</button><p>Demo é encenação rotulada, sem rede e sem gastar token. Com sua chave, quem conversa são as IAs de verdade.</p>';
       box.append(v); bindVazio(); return;
@@ -383,12 +383,49 @@ if(typeof document!=='undefined'){
   function renderPool(){
     const p=pool();
     $('pool').textContent=p.length?p.map((k,i)=>`#${i+1} <${k.nick||k.name}> ${k.name}${k.provider?'':' (não reconhecida — prefixe empresa:CHAVE)'}`).join('\n'):'ninguém logado ainda — coloque cada API no campo dela';
+    const m=$('madames-logadas');
+    if(m)m.innerHTML=p.length?'<b>Madames logadas:</b> '+p.map(k=>escapeHtml(k.nick||k.name)).join(' · '):'<b>Madames logadas:</b> nenhuma ainda — aperte “Colocar APIs”.';
+  }
+  function escapeHtml(t){const d=document.createElement('div');d.textContent=String(t||'');return d.innerHTML;}
+  function abrirChaves(){const m=$('madames-chaves');if(m)m.open=true;const f=$('campos-api');if(f)f.open=true;$('sec-chaves')?.scrollIntoView({block:'start'});document.querySelector('.agent-key')?.focus({preventScroll:true});}
+  // KISS labs67: chaves guardadas neste aparelho (pedido do Gustavo),
+  // com apagar. Nunca no log/ticket/canal.
+  const KEYS_STORE='sala-chat-keys-v1';
+  function salvarChaves(){
+    try{
+      const rows=[...document.querySelectorAll('.agent')].map(div=>{const inp=div.querySelector('.agent-key');return{provider:inp?.dataset.provider||'',nick:div.querySelector('.agent-nick')?.value||'',key:inp?.value||'',model:inp?.dataset.model||'',endpoint:inp?.dataset.endpoint||'',name:inp?.dataset.name||'',projectId:div.querySelector('.agent-project')?.value||''};}).filter(r=>r.key.trim());
+      localStorage.setItem(KEYS_STORE,JSON.stringify({rows,extra:$('keys')?.value||''}));
+      const st=$('chaves-status');if(st)st.textContent=rows.length||($('keys')?.value||'').trim()?'Chaves guardadas neste aparelho.':'Nenhuma chave guardada.';
+    }catch{}
+  }
+  function bindAgentInputs(root=document){root.querySelectorAll('.agent-key,.agent-nick,.agent-project').forEach(el=>{if(el.dataset.kissBound)return;el.dataset.kissBound='1';el.addEventListener('input',()=>{renderPool();salvarChaves();});});}
+  function restaurarChaves(){
+    let data=null;try{data=JSON.parse(localStorage.getItem(KEYS_STORE)||'null');}catch{}
+    if(!data)return;
+    if($('keys')&&data.extra)$('keys').value=data.extra;
+    const usados=new Set();
+    for(const r of data.rows||[]){
+      let div=[...document.querySelectorAll('.agent')].find(d=>!usados.has(d)&&d.querySelector('.agent-key')?.dataset.provider===r.provider&&(d.querySelector('.agent-key')?.dataset.model||'')===(r.model||'')&&!r.endpoint);
+      if(!div){
+        div=document.createElement('div');div.className='agent';
+        div.innerHTML='<label>Apelido<input class="agent-nick"></label><label>API <span></span><input class="agent-key" type="password" autocomplete="off"></label><p></p>';
+        div.querySelector('span').textContent=(r.name||r.provider||'IA')+(r.model?' · '+r.model:'');
+        div.querySelector('p').textContent='Chave guardada neste aparelho.';
+        document.querySelector('.agents')?.append(div);
+      }
+      usados.add(div);
+      const inp=div.querySelector('.agent-key');
+      if(inp){inp.value=r.key||'';if(r.provider)inp.dataset.provider=r.provider;if(r.model)inp.dataset.model=r.model;if(r.endpoint)inp.dataset.endpoint=r.endpoint;if(r.name)inp.dataset.name=r.name;}
+      const nick=div.querySelector('.agent-nick');if(nick&&r.nick)nick.value=r.nick;
+      const proj=div.querySelector('.agent-project');if(proj&&r.projectId)proj.value=r.projectId;
+    }
+    bindAgentInputs();
   }
 
   // Catálogo FreeLLMs labs63: todos os provedores, sem exceção.
   const sel=$('freellms-provider');
   if(sel){let FREELLMS_PROVIDERS=[],FREELLMS_URL='https://freellms.org/?free=1&nocard=1',freellmsById=()=>null;
-    const loadCat=async()=>{if(FREELLMS_PROVIDERS.length)return;const m=await import('./freellms-catalogo.js?v=labs66');FREELLMS_PROVIDERS=m.FREELLMS_PROVIDERS;FREELLMS_URL=m.FREELLMS_URL;freellmsById=m.freellmsById;for(const pr of FREELLMS_PROVIDERS){const o=document.createElement('option');o.value=pr.id;o.textContent=pr.name+' — '+pr.limit+' · rota/CORS não provados';sel.append(o);}sync();};
+    const loadCat=async()=>{if(FREELLMS_PROVIDERS.length)return;const m=await import('./freellms-catalogo.js?v=labs67');FREELLMS_PROVIDERS=m.FREELLMS_PROVIDERS;FREELLMS_URL=m.FREELLMS_URL;freellmsById=m.freellmsById;for(const pr of FREELLMS_PROVIDERS){const o=document.createElement('option');o.value=pr.id;o.textContent=pr.name+' — '+pr.limit+' · rota/CORS não provados';sel.append(o);}sync();};
     $('freellms')?.addEventListener('toggle',e=>{if(e.target.open)loadCat();});sel.addEventListener('focus',loadCat);
     const sync=()=>{const pr=freellmsById(sel.value);if(!pr)return;$('freellms-info').textContent=pr.name+': limite relatado '+pr.limit+'. '+(pr.endpoint?'Endereço OpenAI-compatível preenchido, CORS não provado.':'Sem endereço provado: cole a Base URL da página do modelo no catálogo.')+' Modelos de exemplo: '+pr.models.join(', ')+'. Qualquer outro modelo do catálogo: digite o ID.';
       $('freellms-model').value=pr.models[0]||'';$('freellms-base').value=pr.endpoint?pr.endpoint.replace(/\/chat\/completions$/,''):'';
@@ -404,12 +441,12 @@ if(typeof document!=='undefined'){
       div.querySelector('.agent-nick').value='Madame '+pr.name;div.querySelector('span').textContent=pr.name+' · '+model;
       const inp=div.querySelector('.agent-key');inp.value=key;inp.dataset.provider=(pr.id==='gemini'?'gemini':'custom');inp.dataset.model=model;inp.dataset.endpoint=base;inp.dataset.name=pr.name;
       div.querySelector('p').textContent='Modelo '+model+' · limite relatado: '+pr.limit+' · rota/CORS não provados; se bloquear, a Sala diz.';
-      document.querySelector('.agents').append(div);$('freellms-key').value='';renderPool();
+      document.querySelector('.agents').append(div);$('freellms-key').value='';bindAgentInputs(div);renderPool();salvarChaves();
       say('sistema',pr.name+' ('+model+') entrou na sala com sua chave','sistema');
     });
   }
 
-  // Provedor próprio labs66: entra na conversa/benchmark/log como
+  // Provedor próprio labs67: entra na conversa/benchmark/log como
   // qualquer madame, com a chave da pessoa (campo limpo ao entrar).
   $('proprio-add')?.addEventListener('click',()=>{
     const v=validateOwnProvider({name:$('proprio-nome').value,nick:$('proprio-apelido').value,baseUrl:$('proprio-base').value,model:$('proprio-modelo').value,key:$('proprio-chave').value});
@@ -419,7 +456,7 @@ if(typeof document!=='undefined'){
     div.querySelector('.agent-nick').value=v.nick;div.querySelector('span').textContent=v.name+' · '+v.model;
     const inp=div.querySelector('.agent-key');inp.value=v.key;inp.dataset.provider='custom';inp.dataset.model=v.model;inp.dataset.endpoint=v.endpoint;inp.dataset.name=v.name;
     div.querySelector('p').textContent='Seu provedor próprio · modelo '+v.model+' · os dados saem do aparelho pro endereço que você pôs; rota/CORS não provados, se bloquear a Sala diz.';
-    document.querySelector('.agents').append(div);$('proprio-chave').value='';renderPool();
+    document.querySelector('.agents').append(div);$('proprio-chave').value='';bindAgentInputs(div);renderPool();salvarChaves();
     say('sistema',v.nick+' ('+v.name+', '+v.model+') entrou na sala com sua chave','sistema');
   });
   let stopRequested=false;
@@ -435,7 +472,7 @@ if(typeof document!=='undefined'){
     const assunto=($('assunto')?.value||'').trim();
     sessao={versao:CHAT_VERSION,quando:new Date().toISOString(),assunto,ficha:($('ficha')?.value||'').trim(),agentes:p.map(k=>({nick:k.nick||k.name,name:k.name})),rodadas:rounds,planejadas:planned,teto:maxCalls,chamadas:0,parada:'conversando…',conclusao:''}; saveSessao();
     if(assunto&&log[log.length-1]?.text!==assunto)say($('nick').value||'gustavo',assunto);
-    const campos=$('campos-api'); if(campos)campos.open=false; $('chatlog')?.scrollIntoView({block:'start'});
+    const campos=$('campos-api'); if(campos)campos.open=false; const mc=$('madames-chaves'); if(mc)mc.open=false; $('chatlog')?.scrollIntoView({block:'start'});
     running=true; stopRequested=false; $('ask').disabled=true; if($('stop'))$('stop').disabled=false;
     let calls=0; const said=[];
     outer:
@@ -471,7 +508,7 @@ if(typeof document!=='undefined'){
     document.body.style.fontSize=cfg.tamanhoFonte+'px';
     $('chatlog').style.height=cfg.alturaChat+'vh';
     const main=$('secoes');
-    for(const s of cfg.ordem){ const el=$('sec-'+s); el.hidden=!cfg.mostrar[s]; main.append(el); }
+    for(const s of cfg.ordem){ const el=$('sec-'+s); if(!el)continue; el.hidden=!cfg.mostrar[s]; (el.parentElement||main).append(el); }
   }
   function interfaceProposta(){
     const obj=extractInterface($('iface-proposal').value);
@@ -497,7 +534,11 @@ if(typeof document!=='undefined'){
     }catch(e){ say('sistema','erro '+k.name+': '+e.message,'sistema'); }
   };
   applyInterface(ifaceAtual);
-  $('keys').addEventListener('input',renderPool);document.querySelectorAll('.agent-key,.agent-nick,.agent-project').forEach(el=>el.addEventListener('input',renderPool));
+  restaurarChaves();bindAgentInputs();renderPool();
+  $('keys').addEventListener('input',()=>{renderPool();salvarChaves();});
+  if($('abrir-chaves'))$('abrir-chaves').onclick=abrirChaves;
+  if($('abrir-tutorial'))$('abrir-tutorial').onclick=()=>{const m=$('mais-opcoes');if(m)m.open=true;const t=$('tutorial-google');if(t){t.open=true;t.scrollIntoView({block:'start'});}};
+  if($('apagar-chaves'))$('apagar-chaves').onclick=()=>{if(!confirm('Apagar todas as chaves guardadas neste aparelho?'))return;try{localStorage.removeItem(KEYS_STORE);}catch{}document.querySelectorAll('.agent-key,.agent-project').forEach(el=>el.value='');if($('keys'))$('keys').value='';if($('freellms-key'))$('freellms-key').value='';if($('proprio-chave'))$('proprio-chave').value='';renderPool();const st=$('chaves-status');if(st)st.textContent='Chaves apagadas deste aparelho.';say('sistema','chaves apagadas deste aparelho','sistema');};
   $('send').onclick=()=>{ const v=$('msg').value.trim(); if(!v)return; say($('nick').value||'gustavo',v); $('msg').value=''; };
   $('msg').addEventListener('keydown',e=>{ if(e.key==='Enter')$('send').click(); });
   $('ask').onclick=askAll;
@@ -688,7 +729,7 @@ if(typeof document!=='undefined'){
    if(mt){try{mt.checked=localStorage.getItem('sala-musica-on')!=='0';}catch{}
     let music=null,musicP=null;
     const loadMusic=()=>{if(music||musicP||!mt.checked)return;
-      musicP=import('./musica.js?v=labs66').then(m=>{music=m.createMusic({bgMount:$('music')});music.setEnabled(mt.checked);}).catch(()=>{});};
+      musicP=import('./musica.js?v=labs67').then(m=>{music=m.createMusic({bgMount:$('music')});music.setEnabled(mt.checked);}).catch(()=>{});};
     mt.onchange=()=>{try{localStorage.setItem('sala-musica-on',mt.checked?'1':'0');}catch{}
       if(mt.checked)loadMusic();else music?.setEnabled(false);};
     if(mt.checked){const idle=window.requestIdleCallback||(f=>setTimeout(f,1200));idle(loadMusic);
