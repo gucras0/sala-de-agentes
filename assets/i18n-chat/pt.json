@@ -529,5 +529,16 @@
  "Ainda sem dados agregados publicados.": "Ainda sem dados agregados publicados.",
  "Ligado: só contadores agregados (ação, faixa de tempo, versão). Sem nome, chave, conversa, IP ou fingerprint.": "Ligado: só contadores agregados (ação, faixa de tempo, versão). Sem nome, chave, conversa, IP ou fingerprint.",
  "Desligado pelo seu navegador (Do Not Track / Global Privacy Control). Nada é enviado.": "Desligado pelo seu navegador (Do Not Track / Global Privacy Control). Nada é enviado.",
- "Dashboard agregado indisponível agora.": "Dashboard agregado indisponível agora."
+ "Dashboard agregado indisponível agora.": "Dashboard agregado indisponível agora.",
+ "Mexer a tela do vilarejo": "Mexer a tela do vilarejo",
+ "Arraste com o dedo pra mover pra cima, pra baixo e pros lados. Junte ou abra dois dedos pra aproximar e afastar. Botões grandes também mexem.": "Arraste com o dedo pra mover pra cima, pra baixo e pros lados. Junte ou abra dois dedos pra aproximar e afastar. Botões grandes também mexem.",
+ "↑ Mover pra cima": "↑ Mover pra cima",
+ "↓ Mover pra baixo": "↓ Mover pra baixo",
+ "← Mover pra esquerda": "← Mover pra esquerda",
+ "→ Mover pra direita": "→ Mover pra direita",
+ "＋ Aproximar": "＋ Aproximar",
+ "－ Afastar": "－ Afastar",
+ "◎ Ver todas": "◎ Ver todas",
+ "Câmera: todas na tela": "Câmera: todas na tela",
+ "Câmera mexida por você — aperte Ver todas pra enquadrar todas": "Câmera mexida por você — aperte Ver todas pra enquadrar todas"
 }

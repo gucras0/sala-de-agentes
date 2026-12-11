@@ -529,5 +529,16 @@
  "Ainda sem dados agregados publicados.": "No published aggregate data yet.",
  "Ligado: só contadores agregados (ação, faixa de tempo, versão). Sem nome, chave, conversa, IP ou fingerprint.": "On: aggregate counters only (action, time range, version). No name, key, conversation, IP or fingerprint.",
  "Desligado pelo seu navegador (Do Not Track / Global Privacy Control). Nada é enviado.": "Turned off by your browser (Do Not Track / Global Privacy Control). Nothing is sent.",
- "Dashboard agregado indisponível agora.": "Aggregate dashboard unavailable right now."
+ "Dashboard agregado indisponível agora.": "Aggregate dashboard unavailable right now.",
+ "Mexer a tela do vilarejo": "Muventar il visur dal vitg",
+ "Arraste com o dedo pra mover pra cima, pra baixo e pros lados. Junte ou abra dois dedos pra aproximar e afastar. Botões grandes também mexem.": "Tira cun il det ensi, engiu ed a las varts. Metta ensemen u avra dus dets per zoomar. Ils botuns gronds muventan era.",
+ "↑ Mover pra cima": "↑ Ensi",
+ "↓ Mover pra baixo": "↓ Engiu",
+ "← Mover pra esquerda": "← A sanestra",
+ "→ Mover pra direita": "→ A dretga",
+ "＋ Aproximar": "＋ Zoomar en",
+ "－ Afastar": "－ Zoomar or",
+ "◎ Ver todas": "◎ Vesair tuttas",
+ "Câmera: todas na tela": "Camera: tuttas sin il visur",
+ "Câmera mexida por você — aperte Ver todas pra enquadrar todas": "Camera muventada da tai — tutga Vesair tuttas per encadrar tuttas"
 }

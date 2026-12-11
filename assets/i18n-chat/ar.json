@@ -529,5 +529,16 @@
  "Ainda sem dados agregados publicados.": "No published aggregate data yet.",
  "Ligado: só contadores agregados (ação, faixa de tempo, versão). Sem nome, chave, conversa, IP ou fingerprint.": "On: aggregate counters only (action, time range, version). No name, key, conversation, IP or fingerprint.",
  "Desligado pelo seu navegador (Do Not Track / Global Privacy Control). Nada é enviado.": "Turned off by your browser (Do Not Track / Global Privacy Control). Nothing is sent.",
- "Dashboard agregado indisponível agora.": "Aggregate dashboard unavailable right now."
+ "Dashboard agregado indisponível agora.": "Aggregate dashboard unavailable right now.",
+ "Mexer a tela do vilarejo": "تحريك شاشة القرية",
+ "Arraste com o dedo pra mover pra cima, pra baixo e pros lados. Junte ou abra dois dedos pra aproximar e afastar. Botões grandes também mexem.": "اسحب بإصبعك للتحرك لأعلى ولأسفل وإلى الجانبين. قرّب إصبعين أو باعدهما للتكبير والتصغير. الأزرار الكبيرة تحرك أيضًا.",
+ "↑ Mover pra cima": "↑ تحريك لأعلى",
+ "↓ Mover pra baixo": "↓ تحريك لأسفل",
+ "← Mover pra esquerda": "← تحريك لليسار",
+ "→ Mover pra direita": "→ تحريك لليمين",
+ "＋ Aproximar": "＋ تقريب",
+ "－ Afastar": "－ إبعاد",
+ "◎ Ver todas": "◎ رؤية الجميع",
+ "Câmera: todas na tela": "الكاميرا: الجميع على الشاشة",
+ "Câmera mexida por você — aperte Ver todas pra enquadrar todas": "حرّكت الكاميرا بنفسك — اضغط رؤية الجميع لتأطير الجميع"
 }

@@ -529,5 +529,16 @@
  "Ainda sem dados agregados publicados.": "Aún no hay datos agregados publicados.",
  "Ligado: só contadores agregados (ação, faixa de tempo, versão). Sem nome, chave, conversa, IP ou fingerprint.": "Activado: solo contadores agregados (acción, franja de tiempo, versión). Sin nombre, clave, conversación, IP ni huella.",
  "Desligado pelo seu navegador (Do Not Track / Global Privacy Control). Nada é enviado.": "Desactivado por tu navegador (Do Not Track / Global Privacy Control). No se envía nada.",
- "Dashboard agregado indisponível agora.": "Panel agregado no disponible ahora."
+ "Dashboard agregado indisponível agora.": "Panel agregado no disponible ahora.",
+ "Mexer a tela do vilarejo": "Mover la pantalla del pueblo",
+ "Arraste com o dedo pra mover pra cima, pra baixo e pros lados. Junte ou abra dois dedos pra aproximar e afastar. Botões grandes também mexem.": "Arrastra con el dedo para mover arriba, abajo y a los lados. Junta o abre dos dedos para acercar y alejar. Los botones grandes también mueven.",
+ "↑ Mover pra cima": "↑ Mover arriba",
+ "↓ Mover pra baixo": "↓ Mover abajo",
+ "← Mover pra esquerda": "← Mover a la izquierda",
+ "→ Mover pra direita": "→ Mover a la derecha",
+ "＋ Aproximar": "＋ Acercar",
+ "－ Afastar": "－ Alejar",
+ "◎ Ver todas": "◎ Ver a todas",
+ "Câmera: todas na tela": "Cámara: todas en pantalla",
+ "Câmera mexida por você — aperte Ver todas pra enquadrar todas": "Cámara movida por ti: toca Ver a todas para encuadrar a todas"
 }

@@ -529,5 +529,16 @@
  "Ainda sem dados agregados publicados.": "No published aggregate data yet.",
  "Ligado: só contadores agregados (ação, faixa de tempo, versão). Sem nome, chave, conversa, IP ou fingerprint.": "On: aggregate counters only (action, time range, version). No name, key, conversation, IP or fingerprint.",
  "Desligado pelo seu navegador (Do Not Track / Global Privacy Control). Nada é enviado.": "Turned off by your browser (Do Not Track / Global Privacy Control). Nothing is sent.",
- "Dashboard agregado indisponível agora.": "Aggregate dashboard unavailable right now."
+ "Dashboard agregado indisponível agora.": "Aggregate dashboard unavailable right now.",
+ "Mexer a tela do vilarejo": "Verplaats het dorpsscherm",
+ "Arraste com o dedo pra mover pra cima, pra baixo e pros lados. Junte ou abra dois dedos pra aproximar e afastar. Botões grandes também mexem.": "Sleep met je vinger omhoog, omlaag en opzij. Knijp twee vingers samen of uit elkaar om in en uit te zoomen. De grote knoppen verplaatsen ook.",
+ "↑ Mover pra cima": "↑ Omhoog",
+ "↓ Mover pra baixo": "↓ Omlaag",
+ "← Mover pra esquerda": "← Naar links",
+ "→ Mover pra direita": "→ Naar rechts",
+ "＋ Aproximar": "＋ Inzoomen",
+ "－ Afastar": "－ Uitzoomen",
+ "◎ Ver todas": "◎ Iedereen zien",
+ "Câmera: todas na tela": "Camera: iedereen op het scherm",
+ "Câmera mexida por você — aperte Ver todas pra enquadrar todas": "Camera door jou verplaatst — tik Iedereen zien om iedereen in beeld te brengen"
 }

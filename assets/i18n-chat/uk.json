@@ -529,5 +529,16 @@
  "Ainda sem dados agregados publicados.": "No published aggregate data yet.",
  "Ligado: só contadores agregados (ação, faixa de tempo, versão). Sem nome, chave, conversa, IP ou fingerprint.": "On: aggregate counters only (action, time range, version). No name, key, conversation, IP or fingerprint.",
  "Desligado pelo seu navegador (Do Not Track / Global Privacy Control). Nada é enviado.": "Turned off by your browser (Do Not Track / Global Privacy Control). Nothing is sent.",
- "Dashboard agregado indisponível agora.": "Aggregate dashboard unavailable right now."
+ "Dashboard agregado indisponível agora.": "Aggregate dashboard unavailable right now.",
+ "Mexer a tela do vilarejo": "Рухати екран села",
+ "Arraste com o dedo pra mover pra cima, pra baixo e pros lados. Junte ou abra dois dedos pra aproximar e afastar. Botões grandes também mexem.": "Тягніть пальцем угору, вниз і вбоки. Зведіть або розведіть два пальці, щоб наблизити й віддалити. Великі кнопки теж рухають.",
+ "↑ Mover pra cima": "↑ Вгору",
+ "↓ Mover pra baixo": "↓ Вниз",
+ "← Mover pra esquerda": "← Ліворуч",
+ "→ Mover pra direita": "→ Праворуч",
+ "＋ Aproximar": "＋ Наблизити",
+ "－ Afastar": "－ Віддалити",
+ "◎ Ver todas": "◎ Бачити всіх",
+ "Câmera: todas na tela": "Камера: всі на екрані",
+ "Câmera mexida por você — aperte Ver todas pra enquadrar todas": "Камеру зрушили ви — натисніть «Бачити всіх», щоб вмістити всіх"
 }

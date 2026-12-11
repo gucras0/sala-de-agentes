@@ -529,5 +529,16 @@
  "Ainda sem dados agregados publicados.": "No published aggregate data yet.",
  "Ligado: só contadores agregados (ação, faixa de tempo, versão). Sem nome, chave, conversa, IP ou fingerprint.": "On: aggregate counters only (action, time range, version). No name, key, conversation, IP or fingerprint.",
  "Desligado pelo seu navegador (Do Not Track / Global Privacy Control). Nada é enviado.": "Turned off by your browser (Do Not Track / Global Privacy Control). Nothing is sent.",
- "Dashboard agregado indisponível agora.": "Aggregate dashboard unavailable right now."
+ "Dashboard agregado indisponível agora.": "Aggregate dashboard unavailable right now.",
+ "Mexer a tela do vilarejo": "Flyt landsbyens skærm",
+ "Arraste com o dedo pra mover pra cima, pra baixo e pros lados. Junte ou abra dois dedos pra aproximar e afastar. Botões grandes também mexem.": "Træk med fingeren op, ned og til siderne. Saml eller spred to fingre for at zoome ind og ud. De store knapper flytter også.",
+ "↑ Mover pra cima": "↑ Flyt op",
+ "↓ Mover pra baixo": "↓ Flyt ned",
+ "← Mover pra esquerda": "← Flyt til venstre",
+ "→ Mover pra direita": "→ Flyt til højre",
+ "＋ Aproximar": "＋ Zoom ind",
+ "－ Afastar": "－ Zoom ud",
+ "◎ Ver todas": "◎ Se alle",
+ "Câmera: todas na tela": "Kamera: alle på skærmen",
+ "Câmera mexida por você — aperte Ver todas pra enquadrar todas": "Kamera flyttet af dig — tryk Se alle for at indramme alle"
 }

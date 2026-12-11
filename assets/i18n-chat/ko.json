@@ -529,5 +529,16 @@
  "Ainda sem dados agregados publicados.": "No published aggregate data yet.",
  "Ligado: só contadores agregados (ação, faixa de tempo, versão). Sem nome, chave, conversa, IP ou fingerprint.": "On: aggregate counters only (action, time range, version). No name, key, conversation, IP or fingerprint.",
  "Desligado pelo seu navegador (Do Not Track / Global Privacy Control). Nada é enviado.": "Turned off by your browser (Do Not Track / Global Privacy Control). Nothing is sent.",
- "Dashboard agregado indisponível agora.": "Aggregate dashboard unavailable right now."
+ "Dashboard agregado indisponível agora.": "Aggregate dashboard unavailable right now.",
+ "Mexer a tela do vilarejo": "마을 화면 움직이기",
+ "Arraste com o dedo pra mover pra cima, pra baixo e pros lados. Junte ou abra dois dedos pra aproximar e afastar. Botões grandes também mexem.": "손가락으로 끌어 위아래와 양옆으로 움직이세요. 두 손가락을 오므리거나 벌려 확대·축소하세요. 큰 버튼으로도 움직입니다.",
+ "↑ Mover pra cima": "↑ 위로",
+ "↓ Mover pra baixo": "↓ 아래로",
+ "← Mover pra esquerda": "← 왼쪽으로",
+ "→ Mover pra direita": "→ 오른쪽으로",
+ "＋ Aproximar": "＋ 확대",
+ "－ Afastar": "－ 축소",
+ "◎ Ver todas": "◎ 모두 보기",
+ "Câmera: todas na tela": "카메라: 모두 화면에 있음",
+ "Câmera mexida por você — aperte Ver todas pra enquadrar todas": "카메라를 움직였습니다 — 모두를 담으려면 모두 보기를 누르세요"
 }

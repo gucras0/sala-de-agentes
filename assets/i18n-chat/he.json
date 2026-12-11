@@ -529,5 +529,16 @@
  "Ainda sem dados agregados publicados.": "No published aggregate data yet.",
  "Ligado: só contadores agregados (ação, faixa de tempo, versão). Sem nome, chave, conversa, IP ou fingerprint.": "On: aggregate counters only (action, time range, version). No name, key, conversation, IP or fingerprint.",
  "Desligado pelo seu navegador (Do Not Track / Global Privacy Control). Nada é enviado.": "Turned off by your browser (Do Not Track / Global Privacy Control). Nothing is sent.",
- "Dashboard agregado indisponível agora.": "Aggregate dashboard unavailable right now."
+ "Dashboard agregado indisponível agora.": "Aggregate dashboard unavailable right now.",
+ "Mexer a tela do vilarejo": "הזזת מסך הכפר",
+ "Arraste com o dedo pra mover pra cima, pra baixo e pros lados. Junte ou abra dois dedos pra aproximar e afastar. Botões grandes também mexem.": "גררו באצבע למעלה, למטה ולצדדים. קרבו או פתחו שתי אצבעות כדי להתקרב ולהתרחק. גם הכפתורים הגדולים מזיזים.",
+ "↑ Mover pra cima": "↑ הזזה למעלה",
+ "↓ Mover pra baixo": "↓ הזזה למטה",
+ "← Mover pra esquerda": "← הזזה שמאלה",
+ "→ Mover pra direita": "→ הזזה ימינה",
+ "＋ Aproximar": "＋ התקרבות",
+ "－ Afastar": "－ התרחקות",
+ "◎ Ver todas": "◎ לראות את כולן",
+ "Câmera: todas na tela": "מצלמה: כולן על המסך",
+ "Câmera mexida por você — aperte Ver todas pra enquadrar todas": "הזזת את המצלמה — הקישו לראות את כולן כדי למסגר את כולן"
 }

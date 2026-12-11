@@ -529,5 +529,16 @@
  "Ainda sem dados agregados publicados.": "No published aggregate data yet.",
  "Ligado: só contadores agregados (ação, faixa de tempo, versão). Sem nome, chave, conversa, IP ou fingerprint.": "On: aggregate counters only (action, time range, version). No name, key, conversation, IP or fingerprint.",
  "Desligado pelo seu navegador (Do Not Track / Global Privacy Control). Nada é enviado.": "Turned off by your browser (Do Not Track / Global Privacy Control). Nothing is sent.",
- "Dashboard agregado indisponível agora.": "Aggregate dashboard unavailable right now."
+ "Dashboard agregado indisponível agora.": "Aggregate dashboard unavailable right now.",
+ "Mexer a tela do vilarejo": "Hambisa isikrini sedolobhana",
+ "Arraste com o dedo pra mover pra cima, pra baixo e pros lados. Junte ou abra dois dedos pra aproximar e afastar. Botões grandes também mexem.": "Hudula ngomunwe uye phezulu, phansi nasemaceleni. Hlanganisa noma vula iminwe emibili ukusondeza nokuqhelisa. Izinkinobho ezinkulu nazo ziyahambisa.",
+ "↑ Mover pra cima": "↑ Hambisa phezulu",
+ "↓ Mover pra baixo": "↓ Hambisa phansi",
+ "← Mover pra esquerda": "← Hambisa kwesokunxele",
+ "→ Mover pra direita": "→ Hambisa kwesokudla",
+ "＋ Aproximar": "＋ Sondeza",
+ "－ Afastar": "－ Qhelisa",
+ "◎ Ver todas": "◎ Bona bonke",
+ "Câmera: todas na tela": "Ikhamera: bonke basesikrinini",
+ "Câmera mexida por você — aperte Ver todas pra enquadrar todas": "Ikhamera ihanjiswe nguwe — cindezela Bona bonke ukuze ubafake bonke"
 }

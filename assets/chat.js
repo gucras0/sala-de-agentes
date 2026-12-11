@@ -2,11 +2,11 @@
 // Rede de IA só pelo ponto único (callProvider/assertEgressUrl em
 // escola.js). GitHub: só api.github.com/raw.githubusercontent.com,
 // com o token da pessoa, pra ler arquivo do repo dela.
-import { PROVIDERS, detectProvider, stripProviderHint, callProvider } from './escola.js?v=labs73';
-import { createVoxelWorld, setVoxel, drawVoxels, VOXEL_VIEW_DEFAULT, clampVoxelView, panVoxelView, zoomVoxelViewAt } from './voxel.js?v=labs73';
-import { IRC_TOPIC, IRC_STAFF_CHECKLIST, ircSetupCommands } from './irc.js?v=labs73';
-import { runBenchmark, benchmarkReportMarkdown } from './benchmark-madames.js?v=labs73';
-export const CHAT_VERSION='labs73';
+import { PROVIDERS, detectProvider, stripProviderHint, callProvider } from './escola.js?v=labs74';
+import { createVoxelWorld, setVoxel, drawVoxels, VOXEL_VIEW_DEFAULT, clampVoxelView, panVoxelView, zoomVoxelViewAt } from './voxel.js?v=labs74';
+import { IRC_TOPIC, IRC_STAFF_CHECKLIST, ircSetupCommands } from './irc.js?v=labs74';
+import { runBenchmark, benchmarkReportMarkdown } from './benchmark-madames.js?v=labs74';
+export const CHAT_VERSION='labs74';
 
 export function parsePool(text){
   const out=[];
@@ -425,7 +425,7 @@ if(typeof document!=='undefined'){
   // Catálogo FreeLLMs labs63: todos os provedores, sem exceção.
   const sel=$('freellms-provider');
   if(sel){let FREELLMS_PROVIDERS=[],FREELLMS_URL='https://freellms.org/?free=1&nocard=1',freellmsById=()=>null;
-    const loadCat=async()=>{if(FREELLMS_PROVIDERS.length)return;const m=await import('./freellms-catalogo.js?v=labs73');FREELLMS_PROVIDERS=m.FREELLMS_PROVIDERS;FREELLMS_URL=m.FREELLMS_URL;freellmsById=m.freellmsById;for(const pr of FREELLMS_PROVIDERS){const o=document.createElement('option');o.value=pr.id;o.textContent=pr.name+' — '+pr.limit+' · rota/CORS não provados';sel.append(o);}sync();};
+    const loadCat=async()=>{if(FREELLMS_PROVIDERS.length)return;const m=await import('./freellms-catalogo.js?v=labs74');FREELLMS_PROVIDERS=m.FREELLMS_PROVIDERS;FREELLMS_URL=m.FREELLMS_URL;freellmsById=m.freellmsById;for(const pr of FREELLMS_PROVIDERS){const o=document.createElement('option');o.value=pr.id;o.textContent=pr.name+' — '+pr.limit+' · rota/CORS não provados';sel.append(o);}sync();};
     $('freellms')?.addEventListener('toggle',e=>{if(e.target.open)loadCat();});sel.addEventListener('focus',loadCat);
     const sync=()=>{const pr=freellmsById(sel.value);if(!pr)return;$('freellms-info').textContent=pr.name+': limite relatado '+pr.limit+'. '+(pr.endpoint?'Endereço OpenAI-compatível preenchido, CORS não provado.':'Sem endereço provado: cole a Base URL da página do modelo no catálogo.')+' Modelos de exemplo: '+pr.models.join(', ')+'. Qualquer outro modelo do catálogo: digite o ID.';
       $('freellms-model').value=pr.models[0]||'';$('freellms-base').value=pr.endpoint?pr.endpoint.replace(/\/chat\/completions$/,''):'';
@@ -597,27 +597,109 @@ if(typeof document!=='undefined'){
   // Demo rolando sozinha (simulação local, sem chave/rede).
   let demoStepN=0,demoTimer=null;
   const demoWorld=createVoxelWorld({width:16,height:6,depth:16});
-  let demoLine='';
+  let demoLine='',demoView={...VOXEL_VIEW_DEFAULT},demoLast=null;
+  function demoRender(){
+    if(!demoLast)return;
+    const {frame,d,moving}=demoLast,cv=$('demo-canvas');
+    if(!cv)return;
+    const ctx=cv.getContext('2d');
+    ctx.clearRect(0,0,cv.width,cv.height);
+    drawVoxels(ctx,demoWorld,moving,{width:cv.width,height:cv.height-58,tick:frame,playersOnTop:true,offsetY:58,view:demoView});
+    // balão de fala do bot da vez, dentro do jogo
+    ctx.fillStyle='rgba(0,0,0,.72)';ctx.fillRect(10,10,cv.width-20,44);
+    ctx.fillStyle=d.color;ctx.font='bold 15px system-ui';ctx.textAlign='left';
+    ctx.fillText(d.agent+':',18,30);
+    ctx.fillStyle='#fff';ctx.font='14px system-ui';
+    ctx.fillText(d.line.slice(0,72),18,48);
+  }
+  function demoStatus(){
+    const el=$('demo-camera-status');if(!el)return;
+    const todas=demoView.zoom===1&&demoView.panX===0&&demoView.panY===0;
+    el.textContent=todas?'Câmera: todas na tela':
+      'Câmera mexida por você — aperte Ver todas pra enquadrar todas';
+  }
+  function demoViewSet(view){
+    const cv=$('demo-canvas');
+    demoView=clampVoxelView(view,cv?.width||640,(cv?.height||320)-58);
+    demoStatus();demoRender();
+  }
   function demoTick(){
     const frame=demoStepN++;
     const d=demoStep(Math.floor(frame/3));
     // posição anda a cada quadro; fala troca a cada 3 quadros
     const moving=demoStep(frame).agents;
     for(const b of d.blocks)setVoxel(demoWorld,b.x,b.y+1,b.z,b.material);
-    const cv=$('demo-canvas');
-    if(cv){const ctx=cv.getContext('2d');
-      drawVoxels(ctx,demoWorld,moving,{width:cv.width,height:cv.height-58,tick:frame,playersOnTop:true,offsetY:58});
-      // balão de fala do bot da vez, dentro do jogo
-      ctx.fillStyle='rgba(0,0,0,.72)';ctx.fillRect(10,10,cv.width-20,44);
-      ctx.fillStyle=d.color;ctx.font='bold 15px system-ui';ctx.textAlign='left';
-      ctx.fillText(d.agent+':',18,30);
-      ctx.fillStyle='#fff';ctx.font='14px system-ui';
-      ctx.fillText(d.line.slice(0,72),18,48);}
+    demoLast={frame,d,moving};demoRender();
     if(frame%3===0&&d.line!==demoLine){demoLine=d.line;
       const dl=$('demo-log'); if(dl){const div=document.createElement('div');div.className='msg ia';
         div.textContent=`<${d.agent}> ${d.line}`;dl.append(div);
         while(dl.children.length>30)dl.firstChild.remove();dl.scrollTop=1e9;}}
   }
+  // Mexer a tela (Gustavo 02:39): arrastar com 1 dedo/mouse move pra
+  // cima/baixo/lados, pinça com 2 dedos aproxima/afasta em volta do
+  // meio dos dedos, roda do mouse e teclado também; botões grandes
+  // fazem o mesmo pra quem não consegue arrastar. "Ver todas" volta
+  // pra câmera automática que enquadra todas as agentes.
+  (()=>{const cv=$('demo-canvas');if(!cv)return;
+    const area=()=>({w:cv.width,h:cv.height-58});
+    const toCanvas=e=>{const r=cv.getBoundingClientRect();
+      return {x:(e.clientX-r.left)*cv.width/Math.max(1,r.width),
+        y:(e.clientY-r.top)*cv.height/Math.max(1,r.height)-58};};
+    const pointers=new Map();let pinch=null;
+    cv.addEventListener('pointerdown',e=>{
+      cv.setPointerCapture?.(e.pointerId);
+      pointers.set(e.pointerId,toCanvas(e));
+      if(pointers.size===2){const [a,b]=[...pointers.values()];
+        pinch={dist:Math.hypot(a.x-b.x,a.y-b.y),mid:{x:(a.x+b.x)/2,y:(a.y+b.y)/2}};}
+      e.preventDefault();
+    });
+    cv.addEventListener('pointermove',e=>{
+      if(!pointers.has(e.pointerId))return;
+      const prev=pointers.get(e.pointerId),now=toCanvas(e);
+      pointers.set(e.pointerId,now);
+      const {w,h}=area();
+      if(pointers.size>=2&&pinch){
+        const [a,b]=[...pointers.values()];
+        const dist=Math.hypot(a.x-b.x,a.y-b.y),mid={x:(a.x+b.x)/2,y:(a.y+b.y)/2};
+        let v=zoomVoxelViewAt(demoView,pinch.dist>0?dist/pinch.dist:1,mid.x,mid.y,w,h);
+        v=panVoxelView(v,mid.x-pinch.mid.x,mid.y-pinch.mid.y,w,h);
+        pinch={dist,mid};demoViewSet(v);
+      }else if(pointers.size===1){
+        demoViewSet(panVoxelView(demoView,now.x-prev.x,now.y-prev.y,w,h));
+      }
+      e.preventDefault();
+    });
+    const solta=e=>{pointers.delete(e.pointerId);if(pointers.size<2)pinch=null;};
+    cv.addEventListener('pointerup',solta);
+    cv.addEventListener('pointercancel',solta);
+    cv.addEventListener('wheel',e=>{const {w,h}=area(),p=toCanvas(e);
+      demoViewSet(zoomVoxelViewAt(demoView,e.deltaY<0?1.15:1/1.15,p.x,p.y,w,h));
+      e.preventDefault();},{passive:false});
+    cv.addEventListener('keydown',e=>{
+      const {w,h}=area(),passo=56;let v=null;
+      if(e.key==='ArrowUp')v=panVoxelView(demoView,0,passo,w,h);
+      else if(e.key==='ArrowDown')v=panVoxelView(demoView,0,-passo,w,h);
+      else if(e.key==='ArrowLeft')v=panVoxelView(demoView,passo,0,w,h);
+      else if(e.key==='ArrowRight')v=panVoxelView(demoView,-passo,0,w,h);
+      else if(e.key==='+'||e.key==='=')v=zoomVoxelViewAt(demoView,1.25,w/2,h/2,w,h);
+      else if(e.key==='-'||e.key==='_')v=zoomVoxelViewAt(demoView,1/1.25,w/2,h/2,w,h);
+      else if(e.key==='0')v={...VOXEL_VIEW_DEFAULT};
+      if(v){demoViewSet(v);e.preventDefault();}
+    });
+    document.querySelectorAll('[data-camera]').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        const {w,h}=area(),passo=72,acao=btn.dataset.camera;
+        if(acao==='todas')demoViewSet({...VOXEL_VIEW_DEFAULT});
+        else if(acao==='cima')demoViewSet(panVoxelView(demoView,0,passo,w,h));
+        else if(acao==='baixo')demoViewSet(panVoxelView(demoView,0,-passo,w,h));
+        else if(acao==='esquerda')demoViewSet(panVoxelView(demoView,passo,0,w,h));
+        else if(acao==='direita')demoViewSet(panVoxelView(demoView,-passo,0,w,h));
+        else if(acao==='aproximar')demoViewSet(zoomVoxelViewAt(demoView,1.3,w/2,h/2,w,h));
+        else if(acao==='afastar')demoViewSet(zoomVoxelViewAt(demoView,1/1.3,w/2,h/2,w,h));
+      });
+    });
+    demoStatus();
+  })();
   function demoPlay(){ if(demoTimer)return; demoTick(); demoTimer=setInterval(demoTick,800);
     $('demo-toggle').textContent='⏸ Pausar demo'; }
   function demoPause(){ clearInterval(demoTimer); demoTimer=null;
@@ -729,7 +811,7 @@ if(typeof document!=='undefined'){
    if(mt){try{mt.checked=localStorage.getItem('sala-musica-on')!=='0';}catch{}
     let music=null,musicP=null;
     const loadMusic=()=>{if(music||musicP||!mt.checked)return;
-      musicP=import('./musica.js?v=labs73').then(m=>{music=m.createMusic({bgMount:$('music')});music.setEnabled(mt.checked);}).catch(()=>{});};
+      musicP=import('./musica.js?v=labs74').then(m=>{music=m.createMusic({bgMount:$('music')});music.setEnabled(mt.checked);}).catch(()=>{});};
     mt.onchange=()=>{try{localStorage.setItem('sala-musica-on',mt.checked?'1':'0');}catch{}
       if(mt.checked)loadMusic();else music?.setEnabled(false);};
     if(mt.checked){const idle=window.requestIdleCallback||(f=>setTimeout(f,1200));idle(loadMusic);
@@ -737,5 +819,5 @@ if(typeof document!=='undefined'){
         for(const ev of['pointerdown','keydown'])window.removeEventListener(ev,first);};
       for(const ev of['pointerdown','keydown'])window.addEventListener(ev,first,{passive:true});}}}
   renderPool(); render(); lines();
-  import('./atualizacao.js?v=labs73').then(m=>{m.restaurarRascunho();m.vigiarAtualizacao();}).catch(()=>{});
+  import('./atualizacao.js?v=labs74').then(m=>{m.restaurarRascunho();m.vigiarAtualizacao();}).catch(()=>{});
 }

@@ -529,5 +529,16 @@
  "Ainda sem dados agregados publicados.": "No published aggregate data yet.",
  "Ligado: só contadores agregados (ação, faixa de tempo, versão). Sem nome, chave, conversa, IP ou fingerprint.": "On: aggregate counters only (action, time range, version). No name, key, conversation, IP or fingerprint.",
  "Desligado pelo seu navegador (Do Not Track / Global Privacy Control). Nada é enviado.": "Turned off by your browser (Do Not Track / Global Privacy Control). Nothing is sent.",
- "Dashboard agregado indisponível agora.": "Aggregate dashboard unavailable right now."
+ "Dashboard agregado indisponível agora.": "Aggregate dashboard unavailable right now.",
+ "Mexer a tela do vilarejo": "村の画面を動かす",
+ "Arraste com o dedo pra mover pra cima, pra baixo e pros lados. Junte ou abra dois dedos pra aproximar e afastar. Botões grandes também mexem.": "指でドラッグして上下左右に動かせます。2本指をつまむ・開くで拡大縮小。大きなボタンでも動きます。",
+ "↑ Mover pra cima": "↑ 上へ",
+ "↓ Mover pra baixo": "↓ 下へ",
+ "← Mover pra esquerda": "← 左へ",
+ "→ Mover pra direita": "→ 右へ",
+ "＋ Aproximar": "＋ 近づく",
+ "－ Afastar": "－ 遠ざかる",
+ "◎ Ver todas": "◎ みんなを見る",
+ "Câmera: todas na tela": "カメラ：みんな画面の中",
+ "Câmera mexida por você — aperte Ver todas pra enquadrar todas": "カメラを動かしました —「みんなを見る」で全員を収めます"
 }

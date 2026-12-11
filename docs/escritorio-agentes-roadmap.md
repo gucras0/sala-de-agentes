@@ -304,3 +304,7 @@ Sem implementar sem decisão do Gustavo.
 
 ## Qwen 02:38 — propostas não adotadas
 Ficha cinemática 10 itens (item log sem chave crítico), pré-registro benchmark n=5/Jaccard≥0,85/gabarito hash antes, alma campos mínimos, conferir script×iframe terceiros vs chave guardada. Decisão cinemática primeiro = Gustavo 02:37. Nada vira regra sem adoção/medição.
+
+## labs74 — câmera do vilarejo na mão da pessoa (11/12/2026)
+- [x] Arrastar (cima/baixo/lados), pinça aproximar/afastar, roda, teclado e botões grandes; **Ver todas** volta pra câmera automática com todas enquadradas. Zoom/pan com teto, status acessível, 37 línguas, mesmo link.
+- [ ] Campo moto g15: gesto real com o dedo, legível sem cansar a vista (sessão de cinemática decidida pelo Gustavo 02:37). Android não validado até lá.

@@ -529,5 +529,16 @@
  "Ainda sem dados agregados publicados.": "Noch keine veröffentlichten aggregierten Daten.",
  "Ligado: só contadores agregados (ação, faixa de tempo, versão). Sem nome, chave, conversa, IP ou fingerprint.": "An: nur aggregierte Zähler (Aktion, Zeitbereich, Version). Kein Name, Schlüssel, Gespräch, IP oder Fingerabdruck.",
  "Desligado pelo seu navegador (Do Not Track / Global Privacy Control). Nada é enviado.": "Von deinem Browser ausgeschaltet (Do Not Track / Global Privacy Control). Nichts wird gesendet.",
- "Dashboard agregado indisponível agora.": "Aggregiertes Dashboard gerade nicht verfügbar."
+ "Dashboard agregado indisponível agora.": "Aggregiertes Dashboard gerade nicht verfügbar.",
+ "Mexer a tela do vilarejo": "Dorfbildschirm bewegen",
+ "Arraste com o dedo pra mover pra cima, pra baixo e pros lados. Junte ou abra dois dedos pra aproximar e afastar. Botões grandes também mexem.": "Ziehen Sie mit dem Finger nach oben, unten und zur Seite. Zwei Finger zusammen oder auseinander zoomen. Die großen Knöpfe bewegen auch.",
+ "↑ Mover pra cima": "↑ Nach oben",
+ "↓ Mover pra baixo": "↓ Nach unten",
+ "← Mover pra esquerda": "← Nach links",
+ "→ Mover pra direita": "→ Nach rechts",
+ "＋ Aproximar": "＋ Näher",
+ "－ Afastar": "－ Weiter weg",
+ "◎ Ver todas": "◎ Alle sehen",
+ "Câmera: todas na tela": "Kamera: alle auf dem Bildschirm",
+ "Câmera mexida por você — aperte Ver todas pra enquadrar todas": "Kamera von Ihnen bewegt — Alle sehen antippen, um alle einzurahmen"
 }

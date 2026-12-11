@@ -529,5 +529,16 @@
  "Ainda sem dados agregados publicados.": "No published aggregate data yet.",
  "Ligado: só contadores agregados (ação, faixa de tempo, versão). Sem nome, chave, conversa, IP ou fingerprint.": "On: aggregate counters only (action, time range, version). No name, key, conversation, IP or fingerprint.",
  "Desligado pelo seu navegador (Do Not Track / Global Privacy Control). Nada é enviado.": "Turned off by your browser (Do Not Track / Global Privacy Control). Nothing is sent.",
- "Dashboard agregado indisponível agora.": "Aggregate dashboard unavailable right now."
+ "Dashboard agregado indisponível agora.": "Aggregate dashboard unavailable right now.",
+ "Mexer a tela do vilarejo": "移动村庄画面",
+ "Arraste com o dedo pra mover pra cima, pra baixo e pros lados. Junte ou abra dois dedos pra aproximar e afastar. Botões grandes também mexem.": "用手指拖动，可上下左右移动。两指捏合或张开可放大缩小。大按钮也能移动。",
+ "↑ Mover pra cima": "↑ 向上移动",
+ "↓ Mover pra baixo": "↓ 向下移动",
+ "← Mover pra esquerda": "← 向左移动",
+ "→ Mover pra direita": "→ 向右移动",
+ "＋ Aproximar": "＋ 放大",
+ "－ Afastar": "－ 缩小",
+ "◎ Ver todas": "◎ 看到所有人",
+ "Câmera: todas na tela": "镜头：所有人都在画面中",
+ "Câmera mexida por você — aperte Ver todas pra enquadrar todas": "镜头已由你移动 — 点“看到所有人”框住所有人"
 }
