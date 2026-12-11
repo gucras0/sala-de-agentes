@@ -1,3 +1,6 @@
+## labs92 — 11/12/2026
+- ⛔ cuota opáma hetaite ko modelo-pe — okape oje’éva ára peve, oha’arõ’ỹre ha oñeha’ã jey’ỹre. · 700+162
+
 ## labs91 — 11/12/2026
 - ⏳ Cuota henyhẽ — oha’arõ oñepyrũ jey hag̃ua ijehegui. Emomboty opa mba’e omomboty pe ñeha’arõ. · 699+162
 

@@ -697,5 +697,6 @@
  "Tempo na página": "Sayfada geçen süre",
  "Versões": "Sürümler",
  "▶ Rodar demo": "▶ Demoyu çalıştır",
- "⏳ Cota lotada — esperando pra retomar sozinho. Parar tudo cancela a espera.": "⏳ Kota dolu — kendiliğinden devam etmek için bekleniyor. Her şeyi durdur beklemeyi iptal eder."
+ "⏳ Cota lotada — esperando pra retomar sozinho. Parar tudo cancela a espera.": "⏳ Kota dolu — kendiliğinden devam etmek için bekleniyor. Her şeyi durdur beklemeyi iptal eder.",
+ "cota esgotada por muito tempo neste modelo — fora até a hora dita, sem esperar nem retentar.": "bu modelde kota uzun süre tükendi — söylenen saate kadar dışarıda, beklemeden ve yeniden denemeden."
 }

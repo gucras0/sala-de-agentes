@@ -1,3 +1,6 @@
+## labs92 — 11/12/2026
+- ⛔ quota épuisé pour longtemps sur ce modèle — hors service jusqu’à l’heure indiquée, sans attendre ni réessayer. · 700+162
+
 ## labs91 — 11/12/2026
 - ⏳ Quota plein — en attente de reprise automatique. Tout arrêter annule l’attente. · 699+162
 

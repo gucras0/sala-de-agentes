@@ -697,5 +697,6 @@
  "Tempo na página": "Tijd op de pagina",
  "Versões": "Versies",
  "▶ Rodar demo": "▶ Demo draaien",
- "⏳ Cota lotada — esperando pra retomar sozinho. Parar tudo cancela a espera.": "⏳ Quotum vol — wachten om vanzelf verder te gaan. Alles stoppen annuleert het wachten."
+ "⏳ Cota lotada — esperando pra retomar sozinho. Parar tudo cancela a espera.": "⏳ Quotum vol — wachten om vanzelf verder te gaan. Alles stoppen annuleert het wachten.",
+ "cota esgotada por muito tempo neste modelo — fora até a hora dita, sem esperar nem retentar.": "quotum voor dit model lang uitgeput — eruit tot het genoemde tijdstip, zonder wachten of opnieuw proberen."
 }

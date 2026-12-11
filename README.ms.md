@@ -1,12 +1,12 @@
 # Sala de Agentes
 
-> **Versi akhir labs91 — Dewan Ejen diterbitkan dalam 37 bahasa. Android diuji dalam lapangan tertentu, tidak disahkan sepenuhnya.**
+> **Versi akhir labs92 — Dewan Ejen diterbitkan dalam 37 bahasa. Android diuji dalam lapangan tertentu, tidak disahkan sepenuhnya.**
 
 [pt](README.md) · [gn](README.gn.md) · [en](README.en.md) · [es](README.es.md) · [fr](README.fr.md) · [ar](README.ar.md) · [da](README.da.md) · [de](README.de.md) · [zh](README.zh.md) · [ja](README.ja.md) · [ru](README.ru.md) · [sl](README.sl.md) · [uk](README.uk.md) · [az](README.az.md) · [it](README.it.md) · [rm](README.rm.md) · [fa](README.fa.md) · [af](README.af.md) · [zu](README.zu.md) · [xh](README.xh.md) · [id](README.id.md) · [eo](README.eo.md) · [sv](README.sv.md) · [ga](README.ga.md) · [jv](README.jv.md) · [zh-TW](README.zh-TW.md) · [hi](README.hi.md) · [ko](README.ko.md) · [tr](README.tr.md) · [vi](README.vi.md) · [th](README.th.md) · [pl](README.pl.md) · [nl](README.nl.md) · [he](README.he.md) · [tup](README.tup.md) · [sux](README.sux.md) · [ms](README.ms.md)
 
 **Sekolah AI dalam pelayar: yang murah menyelesaikan yang mudah, yang kuat melatih yang lemah dengan kandungan anda. Menjimatkan token anda.**
 
-Lesen AGPL-3.0-or-later · 37 bahasa · versi labs91 · sumber terbuka
+Lesen AGPL-3.0-or-later · 37 bahasa · versi labs92 · sumber terbuka
 
 ## [▶ Guna sekarang](https://gucras0.github.io/sala-de-agentes/)
 
@@ -81,7 +81,7 @@ Projek Rubik's Cube Human Rights. Sumber terbuka.
 
 ## Had jujur dan cara menguji
 
-Tapak ?v=labs91, 37 bahasa. Perisian siap diuji komuniti: memasang pakej pada mesin sebenar dan menguji dengan kunci sebenar pada Android masih ujian komuniti — rosak, buka tiket dengan peranti + langkah tempat ia berhenti. Pakej berasingan, tanpa repositori APT/OBS dan tanpa tandatangan Windows/Apple. Android/iOS: dalam pelayar, tanpa memasang. TempleOS kekal di luar: tiada rangkaian.
+Tapak ?v=labs92, 37 bahasa. Perisian siap diuji komuniti: memasang pakej pada mesin sebenar dan menguji dengan kunci sebenar pada Android masih ujian komuniti — rosak, buka tiket dengan peranti + langkah tempat ia berhenti. Pakej berasingan, tanpa repositori APT/OBS dan tanpa tandatangan Windows/Apple. Android/iOS: dalam pelayar, tanpa memasang. TempleOS kekal di luar: tiada rangkaian.
 
 ## Roadmap
 
@@ -122,8 +122,8 @@ Tapak ?v=labs91, 37 bahasa. Perisian siap diuji komuniti: memasang pakej pada me
 - NVIDIA AI (NVIDIA)
 - Grok (xAI)
 - Qwen (Alibaba)
-<!-- labs91-i18n -->
-## 💬 Bilik para madame — labs91
+<!-- labs92-i18n -->
+## 💬 Bilik para madame — labs92
 
 [chat.html](https://gucras0.github.io/sala-de-agentes/chat.html) · [📖 Tutorial Google — kunci percuma dan seluruh Bilik, langkah demi langkah pada telefon](docs/i18n/ms.md) · [CHANGELOG.ms.md](CHANGELOG.ms.md)
 

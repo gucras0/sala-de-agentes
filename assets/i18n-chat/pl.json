@@ -697,5 +697,6 @@
  "Tempo na página": "Czas na stronie",
  "Versões": "Wersje",
  "▶ Rodar demo": "▶ Uruchom demo",
- "⏳ Cota lotada — esperando pra retomar sozinho. Parar tudo cancela a espera.": "⏳ Limit wyczerpany — czekanie na automatyczne wznowienie. Zatrzymaj wszystko anuluje oczekiwanie."
+ "⏳ Cota lotada — esperando pra retomar sozinho. Parar tudo cancela a espera.": "⏳ Limit wyczerpany — czekanie na automatyczne wznowienie. Zatrzymaj wszystko anuluje oczekiwanie.",
+ "cota esgotada por muito tempo neste modelo — fora até a hora dita, sem esperar nem retentar.": "limit dla tego modelu wyczerpany na długo — poza grą do podanej godziny, bez czekania i ponawiania."
 }

@@ -1,3 +1,6 @@
+## labs92 — 11/12/2026
+- ⛔ quotum voor dit model lang uitgeput — eruit tot het genoemde tijdstip, zonder wachten of opnieuw proberen. · 700+162
+
 ## labs91 — 11/12/2026
 - ⏳ Quotum vol — wachten om vanzelf verder te gaan. Alles stoppen annuleert het wachten. · 699+162
 

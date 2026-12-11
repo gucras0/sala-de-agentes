@@ -1,3 +1,6 @@
+## labs92 — 11/12/2026
+- ⛔ quota esaurita a lungo su questo modello — fuori fino all’ora indicata, senza aspettare né riprovare. · 700+162
+
 ## labs91 — 11/12/2026
 - ⏳ Quota esaurita — in attesa di riprendere da solo. Ferma tutto annulla l’attesa. · 699+162
 

@@ -697,5 +697,6 @@
  "Tempo na página": "Isikhathi ekhasini",
  "Versões": "Izinguqulo",
  "▶ Rodar demo": "▶ Qalisa isiboniso",
- "⏳ Cota lotada — esperando pra retomar sozinho. Parar tudo cancela a espera.": "⏳ Isabelo sigcwele — silinde ukuqhubeka sodwa. Misa konke kukhansela ukulinda."
+ "⏳ Cota lotada — esperando pra retomar sozinho. Parar tudo cancela a espera.": "⏳ Isabelo sigcwele — silinde ukuqhubeka sodwa. Misa konke kukhansela ukulinda.",
+ "cota esgotada por muito tempo neste modelo — fora até a hora dita, sem esperar nem retentar.": "i-quota iphelile isikhathi eside kule modeli — ngaphandle kuze kube yisikhathi esishiwo, ngaphandle kokulinda noma ukuzama futhi."
 }

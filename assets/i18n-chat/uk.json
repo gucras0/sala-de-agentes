@@ -697,5 +697,6 @@
  "Tempo na página": "Час на сторінці",
  "Versões": "Версії",
  "▶ Rodar demo": "▶ Запустити демо",
- "⏳ Cota lotada — esperando pra retomar sozinho. Parar tudo cancela a espera.": "⏳ Квоту вичерпано — чекаємо, щоб продовжити само. «Зупинити все» скасовує очікування."
+ "⏳ Cota lotada — esperando pra retomar sozinho. Parar tudo cancela a espera.": "⏳ Квоту вичерпано — чекаємо, щоб продовжити само. «Зупинити все» скасовує очікування.",
+ "cota esgotada por muito tempo neste modelo — fora até a hora dita, sem esperar nem retentar.": "квоту на цій моделі вичерпано надовго — поза грою до вказаної години, без очікування й повторних спроб."
 }

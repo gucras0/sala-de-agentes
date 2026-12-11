@@ -697,5 +697,6 @@
  "Tempo na página": "Zeit auf der Seite",
  "Versões": "Versionen",
  "▶ Rodar demo": "▶ Demo ausführen",
- "⏳ Cota lotada — esperando pra retomar sozinho. Parar tudo cancela a espera.": "⏳ Kontingent voll — wartet, um von selbst weiterzumachen. Alles stoppen bricht das Warten ab."
+ "⏳ Cota lotada — esperando pra retomar sozinho. Parar tudo cancela a espera.": "⏳ Kontingent voll — wartet, um von selbst weiterzumachen. Alles stoppen bricht das Warten ab.",
+ "cota esgotada por muito tempo neste modelo — fora até a hora dita, sem esperar nem retentar.": "Kontingent für dieses Modell lange erschöpft — bis zur angegebenen Uhrzeit draußen, ohne Warten oder erneuten Versuch."
 }

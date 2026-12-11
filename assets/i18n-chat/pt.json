@@ -697,5 +697,6 @@
  "Tempo na página": "Tempo na página",
  "Versões": "Versões",
  "▶ Rodar demo": "▶ Rodar demo",
- "⏳ Cota lotada — esperando pra retomar sozinho. Parar tudo cancela a espera.": "⏳ Cota lotada — esperando pra retomar sozinho. Parar tudo cancela a espera."
+ "⏳ Cota lotada — esperando pra retomar sozinho. Parar tudo cancela a espera.": "⏳ Cota lotada — esperando pra retomar sozinho. Parar tudo cancela a espera.",
+ "cota esgotada por muito tempo neste modelo — fora até a hora dita, sem esperar nem retentar.": "cota esgotada por muito tempo neste modelo — fora até a hora dita, sem esperar nem retentar."
 }

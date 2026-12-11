@@ -697,5 +697,6 @@
  "Tempo na página": "Am ar an leathanach",
  "Versões": "Leaganacha",
  "▶ Rodar demo": "▶ Rith an taispeántas",
- "⏳ Cota lotada — esperando pra retomar sozinho. Parar tudo cancela a espera.": "⏳ Cuóta lán — ag fanacht le atosú leis féin. Cuireann Stop gach rud an fanacht ar ceal."
+ "⏳ Cota lotada — esperando pra retomar sozinho. Parar tudo cancela a espera.": "⏳ Cuóta lán — ag fanacht le atosú leis féin. Cuireann Stop gach rud an fanacht ar ceal.",
+ "cota esgotada por muito tempo neste modelo — fora até a hora dita, sem esperar nem retentar.": "cuóta ídithe ar feadh i bhfad ar an tsamhail seo — amuigh go dtí an t-am luaite, gan fanacht ná triail arís."
 }

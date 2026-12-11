@@ -697,5 +697,6 @@
  "Tempo na página": "الوقت في الصفحة",
  "Versões": "الإصدارات",
  "▶ Rodar demo": "▶ تشغيل العرض",
- "⏳ Cota lotada — esperando pra retomar sozinho. Parar tudo cancela a espera.": "⏳ الحصة ممتلئة — في انتظار الاستئناف تلقائيًا. إيقاف كل شيء يلغي الانتظار."
+ "⏳ Cota lotada — esperando pra retomar sozinho. Parar tudo cancela a espera.": "⏳ الحصة ممتلئة — في انتظار الاستئناف تلقائيًا. إيقاف كل شيء يلغي الانتظار.",
+ "cota esgotada por muito tempo neste modelo — fora até a hora dita, sem esperar nem retentar.": "الحصة مستنفدة لفترة طويلة في هذا النموذج — خارج الخدمة حتى الوقت المذكور، دون انتظار أو إعادة محاولة."
 }

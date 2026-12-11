@@ -697,5 +697,6 @@
  "Tempo na página": "Time on page",
  "Versões": "Versions",
  "▶ Rodar demo": "▶ Run demo",
- "⏳ Cota lotada — esperando pra retomar sozinho. Parar tudo cancela a espera.": "⏳ Quota full — waiting to resume on its own. Stop everything cancels the wait."
+ "⏳ Cota lotada — esperando pra retomar sozinho. Parar tudo cancela a espera.": "⏳ Quota full — waiting to resume on its own. Stop everything cancels the wait.",
+ "cota esgotada por muito tempo neste modelo — fora até a hora dita, sem esperar nem retentar.": "quota exhausted for a long time on this model — out until the stated time, without waiting or retrying."
 }

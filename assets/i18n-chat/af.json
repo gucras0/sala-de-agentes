@@ -697,5 +697,6 @@
  "Tempo na página": "Tyd op bladsy",
  "Versões": "Weergawes",
  "▶ Rodar demo": "▶ Voer demo uit",
- "⏳ Cota lotada — esperando pra retomar sozinho. Parar tudo cancela a espera.": "⏳ Kwota vol — wag om vanself voort te gaan. Stop alles kanselleer die wag."
+ "⏳ Cota lotada — esperando pra retomar sozinho. Parar tudo cancela a espera.": "⏳ Kwota vol — wag om vanself voort te gaan. Stop alles kanselleer die wag.",
+ "cota esgotada por muito tempo neste modelo — fora até a hora dita, sem esperar nem retentar.": "kwota vir lank uitgeput op hierdie model — uit tot die genoemde tyd, sonder om te wag of weer te probeer."
 }

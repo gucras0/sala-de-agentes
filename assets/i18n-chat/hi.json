@@ -697,5 +697,6 @@
  "Tempo na página": "पृष्ठ पर समय",
  "Versões": "संस्करण",
  "▶ Rodar demo": "▶ डेमो चलाएँ",
- "⏳ Cota lotada — esperando pra retomar sozinho. Parar tudo cancela a espera.": "⏳ कोटा भर गया — अपने आप फिर शुरू होने का इंतज़ार। सब रोकें प्रतीक्षा रद्द करता है।"
+ "⏳ Cota lotada — esperando pra retomar sozinho. Parar tudo cancela a espera.": "⏳ कोटा भर गया — अपने आप फिर शुरू होने का इंतज़ार। सब रोकें प्रतीक्षा रद्द करता है।",
+ "cota esgotada por muito tempo neste modelo — fora até a hora dita, sem esperar nem retentar.": "इस मॉडल पर कोटा लंबे समय के लिए खत्म है — बताए गए समय तक बाहर, बिना इंतज़ार या फिर कोशिश किए।"
 }

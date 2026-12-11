@@ -697,5 +697,6 @@
  "Tempo na página": "Masa pada halaman",
  "Versões": "Versi",
  "▶ Rodar demo": "▶ Jalankan demo",
- "⏳ Cota lotada — esperando pra retomar sozinho. Parar tudo cancela a espera.": "⏳ Kuota penuh — menunggu untuk menyambung sendiri. Henti semua membatalkan penantian."
+ "⏳ Cota lotada — esperando pra retomar sozinho. Parar tudo cancela a espera.": "⏳ Kuota penuh — menunggu untuk menyambung sendiri. Henti semua membatalkan penantian.",
+ "cota esgotada por muito tempo neste modelo — fora até a hora dita, sem esperar nem retentar.": "kuota habis untuk masa yang lama pada model ini — keluar sehingga masa yang disebut, tanpa menunggu atau mencuba lagi."
 }

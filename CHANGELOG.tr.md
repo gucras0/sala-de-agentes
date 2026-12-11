@@ -1,3 +1,6 @@
+## labs92 — 11/12/2026
+- ⛔ bu modelde kota uzun süre tükendi — söylenen saate kadar dışarıda, beklemeden ve yeniden denemeden. · 700+162
+
 ## labs91 — 11/12/2026
 - ⏳ Kota dolu — kendiliğinden devam etmek için bekleniyor. Her şeyi durdur beklemeyi iptal eder. · 699+162
 

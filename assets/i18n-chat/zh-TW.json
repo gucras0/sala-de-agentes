@@ -697,5 +697,6 @@
  "Tempo na página": "在頁面上的時間",
  "Versões": "版本",
  "▶ Rodar demo": "▶ 執行示範",
- "⏳ Cota lotada — esperando pra retomar sozinho. Parar tudo cancela a espera.": "⏳ 配額已滿 — 正在等待自動繼續。全部停止可取消等待。"
+ "⏳ Cota lotada — esperando pra retomar sozinho. Parar tudo cancela a espera.": "⏳ 配額已滿 — 正在等待自動繼續。全部停止可取消等待。",
+ "cota esgotada por muito tempo neste modelo — fora até a hora dita, sem esperar nem retentar.": "此模型的配額已長時間耗盡 — 在所說時間之前停用，不等待也不重試。"
 }

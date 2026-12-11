@@ -697,5 +697,6 @@
  "Tempo na página": "زمان در صفحه",
  "Versões": "نسخه‌ها",
  "▶ Rodar demo": "▶ اجرای نمایش",
- "⏳ Cota lotada — esperando pra retomar sozinho. Parar tudo cancela a espera.": "⏳ سهمیه پر است — در انتظار ادامهٔ خودکار. توقف همه انتظار را لغو می‌کند."
+ "⏳ Cota lotada — esperando pra retomar sozinho. Parar tudo cancela a espera.": "⏳ سهمیه پر است — در انتظار ادامهٔ خودکار. توقف همه انتظار را لغو می‌کند.",
+ "cota esgotada por muito tempo neste modelo — fora até a hora dita, sem esperar nem retentar.": "سهمیه این مدل برای مدت طولانی تمام شده است — تا ساعت گفته‌شده بیرون است، بدون انتظار یا تلاش دوباره."
 }

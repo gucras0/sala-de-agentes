@@ -1,3 +1,6 @@
+## labs92 — 11/12/2026
+- ⛔ quota exhausted for a long time on this model — out until the stated time, without waiting or retrying. · 700+162
+
 ## labs91 — 11/12/2026
 - ⏳ Quota full — waiting to resume on its own. Stop everything cancels the wait. · 699+162
 

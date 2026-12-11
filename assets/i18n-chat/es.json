@@ -697,5 +697,6 @@
  "Tempo na página": "Tiempo en la página",
  "Versões": "Versiones",
  "▶ Rodar demo": "▶ Ejecutar demo",
- "⏳ Cota lotada — esperando pra retomar sozinho. Parar tudo cancela a espera.": "⏳ Cuota llena — esperando para reanudar solo. Detener todo cancela la espera."
+ "⏳ Cota lotada — esperando pra retomar sozinho. Parar tudo cancela a espera.": "⏳ Cuota llena — esperando para reanudar solo. Detener todo cancela la espera.",
+ "cota esgotada por muito tempo neste modelo — fora até a hora dita, sem esperar nem retentar.": "cuota agotada por mucho tiempo en este modelo — fuera hasta la hora indicada, sin esperar ni reintentar."
 }

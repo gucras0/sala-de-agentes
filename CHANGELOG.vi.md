@@ -1,3 +1,6 @@
+## labs92 — 11/12/2026
+- ⛔ hạn ngạch của mô hình này đã hết trong thời gian dài — nghỉ đến giờ đã nói, không chờ hay thử lại. · 700+162
+
 ## labs91 — 11/12/2026
 - ⏳ Hạn mức đã đầy — đang chờ tự tiếp tục. Dừng tất cả sẽ hủy chờ. · 699+162
 

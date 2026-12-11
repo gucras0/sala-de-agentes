@@ -697,5 +697,6 @@
  "Tempo na página": "เวลาบนหน้า",
  "Versões": "เวอร์ชัน",
  "▶ Rodar demo": "▶ เรียกใช้สาธิต",
- "⏳ Cota lotada — esperando pra retomar sozinho. Parar tudo cancela a espera.": "⏳ โควตาเต็ม — กำลังรอเพื่อดำเนินการต่อเอง หยุดทั้งหมดจะยกเลิกการรอ"
+ "⏳ Cota lotada — esperando pra retomar sozinho. Parar tudo cancela a espera.": "⏳ โควตาเต็ม — กำลังรอเพื่อดำเนินการต่อเอง หยุดทั้งหมดจะยกเลิกการรอ",
+ "cota esgotada por muito tempo neste modelo — fora até a hora dita, sem esperar nem retentar.": "โควตาของโมเดลนี้หมดเป็นเวลานาน — หยุดจนถึงเวลาที่บอก ไม่รอและไม่ลองใหม่"
 }

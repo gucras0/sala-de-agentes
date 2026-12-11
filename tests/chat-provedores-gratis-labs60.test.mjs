@@ -16,4 +16,4 @@ assert.equal(detectProvider('aion:chave-teste-123'),'aion');
 assert.equal(stripProviderHint('aion:chave-teste-123').key,'chave-teste-123');
 const agents=collectAgents([{provider:'cloudflare',key:'token-teste',nick:'Madame Cloudflare',model:'@cf/meta/llama-3.3-70b-instruct-fp8-fast',projectId:'conta123'}]);
 assert.equal(agents[0].projectId,'conta123');
-console.log('ok provedores gratis labs91');
+console.log('ok provedores gratis labs92');

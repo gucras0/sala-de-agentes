@@ -1,3 +1,6 @@
+## labs92 — 11/12/2026
+- ⛔ limit dla tego modelu wyczerpany na długo — poza grą do podanej godziny, bez czekania i ponawiania. · 700+162
+
 ## labs91 — 11/12/2026
 - ⏳ Limit wyczerpany — czekanie na automatyczne wznowienie. Zatrzymaj wszystko anuluje oczekiwanie. · 699+162
 

@@ -697,5 +697,6 @@
  "Tempo na página": "Ixesha kwiphepha",
  "Versões": "Iinguqulelo",
  "▶ Rodar demo": "▶ Qalisa umboniso",
- "⏳ Cota lotada — esperando pra retomar sozinho. Parar tudo cancela a espera.": "⏳ Ikota igcwele — ilinde ukuqhubeka yodwa. Yima yonke into irhoxisa ukulinda."
+ "⏳ Cota lotada — esperando pra retomar sozinho. Parar tudo cancela a espera.": "⏳ Ikota igcwele — ilinde ukuqhubeka yodwa. Yima yonke into irhoxisa ukulinda.",
+ "cota esgotada por muito tempo neste modelo — fora até a hora dita, sem esperar nem retentar.": "i-quota iphelile ixesha elide kule modeli — ngaphandle de kube lixesha elichaziweyo, ngaphandle kokulinda okanye ukuzama kwakhona."
 }

@@ -1,3 +1,6 @@
+## labs92 — 11/12/2026
+- ⛔ kvota za ta model je dolgo izčrpana — zunaj do navedene ure, brez čakanja ali ponovnega poskusa. · 700+162
+
 ## labs91 — 11/12/2026
 - ⏳ Kvota je polna — čakanje na samodejno nadaljevanje. Ustavi vse prekliče čakanje. · 699+162
 

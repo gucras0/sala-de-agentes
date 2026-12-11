@@ -1,3 +1,6 @@
+## labs92 — 11/12/2026
+- ⛔ cota esgotada por muito tempo neste modelo — fora até a hora dita, sem esperar nem retentar. · 700+162
+
 ## labs91 — 11/12/2026
 - ⏳ Cota lotada — esperando pra retomar sozinho. Parar tudo cancela a espera. · 699+162
 

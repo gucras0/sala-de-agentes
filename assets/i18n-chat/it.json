@@ -697,5 +697,6 @@
  "Tempo na página": "Tempo sulla pagina",
  "Versões": "Versioni",
  "▶ Rodar demo": "▶ Esegui la demo",
- "⏳ Cota lotada — esperando pra retomar sozinho. Parar tudo cancela a espera.": "⏳ Quota esaurita — in attesa di riprendere da solo. Ferma tutto annulla l’attesa."
+ "⏳ Cota lotada — esperando pra retomar sozinho. Parar tudo cancela a espera.": "⏳ Quota esaurita — in attesa di riprendere da solo. Ferma tutto annulla l’attesa.",
+ "cota esgotada por muito tempo neste modelo — fora até a hora dita, sem esperar nem retentar.": "quota esaurita a lungo su questo modello — fuori fino all’ora indicata, senza aspettare né riprovare."
 }

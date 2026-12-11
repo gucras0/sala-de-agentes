@@ -697,5 +697,6 @@
  "Tempo na página": "Thời gian trên trang",
  "Versões": "Phiên bản",
  "▶ Rodar demo": "▶ Chạy bản demo",
- "⏳ Cota lotada — esperando pra retomar sozinho. Parar tudo cancela a espera.": "⏳ Hạn mức đã đầy — đang chờ tự tiếp tục. Dừng tất cả sẽ hủy chờ."
+ "⏳ Cota lotada — esperando pra retomar sozinho. Parar tudo cancela a espera.": "⏳ Hạn mức đã đầy — đang chờ tự tiếp tục. Dừng tất cả sẽ hủy chờ.",
+ "cota esgotada por muito tempo neste modelo — fora até a hora dita, sem esperar nem retentar.": "hạn ngạch của mô hình này đã hết trong thời gian dài — nghỉ đến giờ đã nói, không chờ hay thử lại."
 }

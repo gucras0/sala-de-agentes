@@ -1,3 +1,6 @@
+## labs92 — 11/12/2026
+- ⛔ Kontingent für dieses Modell lange erschöpft — bis zur angegebenen Uhrzeit draußen, ohne Warten oder erneuten Versuch. · 700+162
+
 ## labs91 — 11/12/2026
 - ⏳ Kontingent voll — wartet, um von selbst weiterzumachen. Alles stoppen bricht das Warten ab. · 699+162
 
