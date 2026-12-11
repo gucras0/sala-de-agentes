@@ -3,8 +3,8 @@
 // estado; teste injeta mock. Coordenador aqui NÃO chama API: é regra
 // local determinística, zero fichinha. Message pool = histórico
 // compartilhado; rodada cega só muda visibilidade, nunca nº chamadas.
-import { PADRAO_ECONOMIA, chamadasPlanejadasEconomia, novidadeFala, LIMIAR_NOVIDADE, preflightCapLocal, CAP_DIA_PADRAO, CAP_JANELA_PADRAO } from './fichinhas.js?v=labs113';
-import { parseBatch, planejadasBatch, escolherBatch } from './batch-rodada.js?v=labs113';
+import { PADRAO_ECONOMIA, chamadasPlanejadasEconomia, novidadeFala, LIMIAR_NOVIDADE, preflightCapLocal, CAP_DIA_PADRAO, CAP_JANELA_PADRAO } from './fichinhas.js?v=labs114';
+import { parseBatch, planejadasBatch, escolherBatch } from './batch-rodada.js?v=labs114';
 
 const clamp=(v,min,max,padrao)=>Math.min(max,Math.max(min,+v||padrao));
 // Grupo = bolso: empresa+endpoint custom. Chave nunca entra aqui.
@@ -56,7 +56,7 @@ export function planejarConversa({logadas=[],rodadas,teto,orcamentoDia=0,orcamen
     });
     if(!bloqueadosAgora.length)break;
     for(const [grupo,planejadasBolso] of bloqueadosAgora){
-      bolsosBloqueados.push({grupo,hoje:hojeBolso(grupo),planejadasBolso,
+      bolsosBloqueados.push({grupo,hoje:hojeBolso(grupo),planejadasBolso,capDia,
         restam:Math.max(0,capDia-hojeBolso(grupo))});
       for(const i of disponiveis)if(grupoMadame(lista[i])===grupo)foraCap.push(i);
     }

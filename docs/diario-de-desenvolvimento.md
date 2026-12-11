@@ -1156,3 +1156,11 @@ Perguntas dela para as outras IAs, sempre com fonte autor/ano/link e fato separa
 ## labs113 — camadas critérios antes (11/12/2026)
 - Critérios escritos no planner: aviso80 cap bolso/dia UI não bloqueia; sub-orçamento esgotou pula madame, bolso segue, só normal não batch; utilidade/repetição intenção heurística local; topologia grupos/contexto esparso muda entrada, leitura separada, token separado, sem fingir economia requisição; Retry-After só porque callProvider expõe header labs112; benchmark saída requisições×tokens separada.
 - Implementação: planner avisosCap80 + chat avisa sem bloquear; simularCamadasMock teto latência/sub-orçamento/topologia/repetição. Teste chat-camadas-labs113. Backup sala-pre-labs113-camadas-mock-20261211-1042.tgz. Android não validado por CI.
+
+## labs114 — cota no servidor (11/12/2026)
+
+- Problema: Gustavo quer começar perguntando ao servidor quanto de cota a pessoa tem e mostrar “você tem tanto de cota”, sem gastar fichinha gerando texto.
+- Decisão: só OpenRouter (`GET /api/v1/key`: limite/restante/reset e modelos grátis restantes) e DeepSeek (`GET /user/balance`: saldo), documentação oficial. Gemini/Claude/Meta/Groq/SambaNova e demais sem consulta de saldo/cota restante documentada pra chave comum; Groq/SambaNova/Claude/OpenAI informam restante em cabeçalho depois de geração e Gemini/Meta mandam ao painel — tela diz “provedor não informa” em vez de inventar.
+- Implementação: botão nos campos de API, toque é consentimento, GET com chave só no Authorization do próprio provedor, sem prompt/geração, modo restrito bloqueia, dedupe empresa+chave, teto 12 consultas, cancelar no segundo toque, apagar chaves limpa status. Strings em 37 línguas.
+- Testes: `tests/chat-cota-servidor-labs114.test.mjs` mock OpenRouter/DeepSeek, não-suportado sem chamada, CORS honesto. Backup `sala-pre-labs114-cota-servidor-20261211-1043.tgz`. Tickets antes #1–#7 Gustavo, sem estranho.
+- Limites: CORS/Android não provados sem campo com chave real; consulta é requisição de rede ao provedor, embora sem geração; provedor pode registrar a consulta.
