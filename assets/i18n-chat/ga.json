@@ -707,6 +707,6 @@
  "Sem cookie de rastreio. Feedback só com opt-in agregado, sem nome, chave, conversa, IP ou fingerprint. Do Not Track/Global Privacy Control desligam sempre.": "Gan fianán rianaithe. Aiseolas amháin le opt-in comhiomlán, gan ainm, eochair, comhrá, IP ná méarloirg. Múchann Do Not Track/Global Privacy Control i gcónaí.",
  "Copiar medição do debate": "Cóipeáil tomhas na díospóireachta",
  "sem medição ainda — abra a sala e o número aparece aqui, medido neste aparelho.": "gan tomhas fós — oscail an seomra agus beidh an uimhir le feiceáil anseo, tomhaiste ar an ngléas seo.",
- "Qualidade: conclusão válida, novidade das falas, sem eco nem erro. Tokens são estimativa por caracteres, nunca medição do provedor.": "Cáilíocht: conclúid bhailí, nuacht na ráiteas, gan macalla ná earráid. Is meastachán de réir carachtar iad na tóicíní, ní tomhas ón soláthraí riamh.",
+ "Qualidade é porteiro passa/reprova, não nota. Requisição útil separada da desperdiçada (cota, erro, eco); mesma entrada repetida 3 vezes pra decidir. Tokens reais da API quando ela informa; senão, estimativa por caracteres.": "Is geata pas/teip í an cháilíocht, ní marc. Iarratas úsáideach scartha ón gceann amú (cuóta, earráid, macalla); an t-ionchur céanna arís 3 huaire le cinneadh a dhéanamh. Comharthaí fíora API nuair a thuairiscíonn sí iad; murach sin, meastachán de réir carachtar.",
  "Antes/depois por versão, neste aparelho": "Roimh/tar éis de réir leagan, ar an ngléas seo"
 }

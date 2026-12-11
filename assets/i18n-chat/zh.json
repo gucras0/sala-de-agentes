@@ -707,6 +707,6 @@
  "Sem cookie de rastreio. Feedback só com opt-in agregado, sem nome, chave, conversa, IP ou fingerprint. Do Not Track/Global Privacy Control desligam sempre.": "无跟踪 Cookie。反馈仅以汇总的选择加入形式提供，不含姓名、密钥、对话、IP 或指纹。Do Not Track/Global Privacy Control 始终会将其关闭。",
  "Copiar medição do debate": "复制讨论测量结果",
  "sem medição ainda — abra a sala e o número aparece aqui, medido neste aparelho.": "尚无测量结果 — 打开房间，数字就会显示在这里，在此设备上测量。",
- "Qualidade: conclusão válida, novidade das falas, sem eco nem erro. Tokens são estimativa por caracteres, nunca medição do provedor.": "质量：结论有效、发言的新颖性、无回声也无错误。令牌数是按字符估算的，绝不是服务商的测量值。",
+ "Qualidade é porteiro passa/reprova, não nota. Requisição útil separada da desperdiçada (cota, erro, eco); mesma entrada repetida 3 vezes pra decidir. Tokens reais da API quando ela informa; senão, estimativa por caracteres.": "质量是通过/不通过的守门人，不是分数。有用的请求与浪费的请求（配额、错误、回音）分开；相同输入重复3次以做决定。API有报告时用真实API令牌；否则按字符估算。",
  "Antes/depois por versão, neste aparelho": "按版本对比前后，在此设备上"
 }

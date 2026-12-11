@@ -707,6 +707,6 @@
  "Sem cookie de rastreio. Feedback só com opt-in agregado, sem nome, chave, conversa, IP ou fingerprint. Do Not Track/Global Privacy Control desligam sempre.": "추적 쿠키 없음. 피드백은 집계된 opt-in 경우에만, 이름, 키, 대화, IP 또는 fingerprint 없이 제공됩니다. Do Not Track/Global Privacy Control은 항상 끕니다.",
  "Copiar medição do debate": "토론 측정 복사",
  "sem medição ainda — abra a sala e o número aparece aqui, medido neste aparelho.": "아직 측정 없음 — 방을 열면 숫자가 여기에 표시되며, 이 기기에서 측정됩니다.",
- "Qualidade: conclusão válida, novidade das falas, sem eco nem erro. Tokens são estimativa por caracteres, nunca medição do provedor.": "품질: 유효한 결론, 발언의 새로움, 메아리도 오류도 없음. 토큰은 문자 기준 추정치이며, 제공업체의 측정이 절대 아닙니다.",
+ "Qualidade é porteiro passa/reprova, não nota. Requisição útil separada da desperdiçada (cota, erro, eco); mesma entrada repetida 3 vezes pra decidir. Tokens reais da API quando ela informa; senão, estimativa por caracteres.": "품질은 점수가 아니라 통과/탈락을 가르는 문지기다. 유용한 요청은 낭비된 요청(할당량, 오류, 에코)과 분리된다; 결정하기 위해 같은 입력을 3번 반복한다. API가 알려줄 때는 실제 API 토큰을 사용하고, 그렇지 않을 때는 문자 수로 추정한다.",
  "Antes/depois por versão, neste aparelho": "버전별 이전/이후, 이 기기에서"
 }

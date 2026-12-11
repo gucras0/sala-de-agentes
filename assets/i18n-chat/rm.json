@@ -707,6 +707,6 @@
  "Sem cookie de rastreio. Feedback só com opt-in agregado, sem nome, chave, conversa, IP ou fingerprint. Do Not Track/Global Privacy Control desligam sempre.": "Nagin cookie da tracciar. Feedback mo cun opt-in aggregà, senza num, clav, conversaziun, IP u fingerprint. Do Not Track/Global Privacy Control stizzan adina.",
  "Copiar medição do debate": "Copiar la mesiraziun da la debatta",
  "sem medição ainda — abra a sala e o número aparece aqui, medido neste aparelho.": "anc nagina mesiraziun — avri la stanza ed il dumber cumpara qua, mesirà sin quest apparat.",
- "Qualidade: conclusão válida, novidade das falas, sem eco nem erro. Tokens são estimativa por caracteres, nunca medição do provedor.": "Qualitad: conclusiun valaivla, novitad da las intervenziuns, senza eco ni sbagls. Ils tokens èn ina stimaziun tenor caracters, mai ina mesiraziun dal provedider.",
+ "Qualidade é porteiro passa/reprova, não nota. Requisição útil separada da desperdiçada (cota, erro, eco); mesma entrada repetida 3 vezes pra decidir. Tokens reais da API quando ela informa; senão, estimativa por caracteres.": "La qualitad è in portier passà/boccià, betg ina nota. Dumonda nizzaivla separada da quella sprecada (quota, errur, eco); medem input repetì 3 giadas per decider. Tokens API reals cur ch'ella als rapporta; sch'na, stimaziun tenor segns.",
  "Antes/depois por versão, neste aparelho": "Avant/suenter tenor versiun, sin quest apparat"
 }

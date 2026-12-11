@@ -707,6 +707,6 @@
  "Sem cookie de rastreio. Feedback só com opt-in agregado, sem nome, chave, conversa, IP ou fingerprint. Do Not Track/Global Privacy Control desligam sempre.": "Без отслеживающих файлов cookie. Обратная связь — только в агрегированном виде и по согласию, без имени, ключа, разговора, IP-адреса и отпечатка браузера. Do Not Track и Global Privacy Control всегда отключают её.",
  "Copiar medição do debate": "Копировать измерение обсуждения",
  "sem medição ainda — abra a sala e o número aparece aqui, medido neste aparelho.": "измерений пока нет — откройте комнату, и число появится здесь; измерено на этом устройстве.",
- "Qualidade: conclusão válida, novidade das falas, sem eco nem erro. Tokens são estimativa por caracteres, nunca medição do provedor.": "Качество: действительный вывод, новизна реплик, без эха и ошибок. Токены оцениваются по символам, а не измеряются провайдером.",
+ "Qualidade é porteiro passa/reprova, não nota. Requisição útil separada da desperdiçada (cota, erro, eco); mesma entrada repetida 3 vezes pra decidir. Tokens reais da API quando ela informa; senão, estimativa por caracteres.": "Качество — это привратник «прошёл/не прошёл», а не оценка. Полезный запрос отделён от потраченного впустую (квота, ошибка, эхо); тот же ввод повторяется 3 раза для решения. Настоящие токены API, когда она их сообщает; иначе оценка по символам.",
  "Antes/depois por versão, neste aparelho": "До/после по версиям, на этом устройстве"
 }

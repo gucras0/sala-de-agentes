@@ -707,6 +707,6 @@
  "Sem cookie de rastreio. Feedback só com opt-in agregado, sem nome, chave, conversa, IP ou fingerprint. Do Not Track/Global Privacy Control desligam sempre.": "Không có cookie theo dõi. Phản hồi chỉ khi opt-in tổng hợp, không có tên, khóa, cuộc trò chuyện, IP hoặc fingerprint. Do Not Track/Global Privacy Control luôn tắt tính năng này.",
  "Copiar medição do debate": "Sao chép phép đo tranh luận",
  "sem medição ainda — abra a sala e o número aparece aqui, medido neste aparelho.": "chưa có phép đo — mở phòng và con số sẽ hiện ở đây, được đo trên thiết bị này.",
- "Qualidade: conclusão válida, novidade das falas, sem eco nem erro. Tokens são estimativa por caracteres, nunca medição do provedor.": "Chất lượng: kết luận hợp lệ, tính mới của các phát biểu, không tiếng vọng cũng không lỗi. Token là ước tính theo ký tự, không bao giờ là phép đo của nhà cung cấp.",
+ "Qualidade é porteiro passa/reprova, não nota. Requisição útil separada da desperdiçada (cota, erro, eco); mesma entrada repetida 3 vezes pra decidir. Tokens reais da API quando ela informa; senão, estimativa por caracteres.": "Chất lượng là người gác cổng đạt/không đạt, không phải điểm số. Yêu cầu hữu ích tách khỏi yêu cầu lãng phí (hạn mức, lỗi, tiếng vọng); cùng một đầu vào lặp lại 3 lần để quyết định. Token API thật khi nó báo; nếu không, ước tính theo ký tự.",
  "Antes/depois por versão, neste aparelho": "Trước/sau theo phiên bản, trên thiết bị này"
 }

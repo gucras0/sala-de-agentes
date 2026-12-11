@@ -707,6 +707,6 @@
  "Sem cookie de rastreio. Feedback só com opt-in agregado, sem nome, chave, conversa, IP ou fingerprint. Do Not Track/Global Privacy Control desligam sempre.": "कोई ट्रैकिंग कुकी नहीं। फ़ीडबैक केवल समेकित opt-in के साथ, नाम, कुंजी, बातचीत, IP या fingerprint के बिना। Do Not Track/Global Privacy Control हमेशा बंद कर देते हैं।",
  "Copiar medição do debate": "बहस का माप कॉपी करें",
  "sem medição ainda — abra a sala e o número aparece aqui, medido neste aparelho.": "अभी कोई माप नहीं — कक्ष खोलें और संख्या यहाँ दिखाई देगी, इस डिवाइस पर मापी गई।",
- "Qualidade: conclusão válida, novidade das falas, sem eco nem erro. Tokens são estimativa por caracteres, nunca medição do provedor.": "गुणवत्ता: मान्य निष्कर्ष, कथनों की नवीनता, न गूँज न त्रुटि। टोकन वर्णों के आधार पर अनुमान हैं, कभी भी प्रदाता का माप नहीं।",
+ "Qualidade é porteiro passa/reprova, não nota. Requisição útil separada da desperdiçada (cota, erro, eco); mesma entrada repetida 3 vezes pra decidir. Tokens reais da API quando ela informa; senão, estimativa por caracteres.": "गुणवत्ता पास/फ़ेल का द्वारपाल है, अंक नहीं। उपयोगी अनुरोध बर्बाद हुए (कोटा, त्रुटि, प्रतिध्वनि) से अलग; निर्णय के लिए वही इनपुट 3 बार दोहराया जाता है। API बताए तो असली API टोकन; वरना अक्षरों से अनुमान।",
  "Antes/depois por versão, neste aparelho": "संस्करण के अनुसार पहले/बाद में, इस डिवाइस पर"
 }

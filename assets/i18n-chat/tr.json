@@ -707,6 +707,6 @@
  "Sem cookie de rastreio. Feedback só com opt-in agregado, sem nome, chave, conversa, IP ou fingerprint. Do Not Track/Global Privacy Control desligam sempre.": "İzleme çerezi yok. Geri bildirim yalnızca toplu opt-in ile, ad, anahtar, konuşma, IP veya fingerprint olmadan. Do Not Track/Global Privacy Control her zaman kapatır.",
  "Copiar medição do debate": "Tartışma ölçümünü kopyala",
  "sem medição ainda — abra a sala e o número aparece aqui, medido neste aparelho.": "henüz ölçüm yok — odayı açın ve sayı burada görünsün, bu cihazda ölçülmüştür.",
- "Qualidade: conclusão válida, novidade das falas, sem eco nem erro. Tokens são estimativa por caracteres, nunca medição do provedor.": "Kalite: geçerli sonuç, konuşmaların yeniliği, yankı da hata da yok. Tokenlar karakterlere göre tahmindir, asla sağlayıcının ölçümü değildir.",
+ "Qualidade é porteiro passa/reprova, não nota. Requisição útil separada da desperdiçada (cota, erro, eco); mesma entrada repetida 3 vezes pra decidir. Tokens reais da API quando ela informa; senão, estimativa por caracteres.": "Kalite bir kapı görevlisidir: geçer/kalır, not değildir. Yararlı istek boşa gidenlerden (kota, hata, yankı) ayrılır; karar için aynı giriş 3 kez tekrarlanır. API bildirdiğinde gerçek API jetonları; aksi halde karaktere göre tahmin.",
  "Antes/depois por versão, neste aparelho": "Sürüme göre öncesi/sonrası, bu cihazda"
 }

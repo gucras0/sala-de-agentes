@@ -707,6 +707,6 @@
  "Sem cookie de rastreio. Feedback só com opt-in agregado, sem nome, chave, conversa, IP ou fingerprint. Do Not Track/Global Privacy Control desligam sempre.": "Cookie rastreo'ỹre. Feedback opt-in oñembojoajúva añónte, téra'ỹre, llave'ỹre, ñe'ẽ'ỹre, IP'ỹre ha fingerprint'ỹre. Do Not Track/Global Privacy Control ombogue tapiaite.",
  "Copiar medição do debate": "Ekopia ñe'ẽjoja ñeha'ã",
  "sem medição ainda — abra a sala e o número aparece aqui, medido neste aparelho.": "ñeha'ã ndaipóri gueteri — eipe'a koty ha papapy ojekuaáta ápe, oñeha'ãva ko mba'yrúpe.",
- "Qualidade: conclusão válida, novidade das falas, sem eco nem erro. Tokens são estimativa por caracteres, nunca medição do provedor.": "Calidad: ñemohu'ã oĩ porãva, ñe'ẽ pyahu, eco'ỹre ha jejavy'ỹre. Token ha'e letra rehe oñembojojá, araka'eve proveedor ñeha'ã ndaha'éi.",
+ "Qualidade é porteiro passa/reprova, não nota. Requisição útil separada da desperdiçada (cota, erro, eco); mesma entrada repetida 3 vezes pra decidir. Tokens reais da API quando ela informa; senão, estimativa por caracteres.": "Teko porã ha'e peteĩ okẽ ñangarekohára ohasa/ndohasái, ndaha'éi nota. Ñembohovái porã oñemboja'o pe oñehundívagui (cuota, jejavy, eco); pe jeike peteĩcha oñembojoapy 3 jey ñeimo'ã hag̃ua. Token añetegua API omombe'úramo; nahániri, oñeha'ã letra kuéra rupive.",
  "Antes/depois por versão, neste aparelho": "Mboyve/upei versión rehe, ko mba'yrúpe"
 }

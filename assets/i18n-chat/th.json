@@ -707,6 +707,6 @@
  "Sem cookie de rastreio. Feedback só com opt-in agregado, sem nome, chave, conversa, IP ou fingerprint. Do Not Track/Global Privacy Control desligam sempre.": "ไม่มีคุกกี้ติดตาม ข้อเสนอแนะเฉพาะเมื่อ opt-in แบบรวมเท่านั้น โดยไม่มีชื่อ คีย์ บทสนทนา IP หรือ fingerprint. Do Not Track/Global Privacy Control จะปิดเสมอ",
  "Copiar medição do debate": "คัดลอกการวัดการอภิปราย",
  "sem medição ainda — abra a sala e o número aparece aqui, medido neste aparelho.": "ยังไม่มีการวัด — เปิดห้องแล้วตัวเลขจะปรากฏที่นี่ วัดบนอุปกรณ์นี้",
- "Qualidade: conclusão válida, novidade das falas, sem eco nem erro. Tokens são estimativa por caracteres, nunca medição do provedor.": "คุณภาพ: ข้อสรุปที่ถูกต้อง ความใหม่ของคำพูด ไม่มีเสียงสะท้อนหรือข้อผิดพลาด Token เป็นการประมาณตามตัวอักษร ไม่ใช่การวัดของผู้ให้บริการเลย",
+ "Qualidade é porteiro passa/reprova, não nota. Requisição útil separada da desperdiçada (cota, erro, eco); mesma entrada repetida 3 vezes pra decidir. Tokens reais da API quando ela informa; senão, estimativa por caracteres.": "คุณภาพคือผู้เฝ้าประตู ผ่าน/ไม่ผ่าน ไม่ใช่คะแนน คำขอที่มีประโยชน์แยกจากคำขอที่เสียเปล่า (โควตา ข้อผิดพลาด เสียงสะท้อน); อินพุตเดียวกันซ้ำ 3 ครั้งเพื่อตัดสินใจ โทเคนจริงจาก API เมื่อ API แจ้ง; มิฉะนั้น ประมาณจากจำนวนอักขระ",
  "Antes/depois por versão, neste aparelho": "ก่อน/หลังตามเวอร์ชัน บนอุปกรณ์นี้"
 }

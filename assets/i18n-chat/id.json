@@ -707,6 +707,6 @@
  "Sem cookie de rastreio. Feedback só com opt-in agregado, sem nome, chave, conversa, IP ou fingerprint. Do Not Track/Global Privacy Control desligam sempre.": "Tanpa cookie pelacakan. Umpan balik hanya dengan opt-in agregat, tanpa nama, kunci, percakapan, IP, atau sidik jari. Do Not Track/Global Privacy Control selalu menonaktifkan.",
  "Copiar medição do debate": "Salin pengukuran debat",
  "sem medição ainda — abra a sala e o número aparece aqui, medido neste aparelho.": "belum ada pengukuran — buka ruang dan angkanya muncul di sini, diukur di perangkat ini.",
- "Qualidade: conclusão válida, novidade das falas, sem eco nem erro. Tokens são estimativa por caracteres, nunca medição do provedor.": "Kualitas: kesimpulan yang valid, kebaruan ucapan, tanpa gema maupun kesalahan. Token adalah perkiraan berdasarkan karakter, tidak pernah pengukuran penyedia.",
+ "Qualidade é porteiro passa/reprova, não nota. Requisição útil separada da desperdiçada (cota, erro, eco); mesma entrada repetida 3 vezes pra decidir. Tokens reais da API quando ela informa; senão, estimativa por caracteres.": "Kualitas adalah penjaga gerbang lulus/gagal, bukan nilai. Permintaan berguna dipisahkan dari yang terbuang (kuota, kesalahan, gema); masukan yang sama diulang 3 kali untuk memutuskan. Token API asli bila dilaporkan; jika tidak, perkiraan menurut karakter.",
  "Antes/depois por versão, neste aparelho": "Sebelum/sesudah menurut versi, di perangkat ini"
 }

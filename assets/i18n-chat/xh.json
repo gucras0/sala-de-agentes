@@ -707,6 +707,6 @@
  "Sem cookie de rastreio. Feedback só com opt-in agregado, sem nome, chave, conversa, IP ou fingerprint. Do Not Track/Global Privacy Control desligam sempre.": "Akukho khukhi yokulandelela. Ingxelo kuphela nge-opt-in edityanisiweyo, ngaphandle kwegama, isitshixo, incoko, i-IP okanye i-fingerprint. I-Do Not Track/Global Privacy Control ihlala icima.",
  "Copiar medição do debate": "Kopisha umlinganiselo wengxoxo",
  "sem medição ainda — abra a sala e o número aparece aqui, medido neste aparelho.": "akukho mlinganiselo okwangoku — vula igumbi kwaye inani liza kuvela apha, lilinganiswe kule sixhobo.",
- "Qualidade: conclusão válida, novidade das falas, sem eco nem erro. Tokens são estimativa por caracteres, nunca medição do provedor.": "Umgangatho: isigqibo esisebenzayo, ubutsha bentetho, ngaphandle kwe-echo okanye impazamo. Iithokheni ziqikelelo ngoonobumba, azilokothi zibe ngumlinganiselo womboneleli.",
+ "Qualidade é porteiro passa/reprova, não nota. Requisição útil separada da desperdiçada (cota, erro, eco); mesma entrada repetida 3 vezes pra decidir. Tokens reais da API quando ela informa; senão, estimativa por caracteres.": "Umgangatho ngumgcini-sango ophumelelayo/ongaphumeleliyo, ayilolophawu. Isicelo esiluncedo sahlulwe kwesichithiweyo (i-quota, impazamo, i-echo); igalelo elifanayo liphindwa ka-3 ukuze kuthathwe isigqibo. Iithokheni ze-API zokwenyani xa izixela; kungenjalo, uqikelelo ngokweempawu.",
  "Antes/depois por versão, neste aparelho": "Phambi/emva ngokohlobo, kule sixhobo"
 }

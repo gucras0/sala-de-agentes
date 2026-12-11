@@ -707,6 +707,6 @@
  "Sem cookie de rastreio. Feedback só com opt-in agregado, sem nome, chave, conversa, IP ou fingerprint. Do Not Track/Global Privacy Control desligam sempre.": "追跡クッキーはありません。フィードバックは集計されたオプトインのみで、名前、キー、会話、IP、フィンガープリントは含まれません。Do Not Track/Global Privacy Control は常にこれをオフにします。",
  "Copiar medição do debate": "議論の測定結果をコピー",
  "sem medição ainda — abra a sala e o número aparece aqui, medido neste aparelho.": "まだ測定結果がありません — 部屋を開くと、このデバイスで測定された数値がここに表示されます。",
- "Qualidade: conclusão válida, novidade das falas, sem eco nem erro. Tokens são estimativa por caracteres, nunca medição do provedor.": "品質：有効な結論、発言の新規性、エコーもエラーもなし。トークンは文字数からの推定であり、プロバイダーの測定値ではありません。",
+ "Qualidade é porteiro passa/reprova, não nota. Requisição útil separada da desperdiçada (cota, erro, eco); mesma entrada repetida 3 vezes pra decidir. Tokens reais da API quando ela informa; senão, estimativa por caracteres.": "品質は合否の門番であり、点数ではありません。有用なリクエストは無駄なもの（クォータ、エラー、エコー）と分けられます。判断のため同じ入力を3回繰り返します。APIが報告する場合は実際のAPIトークン、そうでなければ文字数による推定です。",
  "Antes/depois por versão, neste aparelho": "バージョンごとの前後比較、このデバイス上"
 }

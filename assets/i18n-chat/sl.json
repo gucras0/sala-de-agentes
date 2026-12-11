@@ -707,6 +707,6 @@
  "Sem cookie de rastreio. Feedback só com opt-in agregado, sem nome, chave, conversa, IP ou fingerprint. Do Not Track/Global Privacy Control desligam sempre.": "Brez sledilnih piškotkov. Povratne informacije samo z združenim soglasjem (opt-in), brez imena, ključa, pogovora, IP-ja ali prstnega odtisa. Do Not Track/Global Privacy Control vedno izklopita.",
  "Copiar medição do debate": "Kopiraj meritev razprave",
  "sem medição ainda — abra a sala e o número aparece aqui, medido neste aparelho.": "še ni meritve — odprite sobo in številka se bo pojavila tukaj, izmerjena v tej napravi.",
- "Qualidade: conclusão válida, novidade das falas, sem eco nem erro. Tokens são estimativa por caracteres, nunca medição do provedor.": "Kakovost: veljaven zaključek, novost izjav, brez odmeva in napak. Tokeni so ocena po znakih, nikoli meritev ponudnika.",
+ "Qualidade é porteiro passa/reprova, não nota. Requisição útil separada da desperdiçada (cota, erro, eco); mesma entrada repetida 3 vezes pra decidir. Tokens reais da API quando ela informa; senão, estimativa por caracteres.": "Kakovost je vratar opravil/ni opravil, ne ocena. Koristna zahteva ločena od zapravljene (kvota, napaka, odmev); isti vnos ponovljen 3-krat za odločitev. Pravi žetoni API, ko jih sporoči; sicer ocena po znakih.",
  "Antes/depois por versão, neste aparelho": "Pred/po po različici, v tej napravi"
 }

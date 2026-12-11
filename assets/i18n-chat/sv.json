@@ -707,6 +707,6 @@
  "Sem cookie de rastreio. Feedback só com opt-in agregado, sem nome, chave, conversa, IP ou fingerprint. Do Not Track/Global Privacy Control desligam sempre.": "Ingen spårningscookie. Feedback endast med aggregerat opt-in, utan namn, nyckel, konversation, IP eller fingerprint. Do Not Track/Global Privacy Control stänger alltid av.",
  "Copiar medição do debate": "Kopiera debattmätningen",
  "sem medição ainda — abra a sala e o número aparece aqui, medido neste aparelho.": "ingen mätning ännu — öppna rummet så visas siffran här, uppmätt på den här enheten.",
- "Qualidade: conclusão válida, novidade das falas, sem eco nem erro. Tokens são estimativa por caracteres, nunca medição do provedor.": "Kvalitet: giltig slutsats, nyhetsvärde i inläggen, utan eko eller fel. Tokens är en uppskattning utifrån tecken, aldrig leverantörens mätning.",
+ "Qualidade é porteiro passa/reprova, não nota. Requisição útil separada da desperdiçada (cota, erro, eco); mesma entrada repetida 3 vezes pra decidir. Tokens reais da API quando ela informa; senão, estimativa por caracteres.": "Kvalitet är en grindvakt godkänd/underkänd, inte ett betyg. Nyttig begäran skild från bortkastad (kvot, fel, eko); samma indata upprepad 3 gånger för att besluta. Riktiga API-tokens när den rapporterar dem; annars uppskattning efter tecken.",
  "Antes/depois por versão, neste aparelho": "Före/efter per version, på den här enheten"
 }

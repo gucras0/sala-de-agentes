@@ -707,6 +707,6 @@
  "Sem cookie de rastreio. Feedback só com opt-in agregado, sem nome, chave, conversa, IP ou fingerprint. Do Not Track/Global Privacy Control desligam sempre.": "بدون کوکی ردیابی. بازخورد فقط با opt-in تجمیعی، بدون نام، کلید، گفتگو، IP یا اثر انگشت. Do Not Track/Global Privacy Control همیشه خاموش می‌کنند.",
  "Copiar medição do debate": "کپی اندازه‌گیری بحث",
  "sem medição ainda — abra a sala e o número aparece aqui, medido neste aparelho.": "هنوز اندازه‌گیری‌ای نیست — اتاق را باز کنید و عدد اینجا ظاهر می‌شود، اندازه‌گیری‌شده روی این دستگاه.",
- "Qualidade: conclusão válida, novidade das falas, sem eco nem erro. Tokens são estimativa por caracteres, nunca medição do provedor.": "کیفیت: نتیجه‌گیری معتبر، تازگی گفته‌ها، بدون پژواک و خطا. توکن‌ها برآوردی بر اساس نویسه‌ها هستند، هرگز اندازه‌گیری ارائه‌دهنده نیستند.",
+ "Qualidade é porteiro passa/reprova, não nota. Requisição útil separada da desperdiçada (cota, erro, eco); mesma entrada repetida 3 vezes pra decidir. Tokens reais da API quando ela informa; senão, estimativa por caracteres.": "کیفیت دروازه‌بان قبول/رد است، نه نمره. درخواست مفید از هدررفته (سهمیه، خطا، پژواک) جدا است؛ همان ورودی ۳ بار برای تصمیم‌گیری تکرار می‌شود. توکن‌های واقعی API وقتی آن را گزارش می‌کند؛ در غیر این صورت، برآورد بر اساس نویسه‌ها.",
  "Antes/depois por versão, neste aparelho": "قبل/بعد بر اساس نسخه، روی این دستگاه"
 }

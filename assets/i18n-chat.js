@@ -45,7 +45,7 @@ export async function setChatLang(code,save=true){
   lang=CHAT_LANGS.some(l=>l[0]===code)?code:'pt';
   dict={};keys=[];
   if(lang!=='pt'){
-    const r=await fetch(`assets/i18n-chat/${lang}.json?v=labs94`);
+    const r=await fetch(`assets/i18n-chat/${lang}.json?v=labs96`);
     if(!r.ok)throw new Error('i18n '+lang+' '+r.status);
     dict=await r.json();keys=Object.keys(dict).sort((a,b)=>b.length-a.length);
   }
@@ -61,7 +61,7 @@ export function initChatI18n(){
   const label=document.createElement('label');
   label.style.cssText='display:block;margin:8px 0;font-size:1.05em';
   label.textContent='🌐 ';
-  const sel=document.createElement('select');sel.id='lang-chat';sel.setAttribute('aria-label','Selecione seu idioma');
+  const sel=document.createElement('select');sel.id='lang-chat';sel.setAttribute('aria-label','Language · Idioma · Язык · Мова');
   sel.style.cssText='font:inherit;padding:12px;border-radius:10px;min-height:56px';
   for(const[code,name]of CHAT_LANGS){const o=document.createElement('option');o.value=code;o.textContent=name;sel.append(o);}
   label.append(sel);h1.after(label);
