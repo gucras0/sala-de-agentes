@@ -2,7 +2,7 @@ import assert from 'node:assert';
 import { readFileSync } from 'node:fs';
 import { CHAT_VERSION, decisaoLimparDialogo, limparDialogoGuardado, DIALOGO_STORE_KEYS } from '../assets/chat.js';
 
-assert.equal(CHAT_VERSION, 'labs88');
+assert.equal(CHAT_VERSION, 'labs89');
 // Decisão: rodando não limpa no meio; vazio avisa; com conversa confirma.
 assert.equal(decisaoLimparDialogo({ rodando: true, total: 10 }), 'rodando');
 assert.equal(decisaoLimparDialogo({ rodando: false, total: 0 }), 'vazio');
@@ -35,4 +35,4 @@ assert.match(js, /confirm\('Limpar todo o diálogo/);
 assert.match(js, /Diálogo limpo\. Chaves, assunto e ZIP ficaram\./);
 assert.match(js, /b\.disabled=v/, 'rodando desabilita o botão');
 assert.ok(!/limpar-dialogo[\s\S]{0,900}KEYS_STORE/.test(js.slice(js.indexOf("if($('limpar-dialogo'))"))), 'handler não toca nas chaves');
-console.log('chat-limpar-dialogo-labs88 OK');
+console.log('chat-limpar-dialogo-labs89 OK');
