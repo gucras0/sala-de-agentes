@@ -12,7 +12,7 @@ function loadSw(cacheEntries) {
   const handlers = {};
   const sandbox = {
     console, URL, Response, setTimeout, clearTimeout,
-    location: {origin: ORIGIN, href: ORIGIN + '/sala-agentes/sw.js?v=labs88'},
+    location: {origin: ORIGIN, href: ORIGIN + '/sala-agentes/sw.js?v=labs89'},
     fetch: async () => { throw new TypeError('offline'); },
     caches: {
       open: async () => ({add: async () => {}, put: async () => {}}),
@@ -100,7 +100,7 @@ console.log('aria-i18n OK 37 línguas x', Object.keys(dicts.pt).length, 'chaves'
   let waited = null, putDone = false;
   const sandbox = {
     console, URL, Response, setTimeout, clearTimeout,
-    location: {origin: ORIGIN, href: ORIGIN + '/sala-agentes/sw.js?v=labs88'},
+    location: {origin: ORIGIN, href: ORIGIN + '/sala-agentes/sw.js?v=labs89'},
     fetch: async () => new Response('novo', {status: 200}),
     caches: {
       open: async () => ({add: async () => {}, put: async () => { putDone = true; }}),
@@ -130,9 +130,9 @@ console.log('sw-waituntil-cache OK');
 {
   const appSrc = fs.readFileSync(new URL('../assets/app.js', import.meta.url), 'utf8');
   const versions = new Set([...(html + appSrc).matchAll(/\?v=([a-z0-9-]+)/g)].map(m => m[1]));
-  assert.deepEqual([...versions], ['labs88'], 'uma versão só em index e imports');
-  assert.match(appSrc, /atualizacao\.js\?v=labs88/, 'vigia de atualização labs88');
-  assert.match(swSrc, /const VERSION='labs88'/, 'SW versão dentro do arquivo (labs88)');
+  assert.deepEqual([...versions], ['labs89'], 'uma versão só em index e imports');
+  assert.match(appSrc, /atualizacao\.js\?v=labs89/, 'vigia de atualização labs89');
+  assert.match(swSrc, /const VERSION='labs89'/, 'SW versão dentro do arquivo (labs89)');
   assert.ok(!/sala-agentes-v\d/.test(swSrc), 'sem número de versão separado no SW');
   // toda tag data-i18n já nasce com o texto português (sem JS/sem rede
   // a página não fica em branco); placeholder idem
