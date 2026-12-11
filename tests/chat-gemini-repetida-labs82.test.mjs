@@ -1,6 +1,6 @@
 import assert from 'node:assert';
 import { readFileSync } from 'node:fs';
-import { CHAT_VERSION, collectAgents, madameBloqueada, registrarBloqueio } from '../assets/chat.js';
+import { CHAT_VERSION, collectAgents, madameBloqueada, registrarBloqueio, madamesQueNaoFuncionam } from '../assets/chat.js';
 import { opcoesSumarizadora } from '../assets/sumarizadora.js';
 
 // labs82: só Gemini falava em campo (OpenAI/Mistral chave inválida,
@@ -40,4 +40,21 @@ assert.equal(registrarBloqueio(bloqueios, pool[0], 'high demand, try again later
 assert.ok(pool.every(k => madameBloqueada(bloqueios, k) === null));
 registrarBloqueio(bloqueios, pool[0], 'API key not valid');
 assert.ok(pool.every(k => madameBloqueada(bloqueios, k) === 'auth'));
+
+// Botão tirar chaves que não funcionam: visível, lista só apelidos,
+// nenhuma falhou = nada apaga, CORS sem prova definitiva.
+for (const t of ['id="tirar-chaves-ruins"','Tirar chaves que não funcionam','id="tirar-chaves-status"'])
+  assert.ok(html.includes(t), t);
+const src = readFileSync(new URL('../assets/chat.js', import.meta.url), 'utf8');
+for (const t of ['Nenhuma chave falhou nesta sessão — nada foi apagado','não é prova definitiva','Só esses campos são apagados','salvarChaves(); renderPool();'])
+  assert.ok(src.includes(t), t);
+const b2 = new Map();
+assert.deepEqual(madamesQueNaoFuncionam(b2, pool), []);
+registrarBloqueio(b2, {provider:'chatgpt',nick:'Madame OpenAI',key:'chave-inventada-x'}, 'Incorrect API key provided');
+registrarBloqueio(b2, {provider:'nvidia',nick:'Madame NVIDIA',key:'chave-inventada-y'}, 'NVIDIA não respondeu do navegador (conexão ou bloqueio CORS)');
+const ruins = madamesQueNaoFuncionam(b2, [...pool,
+  {provider:'chatgpt',nick:'Madame OpenAI',key:'chave-inventada-x'},
+  {provider:'nvidia',nick:'Madame NVIDIA',key:'chave-inventada-y'}]);
+assert.deepEqual(ruins, [{nick:'Madame OpenAI',classe:'auth'},{nick:'Madame NVIDIA',classe:'rede-cors'}]);
+assert.ok(!JSON.stringify(ruins).includes('chave-inventada'));
 console.log('chat-gemini-repetida-labs82 OK');

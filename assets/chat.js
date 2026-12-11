@@ -134,6 +134,14 @@ export function registrarBloqueio(bloqueios,k={},mensagem=''){
  bloqueios.set(chaveBloqueioMadame(k),classe);
  return classe;
 }
+// Botão "Tirar chaves que não funcionam" (Gustavo, campo labs82):
+// lista só apelidos das madames com erro auth/CORS DESTA sessão,
+// sem valor nem fragmento de chave. CORS = falhou nesta sessão,
+// não é prova definitiva contra a chave/modelo.
+export function madamesQueNaoFuncionam(bloqueios,pool=[]){
+ return (pool||[]).filter(k=>k&&k.provider&&madameBloqueada(bloqueios,k))
+  .map(k=>({nick:k.nick||k.name||k.provider,classe:madameBloqueada(bloqueios,k)}));
+}
 export function disparadorPrompt({conclusao='',de='',para=''}={}){
  return `Pergunta disparadora pra você, ${para||'próxima madame'}: ${de||'a madame anterior'} concluiu "${conclusao}" — trate o que ela disse como uma pergunta disparadora, não como ponto final. O que mais você pode dizer e contribuir pro assunto, pra conversa? Traga contribuição nova: confirme com prova, discorde com prova ou complete o elo que falta. Não repita o que já foi dito (anti-eco): repetir encerra a conversa. Se nada novo houver, diga isso em uma linha.`;
 }
@@ -719,6 +727,28 @@ if(typeof document!=='undefined'){
   if($('tutorial-chaves'))$('tutorial-chaves').addEventListener('toggle',async e=>{if(!e.target.open)return;try{const m=await import('./tutorial-chaves.js?v=labs82');m.montarTutorialChaves(document);}catch{const c=$('tutorial-chaves-lista');if(c)c.textContent='Tutorial não carregou. Recarregue a página e tente de novo.';}});
   if($('abrir-tutorial'))$('abrir-tutorial').onclick=()=>{const m=$('mais-opcoes');if(m)m.open=true;const t=$('tutorial-google');if(t){t.open=true;t.scrollIntoView({block:'start'});}};
   if($('apagar-chaves'))$('apagar-chaves').onclick=()=>{if(!confirm('Apagar todas as chaves guardadas neste aparelho?'))return;try{localStorage.removeItem(KEYS_STORE);}catch{}document.querySelectorAll('.agent-key,.agent-project').forEach(el=>el.value='');if($('keys'))$('keys').value='';if($('freellms-key'))$('freellms-key').value='';if($('proprio-chave'))$('proprio-chave').value='';bloqueiosSessao.clear();renderPool();const st=$('chaves-status');if(st)st.textContent='Chaves apagadas deste aparelho.';say('sistema','chaves apagadas deste aparelho','sistema');};
+
+  if($('tirar-chaves-ruins'))$('tirar-chaves-ruins').onclick=()=>{
+    const st=$('tirar-chaves-status');
+    const ruins=madamesQueNaoFuncionam(bloqueiosSessao,pool());
+    if(!ruins.length){ const msg='Nenhuma chave falhou nesta sessão — nada foi apagado.'; if(st)st.textContent=msg; say('sistema',msg,'sistema'); return; }
+    const lista=ruins.map(r=>r.nick+' ('+(r.classe==='auth'?'chave recusada':'falhou nesta sessão no navegador/CORS — não é prova definitiva')+')').join('\n');
+    if(!confirm('Tirar as chaves destas madames?\n'+lista+'\n\nSó esses campos são apagados. As outras chaves ficam.'))return;
+    let tiradas=0;
+    document.querySelectorAll('.agent-key').forEach(input=>{
+      const row={provider:input.dataset.provider,key:input.value,model:input.dataset.model||'',nick:input.closest('.agent')?.querySelector('.agent-nick')?.value||'',name:input.dataset.name||'',endpoint:input.dataset.endpoint||'',projectId:input.closest('.agent')?.querySelector('.agent-project')?.value||''};
+      const agente=collectAgents([row])[0];
+      if(agente&&madameBloqueada(bloqueiosSessao,agente)){ input.value=''; const proj=input.closest('.agent')?.querySelector('.agent-project'); if(proj)proj.value=''; bloqueiosSessao.delete(chaveBloqueioMadame(agente)); tiradas++; }
+    });
+    const extra=$('keys');
+    if(extra&&extra.value.trim()){
+      const ficam=extra.value.split(/\n/).filter(linha=>{ const agente=collectAgents([],[linha.trim()].join(''))[0]; if(agente&&madameBloqueada(bloqueiosSessao,agente)){ bloqueiosSessao.delete(chaveBloqueioMadame(agente)); tiradas++; return false; } return true; });
+      extra.value=ficam.join('\n');
+    }
+    salvarChaves(); renderPool();
+    const msg='Tiradas '+tiradas+' chave(s) que não funcionaram nesta sessão: '+ruins.map(r=>r.nick).join(', ')+'. As outras chaves ficaram.';
+    if(st)st.textContent=msg; say('sistema',msg,'sistema');
+  };
   const entrarHumano=v=>{
     const decisao=decisaoEntradaHumano({rodando:running,texto:v});
     const st=$('humano-status');
