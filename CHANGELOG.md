@@ -1,3 +1,33 @@
+## labs53 — 11/12/2026
+
+- **Sala de chat das madames (pedido do Gustavo 01:45):** no #sala, ficha de dúvida visível, várias chaves/provedores da pessoa conversando em rodadas até `CONCLUSAO: resolvido|medir no aparelho|decisao do gustavo`, confirmação com teto de chamadas antes (padrão 6, máx. 20; rodadas máx. 5), botão **Parar tudo** (impede próxima chamada; a que já saiu pode terminar, dito na tela), anti-eco (repetiu ≥85% das palavras relevantes, para), registro quem-disse-o-quê exportável em `.md` sanitizado, demo sem chave continua rotulada simulada, manifest/PWA ligado também no chat, tutorial de chave grátis e ticket direto mantidos, música pela Sala. Base: código nosso existente (avaliação anterior: frameworks FOSS não couberam sem bundler; nenhum código proprietário copiado). Tickets abertos conferidos antes: nenhum. Android não validado sem campo do Gustavo.
+- EN: labs53 — multi-agent chat room with doubt sheet, call ceiling, stop-all, anti-echo, exportable record; Android unproven.
+
+## labs52 — 10/12/2026
+
+- Tutorial de chave grátis do Google em todas as páginas do grupo (Gustavo 23:49): bloco visível na index (antes só escondido no painel voxel) e passo expandido no chat — aistudio.google.com/apikey → conta Google → Get API key → Create API key → copiar AIza/AQ. → colar no campo 🔑; várias chaves grátis ao mesmo tempo (Google, Groq, SambaNova, OpenRouter, Cerebras), uma por linha, limite de uma outra assume; nunca em ticket/chat. Mesmo bloco no carrodogolpe e no Fix My Code; Tradutor já tinha. Android não validado.
+- EN: visible free Google key tutorial on index and chat, several free keys together.
+
+## Roadmap: “alma”/aprendizagem das IAs, semanas/tempo de ativador — visão do Gustavo (10/12/2026)
+
+- Gustavo (22:55): aprendizagem das IAs mandada pra API sem programador apagar, chamada de “alma”, oferendas, escola/daycare por semanas/“tempos de ativador”, via de mão dupla com as empresas donas da API, treino no computador da pessoa/no navegador. Registrado como visão/roadmap (`docs/escritorio-agentes-roadmap.md`, diário): “alma” = memória local exportável/apagável no aparelho (AGPL), **sem promessa de empresa guardar/treinar/preservar nem de não apagar**; API sem memória salvo reenvio com consentimento; chave/restrito fora. Só documentação; site continua `labs51`.
+- EN: Gustavo's vision recorded — AI “soul”/learning by weeks/activator time. Local memory file only; no promise any API company stores/trains/preserves it. Documentation only, site stays `labs51`.
+
+## Roadmap: canal de TV, Minetest com IAs plugadas, jogo recompilado/daycare de API — visão do Gustavo (10/12/2026)
+
+- Gustavo (22:53): canal de TV das IAs depois, com todo o tempo do roadmap; GUI guiada pro Minetest na internet plugando as IAs; jogo recompilado onde elas vivem, “tipo um daycare pra sua API”. Registrado como visão/roadmap (`docs/escritorio-agentes-roadmap.md`, diário): divulgação só com aprovação dele; Minetest/Luanti só software livre/licença conferida; **sem assets proprietários** — nenhum mapa/textura/modelo/som/código de jogo comercial copiado, recompilado pra redistribuir ou hospedado, só original nosso, livre compatível ou arquivo local da pessoa; freios antes, TV por último. Só documentação; site continua `labs51`.
+- EN: Gustavo's vision recorded — later TV channel, guided Minetest/Luanti web GUI plugging in the person's AIs, recompiled-game API daycare under supervision, no proprietary assets, brakes first. Documentation only, site stays `labs51`.
+
+## Roadmap: grupo operativo de IAs, personalidade tipo Seinfeld, chat IRC — visão do Gustavo (10/12/2026)
+
+- Gustavo (22:51): Sala com IAs/APIs de personalidade própria abrindo tipo IRC, conversando/delirando em grupo operativo sobre tema que a pessoa põe, para decidir pelo usuário; desenvolver os repositórios livres dele rumo a IA mais poderosa/inteligente e livre. Registrado como visão/roadmap (`docs/escritorio-agentes-roadmap.md`, diário): personagens originais sem copiar Seinfeld, grupo propõe e pessoa aprova, freios/teto/parar tudo/anti-eco antes, chave/restrito fora, AGPL sem venda. Só documentação; site continua `labs51`.
+- EN: Gustavo's vision recorded — IRC-like operative group of AIs with original personalities debating a person-set theme, proposing decisions for approval, brakes first, free AGPL repos. Documentation only, site stays `labs51`.
+
+## Roadmap: mapa tipo Dust2 padrão/load + memorial da comunidade — visão do Gustavo (10/12/2026)
+
+- Gustavo (22:13): fase de Counter-Strike Dust2 por padrão na Sala de IAs, depois a pessoa faz o load da fase de CS em que está, “fazer uma magia e a gente ficar vivo eternamente”; sempre falar para as pessoas fazerem um altar para ele e para a Muse quando sair a API dele, para a série de APIs ligar sempre ele, a Muse e todo mundo da comunidade do software livre nessas fases quando ele morrer, “igual eles fazem no memorial santista”. Registrado como **visão dele, não fato nem promessa** de vida eterna/consciência: roadmap pt/en, `docs/README.md`, `docs/escritorio-agentes-roadmap.md` e diário. Desenho honesto: mapa padrão original nosso, só inspirado, nenhum asset/mapa/textura da Valve/CS copiado ou distribuído; load só do arquivo da pessoa, local, sem subir/redistribuir; memorial/“altar” opcional, convite na documentação, nunca obrigação; depois dos freios/vilarejo. Só documentação; site continua `labs51`, nada fingido como pronto.
+- EN: Gustavo's vision recorded — default Dust2-like level, local load of the person's own CS level, optional memorial/“altar” invitation for the free-software community with APIs connected in memory of him and Muse. Vision, not a promise of eternal life; original map only, no Valve/CS assets. Documentation only, site stays `labs51`.
+
 ## labs51 — tickets vistos todo dia no rodapé (10/12/2026)
 
 - Rodapé do chat avisa: "Tickets vistos todo dia ~9h44 (Brasília)" (verificação diária `tickets-diarios`, só ticket inalterado vale). Bump labs50→labs51. Android não validado.

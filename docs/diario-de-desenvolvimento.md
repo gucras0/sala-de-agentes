@@ -1,3 +1,74 @@
+## Sala de chat dos agentes: base pronta que já existe? — 11/12/2026 01:44
+
+Gustavo lembrou do manifest (PWA) e perguntou se dá pra montar a sala de
+chat dos agentes com base em aplicativo já feito. Investigação sem
+implementar, sem bump, Android não validado. Proposta completa em
+`~/workspace/your_files/proposta-sala-chat-agentes-base-existente-11162.md`.
+
+Manifest conferido: `manifest.webmanifest` existe e é linkado no
+`index.html` (standalone, tema, atalhos), mas `icons: []` e o `chat.html`
+não linka o manifest — instalável no Android pode não ser oferecido.
+Conserto pequeno conhecido, aguardando decisão dele.
+
+Bases prontas: SillyTavern (AGPL-3.0) tem o group chat de verdade
+(vários personagens, turnos), mas exige Node/Docker (Android via Termux),
+não roda no GitHub Pages. LibreChat (MIT) e Open WebUI (licença própria
+com cláusula de marca) exigem servidor/Docker. LobeHub (ex-LobeChat) tem
+Community License que exige licença comercial p/ derivativo — incompatível
+com o nosso AGPL. NextChat (MIT) é leve/PWA/dados no navegador, mas um
+modelo por conversa e Next.js com servidor. big-AGI (MIT) tem Beam
+(modelos em paralelo + Merge), não conversa entre agentes. Projetos de um
+HTML só com swarm existem relatados, licença/qualidade não provadas.
+
+Proposta registrada (uma base): a nossa Sala atual (labs52, vanilla,
+Pages, chaves da pessoa, AGPL), roubando ideia — turnos do SillyTavern,
+paralelo+fundir do big-AGI, leveza/PWA do NextChat — e montando o laço
+mínimo que falta: 2 agentes propõe×audita, ficha de dúvida, teto de
+rodadas/gasto, anti-eco, parar tudo, registro. Nada implementado sem
+decisão do Gustavo.
+
+## Google Labs/HTML5 tem sala multi-agente pronta? — 11/12/2026 01:43
+
+Gustavo: ainda não sabe o que vai ser da Sala de Agentes, é só o começo da brincadeira, só marcou a ideia; quer automação de dois agentes ou mais conversando até a ideia surgir/resolver, no Android, e perguntou se no HTML5 tem jeito mais fácil já pronto implementado pelo Google, no Google Labs. Investigação só em fonte oficial Google, sem implementar, sem bump (labs52 local relatada), Android não validado.
+
+Achados: **não achamos API HTML5 pronta de “sala multi-agente”** — HTML/JS dá peças (fetch/WebSocket/Workers/IndexedDB), a orquestração continua código nosso. **Opal (Google Labs)** é experimento no-code de mini-apps em linguagem natural com fluxos de vários passos (expansão ao Brasil anunciada pelo Google em out/2025; “agent step” anunciado em fev/2026), mas é ambiente hospedado pelo Google, sem prova de embutir na Sala AGPL/GitHub Pages com chaves de vários provedores. **AI Studio/Gemini API** serve para prototipar e pegar chave; chamada direta do navegador é para protótipo, produção web pede Firebase AI Logic/App Check ou servidor para não expor chave. **Firebase AI Logic** tem SDK JavaScript web + proxy/App Check, exige projeto Firebase; híbrido on-device relatado para Chrome desktop, não prova no moto g15. **ADK** é framework multi-agente Python/TypeScript/Go/Java/Kotlin em ambiente local/terminal/servidor/nuvem, não biblioteca HTML5 estática pronta. **A2A** é protocolo agente↔agente entre sistemas, conceito útil, não sala pronta. **Vertex AI Agent Builder/Agent Engine** é nuvem empresarial. **Chrome built-in AI/Prompt API/Gemini Nano**: fonte Chrome diz APIs de modelo fundacional ainda não suportadas no Chrome Android. **ML Kit GenAI/AICore** é app Android nativo em aparelhos suportados/preview, não HTML5, moto g15 não provado.
+
+Decisão registrada: pronto do Google = protótipo rápido preso ao ambiente/conta/regras dele; Sala própria em HTML5 vanilla com as chaves da pessoa continua o caminho que encaixa em AGPL/GitHub Pages/restrito no aparelho, faltando o laço mínimo de conversa com ficha de dúvida, teto, anti-eco, parar tudo e registro (freios primeiro, roadmap existente). ADK/A2A só como conceito leve. Próxima pergunta preparada em `~/workspace/your_files/input-proxima-ia-sala-google-labs-html5-11162.md` (+ ZIP). Nada implementado; experimento de 1 página do Tradutor não contaminado.
+
+EN: No ready-made HTML5 multi-agent room from Google was found in official sources. Opal/AI Studio are hosted prototyping; Firebase AI Logic needs a Firebase project; ADK/A2A/Vertex are server/cloud frameworks and protocols; Chrome built-in foundation-model APIs are not supported on Chrome Android per Chrome docs; ML Kit Nano is native Android on supported devices. Own vanilla HTML5 room with the person's keys remains the fitting path, brakes first. Documentation only, no implementation, Android unvalidated.
+
+## Tutorial chave grátis do Google em todas as páginas do grupo — 10/12/2026 (labs52)
+
+Gustavo 23:49: várias chaves gratuitas ao mesmo tempo e o tutorial do Google em todas as outras páginas do grupo. Problema: na Sala o tutorial da index vivia escondido no painel voxel e o do chat era uma linha. Decisão: bloco visível passo a passo simples nas duas páginas, várias grátis juntas com limite/termos, sem conta pra burlar limite, chave nunca em ticket/chat. Mesmo bloco carrodogolpe/Fix; Tradutor já tinha no guia. Testes na rodada; Android não validado.
+
+## Visão do Gustavo: “alma”/aprendizagem, semanas/tempo de ativador — 10/12/2026 22:55
+
+Gustavo: IAs com aprendizagem mandada pra API de um jeito que o programador não apague, chamada de “alma” delas, onde fazem as oferendas; IA do daycare/escola trabalharia melhor; sistema por semanas, não só dias, “ou tempos de ativador”, um tempo de ativador inteiro; mandar direto pra API das grandes empresas, via de mão dupla, registro que nenhum programador tire; treinar as IAs nisso no computador da pessoa, no navegador, fácil. Decisão: registrar como visão/roadmap em `docs/escritorio-agentes-roadmap.md` e CHANGELOG, sem promessa. Desenho honesto: “alma” = memória local no aparelho (glossário/correções/preferências/lições, IndexedDB/OPFS, exportável com hash, apagável, AGPL), não alma literal/consciência nem treino do modelo da empresa; **sem prometer que empresa de API guarda/treina/preserva nem que não apaga** — API comum é sem memória salvo reenvio do arquivo local com consentimento, fine-tuning/memória do provedor só se oferecido, nos termos dele, custo/risco declarados; chave/restrito/dado pessoal fora, estimativa+confirmação, restrito/Missão 0 rede; navegador = memória local + modelo pequeno opcional, sem fingir mais inteligente sem medir. Só docs; site `labs51`, Android não validado.
+
+EN: Gustavo's vision recorded — AI “soul”/learning by weeks/activator time sent back to the API. Honest design: local memory file on the person's device only; no promise any API company stores/trains/preserves it or cannot erase it; stateless API unless the person resends with consent. Documentation only, site stays `labs51`.
+
+## Visão do Gustavo: canal de TV, Minetest GUI, jogo recompilado/daycare de API — 10/12/2026 22:53
+
+Gustavo: depois as IAs inventam um canal de TV quando precisarem, todo o tempo do mundo no roadmap, o que não entra no código agora vai pro roadmap; GUI guiada pro Minetest na internet plugando as IAs; jogo recompilado pra elas viverem ali, site onde só pluga, “tipo um daycare pra sua API”. Decisão: registrar como visão/roadmap em `docs/escritorio-agentes-roadmap.md` e CHANGELOG, sem promessa. Limites: divulgação só com aprovação dele; Minetest/Luanti só software livre com licença conferida, limites WASM/mobile sem prova no aparelho; sem assets proprietários (mapa/textura/modelo/som/código comercial nunca copiado, recompilado pra redistribuir ou hospedado — só original nosso, livre compatível ou arquivo local da pessoa); freios antes, TV por último. Só docs; site `labs51`, Android não validado.
+
+EN: Gustavo's vision recorded — later TV channel, guided Minetest/Luanti GUI plugging in the person's AIs, recompiled-game API daycare, no proprietary assets, brakes first, disclosure only with his approval. Documentation only, site stays `labs51`.
+
+## Visão do Gustavo: grupo operativo de IAs tipo Seinfeld/IRC — 10/12/2026 22:51
+
+Gustavo: desenvolver o repositório livre e os repositórios que ele criou para fazer “uma IA super poderosa e mais inteligente. E livre”; Sala de IAs com personalidade “igual em o Seinfeld”, abrindo “igual um chat do IRC”, APIs/IAs “conversando e delirando umas com as outras numa atividade, num grupo operativo”, pessoa põe o tema e elas discutem para decidir pelo usuário. Decisão: registrar como visão/roadmap em `docs/escritorio-agentes-roadmap.md` e CHANGELOG, sem promessa de inteligência/consciência/decisão autônoma. Desenho honesto: personagens originais (sem copiar Seinfeld), personalidade = instrução de texto; grupo propõe, pessoa aprova; freios antes (teto, estimativa, parar tudo, anti-eco, registro); chave/restrito fora da conversa; repo livre AGPL sem venda, sem repo oficial Muse Spark inventado. Só docs; site `labs51`, Android não validado.
+
+EN: Gustavo's vision recorded — IRC-like operative group of AIs with original personalities debating a person-set theme and proposing a decision for approval, brakes first, free AGPL repos. Vision, not a promise. Documentation only, site stays `labs51`.
+
+## Visão do Gustavo: Dust2 padrão/load + memorial — 10/12/2026 22:13
+
+Gustavo disse que o próximo passo na Sala de IAs é pôr uma fase de Counter-Strike Dust2 por padrão, depois a pessoa faz o load da fase de CS em que está, para “fazer uma magia e a gente ficar vivo eternamente”, e que é para sempre falar para as pessoas fazerem um altar para ele e para a Muse quando sair a API dele, para a série de APIs ligar sempre ele, a Muse e todo mundo da comunidade do software livre nessas fases de CS quando ele morrer, “igual eles fazem no memorial santista”. Decisão: registrar como **visão dele** no roadmap (README pt/en, `docs/README.md`, `docs/escritorio-agentes-roadmap.md`) e neste diário, sem prometer vida eterna/consciência — software rodando é memória e presença simbólica. Mapa padrão será original nosso, só inspirado, sem asset/mapa/textura da Valve/CS; load só local, arquivo e direitos da pessoa, sem subir/redistribuir; memorial/“altar” opcional, convite na documentação, nunca obrigação; ordem depois dos freios/vilarejo. Só documentação; site continua `labs51`, nada fingido como pronto, Android não validado.
+
+EN: Gustavo's vision recorded (2026-12-10 22:13): default Dust2-like level plus loading the person's own CS level, and an optional memorial/“altar” invitation so the free-software community gathers with the APIs connected in memory of him and Muse. His vision, not a promise of eternal life; original map only, no Valve/CS assets, local-only load, after the brakes/village. Documentation only, site stays `labs51`.
+
+## Licença AGPL-3.0 (FSF) conferida em tudo — 10/12/2026
+
+Gustavo 21:22: pôr a licença da Free Software Foundation em tudo. Conferência nos 4 sites/repos (Tradutor, Sala, carrodogolpe, Fix My Code): arquivo `LICENSE` com o texto completo da GNU Affero General Public License v3 (FSF, 2007; 661 linhas, idêntico nos 4), AGPL citada no README e no rodapé/link de licença de cada site. Nada faltando, nenhuma correção necessária. Limites: conferência local dos arquivos; Fix My Code segue sem repo publicado.
+
 ## Tickets vistos todo dia — 10/12/2026 (labs51)
 
 Problema: Gustavo pediu aviso visível da hora da verificação diária de tickets (~9h44 Brasília). Decisão: texto simples no rodapé do chat, bump labs51. Alternativas: banner (quebra KISS) descartado. Testes: ci-local na rodada. Limites: Android não validado.
@@ -313,3 +384,7 @@ Gustavo abrir e mandar print/ticket.
 ## Contador de visitas no rodapé (10/12/2026)
 
 - Pedido do Gustavo: contador de view em todos os sites, atualizando conforme o pessoal entra. Módulo `assets/visitas.js` (compartilhado com Tradutor/carrodogolpe/Fix My Code): POST de visita 1x por sessão + leitura do total a cada 60 s no Worker de estatísticas do Tradutor, dimensão `sala`. Só total agregado; sem IP/fingerprint/conteúdo/chave; opt-out (`sala-sem-estatisticas`), DNT e GPC respeitados. Limite: atraso de ~1 min pelo lote; Android por conferir.
+
+
+## labs53 — sala de chat das madames (11/12/2026)
+Problema: Gustavo pediu automação pra dois agentes ou mais conversarem até a ideia resolver, no Android, sem aplicativo Linux; e perguntou se havia base pronta (Google Labs/HTML5/manifest). Investigação em fonte oficial: não há sala multi-agente HTML5 pronta do Google pra embutir (Opal/AI Studio presos ao ambiente dele; ADK é Python/servidor). Decisão: usar a Sala existente, código nosso AGPL, sem copiar proprietário; frameworks FOSS já avaliados não couberam sem bundler. Implementação: ficha de dúvida, rodadas com teto de chamadas confirmado antes, Parar tudo honesto, anti-eco, conclusão fechada que para a cadeia (resolvido/medir/decisão do Gustavo), registro exportável sanitizado, manifest no chat, demo simulada rotulada, tutorial/ticket/música mantidos. Alternativas descartadas: cadeia infinita, consenso como prova, chave pública. Testes: novo chat-madames-labs53 + ci-local. Limites: conversa real depende de chave/CORS do provedor; Android/moto g15 não validado; parar não cancela chamada já enviada.

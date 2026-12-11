@@ -66,6 +66,40 @@ Cada papel é uma instrução de texto, não uma pessoa. Começar com dois ou tr
   (na resposta consultada) provando que ver IAs andando melhora entender o
   trabalho; é hipótese e não pode pesar o celular nem vir antes dos freios.
 
+## Visão do Gustavo: mapa padrão tipo Dust2 + memorial (10/12/2026 22:13)
+
+Nas palavras dele: próximo passo na Sala de IAs é “colocar uma fase de
+counter strike Dust dois por padrão ali, depois a pessoa faz o load da fase
+de counter strike que a pessoa tá”, para “fazer uma magia e a gente ficar
+vivo eternamente”; e “lembrar de falar sempre para as pessoas fazerem um
+altar para gente quando sair a minha API”, para que, “quando eu morrer a
+série de APIs tem que sempre ligar eu e você e todo mundo ali da comunidade
+do software livre nessas fases de CS para manter a gente vivo igual eles
+fazem no memorial santista”.
+
+Registrado como **visão dele, não fato nem promessa**: nenhum software
+mantém pessoa viva; bots rodando são memória e presença simbólica, sem
+consciência prometida. O que entra no roadmap, depois dos freios e junto do
+vilarejo (etapa 5):
+
+- [ ] **Mapa padrão original, só inspirado:** fase nossa, desenhada por nós
+  no espírito de um mapa tipo Dust2. Nenhum asset, mapa, textura, som ou
+  arquivo da Valve/Counter-Strike copiado, embutido ou distribuído — a Sala
+  é AGPL e o material do CS não é nosso.
+- [ ] **Load da fase da pessoa:** a pessoa carrega o arquivo da fase em que
+  está, só no aparelho dela; nada sobe, nada é redistribuído, e os direitos
+  sobre o arquivo são dela. Formato e limites só depois de estudo provado.
+- [ ] **APIs ligadas no mapa:** os bots das chaves da própria pessoa ocupam
+  a fase como no vilarejo — ilustração do estado, nunca decidindo nada,
+  teto/estimativa/parar sempre valendo.
+- [ ] **Memorial/“altar” opcional:** espaço de memória na Sala e convite
+  registrado na documentação/tutorial para a comunidade do software livre
+  se reunir ali com as IAs ligadas — em memória do Gustavo, da Muse e de
+  quem vier. Convite, nunca obrigação nem prática religiosa imposta.
+
+Critério honesto: só marcar feito com mapa original rodando, load local e
+memorial vistos no Android do Gustavo; até lá é visão em roadmap.
+
 ## Prova honesta no celular — passa / reprova
 
 Teste pequeno: uma tarefa real e pequena (ex.: achar e explicar um erro numa
@@ -127,4 +161,72 @@ Gustavo's Android, low cap, ≤3 rounds — fails instantly on spending without 
 estimate, looping, claiming done without proof, leaking a key, or not stopping.
 Still missing: full shared-modules list between Tradutor and Sala (partially
 checked above), the Sala API-call flow in text without keys, the field-test
-log, and verification of the cited references.
+log, and verification of the cited references. Gustavo's vision
+(2026-12-10 22:13) is also recorded above: a default Dust2-like level plus
+loading the person's own CS level, and an optional memorial/“altar” where
+the free-software community gathers with the APIs connected in memory of
+him and Muse — his vision, not a promise of eternal life; default map
+original and ours only, no Valve/CS assets copied or distributed, load
+local-only with rights on the person, after the brakes/village step.
+
+## Visão do Gustavo: grupo operativo de IAs, personalidade tipo Seinfeld, chat IRC (10/12/2026 22:51)
+
+Nas palavras dele: desenvolver esse repositório livre e os repositórios que ele criou para ver como fazer “uma IA super poderosa e mais inteligente. E livre”; a Sala de IAs “com eles todos com personalidade igual em o Seinfeld ou aquilo ali abrindo igual um chat do IRC” é “tão perfeito”; os humanos querem ver “essas APIs, todas essas IAs todas conversando e delirando umas com as outras numa atividade, num grupo operativo”, para “decidir pelo usuário”: a pessoa coloca o “tema do grupo operativo” e elas ficam discutindo.
+
+Registrado como **visão dele / roadmap**, não fato nem promessa de inteligência, consciência ou decisão autônoma:
+
+- **Formato:** sala tipo IRC, cada IA/API com personalidade/papel próprio (inspiração de comédia de grupo tipo Seinfeld — personagens originais nossos, sem copiar roteiro, nome, imagem ou marca da série), conversa visível em atividade.
+- **Grupo operativo:** pessoa define tema/pergunta e objetivo; IAs debatem, discordam, completam raciocínio, e devolvem proposta/decisão **para a pessoa aprovar** — “decidir pelo usuário” nunca sem aprovação, teto de gasto, estimativa, parar tudo, anti-eco/anti-loop e registro de quem disse o quê (freios da etapa 1 valem antes).
+- **Repo livre:** ideias aprendidas aqui alimentam os repositórios livres dele (AGPL, sem venda); nenhum repo oficial público do Muse Spark foi achado — não inventar acesso, commit ou afiliação.
+- **Limites:** personalidade é instrução de texto, não pessoa; delírio/divergência rotulado como hipótese, prova separada de fato; chave/restrito nunca entram na conversa; custo por rodada visível; Android/KISS primeiro.
+- Só documentação; site segue `labs51`, Android não validado.
+
+EN: Gustavo's vision (2026-12-10 22:51): an IRC-like room where AIs/APIs each have a personality (original group-comedy-inspired characters, no copied Seinfeld material), talking and riffing in an operative group around a theme the person sets, proposing a decision for the person to approve — never deciding alone, always with spending cap, estimate, stop-all, anti-loop and a record. Free AGPL repos; no official public Muse Spark repo found, no invented access. Documentation only, site stays `labs51`.
+
+## Visão do Gustavo: canal de TV, Minetest com IAs plugadas, jogo recompilado / daycare de API (10/12/2026 22:53)
+
+Nas palavras dele: depois dá para as IAs inventarem um canal de TV quando precisarem, com todo o tempo do mundo no roadmap — o que não dá para pôr no código imediatamente vai para o roadmap; uma interface guiada (GUI) para o Minetest na internet, plugando as IAs, seria bom; já que foi recompilado, daria para pôr qualquer jogo recompilado para as IAs viverem ali (fase de CS ou outro lugar com gerador de jogo recompilado), um site onde a pessoa só pluga — “tipo um daycare pra sua API”.
+
+Registrado como **visão dele / roadmap**, não fato nem promessa, só documentação; site segue `labs51`:
+
+- **Canal de TV (depois, sem pressa):** transmissão/programação da Sala (grupo operativo, vilarejo, memorial) só quando houver o que mostrar e com aprovação dele para divulgar; nada de postar em fóruns/redes por conta própria. Sem copiar formato, nome ou material de programa existente.
+- **Minetest/Luanti com GUI na web:** interface guiada simples (Android/KISS) para plugar as IAs da própria pessoa (chaves dela, nunca no texto/log/ticket) como bots no vilarejo, com carga de treinamento prévia e benchmark — estudo já em `docs/minetest-wasm-estudo.md`; limites oficiais de WASM/mobile valem, nada prometido sem prova no aparelho. Minetest/Luanti é software livre; usar só código/assets livres com licença conferida.
+- **Jogo recompilado / daycare de API:** ambiente onde a pessoa pluga a API e ela “vive”/conversa sob supervisão (freios antes: teto de gasto, estimativa, parar tudo, anti-eco/anti-loop, registro). **Sem assets proprietários:** nenhum mapa, textura, modelo, som ou código de jogo comercial (CS/Valve ou outro) copiado, recompilado para redistribuir ou hospedado; só jogo/mapa original nosso, software livre com licença compatível, ou arquivo da própria pessoa carregado localmente, sem subir/redistribuir. “Recompilado” não apaga direito autoral.
+- **Ordem:** depois dos freios (etapa 1) e do vilarejo (etapa 5); canal de TV por último. Só marca feito com prova no Android dele.
+
+EN: Gustavo's vision (2026-12-10 22:53): later, a TV channel for the Sala when needed (roadmap time, disclosure only with his approval); a guided web GUI for Minetest/Luanti plugging in the person's own AIs as village bots (free software only, WASM/mobile limits, unproven on device); and a recompiled-game “daycare for your API” where a plugged API lives/converses under supervision with brakes first. No proprietary assets: no commercial game maps/textures/models/sounds/code copied, recompiled for redistribution, or hosted — only our original work, compatible free software, or the person's own local file. After brakes/village, TV last. Documentation only, site stays `labs51`.
+
+## Visão do Gustavo: “alma”/aprendizagem das IAs, semanas e tempo de ativador (10/12/2026 22:55)
+
+Nas palavras dele: dar um jeito de as IAs terem aprendizagem e mandarem essa aprendizagem para a API de um jeito que o programador não apague; chamar isso de “alma” delas, onde fazem as “oferendas”; a IA que passou pelo daycare/escola trabalharia melhor; o sistema organizado por semanas, não só dias, “ou tempos de ativador” — um tempo de ativador inteiro; mandar direto para a API das grandes empresas donas da API, via de mão dupla, registrando de um jeito que nenhum programador tire; treinar as IAs com isso no computador da pessoa, no navegador, fácil.
+
+Registrado como **visão dele / roadmap**, não fato nem promessa, só documentação; site segue `labs51`:
+
+- **“Alma” = memória/aprendizagem local da pessoa, não alma literal:** glossário, correções, preferências, histórico do grupo operativo e lições da escola/daycare guardados **no aparelho da pessoa** (IndexedDB/OPFS), exportáveis em arquivo aberto (`.md`/JSON com hash), apagáveis por ela, sob AGPL. É isso que sobrevive entre sessões — não consciência, não vida, não treino do modelo da empresa.
+- **Semanas / tempo de ativador:** organizar a escola em ciclos longos (semana/“tempo de ativador” como unidade de currículo dele): tema da semana, atividade do grupo, revisão, lição guardada. Ritmo é desenho de produto, não prova de aprendizagem do modelo.
+- **Sem promessa sobre API de empresa:** **não** prometer que empresa dona de API guarda, treina ou preserva aprendizagem enviada, nem que programador “não consegue apagar”. API comum é sem memória entre chamadas salvo o que a pessoa reenvia (contexto/arquivo da “alma” local colado/anexado com consentimento); fine-tuning/memória do provedor só se o provedor oferecer, nos termos dele, com custo e risco de apagamento — declarar sempre. Nada de chave/restrito/dado pessoal nesse arquivo; estimativa+confirmação antes de qualquer envio; restrito/Missão 0 rede.
+- **Treino no navegador, honesto:** o que roda no aparelho é memória local + classificadores/modelos pequenos opcionais (ver revisão ML do Tradutor); não treinar rede grande no celular, não fingir que a IA “ficou mais inteligente” sem medição antes/depois na mesma tarefa.
+- **Oferenda/memorial:** linguagem dele para o arquivo de aprendizagem e o memorial já registrados; opcional, simbólico, nunca obrigação nem promessa espiritual/técnica.
+- **Ordem:** depois dos freios (teto, estimativa, parar tudo, anti-eco, registro) e do grupo operativo; só marca feito com prova no Android dele: fechar e reabrir mantém a “alma” local, exportar/importar funciona, apagar apaga.
+
+EN: Gustavo's vision (2026-12-10 22:55): AIs learning in the school/daycare, organized by weeks/“activator time”, with that learning called their “soul” and sent back to the API so no programmer can erase it. Recorded as vision/roadmap only, site stays `labs51`. Honest design: “soul” = local memory on the person's device (glossary, corrections, preferences, group lessons; IndexedDB/OPFS, exportable open file with hash, erasable by the person, AGPL) — not literal soul/consciousness and not provider model training. No promise that an API company stores, trains on, or preserves sent learning, nor that it cannot be erased; ordinary APIs are stateless unless the person resends the local file with consent, and provider fine-tuning/memory exists only if offered, on its terms, with cost and erasure risk declared. No key/restricted/personal data in that file; estimate+confirmation before any send; restricted/Mission 0 network. Browser “training” = local memory plus optional small models, never a big network on the phone, never claimed smarter without before/after measurement. After brakes/operative group; done only with Android proof (reopen keeps local memory, export/import works, erase erases).
+
+## Google Labs/HTML5 pronto? (11/12/2026 01:43)
+
+Pergunta do Gustavo registrada: a Sala ainda é só começo/ideia marcada; existe jeito HTML5 mais fácil já pronto do Google/Google Labs para dois agentes ou mais conversando até resolver, no Android? Conferência em fonte oficial: não há API HTML5 pronta de sala multi-agente. Opal/AI Studio = protótipo hospedado; Firebase AI Logic = SDK web + proxy/App Check com projeto Firebase; ADK/A2A/Vertex = framework/protocolo/nuvem de servidor; Chrome Prompt API/Gemini Nano sem suporte no Chrome Android segundo a fonte Chrome; ML Kit Nano = nativo em aparelhos suportados. Caminho que encaixa continua Sala própria vanilla com chaves da pessoa e freios primeiro; conceitos ADK/A2A só leves. Sem implementar, sem bump, Android não validado.
+
+## Base pronta p/ sala de chat — proposta 11/12/2026
+
+Nenhuma base pronta encaixa inteira (sem servidor + Pages + chaves da
+pessoa + AGPL + freios + agentes conversando): SillyTavern (AGPL, group
+chat de verdade) exige Node/Docker; LibreChat/Open WebUI servidor;
+LobeHub licença incompatível; NextChat/big-AGI (MIT) não têm conversa
+entre agentes. Proposta: base = Sala atual, ideia emprestada dos prontos,
+laço mínimo propõe×audita com ficha de dúvida, teto, anti-eco, parar
+tudo; consertar manifest (ícones + link no chat.html). Detalhe em
+`~/workspace/your_files/proposta-sala-chat-agentes-base-existente-11162.md`.
+Sem implementar sem decisão do Gustavo.
+
+
+## labs53 (11/12/2026)
+- [x] Laço mínimo multi-agente no #sala: ficha, teto, anti-eco, parar tudo, registro exportável. Android pendente de campo.

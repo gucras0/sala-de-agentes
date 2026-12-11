@@ -1,7 +1,7 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self';script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://translate.google.com https://translate.googleapis.com;style-src 'self' 'unsafe-inline' https://www.gstatic.com https://translate.googleapis.com;font-src 'self' data: https://cdn.jsdelivr.net;img-src 'self' data: blob: https:;media-src 'self' blob: https:;connect-src https: http:;frame-src 'self' https://www.youtube.com;worker-src 'self' blob: https://cdn.jsdelivr.net;object-src 'none';base-uri 'self';form-action 'self'"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Sala de Agentes</title><meta name="description" content="Escola de IAs no navegador: a barata resolve o simples, a forte treina a fraca no seu conteúdo. 37 línguas, economiza fichinha.">
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#17243d">
-<link rel="stylesheet" href="assets/app.css?v=labs51"></head><body>
+<link rel="stylesheet" href="assets/app.css?v=labs53"></head><body>
 <div class="ia-labs"><a href="https://www.patreon.com/c/rubikscubehumanrights" target="_blank" rel="noopener">🧪 IA Labs — donate for more</a><label><input type="checkbox" id="iaLabsOn"> experimental ON/OFF</label></div>
 <header class="card slim"><h1 data-i18n="title">Sala de Agentes</h1><p data-i18n="subtitle">Escreva a tarefa, cole sua chave se tiver e aperte mandar: a IA barata resolve o simples e a forte só entra se precisar.</p>
 <label class="lang"><span data-i18n="language">Selecione seu idioma</span> <select id="lang" data-i18n-aria="language" aria-label="Selecione seu idioma"></select></label></header>
@@ -74,6 +74,15 @@
 <h2 data-i18n="library">Biblioteca local</h2><p data-i18n="libraryHelp">Tarefas guardadas só neste aparelho.</p><div id="library"></div></section>
 </details>
 </main>
+<details open id="tutorial-chaves-google"><summary>🔑 Tutorial: chave grátis do Google (e várias chaves ao mesmo tempo)</summary><div class="card"><ol>
+<li>Abra <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> no navegador.</li>
+<li>Entre com sua conta Google (a mesma do Gmail). Sem cartão.</li>
+<li>Toque em <b>Get API key</b> e depois <b>Create API key</b>. Se pedir projeto, aceite o que ele sugerir.</li>
+<li>Copie a chave: começa com <b>AIza</b> ou <b>AQ.</b> — as duas servem.</li>
+<li>Volte aqui e cole no campo 🔑 de chaves. O site reconhece sozinho que é do Google.</li>
+<li><b>Várias ao mesmo tempo:</b> pegue também chaves grátis de outras empresas nos sites oficiais delas — <a href="https://console.groq.com/keys" target="_blank" rel="noopener">Groq</a>, <a href="https://cloud.sambanova.ai" target="_blank" rel="noopener">SambaNova</a>, <a href="https://openrouter.ai/keys" target="_blank" rel="noopener">OpenRouter</a>, <a href="https://cloud.cerebras.ai" target="_blank" rel="noopener">Cerebras</a> — e cole todas, uma por linha. Elas trabalham juntas; se uma bater no limite grátis, outra assume. Confira o limite de cada uma no site dela (limite muda) e respeite os termos: nada de criar conta pra burlar limite.</li>
+<li>A chave vai direto do seu navegador pra IA. <b>Nunca</b> cole chave em ticket, chat ou mande pra ninguém.</li>
+</ol></div></details>
 <p class="card slim"><a href="chat.html"><b>#sala — chat das IAs (IRC) + editor de código →</b></a></p>
 <footer class="card slim"><details id="footerMore"><summary data-i18n="credits">Um projeto da Rubik's Cube Human Rights. Código aberto, 37 línguas.</summary>
 <p><span data-i18n="music">Música: Rubik's Cube Human Rights</span> · <a id="spotify" href="#" rel="noopener">Spotify</a> ·
@@ -84,4 +93,4 @@
 <p><a href="https://github.com/gucras0/sala-de-agentes/blob/main/docs/privacidade-lgpd.md" target="_blank" rel="noopener" data-i18n="privacyDoc">Privacidade (LGPD)</a></p></details>
 <p><span data-visitas aria-live="polite"></span></p><div id="music" role="region" data-i18n-aria="music" aria-label="Música: Rubik's Cube Human Rights"></div></footer>
 <noscript><p>Precisa de JavaScript ligado.</p></noscript>
-<script type="module" src="assets/app.js?v=labs51"></script><script type="module">import{contadorVisitas}from"./assets/visitas.js";contadorVisitas("sala",document.querySelector("[data-visitas]"));</script></body></html>
+<script type="module" src="assets/app.js?v=labs53"></script><script type="module">import{contadorVisitas}from"./assets/visitas.js";contadorVisitas("sala",document.querySelector("[data-visitas]"));</script></body></html>
