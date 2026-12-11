@@ -115,4 +115,4 @@ assert.ok(html.indexOf('id="colocar-zip"') < html.indexOf('id="madames-logadas"'
 const src = readFileSync(new URL('../assets/chat.js', import.meta.url), 'utf8');
 for (const t of ['lerZipSala', 'zipTextoAtual()', 'ZIP apagado', 'Modo restrito/Missão ligado: ZIP bloqueado', 'conteúdo do ZIP'])
   assert.ok(src.includes(t), t);
-console.log('chat-zip-labs92 OK');
+console.log('chat-zip-labs93 OK');

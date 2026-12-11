@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { CHAT_VERSION, textoContadorConversa } from '../assets/chat.js';
 
-assert.equal(CHAT_VERSION, 'labs92');
+assert.equal(CHAT_VERSION, 'labs93');
 
 // Planejado: logadas × rodadas, cortado pelo teto.
 assert.equal(textoContadorConversa({logadas:3,rodadas:2,teto:6}),
@@ -41,4 +41,4 @@ for (const s of ['atualizarContador()', "contadorModo='rodando'", "contadorModo=
   assert.ok(js.includes(s), s);
 assert.ok((js.match(/atualizarContador\(\)/g) || []).length >= 8, 'atualiza em vários pontos');
 
-console.log('chat-contador-conversa-labs92 OK');
+console.log('chat-contador-conversa-labs93 OK');
