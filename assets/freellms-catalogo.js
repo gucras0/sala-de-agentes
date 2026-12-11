@@ -7,7 +7,7 @@
 export const FREELLMS_URL='https://freellms.org/?free=1&nocard=1';
 export const FREELLMS_PROVIDERS=[
  {id:'ollamacloud',name:'Ollama Cloud',endpoint:'https://ollama.com/v1/chat/completions',limit:'sessão/semana (não publicado)',models:['kimi-k3','deepseek-v4-flash','minimax-m3','nemotron-3-ultra','gpt-oss:20b']},
- {id:'nvidia',name:'NVIDIA NIM',endpoint:'https://integrate.api.nvidia.com/v1/chat/completions',limit:'trial, até ~40 RPM relatado',models:['z-ai/glm-5.2','deepseek-ai/deepseek-v4-flash','minimaxai/minimax-m3','moonshotai/kimi-k2.6']},
+ {id:'nvidia',name:'NVIDIA NIM',endpoint:'https://integrate.api.nvidia.com/v1/chat/completions',limit:'trial, até ~40 RPM relatado',models:['z-ai/glm-5.3-flash','thinkingmachines/inkling-2-mini','moonshotai/kimi-k3.1-pro','minimaxai/minimax-m3.1-flash','nvidia/nemotron-3.5-bolt-e4b','poolside/laguna-xs-2.1','mistralai/mistral-large-4-1t-a52b','z-ai/glm-5.2']},
  {id:'gemini',name:'Google Gemini',endpoint:'',limit:'15 RPM, 1.500 RPD relatado',models:['gemini-3.6-flash','gemini-3.5-flash','gemini-2.5-flash']},
  {id:'openrouter',name:'OpenRouter',endpoint:'https://openrouter.ai/api/v1/chat/completions',limit:'200 req/dia free relatado',models:['openrouter/free','google/gemma-4-31b-it:free','nvidia/nemotron-3-ultra-550b-a55b:free']},
  {id:'kilo',name:'Kilo Code',endpoint:'https://api.kilo.ai/api/gateway/chat/completions',limit:'~200 req/hora relatado',models:['inclusionai/ling-3.0-flash:free','cohere/north-mini-code:free','poolside/laguna-s-2.1:free']},

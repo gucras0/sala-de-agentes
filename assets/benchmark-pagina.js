@@ -5,6 +5,13 @@
 // NUNCA nome, chave, conversa, assunto, IP, fingerprint, user-agent,
 // mensagem de erro ou texto digitado. DNT/GPC mandam: nem opt-in liga.
 // Ticket continua só no clique da pessoa — benchmark não abre ticket.
+// Plugin de diagnóstico (03:30): o recorte fechado dele (etapa, erro,
+// faixas de tela/memória) pode acompanhar o
+// evento agregado — só com opt-in ligado, só enums/faixas validados
+// pela whitelist. Honesto: o Worker atual ainda descarta campo novo
+// na saneação dele; contador dessas faixas só existe depois que o
+// esquema do Worker aceitar, em rodada própria pós-teste chave falsa.
+import { coletarDiagnostico, diagParaBenchmark, validarDiagBenchmark, obterHeatmap } from './diagnostico.js?v=labs77';
 export const BENCH_OPTIN_KEY = 'sala-benchmark-optin';
 export const BENCH_ACOES = ['abriu-pagina','clicou-abrir-sala','clicou-copiar-log','clicou-ticket','clicou-demo','clicou-benchmark','clicou-tutorial','travou-erro','travou-longo','tempo-sessao'];
 export const BENCH_TEMPOS = ['ate-10s','10s-1min','1-5min','5min-mais'];
@@ -19,11 +26,13 @@ export function faixaTempo(ms){
   if(ms<10000)return 'ate-10s'; if(ms<60000)return '10s-1min';
   if(ms<300000)return '1-5min'; return '5min-mais';
 }
-export function benchEvent(acao,{versao='',tempoMs=null,dia=new Date().toISOString().slice(0,10)}={}){
+export function benchEvent(acao,{versao='',tempoMs=null,dia=new Date().toISOString().slice(0,10),diag=null}={}){
   if(!BENCH_ACOES.includes(acao))return null;
   const ev={event:'benchmark-pagina',site:'sala',acao,dia};
   if(/^labs\d+$/.test(versao))ev.versao=versao;
   const faixa=faixaTempo(tempoMs); if(faixa)ev.faixaTempo=faixa;
+  const recorte=diag?validarDiagBenchmark(diagParaBenchmark(diag)):null;
+  if(recorte)ev.diag=recorte;
   return ev;
 }
 export function privacidadeBloqueia(nav=globalThis.navigator){
@@ -51,7 +60,13 @@ export function initBenchmarkPagina({versao='',fetchImpl=globalThis.fetch}={}){
   };
   const registrar=(acao,tempoMs=null)=>{
     if(!ligado)return;
-    const ev=benchEvent(acao,{versao,tempoMs}); if(!ev)return;
+    // Recorte básico do plugin: sem sessão/conversa, só faixas e
+    // famílias. Só é coletado com o opt-in já ligado (acima).
+    const diag=coletarDiagnostico({versao,etapa:'abertura',
+      larguraTela:window.innerWidth,
+      deviceMemory:navigator.deviceMemory,benchOptin:true,
+      heatmap:obterHeatmap()});
+    const ev=benchEvent(acao,{versao,tempoMs,diag}); if(!ev)return;
     fila.push(ev); if(fila.length>=20)enviar();
   };
   box.addEventListener('change',()=>{
