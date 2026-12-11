@@ -1,3 +1,6 @@
+## labs105 — 11/12/2026
+- EN: labs105 — sanitizer/custom-provider audit: letters-only company keys and URL token parameters are redacted in log/ticket/replay/IRC; own-provider Base URL rejects credentials/query/fragment; benchmark input fingerprint distinguishes custom endpoints. Android unproven.
+
 ## labs104 — 11/12/2026
 - EN: labs104 — Madame Meta / Muse Spark field: own API key field, muse-spark-1.3, official api.meta.ai endpoint, LLM_ key detection and meta: prefix, sanitizers, tutorial, honest pay-as-you-go pricing, 37 languages. Browser CORS and Android unproven without field test.
 - EN: labs104 quota audit fixes: useful requests split from useful speeches (batch 1 call/3 voices = 1 useful request), empty/off-format replies count as waste, same-denominator summary, decide on clean debates, before/after never mixes batch with normal, batch generator quota death hands the round to another company inside the ceiling, daily budget counts conversation/summary/benchmark/key test/interface after local validation.
