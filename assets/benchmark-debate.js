@@ -58,8 +58,8 @@ export function qualidadeDebate({conclusao='',novidades=[],erros=0,eco=false,fal
 }
 export function registroDebate({versao='',chamadas=0,planejadas=0,teto=0,rodadas=0,madames=0,
   uteis=null,desperdicioCota=0,desperdicioErro=0,desperdicioEco=0,retomadas=0,
-  promptChars=0,respostaChars=0,tokensReais=0,tokensCache=0,chamadasComUso=0,tempoMs=0,
-  conclusao='',novidades=[],erros=0,eco=false,parada='',entrada='',lingua='',
+  promptChars=0,respostaChars=0,tokensReais=0,tokensCache=0,tokensPromptReais=0,tokensRespostaReais=0,chamadasComUso=0,tempoMs=0,
+  conclusao='',novidades=[],erros=0,eco=false,parada='',entrada='',batch=false,lingua='',
   dia=new Date().toISOString().slice(0,10)}={}){
   if(!/^labs\d+$/.test(versao))return null;
   const total=Math.max(0,+chamadas||0);
@@ -77,8 +77,8 @@ export function registroDebate({versao='',chamadas=0,planejadas=0,teto=0,rodadas
     chamadas:total,uteis:uteisN,desperdicadas,desperdicio:{cota,erro,eco:ecoN},
     retomadas:Math.max(0,+retomadas||0),limpo:desperdicadas===0,
     planejadas:Math.max(0,+planejadas||0),teto:Math.max(0,+teto||0),
-    rodadas:Math.max(0,+rodadas||0),madames:Math.max(0,+madames||0),
-    tokens:reais+estimados,tokensReais:reais,tokensCache:Math.max(0,Math.round(+tokensCache||0)),tokensEstimados:estimados,tokensFonte,chamadasComUso:comUso,
+    rodadas:Math.max(0,+rodadas||0),madames:Math.max(0,+madames||0),batch:!!batch,
+    tokens:reais+estimados,tokensReais:reais,tokensPromptReais:Math.max(0,Math.round(+tokensPromptReais||0)),tokensRespostaReais:Math.max(0,Math.round(+tokensRespostaReais||0)),tokensCache:Math.max(0,Math.round(+tokensCache||0)),tokensEstimados:estimados,tokensFonte,chamadasComUso:comUso,cacheAcertou:comUso>0?Math.max(0,Math.round(+tokensCache||0))>0:null,
     tempoSegundos:Math.max(0,Math.round((+tempoMs||0)/1000)),
     porteiro:q.passa?'passa':'reprova',porteiroMotivos:q.motivos,
     conclusaoValida:q.conclusaoValida,novidadeMedia:q.novidadeMedia,
@@ -101,14 +101,14 @@ export function resumoPorVersao(historico=[]){
   // Rodadas/teto/madames/planejadas diferentes não se misturam:
   // config diferente é outro experimento, outra linha.
   for(const r of historico||[]){if(!(+r.chamadas>0))continue;
-    const k=[r.versao,r.entrada||'',r.rodadas||0,r.teto||0,r.madames||0,r.planejadas||0].join('|');(por[k] ||= []).push(r);}
+    const k=[r.versao,r.entrada||'',r.rodadas||0,r.teto||0,r.madames||0,r.planejadas||0,r.batch?1:0].join('|');(por[k] ||= []).push(r);}
   const media=(xs,f)=>xs.length?+(xs.reduce((a,x)=>a+(+f(x)||0),0)/xs.length).toFixed(2):0;
   return Object.entries(por).sort((a,b)=>a[0].localeCompare(b[0],undefined,{numeric:true})).map(([k,xs])=>{
-    const [versao,entrada,rodadas,teto,madames,planejadas]=k.split('|');
+    const [versao,entrada,rodadas,teto,madames,planejadas,batch]=k.split('|');
     const limpos=xs.filter(x=>x.limpo!==false&&!(+x.desperdicadas>0));
     const base=limpos.length?limpos:xs;
     const reqs=base.map(x=>+x.chamadas||0);
-    return {versao,entrada:entrada||'',rodadas:+rodadas,teto:+teto,madames:+madames,planejadas:+planejadas,debates:xs.length,limpos:limpos.length,
+    return {versao,entrada:entrada||'',rodadas:+rodadas,teto:+teto,madames:+madames,planejadas:+planejadas,batch:batch==='1',debates:xs.length,limpos:limpos.length,
       repeticoes:xs.length,decide:xs.length>=REPETICOES_MINIMAS,
       requisicoesPorDebate:media(base,x=>x.chamadas),
       uteisPorDebate:media(base,x=>x.uteis??x.chamadas),
@@ -119,7 +119,7 @@ export function resumoPorVersao(historico=[]){
       variacaoRequisicoes:reqs.length?[Math.min(...reqs),Math.max(...reqs)]:[0,0],
       variacaoTokens:base.length?[Math.min(...base.map(x=>x.tokens??x.tokensEstimados??0)),Math.max(...base.map(x=>x.tokens??x.tokensEstimados??0))]:[0,0],
       variacaoTempo:base.length?[Math.min(...base.map(x=>x.tempoSegundos||0)),Math.max(...base.map(x=>x.tempoSegundos||0))]:[0,0],
-      tokensCachePorDebate:media(base,x=>x.tokensCache),
+      tokensCachePorDebate:media(base,x=>x.tokensCache),cacheAcertou:base.some(x=>x.cacheAcertou===true)?true:base.some(x=>x.cacheAcertou===false)?false:null,
       tokensPorDebate:media(base,x=>x.tokens??x.tokensEstimados),
       tokensFonte:base.some(x=>x.tokensFonte==='api')&&base.every(x=>x.tokensFonte==='api')?'api'
         :base.some(x=>x.tokensFonte==='api'||x.tokensFonte==='mista')?'mista':'estimativa',
@@ -131,7 +131,7 @@ export function resumoPorVersao(historico=[]){
 export function textoResumoDebate(historico=[]){
   const linhas=resumoPorVersao(historico);
   if(!linhas.length)return '';
-  const corpo=linhas.map(l=>`${l.versao}${l.entrada?' entrada '+l.entrada:''} (${l.madames} madame(s) × ${l.rodadas} rodada(s), teto ${l.teto}): ${l.debates} debate(s) (${l.limpos} limpo(s)) · ${l.requisicoesPorDebate} requisição(ões)/debate limpo (${l.uteisPorDebate} úteis + ${l.desperdicadasPorDebate} desperdiçada(s)/debate: cota ${l.desperdicioCotaPorDebate}, erro ${l.desperdicioErroPorDebate}, eco ${l.desperdicioEcoPorDebate}) · variação requisições ${l.variacaoRequisicoes[0]}–${l.variacaoRequisicoes[1]}, tokens ${l.variacaoTokens[0]}–${l.variacaoTokens[1]}, tempo ${l.variacaoTempo[0]}–${l.variacaoTempo[1]}s · ${l.tokensFonte==='api'?'':'~'}${l.tokensPorDebate} tokens (${l.tokensFonte}${l.tokensCachePorDebate?', cache '+l.tokensCachePorDebate:''})/debate · ${l.tempoSegundosPorDebate}s/debate · porteiro passa ${l.porteiroPassa}/${l.porteiroTotal} · repetição ${l.repeticoes}/${REPETICOES_MINIMAS}${l.decide?' — decide':' — ainda não decide (ruído entre rodadas)'}`).join('\n');
+  const corpo=linhas.map(l=>`${l.versao}${l.entrada?' entrada '+l.entrada:''} (${l.madames} madame(s) × ${l.rodadas} rodada(s), teto ${l.teto}): ${l.debates} debate(s) (${l.limpos} limpo(s)) · ${l.requisicoesPorDebate} requisição(ões)/debate limpo (${l.uteisPorDebate} úteis + ${l.desperdicadasPorDebate} desperdiçada(s)/debate: cota ${l.desperdicioCotaPorDebate}, erro ${l.desperdicioErroPorDebate}, eco ${l.desperdicioEcoPorDebate}) · variação requisições ${l.variacaoRequisicoes[0]}–${l.variacaoRequisicoes[1]}, tokens ${l.variacaoTokens[0]}–${l.variacaoTokens[1]}, tempo ${l.variacaoTempo[0]}–${l.variacaoTempo[1]}s · ${l.tokensFonte==='api'?'':'~'}${l.tokensPorDebate} tokens (${l.tokensFonte}${l.cacheAcertou===true?', cache '+l.tokensCachePorDebate+' (>0: prefixo acertou)':l.cacheAcertou===false?', cache 0 (prefixo não acertou)':', cache sem prova (provedor não informou uso)'})/debate · ${l.tempoSegundosPorDebate}s/debate · porteiro passa ${l.porteiroPassa}/${l.porteiroTotal} · repetição ${l.repeticoes}/${REPETICOES_MINIMAS}${l.decide?' — decide':' — ainda não decide (ruído entre rodadas)'}`).join('\n');
   const comp=comparacaoAntesDepois(historico);
   return comp?corpo+'\n'+comp:corpo;
 }

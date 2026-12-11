@@ -2,7 +2,7 @@
 // qualidade.js (23,9 KB, mesmo arquivo nos dois repos) só entra
 // quando há chamada de verdade — fora do caminho da abertura.
 let qualidadeP=null;
-function loadQualidade(){if(!qualidadeP)qualidadeP=import('./qualidade.js?v=labs96');return qualidadeP;}
+function loadQualidade(){if(!qualidadeP)qualidadeP=import('./qualidade.js?v=labs101');return qualidadeP;}
 // Tarefa simples vai pra IA barata; difícil, pra forte. Se a barata
 // falhar ou responder curto demais, a próxima sala assume.
 export const PROVIDERS = {
@@ -218,11 +218,11 @@ async function browserCall(name,F,url,opts){
 export function usoTokensDaResposta(d){
   const u=d?.usageMetadata||d?.usage; if(!u)return null;
   const n=(...vs)=>{for(const v of vs)if(Number.isFinite(+v)&&+v>=0)return Math.round(+v);return null;};
-  const prompt=n(u.promptTokenCount,u.prompt_tokens,u.input_tokens),resposta=n(u.candidatesTokenCount,u.completion_tokens,u.output_tokens);
+  const prompt=n(u.promptTokenCount,u.prompt_tokens,u.input_tokens,u.inputTokenCount),resposta=n(u.candidatesTokenCount,u.completion_tokens,u.output_tokens,u.outputTokenCount);
   let total=n(u.totalTokenCount,u.total_tokens);
   if(total==null&&prompt!=null&&resposta!=null)total=prompt+resposta;
   if(total==null&&prompt==null&&resposta==null)return null;
-  return {promptTokens:prompt,respostaTokens:resposta,totalTokens:total,cachedTokens:n(u.cachedContentTokenCount,u.cache_read_input_tokens,u.prompt_tokens_details?.cached_tokens,u.input_tokens_details?.cached_tokens)};
+  return {promptTokens:prompt,respostaTokens:resposta,totalTokens:total,cachedTokens:n(u.cachedContentTokenCount,u.total_cached_tokens,u.cache_read_input_tokens,u.prompt_tokens_details?.cached_tokens,u.input_tokens_details?.cached_tokens)};
 }
 export async function callProvider({provider,apiKey,model,endpoint,projectId,prompt,temperature,maxTokens,params,restricted,localOnly,egressMeta,onUsage,fetchImpl=fetch}){
   const {assertEgressUrl}=await loadQualidade();
