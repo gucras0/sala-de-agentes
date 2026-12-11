@@ -49,12 +49,12 @@ function chavePlausivel(tok){
  if(/^(?:AIza|AQ\.|sk-|gsk_|gh[pousr]_|github_pat_|xai-|nvapi-|LLM_\d+_)/.test(tok))return true;
  const digito=/\d/.test(tok),letra=/[A-Za-z]/.test(tok);
  const mista=/[a-z]/.test(tok)&&/[A-Z]/.test(tok),sep=/[-_./|=]/.test(tok);
- return (digito&&letra)||(mista&&sep)||(sep&&tok.length>=16);
+ return (digito&&letra)||(mista&&sep)||(sep&&tok.length>=16)||/^[A-Za-z]{16,}$/.test(tok);
 }
 export function sanitizeIrcLine(text){
  return String(text||'')
   .replace(/[\r\n\0]+/g,' ')
-  .replace(/\b(?:gateway|azure|vertex|qwen|oracle|bedrock|gemini|openai|openrouter|deepseek|mistral|groq|xai|nvidia|cerebras|sambanova|github):([\w./|=-]+)/gi,
+  .replace(/\b(?:gateway|azure|vertex|qwen|oracle|bedrock|gemini|meta|claude|chatgpt|openai|openrouter|deepseek|mistral|groq|xai|nvidia|cerebras|sambanova|github|custom):([\w./|=-]+)/gi,
    (m,tok)=>chavePlausivel(tok)?'[chave apagada]':m)
   .replace(/AIza[\w-]{10,}/g,'[chave apagada]')
   .replace(/sk-(?:ant-|proj-)?[\w-]{10,}/g,'[chave apagada]')
@@ -67,6 +67,7 @@ export function sanitizeIrcLine(text){
   .replace(/\b[\w-]{3,}(?:\*{3,}|[•·]{3,})[\w-]+\b/g,'[chave apagada]')
   .replace(/(^|\s)(?:\*{3,}|[•·]{3,})[\w-]{3,}\b/g,'$1[chave apagada]')
   .replace(/((?:incorrect|invalid) api key(?: provided)?|api key not valid|chave(?: de api)? (?:inválida|incorreta))(\s*:\s*)\S+/gi,'$1$2[chave apagada]')
+  .replace(/([?&](?:api[_-]?key|key|token|secret|password|passwd|auth|access_token)=)[^&\s]+/gi,'$1[chave apagada]')
   .replace(/\s+/g,' ').trim();
 }
 // Mensagem de IA pro canal: marcada [IA], cortada em linhas curtas

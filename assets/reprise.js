@@ -1,4 +1,4 @@
-// Reprise de conversa gravada (labs104, ideia Anthropic dia inteiro):
+// Reprise de conversa gravada (labs105, ideia Anthropic dia inteiro):
 // quem assiste não gasta fichinha — conversa gerada uma vez é
 // reproduzida neste aparelho, rotulada "gravada, não é ao vivo",
 // zero requisição, zero chave. Saneador próprio: chave/e-mail/
@@ -7,12 +7,13 @@ export const REPRISE_KEY='sala-reprise-v1';
 export function sanitizeReprise(text){
   return String(text||'')
     .replace(/\b(?:gateway|nec|azure|vertex|watson|watsonx|cloudflare|qwen|bailian|tencent|huawei|oracle|bedrock|docai|gemini|meta|claude|chatgpt|openai|openrouter|deepseek|mistral|groq|xai|nvidia|cerebras|sambanova|github|huggingface|custom):([\w./|=-]+)/gi,
-      (m,tok)=>/\d/.test(tok)&&/[A-Za-z]/.test(tok)?'[chave apagada]':m)
+      (m,tok)=>((/\d/.test(tok)&&/[A-Za-z]/.test(tok))||/^[A-Za-z]{16,}$/.test(tok))?'[chave apagada]':m)
     .replace(/AIza[\w-]{10,}/g,'[chave apagada]')
     .replace(/AQ\.[\w.-]{10,}/g,'[chave apagada]')
     .replace(/sk-(?:ant-|proj-)?[\w-]{10,}/g,'[chave apagada]')
     .replace(/(?:gsk_|gh[pousr]_|github_pat_|xai-|nvapi-|pplx-|hf_|LLM_\d+_)[\w-]{10,}/g,'[chave apagada]')
     .replace(/Bearer\s+[\w.-]{10,}/gi,'Bearer [chave apagada]')
+    .replace(/([?&](?:api[_-]?key|key|token|secret|password|passwd|auth|access_token)=)[^&\s]+/gi,'$1[chave apagada]')
     .replace(/\b[\w.+-]+@[\w-]+\.[\w.]+\b/g,'[e-mail removido]')
     .replace(/\b\d{3}\.?\d{3}\.?\d{3}-?\d{2}\b/g,'[documento removido]')
     .replace(/(?:\+?55[\s-]?)?(?:\(?\d{2}\)?[\s-]?)?9?\d{4}[- ]\d{4}\b/g,'[telefone removido]');

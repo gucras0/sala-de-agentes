@@ -6,7 +6,7 @@ const langs=['pt','gn','en','es','fr','ar','da','de','zh','ja','ru','sl','uk','a
 assert.equal(langs.length,37);
 for(const l of langs){
  const chat=JSON.parse(readFileSync(`assets/i18n-chat/${l}.json`,'utf8'));
- assert.equal(Object.keys(chat).length,853,l+' chat');
+ assert.equal(Object.keys(chat).length,855,l+' chat');
  assert.ok(chat[PT]&&chat[PT].includes('LIEYSY')&&chat[PT].includes('Muse')||chat[PT].includes('muse'),l+' chat promo');
  if(l!=='pt')assert.notEqual(chat[PT],PT,l+' chat vazou pt');
  const esc=JSON.parse(readFileSync(`assets/i18n/${l}.json`,'utf8'));

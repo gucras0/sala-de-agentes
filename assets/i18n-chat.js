@@ -4,7 +4,7 @@
 // tradução. Sem script externo na página que toca chave. Conteúdo da
 // conversa das madames/humano (.msg-text) e o que a pessoa digitou
 // nunca são traduzidos; mensagem de SISTEMA (.msg-sistema-text) e o
-// botão copiar de cada mensagem são interface e traduzem (labs104:
+// botão copiar de cada mensagem são interface e traduzem (labs105:
 // campo russo vazou 'Copiar esta mensagem' + log de sistema em pt).
 export const CHAT_LANGS=[['pt','Português'],['gn',"Avañe'ẽ (guarani)"],['en','English'],['es','Español'],['fr','Français'],['ar','العربية'],['da','Dansk'],['de','Deutsch'],['zh','中文'],['ja','日本語'],['ru','Русский'],['sl','Slovenščina'],['uk','Українська'],['az','Azərbaycan'],['it','Italiano'],['rm','Rumantsch'],['fa','فارسی'],['af','Afrikaans'],['zu','isiZulu'],['xh','isiXhosa'],['id','Bahasa Indonesia'],['eo','Esperanto'],['sv','Svenska'],['ga','Gaeilge'],['jv','Basa Jawa'],['zh-TW','繁體中文'],['hi','हिन्दी'],['ko','한국어'],['tr','Türkçe'],['vi','Tiếng Việt'],['th','ไทย'],['pl','Polski'],['nl','Nederlands'],['he','עברית'],['tup','Tupi (tupinambá)'],['sux','Eme-ĝir15 (sumério)'],['ms','Bahasa Melayu']];
 const RTL=new Set(['ar','fa','he']);
@@ -48,7 +48,7 @@ export async function setChatLang(code,save=true){
   lang=CHAT_LANGS.some(l=>l[0]===code)?code:'pt';
   dict={};keys=[];
   if(lang!=='pt'){
-    const r=await fetch(`assets/i18n-chat/${lang}.json?v=labs104`);
+    const r=await fetch(`assets/i18n-chat/${lang}.json?v=labs105`);
     if(!r.ok)throw new Error('i18n '+lang+' '+r.status);
     dict=await r.json();keys=Object.keys(dict).sort((a,b)=>b.length-a.length);
   }

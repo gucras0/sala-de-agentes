@@ -1,24 +1,23 @@
-// Escola das IAs — roteamento que economiza fichinha. qualidade.js só entra com chamada de verdade.
 let qualidadeP=null;
-function loadQualidade(){if(!qualidadeP)qualidadeP=import('./qualidade.js?v=labs104');return qualidadeP;}
+function loadQualidade(){if(!qualidadeP)qualidadeP=import('./qualidade.js?v=labs105');return qualidadeP;}
 // Tarefa simples vai pra IA barata; difícil, pra forte. Se a barata
 // falhar ou responder curto demais, a próxima sala assume.
 export const PROVIDERS = {
   gemini:{name:'Google Gemini',api:'gemini',chatUrl:'https://gemini.google.com/app',tiers:{cheap:'gemini-2.5-flash-lite',mid:'gemini-3.5-flash-lite',strong:'gemini-3.8-flash'},cost:{cheap:1,mid:3,strong:12}},
   meta:{name:'Meta / Muse Spark',api:'openai-compatible',endpoint:'https://api.meta.ai/v1/chat/completions',chatUrl:'https://dev.meta.ai/',tiers:{cheap:'muse-spark-1.3',mid:'muse-spark-1.3',strong:'muse-spark-1.3'},cost:{cheap:2,mid:2,strong:2},maxTokens:8192},
   claude:{name:'Claude',api:'anthropic',maxTokens:8192,chatUrl:'https://claude.ai/new',tiers:{cheap:'claude-haiku-5-5',mid:'claude-sonnet-5-5',strong:'claude-opus-5-5'},cost:{cheap:1,mid:12,strong:24}},
-  chatgpt:{name:'ChatGPT / OpenAI',api:'openai-compatible',endpoint:'https://api.openai.com/v1/chat/completions',chatUrl:'https://chatgpt.com/',tiers:{cheap:'gpt-4.1-nano',mid:'gpt-4.1-mini',strong:'gpt-4.1'},cost:{cheap:1,mid:2,strong:8}},
-  deepseek:{name:'DeepSeek',api:'openai-compatible',endpoint:'https://api.deepseek.com/chat/completions',chatUrl:'https://chat.deepseek.com/',tiers:{cheap:'deepseek-chat',mid:'deepseek-chat',strong:'deepseek-reasoner'},cost:{cheap:1,mid:1,strong:2}},
+  chatgpt:{name:'ChatGPT / OpenAI',api:'openai-compatible',endpoint:'https://api.openai.com/v1/chat/completions',chatUrl:'https://chatgpt.com/',tiers:{cheap:'gpt-6-luna',mid:'gpt-4.1-mini',strong:'gpt-4.1'},cost:{cheap:1,mid:2,strong:8}},
+  deepseek:{name:'DeepSeek',api:'openai-compatible',endpoint:'https://api.deepseek.com/chat/completions',chatUrl:'https://chat.deepseek.com/',tiers:{cheap:'deepseek-flash',mid:'deepseek-flash',strong:'deepseek-flash'},cost:{cheap:1,mid:1,strong:2}},
   mistral:{name:'Mistral',api:'openai-compatible',endpoint:'https://api.mistral.ai/v1/chat/completions',chatUrl:'https://chat.mistral.ai/chat',tiers:{cheap:'mistral-small-latest',mid:'mistral-medium-latest',strong:'mistral-large-latest'},cost:{cheap:1,mid:3,strong:8}},
   groq:{name:'Groq',api:'openai-compatible',endpoint:'https://api.groq.com/openai/v1/chat/completions',chatUrl:'https://console.groq.com/playground',tiers:{cheap:'llama-3.1-8b-instant',mid:'llama-3.3-70b-versatile',strong:'llama-3.3-70b-versatile'},cost:{cheap:1,mid:2,strong:2}},
   nvidia:{name:'NVIDIA',api:'openai-compatible',endpoint:'https://integrate.api.nvidia.com/v1/chat/completions',chatUrl:'https://build.nvidia.com/',tiers:{cheap:'meta/llama-3.1-8b-instruct',mid:'meta/llama-3.3-70b-instruct',strong:'meta/llama-3.1-405b-instruct'},cost:{cheap:1,mid:2,strong:6},maxTokens:8192},
   openrouter:{name:'OpenRouter',api:'openai-compatible',endpoint:'https://openrouter.ai/api/v1/chat/completions',chatUrl:'https://openrouter.ai/chat',tiers:{cheap:'openai/gpt-4.1-nano',mid:'openai/gpt-4.1-mini',strong:'anthropic/claude-sonnet-4.5'},cost:{cheap:1,mid:2,strong:12}},
-  xai:{name:'xAI / Grok',api:'openai-compatible',endpoint:'https://api.x.ai/v1/chat/completions',chatUrl:'https://grok.com/',tiers:{cheap:'grok-4-fast',mid:'grok-4-fast',strong:'grok-4'},cost:{cheap:2,mid:2,strong:12}},
+  xai:{name:'xAI / Grok',api:'openai-compatible',endpoint:'https://api.x.ai/v1/chat/completions',chatUrl:'https://grok.com/',tiers:{cheap:'grok-4.3',mid:'grok-4.3',strong:'grok-4.3'},cost:{cheap:2,mid:2,strong:12}},
   watson:{name:'IBM Watson (watsonx.ai)',api:'watsonx',maxTokens:8192,endpoint:'https://us-south.ml.cloud.ibm.com',chatUrl:'https://dataplatform.cloud.ibm.com/',tiers:{cheap:'ibm/granite-3-3-8b-instruct',mid:'ibm/granite-3-3-8b-instruct',strong:'ibm/granite-3-3-8b-instruct'},cost:{cheap:1,mid:1,strong:1},needsProjectId:true,projectLabel:'Project ID do IBM Watson (watsonx.ai)'},
   telekom:{name:'Deutsche Telekom / T-Systems AIFS',api:'openai-compatible',endpoint:'https://llm-server.llmhub.t-systems.net/v2/chat/completions',chatUrl:'https://ai-data.telekom.com/en/solutions/platform/llm-serving-hub',tiers:{cheap:'gpt-oss-120b',mid:'gpt-oss-120b',strong:'gpt-oss-120b'},cost:{cheap:2,mid:2,strong:2},maxTokens:8192},
   cerebras:{name:'Cerebras',api:'openai-compatible',endpoint:'https://api.cerebras.ai/v1/chat/completions',chatUrl:'https://cloud.cerebras.ai/',tiers:{cheap:'gpt-oss-120b',mid:'gpt-oss-120b',strong:'qwen-3.8-27b'},cost:{cheap:1,mid:1,strong:1}},
-  sambanova:{name:'SambaNova',api:'openai-compatible',endpoint:'https://api.sambanova.ai/v1/chat/completions',chatUrl:'https://cloud.sambanova.ai/',tiers:{cheap:'Meta-Llama-3.1-8B-Instruct',mid:'Meta-Llama-3.3-70B-Instruct',strong:'Meta-Llama-3.3-70B-Instruct'},cost:{cheap:1,mid:1,strong:1}},
-  github:{name:'GitHub Models',api:'openai-compatible',endpoint:'https://models.github.ai/inference/chat/completions',chatUrl:'https://github.com/marketplace/models',tiers:{cheap:'openai/gpt-4.1-nano',mid:'openai/gpt-4.1-mini',strong:'openai/gpt-4.1'},cost:{cheap:1,mid:1,strong:2}},
+  sambanova:{name:'SambaNova',api:'openai-compatible',endpoint:'https://api.sambanova.ai/v1/chat/completions',chatUrl:'https://cloud.sambanova.ai/',tiers:{cheap:'Meta-Llama-3.3-70B-Instruct',mid:'Meta-Llama-3.3-70B-Instruct',strong:'Meta-Llama-3.3-70B-Instruct'},cost:{cheap:1,mid:1,strong:1}},
+  github:{name:'GitHub Models (aposentado 30/07/2026)',api:'openai-compatible',endpoint:'https://models.github.ai/inference/chat/completions',chatUrl:'https://github.com/marketplace/models',tiers:{cheap:'openai/gpt-4.1-nano',mid:'openai/gpt-4.1-mini',strong:'openai/gpt-4.1'},cost:{cheap:1,mid:1,strong:2}},
   cloudflare:{name:'Cloudflare Workers AI',api:'openai-compatible',endpoint:'https://api.cloudflare.com/client/v4/accounts/{accountId}/ai/v1/chat/completions',chatUrl:'https://dash.cloudflare.com/',tiers:{cheap:'@cf/meta/llama-3.1-8b-instruct',mid:'@cf/meta/llama-3.1-8b-instruct',strong:'@cf/meta/llama-3.3-70b-instruct-fp8-fast'},cost:{cheap:1,mid:1,strong:1},needsProjectId:true,projectLabel:'Account ID da Cloudflare'},
   huggingface:{name:'Hugging Face',api:'openai-compatible',endpoint:'https://router.huggingface.co/v1/chat/completions',chatUrl:'https://huggingface.co/chat/',tiers:{cheap:'meta-llama/Llama-3.1-8B-Instruct',mid:'meta-llama/Llama-3.3-70B-Instruct',strong:'meta-llama/Llama-3.3-70B-Instruct'},cost:{cheap:1,mid:1,strong:1}},
   ollama:{name:'Ollama (local, sem chave)',api:'openai-compatible',endpoint:'http://localhost:11434/v1/chat/completions',chatUrl:'https://ollama.com/',noKey:true,tiers:{cheap:'llama3.1',mid:'llama3.1',strong:'llama3.1'},cost:{cheap:0,mid:0,strong:0}},
@@ -26,14 +25,12 @@ export const PROVIDERS = {
   custom:{name:'API compatível com OpenAI',api:'openai-compatible',endpoint:'',chatUrl:'',tiers:{cheap:'',mid:'',strong:''},cost:{cheap:2,mid:2,strong:2}},
 };
 for(const[id,endpoint,model]of[['perplexity','https://api.perplexity.ai','sonar'],['qwen','https://dashscope-intl.aliyuncs.com/compatible-mode/v1','qwen-flash'],['kimi','https://api.moonshot.ai/v1','kimi-k3.1-pro'],['minimax','https://api.minimax.io/v1','MiniMax-M2.7'],['fireworks','https://api.fireworks.ai/inference/v1','accounts/fireworks/models/gpt-oss-120b'],['scaleway','https://api.scaleway.ai/v1','gpt-oss-120b']])PROVIDERS[id]={name:id,api:'openai-compatible',endpoint:endpoint+'/chat/completions',tiers:{cheap:model,mid:model,strong:model},cost:{cheap:2,mid:2,strong:2}};
-// Um campo só: empresa detectada pelo formato/prefixo, local, sem sondar ninguém. Desconhecida = null, sem chute.
 export function stripProviderHint(raw=''){
   const k=String(raw||'').trim().replace(/^Bearer\s+/i,'');
   const m=k.match(/^(meta|telekom|tsystems|aifs|gemini|cerebras|sambanova|github|cloudflare|huggingface|mistral|watson|ollamacloud|kilo|agnes|ovh|modelscope|llm7|zai|aion|cohere|glhf|siliconflow|chutes|opencodezen|perplexity|qwen|kimi|minimax|fireworks|scaleway|openrouter|nvidia|groq|xai|deepseek|chatgpt|claude|custom|aion):(.+)$/i);
   return m?{provider:({tsystems:'telekom',aifs:'telekom'})[m[1].toLowerCase()]||m[1].toLowerCase(),key:m[2].trim()}:{provider:null,key:k};
 }
 
-// Servidor local colado: URL é endpoint, normaliza pra /v1/chat/completions.
 export function localEndpoint(raw=''){
   const k=String(raw||'').trim();
   if(!/^https?:\/\/(localhost|127\.0\.0\.1|192\.168\.|10\.|172\.(1[6-9]|2\d|3[01])\.)/i.test(k))return '';
@@ -101,7 +98,6 @@ export function route({difficulty='simple',keys={},models={},endpoints={}}={}){
       .filter(([id,p])=>(keys[id]||(p.noKey&&(id in keys||endpoints[id])))&&(models[id]||p.tiers[tier])&&(id!=='custom'||endpoints[id]))
       .map(([id,p])=>({provider:id,name:p.name,tier,model:models[id]||p.tiers[tier],cost:p.cost[tier]}))
       .sort((a,b)=>a.cost-b.cost);
-    // uma candidata por provedor na primeira sala; nas seguintes, só quem ainda não tentou no mesmo modelo
     for(const c of cands) if(!out.some(o=>o.provider===c.provider&&o.model===c.model)) out.push(c);
   }
   return out;
@@ -182,15 +178,17 @@ async function watsonIam(apiKey,fetchImpl=fetch){
   return watsonToken.token;
 }
 export const TIMEOUT_MS=60000;
-function withTimeout(fetchImpl,url,opts){
+function withTimeout(fetchImpl,url,opts,signalExterno){
   const ctl=typeof AbortController!=='undefined'?new AbortController():null;
+  if(signalExterno&&ctl){if(signalExterno.aborted)ctl.abort();else signalExterno.addEventListener?.('abort',()=>ctl.abort(),{once:true});}
   const timer=ctl?setTimeout(()=>ctl.abort(),TIMEOUT_MS):null;
   const done=()=>{if(timer)clearTimeout(timer);};
   return fetchImpl(url,ctl?{...opts,signal:ctl.signal}:opts).then(r=>{done();return r;},e=>{done();
     if(e&&(e.name==='AbortError'))throw new Error('A IA demorou demais e a sala desistiu dela (timeout).');
     throw e;});
 }
-function httpError(msg,status){const e=new Error(msg);e.status=status;return e;}
+function httpError(msg,status,r){const ra=r?.headers?.get?.('retry-after');const e=new Error(msg+(ra&&/\d/.test(ra)&&!/retry/i.test(msg)?` Retry-After: ${ra}`:''));e.status=status;return e;}
+function vazioComMotivo(texto,motivo){if(!String(texto||'').trim()&&motivo&&!/^(STOP|stop|end_turn)$/.test(motivo))throw new Error('Vazio (motivo: '+motivo+') — desperdiçada.');return texto;}
 // Adaptador: content string ou lista de partes — sempre texto.
 export function textFromContent(content){
   if(typeof content==='string')return content;
@@ -219,10 +217,10 @@ export function usoTokensDaResposta(d){
   if(total==null&&prompt==null&&resposta==null)return null;
   return {promptTokens:prompt,respostaTokens:resposta,totalTokens:total,cachedTokens:n(u.cachedContentTokenCount,u.total_cached_tokens,u.cache_read_input_tokens,u.prompt_tokens_details?.cached_tokens,u.input_tokens_details?.cached_tokens)};
 }
-export async function callProvider({provider,apiKey,model,endpoint,projectId,prompt,temperature,maxTokens,params,restricted,localOnly,egressMeta,onUsage,onChamada,fetchImpl=fetch}){
+export async function callProvider({provider,apiKey,model,endpoint,projectId,prompt,temperature,maxTokens,params,restricted,localOnly,egressMeta,onUsage,onChamada,signal,fetchImpl=fetch}){
   const {assertEgressUrl}=await loadQualidade();
   const egress=egressMeta||{restricted,localOnly};
-  const F=(url,opts)=>withTimeout(fetchImpl,url,opts),uso=d=>{try{onUsage?.(usoTokensDaResposta(d));}catch{}};
+  const F=(url,opts)=>withTimeout(fetchImpl,url,opts,signal),uso=d=>{try{onUsage?.(usoTokensDaResposta(d));}catch{}};
   const p=PROVIDERS[provider]; if(!p)throw new Error('IA desconhecida: '+provider);
   // Parâmetros do professor valem: topo ou params, vencem o padrão.
   // Modelo de outra empresa (params.provider) não vaza pra esta:
@@ -241,14 +239,14 @@ export async function callProvider({provider,apiKey,model,endpoint,projectId,pro
   if(p.api==='gemini'){
     assertEgressUrl(egress,'https://generativelanguage.googleapis.com');
     onChamada?.();r=await browserCall(p.name,F,`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':apiKey},body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{temperature:effTemp,...(effMax?{maxOutputTokens:effMax}:{})}})});
-    const d=await r.json().catch(()=>({})); if(!r.ok)throw httpError(d.error?.message||`Gemini respondeu ${r.status}.`,r.status); uso(d);
-    return d.candidates?.[0]?.content?.parts?.map(x=>x.text||'').join('')||'';
+    const d=await r.json().catch(()=>({})); if(!r.ok)throw httpError(d.error?.message||`Gemini respondeu ${r.status}.`,r.status,r); uso(d);
+    return vazioComMotivo(d.candidates?.[0]?.content?.parts?.map(x=>x.text||'').join('')||'',d.candidates?.[0]?.finishReason||d.promptFeedback?.blockReason);
   }
   if(p.api==='anthropic'){
     assertEgressUrl(egress,'https://api.anthropic.com/v1/messages');
     onChamada?.();r=await browserCall(p.name,F,'https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json','x-api-key':apiKey,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model,max_tokens:effMax||8192,messages:[{role:'user',content:prompt}]})});
-    const d=await r.json().catch(()=>({})); if(!r.ok)throw httpError(d.error?.message||`Claude respondeu ${r.status}.`,r.status); uso(d);
-    return d.content?.filter(b=>b.type==='text').map(b=>b.text).join('')||'';
+    const d=await r.json().catch(()=>({})); if(!r.ok)throw httpError(d.error?.message||`Claude respondeu ${r.status}.`,r.status,r); uso(d);
+    return vazioComMotivo(d.content?.filter(b=>b.type==='text').map(b=>b.text).join('')||'',d.stop_reason);
   }
   if(p.api==='watsonx'){
     assertEgressUrl(egress,'https://iam.cloud.ibm.com/identity/token');
@@ -259,8 +257,8 @@ export async function callProvider({provider,apiKey,model,endpoint,projectId,pro
     const base=(endpoint||p.endpoint).replace(/\/+$/,'');
     assertEgressUrl(egress,base);
     r=await browserCall(p.name,F,`${base}/ml/v1/text/chat?version=2024-03-14`,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json',Authorization:`Bearer ${token}`},body:JSON.stringify({model_id:model,project_id:projectId,messages:[{role:'user',content:prompt}],max_tokens:effMax||8192,temperature:effTemp})});
-    const d=await r.json().catch(()=>({})); if(!r.ok)throw httpError(d.errors?.[0]?.message||d.message||`IBM Watson respondeu ${r.status}.`,r.status); uso(d);
-    return textFromContent(d.choices?.[0]?.message?.content);
+    const d=await r.json().catch(()=>({})); if(!r.ok)throw httpError(d.errors?.[0]?.message||d.message||`IBM Watson respondeu ${r.status}.`,r.status,r); uso(d);
+    return vazioComMotivo(textFromContent(d.choices?.[0]?.message?.content),d.choices?.[0]?.finish_reason);
   }
   let url=endpoint||p.endpoint; if(!url)throw new Error('Falta o endereço da API.');
   if(url.includes('{accountId}')){if(!projectId)throw new Error('Falta o '+(p.projectLabel||'Account ID')+': cole no campo que abriu abaixo da chave.');url=url.replace('{accountId}',encodeURIComponent(projectId));}
@@ -270,13 +268,10 @@ export async function callProvider({provider,apiKey,model,endpoint,projectId,pro
   const reasoning=/^(o\d|gpt-5)/i.test(model||'');
   const noTemp=reasoning||/reasoner/i.test(model||'');
   r=await browserCall(p.name,F,url,{method:'POST',headers:{'Content-Type':'application/json',...(apiKey?{Authorization:`Bearer ${apiKey}`}:{})},body:JSON.stringify({model,messages:[{role:'user',content:prompt}],...(noTemp?{}:{temperature:effTemp}),...(effMax?{[reasoning?'max_completion_tokens':'max_tokens']:effMax}:{})})});
-  const d=await r.json().catch(()=>({})); if(!r.ok)throw httpError(d.error?.message||d.detail||`${p.name} respondeu ${r.status}. Confira a chave e os créditos.`,r.status); uso(d);
-  return textFromContent(d.choices?.[0]?.message?.content);
+  const d=await r.json().catch(()=>({})); if(!r.ok)throw httpError(d.error?.message||d.detail||`${p.name} respondeu ${r.status}. Confira a chave e os créditos.`,r.status,r); uso(d);
+  return vazioComMotivo(textFromContent(d.choices?.[0]?.message?.content),d.choices?.[0]?.finish_reason);
 }
-// Conceitos aproveitados de frameworks FOSS avaliados (ver docs/README.md),
 // reimplementados aqui em código nosso, sem dependência nem bundler:
-// grafo de estados (ideia do LangGraph.js), quadro de tarefas (KaibanJS)
-// e handoff + guardrail (OpenAI Agents SDK). Nenhum código deles foi copiado.
 export const WORKFLOW_GRAPH={nodes:['classify','route','attempt','guardrail','handoff','done','prompt'],
  edges:[['classify','route'],['route','attempt'],['attempt','guardrail'],
  ['guardrail','done'],['guardrail','handoff'],['handoff','attempt'],['route','prompt']]};
@@ -284,7 +279,6 @@ const SHORT_OK=/^(quanto|qual|quem|quando|onde|sim ou n[ãa]o|responda (s[óo]|a
 export function guardrailAnswer(answer='',task=''){
   const text=String(answer||'').trim();
   if(!text)return{ok:false,reason:'empty'};
-  // resposta curta legítima (pergunta curta) não dispara sala cara à toa
   if(text.length<40&&!SHORT_OK.test(String(task||'').trim()))return{ok:false,reason:'short'};
   return{ok:true,reason:'ok'};
 }
@@ -308,7 +302,6 @@ const CACHE_TTL_MS=10*60*1000,CACHE_MAX=20;
 function cacheKey(prompt,candidates,params){
   return [prompt,candidates.map(c=>c.provider+':'+c.model).join('|'),
     params?.model||'',params?.temperature??'',params?.maxTokens??''].join('\u0000');}
-// Roda a fila da escola: tenta na ordem, sobe de sala se falhar/curto.
 // Clique duplicado na mesma tarefa reaproveita a chamada em andamento
 // (uma chamada só); resposta boa repetida vem do cache da aba.
 export async function runSchool(args){
@@ -342,7 +335,6 @@ async function runSchoolInner({task,code='',difficulty,keys={},models={},endpoin
   const estimate=estimateCost({prompt,provider:candidates[0]?.provider||'',model:candidates[0]?.model||'',prices});
   const attempts=[];const trace=['classify','route'];const dead=new Set();let bestShort=null;const t0=Date.now();const shortModels=new Set();
   // Soberania antes da fila: restrito só tenta destino no aparelho;
-  // sem candidato local, para aqui — erro não vira "prompt pra colar".
   const {assertEgressUrl,egressAllowed,egressDestination}=await loadQualidade();
   const egress=egressMeta||{restricted,localOnly};
   const allowed=candidates.filter(c=>egressAllowed(egress,
@@ -373,7 +365,6 @@ async function runSchoolInner({task,code='',difficulty,keys={},models={},endpoin
       if(answer.trim()){shortModels.add(c.model);
         if(c.tier==='strong')break;}
     }catch(e){attempts.push({...c,ok:false,error:String(e.message||e),status:e.status||null,ms:Date.now()-attemptT0});
-      // chave recusada (401/403) ou limite (429): não tentar a mesma sala nos outros níveis
       if([401,403,429].includes(e.status))dead.add(c.provider);
       onEvent({type:'error',...c,error:String(e.message||e)});}
     if(i+1<candidates.length){trace.push('handoff');onEvent({type:'handoff',from:c,to:candidates[i+1],difficulty:diff});}

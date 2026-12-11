@@ -22,7 +22,7 @@ assert.match(chat,/bench-debate-resumo/); assert.match(chat,/Sem cookie de rastr
 assert.match(js,/registroDebate/); assert.ok(!/document\.cookie/.test(mod+js));
 for(const f of readdirSync('assets/i18n-chat').filter(x=>x.endsWith('.json'))){
   const d=JSON.parse(readFileSync('assets/i18n-chat/'+f,'utf8'));
-  assert.equal(Object.keys(d).length,853,f);
+  assert.equal(Object.keys(d).length,855,f);
   assert.ok(d['Benchmark do debate (requisições, tokens, tempo, qualidade)'],f);
 }
 const ru=JSON.parse(readFileSync('assets/i18n-chat/ru.json','utf8'));

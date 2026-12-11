@@ -35,7 +35,7 @@ export function classificarDesperdicio({status=0,mensagem=''}={}){
 // nem no evento agregado).
 export function impressaoEntrada({assunto='',ficha='',zipNome='',zipChars=0,zipArquivos=0,lingua='',madames=[]}={}){
   const base=[String(assunto||'').trim(),String(ficha||'').trim(),String(zipNome||''),+zipChars||0,+zipArquivos||0,String(lingua||''),
-    (madames||[]).map(m=>String(m?.provider||m?.empresa||'')+':'+String(m?.model||m?.modelo||'')).join('|')].join('\n');
+    (madames||[]).map(m=>String(m?.provider||m?.empresa||'')+':'+String(m?.model||m?.modelo||'')+'@'+String(m?.endpoint||'')).join('|')].join('\n');
   let h=0x811c9dc5;
   for(let i=0;i<base.length;i++){h^=base.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0;}
   return h.toString(16).padStart(8,'0');
@@ -162,11 +162,11 @@ export function faixa(n,cortes){for(const [lim,nome] of cortes)if(n<=lim)return 
 export function eventoAgregadoDebate(reg){
   if(!reg)return null;
   return {event:'benchmark-pagina',site:'sala',acao:'debate-benchmark',dia:reg.dia,versao:reg.versao,
-    faixaRequisicoes:faixa(reg.chamadas,[[1,'1'],[3,'2-3'],[6,'4-6'],[10,'7-10'],[20,'11-20']]),
-    faixaUteis:faixa(reg.uteis??reg.chamadas,[[0,'0'],[1,'1'],[3,'2-3'],[6,'4-6'],[10,'7-10'],[20,'11-20']]),
-    faixaDesperdicadas:faixa(reg.desperdicadas||0,[[0,'0'],[1,'1'],[3,'2-3'],[6,'4-6']]),
+    faixaRequisicoes:faixa(reg.chamadas,[[1,'1'],[3,'2-3'],[6,'4-6'],[10,'7-10'],[20,'11-20'],[Infinity,'21+']]),
+    faixaUteis:faixa(reg.uteis??reg.chamadas,[[0,'0'],[1,'1'],[3,'2-3'],[6,'4-6'],[10,'7-10'],[20,'11-20'],[Infinity,'21+']]),
+    faixaDesperdicadas:faixa(reg.desperdicadas||0,[[0,'0'],[1,'1'],[3,'2-3'],[6,'4-6'],[Infinity,'7+']]),
     limpo:!!reg.limpo,porteiro:reg.porteiro||'sem-porteiro',tokensFonte:reg.tokensFonte||'estimativa',
-    faixaTokens:faixa(reg.tokens??reg.tokensEstimados,[[1000,'ate-1k'],[5000,'1-5k'],[20000,'5-20k'],[50000,'20-50k']]),
+    faixaTokens:faixa(reg.tokens??reg.tokensEstimados,[[1000,'ate-1k'],[5000,'1-5k'],[20000,'5-20k'],[50000,'20-50k'],[Infinity,'50k+']]),
     faixaTempo:reg.tempoSegundos<10?'ate-10s':reg.tempoSegundos<60?'10s-1min':reg.tempoSegundos<300?'1-5min':'5min-mais',
     conclusaoValida:!!reg.conclusaoValida,teveErro:reg.erros>0||!!reg.eco};
 }
