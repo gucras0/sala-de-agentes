@@ -546,5 +546,17 @@
  "chave Deutsche Telekom T-Systems AIFS": "Schlüssel Deutsche Telekom T-Systems AIFS",
  "telekom:SUA-CHAVE": "telekom:IHR-SCHLÜSSEL",
  "🇩🇪 IA soberana europeia pra testar de verdade: endpoint OpenAI-compatível da T-Systems (Deutsche Telekom), modelo gpt-oss-120b hospedado pela Telekom na Alemanha. Trial oficial conferido em 11/12/2026: 5 milhões de tokens por 3 meses, sem cartão; depois é empresarial pago (self-service a partir de € 1.000/mês) — não é grátis pra sempre. Modelos de fronteira do catálogo são de terceiros e seguem os termos e a região deles; pra o dado ficar na Alemanha, escolha modelo hospedado pela Telekom. Sem chave pública, sem parceria nem endosso: é só mais uma madame que você loga com a sua chave. Magenta AI do aplicativo é produto de consumidor, não é esta API. Se o navegador bloquear (CORS não provado), a Sala diz — sem fingir que chamou. Não use com livro restrito nem documento pessoal.": "🇩🇪 Europäische souveräne KI zum echten Testen: OpenAI-kompatibler Endpunkt von T-Systems (Deutsche Telekom), Modell gpt-oss-120b, von der Telekom in Deutschland gehostet. Offizieller Trial geprüft am 11.12.2026: 5 Millionen Tokens für 3 Monate, ohne Karte; danach kostenpflichtig für Unternehmen (Self-Service ab 1.000 €/Monat) — nicht für immer gratis. Frontier-Modelle im Katalog sind von Dritten und folgen deren Bedingungen und Region; damit Daten in Deutschland bleiben, ein von der Telekom gehostetes Modell wählen. Kein öffentlicher Schlüssel, keine Partnerschaft, kein Endorsement: nur eine weitere Dame, die Sie mit Ihrem eigenen Schlüssel einloggen. Die Magenta-AI-App ist ein Verbraucherprodukt, nicht diese API. Wenn der Browser blockiert (CORS unbewiesen), sagt die Sala es — ohne so zu tun, als hätte sie angerufen. Nicht mit eingeschränktem Buch oder persönlichem Dokument verwenden.",
- "Fonte oficial:": "Offizielle Quelle:"
+ "Fonte oficial:": "Offizielle Quelle:",
+ "🧠 Madame Sumarizadora — mastiga, analisa e resume a conversa": "🧠 Madame Summarizer — chews, analyzes and summarizes the conversation",
+ "Uma IA da Sala lê a conversa acima e entrega o resumo: o que foi discutido, decisões, dúvidas abertas e próximo passo. Conversa grande é resumida em pedaços e depois junta tudo, dentro do teto. ⚠️ O log": "An AI in the Room reads the conversation above and delivers the summary: what was discussed, decisions, open questions and next step. A long conversation is summarized in pieces and then joined, within the cap. ⚠️ The log",
+ "pro provedor da madame escolhida, nos termos dela — sem chave, livro restrito ou documento pessoal na conversa. Modo restrito/Missão bloqueia. Resumo de IA não é prova: confira no log.": "to the chosen madame's provider, under its terms — no key, restricted book or personal document in the conversation. Restricted/Mission mode blocks it. An AI summary is not proof: check the log.",
+ "Quem resume": "Who summarizes",
+ "Teto de chamadas do resumo:": "Summary call cap:",
+ "🧠 Resumir a conversa": "🧠 Summarize the conversation",
+ "📋 Copiar resumo": "📋 Copy summary",
+ "Sem resumo ainda. Logue uma madame, converse, e aperte Resumir.": "No summary yet. Log in a madame, talk, and tap Summarize.",
+ "O resumo aparece aqui, pronto pra copiar e colar pra Muse.": "The summary appears here, ready to copy and paste to Muse.",
+ "madame sumarizadora": "summarizer madame",
+ "resumo da conversa pra copiar": "conversation summary to copy",
+ "sai do aparelho": "leaves the device"
 }

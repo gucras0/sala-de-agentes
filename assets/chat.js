@@ -2,11 +2,12 @@
 // Rede de IA só pelo ponto único (callProvider/assertEgressUrl em
 // escola.js). GitHub: só api.github.com/raw.githubusercontent.com,
 // com o token da pessoa, pra ler arquivo do repo dela.
-import { PROVIDERS, detectProvider, stripProviderHint, callProvider } from './escola.js?v=labs75';
-import { createVoxelWorld, setVoxel, drawVoxels, VOXEL_VIEW_DEFAULT, clampVoxelView, panVoxelView, zoomVoxelViewAt } from './voxel.js?v=labs75';
-import { IRC_TOPIC, IRC_STAFF_CHECKLIST, ircSetupCommands } from './irc.js?v=labs75';
-import { runBenchmark, benchmarkReportMarkdown } from './benchmark-madames.js?v=labs75';
-export const CHAT_VERSION='labs75';
+import { PROVIDERS, detectProvider, stripProviderHint, callProvider } from './escola.js?v=labs76';
+import { createVoxelWorld, setVoxel, drawVoxels, VOXEL_VIEW_DEFAULT, clampVoxelView, panVoxelView, zoomVoxelViewAt } from './voxel.js?v=labs76';
+import { IRC_TOPIC, IRC_STAFF_CHECKLIST, ircSetupCommands } from './irc.js?v=labs76';
+import { runBenchmark, benchmarkReportMarkdown } from './benchmark-madames.js?v=labs76';
+import { runSummarizer, summaryMarkdown } from './sumarizadora.js?v=labs76';
+export const CHAT_VERSION='labs76';
 
 export function parsePool(text){
   const out=[];
@@ -383,6 +384,10 @@ if(typeof document!=='undefined'){
   function renderPool(){
     const p=pool();
     $('pool').textContent=p.length?p.map((k,i)=>`#${i+1} <${k.nick||k.name}> ${k.name}${k.provider?'':' (não reconhecida — prefixe empresa:CHAVE)'}`).join('\n'):'ninguém logado ainda — coloque cada API no campo dela';
+    const selSum=$('sum-madame');
+    if(selSum){const atual=selSum.value;selSum.innerHTML='';
+      p.filter(k=>k.provider).forEach((k,i)=>{const o=document.createElement('option');o.value=String(i);o.textContent=(k.nick||k.name)+' ('+k.name+')';selSum.append(o);});
+      if(atual&&[...selSum.options].some(o=>o.value===atual))selSum.value=atual;}
     const m=$('madames-logadas');
     if(m)m.innerHTML=p.length?'<b>Madames logadas:</b> '+p.map(k=>escapeHtml(k.nick||k.name)).join(' · '):'<b>Madames logadas:</b> nenhuma ainda — aperte “Colocar APIs”.';
   }
@@ -425,7 +430,7 @@ if(typeof document!=='undefined'){
   // Catálogo FreeLLMs labs63: todos os provedores, sem exceção.
   const sel=$('freellms-provider');
   if(sel){let FREELLMS_PROVIDERS=[],FREELLMS_URL='https://freellms.org/?free=1&nocard=1',freellmsById=()=>null;
-    const loadCat=async()=>{if(FREELLMS_PROVIDERS.length)return;const m=await import('./freellms-catalogo.js?v=labs75');FREELLMS_PROVIDERS=m.FREELLMS_PROVIDERS;FREELLMS_URL=m.FREELLMS_URL;freellmsById=m.freellmsById;for(const pr of FREELLMS_PROVIDERS){const o=document.createElement('option');o.value=pr.id;o.textContent=pr.name+' — '+pr.limit+' · rota/CORS não provados';sel.append(o);}sync();};
+    const loadCat=async()=>{if(FREELLMS_PROVIDERS.length)return;const m=await import('./freellms-catalogo.js?v=labs76');FREELLMS_PROVIDERS=m.FREELLMS_PROVIDERS;FREELLMS_URL=m.FREELLMS_URL;freellmsById=m.freellmsById;for(const pr of FREELLMS_PROVIDERS){const o=document.createElement('option');o.value=pr.id;o.textContent=pr.name+' — '+pr.limit+' · rota/CORS não provados';sel.append(o);}sync();};
     $('freellms')?.addEventListener('toggle',e=>{if(e.target.open)loadCat();});sel.addEventListener('focus',loadCat);
     const sync=()=>{const pr=freellmsById(sel.value);if(!pr)return;$('freellms-info').textContent=pr.name+': limite relatado '+pr.limit+'. '+(pr.endpoint?'Endereço OpenAI-compatível preenchido, CORS não provado.':'Sem endereço provado: cole a Base URL da página do modelo no catálogo.')+' Modelos de exemplo: '+pr.models.join(', ')+'. Qualquer outro modelo do catálogo: digite o ID.';
       $('freellms-model').value=pr.models[0]||'';$('freellms-base').value=pr.endpoint?pr.endpoint.replace(/\/chat\/completions$/,''):'';
@@ -796,6 +801,50 @@ if(typeof document!=='undefined'){
       catch{ say('sistema','copiar automático falhou — o registro está selecionado, aperte Copiar','sistema'); } }
   };
 
+  // Madame Sumarizadora (labs76): campo logo abaixo da conversa.
+  // Uma madame logada mastiga o log saneado (sem chave) em
+  // pedaços e junta, dentro do teto; Parar tudo para entre
+  // chamadas. Modo restrito bloqueia: nada sai do aparelho.
+  if($('sum-resumir'))$('sum-resumir').onclick=async()=>{
+    const st=$('sum-status');
+    if(running){ st.textContent='a sala já está rodando — pare tudo antes de resumir'; return; }
+    const p=pool().filter(k=>k.provider);
+    if(!p.length){ st.textContent='coloque pelo menos uma API no campo dela pra logar a madame sumarizadora'; return; }
+    if(!log.length){ st.textContent='conversa vazia — abra a sala e converse primeiro, depois resuma'; return; }
+    if($('modo-restrito')?.checked){ st.textContent='modo restrito/Missão ligado: nada sai do aparelho, resumo bloqueado — nenhuma chamada saiu.'; return; }
+    const k=p[Math.min(p.length-1,Math.max(0,+$('sum-madame')?.value||0))];
+    const teto=Math.min(10,Math.max(1,+$('sum-teto')?.value||3));
+    const assunto=($('assunto')?.value||'').trim()||sessao.assunto||'';
+    if(!confirm('Madame Sumarizadora ('+(k.nick||k.name)+'): até '+teto+' chamada(s), teto duro. O log da conversa SAI do aparelho pro provedor dela ('+k.name+'). Sem chave, livro restrito ou documento pessoal na conversa. Cada chamada gasta token da sua chave. Começar?'))return;
+    setRunning(true); stopRequested=false; $('sum-resumir').disabled=true; $('ask').disabled=true;
+    if($('stop'))$('stop').disabled=false;
+    say('sistema','sumarizadora começou: '+(k.nick||k.name)+' mastigando a conversa, teto '+teto+' chamada(s)','sistema');
+    try{
+      const logLimpo=log.map(m=>({...m,author:sanitizeTicket(m.author),text:sanitizeTicket(m.text)}));
+      const r=await runSummarizer({log:logLimpo,assunto,maxCalls:teto,
+        shouldStop:()=>stopRequested,
+        onEvent:e=>{ st.textContent=e.type==='reduce'
+          ?'juntando os resumos parciais ('+e.index+'/'+e.planned+')…'
+          :'resumindo pedaço '+e.index+' de '+e.total+' ('+e.index+'/'+e.planned+' chamada(s))…'; },
+        call:prompt=>callProvider({provider:k.provider,apiKey:k.key,model:k.model,endpoint:k.endpoint,projectId:k.projectId,prompt,maxTokens:1500})});
+      if(!r.ok){ st.textContent='resumo não saiu: '+(r.stopped||'sem chamada feita'); return; }
+      const md=sanitizeTicket(summaryMarkdown({summary:r.summary,assunto,
+        nick:k.nick||k.name,provider:k.name,version:CHAT_VERSION,
+        calls:r.calls,planned:r.planned,teto,chunks:r.chunks,
+        reduced:r.reduced,stopped:r.stopped,when:new Date().toLocaleString('pt-BR')}));
+      if($('sum-texto'))$('sum-texto').value=md;
+      st.textContent='resumo pronto: '+r.calls+' chamada(s), '+r.chunks+' pedaço(s)'+(r.reduced?', com redução final':'')+(r.stopped?' · parada: '+r.stopped:'')+' — copie e cole pra Muse. Resumo de IA não é prova.';
+      say('sistema','resumo da conversa pronto ('+r.calls+' chamada(s) da '+(k.nick||k.name)+') — campo abaixo da conversa, copie e cole pra Muse','sistema');
+    }catch(e){ st.textContent='erro da sumarizadora: '+e.message; say('sistema','erro da sumarizadora: '+e.message,'sistema'); }
+    finally{ setRunning(false); $('sum-resumir').disabled=false; $('ask').disabled=false;
+      if($('stop'))$('stop').disabled=true; }
+  };
+  if($('sum-copiar'))$('sum-copiar').onclick=async()=>{
+    const md=$('sum-texto')?.value||'';
+    if(!md){ $('sum-status').textContent='resuma a conversa primeiro — o resumo aparece aqui pra copiar'; return; }
+    await copiarTexto(md,'resumo copiado — cole pra Muse aqui no chat');
+  };
+
   // IRC real: só copiar textos prontos (nenhuma conexão automática
   // de agente — política da Libera exige permissão da equipe).
   const ircCopy=(id,text,msg)=>{const b=$(id);if(b)b.onclick=()=>{const box=$('irc-text');box.value=text;box.focus();box.select();$('irc-status').textContent=msg+' — texto selecionado acima, aperte Copiar';};};
@@ -811,7 +860,7 @@ if(typeof document!=='undefined'){
    if(mt){try{mt.checked=localStorage.getItem('sala-musica-on')!=='0';}catch{}
     let music=null,musicP=null;
     const loadMusic=()=>{if(music||musicP||!mt.checked)return;
-      musicP=import('./musica.js?v=labs75').then(m=>{music=m.createMusic({bgMount:$('music')});music.setEnabled(mt.checked);}).catch(()=>{});};
+      musicP=import('./musica.js?v=labs76').then(m=>{music=m.createMusic({bgMount:$('music')});music.setEnabled(mt.checked);}).catch(()=>{});};
     mt.onchange=()=>{try{localStorage.setItem('sala-musica-on',mt.checked?'1':'0');}catch{}
       if(mt.checked)loadMusic();else music?.setEnabled(false);};
     if(mt.checked){const idle=window.requestIdleCallback||(f=>setTimeout(f,1200));idle(loadMusic);
@@ -819,5 +868,5 @@ if(typeof document!=='undefined'){
         for(const ev of['pointerdown','keydown'])window.removeEventListener(ev,first);};
       for(const ev of['pointerdown','keydown'])window.addEventListener(ev,first,{passive:true});}}}
   renderPool(); render(); lines();
-  import('./atualizacao.js?v=labs75').then(m=>{m.restaurarRascunho();m.vigiarAtualizacao();}).catch(()=>{});
+  import('./atualizacao.js?v=labs76').then(m=>{m.restaurarRascunho();m.vigiarAtualizacao();}).catch(()=>{});
 }

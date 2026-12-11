@@ -10,7 +10,7 @@ const origText=new WeakMap(),origAttr=new WeakMap();
 export function translateString(s){
   if(lang==='pt'||!s)return s;
   // versão nunca fica velha na tradução: dicionário guarda labs70,
-  // a tela mostra a versão que veio no texto (labs75, labs75…)
+  // a tela mostra a versão que veio no texto (labs76, labs76…)
   const versao=String(s).match(/labs\d+/)?.[0]||'labs70';
   const trimmed=String(s).trim().replace(/labs\d+/g,'labs70');
   if(dict[trimmed])return dict[trimmed].replace(/labs\d+/g,versao);
@@ -45,7 +45,7 @@ export async function setChatLang(code,save=true){
   lang=CHAT_LANGS.some(l=>l[0]===code)?code:'pt';
   dict={};keys=[];
   if(lang!=='pt'){
-    const r=await fetch(`assets/i18n-chat/${lang}.json?v=labs75`);
+    const r=await fetch(`assets/i18n-chat/${lang}.json?v=labs76`);
     if(!r.ok)throw new Error('i18n '+lang+' '+r.status);
     dict=await r.json();keys=Object.keys(dict).sort((a,b)=>b.length-a.length);
   }

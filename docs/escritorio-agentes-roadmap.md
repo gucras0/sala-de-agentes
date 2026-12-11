@@ -1,3 +1,6 @@
+## labs76 (11/12/2026)
+- [x] labs76 Madame Sumarizadora abaixo da conversa: map-reduce próprio AGPL, teto duro, Parar tudo, log saneado, restrito bloqueia; LangChain.js MIT/Transformers.js Apache-2.0 pesquisados e não importados (peso). Android pendente.
+
 ## labs71 (11/12/2026)
 - [x] labs71 Sala nas 37 línguas: seletor pt→gn→en, RTL, 522 textos/língua, README/tutorial/changelog/tickets traduzidos. Android pendente.
 
@@ -312,3 +315,18 @@ Ficha cinemática 10 itens (item log sem chave crítico), pré-registro benchmar
 ## labs75 — Madame Telekom (Deutsche Telekom / T-Systems AIFS) (11/12/2026)
 - [x] Campo próprio, `gpt-oss-120b` hospedado na Alemanha, endpoint oficial OpenAI-compatível, trial 5M tokens/3 meses sem cartão, depois € 1.000/mês empresarial — tudo rotulado na tela, sem parceria/endosso inventado. Doc: `docs/deutsche-telekom-aifs.md`.
 - [ ] Campo: trial real do Gustavo, CORS no moto g15, benchmark mesma ficha contra as outras madames sem ranking de 1 amostra. Android não validado até lá.
+
+## Gym/Gymnasium no vilarejo (sugestão do Gustavo, 11/12/2026)
+- [ ] Ambiente leve JS no formato Gymnasium (reset/step, observação texto, ação discreta, recompensa escrita antes, terminated/truncated, seed/replay) sobre `createMinetesterEnv` que já existe em `assets/voxel.js`. Sem importar Gym Python no celular; Craftium (Minetest+Gymnasium) e Minetester são referência pra ponte Minetest depois. Gym não treina pesos de LLM de API: treino = memória local/alma + correção da pessoa. Estudo: `docs/minetest-wasm-estudo.md`. Ordem: cinemática primeiro.
+
+## Qwen pan/zoom 02:46 — propostas registradas
+- [x] labs74 já tinha: enquadrar todas, arrastar, pinça, botões grandes, Ver todas. Gustavo relatou enxergar e ver elas andando (relato, não ficha completa).
+- [ ] Propostas Qwen não adotadas: seguir quem fala opcional desligado, destaque palco×legenda sincronizado, aditivo V1–V4, carimbo versão/data+hora na ata, redesenhar só quando muda. Nada vira regra sem Gustavo/ficha moto g15.
+- [ ] Ficha cinemática completa quando ele quiser, sem empurrar; Android não validado até lá.
+
+## Claude trechos 02:58 — achados registrados, nada adotado
+- [ ] Teste da chave falsa antes da ficha (desenho Claude): marcador plausível, erro 401/400 garantido, procurar em log/ticket+URL/export/benchmark/URL/histórico/erro na tela; zero fora do campo/armazenamento declarado ou corrige antes de tudo.
+- [ ] Ficha cinemática 10 itens; decisão Gustavo pendente: anotações câmera (zoom máx+bordas, tw/60s) como observação sem reprovar × ficha intacta.
+- [ ] Câmera C1/C2 conserto pontual só se ficha/teste "cabe" pedirem; vilarejo maior bloqueado até prova "todas no quadro" (teste sintético + log cabe/tw).
+- [ ] OCR: instrumento t_worker_pronto, rota local forçada, língua fixa, nativa×renderizada, congelou×recarregou; O1/O2 pontuais depois da medição; N páginas só se 1 passar.
+- [ ] Ata com versão exibida + versão do módulo no log; congelar deploy na janela de campo (proposta).
