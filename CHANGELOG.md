@@ -1,3 +1,8 @@
+## labs117 — 11/12/2026
+
+- PT: labs117 — madame local no aparelho: botão visível “De graça, sem fichinha”, modelos pequeno/médio/grande Apache-2.0 (SmolLM2 360M padrão ~210 MB, Qwen2.5 0.5B ~270 MB, Qwen2.5 1.5B ~880 MB), detecção WebGPU sem baixar, download só com confirmação, um por vez, apagar cache, conversa/resumo/benchmark locais sem fichinha, planner/benchmark API×local separados, Parar tudo cancela, erro honesto sem fallback pra API. Android/moto g15 não validado sem campo.
+- EN: labs117 — local madame on device: visible “Free, no quota” button, small/medium/large Apache-2.0 models (SmolLM2 360M default ~210 MB, Qwen2.5 0.5B ~270 MB, Qwen2.5 1.5B ~880 MB), WebGPU detection without downloading, download only with confirmation, one at a time, erase cache, local chat/summary/benchmark with no quota, planner/benchmark API×local separated, Stop all cancels, honest errors with no API fallback. Android/moto g15 unproven.
+
 ## labs116 — 11/12/2026
 
 - PT: labs116 — API local no computador/celular: provedor próprio aceita http em localhost e IP privado da rede local (192.168/10/172.16–31) pra celular chamar Ollama/LM Studio no computador no mesmo Wi-Fi; endereço público continua https. Chamada declara espaço local/loopback pro Chrome pedir permissão de rede local; guia docs/api-local-computador-celular.md com CORS, firewall, autenticação, Termux/moto g15 e teste teto 1. Android/CORS/LAN não validados sem campo.
