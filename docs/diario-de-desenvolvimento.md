@@ -1948,3 +1948,11 @@ Registrado: Google IA desmontou “um token resolve tudo”: um token não carre
 ## Guia Vibe Code 2026 — registro cruzado (12/12/2026)
 
 Registrado: Gustavo definiu o Guia Vibe Code 2026, autoria Rubik's Cube Human Rights — Google IA na estrutura, Muse na programação, IAs auxiliares todas uma de cada vez até acabar as fichinhas para dúvidas/implementação até o projeto ficar pronto. Guia publicado no Tradutor e ligado no roadmap; imagem para Instagram preparada. Sala sem mudança de função; só registro cruzado. Método não prova campo, economia ou livro grande.
+
+## Tradutor 1.1.195 — log diagnóstico Google IA aplicado (12/12/2026, registro cruzado)
+
+Gustavo mandou aplicar tudo que o Google IA mandou sobre o log p.240. No Tradutor: flag `tr_log_diag_v1` desligada (`?logdiag=1`), ETA honesto fora do ritmo até teto 60s, classificador `chars=0` por densidade/confiança (branco provável × ilustração × falha, limiar provisório), bloco `[DIAG]` sanitizado, relógios explicados, persist com resultado, Parar com desfecho, resumo OCR com janela/contagens. Teste `log-diag-11195` vermelho→verde com mock sem rede. Sala sem mudança de função nesta rodada. Limite: não prova causa calor/#66/p.240, economia, pessoa de fora ou livro grande; campo frio pendente.
+
+## Guia Vibe Code 2026 em inglês (12/12/2026)
+
+Problema: Gustavo aprovou o guia ("Ficou perfeito") e pediu tradução para inglês também. Decisão: traduzir o guia inteiro sem mudar o método nem a autoria Rubik's Cube Human Rights, publicar no roadmap e no Instagram com imagem em inglês. Implementação: `docs/vibe-code-2026-guide-using-ais.md`, link no README e no roadmap aplicado/falta, imagem `vibe-code-2026-guide-instagram-en.webp` conferida visualmente. Alternativa descartada: só traduzir a legenda e manter imagem/documento em português. Testes: conferência de links/texto e leitura visual da imagem. Limite: tradução/divulgação não prova campo, economia ou validação Android.
