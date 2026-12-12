@@ -1,5 +1,5 @@
 let qualidadeP=null;
-function loadQualidade(){if(!qualidadeP)qualidadeP=import('./qualidade.js?v=labs141');return qualidadeP;}
+function loadQualidade(){if(!qualidadeP)qualidadeP=import('./qualidade.js?v=labs142');return qualidadeP;}
 // Simples: barata; difícil: forte; falha/curta sobe de sala.
 export const PROVIDERS = {
   gemini:{name:'Google Gemini',api:'gemini',chatUrl:'https://gemini.google.com/app',tiers:{cheap:'gemini-2.5-flash-lite',mid:'gemini-3.5-flash-lite',strong:'gemini-3.8-flash'},cost:{cheap:1,mid:3,strong:12}},

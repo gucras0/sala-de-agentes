@@ -3,7 +3,7 @@
 // mock. Requisição útil ≠ fala útil (batch 1 chamada/3 vozes =
 // úteis 1, falas 3); vazio/formato/eco/cota/erro são desperdício
 // separado; retomada conta à parte e dentro do teto.
-import { novidadeFala } from './fichinhas.js?v=labs141';
+import { novidadeFala } from './fichinhas.js?v=labs142';
 
 export function criarRecorderDebate({inicio=Date.now()}={}){
   const estado={inicio,reqUteis:0,falasUteis:0,desperdicioCota:0,

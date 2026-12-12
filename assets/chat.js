@@ -2,29 +2,60 @@
 // Rede de IA só pelo ponto único (callProvider/assertEgressUrl em
 // escola.js). GitHub: só api.github.com/raw.githubusercontent.com,
 // com o token da pessoa, pra ler arquivo do repo dela.
-import { PROVIDERS, detectProvider, stripProviderHint, callProvider } from './escola.js?v=labs141';
-import { createVoxelWorld, setVoxel, drawVoxels, VOXEL_VIEW_DEFAULT, clampVoxelView, panVoxelView, zoomVoxelViewAt } from './voxel.js?v=labs141';
-import { IRC_TOPIC, IRC_STAFF_CHECKLIST, ircSetupCommands } from './irc.js?v=labs141';
-import { runBenchmark, benchmarkReportMarkdown } from './benchmark-madames.js?v=labs141';
-import { runSummarizer, summaryMarkdown, opcoesSumarizadora, identidadeMadame, marcarResumoAnterior, metricasResumo } from './sumarizadora.js?v=labs141';
-import { NVIDIA_MODELOS, buscarModelosNVIDIA, modeloNVIDIAConferido } from './nvidia-catalogo.js?v=labs141';
-import { coletarDiagnostico, diagHumano, DIAG_PLUGIN_KEY, iniciarHeatmap, obterHeatmap } from './diagnostico.js?v=labs141';
-import { lerZipSala, formatarZipParaMadames, previaZip, ZIP_LIMITES } from './zip-sala.js?v=labs141';
-import { montarPacoteMula, linhaLogMula } from './mula-contexto.js?v=labs141';
-import { registrarLedger } from './ledger-local.js?v=labs141';
-import { decisaoEsperaCota, textoRelogioCota, ateQuandoCotaMorta, textoDuracaoCota, ROTULO_COTA_MORTA } from './espera-cota.js?v=labs141';
-import { PADRAO_ECONOMIA, decisaoNadaMuda, lerOrcamentoDia, registrarChamadaDia, textoOrcamentoDia, preflightCapLocal, lerJanelaChamadas, registrarChamadaJanela, lerOrcamentosBolsos, lerOrcamentoBolso, registrarChamadaBolso, registrarChamadaComCapSerializado, lerChamadasPendentes, confirmarChamadaPendente, marcarChamadaSolicitada, reconciliarChamadasPendentes, textoChaveForaConversa, textoAvisoChave80, textoSemChaveLivreHoje, textoPausaUltimaHora, textoPausaMeioConversa, CAP_DIA_PADRAO, CAP_JANELA_PADRAO, normalizarTexto, palavrasRelevantes } from './fichinhas.js?v=labs141';
-import { instrucaoBatch, escolherBatch } from './batch-rodada.js?v=labs141';
-import { planejarConversa, outraEmpresaLivrePlano } from './planner.js?v=labs141';
-import { executarTentativa } from './executor.js?v=labs141';
-import { criarRecorderDebate } from './recorder.js?v=labs141';
-import { criarTransporteDom } from './transporte.js?v=labs141';
-import { consultarCotaServidor, provedorInformaCota } from './cota-servidor.js?v=labs141';
-import { criarProtocoloBenchmark, registroDebate, guardarRegistroDebate, lerHistoricoDebate, textoResumoDebate, enviarFeedbackAgregado, classificarDesperdicio, impressaoEntrada, BENCH_DEBATE_KEY } from './benchmark-debate.js?v=labs141';
-import { MODELOS_LOCAIS, MODELO_LOCAL_PADRAO, modeloLocalPorId, ehMadameLocal, agenteMadameLocal, detectarWebGPU, pedirPersistenciaCache, textoConfirmacaoDownload, criarClienteMadameLocal } from './madame-local.js?v=labs141';
-import { REPRISE_KEY } from './reprise.js?v=labs141';
-export const CHAT_VERSION='labs141';
+import { PROVIDERS, detectProvider, stripProviderHint, callProvider } from './escola.js?v=labs142';
+import { createVoxelWorld, setVoxel, drawVoxels, VOXEL_VIEW_DEFAULT, clampVoxelView, panVoxelView, zoomVoxelViewAt } from './voxel.js?v=labs142';
+import { IRC_TOPIC, IRC_STAFF_CHECKLIST, ircSetupCommands } from './irc.js?v=labs142';
+import { runBenchmark, benchmarkReportMarkdown } from './benchmark-madames.js?v=labs142';
+import { runSummarizer, summaryMarkdown, opcoesSumarizadora, identidadeMadame, marcarResumoAnterior, metricasResumo } from './sumarizadora.js?v=labs142';
+import { NVIDIA_MODELOS, buscarModelosNVIDIA, modeloNVIDIAConferido } from './nvidia-catalogo.js?v=labs142';
+import { coletarDiagnostico, diagHumano, DIAG_PLUGIN_KEY, iniciarHeatmap, obterHeatmap } from './diagnostico.js?v=labs142';
+import { lerZipSala, formatarZipParaMadames, previaZip, ZIP_LIMITES } from './zip-sala.js?v=labs142';
+import { montarPacoteMula, linhaLogMula } from './mula-contexto.js?v=labs142';
+import { registrarLedger } from './ledger-local.js?v=labs142';
+import { decisaoEsperaCota, textoRelogioCota, ateQuandoCotaMorta, textoDuracaoCota, ROTULO_COTA_MORTA } from './espera-cota.js?v=labs142';
+import { PADRAO_ECONOMIA, decisaoNadaMuda, lerOrcamentoDia, registrarChamadaDia, textoOrcamentoDia, preflightCapLocal, lerJanelaChamadas, registrarChamadaJanela, lerOrcamentosBolsos, lerOrcamentoBolso, registrarChamadaBolso, registrarChamadaComCapSerializado, lerChamadasPendentes, confirmarChamadaPendente, marcarChamadaSolicitada, reconciliarChamadasPendentes, textoChaveForaConversa, textoAvisoChave80, textoSemChaveLivreHoje, textoPausaUltimaHora, textoPausaMeioConversa, CAP_DIA_PADRAO, CAP_JANELA_PADRAO, normalizarTexto, palavrasRelevantes } from './fichinhas.js?v=labs142';
+import { instrucaoBatch, escolherBatch } from './batch-rodada.js?v=labs142';
+import { planejarConversa, outraEmpresaLivrePlano } from './planner.js?v=labs142';
+import { executarTentativa } from './executor.js?v=labs142';
+import { criarRecorderDebate } from './recorder.js?v=labs142';
+import { criarTransporteDom } from './transporte.js?v=labs142';
+import { consultarCotaServidor, provedorInformaCota } from './cota-servidor.js?v=labs142';
+import { criarProtocoloBenchmark, registroDebate, guardarRegistroDebate, lerHistoricoDebate, textoResumoDebate, enviarFeedbackAgregado, classificarDesperdicio, impressaoEntrada, BENCH_DEBATE_KEY } from './benchmark-debate.js?v=labs142';
+import { MODELOS_LOCAIS, MODELO_LOCAL_PADRAO, modeloLocalPorId, ehMadameLocal, agenteMadameLocal, detectarWebGPU, pedirPersistenciaCache, textoConfirmacaoDownload, criarClienteMadameLocal } from './madame-local.js?v=labs142';
+import { REPRISE_KEY } from './reprise.js?v=labs142';
+export const CHAT_VERSION='labs142';
 export const KEYS_STORE='sala-chat-keys-v1';
+// Modo restrito/Missão (labs142): a promessa da tela é "nada sai
+// do aparelho; madames externas não chamam API nenhuma". Conversa,
+// benchmark das madames, resumo, cota, ZIP e download já conferiam;
+// interface por IA, benchmark de chaves e abrir arquivo do GitHub
+// (fetch com token) não conferiam, e chamarMadame não passava
+// restricted pro callProvider — ligar o restrito no meio da
+// conversa não barrava as chamadas seguintes. Regra única aqui:
+// restrito + empresa = bloqueio dito antes da rede, sem registrar
+// teto/pending; madame local já baixada segue conversando.
+export function mensagemBloqueioRestrito({restrito=false,local=false,acao='nenhuma chamada de empresa saiu'}={}){
+ if(!restrito||local)return null;
+ return 'modo restrito/Missão ligado: nada sai do aparelho — '+acao+'. Só a madame local já baixada pode conversar/resumir aqui.';
+}
+// Parar tudo em voo (labs142, ponto cego Google): conversa,
+// benchmark das madames e resumo já passavam signal até o fetch e
+// a local recebia 'interromper'; benchmark de chaves, interface
+// por IA, GitHub (token) e consulta de cota rodavam sem signal do
+// Parar e com o botão desabilitado. Registro único: toda saída
+// lateral entra aqui, Parar aborta todos os vivos de uma vez.
+export function criarRegistroAbortos(){
+ const vivos=new Set();
+ return {
+  novo(){ const ctl=typeof AbortController!=='undefined'?new AbortController():null;
+   if(ctl)vivos.add(ctl); return ctl; },
+  liberar(ctl){ if(ctl)vivos.delete(ctl); },
+  abortarTodos(){ let n=0;
+   for(const ctl of [...vivos]){ try{ctl.abort();n++;}catch{} }
+   vivos.clear(); return n; },
+  get tamanho(){ return vivos.size; },
+ };
+}
 
 export function parsePool(text){
   const out=[];
@@ -680,6 +711,14 @@ if(typeof document!=='undefined'){
   let log=[]; try{log=JSON.parse(localStorage.getItem('sala-chat-log')||'[]');}catch{}
   let running=false; const setRunning=v=>{running=v;window.__salaConversando=v;const b=$('limpar-dialogo');if(b)b.disabled=v;};
   const setPararDisabled=v=>{ if($('stop'))$('stop').disabled=v; if($('parar-assunto'))$('parar-assunto').disabled=v; };
+  const abortos=criarRegistroAbortos();
+  // Saída lateral em voo (labs142): registra o abort, liga o botão
+  // Parar tudo mesmo sem conversa rodando e libera no fim — sem
+  // desligar o Parar de uma conversa/benchmark/resumo em curso.
+  const comAbortEmVoo=async fn=>{ const ctl=abortos.novo(); setPararDisabled(false);
+    try{ return await fn(ctl); }
+    finally{ abortos.liberar(ctl);
+      if(!running&&abortos.tamanho===0)setPararDisabled(true); } };
   let sessao={}; try{sessao=JSON.parse(localStorage.getItem('sala-chat-meta')||'{}');}catch{}
   const saveSessao=()=>{try{localStorage.setItem('sala-chat-meta',JSON.stringify(sessao));}catch{}};
   const saveLog=()=>{try{localStorage.setItem('sala-chat-log',JSON.stringify(log.slice(-200)));}catch{}};
@@ -774,7 +813,13 @@ if(typeof document!=='undefined'){
   // pelo callProvider de sempre. Erro local nunca vira API externa.
   async function chamarMadame(k,{prompt='',maxTokens=2000,signal=null,onChamada=null,onUsage=null,onProgress=null}={}){
     if(ehMadameLocal(k))return clienteLocal.gerar({prompt,maxTokens,signal,onUsage,onProgress});
-    return callProvider({provider:k.provider,apiKey:k.key,model:k.model,endpoint:k.endpoint,projectId:k.projectId,prompt,maxTokens,signal,onChamada,onUsage,onSolicitada:marcarSolicitada,onResultado:confirmarPendente});
+    // labs142: confere o restrito na hora da chamada (ligar no meio
+    // da conversa barra as seguintes) e passa restricted pro
+    // assertEgressUrl da escola — antes de registrar teto/pending.
+    const restrito=!!$('modo-restrito')?.checked;
+    const bloqueio=mensagemBloqueioRestrito({restrito,local:false});
+    if(bloqueio)throw new Error(bloqueio);
+    return callProvider({provider:k.provider,apiKey:k.key,model:k.model,endpoint:k.endpoint,projectId:k.projectId,prompt,maxTokens,signal,restricted:restrito,onChamada,onUsage,onSolicitada:marcarSolicitada,onResultado:confirmarPendente});
   }
   const statusLocal=t=>{const el=$('madame-local-status');if(el)el.textContent=t;};
   async function abrirMadameLocal(){
@@ -902,7 +947,7 @@ if(typeof document!=='undefined'){
   // Catálogo FreeLLMs labs63: todos os provedores, sem exceção.
   const sel=$('freellms-provider');
   if(sel){let FREELLMS_PROVIDERS=[],FREELLMS_URL='https://freellms.org/?free=1&nocard=1',freellmsById=()=>null;
-    const loadCat=async()=>{if(FREELLMS_PROVIDERS.length)return;const m=await import('./freellms-catalogo.js?v=labs141');FREELLMS_PROVIDERS=m.FREELLMS_PROVIDERS;FREELLMS_URL=m.FREELLMS_URL;freellmsById=m.freellmsById;for(const pr of FREELLMS_PROVIDERS){const o=document.createElement('option');o.value=pr.id;o.textContent=pr.name+' — '+pr.limit+' · rota/CORS não provados';sel.append(o);}sync();};
+    const loadCat=async()=>{if(FREELLMS_PROVIDERS.length)return;const m=await import('./freellms-catalogo.js?v=labs142');FREELLMS_PROVIDERS=m.FREELLMS_PROVIDERS;FREELLMS_URL=m.FREELLMS_URL;freellmsById=m.freellmsById;for(const pr of FREELLMS_PROVIDERS){const o=document.createElement('option');o.value=pr.id;o.textContent=pr.name+' — '+pr.limit+' · rota/CORS não provados';sel.append(o);}sync();};
     $('freellms')?.addEventListener('toggle',e=>{if(e.target.open)loadCat();});sel.addEventListener('focus',loadCat);
     const sync=()=>{const pr=freellmsById(sel.value);if(!pr)return;$('freellms-info').textContent=pr.name+': limite relatado '+pr.limit+'. '+(pr.endpoint?'Endereço OpenAI-compatível preenchido, CORS não provado.':'Sem endereço provado: cole a Base URL da página do modelo no catálogo.')+' Modelos de exemplo: '+pr.models.join(', ')+'. Qualquer outro modelo do catálogo: digite o ID.';
       $('freellms-model').value=pr.models[0]||'';$('freellms-base').value=pr.endpoint?pr.endpoint.replace(/\/chat\/completions$/,''):'';
@@ -1163,23 +1208,25 @@ if(typeof document!=='undefined'){
   $('iface-apply').onclick=()=>{ const c=interfaceProposta(); if(c){ ifaceAnterior=ifaceAtual; ifaceAtual=c; applyInterface(c); try{localStorage.setItem('sala-chat-interface',JSON.stringify(c));}catch{} say('sistema','interface aplicada e guardada neste aparelho','sistema'); } };
   $('iface-undo').onclick=()=>{ ifaceAtual=ifaceAnterior||INTERFACE_PADRAO; ifaceAnterior=null; applyInterface(ifaceAtual); try{localStorage.setItem('sala-chat-interface',JSON.stringify(ifaceAtual));}catch{} say('sistema','interface desfeita','sistema'); };
   $('iface-ask').onclick=async()=>{
+    const bloqueio=mensagemBloqueioRestrito({restrito:!!$('modo-restrito')?.checked,local:false,acao:'a interface não foi pedida pra IA de empresa'});
+    if(bloqueio){ say('sistema',bloqueio,'sistema'); return; }
     const k=pool().find(x=>x.provider&&!ehMadameLocal(x));
     if(!k){ say('sistema','cole uma chave reconhecida pra IA organizar a interface (a madame local não organiza interface)','sistema'); return; }
-    say('sistema',k.name+' organizando a interface… (gasta token da sua chave)','sistema');
+    say('sistema',k.name+' organizando a interface… (gasta token da sua chave; Parar tudo cancela)','sistema');
     try{
-      const text=await callProvider({provider:k.provider,apiKey:k.key,model:k.model,endpoint:k.endpoint,projectId:k.projectId,prompt:interfacePrompt(ifaceAtual),maxTokens:600,onChamada:()=>registrarComCap(k),onSolicitada:marcarSolicitada,onResultado:confirmarPendente});
+      const text=await comAbortEmVoo(ctl=>callProvider({provider:k.provider,apiKey:k.key,model:k.model,endpoint:k.endpoint,projectId:k.projectId,prompt:interfacePrompt(ifaceAtual),maxTokens:600,signal:ctl?.signal,restricted:!!$('modo-restrito')?.checked,onChamada:()=>registrarComCap(k),onSolicitada:marcarSolicitada,onResultado:confirmarPendente}));
       const obj=extractInterface(text);
       if(!obj){ say(k.name,text,'ia'); say('sistema','a IA não devolveu JSON de interface','sistema'); return; }
       $('iface-proposal').value=JSON.stringify(obj,null,2);
       const v=validateInterface(obj);
       say('sistema',v.ok?k.name+' propôs interface — confira e aperte Prévia':'proposta recusada: '+v.erros.join('; '),'sistema');
-    }catch(e){ say('sistema','erro '+k.name+': '+sanitizeTicket(e.message),'sistema'); }
+    }catch(e){ say('sistema',e.name==='AbortError'?'interface cancelada por você (Parar tudo) — nenhuma chamada nova saiu':'erro '+k.name+': '+sanitizeTicket(e.message),'sistema'); }
   };
   applyInterface(ifaceAtual);
   restaurarChaves();bindAgentInputs();renderPool();
   $('keys').addEventListener('input',()=>{renderPool();salvarChaves();});
   if($('abrir-chaves'))$('abrir-chaves').onclick=abrirChaves;
-  if($('tutorial-chaves'))$('tutorial-chaves').addEventListener('toggle',async e=>{if(!e.target.open)return;try{const m=await import('./tutorial-chaves.js?v=labs141');m.montarTutorialChaves(document);}catch{const c=$('tutorial-chaves-lista');if(c)c.textContent='Tutorial não carregou. Recarregue a página e tente de novo.';}});
+  if($('tutorial-chaves'))$('tutorial-chaves').addEventListener('toggle',async e=>{if(!e.target.open)return;try{const m=await import('./tutorial-chaves.js?v=labs142');m.montarTutorialChaves(document);}catch{const c=$('tutorial-chaves-lista');if(c)c.textContent='Tutorial não carregou. Recarregue a página e tente de novo.';}});
   if($('abrir-tutorial'))$('abrir-tutorial').onclick=()=>{const m=$('mais-opcoes');if(m)m.open=true;const t=$('tutorial-google');if(t){t.open=true;t.scrollIntoView({block:'start'});}};
   if($('apagar-chaves'))$('apagar-chaves').onclick=()=>{
     if(!confirmar('Apagar todas as chaves guardadas neste aparelho?'))return;
@@ -1215,15 +1262,20 @@ if(typeof document!=='undefined'){
     const consultar=alvos.filter(k=>provedorInformaCota(k.provider)).slice(0,12);
     const linhas=alvos.map(k=>provedorInformaCota(k.provider)?(k.nick||k.name)+': perguntando ao servidor…':(k.nick||k.name)+': provedor não informa cota antes da conversa');
     st.textContent=linhas.join('\n');
-    cotaAbort=new AbortController();
-    try{
-      for(const k of consultar){
-        const r=await consultarCotaServidor({provider:k.provider,key:k.key,signal:cotaAbort.signal});
-        const i=alvos.indexOf(k); linhas[i]=(k.nick||k.name)+': '+(r.ok?'você tem ':'')+r.texto;
-        st.textContent=linhas.join('\n');
-      }
-    }catch(e){ if(e?.name!=='AbortError')st.textContent=linhas.join('\n'); }
-    cotaAbort=null;
+    // labs142: Parar tudo também aborta a consulta de cota em voo
+    // (o toque de novo no botão segue cancelando, como antes).
+    await comAbortEmVoo(async ctl=>{
+      cotaAbort=ctl;
+      try{
+        for(const k of consultar){
+          const r=await consultarCotaServidor({provider:k.provider,key:k.key,signal:ctl?.signal});
+          const i=alvos.indexOf(k); linhas[i]=(k.nick||k.name)+': '+(r.ok?'você tem ':'')+r.texto;
+          st.textContent=linhas.join('\n');
+        }
+      }catch(e){ if(e?.name!=='AbortError')st.textContent=linhas.join('\n');
+        else st.textContent='Consulta de cota cancelada — nenhuma geração saiu.'; }
+      finally{ cotaAbort=null; }
+    });
   };
 
   if($('tirar-chaves-ruins'))$('tirar-chaves-ruins').onclick=()=>{
@@ -1260,7 +1312,7 @@ if(typeof document!=='undefined'){
   $('msg').addEventListener('keydown',e=>{ if(e.key==='Enter')$('send').click(); });
   for(const id of ['rounds','maxcalls']){ const el=$(id); if(el)el.addEventListener('input',()=>{ if(!running)contadorModo='planejado'; atualizarContador(); }); }
   $('ask').onclick=()=>askAll();
-  if($('stop'))$('stop').onclick=()=>{ stopRequested=true; try{abortAtual?.abort();}catch{} clienteLocal.interromper(); atualizarContador(); say('sistema','parar pedido — a chamada em voo foi abortada neste aparelho (o provedor pode já ter contado), nenhuma nova sai','sistema'); };
+  if($('stop'))$('stop').onclick=()=>{ stopRequested=true; try{abortAtual?.abort();}catch{} abortos.abortarTodos(); clienteLocal.interromper(); atualizarContador(); say('sistema','parar pedido — a chamada em voo foi abortada neste aparelho (o provedor pode já ter contado), nenhuma nova sai','sistema'); };
   // Botões embaixo da caixa do assunto: copiar, colar, apagar, parar.
   // Apagar limpa SÓ a caixa — chave e log não são mexidos.
   const assuntoStatus=t=>{ const el=$('assunto-status'); if(el)el.textContent=t; };
@@ -1363,14 +1415,16 @@ if(typeof document!=='undefined'){
   $('apply').onclick=()=>{ $('editor').value=$('proposal').value; $('apply').disabled=true; say('sistema','código aplicado no editor (ainda não salvo no GitHub)','sistema'); lines(); };
   // GitHub: ler arquivo do repo (público ou com token da pessoa).
   $('ghload').onclick=async()=>{
+    const bloqueio=mensagemBloqueioRestrito({restrito:!!$('modo-restrito')?.checked,local:false,acao:'nenhum arquivo foi buscado no GitHub e nenhum token saiu'});
+    if(bloqueio){ say('sistema',bloqueio,'sistema'); return; }
     try{
       const url=githubRawUrl($('repo').value.trim(),$('filename').value.trim(),$('branch').value.trim()||'main');
       const tok=pool().find(k=>k.provider==='github');
-      const r=await fetch(url,{headers:tok?{Authorization:'Bearer '+tok.key}:{}});
+      const r=await comAbortEmVoo(ctl=>fetch(url,{headers:tok?{Authorization:'Bearer '+tok.key}:{},signal:ctl?.signal}));
       if(!r.ok)throw new Error('GitHub respondeu '+r.status+' — confira repo/caminho/token');
       $('editor').value=await r.text(); lines();
       say('sistema','arquivo aberto do GitHub: '+$('filename').value,'sistema');
-    }catch(e){ say('sistema','erro GitHub: '+sanitizeTicket(e.message),'sistema'); }
+    }catch(e){ say('sistema',e.name==='AbortError'?'busca no GitHub cancelada por você (Parar tudo)':'erro GitHub: '+sanitizeTicket(e.message),'sistema'); }
   };
   // Editor tipo Vim: modos normal/insert, :w salva local, :q limpa foco.
   let mode='insert';
@@ -1571,25 +1625,30 @@ if(typeof document!=='undefined'){
     $('bench-result').textContent=benchReport({demo:demoStress(240),firstMoveMs});
     say('sistema','benchmark demo medido neste aparelho (sem chave)','sistema'); };
   $('bench-keys').onclick=async()=>{
+    const bloqueio=mensagemBloqueioRestrito({restrito:!!$('modo-restrito')?.checked,local:false,acao:'nenhuma chave foi testada'});
+    if(bloqueio){ $('bench-result').textContent=bloqueio; return; }
     const p=pool().map((k,i)=>({...k,index:i+1})).filter(k=>k.provider&&!ehMadameLocal(k));
     if(!p.length){ $('bench-result').textContent='cole pelo menos uma chave reconhecida pra medir latência de verdade (a madame local não tem chave pra testar)'; return; }
-    if(!confirmar('Testar '+p.length+' chave(s)? É 1 chamada curtinha por chave, gasta um pouquinho de token de cada uma.'))return;
+    if(!confirmar('Testar '+p.length+' chave(s)? É 1 chamada curtinha por chave, gasta um pouquinho de token de cada uma. Parar tudo cancela as em voo.'))return;
     $('bench-keys').disabled=true;
+    try{
     const t0=performance.now(); let firstMoveMs=null;
-    const results=await Promise.all(p.map(async k=>{
+    // labs142: um controller pra todas — Parar tudo aborta as
+    // chamadas em voo de uma vez (antes: sem signal, botão morto).
+    const results=await comAbortEmVoo(ctl=>Promise.all(p.map(async k=>{
       const s=performance.now();
       try{
         const reply=await callProvider({provider:k.provider,apiKey:k.key,model:k.model,endpoint:k.endpoint,projectId:k.projectId,
-          prompt:'Responda só: ok',maxTokens:8,onChamada:()=>registrarComCap(k),onSolicitada:marcarSolicitada,onResultado:confirmarPendente});
+          prompt:'Responda só: ok',maxTokens:8,signal:ctl?.signal,restricted:!!$('modo-restrito')?.checked,onChamada:()=>registrarComCap(k),onSolicitada:marcarSolicitada,onResultado:confirmarPendente});
         const ms=performance.now()-s;
         if(firstMoveMs==null){ firstMoveMs=performance.now()-t0; demoTick(); }
         return {name:k.nick||k.name,index:k.index,ok:true,ms,reply:String(reply).trim()};
       }catch(e){ return {name:k.nick||k.name,index:k.index,ok:false,
-        ms:performance.now()-s,error:sanitizeTicket(e.message)}; }
-    }));
+        ms:performance.now()-s,error:e.name==='AbortError'?'parado por você (Parar tudo)':sanitizeTicket(e.message)}; }
+    })));
     $('bench-result').textContent=benchReport({providers:results,firstMoveMs});
     say('sistema','benchmark de chaves medido: '+results.filter(r=>r.ok).length+'/'+results.length+' responderam','sistema');
-    $('bench-keys').disabled=false; };
+    }finally{ $('bench-keys').disabled=false; } };
   // Benchmark das madames (labs63): mesma ficha pra todas, uma
   // chamada cada em sequência, critérios tempo/tokens estimados/
   // conclusão/eco/erro, registro copiável sem chave, sem ranking.
@@ -1726,7 +1785,7 @@ if(typeof document!=='undefined'){
    if(mt){try{mt.checked=localStorage.getItem('sala-musica-on')!=='0';}catch{}
     let music=null,musicP=null;
     const loadMusic=()=>{if(music||musicP||!mt.checked)return;const cn=navigator.connection;if(cn&&(cn.saveData||/^(slow-)?2g$/.test(cn.effectiveType||'')))return;
-      musicP=import('./musica.js?v=labs141').then(m=>{music=m.createMusic({bgMount:$('music')});music.setEnabled(mt.checked);}).catch(()=>{});};
+      musicP=import('./musica.js?v=labs142').then(m=>{music=m.createMusic({bgMount:$('music')});music.setEnabled(mt.checked);}).catch(()=>{});};
     mt.onchange=()=>{try{localStorage.setItem('sala-musica-on',mt.checked?'1':'0');}catch{}
       if(mt.checked)loadMusic();else music?.setEnabled(false);};
     if(mt.checked){const idle=window.requestIdleCallback||(f=>setTimeout(f,1200));idle(loadMusic);
@@ -1734,5 +1793,5 @@ if(typeof document!=='undefined'){
         for(const ev of['pointerdown','keydown'])window.removeEventListener(ev,first);};
       for(const ev of['pointerdown','keydown'])window.addEventListener(ev,first,{passive:true});}}}
   ligarMadameLocal(); renderPool(); render(); lines(); atualizarContador();
-  import('./atualizacao.js?v=labs141').then(m=>{m.restaurarRascunho();m.vigiarAtualizacao();}).catch(()=>{});
+  import('./atualizacao.js?v=labs142').then(m=>{m.restaurarRascunho();m.vigiarAtualizacao();}).catch(()=>{});
 }
