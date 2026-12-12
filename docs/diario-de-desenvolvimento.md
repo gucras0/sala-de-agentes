@@ -2141,3 +2141,15 @@ Gustavo mandou resolver OCR antes das outras frentes. Tradutor 1.1.201: sem-text
 ## 12/12/2026 — Google IA tabela B1–H7 (registro cruzado)
 
 Tabela B1–H7 recebida e auditada na frente OCR do Tradutor: postMessage após terminate confirmado/corrigido 1.1.202, mock Parar, timeout/classe chars=0/cleanup já existiam, 1600px/PSM sem troca sem A/B. Arquivos não lidos por ela declarados; não é prova. Sala sem mudança de função; nenhum ticket fechado sem prova/ok.
+
+## 12/12/2026 — Auditoria Google OCR reconstrução corrigida (registro cruzado)
+
+Nomes inventados pela Google ausentes no manga.js local e fora do código. Brechas reais corrigidas no Tradutor 1.1.203: vazamento de worker no abort do createWorker, preprocesso em faixas com yield, teto de 3 timeouts seguidos. Sala sem mudança de função; nenhum ticket fechado sem prova/ok.
+
+## 12/12/2026 — Errata Google manga.js v1.1.202 (registro cruzado)
+
+Ponto real: slot apontando worker encerrado após timeout+recriação falha. Corrigido Tradutor 1.1.203 slot null + mock. Sala sem mudança de função; nenhum ticket fechado sem prova/ok.
+
+## 12/12/2026 — Google A1–H7 + 5 patches auditados (registro cruzado)
+
+Patches 1/2/3/5 com antes que não bate no código real não foram aplicados; estado A1–H7 é mapa, não prova. Sala sem mudança de função; nenhum ticket fechado sem prova/ok.
