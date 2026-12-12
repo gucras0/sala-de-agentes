@@ -2,28 +2,28 @@
 // Rede de IA só pelo ponto único (callProvider/assertEgressUrl em
 // escola.js). GitHub: só api.github.com/raw.githubusercontent.com,
 // com o token da pessoa, pra ler arquivo do repo dela.
-import { PROVIDERS, detectProvider, stripProviderHint, callProvider } from './escola.js?v=labs140';
-import { createVoxelWorld, setVoxel, drawVoxels, VOXEL_VIEW_DEFAULT, clampVoxelView, panVoxelView, zoomVoxelViewAt } from './voxel.js?v=labs140';
-import { IRC_TOPIC, IRC_STAFF_CHECKLIST, ircSetupCommands } from './irc.js?v=labs140';
-import { runBenchmark, benchmarkReportMarkdown } from './benchmark-madames.js?v=labs140';
-import { runSummarizer, summaryMarkdown, opcoesSumarizadora, identidadeMadame, marcarResumoAnterior, metricasResumo } from './sumarizadora.js?v=labs140';
-import { NVIDIA_MODELOS, buscarModelosNVIDIA, modeloNVIDIAConferido } from './nvidia-catalogo.js?v=labs140';
-import { coletarDiagnostico, diagHumano, DIAG_PLUGIN_KEY, iniciarHeatmap, obterHeatmap } from './diagnostico.js?v=labs140';
-import { lerZipSala, formatarZipParaMadames, previaZip, ZIP_LIMITES } from './zip-sala.js?v=labs140';
-import { montarPacoteMula, linhaLogMula } from './mula-contexto.js?v=labs140';
-import { registrarLedger } from './ledger-local.js?v=labs140';
-import { decisaoEsperaCota, textoRelogioCota, ateQuandoCotaMorta, textoDuracaoCota, ROTULO_COTA_MORTA } from './espera-cota.js?v=labs140';
-import { PADRAO_ECONOMIA, decisaoNadaMuda, lerOrcamentoDia, registrarChamadaDia, textoOrcamentoDia, preflightCapLocal, lerJanelaChamadas, registrarChamadaJanela, lerOrcamentosBolsos, lerOrcamentoBolso, registrarChamadaBolso, registrarChamadaComCapSerializado, lerChamadasPendentes, confirmarChamadaPendente, marcarChamadaSolicitada, reconciliarChamadasPendentes, textoChaveForaConversa, textoAvisoChave80, textoSemChaveLivreHoje, textoPausaUltimaHora, textoPausaMeioConversa, CAP_DIA_PADRAO, CAP_JANELA_PADRAO, normalizarTexto, palavrasRelevantes } from './fichinhas.js?v=labs140';
-import { instrucaoBatch, escolherBatch } from './batch-rodada.js?v=labs140';
-import { planejarConversa, outraEmpresaLivrePlano } from './planner.js?v=labs140';
-import { executarTentativa } from './executor.js?v=labs140';
-import { criarRecorderDebate } from './recorder.js?v=labs140';
-import { criarTransporteDom } from './transporte.js?v=labs140';
-import { consultarCotaServidor, provedorInformaCota } from './cota-servidor.js?v=labs140';
-import { criarProtocoloBenchmark, registroDebate, guardarRegistroDebate, lerHistoricoDebate, textoResumoDebate, enviarFeedbackAgregado, classificarDesperdicio, impressaoEntrada, BENCH_DEBATE_KEY } from './benchmark-debate.js?v=labs140';
-import { MODELOS_LOCAIS, MODELO_LOCAL_PADRAO, modeloLocalPorId, ehMadameLocal, agenteMadameLocal, detectarWebGPU, pedirPersistenciaCache, textoConfirmacaoDownload, criarClienteMadameLocal } from './madame-local.js?v=labs140';
-import { REPRISE_KEY } from './reprise.js?v=labs140';
-export const CHAT_VERSION='labs140';
+import { PROVIDERS, detectProvider, stripProviderHint, callProvider } from './escola.js?v=labs141';
+import { createVoxelWorld, setVoxel, drawVoxels, VOXEL_VIEW_DEFAULT, clampVoxelView, panVoxelView, zoomVoxelViewAt } from './voxel.js?v=labs141';
+import { IRC_TOPIC, IRC_STAFF_CHECKLIST, ircSetupCommands } from './irc.js?v=labs141';
+import { runBenchmark, benchmarkReportMarkdown } from './benchmark-madames.js?v=labs141';
+import { runSummarizer, summaryMarkdown, opcoesSumarizadora, identidadeMadame, marcarResumoAnterior, metricasResumo } from './sumarizadora.js?v=labs141';
+import { NVIDIA_MODELOS, buscarModelosNVIDIA, modeloNVIDIAConferido } from './nvidia-catalogo.js?v=labs141';
+import { coletarDiagnostico, diagHumano, DIAG_PLUGIN_KEY, iniciarHeatmap, obterHeatmap } from './diagnostico.js?v=labs141';
+import { lerZipSala, formatarZipParaMadames, previaZip, ZIP_LIMITES } from './zip-sala.js?v=labs141';
+import { montarPacoteMula, linhaLogMula } from './mula-contexto.js?v=labs141';
+import { registrarLedger } from './ledger-local.js?v=labs141';
+import { decisaoEsperaCota, textoRelogioCota, ateQuandoCotaMorta, textoDuracaoCota, ROTULO_COTA_MORTA } from './espera-cota.js?v=labs141';
+import { PADRAO_ECONOMIA, decisaoNadaMuda, lerOrcamentoDia, registrarChamadaDia, textoOrcamentoDia, preflightCapLocal, lerJanelaChamadas, registrarChamadaJanela, lerOrcamentosBolsos, lerOrcamentoBolso, registrarChamadaBolso, registrarChamadaComCapSerializado, lerChamadasPendentes, confirmarChamadaPendente, marcarChamadaSolicitada, reconciliarChamadasPendentes, textoChaveForaConversa, textoAvisoChave80, textoSemChaveLivreHoje, textoPausaUltimaHora, textoPausaMeioConversa, CAP_DIA_PADRAO, CAP_JANELA_PADRAO, normalizarTexto, palavrasRelevantes } from './fichinhas.js?v=labs141';
+import { instrucaoBatch, escolherBatch } from './batch-rodada.js?v=labs141';
+import { planejarConversa, outraEmpresaLivrePlano } from './planner.js?v=labs141';
+import { executarTentativa } from './executor.js?v=labs141';
+import { criarRecorderDebate } from './recorder.js?v=labs141';
+import { criarTransporteDom } from './transporte.js?v=labs141';
+import { consultarCotaServidor, provedorInformaCota } from './cota-servidor.js?v=labs141';
+import { criarProtocoloBenchmark, registroDebate, guardarRegistroDebate, lerHistoricoDebate, textoResumoDebate, enviarFeedbackAgregado, classificarDesperdicio, impressaoEntrada, BENCH_DEBATE_KEY } from './benchmark-debate.js?v=labs141';
+import { MODELOS_LOCAIS, MODELO_LOCAL_PADRAO, modeloLocalPorId, ehMadameLocal, agenteMadameLocal, detectarWebGPU, pedirPersistenciaCache, textoConfirmacaoDownload, criarClienteMadameLocal } from './madame-local.js?v=labs141';
+import { REPRISE_KEY } from './reprise.js?v=labs141';
+export const CHAT_VERSION='labs141';
 export const KEYS_STORE='sala-chat-keys-v1';
 
 export function parsePool(text){
@@ -554,6 +554,48 @@ export function suggestionUrl(version=CHAT_VERSION){
   encodeURIComponent(SUGGESTION_TITLE)+'&body='+encodeURIComponent(body);
 }
 
+// Dedup do ticket (labs141, auditoria da trava da labs138/140):
+// toque repetido não abre dois tickets idênticos (#1/#2), mas a
+// trava do sucesso NÃO é eterna — na labs140 ela nunca soltava e
+// quem voltava do GitHub (bfcache) ficava com o botão morto.
+// Regra: em voo barra; sucesso retém 30s e depois solta (timer +
+// relógio no pageshow/clique, porque timer congela no bfcache);
+// falha libera na hora pra tentar de novo. Duplicado dentro da
+// janela volta {duplicado:true} sem lançar — sem falso erro.
+export const TICKET_TRAVA_MS=30000;
+export function criarTravaTicket({agora=()=>Date.now(),
+ agendar=(fn,ms)=>setTimeout(fn,ms),cancelar=id=>clearTimeout(id),
+ aoMudar=()=>{}}={}){
+ let fase='livre',retidaAte=0,timer=null;
+ const avisar=()=>{try{aoMudar(fase);}catch{/* botão não manda na trava */}};
+ const liberar=()=>{fase='livre';retidaAte=0;
+  if(timer!==null){try{cancelar(timer);}catch{} timer=null;} avisar();};
+ const liberarSeExpirou=()=>{
+  if(fase==='retida'&&agora()>=retidaAte){liberar();return true;} return false;};
+ const agendarLiberacao=()=>{
+  const falta=retidaAte-agora();
+  if(falta<=0){liberar();return;}
+  try{timer=agendar(()=>{timer=null;
+   if(!liberarSeExpirou()&&fase==='retida')agendarLiberacao();},falta);}
+  catch{timer=null;/* relógio no clique/pageshow ainda solta */}};
+ return {
+  get fase(){return fase;},
+  get travada(){return fase==='em-voo'||(fase==='retida'&&agora()<retidaAte);},
+  liberarSeExpirou,
+  async executar(acao){
+   liberarSeExpirou();
+   if(fase!=='livre')return{ok:false,duplicado:true,fase};
+   fase='em-voo'; avisar();
+   let resultado;
+   try{resultado=await acao();}
+   catch(e){liberar();throw e;} // falha libera já, erro sobe pra tela
+   fase='retida'; retidaAte=agora()+TICKET_TRAVA_MS; avisar();
+   agendarLiberacao();
+   return{ok:true,duplicado:false,resultado};
+  },
+ };
+}
+
 // Benchmark/stress honesto: número medido neste aparelho, com
 // amostra declarada. Latência = chamada inteira (callProvider sem
 // streaming: NÃO é tempo-ao-primeiro-token). Tempo até primeiro
@@ -860,7 +902,7 @@ if(typeof document!=='undefined'){
   // Catálogo FreeLLMs labs63: todos os provedores, sem exceção.
   const sel=$('freellms-provider');
   if(sel){let FREELLMS_PROVIDERS=[],FREELLMS_URL='https://freellms.org/?free=1&nocard=1',freellmsById=()=>null;
-    const loadCat=async()=>{if(FREELLMS_PROVIDERS.length)return;const m=await import('./freellms-catalogo.js?v=labs140');FREELLMS_PROVIDERS=m.FREELLMS_PROVIDERS;FREELLMS_URL=m.FREELLMS_URL;freellmsById=m.freellmsById;for(const pr of FREELLMS_PROVIDERS){const o=document.createElement('option');o.value=pr.id;o.textContent=pr.name+' — '+pr.limit+' · rota/CORS não provados';sel.append(o);}sync();};
+    const loadCat=async()=>{if(FREELLMS_PROVIDERS.length)return;const m=await import('./freellms-catalogo.js?v=labs141');FREELLMS_PROVIDERS=m.FREELLMS_PROVIDERS;FREELLMS_URL=m.FREELLMS_URL;freellmsById=m.freellmsById;for(const pr of FREELLMS_PROVIDERS){const o=document.createElement('option');o.value=pr.id;o.textContent=pr.name+' — '+pr.limit+' · rota/CORS não provados';sel.append(o);}sync();};
     $('freellms')?.addEventListener('toggle',e=>{if(e.target.open)loadCat();});sel.addEventListener('focus',loadCat);
     const sync=()=>{const pr=freellmsById(sel.value);if(!pr)return;$('freellms-info').textContent=pr.name+': limite relatado '+pr.limit+'. '+(pr.endpoint?'Endereço OpenAI-compatível preenchido, CORS não provado.':'Sem endereço provado: cole a Base URL da página do modelo no catálogo.')+' Modelos de exemplo: '+pr.models.join(', ')+'. Qualquer outro modelo do catálogo: digite o ID.';
       $('freellms-model').value=pr.models[0]||'';$('freellms-base').value=pr.endpoint?pr.endpoint.replace(/\/chat\/completions$/,''):'';
@@ -1137,7 +1179,7 @@ if(typeof document!=='undefined'){
   restaurarChaves();bindAgentInputs();renderPool();
   $('keys').addEventListener('input',()=>{renderPool();salvarChaves();});
   if($('abrir-chaves'))$('abrir-chaves').onclick=abrirChaves;
-  if($('tutorial-chaves'))$('tutorial-chaves').addEventListener('toggle',async e=>{if(!e.target.open)return;try{const m=await import('./tutorial-chaves.js?v=labs140');m.montarTutorialChaves(document);}catch{const c=$('tutorial-chaves-lista');if(c)c.textContent='Tutorial não carregou. Recarregue a página e tente de novo.';}});
+  if($('tutorial-chaves'))$('tutorial-chaves').addEventListener('toggle',async e=>{if(!e.target.open)return;try{const m=await import('./tutorial-chaves.js?v=labs141');m.montarTutorialChaves(document);}catch{const c=$('tutorial-chaves-lista');if(c)c.textContent='Tutorial não carregou. Recarregue a página e tente de novo.';}});
   if($('abrir-tutorial'))$('abrir-tutorial').onclick=()=>{const m=$('mais-opcoes');if(m)m.open=true;const t=$('tutorial-google');if(t){t.open=true;t.scrollIntoView({block:'start'});}};
   if($('apagar-chaves'))$('apagar-chaves').onclick=()=>{
     if(!confirmar('Apagar todas as chaves guardadas neste aparelho?'))return;
@@ -1489,13 +1531,19 @@ if(typeof document!=='undefined'){
   iniciarHeatmap({bloqueado:()=>!!semGravar?.checked
     ||(diagPlugin&&!diagPlugin.checked)
     ||navigator.doNotTrack==='1'||navigator.globalPrivacyControl===true});
-  // labs140 (tickets #1/#2 idênticos): toque repetido enquanto o
-  // GitHub abre não dispara outro ticket; botão diz o que houve.
-  let ticketEmVoo=false;
+  // labs141 (tickets #1/#2 idênticos): dedup com trava de 30s
+  // pós-sucesso (criarTravaTicket); duplicado é ignorado sem
+  // falso erro, falha libera na hora, voltar do GitHub depois
+  // da janela reabilita o botão (pageshow + relógio).
+  const travaTicket=criarTravaTicket({aoMudar:fase=>{
+    for(const id of ['ticket','ticket-topo']){const b=$(id);if(b){
+      b.disabled=fase!=='livre';
+      b.textContent=fase==='em-voo'?'Abrindo o GitHub…'
+        :fase==='retida'?'Ticket já aberto — aguarde um pouco'
+        :'❌ Não funcionou? Clique aqui';}}}});
+  window.addEventListener('pageshow',()=>travaTicket.liberarSeExpirou());
   const enviarTicket=async()=>{
-    if(ticketEmVoo)return; ticketEmVoo=true;
-    for(const id of ['ticket','ticket-topo']){const b=$(id);if(b){b.disabled=true;b.textContent='Abrindo o GitHub…';}}
-    try{
+    try{ await travaTicket.executar(async()=>{
     const pluginLigado=!diagPlugin||diagPlugin.checked;
     const diag=pluginLigado?coletarDiagnostico({
       versao:CHAT_VERSION,
@@ -1509,8 +1557,7 @@ if(typeof document!=='undefined'){
       heatmap:obterHeatmap()}):null;
     const body=await ticketBody({log,userAgent:navigator.userAgent,semGravar:!!semGravar?.checked,diag});
     window.location.href=ticketUrl(body);
-    }catch{ ticketEmVoo=false;
-      for(const id of ['ticket','ticket-topo']){const b=$(id);if(b){b.disabled=false;b.textContent='❌ Não funcionou? Clique aqui';}}
+    });}catch{ // falha já liberou a trava: toque de novo funciona
       say('sistema','não deu pra abrir o ticket agora — toque de novo, nada foi enviado','sistema'); }
   };
   $('ticket').onclick=enviarTicket;
@@ -1679,7 +1726,7 @@ if(typeof document!=='undefined'){
    if(mt){try{mt.checked=localStorage.getItem('sala-musica-on')!=='0';}catch{}
     let music=null,musicP=null;
     const loadMusic=()=>{if(music||musicP||!mt.checked)return;const cn=navigator.connection;if(cn&&(cn.saveData||/^(slow-)?2g$/.test(cn.effectiveType||'')))return;
-      musicP=import('./musica.js?v=labs140').then(m=>{music=m.createMusic({bgMount:$('music')});music.setEnabled(mt.checked);}).catch(()=>{});};
+      musicP=import('./musica.js?v=labs141').then(m=>{music=m.createMusic({bgMount:$('music')});music.setEnabled(mt.checked);}).catch(()=>{});};
     mt.onchange=()=>{try{localStorage.setItem('sala-musica-on',mt.checked?'1':'0');}catch{}
       if(mt.checked)loadMusic();else music?.setEnabled(false);};
     if(mt.checked){const idle=window.requestIdleCallback||(f=>setTimeout(f,1200));idle(loadMusic);
@@ -1687,5 +1734,5 @@ if(typeof document!=='undefined'){
         for(const ev of['pointerdown','keydown'])window.removeEventListener(ev,first);};
       for(const ev of['pointerdown','keydown'])window.addEventListener(ev,first,{passive:true});}}}
   ligarMadameLocal(); renderPool(); render(); lines(); atualizarContador();
-  import('./atualizacao.js?v=labs140').then(m=>{m.restaurarRascunho();m.vigiarAtualizacao();}).catch(()=>{});
+  import('./atualizacao.js?v=labs141').then(m=>{m.restaurarRascunho();m.vigiarAtualizacao();}).catch(()=>{});
 }

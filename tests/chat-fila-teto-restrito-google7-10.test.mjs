@@ -97,14 +97,14 @@ const storeMock = () => { const m = new Map(); return {
   assert.equal(a, b, 'duplicado idêntico detectável pelo hash');
   assert.equal((await verificarTicket({ body: a })).ok, true, 'ticket íntegro verifica');
   const src = readFileSync('assets/chat.js', 'utf8');
-  assert.ok(src.includes('ticketEmVoo') && src.includes('Abrindo o GitHub'));
+  assert.ok(src.includes('criarTravaTicket') && src.includes('Abrindo o GitHub'));
 }
 
 // 7) README: só os 2 blocos reais corrigidos, sem versão velha atual.
 {
   const readme = readFileSync('README.md', 'utf8');
   assert.ok(!readme.includes('1.1.192') && !readme.includes('?v=labs114'));
-  assert.ok(readme.includes('1.1.204') && readme.includes('?v=labs140'));
+  assert.ok(readme.includes('1.1.204') && readme.includes('?v=labs141'));
 }
 
 console.log('chat-fila-teto-restrito-google7-10: ok');
