@@ -11,7 +11,7 @@ import { planejarConversa } from '../assets/planner.js';
 // chat.html = todo ?v= de js/html. Sem labs108 residual.
 const sw = readFileSync('sw.js', 'utf8');
 const version = sw.match(/const VERSION='(labs\d+)'/)?.[1];
-assert.equal(version, 'labs142');
+assert.equal(version, 'labs143');
 assert.equal(CHAT_VERSION, version);
 const chatHtml = readFileSync('chat.html', 'utf8');
 assert.ok(!chatHtml.includes('labs108'), 'chat.html ainda cita labs108');
@@ -34,10 +34,10 @@ assert.ok(!readme.includes('1.1.192'), 'README ainda cita Tradutor 1.1.192');
 assert.ok(!readme.includes('?v=labs114'), 'README ainda cita ?v=labs114 como atual');
 assert.ok(readme.includes('1.1.204'), 'README sem a linha atual do Tradutor');
 assert.ok(/1\.1\.204[^.]*campo[^.]*pendente/i.test(readme), 'README finge campo do Tradutor');
-assert.ok(readme.includes('labs142'));
+assert.ok(readme.includes('labs143'));
 const readmeEn = readFileSync('README.en.md', 'utf8');
 assert.ok(!/labs137/.test(readmeEn), 'README.en ainda cita labs137');
-assert.ok(readmeEn.includes('labs142'));
+assert.ok(readmeEn.includes('labs143'));
 
 // 3) Tickets #4-#7: 403 genérico do provedor é auth e sai da fila na
 // 1ª falha (antes: regex só tinha 401/forbidden e o status era

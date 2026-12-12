@@ -1,7 +1,7 @@
 # STATUS — local × publicada × campo (Sala de Agentes e Tradutor)
 
 Versão: 1
-Atualizado: 2026-12-12 America/Sao_Paulo (frente Sala labs142; fetch da versão publicada pendente)
+Atualizado: 2026-12-12 America/Sao_Paulo (frente Sala labs143; fetch da versão publicada pendente)
 Responsável pela decisão: Gustavo. Nenhuma IA manda parar o projeto.
 
 Regra-mãe: **nenhuma resposta técnica cita versão sem apontar esta linha.**
@@ -14,7 +14,7 @@ Canal estável decidido pelo Gustavo em 11/12/2026 15:58 -03 não preenche a col
 
 | Frente | Local (versão + hash do arquivo de versão) | Publicada (versão lida por fetch da URL pública) | Campo (data, aparelho, resultado) |
 |---|---|---|---|
-| Sala de Agentes | `labs142` — `assets/chat.js` sha256 `7e65cf566efa1faefd24ff575e5555c3d2c6783c351331b4ccd483a637767ee9` | **não lida por fetch de texto** em 2026-12-11 16:33 UTC: `https://gucras0.github.io/sala-de-agentes/chat.html` respondeu, mas a string de versão não aparece no texto extraído (ela vive no JS). Relato anterior de publicação: labs133 — relato, não fetch. | não — moto g15 pendente para labs142 |
+| Sala de Agentes | `labs143` — `assets/chat.js` sha256 `81e4927225fec4cc92b6a28b8e24e205f8401ba7e6f4a09f3617135d04dac17c` | **não lida por fetch de texto** em 2026-12-11 16:33 UTC: `https://gucras0.github.io/sala-de-agentes/chat.html` respondeu, mas a string de versão não aparece no texto extraído (ela vive no JS). Relato anterior de publicação: labs133 — relato, não fetch. | não — moto g15 pendente para labs143 |
 | Tradutor | `1.1.192` — `assets/basico.js` sha256 `20d2b76a7964515988e4ea894a87b2a6df53ddd946f38008c70c338b7a3f873a` | **não lida por fetch de texto** em 2026-12-11 16:33 UTC: `https://gucras0.github.io/Tradutor-ccxp-pax-tokyogameshow-vibecods/` respondeu (com "Ledger opt-in" na tela), mas a string `1.1.x` não aparece no texto extraído. Relato anterior: 1.1.191 publicada / Pages servindo 1.1.185 em conferência anterior — relatos conflitantes, nenhum é fetch da versão. | não — moto g15 pendente para 1.1.192 estável |
 
 ## Como atualizar (nunca de memória)
