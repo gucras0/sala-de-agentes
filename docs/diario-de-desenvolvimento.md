@@ -2157,3 +2157,17 @@ Patches 1/2/3/5 com antes que não bate no código real não foram aplicados; es
 ## 12/12/2026 — Patches refeitos auditados (registro cruzado)
 
 Patch2 guardado p/ Frente 2; Patch5 roadmap Tradutor atualizado 1.1.203/tickets 20; Patch4 Sala README labs87 não encontrado, 1.1.192/?v=labs114 existem, só Frente Sala. Sala sem mudança de função; nenhum ticket fechado sem prova/ok.
+
+## 12/12/2026 — Tradutor 1.1.204 auto-pausa do aparelho (registro cruzado)
+
+Ordem do Gustavo: o site para sozinho quando o aparelho sofre. Tradutor ganhou guarda honesta: PressureObserver onde existir (Compute Pressure, Chrome 125+ desktop, developer.chrome.com/docs/web-platform/compute-pressure; serious alivia, critical pausa), fallback Android por degradação medida no OCR/tradução local, sem fingir temperatura no Moto G15. Pausa limpa, pronto guardado, Retomar sem refazer. Sala sem mudança de função nesta frente; nenhum ticket fechado sem prova/ok.
+
+## 12/12/2026 — Frente Sala labs138: fonte única de versão + tickets #1–#7 auditados
+
+Problema: chat.html:269 dizia "Sala de Agentes labs108" acima de "Versão estável labs137"; README citava Tradutor 1.1.192 e "Site ?v=labs114" como atual; ci-local só conferia ?v=labsN em js/html. Tickets Sala #1–#7 lidos no GitHub (todos abertos, nenhum fechado): #1/#2 idênticos (labs76), #3 labs76, #4–#7 labs79–82 com auth/CORS repetindo e teto 6/6 comido por erro.
+
+Decisão/correção: backup tar em ~/workspace/backups antes de mexer. Teste novo `tests/chat-frente-sala-labs138.test.mjs` vermelho primeiro (labs137≠labs138, labs108, README velho, 403 genérico sem bloqueio, ticket sem trava), verde depois. Fonte única labs138: sw.js VERSION, CHAT_VERSION, rodapé único do chat.html (sem labs108), todo ?v=labs138 em js/html, README.md/README.en.md labs138, Tradutor 1.1.192→linha atual 1.1.204 com campo pendente dito (sem fingir validação), ?v=labs114→?v=labs138. ci-local ganhou guard "fonte única: rodapé/README sem versão velha como atual" barrando rodapé divergente, ?v= velho no README e Tradutor 1.1.192 como atual. campo/STATUS.md atualizado labs138 + sha256 real do chat.js, campo moto g15 pendente.
+
+Auditoria #1–#7 em código, só defeito real provado corrigido: (1) auth/CORS fora da fila na 1ª falha — defeito real: 403 genérico ("respondeu 403. Confira a chave") não casava a regex (só 401/forbidden) e o catch descartava e.status; agora classeErroBloqueante(mensagem,status) trata 401/403 como auth e o catch passa e.status; 429/5xx seguem sem bloquear. (2) Teto maxcalls exato conferido por mock (8 madames, teto 6 → 6 planejadas; teto 1 → 1) — já estava certo, sem mexer. (3) Pending intacto — nada tocado em fichinhas/pending nesta frente. (4) Erro em pt simples: auth vira "chave recusada pela empresa — confira ou troque a chave dela" antes do detalhe sanitizado. (5) Ticket duplicado: trava ticketEmVoo + botão "Abrindo o GitHub…" desabilitado; falha reabilita com aviso simples, nada enviado fingido. Sem Minetest/IRC/modelo local misturados; nenhuma chave/conversa/pending/modelo apagado.
+
+Testes: mock vermelho→verde; CI completo `node ci-local.mjs` verde (sintaxe, qualidade 23, suíte inteira, versão única, guard novo, CSP, soberania, hash qualidade). Limite honesto: campo moto g15 frio pendente (rodapé labs138, conversa com chave recusada saindo da fila, ticket um toque); nenhum ticket #1–#7 fechado sem prova de campo e ok do Gustavo. AGPL sem venda.

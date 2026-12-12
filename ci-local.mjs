@@ -37,6 +37,26 @@ step('versão única index x assets', () => {
     }
   }
 });
+step('fonte única: rodapé/README sem versão velha como atual', () => {
+  const sw = readFileSync('sw.js', 'utf8');
+  const v = sw.match(/const VERSION='(labs\d+)'/)?.[1];
+  if (!v) throw new Error('sw.js sem VERSION labsN');
+  const chat = readFileSync('chat.html', 'utf8');
+  const rodape = [...chat.matchAll(/Sala de Agentes (labs\d+)/g)].map(x => x[1]);
+  if (rodape.length !== 1 || rodape[0] !== v)
+    throw new Error(`rodapé chat.html ${rodape.join(',')||'ausente'} != sw ${v}`);
+  if (!chat.includes('Versão estável ' + v + '.'))
+    throw new Error('chat.html sem "Versão estável ' + v + '"');
+  for (const f of ['README.md', 'README.en.md']) {
+    const text = readFileSync(f, 'utf8');
+    if (!text.includes(v)) throw new Error(f + ' sem a versão atual ' + v);
+    for (const m of text.matchAll(/\?v=(labs\d+)/g))
+      if (m[1] !== v) throw new Error(`${f} cita ?v=${m[1]} como atual, atual é ${v}`);
+  }
+  const readme = readFileSync('README.md', 'utf8');
+  if (/Tradutor[^\n]*1\.1\.192|versão 1\.1\.192/.test(readme))
+    throw new Error('README cita Tradutor 1.1.192 como atual');
+});
 step('CSP mínima do navegador', () => {
   const index = readFileSync('index.html', 'utf8');
   for (const need of ["object-src 'none'", "base-uri 'self'", "form-action 'self'", "'wasm-unsafe-eval'", 'worker-src'])

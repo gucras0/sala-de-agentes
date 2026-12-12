@@ -56,7 +56,7 @@ const src=readFileSync(new URL('../assets/chat.js',import.meta.url),'utf8');
 assert.ok(src.includes('const bloqueiosSessao=new Map();'));
 assert.ok(src.includes('fora desta rodada, sem gastar chamada'));
 assert.ok(src.includes('pulada sem gastar chamada'));
-assert.ok(src.includes('registrarBloqueio(bloqueiosSessao,k,e.message)'));
+assert.ok(src.includes('registrarBloqueio(bloqueiosSessao,k,e.message,e.status)'));
 assert.ok(src.includes('bloqueiosSessao.clear()'));
 assert.ok(src.includes('fica fora das próximas chamadas desta sessão até trocar a chave'));
 assert.ok(!src.includes("localStorage.setItem('sala-bloqueios"));

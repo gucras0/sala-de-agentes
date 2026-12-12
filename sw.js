@@ -2,7 +2,7 @@
 // compara os bytes de sw.js a cada abertura; mudou a versão aqui,
 // ele instala o worker novo sozinho. Registro com ?v=<velha> fazia a
 // página velha procurar só o worker velho, pra sempre.
-const VERSION='labs137';
+const VERSION='labs138';
 const V=`sala-agentes-${VERSION}`;
 // Pré-cache só do caminho crítico da tela única. Antes eram
 // os 37 dicionários (~400 KB) + todos os módulos na instalação,
