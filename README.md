@@ -38,7 +38,7 @@ Baixar para o computador: Linux .deb (Synaptic/apt) · openSUSE/Fedora .rpm · W
 
 Software pronto. Comunidade: testem e contem o que quebrou (aparelho + passo onde parou). Doem no Patreon: https://www.patreon.com/c/rubikscubehumanrights — a IA custa dois pianos por mês. 🎵 Rubik's Cube Human Rights
 
-[Documentação completa](docs/README.md) · [Divulgação estável](docs/divulgacao-estavel.md) · [Replay das IAs no Minecraft](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1) · [Doar no Patreon](https://www.patreon.com/c/rubikscubehumanrights) · [Rubik's Cube Human Rights](https://humanrights.bio.link/)
+[Documentação completa](docs/README.md) · [Divulgação estável](docs/divulgacao-estavel.md) · [Roadmap — aplicado e falta](https://github.com/gucras0/Tradutor-ccxp-pax-tokyogameshow-vibecods/blob/main/docs/roadmap-aplicado-e-falta-20261212.md) · [Replay das IAs no Minecraft](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1) · [Doar no Patreon](https://www.patreon.com/c/rubikscubehumanrights) · [Rubik's Cube Human Rights](https://humanrights.bio.link/)
 
 ## Escolha sua versão
 
