@@ -294,6 +294,9 @@ export function reconciliarChamadasPendentes(store,{agora=Date.now()}={}){
 }
 export function confirmarChamadaPendente(store,id){
   const lista=lerChamadasPendentes(store);
+  // labs139: sem-desfecho é permanente — confirmação tardia não
+  // apaga o registro nem subtrai contador (gasto presumido fica).
+  if(lista.find(x=>x.id===id)?.estado==='sem-desfecho')return false;
   const nova=lista.filter(x=>x.id!==id);
   if(nova.length===lista.length)return false;
   try{store?.setItem(PENDENTES_KEY,JSON.stringify(nova));}catch{return false;}

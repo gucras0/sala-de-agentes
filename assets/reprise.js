@@ -14,6 +14,8 @@ export function sanitizeReprise(text){
     .replace(/(?:gsk_|gh[pousr]_|github_pat_|xai-|nvapi-|pplx-|hf_|LLM_\d+_)[\w-]{10,}/g,'[chave apagada]')
     .replace(/Bearer\s+[\w.-]{10,}/gi,'Bearer [chave apagada]')
     .replace(/([?&](?:api[_-]?key|key|token|secret|password|passwd|auth|access_token)=)[^&\s]+/gi,'$1[chave apagada]')
+    .replace(/\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b/gi,'[id removido]')
+    .replace(/\b\d{9,}\b/g,'[id removido]')
     .replace(/\b[\w.+-]+@[\w-]+\.[\w.]+\b/g,'[e-mail removido]')
     .replace(/\b\d{3}\.?\d{3}\.?\d{3}-?\d{2}\b/g,'[documento removido]')
     .replace(/(?:\+?55[\s-]?)?(?:\(?\d{2}\)?[\s-]?)?9?\d{4}[- ]\d{4}\b/g,'[telefone removido]');
@@ -33,9 +35,10 @@ export function prepararReprise(log){
   return (Array.isArray(log)?log:[])
     .filter(m=>m&&m.kind!=='sistema'&&m.kind!=='system'&&String(m.text||'').trim())
     .slice(-100)
-    .map(m=>({author:cortarTexto(sanitizeReprise(m.author),60)||'madame',
-      text:cortarTexto(sanitizeReprise(m.text),4000),
-      kind:['ia','ai','assistant'].includes(m.kind)?'ia':'humano'}));
+    .map(m=>{const kind=['ia','ai','assistant'].includes(m.kind)?'ia':'humano';
+      // labs139: apelido humano é dado pessoal, não entra na reprise.
+      return {author:kind==='ia'?(cortarTexto(sanitizeReprise(m.author),60)||'madame'):'pessoa',
+      text:cortarTexto(sanitizeReprise(m.text),4000),kind};});
 }
 // Ritmo humano: fala curta espera pouco, longa um pouco mais.
 export function ritmoMs(text){

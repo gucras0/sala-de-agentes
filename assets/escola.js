@@ -1,5 +1,5 @@
 let qualidadeP=null;
-function loadQualidade(){if(!qualidadeP)qualidadeP=import('./qualidade.js?v=labs138');return qualidadeP;}
+function loadQualidade(){if(!qualidadeP)qualidadeP=import('./qualidade.js?v=labs139');return qualidadeP;}
 // Simples: barata; difícil: forte; falha/curta sobe de sala.
 export const PROVIDERS = {
   gemini:{name:'Google Gemini',api:'gemini',chatUrl:'https://gemini.google.com/app',tiers:{cheap:'gemini-2.5-flash-lite',mid:'gemini-3.5-flash-lite',strong:'gemini-3.8-flash'},cost:{cheap:1,mid:3,strong:12}},
@@ -192,6 +192,7 @@ async function browserCall(name,F,url,opts){
   const espaco=/^https?:\/\/(localhost|127\.)/i.test(url)?'loopback':(/^http:\/\/(192\.168\.|10\.|172\.(1[6-9]|2\d|3[01])\.)/.test(url)?'local':null);//Chrome LNA
   try{return await F(url,espaco?{...opts,targetAddressSpace:espaco}:opts);}
   catch(e){
+    if(e?.name==='AbortError')throw e; // Parar≠CORS
     if(/timeout|demorou/i.test(e?.message||''))throw e;
     const lan=espaco==='local';
     throw new Error(`${name} não respondeu do navegador (conexão ou bloqueio CORS).${lan?' Confira mesmo Wi-Fi, servidor na rede local, CORS pra Sala e permissão do navegador; senão localhost ou https local.':''}`);
@@ -364,7 +365,8 @@ async function runSchoolInner({task,code='',difficulty,keys={},models={},endpoin
       if(answer.trim()){shortModels.add(c.model);
         if(c.tier==='strong')break;}
     }catch(e){attempts.push({...c,ok:false,error:String(e.message||e),status:e.status||null,ms:Date.now()-attemptT0});
-      if([401,403,429].includes(e.status))dead.add(c.provider);
+      // auth/CORS: 1ª falha sai
+      if([401,403,429].includes(e.status)||/não respondeu do navegador|CORS|failed to fetch/i.test(e.message||''))dead.add(c.provider);
       onEvent({type:'error',...c,error:String(e.message||e)});}
     if(i+1<candidates.length){trace.push('handoff');onEvent({type:'handoff',from:c,to:candidates[i+1],difficulty:diff});}
   }
