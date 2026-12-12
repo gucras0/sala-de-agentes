@@ -2111,3 +2111,21 @@ Correções registradas: "nada novo" externo não é prova; mock sem rede não v
 ## 12/12/2026 — Tradutor 1.1.199: auditoria Google, 3 defeitos do final (registro cruzado)
 
 - Reparo final sem repetir provedor morto por CORS/auth (`keyStats`/`onKeyFailure`, reserva viva, `maxRetries: 0`, teto 3 tentativas, serial, erro sistêmico sobe); sem dispatch duplicado com reserva, `jobId` + trava em voo; progresso do reparo 91–94% com `fixIndex`/`fixTotal`, checkpoint agrupado no fim da rodada; gasto sem "tokens tokens". Teste `auditoria-google-11199` vermelho→verde, mocks 9/9, CI local completo verde. Commits Tradutor `131c5b77869b8b782b1a5cb61f63c03e0d932bab` + `9885cdf669145738d013a150d8763ba7160c7cc5`. Campo frio pendente, Cópia progresso antes, nunca limpar dados do site.
+
+## Campo Tradutor — voltou versão anterior e gasto ao retomar download pausado (12/12/2026, registro cruzado)
+
+Registro cruzado do Tradutor. Gustavo relatou às 09:45: "Ó, agora deu problema, é, quando voltou ali, eu pausei o download, quando voltou, ele ele voltou para uma versão anterior do site, acho, alguma coisa assim, e começou, voltou a gastar um milhão de tokens para traduzir o livro."
+
+Relato de campo sem prova ainda: versão anterior é percepção dele ("acho"); "um milhão de tokens" é fala sobre gasto grande, não número medido. Versão servida, gasto real, progresso/pending e retradução de partes prontas não conferidos. Hipóteses a auditar (cache/service worker, Retomar, pending) não são causa provada.
+
+Próximo passo seguro: parar o gasto se ainda rodar, nunca limpar dados do site, salvar "Cópia progresso" se der, retomar só com aparelho frio e rodapé conferido. Sala sem mudança de função; só registro cruzado. Sem bump/publicação nesta entrada.
+
+## Campo Tradutor — extração reaproveitou cache das 301 páginas (12/12/2026, registro cruzado)
+
+Registro cruzado do Tradutor. Log colado pelo Gustavo às 09:46:07, depois do relato de pausa/volta com percepção de versão anterior e gasto grande: `[09:46:07] ⏱ tempo de extração cache: abrir 0ms · texto 0ms · layout 0ms · arte/fontes 0ms · total 313ms · 301 páginas · cache (sem reextrair)`.
+
+A linha prova só que a extração das 301 páginas veio do cache local em 313 ms, sem reextrair; pelo menos esse cache sobreviveu à pausa/volta. Não prova versão servida, reconhecimento das 88 partes/checkpoint/pending, retradução ou gasto real, causa da percepção de versão anterior, fim do processo ou PDF. Próximo passo seguro: parar gasto se rodar, nunca limpar dados do site, salvar "Cópia progresso" se der, retomar só com aparelho frio e rodapé conferido. Sala sem mudança de função; só registro cruzado. Sem bump/publicação nesta entrada.
+
+## 12/12/2026 — Frente 1 tickets 1.1.200
+
+Problema #68/#59/#57/#58: volta de versão, Retomar menor e regasto. Decisão: sw cache atual primeiro; guardas monotônicas em ocr-rota.js; OCR pula parte pronta; divisão diferente para antes de gastar. IDB/flush já existiam. Teste frente1 vermelho→verde; CI a conferir. Limite: campo frio, nenhum ticket fechado.
