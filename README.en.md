@@ -8,13 +8,13 @@
 
 AGPL-3.0-or-later license · 37 languages · stable version labs143 · open source
 
-## [▶ Use it now](https://gucras0.github.io/sala-de-agentes/)
+## [▶ Use it now](https://gucras0.github.io/sala-de-agentes/chat.html)
 
 1. Write the task or add books.
 2. Paste your AI key (optional — it stays only in this tab).
 3. Send it and see the answer; report card, exam and graduation live in More options.
 
-## 📖 Google tutorial — the madames' room on your phone (labs87)
+## 📖 Google tutorial — the madames' room on your phone (labs143)
 
 1. **Free Google key, no card:** open [aistudio.google.com/apikey](https://aistudio.google.com/apikey) → sign in with your Google account → **Get API key** → **Create API key** → copy it (starts with `AIza` or `AQ.`) → paste it into the **Madame Gemini API** field in the [Room](https://gucras0.github.io/sala-de-agentes/chat.html). Never paste a key into a ticket or chat.
 2. **More madames:** Groq, SambaNova, OpenRouter, GitHub Models, Cloudflare, NVIDIA GLM trial and all 24 no-card catalog providers — always get the key on each company's official site, paste it in her field. Empty field = she does not join; the Claude family API is paid.
@@ -36,9 +36,9 @@ Full step-by-step tutorial (pt-BR): [docs/tutorial-google-sala-madames.md](docs/
 
 Download for your computer: Linux .deb (Synaptic/apt) · openSUSE/Fedora .rpm · Windows .zip · macOS .app — details in [desktop/README.md](desktop/README.md). Android/iOS: use it in the browser, no install.
 
-Finished software. Community: test it and tell us what broke (device + the step where it stopped). Donate on Patreon: https://www.patreon.com/c/rubikscubehumanrights — the AI costs two pianos a month. 🎵 Rubik's Cube Human Rights
+Published for community testing; cold-phone field proof, an outside person using it without help, and full Android validation are not yet proven. Community: test it and tell us what broke (device + the step where it stopped). Donate on Patreon: https://www.patreon.com/RubiksCubeHumanRights — the AI costs two pianos a month. 🎵 Rubik's Cube Human Rights
 
-[Full documentation](docs/README.md) · [Watch the AIs replay in Minecraft](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1) · [Donate on Patreon](https://www.patreon.com/c/rubikscubehumanrights) · [Rubik's Cube Human Rights](https://humanrights.bio.link/)
+[Full documentation](docs/README.md) · [Watch the AIs replay in Minecraft](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1) · [Donate on Patreon](https://www.patreon.com/RubiksCubeHumanRights) · [Rubik's Cube Human Rights](https://humanrights.bio.link/)
 
 ## Choose your version
 
@@ -46,10 +46,10 @@ Two options, with no function changed in this round:
 
 | Option | Where | Who it is for |
 |---|---|---|
-| **Current version** (`main` branch, this page, `labs143 stable`) | [Use it now on the site](https://gucras0.github.io/sala-de-agentes/) · [main branch](https://github.com/gucras0/sala-de-agentes/tree/main) | Anyone who wants to use it today: this is the version GitHub Pages serves |
+| **Current version** (`main` branch, this page, `labs143 stable`) | [Use it now on the site](https://gucras0.github.io/sala-de-agentes/chat.html) · [main branch](https://github.com/gucras0/sala-de-agentes/tree/main) | Anyone who wants to use it today: this is the version GitHub Pages serves |
 | **Experimental** (`experimental` branch) | [experimental branch on GitHub](https://github.com/gucras0/sala-de-agentes/tree/experimental) | Anyone who wants to test what is being born: **it may break**, run it locally or from a package; Pages serves a single branch, so it does not switch inside the page. It starts identical to the current version and diverges from there |
 
-The Classroom follows the RPG Book Translator, which is at version 1.1 in development with a many-languages menu (386 counted selectable languages, an estimate before spending your key, one ZIP with one PDF per language), live AI work view (timer, ETA ranges, real-log terminal and page preview) and interface-language expansion in waves: [Translator](https://github.com/gucras0/Tradutor-ccxp-pax-tokyogameshow-vibecods). Every change in both projects is recorded step by step, in Portuguese and English, in the [development diary](https://github.com/gucras0/Tradutor-ccxp-pax-tokyogameshow-vibecods/blob/main/docs/diario-de-desenvolvimento.md). **Decision of 2026-12-08: the school leaves the Translator and the Classroom stays separate, with its own school here** — training, exams, report card and graduation live on this site, independent of the Translator; **Minetest/voxel also leave the Translator: Classroom, Minecraft and Minetest stay separate here**, with voxel optional and OFF on every open, never blocking the main screen; the history of when the two moved together stays recorded, not erased. While in development, new texts are written in Portuguese and English only; the full translation into the 37 languages arrives all at once at the “we close the product” ritual — that is why this README and the Portuguese one have this section and the other 35 do not yet.
+The Classroom follows the RPG Book Translator, which is at current version 1.1.218 (cold-phone field proof still pending, no pretending it is validated; Translator ticket #76 remains open) with a many-languages menu (386 counted selectable languages, an estimate before spending your key, one ZIP with one PDF per language), live AI work view (timer, ETA ranges, real-log terminal and page preview) and interface-language expansion in waves: [Translator](https://github.com/gucras0/Tradutor-ccxp-pax-tokyogameshow-vibecods). Every change in both projects is recorded step by step, in Portuguese and English, in the [development diary](https://github.com/gucras0/Tradutor-ccxp-pax-tokyogameshow-vibecods/blob/main/docs/diario-de-desenvolvimento.md). **Decision of 2026-12-08: the school leaves the Translator and the Classroom stays separate, with its own school here** — training, exams, report card and graduation live on this site, independent of the Translator; **Minetest/voxel also leave the Translator: Classroom, Minecraft and Minetest stay separate here**, with voxel optional and OFF on every open, never blocking the main screen; the history of when the two moved together stays recorded, not erased. While in development, new texts are written in Portuguese and English only; the full translation into the 37 languages arrives all at once at the “we close the product” ritual — that is why this README and the Portuguese one have this section and the other 35 do not yet.
 
 ## The pitch
 
@@ -63,7 +63,7 @@ Beside it, the **Agent Classroom**: several AIs in one room, the cheap one doing
 
 This is not a startup demo. It's finished, tested, published, and already in community hands, with jazz from the Rubik's Cube Human Rights band playing underneath. Language is old domination. PDF in, book out — to print, and face colonialism.
 
-The AI costs two pianos a month. Help us keep it playing: https://www.patreon.com/c/rubikscubehumanrights
+The AI costs two pianos a month. Help us keep it playing: https://www.patreon.com/RubiksCubeHumanRights
 
 I made this translator so no one had to be strangled for a book translation. Happened to me in 2009. Can happen to you.
 
@@ -87,7 +87,7 @@ In the school, one AI trains another on your content: the strong one corrects th
 One field only, one key at a time: the company is detected from the key's format. Pasting another key adds another company. Watson opens the Project ID field; Cloudflare opens the Account ID. Keys stay only in this tab, never stored or sent to us; the task goes straight from your browser to the chosen AI and statistics stay on your device.
 
 - Music: Rubik's Cube Human Rights
-- Patreon: https://www.patreon.com/c/rubikscubehumanrights
+- Patreon: https://www.patreon.com/RubiksCubeHumanRights
 - https://humanrights.bio.link/
 
 A Rubik's Cube Human Rights project. Open source AGPL-3.0-or-later (© 2026 Rubik's Cube Human Rights). **Support buys no advantage:** no paid tier, no locked feature, nothing for sale — supporters and non-supporters use the same code with the same AGPL rights.

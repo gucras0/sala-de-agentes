@@ -8,13 +8,13 @@
 
 Licença AGPL-3.0-or-later · 37 línguas · versão estável labs143 · código aberto
 
-## [▶ Usar agora](https://gucras0.github.io/sala-de-agentes/)
+## [▶ Usar agora](https://gucras0.github.io/sala-de-agentes/chat.html)
 
 1. Escreva a tarefa ou adicione livros.
 2. Cole sua chave de IA (opcional — fica só nesta aba).
 3. Mande e veja a resposta; boletim, prova e formatura ficam em Mais opções.
 
-## 📖 Tutorial do Google — Sala das madames no celular (labs87)
+## 📖 Tutorial do Google — Sala das madames no celular (labs143)
 
 1. **Chave grátis do Google, sem cartão:** abra [aistudio.google.com/apikey](https://aistudio.google.com/apikey) → entre com sua conta Google → **Get API key** → **Create API key** → copie (começa com `AIza` ou `AQ.`) → cole no campo **API Madame Gemini** da [Sala](https://gucras0.github.io/sala-de-agentes/chat.html). Nunca cole chave em ticket ou chat.
 2. **Mais madames:** Groq, SambaNova, OpenRouter, GitHub Models, Cloudflare, NVIDIA GLM trial e os 24 provedores do catálogo grátis sem cartão — chave sempre no site oficial de cada empresa, no campo dela. Campo vazio não entra; família Claude é API paga.
@@ -36,9 +36,9 @@ Tutorial completo, passo a passo: [docs/tutorial-google-sala-madames.md](docs/tu
 
 Baixar para o computador: Linux .deb (Synaptic/apt) · openSUSE/Fedora .rpm · Windows .zip · macOS .app — detalhes em [desktop/README.md](desktop/README.md). Android/iOS: usar no navegador, sem instalar.
 
-Software pronto. Comunidade: testem e contem o que quebrou (aparelho + passo onde parou). Doem no Patreon: https://www.patreon.com/c/rubikscubehumanrights — a IA custa dois pianos por mês. 🎵 Rubik's Cube Human Rights
+Publicado para a comunidade testar; campo frio, pessoa de fora e validação completa no Android ainda não provados. Comunidade: testem e contem o que quebrou (aparelho + passo onde parou). Doem no Patreon: https://www.patreon.com/RubiksCubeHumanRights — a IA custa dois pianos por mês. 🎵 Rubik's Cube Human Rights
 
-[Documentação completa](docs/README.md) · [Divulgação estável](docs/divulgacao-estavel.md) · [Roadmap — aplicado e falta](https://github.com/gucras0/Tradutor-ccxp-pax-tokyogameshow-vibecods/blob/main/docs/roadmap-aplicado-e-falta-20261212.md) · [Replay das IAs no Minecraft](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1) · [Doar no Patreon](https://www.patreon.com/c/rubikscubehumanrights) · [Rubik's Cube Human Rights](https://humanrights.bio.link/)
+[Documentação completa](docs/README.md) · [Divulgação estável](docs/divulgacao-estavel.md) · [Roadmap — aplicado e falta](https://github.com/gucras0/Tradutor-ccxp-pax-tokyogameshow-vibecods/blob/main/docs/roadmap-aplicado-e-falta-20261212.md) · [Replay das IAs no Minecraft](https://gucras0.github.io/sala-de-agentes/minecraft/replay.html?play=1) · [Doar no Patreon](https://www.patreon.com/RubiksCubeHumanRights) · [Rubik's Cube Human Rights](https://humanrights.bio.link/)
 
 ## Escolha sua versão
 
@@ -46,10 +46,10 @@ Duas opções, sem mudar função nenhuma nesta rodada:
 
 | Opção | Onde | Para quem |
 |---|---|---|
-| **Versão atual** (branch `main`, esta página, `labs143` estável) | [Usar agora no site](https://gucras0.github.io/sala-de-agentes/) · [branch main](https://github.com/gucras0/sala-de-agentes/tree/main) | Quem quer usar hoje: é a versão que o GitHub Pages serve |
+| **Versão atual** (branch `main`, esta página, `labs143` estável) | [Usar agora no site](https://gucras0.github.io/sala-de-agentes/chat.html) · [branch main](https://github.com/gucras0/sala-de-agentes/tree/main) | Quem quer usar hoje: é a versão que o GitHub Pages serve |
 | **Experimental** (branch `experimental`) | [branch experimental no GitHub](https://github.com/gucras0/sala-de-agentes/tree/experimental) | Quem quer testar o que está nascendo: **pode quebrar**, roda local ou pelo pacote; o Pages serve um branch só, então não troca dentro da página. Nasce igual à versão atual e diverge daí em diante |
 
-A Sala acompanha o Tradutor de Livros RPG, que está na linha atual 1.1.204 (campo no aparelho ainda pendente, sem fingir validação) com menu de várias línguas (386 línguas selecionáveis contadas, estimativa antes de gastar a chave, um ZIP com um PDF por língua), IA trabalhando ao vivo (timer, ETA em faixa, terminal de logs reais e prévia da página) e expansão das línguas de interface em ondas: [Tradutor](https://github.com/gucras0/Tradutor-ccxp-pax-tokyogameshow-vibecods). Cada alteração dos dois projetos fica registrada passo a passo, em português e inglês, no [diário de desenvolvimento](https://github.com/gucras0/Tradutor-ccxp-pax-tokyogameshow-vibecods/blob/main/docs/diario-de-desenvolvimento.md). **Decisão de 08/12/2026: a escola sai do Tradutor e a Sala continua separada, com a escola dela aqui** — treino, prova, boletim e formatura moram neste site, sem depender do Tradutor; **Minetest/voxel também saem do Tradutor: Sala, Minecraft e Minetest continuam separados aqui**, com o voxel opcional e desligado em toda abertura, sem travar a tela principal; o histórico de quando os dois andavam juntos fica registrado, sem apagar. Durante o desenvolvimento, textos novos só em português e inglês; a tradução total para as 37 línguas entra de uma vez no ritual “fechamos o produto” — por isso este README e o em inglês têm esta seção e os outros 35 ainda não.
+A Sala acompanha o Tradutor de Livros RPG, que está na versão atual 1.1.218 (campo frio no aparelho ainda pendente, sem fingir validação; ticket #76 do Tradutor segue aberto) com menu de várias línguas (386 línguas selecionáveis contadas, estimativa antes de gastar a chave, um ZIP com um PDF por língua), IA trabalhando ao vivo (timer, ETA em faixa, terminal de logs reais e prévia da página) e expansão das línguas de interface em ondas: [Tradutor](https://github.com/gucras0/Tradutor-ccxp-pax-tokyogameshow-vibecods). Cada alteração dos dois projetos fica registrada passo a passo, em português e inglês, no [diário de desenvolvimento](https://github.com/gucras0/Tradutor-ccxp-pax-tokyogameshow-vibecods/blob/main/docs/diario-de-desenvolvimento.md). **Decisão de 08/12/2026: a escola sai do Tradutor e a Sala continua separada, com a escola dela aqui** — treino, prova, boletim e formatura moram neste site, sem depender do Tradutor; **Minetest/voxel também saem do Tradutor: Sala, Minecraft e Minetest continuam separados aqui**, com o voxel opcional e desligado em toda abertura, sem travar a tela principal; o histórico de quando os dois andavam juntos fica registrado, sem apagar. Durante o desenvolvimento, textos novos só em português e inglês; a tradução total para as 37 línguas entra de uma vez no ritual “fechamos o produto” — por isso este README e o em inglês têm esta seção e os outros 35 ainda não.
 
 ## O pitch
 
@@ -63,7 +63,7 @@ Ao lado dele, a **Sala de Agentes**: várias IAs numa sala só, a barata fazendo
 
 Isso não é demonstração de startup. Está publicado para a comunidade testar; pacote em máquina real e chave real no Android ainda são teste de campo, não prova fechada, com jazz da banda Rubik's Cube Human Rights tocando por baixo. Língua é dominação antiga. PDF entra, livro sai — para imprimir e enfrentar o colonialismo.
 
-A IA custa dois pianos por mês. Ajude a gente a manter tocando: https://www.patreon.com/c/rubikscubehumanrights
+A IA custa dois pianos por mês. Ajude a gente a manter tocando: https://www.patreon.com/RubiksCubeHumanRights
 
 Eu fiz este tradutor para ninguém ser estrangulado por uma tradução de livro. Aconteceu comigo em 2009. Pode acontecer com você.
 
@@ -87,7 +87,7 @@ Na escola, uma IA treina a outra no seu conteúdo: a forte corrige a fraca, diz 
 Um campo só, uma chave por vez: a empresa é detectada pelo formato da chave. Colar outra chave adiciona outra empresa. Watson abre o campo Project ID; Cloudflare abre o Account ID. Chave só nesta aba, nunca guardada nem enviada pra nós; a tarefa vai direto do seu navegador pra IA escolhida e as estatísticas ficam no aparelho.
 
 - Música: Rubik's Cube Human Rights
-- Patreon: https://www.patreon.com/c/rubikscubehumanrights
+- Patreon: https://www.patreon.com/RubiksCubeHumanRights
 - https://humanrights.bio.link/
 
 Um projeto da Rubik's Cube Human Rights. Código aberto AGPL-3.0-or-later (© 2026 Rubik's Cube Human Rights). **Apoio não compra vantagem:** sem tier pago, sem função trancada e sem venda — quem apoia e quem não apoia usam o mesmo código, com os mesmos direitos da AGPL.

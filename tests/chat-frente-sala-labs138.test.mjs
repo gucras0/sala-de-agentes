@@ -32,8 +32,8 @@ for (const dir of ['assets', '.']) {
 const readme = readFileSync('README.md', 'utf8');
 assert.ok(!readme.includes('1.1.192'), 'README ainda cita Tradutor 1.1.192');
 assert.ok(!readme.includes('?v=labs114'), 'README ainda cita ?v=labs114 como atual');
-assert.ok(readme.includes('1.1.204'), 'README sem a linha atual do Tradutor');
-assert.ok(/1\.1\.204[^.]*campo[^.]*pendente/i.test(readme), 'README finge campo do Tradutor');
+assert.ok(readme.includes('1.1.218'), 'README sem a linha atual do Tradutor');
+assert.ok(/1\.1\.218[^.]*campo[^.]*pendente/i.test(readme), 'README finge campo do Tradutor');
 assert.ok(readme.includes('labs143'));
 const readmeEn = readFileSync('README.en.md', 'utf8');
 assert.ok(!/labs137/.test(readmeEn), 'README.en ainda cita labs137');
