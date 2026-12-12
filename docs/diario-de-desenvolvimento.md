@@ -2153,3 +2153,7 @@ Ponto real: slot apontando worker encerrado após timeout+recriação falha. Cor
 ## 12/12/2026 — Google A1–H7 + 5 patches auditados (registro cruzado)
 
 Patches 1/2/3/5 com antes que não bate no código real não foram aplicados; estado A1–H7 é mapa, não prova. Sala sem mudança de função; nenhum ticket fechado sem prova/ok.
+
+## 12/12/2026 — Patches refeitos auditados (registro cruzado)
+
+Patch2 guardado p/ Frente 2; Patch5 roadmap Tradutor atualizado 1.1.203/tickets 20; Patch4 Sala README labs87 não encontrado, 1.1.192/?v=labs114 existem, só Frente Sala. Sala sem mudança de função; nenhum ticket fechado sem prova/ok.
