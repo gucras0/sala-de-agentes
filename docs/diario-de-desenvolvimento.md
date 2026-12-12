@@ -2083,3 +2083,31 @@ Não provado: versão servida (rodapé fora da tela), qualidade da tradução, P
 ## Campo Tradutor — 1.1.198 correção final não trava o livro (12/12/2026, registro cruzado)
 
 Registro cruzado do Tradutor. Campo: 301p, 88/88 prontas, 93%, correção final reparando parte a parte por suspeita (24–78/parte) até a sessão morrer na parte 28/88 (ticket #67) sem PDF. Correção 1.1.198: suspeita só relata fora do Juramentado; reparo crítico com teto duro de 12 chamadas/livro, resto relatado, livro termina; prompt de reparo ≤15 problemas. Teste novo vermelho→verde, CI local completo verde. Não prova livro grande fechando nem calor; campo frio decide. Sala sem mudança de função; só registro cruzado.
+
+## Google IA — pronto para auditar os 3 blocos do Tradutor (12/12/2026, registro cruzado)
+
+Registro cruzado do Tradutor. Google IA respondeu "Recebido. Estou pronto para auditar" e pediu os 3 blocos numerados, sem chave, sem texto de livro e sem conversa privada: Bloco 1 `assets/basico.js` de `ocr-summary` até o fim de `translateBasic` (QA/reparo, `concurrency`, `liveEta`, 93% e `opfsCheckpoint`/`createTrailingSaver`); Bloco 2 `assets/api.js` de `const shadowText` em `buildPrompt` até o fim (`fetch`, retry, failover Gemini/SambaNova/NVIDIA, `usageMetadata` e QA/reparo); Bloco 3 `assets/basico.js`, montagem e download do PDF final, com o resultado dos mocks se já tiverem rodado. Prometeu auditar linha por linha e devolver a UMA primeira mudança exata para destravar o final no moto g15 frio. Blocos e mocks já preparados localmente (mocks sem rede 9/9 verdes como gabarito, ainda sem ligar às funções reais).
+
+Correções registradas: prontidão externa não é auditoria feita nem prova; proposta dela é hipótese até código real, mock ligado e campo frio. Colar código em IA externa é decisão do Gustavo, sem chave/livro/nome completo. Campo só aparelho frio, nunca limpar dados do site. Sala sem mudança de função; só registro cruzado. Sem bump/publicação nesta entrada.
+
+## Google IA — combinado mocks do Tradutor: publicar só verde, teste frio com parada (12/12/2026, registro cruzado)
+
+Registro cruzado do Tradutor. Google IA respondeu "Combinado. Fluxo certo:" em três pontos: (1) mocks verdes — só publicar depois que os testes sem rede confirmarem que o `verifyFixLoop` respeita CORS/quarentena, não duplica `api-dispatch` e não volta de 93% para 90%; (2) antes do teste frio — moto g15 frio, fora do carregador, sem outras abas, rodapé conferido com a versão nova e "Cópia progresso" baixada antes; (3) parada — se esquentar, congelar ou voltar para 93% travado, parar na hora. Aguardando mocks verdes ou retorno do teste frio.
+
+Correções registradas: combinado externo não é prova; mock sem rede não valida Android nem livro grande fechando. Campo só aparelho frio, nunca limpar dados do site. Sala sem mudança de função; só registro cruzado. Sem bump/publicação nesta entrada.
+
+## Google IA — nada novo no Tradutor, aguardando mocks (12/12/2026, registro cruzado)
+
+Registro cruzado do Tradutor. Google IA respondeu "Combinado. Nada novo por aqui — aguardando os mocks verdes e a versão publicada para o teste no Moto G15 frio." Sem conteúdo novo: mocks verdes e CI completo antes de publicar; campo só moto g15 frio, "Cópia progresso" salva antes, rodapé conferido; parar se esquentar, congelar ou voltar para 93% travado.
+
+Correções registradas: "nada novo" externo não é prova; mock sem rede não valida Android nem livro grande fechando. Campo só aparelho frio, nunca limpar dados do site. Sala sem mudança de função; só registro cruzado. Sem bump/publicação nesta entrada.
+
+## Google IA — nada novo no Tradutor, aguardando mocks verdes para publicar (12/12/2026, registro cruzado)
+
+Registro cruzado do Tradutor. Google IA respondeu "Nada novo — sigo aguardando os mocks verdes para publicar." Sem conteúdo novo: mocks verdes e CI completo antes de publicar; campo só moto g15 frio, "Cópia progresso" salva antes, rodapé conferido; parar se esquentar, congelar ou voltar para 93% travado.
+
+Correções registradas: "nada novo" externo não é prova; mock sem rede não valida Android nem livro grande fechando. Campo só aparelho frio, nunca limpar dados do site. Sala sem mudança de função; só registro cruzado. Sem bump/publicação nesta entrada.
+
+## 12/12/2026 — Tradutor 1.1.199: auditoria Google, 3 defeitos do final (registro cruzado)
+
+- Reparo final sem repetir provedor morto por CORS/auth (`keyStats`/`onKeyFailure`, reserva viva, `maxRetries: 0`, teto 3 tentativas, serial, erro sistêmico sobe); sem dispatch duplicado com reserva, `jobId` + trava em voo; progresso do reparo 91–94% com `fixIndex`/`fixTotal`, checkpoint agrupado no fim da rodada; gasto sem "tokens tokens". Teste `auditoria-google-11199` vermelho→verde, mocks 9/9, CI local completo verde. Commits Tradutor `131c5b77869b8b782b1a5cb61f63c03e0d932bab` + `9885cdf669145738d013a150d8763ba7160c7cc5`. Campo frio pendente, Cópia progresso antes, nunca limpar dados do site.
