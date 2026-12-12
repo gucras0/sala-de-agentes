@@ -2129,3 +2129,15 @@ A linha prova só que a extração das 301 páginas veio do cache local em 313 m
 ## 12/12/2026 — Frente 1 tickets 1.1.200
 
 Problema #68/#59/#57/#58: volta de versão, Retomar menor e regasto. Decisão: sw cache atual primeiro; guardas monotônicas em ocr-rota.js; OCR pula parte pronta; divisão diferente para antes de gastar. IDB/flush já existiam. Teste frente1 vermelho→verde; CI a conferir. Limite: campo frio, nenhum ticket fechado.
+
+## 12/12/2026 — Frente OCR Tradutor 1.1.201 (registro cruzado)
+
+Gustavo mandou resolver OCR antes das outras frentes. Tradutor 1.1.201: sem-texto concluído cacheia (sem re-OCR no Retomar), branco sem recognize, preprocesso por histograma fundido e canvas reaproveitado. Mock ocr-rapido-11201 vermelho→verde. Sala sem mudança de função. Limite: campo frio no moto g15 decide; nenhum ticket fechado sem prova.
+
+## 12/12/2026 — Ticket #69 Tradutor + fatos (registro cruzado)
+
+#69 v1.1.200: Parar no OCR gerava erro postMessage de worker encerrado; correção Tradutor 1.1.202 com mock. Registrado: pickKeyIndex fallback disabled é Frente 2; scannedMajority não é bug; LICENSE AGPL-3.0 local, sidebar MIT não provada; Sala chat.html:269 labs108 residual acima de labs137 fica p/ Frente 5; roadmap Tradutor desatualizado. Sala sem mudança de função nesta entrada; nenhum ticket fechado sem prova/ok.
+
+## 12/12/2026 — Google IA tabela B1–H7 (registro cruzado)
+
+Tabela B1–H7 recebida e auditada na frente OCR do Tradutor: postMessage após terminate confirmado/corrigido 1.1.202, mock Parar, timeout/classe chars=0/cleanup já existiam, 1600px/PSM sem troca sem A/B. Arquivos não lidos por ela declarados; não é prova. Sala sem mudança de função; nenhum ticket fechado sem prova/ok.
