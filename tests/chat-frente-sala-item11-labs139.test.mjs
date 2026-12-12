@@ -83,4 +83,15 @@ assert.equal(MODELOS_LOCAIS.length,66,'catálogo local 66 modelos');
 assert.equal(new Set(MODELOS_LOCAIS.map(m=>m.modelId)).size,66,'66 modelId únicos');
 assert.ok(TUTORIAL_CHAVES.length>=30&&/teto 1/.test(tutorialChavesHtml()),
   'tutorial de chaves com limite/teste teto 1');
+// Guard Google item1: chat.html sem labs divergente (histórico
+// fora do chat.html não entra; labs108 residual barra o CI).
+{
+  const ci=readFileSync(new URL('../ci-local.mjs',import.meta.url),'utf8');
+  assert.ok(ci.includes('labsDivergentes')&&ci.includes('chat.html cita labs divergente'),
+    'ci-local varre labs divergente no chat.html');
+  const chatHtml=readFileSync(new URL('../chat.html',import.meta.url),'utf8');
+  const v=chatHtml.match(/Versão estável (labs\d+)\./)[1];
+  assert.deepEqual([...chatHtml.matchAll(/\b(labs\d+)\b/g)].map(m=>m[1]).filter(x=>x!==v),[],
+    'chat.html publicado sem labs divergente/resíduo');
+}
 console.log('chat-frente-sala-item11-labs139 ok');

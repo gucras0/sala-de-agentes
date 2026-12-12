@@ -1,12 +1,12 @@
 # Sala de Agentes
 
-> **Versão estável labs139 — Sala de Agentes publicada em 37 línguas. Se der alguma coisa, submeta o ticket em “Não funcionou? Clique aqui”. Android testado em campo específico, não validado por completo.**
+> **Versão estável labs140 — Sala de Agentes publicada em 37 línguas. Se der alguma coisa, submeta o ticket em “Não funcionou? Clique aqui”. Android testado em campo específico, não validado por completo.**
 
 [pt](README.md) · [gn](README.gn.md) · [en](README.en.md) · [es](README.es.md) · [fr](README.fr.md) · [ar](README.ar.md) · [da](README.da.md) · [de](README.de.md) · [zh](README.zh.md) · [ja](README.ja.md) · [ru](README.ru.md) · [sl](README.sl.md) · [uk](README.uk.md) · [az](README.az.md) · [it](README.it.md) · [rm](README.rm.md) · [fa](README.fa.md) · [af](README.af.md) · [zu](README.zu.md) · [xh](README.xh.md) · [id](README.id.md) · [eo](README.eo.md) · [sv](README.sv.md) · [ga](README.ga.md) · [jv](README.jv.md) · [zh-TW](README.zh-TW.md) · [hi](README.hi.md) · [ko](README.ko.md) · [tr](README.tr.md) · [vi](README.vi.md) · [th](README.th.md) · [pl](README.pl.md) · [nl](README.nl.md) · [he](README.he.md) · [tup](README.tup.md) · [sux](README.sux.md) · [ms](README.ms.md)
 
 **Escola de IAs no navegador: a barata resolve o simples, a forte treina a fraca no seu conteúdo. Economiza fichinha.**
 
-Licença AGPL-3.0-or-later · 37 línguas · versão estável labs139 · código aberto
+Licença AGPL-3.0-or-later · 37 línguas · versão estável labs140 · código aberto
 
 ## [▶ Usar agora](https://gucras0.github.io/sala-de-agentes/)
 
@@ -46,7 +46,7 @@ Duas opções, sem mudar função nenhuma nesta rodada:
 
 | Opção | Onde | Para quem |
 |---|---|---|
-| **Versão atual** (branch `main`, esta página, `labs139` estável) | [Usar agora no site](https://gucras0.github.io/sala-de-agentes/) · [branch main](https://github.com/gucras0/sala-de-agentes/tree/main) | Quem quer usar hoje: é a versão que o GitHub Pages serve |
+| **Versão atual** (branch `main`, esta página, `labs140` estável) | [Usar agora no site](https://gucras0.github.io/sala-de-agentes/) · [branch main](https://github.com/gucras0/sala-de-agentes/tree/main) | Quem quer usar hoje: é a versão que o GitHub Pages serve |
 | **Experimental** (branch `experimental`) | [branch experimental no GitHub](https://github.com/gucras0/sala-de-agentes/tree/experimental) | Quem quer testar o que está nascendo: **pode quebrar**, roda local ou pelo pacote; o Pages serve um branch só, então não troca dentro da página. Nasce igual à versão atual e diverge daí em diante |
 
 A Sala acompanha o Tradutor de Livros RPG, que está na linha atual 1.1.204 (campo no aparelho ainda pendente, sem fingir validação) com menu de várias línguas (386 línguas selecionáveis contadas, estimativa antes de gastar a chave, um ZIP com um PDF por língua), IA trabalhando ao vivo (timer, ETA em faixa, terminal de logs reais e prévia da página) e expansão das línguas de interface em ondas: [Tradutor](https://github.com/gucras0/Tradutor-ccxp-pax-tokyogameshow-vibecods). Cada alteração dos dois projetos fica registrada passo a passo, em português e inglês, no [diário de desenvolvimento](https://github.com/gucras0/Tradutor-ccxp-pax-tokyogameshow-vibecods/blob/main/docs/diario-de-desenvolvimento.md). **Decisão de 08/12/2026: a escola sai do Tradutor e a Sala continua separada, com a escola dela aqui** — treino, prova, boletim e formatura moram neste site, sem depender do Tradutor; **Minetest/voxel também saem do Tradutor: Sala, Minecraft e Minetest continuam separados aqui**, com o voxel opcional e desligado em toda abertura, sem travar a tela principal; o histórico de quando os dois andavam juntos fica registrado, sem apagar. Durante o desenvolvimento, textos novos só em português e inglês; a tradução total para as 37 línguas entra de uma vez no ritual “fechamos o produto” — por isso este README e o em inglês têm esta seção e os outros 35 ainda não.
@@ -103,7 +103,7 @@ Um projeto da Rubik's Cube Human Rights. Código aberto.
 
 ## Limitações honestas e como testar
 
-Site ?v=labs139, 37 línguas. Software publicado pra comunidade testar: instalar os pacotes numa máquina de verdade e testar com chave real no Android ainda é teste da comunidade — quebrou, aperte “Não funcionou? Clique aqui” no rodapé do #sala: um toque vai direto pro GitHub com a issue já preenchida (diagnóstico simples sanitizado, sem conversa nem chave). Pacotes soltos, sem repositório APT/OBS e sem assinatura Windows/Apple. Android/iOS: pelo navegador, sem instalar. TempleOS ficou de fora: não tem rede.
+Site ?v=labs140, 37 línguas. Software publicado pra comunidade testar: instalar os pacotes numa máquina de verdade e testar com chave real no Android ainda é teste da comunidade — quebrou, aperte “Não funcionou? Clique aqui” no rodapé do #sala: um toque vai direto pro GitHub com a issue já preenchida (diagnóstico simples sanitizado, sem conversa nem chave). Pacotes soltos, sem repositório APT/OBS e sem assinatura Windows/Apple. Android/iOS: pelo navegador, sem instalar. TempleOS ficou de fora: não tem rede.
 
 ## Roadmap
 

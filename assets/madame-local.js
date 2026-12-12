@@ -255,7 +255,7 @@ export function criarClienteMadameLocal({ WorkerImpl = globalThis.Worker, worker
     if (worker) return worker;
     if (typeof WorkerImpl !== 'function')
       throw new Error('este navegador não tem Web Worker — a madame local não roda aqui; nenhuma API externa foi chamada');
-    const w = new WorkerImpl(workerUrl || new URL('./madame-local-worker.js?v=labs139', import.meta.url),
+    const w = new WorkerImpl(workerUrl || new URL('./madame-local-worker.js?v=labs140', import.meta.url),
       { type: 'module' });
     worker = w;
     w.onmessage = (e) => {

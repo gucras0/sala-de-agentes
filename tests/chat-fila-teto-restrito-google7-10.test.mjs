@@ -104,7 +104,7 @@ const storeMock = () => { const m = new Map(); return {
 {
   const readme = readFileSync('README.md', 'utf8');
   assert.ok(!readme.includes('1.1.192') && !readme.includes('?v=labs114'));
-  assert.ok(readme.includes('1.1.204') && readme.includes('?v=labs139'));
+  assert.ok(readme.includes('1.1.204') && readme.includes('?v=labs140'));
 }
 
 console.log('chat-fila-teto-restrito-google7-10: ok');

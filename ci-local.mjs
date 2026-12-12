@@ -47,6 +47,11 @@ step('fonte única: rodapé/README sem versão velha como atual', () => {
     throw new Error(`rodapé chat.html ${rodape.join(',')||'ausente'} != sw ${v}`);
   if (!chat.includes('Versão estável ' + v + '.'))
     throw new Error('chat.html sem "Versão estável ' + v + '"');
+  // Guard Google item1: qualquer labsN divergente no chat.html
+  // (ex. labs108 residual) barra; histórico fora dele não entra.
+  const labsDivergentes=[...chat.matchAll(/\b(labs\d+)\b/g)].map(m=>m[1]).filter(x=>x!==v);
+  if (labsDivergentes.length)
+    throw new Error(`chat.html cita labs divergente ${labsDivergentes[0]}, atual é ${v}`);
   for (const f of ['README.md', 'README.en.md']) {
     const text = readFileSync(f, 'utf8');
     if (!text.includes(v)) throw new Error(f + ' sem a versão atual ' + v);
