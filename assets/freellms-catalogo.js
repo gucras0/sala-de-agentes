@@ -7,7 +7,7 @@
 export const FREELLMS_URL='https://freellms.org/?free=1&nocard=1';
 export const FREELLMS_PROVIDERS=[
  {id:'ollamacloud',name:'Ollama Cloud',endpoint:'https://ollama.com/v1/chat/completions',limit:'sessão/semana (não publicado)',models:['kimi-k3','deepseek-v4-flash','minimax-m3','nemotron-3-ultra','gpt-oss:20b']},
- {id:'nvidia',name:'NVIDIA NIM',endpoint:'https://integrate.api.nvidia.com/v1/chat/completions',limit:'trial, até ~40 RPM relatado',models:['z-ai/glm-5.3-flash','thinkingmachines/inkling-2-mini','moonshotai/kimi-k3.1-pro','minimaxai/minimax-m3.1-flash','nvidia/nemotron-3.5-bolt-e4b','poolside/laguna-xs-2.1','mistralai/mistral-large-4-1t-a52b','z-ai/glm-5.2']},
+ {id:'nvidia',name:'NVIDIA NIM',endpoint:'https://integrate.api.nvidia.com/v1/chat/completions',limit:'trial, até ~40 RPM relatado',models:['z-ai/glm-5.3-flash','thinkingmachines/inkling-2-mini','moonshotai/kimi-k3.1-pro','minimaxai/minimax-m3.1-flash','nvidia/nemotron-3.5-lightning-30b-a3b','nvidia/nemotron-3.5-bolt-e4b','poolside/laguna-xs-2.1','mistralai/mistral-large-4-1t-a52b','z-ai/glm-5.2']},
  {id:'gemini',name:'Google Gemini',endpoint:'',limit:'15 RPM, 1.500 RPD relatado',models:['gemini-3.6-flash','gemini-3.5-flash','gemini-2.5-flash']},
  {id:'openrouter',name:'OpenRouter',endpoint:'https://openrouter.ai/api/v1/chat/completions',limit:'200 req/dia free relatado',models:['openrouter/free','google/gemma-4-31b-it:free','nvidia/nemotron-3-ultra-550b-a55b:free']},
  {id:'kilo',name:'Kilo Code',endpoint:'https://api.kilo.ai/api/gateway/chat/completions',limit:'~200 req/hora relatado',models:['inclusionai/ling-3.0-flash:free','cohere/north-mini-code:free','poolside/laguna-s-2.1:free']},
@@ -16,7 +16,7 @@ export const FREELLMS_PROVIDERS=[
  {id:'ovh',name:'OVHcloud AI Endpoints',endpoint:'',limit:'2 RPM anônimo relatado',models:['Qwen3.6-27B','Qwen3.5-397B-A17B','Mistral-Small-3.2-24B-Instruct']},
  {id:'modelscope',name:'ModelScope',endpoint:'https://api-inference.modelscope.cn/v1/chat/completions',limit:'varia',models:['deepseek-ai/DeepSeek-V4-Pro','Qwen/Qwen3.5-397B-A17B','GLM-5.1']},
  {id:'cerebras',name:'Cerebras',endpoint:'https://api.cerebras.ai/v1/chat/completions',limit:'15 RPM relatado',models:['gemma-4-31b','gpt-oss-120b','zai-glm-4.7']},
- {id:'sambanova',name:'SambaNova',endpoint:'https://api.sambanova.ai/v1/chat/completions',limit:'20 RPM, 20 RPD relatado',models:['MiniMax-M2.7','DeepSeek-V3.1','gemma-4-31B-it']},
+ {id:'sambanova',name:'SambaNova',endpoint:'https://api.sambanova.ai/v1/chat/completions',limit:'Free Tier 20 req/dia por modelo relatado; navegador pode bloquear por CORS, use relay',models:['gpt-oss-120b','gemma-4-31B-it','MiniMax-M3.1-Flash','GLM-5.3']},
  {id:'cloudflare',name:'Cloudflare Workers AI',endpoint:'',limit:'10K neurons/dia relatado; precisa Account ID',models:['@cf/google/gemma-4-26b-a4b-it','@cf/meta/llama-3.3-70b-instruct-fp8-fast','@cf/openai/gpt-oss-120b']},
  {id:'llm7',name:'LLM7.io',endpoint:'https://api.llm7.io/v1/chat/completions',limit:'não publicado',models:['MiniMax-M2.7','gpt-oss-20b']},
  {id:'zai',name:'Z AI (Zhipu AI)',endpoint:'https://api.z.ai/api/paas/v4/chat/completions',limit:'1 simultânea relatado',models:['GLM-4.7-Flash','GLM-4.5-Flash','GLM-4.6V-Flash']},

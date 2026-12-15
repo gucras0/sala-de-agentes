@@ -1,5 +1,5 @@
 let qualidadeP=null;
-function loadQualidade(){if(!qualidadeP)qualidadeP=import('./qualidade.js?v=labs143');return qualidadeP;}
+function loadQualidade(){if(!qualidadeP)qualidadeP=import('./qualidade.js?v=labs144');return qualidadeP;}
 // Simples: barata; difícil: forte; falha/curta sobe de sala.
 export const PROVIDERS = {
   gemini:{name:'Google Gemini',api:'gemini',chatUrl:'https://gemini.google.com/app',tiers:{cheap:'gemini-2.5-flash-lite',mid:'gemini-3.5-flash-lite',strong:'gemini-3.8-flash'},cost:{cheap:1,mid:3,strong:12}},
@@ -15,7 +15,7 @@ export const PROVIDERS = {
   watson:{name:'IBM Watson (watsonx.ai)',api:'watsonx',maxTokens:8192,endpoint:'https://us-south.ml.cloud.ibm.com',chatUrl:'https://dataplatform.cloud.ibm.com/',tiers:{cheap:'ibm/granite-3-3-8b-instruct',mid:'ibm/granite-3-3-8b-instruct',strong:'ibm/granite-3-3-8b-instruct'},cost:{cheap:1,mid:1,strong:1},needsProjectId:true,projectLabel:'Project ID do IBM Watson (watsonx.ai)'},
   telekom:{name:'Deutsche Telekom / T-Systems AIFS',api:'openai-compatible',endpoint:'https://llm-server.llmhub.t-systems.net/v2/chat/completions',chatUrl:'https://ai-data.telekom.com/en/solutions/platform/llm-serving-hub',tiers:{cheap:'gpt-oss-120b',mid:'gpt-oss-120b',strong:'gpt-oss-120b'},cost:{cheap:2,mid:2,strong:2},maxTokens:8192},
   cerebras:{name:'Cerebras',api:'openai-compatible',endpoint:'https://api.cerebras.ai/v1/chat/completions',chatUrl:'https://cloud.cerebras.ai/',tiers:{cheap:'gpt-oss-120b',mid:'gpt-oss-120b',strong:'qwen-3.8-27b'},cost:{cheap:1,mid:1,strong:1}},
-  sambanova:{name:'SambaNova',api:'openai-compatible',endpoint:'https://api.sambanova.ai/v1/chat/completions',chatUrl:'https://cloud.sambanova.ai/',tiers:{cheap:'Meta-Llama-3.3-70B-Instruct',mid:'Meta-Llama-3.3-70B-Instruct',strong:'Meta-Llama-3.3-70B-Instruct'},cost:{cheap:1,mid:1,strong:1}},
+  sambanova:{name:'SambaNova',api:'openai-compatible',endpoint:'https://api.sambanova.ai/v1/chat/completions',chatUrl:'https://cloud.sambanova.ai/',tiers:{cheap:'gemma-4-31B-it',mid:'gpt-oss-120b',strong:'GLM-5.3'},cost:{cheap:1,mid:1,strong:1},minTokens:8192,maxTokens:8192},
   github:{name:'GitHub Models (aposentado 30/07/2026)',api:'openai-compatible',endpoint:'https://models.github.ai/inference/chat/completions',chatUrl:'https://github.com/marketplace/models',tiers:{cheap:'openai/gpt-4.1-nano',mid:'openai/gpt-4.1-mini',strong:'openai/gpt-4.1'},cost:{cheap:1,mid:1,strong:2}},
   cloudflare:{name:'Cloudflare Workers AI',api:'openai-compatible',endpoint:'https://api.cloudflare.com/client/v4/accounts/{accountId}/ai/v1/chat/completions',chatUrl:'https://dash.cloudflare.com/',tiers:{cheap:'@cf/meta/llama-3.1-8b-instruct',mid:'@cf/meta/llama-3.1-8b-instruct',strong:'@cf/meta/llama-3.3-70b-instruct-fp8-fast'},cost:{cheap:1,mid:1,strong:1},needsProjectId:true,projectLabel:'Account ID da Cloudflare'},
   huggingface:{name:'Hugging Face',api:'openai-compatible',endpoint:'https://router.huggingface.co/v1/chat/completions',chatUrl:'https://huggingface.co/chat/',tiers:{cheap:'meta-llama/Llama-3.1-8B-Instruct',mid:'meta-llama/Llama-3.3-70B-Instruct',strong:'meta-llama/Llama-3.3-70B-Instruct'},cost:{cheap:1,mid:1,strong:1}},
@@ -58,17 +58,9 @@ export function detectProvider(raw=''){
   if(/^(ghp|gho|ghu|ghs|ghr)_/.test(k)||/^github_pat_/.test(k))return 'github';
   if(/^sk-[0-9a-f]{32}$/i.test(k))return 'deepseek';
   if(/^sk-(proj|svcacct)-/.test(k)||/^sk-[\w-]{40,}$/.test(k))return 'chatgpt';
-  // Formatos sem prefixo próprio: UUID é o formato da SambaNova;
-  // token de 40 é o da Cloudflare; 32 alfanumérico, Mistral; 44 com
-  // -/_ , Watson. Ambíguo de verdade? A pessoa força com prefixo
-  // "sambanova:" / "cloudflare:" / "mistral:" / "watson:" na frente
-  // da chave (stripProviderHint tira antes de enviar). Sem chute
-  // pra empresa com prefixo conhecido.
+  // UUID=SambaNova. Ambígua pede prefixo empresa:chave.
   if(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(k))return 'sambanova';
-  if(/^[A-Za-z0-9_-]{40}$/.test(k))return 'cloudflare';
-  if(/^[A-Za-z0-9]{32}$/.test(k))return 'mistral';
-  if(/^[\w-]{44}$/.test(k)&&/[_-]/.test(k))return 'watson';
-  return null;
+  return null; // ambígua: pede prefixo empresa:chave, sem chute
 }
 // Fronteira à esquerda ("imigração"≠"migração"); radical vale.
 const HARD=/(?<![\p{L}])(?:arquitet|refator|seguran|concorr|race condition|deadlock|otimiz|performance|escalab|migra|debug|vulnerab|criptograf|distribu|consenso|algoritmo|complex|architecture|refactor|security|optimi[sz]|scalab|migrat)/iu;
@@ -231,7 +223,7 @@ async function callProviderInner({provider,apiKey,model,endpoint,projectId,promp
   // Teto por empresa: maxTokens gigante vira 400, não resposta.
   // Gemini até 65536; sem teto próprio, 32768.
   const maxCap=p.api==='gemini'?65536:(p.maxTokens||32768);
-  const effMax=mRaw!=null&&Number(mRaw)>0?Math.min(maxCap,Math.floor(Number(mRaw))):p.maxTokens;
+  const effMax=mRaw!=null&&Number(mRaw)>0?Math.min(maxCap,Math.max(p.minTokens||0,Math.floor(Number(mRaw)))):(p.maxTokens||p.minTokens);
   if(!apiKey&&!p.noKey)throw new Error('Falta a chave de '+p.name);
   // sem registro, não sai
   const registrar=async tipo=>{if(typeof onChamada!=='function')throw new Error('callProvider exige onChamada: sem registro, a chamada não sai.');return await onChamada({tipo,provider,endpoint:endpoint||p.endpoint||''});};

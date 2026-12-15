@@ -1,13 +1,13 @@
-import {PROVIDERS,detectProvider,stripProviderHint,localEndpoint,runSchool,classify,buildPrompt,trainSchool,memoryPrompt,examSchool,reportCard,notebookMarkdown,graduated,EXAMPLE_SCHOOL} from './escola.js?v=labs143';
+import {PROVIDERS,detectProvider,stripProviderHint,localEndpoint,runSchool,classify,buildPrompt,trainSchool,memoryPrompt,examSchool,reportCard,notebookMarkdown,graduated,EXAMPLE_SCHOOL} from './escola.js?v=labs144';
 // fichinhas lazy: carrega no clique
-let fichinhasP=null;const carregarFichinhas=async()=>fichinhasP??=import('./fichinhas.js?v=labs143');
+let fichinhasP=null;const carregarFichinhas=async()=>fichinhasP??=import('./fichinhas.js?v=labs144');
 const carregarRegistroDia=async()=>{const m=await carregarFichinhas();return meta=>m.registrarChamadaComCapSerializado(localStorage,(meta?.provider||'')+'|'+(meta?.endpoint||''));};
 const carregarConfirmarPendente=async()=>{const m=await carregarFichinhas();return id=>m.confirmarChamadaPendente(localStorage,id);};
 const carregarSolicitada=async()=>{const m=await carregarFichinhas();return id=>m.marcarChamadaSolicitada(localStorage,id);};
 const SPOTIFY_PLAYLIST_URL='https://open.spotify.com/playlist/4FcsvqnYYddP4p4T5T4K4C';
 let fundo=null,fundoP=null;
 function loadFundo(){if(fundo)return Promise.resolve(fundo);
- if(!fundoP)fundoP=import('./fundo.js?v=labs143').then(m=>fundo=m);
+ if(!fundoP)fundoP=import('./fundo.js?v=labs144').then(m=>fundo=m);
  return fundoP;}
 const idle=fn=>{if('requestIdleCallback'in window)requestIdleCallback(fn,{timeout:2500});
  else setTimeout(fn,1200);};
@@ -40,7 +40,7 @@ function normalizeLang(code){
 async function fetchDict(code){
   for(let attempt=0;attempt<2;attempt++){
     try{const ctl=new AbortController();const timer=setTimeout(()=>ctl.abort(),4000);
-     const r=await fetch(`assets/i18n/${code}.json?v=labs143`,{signal:ctl.signal});
+     const r=await fetch(`assets/i18n/${code}.json?v=labs144`,{signal:ctl.signal});
      clearTimeout(timer);
      if(!r.ok)continue;
      const loaded=await r.json();
@@ -145,7 +145,7 @@ let lastAnswer='',lastPrompt='';
 let livros=[];
 async function addBooks(files){
  const status=$('#booksStatus');const falhas=[];
- const {extractBookText}=await import('./livros.js?v=labs143');
+ const {extractBookText}=await import('./livros.js?v=labs144');
  // Extração local em paralelo (ordem preservada): vários livros
  // não esperam um pelo outro; imagem sem texto falha sem fingir.
  const extracted=await Promise.all(files.map(async f=>{
@@ -405,13 +405,13 @@ $('#loadExample').onclick=()=>{renderSubjects();const topic=lang==='pt'?EXAMPLE_
   $('#exam').disabled=false;};
   $('#downloadNotebook').onclick=()=>{const md=notebookMarkdown({memory:memory(),exams:exams(),report:reportCard(storedList('sala-attempts'))});
    downloadBlob('caderno-sala-de-agentes.md',new Blob([md],{type:'text/markdown'}));};
-  $('#clearMemory').onclick=()=>{localStorage.removeItem('sala-memory');renderMemory();};
-  $('#clearStats').onclick=()=>{localStorage.removeItem('sala-stats');renderStats();};
+  $('#clearMemory').onclick=()=>{if(!confirm('Apagar memória?'))return;localStorage.removeItem('sala-memory');renderMemory();};
+  $('#clearStats').onclick=()=>{if(!confirm('Apagar estatísticas?'))return;localStorage.removeItem('sala-stats');renderStats();};
   $('#spotify').href=SPOTIFY_PLAYLIST_URL;
   {const mt=$('#musicOn');try{mt.checked=localStorage.getItem('sala-musica-on')!=='0'}catch{}
    let music=null,musicP=null;
    const loadMusic=()=>{if(music||musicP||!mt.checked)return;
-     musicP=import('./musica.js?v=labs143').then(m=>{music=m.createMusic({bgMount:$('#music')});music.setEnabled(mt.checked);}).catch(()=>{});};
+     musicP=import('./musica.js?v=labs144').then(m=>{music=m.createMusic({bgMount:$('#music')});music.setEnabled(mt.checked);}).catch(()=>{});};
    mt.onchange=()=>{try{saveLocal('sala-musica-on',mt.checked?'1':'0')}catch{}
      if(mt.checked)loadMusic();else music?.setEnabled(false);};
    // Fora do caminho crítico: player do YouTube só no idle ou na
@@ -420,8 +420,8 @@ $('#loadExample').onclick=()=>{renderSubjects();const topic=lang==='pt'?EXAMPLE_
      const first=()=>{window.__interacted=true;loadMusic();
        for(const ev of['pointerdown','keydown'])window.removeEventListener(ev,first);};
      for(const ev of['pointerdown','keydown'])window.addEventListener(ev,first,{passive:true});}}
-  const rc=$('#repairCache');if(rc)rc.onclick=async()=>{const m=await import('./qualidade.js?v=labs143');await m.repairCache(window.caches,['sala-agentes-']);location.reload()};
-  import('./atualizacao.js?v=labs143').then(m=>m.vigiarAtualizacao()).catch(()=>{});
+  const rc=$('#repairCache');if(rc)rc.onclick=async()=>{const m=await import('./qualidade.js?v=labs144');await m.repairCache(window.caches,['sala-agentes-']);location.reload()};
+  import('./atualizacao.js?v=labs144').then(m=>m.vigiarAtualizacao()).catch(()=>{});
   {const fs=document.querySelector('#freeSearch');if(fs)fs.oninput=()=>{const q=fs.value.toLowerCase();document.querySelectorAll('#freeIndex li').forEach(li=>li.hidden=!li.dataset.free.includes(q));};}
   // Upload de parâmetros do professor: vale nas chamadas da
   // professora (treino/prova). Chave de API no arquivo é ignorada.
