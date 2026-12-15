@@ -120,7 +120,24 @@ function ordenarCandidatos(agentes, escolhas, placarReforco = {}) {
     else resto.push(a);
   }
   const semCartaoPrimeiro = lista => [...lista].sort((a,b)=>(((placarReforco[provedor(b)]||0)-(placarReforco[provedor(a)]||0))||(rankFormacao(a)-rankFormacao(b))||((a.cartao?1:0)-(b.cartao?1:0)))); // labs149: reforço reordena, saldo/CORS vão pro fim
-  return { candidatos: [...semCartaoPrimeiro(porEmpresa), ...semCartaoPrimeiro(resto)], duplicadas };
+  // labs152 (log labs152): resto intercalado por empresa — ordenar
+  // tudo pelo placar empilhava seis da mesma empresa de titular e
+  // uma alta demanda derrubava a formação inteira.
+  const restoOrdenado = semCartaoPrimeiro(resto);
+  const porEmpresaResto = new Map();
+  for (const a of restoOrdenado) {
+    if (!porEmpresaResto.has(provedor(a))) porEmpresaResto.set(provedor(a), []);
+    porEmpresaResto.get(provedor(a)).push(a);
+  }
+  const restoIntercalado = [];
+  let sobrou = true;
+  while (sobrou) {
+    sobrou = false;
+    for (const filaEmpresa of porEmpresaResto.values()) {
+      if (filaEmpresa.length) { restoIntercalado.push(filaEmpresa.shift()); sobrou = true; }
+    }
+  }
+  return { candidatos: [...semCartaoPrimeiro(porEmpresa), ...restoIntercalado], duplicadas };
 }
 
 export function formarSwarmArmy(agentes = [], opcoes = {}) {
@@ -134,24 +151,41 @@ export function formarSwarmArmy(agentes = [], opcoes = {}) {
   const gruposUsados = new Set();
   const atribuidos = new Map();
 
+  // labs152 (log labs152 17:02 UTC): titular no máximo 2 da mesma
+  // empresa quando há outras empresas vivas — seis Gemini de
+  // titular caíram juntas na alta demanda. Sem outra empresa, o
+  // teto não deixa posição vazia à toa. Quem sai da titularidade
+  // por diversidade fica na rotação, dito na confirmação.
+  const empresasVivas = new Set(lista.map(provedor)).size;
+  const tetoPorEmpresa = empresasVivas >= 3 ? 2 : empresasVivas === 2 ? 4 : Infinity;
+  const titularesPorEmpresa = new Map();
+  const rotacaoDiversidade = [];
+  const cabeTitular = a => (titularesPorEmpresa.get(provedor(a)) || 0) < tetoPorEmpresa;
+  const marcarTitular = a => titularesPorEmpresa.set(provedor(a), (titularesPorEmpresa.get(provedor(a)) || 0) + 1);
   // Escolha explícita da pessoa manda numa posição; a mesma chave
-  // não ocupa duas posições nem por escolha salva (labs151).
+  // não ocupa duas posições nem por escolha salva (labs152), e
+  // escolha concentrada além do teto por empresa vai pra rotação.
   for (const pos of POSICOES_SWARM) {
     const escolhido = porNick.get(texto(escolhas[pos.id]));
     if (escolhido && !usados.has(nick(escolhido)) && !gruposUsados.has(grupoExatoSwarm(escolhido))) {
+      if (!cabeTitular(escolhido)) { rotacaoDiversidade.push(escolhido); continue; }
       atribuidos.set(pos.id, escolhido);
       usados.add(nick(escolhido));
       gruposUsados.add(grupoExatoSwarm(escolhido));
+      marcarTitular(escolhido);
     }
   }
   const fila = candidatos.filter(a => !usados.has(nick(a)) && !gruposUsados.has(grupoExatoSwarm(a)));
   for (const pos of POSICOES_SWARM) {
     if (atribuidos.has(pos.id)) continue;
-    const a = fila.shift();
+    let idx = fila.findIndex(cabeTitular);
+    if (idx < 0) idx = 0;
+    const a = fila.splice(idx, 1)[0];
     if (!a) break;
     atribuidos.set(pos.id, a);
     usados.add(nick(a));
     gruposUsados.add(grupoExatoSwarm(a));
+    marcarTitular(a);
   }
 
   const formacao = POSICOES_SWARM.map((posicao, i) => {
@@ -165,7 +199,7 @@ export function formarSwarmArmy(agentes = [], opcoes = {}) {
   const reservas = lista.filter(a => !usados.has(nick(a)));
   const planejadas = Math.min(teto, ordem.length * rodadas);
   return {
-    formacao, ordem, foraTeto, vazias, reservas, duplicadas,
+    formacao, ordem, foraTeto, vazias, reservas, duplicadas, rotacaoDiversidade,
     teto, rodadas, planejadas,
     completo: formacao.every(x => x.agente) && teto >= POSICOES_SWARM.length,
   };
@@ -219,7 +253,7 @@ export function escolherSubstitutaSwarm({
   return null;
 }
 
-// Substituta do benchmark (labs151, log labs150): a mesma IA não
+// Substituta do benchmark (labs152, log labs150): a mesma IA não
 // é nomeada para duas posições, empresa fora por saldo/CORS/auth
 // nunca é nomeada de novo na sessão, quem já chamou não repete e
 // outra empresa viva entra primeiro. Sem empresa viva: null, a
@@ -245,7 +279,7 @@ export function escolherSubstitutaBenchmark({
   return ordenados[0];
 }
 
-// Formação não perde agente configurado em silêncio (labs151, log
+// Formação não perde agente configurado em silêncio (labs152, log
 // labs150 16:47 UTC: só duas Gemini na formação, cinco vazias e as
 // outras empresas sumiram sem explicação — estavam fora por
 // saldo/CORS da rodada anterior e o anúncio era deduplicado).
@@ -386,6 +420,9 @@ export function textoConfirmacaoSwarm(resultado, opcoes = {}) {
   const reservas = benchmark ? fila.map(x => x.agente || x) : (resultado?.reservas || []);
   if (reservas.length) linhas.push((benchmark ? 'Fila de rotação, nesta ordem: ' : 'Reservas que podem assumir a mesma posição se houver erro: ')
     + reservas.map(linhaAgente).join(' · '));
+  const diversidade = resultado?.rotacaoDiversidade || [];
+  if (diversidade.length) linhas.push('Na rotação por diversidade: ' + diversidade.map(linhaAgente).join(' · ')
+    + ' — titular no máximo 2 da mesma empresa quando há outras empresas vivas, pra uma alta demanda não derrubar a formação inteira; entram como substitutas na rotação, sem apagar chave nem guardado.');
   const duplicadas = resultado?.duplicadas || [];
   if (duplicadas.length) linhas.push('Duplicadas exatas fora da formação automática: ' + duplicadas.map(nick).join(' · ')
     + ' — só entram se você escolher na formação/reserva.');

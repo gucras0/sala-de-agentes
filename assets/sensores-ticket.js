@@ -200,7 +200,7 @@ export function sensoresHumano(s, { links = [] } = {}) {
 // classe fechada, nenhum trecho sai daqui.
 export function sinaisDoLog(log = '') {
   const t = String(log || '');
-  // labs151 (ticket #10): conta por mensagem/linha igual ao log —
+  // labs152 (ticket #10): conta por mensagem/linha igual ao log —
   // alta demanda não vira zero, CORS repetido na mesma mensagem
   // não infla, saldo e chave recusada têm classe própria.
   const linhas = t.split('\n');
