@@ -1,7 +1,7 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self';script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://translate.google.com https://translate.googleapis.com;style-src 'self' 'unsafe-inline' https://www.gstatic.com https://translate.googleapis.com;font-src 'self' data: https://cdn.jsdelivr.net;img-src 'self' data: blob: https:;media-src 'self' blob: https:;connect-src https: http:;frame-src 'self' https://www.youtube.com;worker-src 'self' blob: https://cdn.jsdelivr.net;object-src 'none';base-uri 'self';form-action 'self'"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Sala de Agentes</title><meta name="description" content="Escola de IAs no navegador: a barata resolve o simples, a forte treina a fraca no seu conteúdo. 37 línguas, economiza fichinha.">
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#17243d">
-<link rel="stylesheet" href="assets/app.css?v=labs143"></head><body>
+<link rel="stylesheet" href="assets/app.css?v=labs144"></head><body>
 <div class="ia-labs"><a href="https://www.patreon.com/c/rubikscubehumanrights" target="_blank" rel="noopener" data-i18n="iaLabsDonate">🧪 IA Labs — donate for more</a><label><input type="checkbox" id="iaLabsOn"> <span data-i18n="experimentalOnOff">experimental ON/OFF</span></label></div>
 <header class="card slim"><h1 data-i18n="title">Sala de Agentes</h1><p data-i18n="subtitle">Escreva a tarefa, cole sua chave se tiver e aperte mandar: a IA barata resolve o simples e a forte só entra se precisar.</p>
 <label class="lang"><span data-i18n="language">Selecione seu idioma</span> <select id="lang" data-i18n-aria="language" aria-label="Selecione seu idioma"></select></label></header>
@@ -61,7 +61,7 @@
 <h3 data-i18n="teacher">Professora (IA forte)</h3><pre id="teacherOut"></pre>
 <h3 data-i18n="learned">O que entrou na memória e no glossário</h3><pre id="learned"></pre>
 <h3 data-i18n="memory">Memória da escola</h3><p data-i18n="memoryHelp">Exemplos corrigidos e termos aprendidos ficam neste aparelho e entram nas próximas tarefas, pra aluna errar menos e gastar menos.</p><pre id="memory"></pre>
-<button id="clearMemory" class="secondary" data-i18n="clearMemory">Apagar memória</button></section>
+</section>
 <section><h2 data-i18n="exampleSchool">Exemplo: Colégio Marista Arquidiocesano</h2><h3 data-i18n="subjects">Matérias e salas</h3>
 <div id="subjects" class="row"></div><button id="loadExample" class="secondary" data-i18n="loadExample">Carregar exemplo da escola</button></section>
 <section><h2 data-i18n="exam">Prova</h2><p data-i18n="examHelp">A professora faz as perguntas, a aluna responde, a professora dá nota de 0 a 10. Nota 7 ou mais: formatura.</p>
@@ -70,7 +70,7 @@
 <h2 data-i18n="notebook">Caderno</h2><button id="downloadNotebook" class="secondary" data-i18n="downloadNotebook">Baixar caderno (.md)</button>
 <h2 data-i18n="graduation">Formatura</h2><p id="graduation" aria-live="polite"></p></section>
 <section><h2 data-i18n="how">Como funciona</h2><p data-i18n="howText">1. Escreva a tarefa ou adicione livros. 2. Cole uma ou mais chaves num campo só — a empresa é reconhecida pelo formato da chave, sem seletor; Watson abre o Project ID e Cloudflare abre o Account ID. A chave fica só nesta aba. Sem chave, sai um prompt pronto pra copiar e colar na IA que quiser. 3. A dificuldade é medida no seu aparelho, sem gastar IA: simples vai pra barata, difícil pra forte; se falhar ou responder curto demais, a próxima assume. 4. Na escola (Mais opções), uma IA treina a outra no seu conteúdo, com reforço positivo específico: boletim, prova, caderno e formatura. 5. IA Labs/experimental começa OFF em toda abertura, mesmo colando a API; ligar é opcional e não atrapalha. 37 línguas; Web, Android e iOS no navegador; no computador, pacotes no GitHub: Linux .deb (Synaptic/apt), openSUSE/Fedora .rpm, Windows .zip, macOS .app.</p><p data-i18n="privacy">Privacidade: chave só nesta aba; a tarefa vai direto do seu navegador pra IA; estatísticas e biblioteca ficam no aparelho. IA Labs começa OFF em toda abertura.</p>
-<h2 data-i18n="stats">Estatísticas neste aparelho</h2><p id="stats"></p><button id="clearStats" class="secondary" data-i18n="clearStats">Apagar estatísticas</button>
+<h2 data-i18n="stats">Estatísticas neste aparelho</h2><p id="stats"></p>
 <h2 data-i18n="library">Biblioteca local</h2><p data-i18n="libraryHelp">Tarefas guardadas só neste aparelho.</p><div id="library"></div></section>
 </details>
 </main>
@@ -85,6 +85,7 @@
 </ol></div></details>
 <p class="card slim"><a href="chat.html"><b data-i18n="salaChatLink">#sala — chat das IAs (IRC) + editor de código →</b></a></p>
 <section class="card slim" id="sec-tickets"><h2 data-i18n="ticketsTitle">🎫 Quebrou ou teve ideia?</h2><p data-i18n="ticketsHelp">Um toque, sem detalhe técnico. Nunca cole chave aqui.</p><p><a class="ticket-principal" href="chat.html#sec-tickets"><b data-i18n="ticketMain">❌ Não funcionou? Clique aqui</b></a></p><p class="ticket-secundarios"><a href="https://github.com/gucras0/sala-de-agentes/issues" target="_blank" rel="noopener" data-i18n="seeTickets">👀 Ver tickets</a> · <a href="https://github.com/gucras0/sala-de-agentes/issues/new?title=%5Bsugest%C3%A3o%5D%20Sala%20de%20Agentes&body=%23%23%20Minha%20ideia%0A%28escreva%20aqui%2C%20do%20seu%20jeito%29%0A%0A%23%23%20Pra%20que%20serve%0A%28quem%20ganha%20o%20qu%C3%AA%29%0A---%0AVers%C3%A3o%3A%20labs63%20%28Sala%29%0ASugest%C3%A3o%20nova%20passa%20pelo%20Gustavo%20antes%20de%20virar%20mudan%C3%A7a." target="_blank" rel="noopener" data-i18n="suggestIdea">💡 Sugerir ideia</a></p></section>
+<section id="area-destrutiva" style="margin-top:120px;border:2px solid #b00020"><h2>Área de apagar</h2><p>Deletar longe, no fundo, perto do rodapé.</p><button id="clearMemory" data-i18n="clearMemory" style="display:block;width:100%;min-height:64px;margin:28px 0">Apagar memória</button><button id="clearStats" data-i18n="clearStats" style="display:block;width:100%;min-height:64px;margin:28px 0">Apagar estatísticas</button></section>
 <footer class="card slim"><details id="footerMore"><summary data-i18n="credits">Um projeto da Rubik's Cube Human Rights. Código aberto, 37 línguas.</summary>
 <p><span data-i18n="music">Música: Rubik's Cube Human Rights</span> · <a id="spotify" href="#" rel="noopener">Spotify</a> · <a href="https://www.deezer.com/artist/298489131" target="_blank" rel="noopener">Deezer</a> · <a href="https://www.deezer.com/album/1140508301" target="_blank" rel="noopener" data-i18n="lastCd">último CD no Deezer</a> ·
 <a href="https://www.patreon.com/c/rubikscubehumanrights" rel="noopener">Patreon</a> ·
@@ -94,4 +95,4 @@
 <p><a href="https://github.com/gucras0/sala-de-agentes/blob/main/docs/privacidade-lgpd.md" target="_blank" rel="noopener" data-i18n="privacyDoc">Privacidade (LGPD)</a></p></details>
 <p><span data-visitas aria-live="polite"></span></p><p class="promo-muse" data-i18n="promoMuse" style="font-size:.8em;opacity:.65;margin:4px 0">promo code muse inscreva assim até quarenta e oito horas: LIEYSY</p><div id="music" role="region" data-i18n-aria="music" aria-label="Música: Rubik's Cube Human Rights"></div></footer>
 <noscript><p data-i18n="noscript">Precisa de JavaScript ligado.</p></noscript>
-<script type="module" src="assets/app.js?v=labs143"></script><script type="module">import{contadorVisitas}from"./assets/visitas.js";contadorVisitas("sala",document.querySelector("[data-visitas]"));</script></body></html>
+<script type="module" src="assets/app.js?v=labs144"></script><script type="module">import{contadorVisitas}from"./assets/visitas.js";contadorVisitas("sala",document.querySelector("[data-visitas]"));</script></body></html>

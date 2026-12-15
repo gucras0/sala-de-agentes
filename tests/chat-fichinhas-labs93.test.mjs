@@ -14,7 +14,7 @@ assert.equal(chamadasPlanejadasEconomia({logadas:10}),4,'teto segura');
 assert.equal(chamadasPlanejadasEconomia({logadas:3,rodadas:3,teto:9}),9,'quem sobe na tela manda');
 const html=readFileSync(new URL('../chat.html',import.meta.url),'utf8');
 assert.ok(html.includes('id="rounds" type="number" value="1"'),'rodadas padrão 1 na tela');
-assert.ok(html.includes('id="maxcalls" type="number" value="4"'),'teto padrão 4 na tela');
+assert.ok(html.includes('id="maxcalls" type="number" value="13"')&&html.includes('id="benchmark-swarm" checked'),'Swarm Army padrão na tela, teto benchmark 13');
 
 // novidade e parada: duas seguidas sem novidade param, uma não.
 const a='scanner trava na pagina escaneada porque o worker nao responde nunca';

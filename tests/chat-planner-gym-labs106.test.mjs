@@ -39,7 +39,7 @@ assert.deepEqual(vistos,[0,0,0]); assert.equal(r.tentadas,3);
 // chat.js usa planner (e não chama função sem import, bug labs105).
 const chat=readFileSync(new URL('../assets/chat.js',import.meta.url),'utf8');
 assert.ok(chat.includes("from './planner.js?v="),'planner importado');
-assert.ok(chat.includes('planejarConversa({logadas:p.map'),'planner no caminho principal');
+assert.ok(chat.includes('planejarConversa({logadas:agentesPlano.map'),'planner no caminho principal');
 assert.ok(!chat.includes('chamadasPlanejadasEconomia({'),'sem chamada sem import');
 const planner=readFileSync(new URL('../assets/planner.js',import.meta.url),'utf8');
 assert.ok(!/\bfetch\s*\(|XMLHttpRequest|WebSocket|document\.|localStorage/.test(planner),'planner puro sem rede/DOM');

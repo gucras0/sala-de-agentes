@@ -10,7 +10,7 @@ assert.equal(detectProvider('csk-abc12345'),'cerebras');
 assert.equal(detectProvider('hf_abc12345'),'huggingface');
 assert.equal(detectProvider('ghp_abc12345'),'github');
 assert.equal(detectProvider('123e4567-e89b-12d3-a456-426614174000'),'sambanova');
-assert.equal(detectProvider('A'.repeat(40)),'cloudflare');
+assert.equal(detectProvider('A'.repeat(40)),null); // ambígua pede prefixo
 assert.equal(stripProviderHint('sambanova:abc123').key,'abc123');
 for(const id of ['cerebras','sambanova','github','cloudflare','huggingface'])
   assert.ok(PROVIDERS[id].endpoint.startsWith('https://'),id);

@@ -26,6 +26,6 @@ assert.ok(!JSON.stringify(eventoAgregadoDebate(reg)).match(/gerados|enviados|fal
 // Fiação: protocolo criado antes do laço e entregue ao registro.
 const chat=readFileSync('assets/chat.js','utf8');
 assert.match(chat,/const protocoloBenchmark=criarProtocoloBenchmark\(\)/);
-assert.ok(chat.indexOf('const protocoloBenchmark=')<chat.indexOf('\n    outer:'));
+assert.ok(chat.indexOf('const protocoloBenchmark=')<chat.indexOf('while(tarefas.length'));
 assert.match(chat,/protocolo:protocoloBenchmark/);
 console.log('chat-protocolo-benchmark-labs130 ok');

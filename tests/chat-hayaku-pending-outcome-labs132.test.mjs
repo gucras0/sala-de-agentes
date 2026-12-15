@@ -25,7 +25,7 @@ async function outcomeDe(fetchImpl,signal){
   const vistos=[];
   try{
     await callProvider({provider:'gemini',apiKey:'chave-falsa',model:'modelo-falso',prompt:'oi',
-      fetchImpl,signal,onChamada:async()=>({pendenteId:'p1'}),onResultado:(id,resultado)=>vistos.push([id,resultado])});
+      fetchImpl,signal,onChamada:async()=>({pendenteId:'p1'}),onSolicitada:async()=>{},onResultado:(id,resultado)=>vistos.push([id,resultado])});
   }catch{}
   return vistos;
 }

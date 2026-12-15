@@ -13,14 +13,17 @@ const iCaixa = html.indexOf('id="assunto"');
 const iBotoes = html.indexOf('class="assunto-botoes"');
 assert.ok(iCaixa > 0 && iBotoes > iCaixa, 'botões embaixo da caixa');
 assert.ok(iBotoes - iCaixa < 400, 'botões colados na caixa');
-for (const id of ['copiar-assunto', 'colar-assunto', 'apagar-assunto', 'parar-assunto'])
+for (const id of ['copiar-assunto', 'colar-assunto', 'parar-assunto'])
   assert.ok(html.includes(`id="${id}" type="button"`), id);
-for (const rotulo of ['📋 Copiar texto', '📌 Colar texto', '🗑 Apagar tudo', '⏹ Parar tudo'])
+for (const rotulo of ['📋 Copiar texto', '📌 Colar texto', '⏹ Parar tudo'])
   assert.ok(html.includes(rotulo), rotulo);
 assert.ok(html.includes('.assunto-botoes button{min-height:64px'), 'alvo de toque grande');
 assert.ok(html.includes('id="assunto-status" aria-live="polite"'), 'status acessível');
 assert.ok(html.includes('id="parar-assunto" type="button" disabled'), 'parar nasce desligado');
 
+// Deletar longe: apagar-assunto saiu da vizinhança e foi ao fundo.
+assert.ok(html.indexOf('id="apagar-assunto"') > html.indexOf('id="area-destrutiva"'));
+assert.ok(html.includes('Apagar texto do assunto'));
 // Apagar: confirma só texto longo; limpa só a caixa.
 assert.equal(precisaConfirmarApagar('curto'), false);
 assert.equal(precisaConfirmarApagar('x'.repeat(200)), false);

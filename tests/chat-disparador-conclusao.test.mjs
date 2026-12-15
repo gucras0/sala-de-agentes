@@ -58,10 +58,10 @@ assert.ok(com2.includes('Pergunta disparadora pra você, Madame Gemini 2'));
 // Laço: disparador a cada fala no log, humano dispara, conclusão
 // não encerra nem declara consenso; parada só freios planejados.
 const src=readFileSync(new URL('../assets/chat.js',import.meta.url),'utf8');
-assert.ok(src.includes('a resposta de ${k.nick||k.name} vira pergunta disparadora pra ${disparador.para}'));
+assert.ok(src.includes('a resposta útil de ${k.nick||k.name} na posição ${posicao.nome} vira pergunta disparadora pra ${disparador.para}'));
 assert.ok(src.includes('sua fala vira pergunta disparadora pra ${k.nick||k.name}'));
 assert.ok(src.includes("sessao.parada='teto de chamadas atingido (sem consenso)'"));
-assert.ok(src.includes("sessao.parada='anti-eco: repetiu o anterior (sem consenso)'"));
+assert.ok(src.includes('não cumprida por')&&src.includes('avaliarFalaSwarm')); // eco chama substituta, não encerra
 assert.ok(src.includes("sessao.parada='parado pelo Gustavo (Parar tudo, sem consenso)'"));
 assert.ok(src.includes('chamadas planejadas acabaram (rodadas completas, sem consenso)'));
 assert.ok(!src.includes('todas falaram e contribuíram, cadeia para'));
@@ -69,5 +69,5 @@ assert.ok(!src.includes("sessao.parada='conclusão: '"));
 assert.equal(cortarComAviso('curto',4000),'curto');
 const cortado=cortarComAviso('x'.repeat(5000),4000);
 assert.ok(cortado.includes('TEXTO CORTADO AQUI')&&cortado.length<4200);
-assert.ok(chatPrompt([],'Madame Gemini','','','y'.repeat(5000)).includes('TEXTO CORTADO AQUI'));
+assert.ok(chatPrompt([],'Madame Gemini','','','y'.repeat(9000)).includes('TEXTO CORTADO AQUI'));
 console.log('chat-disparador-conclusao OK');

@@ -25,9 +25,9 @@ assert.equal(rascunho.assunto, 'fica'); assert.equal(rascunho.ficha, 'fica');
 assert.ok(!('log-edit' in rascunho), 'rascunho do log sai junto');
 // Tela: botão grande logo abaixo da conversa, antes de entrar na conversa.
 const html = readFileSync('chat.html', 'utf8');
-const iLog = html.indexOf('id="chatlog"'), iBtn = html.indexOf('id="limpar-dialogo"'), iHumano = html.indexOf('id="humano-input"');
-assert.ok(iLog > -1 && iBtn > iLog && iBtn < iHumano, 'botão perto da conversa');
-assert.match(html, /🧹 Limpar diálogo/);
+const iBtn = html.indexOf('id="limpar-dialogo"');
+assert.ok(iBtn > html.indexOf('id="area-destrutiva"') && iBtn < html.indexOf('<footer'), 'deletar longe, no fundo perto do rodapé');
+assert.match(html, /Limpar diálogo guardado/);
 assert.match(html, /id="limpar-dialogo-status" aria-live="polite"/);
 assert.match(html, /Não apaga suas chaves, o assunto nem o ZIP colocado/);
 const js = readFileSync('assets/chat.js', 'utf8');

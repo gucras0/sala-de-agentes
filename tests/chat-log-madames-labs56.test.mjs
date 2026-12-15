@@ -10,7 +10,7 @@ const md=exportLogMarkdown([
  {versao:'labs102',quando:'2026-12-11T04:49:00.000Z',assunto:'acelerar OCR',
   agentes:[{nick:'Madame Grok',name:'xAI Grok',key:'xai-segredo'}],
   rodadas:2,planejadas:4,teto:6,chamadas:1,parada:'conclusão: medir no aparelho'});
-for(const s of ['# Sala de Agentes — log das madames','cole pra Muse','- Versão: labs102','- Assunto: acelerar OCR','Madame Grok (xAI Grok)','- Teto: rodadas 2 · chamadas planejadas 4 de teto 6 · chamadas feitas 1','- Parada: conclusão: medir no aparelho','- Conclusão/dúvida: medir no aparelho','1. [humano]','<gustavo> como acelerar','2. [IA]','<Madame Grok> medir','SALA-LOG-FIM labs102'])assert.ok(md.includes(s),s);
+for(const s of ['# Sala de Agentes — log das madames','cole pra Muse','- Versão: labs102','- Assunto: acelerar OCR','Madame Grok (xAI Grok)','- Teto: rodadas 2 · chamadas planejadas 4 de teto 6 · chamadas feitas 1','- Parada: conclusão: medir no aparelho','- Fechamento: aberto','1. [humano]','<gustavo> como acelerar','2. [IA]','<Madame Grok> medir','DECISAO-GUSTAVO:'])assert.ok(md.includes(s),s);
 assert.ok(!md.includes('xai-segredo')&&!md.includes('AIza1234567890abcdef'),'sem chave no log');
 assert.ok(md.includes('[chave apagada]'));
 const html=readFileSync(new URL('../chat.html',import.meta.url),'utf8');

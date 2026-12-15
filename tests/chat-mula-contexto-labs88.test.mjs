@@ -14,14 +14,14 @@ const pacote = montarPacoteMula({
   rodadas: 3, teto: 9, planejadas: 9,
 });
 for (const s of ['PACOTE DA MULA', 'travou por high demand', 'pacote.zip', 'input.md (956 caracteres)',
-  'Madame Gemini · OpenRouter', 'teto de 9 chamada(s)', 'fato × relato × hipótese', 'sem eco',
+  'Madame Gemini · OpenRouter', 'teto de 9 chamada(s)', 'fato × relato × hipótese × invenção', 'nenhuma posição quieta',
   'CONCLUSAO: resolvido | nao resolvido | medir no aparelho | decisao do gustavo', 'FIM DO PACOTE DA MULA'])
   assert.ok(pacote.includes(s), s);
 assert.ok(pacote.length <= MULA_LIMITES.total + 80);
 // Sem ZIP: honesto, não inventa arquivo.
 assert.match(montarPacoteMula({ assunto: 'oi' }), /ZIP: nenhum colocado/);
 // Corte marcado, nunca silencioso.
-assert.match(montarPacoteMula({ assunto: 'x'.repeat(900) }), /mula cortou aqui/);
+assert.match(montarPacoteMula({ assunto: 'x'.repeat(9000) }), /mula cortou aqui/);
 // Igual pra todas: mesmo pacote entra no prompt de cada madame.
 const p1 = chatPrompt([], 'Madame Gemini', '', '', '', null, '', pacote);
 const p2 = chatPrompt([], 'OpenRouter', '', '', '', null, '', pacote);
