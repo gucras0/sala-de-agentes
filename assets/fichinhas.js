@@ -158,41 +158,22 @@ export function textoAvisoChave80({rotulo,empresa='',hoje=0,planejadas=0,capDia=
 export function textoSemChaveLivreHoje(detalhes=[]){
   return detalhes.join(' ')+' Nenhuma chamada saiu. Volte amanhã, reduza rodadas/madames ou use outra chave.';
 }
-export function textoPausaUltimaHora({usadas=0,planejadas=0,capJanela=CAP_JANELA_PADRAO,liberaEm=0,agora=Date.now()}={}){
-  const restam=Math.max(0,n0(capJanela)-n0(usadas));
-  const quando=liberaEm?new Date(liberaEm):null;
-  const hora=quando?String(quando.getHours()).padStart(2,'0')+':'+String(quando.getMinutes()).padStart(2,'0'):'';
-  const minutos=quando?Math.max(1,Math.ceil((liberaEm-agora)/60000)):0;
-  return '⛔ Pausa de segurança da Sala: já foram '+n0(usadas)+' de '+n0(capJanela)+' chamadas na última hora neste aparelho, e esta conversa faria até '+n0(planejadas)+'. Nenhuma chamada saiu e a introdução da Muse não gastou fichinha. '
-    +(quando?'Libera espaço para esta conversa às '+hora+' (hora do aparelho, em cerca de '+minutos+' min). ':'')
-    +'Agora cabem '+restam+' chamada(s): reduza teto/rodadas para '+restam+' ou espere liberar, sem gastar.';
-}
-export function quandoLiberaJanela(store,planejadas=0,capJanela=CAP_JANELA_PADRAO,agora=Date.now()){
-  let lista=[];
-  try{const r=JSON.parse(store?.getItem(JANELA_KEY)||'[]');if(Array.isArray(r))lista=r.map(Number).filter(t=>Number.isFinite(t)&&agora-t<JANELA_CAP_MS).sort((a,b)=>a-b);}catch{}
-  const faltam=lista.length+Math.max(0,Math.round(+planejadas||0))-Math.max(0,Math.round(+capJanela||0));
-  return faltam>0&&lista[faltam-1]?lista[faltam-1]+JANELA_CAP_MS:0;
-}
-export function textoPausaMeioConversa({rotulo,empresa='',hoje=0,capDia=CAP_DIA_PADRAO}={}){
-  return '⛔ Pausa de segurança da Sala no meio da conversa: nenhuma chamada nova saiu. '+textoSuaChaveHoje({rotulo,empresa,hoje,capDia});
-}
-// Breaker local clean-room (ideia de janela do Parley, código nosso,
-// labs107): cap duro ANTES de chamar — conversa que não cabe no cap
-// do dia ou da janela não sai com chamada parcial nem extra.
-// Cap do dia é total deste aparelho (todas as empresas somadas):
-// endurecido de propósito, sem confirmar-e-seguir. Janela padrão
-// 20 chamadas/hora neste aparelho; mock pode apertar (ex. 6/h).
-export const CAP_DIA_PADRAO=500;
-export const CAP_JANELA_PADRAO=20;
+// labs147 (Gustavo, 15/12/2026): SEM limite local por hora nem
+// por dia bloqueando conversa/sumarizadora — ele não pediu esse
+// limite. O freio é só o teto da conversa confirmado pela pessoa,
+// Parar tudo e anti-loop/eco. Contadores de dia/bolso/janela
+// seguem só como informação/registro (pending/intenção), nunca
+// como pausa. Cap finito só existe se um mock/teste passar o
+// número explícito; o padrão da Sala é sem limite local.
+export const CAP_DIA_PADRAO=Infinity;
+export const CAP_JANELA_PADRAO=Infinity;
 export const JANELA_CAP_MS=60*60*1000;
 export const JANELA_KEY='sala-janela-chamadas';
 export function preflightCapLocal({hoje=0,planejadas=0,tetoDia=CAP_DIA_PADRAO,usadasJanela=0,capJanela=CAP_JANELA_PADRAO}={}){
   const h=Math.max(0,+hoje||0),p=Math.max(0,+planejadas||0);
-  const td=Math.max(0,+tetoDia||0),uj=Math.max(0,+usadasJanela||0);
-  // labs127: capJanela null NÃO desliga o teto em silêncio — cai
-  // no padrão. "Sem teto de janela" não é opção escondida: quem
-  // quer janela maior passa número maior, explícito.
-  const cj=capJanela==null?CAP_JANELA_PADRAO:Math.max(0,+capJanela||0);
+  const td=tetoDia==null?Infinity:Math.max(0,+tetoDia||0),uj=Math.max(0,+usadasJanela||0);
+  // labs147: null/padrão = sem limite local (não bloqueia).
+  const cj=capJanela==null?Infinity:Math.max(0,+capJanela||0);
   const restamDia=Math.max(0,td-h),restamJanela=Math.max(0,cj-uj);
   if(p>restamDia)return {ok:false,motivo:'cap-dia',restamDia,restamJanela};
   if(p>restamJanela)return {ok:false,motivo:'cap-janela',restamDia,restamJanela};
@@ -314,13 +295,12 @@ export function confirmarChamadaPendente(store,id){
   try{store?.setItem(PENDENTES_KEY,JSON.stringify(nova));}catch{return false;}
   return lerChamadasPendentes(store).length===nova.length;
 }
-// Aula JS 11/12/2026 (D4/D10): registro ÚNICO com cap que LANÇA.
-// Antes, conversa registrava dia+bolso+janela sem checar no disparo
-// (preflight era separado) e benchmark/sumarizadora/teste/interface
-// registravam só o dia — furavam cap por empresa e janela. Agora
-// todo caminho passa por aqui: estourou bolso do dia ou janela da
-// hora, lança ANTES de registrar e o fetch não sai (callProvider
-// chama onChamada antes do fetch). Não estourou: registra os três.
+// Registro ÚNICO de chamada (intenção→solicitada→desfecho):
+// todo caminho (conversa, benchmark, sumarizadora, teste) passa
+// por aqui antes do fetch. labs147: sem limite local por hora/dia
+// no padrão — registra dia+bolso+janela como informação e segue;
+// só lança se um mock passar cap finito explícito ou se o
+// storage não salvar o registro (aí nenhuma chamada sai).
 export function registrarChamadaComCap(store,grupo,{capDia=CAP_DIA_PADRAO,capJanela=CAP_JANELA_PADRAO,agora=new Date()}={}){
   const pre=preflightCapLocal({hoje:lerOrcamentoBolso(store,grupo,agora),planejadas:1,
     tetoDia:capDia,usadasJanela:lerJanelaChamadas(store,agora.getTime()),capJanela});
@@ -347,7 +327,7 @@ export function registrarChamadaComCap(store,grupo,{capDia=CAP_DIA_PADRAO,capJan
   const pendenteId=(globalThis.crypto?.randomUUID?.()||(agora.getTime()+'-'+Math.random().toString(36).slice(2)));
   registrarChamadaDia(store,agora);
   const bolso=registrarChamadaBolso(store,grupo,agora);
-  const cjEf=capJanela==null?CAP_JANELA_PADRAO:Math.max(0,+capJanela||0);
+  const cjEf=capJanela==null?Infinity:Math.max(0,+capJanela||0);
   const janela=registrarChamadaJanela(store,agora.getTime(),cjEf);
   // Q1/Q2: setItem engolido (storage cheio/modo privado) fazia o
   // contador mentir "salvou" e o cap furava silencioso no próximo
@@ -371,7 +351,7 @@ export function registrarChamadaComCap(store,grupo,{capDia=CAP_DIA_PADRAO,capJan
   // busca. Conservador: tentativa fica contada, nunca libera
   // acima do teto neste caminho. Dia total não entra: é soma de
   // bolsos legítimos, teto é por bolso+janela.
-  if(lerOrcamentoBolso(store,grupo,agora)>Math.max(0,+capDia||0)
+  if(lerOrcamentoBolso(store,grupo,agora)>(capDia==null?Infinity:Math.max(0,+capDia||0))
       ||lerJanelaChamadas(store,agora.getTime())>cjEf){
     confirmarChamadaPendente(store,pendenteId); // não saiu: sem pending órfão
     throw Object.assign(new Error('pausa de segurança: corrida entre abas detectada após registro — nenhuma chamada saiu'),

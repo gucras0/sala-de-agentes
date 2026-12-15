@@ -1,12 +1,12 @@
 # Agent Classroom
 
-> **Stable version labs146 — Sala de Agentes published in 37 languages. If anything happens, submit the ticket via “It didn't work? Click here”. Android field-tested in specific flows, not fully validated.**
+> **Stable version labs147 — Sala de Agentes published in 37 languages. If anything happens, submit the ticket via “It didn't work? Click here”. Android field-tested in specific flows, not fully validated.**
 
 [pt](README.md) · [gn](README.gn.md) · [en](README.en.md) · [es](README.es.md) · [fr](README.fr.md) · [ar](README.ar.md) · [da](README.da.md) · [de](README.de.md) · [zh](README.zh.md) · [ja](README.ja.md) · [ru](README.ru.md) · [sl](README.sl.md) · [uk](README.uk.md) · [az](README.az.md) · [it](README.it.md) · [rm](README.rm.md) · [fa](README.fa.md) · [af](README.af.md) · [zu](README.zu.md) · [xh](README.xh.md) · [id](README.id.md) · [eo](README.eo.md) · [sv](README.sv.md) · [ga](README.ga.md) · [jv](README.jv.md) · [zh-TW](README.zh-TW.md) · [hi](README.hi.md) · [ko](README.ko.md) · [tr](README.tr.md) · [vi](README.vi.md) · [th](README.th.md) · [pl](README.pl.md) · [nl](README.nl.md) · [he](README.he.md) · [tup](README.tup.md) · [sux](README.sux.md) · [ms](README.ms.md)
 
 **An AI school in your browser: the cheap one handles the simple stuff, the strong one trains the weak one on your content. Saves your tokens.**
 
-AGPL-3.0-or-later license · 37 languages · stable version labs146 · open source
+AGPL-3.0-or-later license · 37 languages · stable version labs147 · open source
 
 ## [▶ Use it now](https://gucras0.github.io/sala-de-agentes/chat.html)
 
@@ -14,11 +14,11 @@ AGPL-3.0-or-later license · 37 languages · stable version labs146 · open sour
 2. Paste your AI key (optional — it stays only in this tab).
 3. Send it and see the answer; report card, exam and graduation live in More options.
 
-## Swarm Army by default (labs146)
+## Swarm Army by default (labs147)
 
-On open, Swarm Army is already the default: seven positions, one call per AI, progressive substitutes in the same position, and a visible safety cap of 13 in benchmark mode. Paste keys into one box, one per line; the room recognizes the company when the format is safe, builds the formation and queue by itself, and asks for an `empresa:chave` prefix only for ambiguous keys. Advanced per-company fields stay collapsed and optional. No AI may stay quiet: acknowledgement, echo, empty replies, or system imitation do not fulfill a position and call a substitute within the cap. Code only enters as a checkable patch for Muse to audit; the room never publishes or changes a repository by itself. Nemotron is an NVIDIA NIM model (`nvapi-` key in the NVIDIA field); SambaNova is a different company with its own key and a relay because browsers may block direct access through CORS. Delete buttons always stay far from send/copy/paste/open-room actions, at the bottom near the footer. Real-key field behavior still depends on a cold phone test; quality/economy gain NOT MEASURED.
+On open, Swarm Army is already the default: seven positions, one call per AI, progressive substitutes in the same position, and a visible safety cap of 13 in benchmark mode. Paste keys into one box, one per line; the room recognizes the company when the format is safe, builds the formation and queue by itself, and asks for an `empresa:chave` prefix only for ambiguous keys. Advanced per-company fields stay collapsed and optional. No AI may stay quiet: acknowledgement, echo, empty replies, or system imitation do not fulfill a position and call a substitute within the cap. Code only enters as a checkable patch for Muse to audit; the room never publishes or changes a repository by itself. Nemotron is an NVIDIA NIM model (`nvapi-` key in the NVIDIA field); SambaNova is a different company with its own key and a relay because browsers may block direct access through CORS. Delete buttons always stay far from send/copy/paste/open-room actions, at the bottom near the footer. Real-key field behavior still depends on a cold phone test; quality/economy gain NOT MEASURED. No local per-hour/per-day call limit blocks the conversation: the brakes are the person-confirmed cap, Stop-all, and anti-echo. Each AI gets up to 2 minutes typing with a visible clock; on start the screen scrolls to the conversation without trapping anyone who scrolls up. Each position returns a complete BLOCO-CÁPSULA for Muse (no capsule, position not fulfilled), with a shared NÃO LIDO queue until everything is read or impossible with a reason, plus a copy-package button by position.
 
-## 📖 Google tutorial — the madames' room on your phone (labs146)
+## 📖 Google tutorial — the madames' room on your phone (labs147)
 
 1. **Free Google key, no card:** open [aistudio.google.com/apikey](https://aistudio.google.com/apikey) → sign in with your Google account → **Get API key** → **Create API key** → copy it (starts with `AIza` or `AQ.`) → paste it into the **Madame Gemini API** field in the [Room](https://gucras0.github.io/sala-de-agentes/chat.html). Never paste a key into a ticket or chat.
 2. **More madames:** Groq, SambaNova, OpenRouter, GitHub Models, Cloudflare, NVIDIA GLM trial and all 24 no-card catalog providers — always get the key on each company's official site, paste it in her field. Empty field = she does not join; the Claude family API is paid.
@@ -107,7 +107,7 @@ A Rubik's Cube Human Rights project. Open source AGPL-3.0-or-later (© 2026 Rubi
 
 ## Honest limitations and how to test
 
-Site ?v=labs146 stable, 37 languages. Stable channel decided by Gustavo; if anything happens, submit the ticket. Community field testing continues: installing the packages on a real machine and testing with a real key on Android is still community testing — if it breaks, tap “Não funcionou? Clique aqui” in the #sala footer: one tap goes straight to GitHub with the issue pre-filled (simple sanitized diagnostics, no chat or key). Loose packages, no APT/OBS repository and no Windows/Apple signature. Android/iOS: in the browser, no install. TempleOS stayed out: it has no network.
+Site ?v=labs147 stable, 37 languages. Stable channel decided by Gustavo; if anything happens, submit the ticket. Community field testing continues: installing the packages on a real machine and testing with a real key on Android is still community testing — if it breaks, tap “Não funcionou? Clique aqui” in the #sala footer: one tap goes straight to GitHub with the issue pre-filled (simple sanitized diagnostics, no chat or key). Loose packages, no APT/OBS repository and no Windows/Apple signature. Android/iOS: in the browser, no install. TempleOS stayed out: it has no network.
 
 ## Roadmap
 

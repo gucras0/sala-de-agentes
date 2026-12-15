@@ -1,15 +1,14 @@
 let qualidadeP=null;
-function loadQualidade(){if(!qualidadeP)qualidadeP=import('./qualidade.js?v=labs146');return qualidadeP;}
-// Simples: barata; difícil: forte; falha/curta sobe de sala.
+function loadQualidade(){if(!qualidadeP)qualidadeP=import('./qualidade.js?v=labs147');return qualidadeP;}
 export const PROVIDERS = {
-  gemini:{name:'Google Gemini',api:'gemini',chatUrl:'https://gemini.google.com/app',tiers:{cheap:'gemini-2.5-flash-lite',mid:'gemini-3.5-flash-lite',strong:'gemini-3.8-flash'},cost:{cheap:1,mid:3,strong:12}},
+  gemini:{name:'Google Gemini',api:'gemini',minTokens:4000,chatUrl:'https://gemini.google.com/app',tiers:{cheap:'gemini-2.5-flash-lite',mid:'gemini-3.5-flash-lite',strong:'gemini-3.8-flash'},cost:{cheap:1,mid:3,strong:12}},
   meta:{cartao:true,name:'Meta / Muse Spark',api:'openai-compatible',endpoint:'https://api.meta.ai/v1/chat/completions',chatUrl:'https://dev.meta.ai/',tiers:{cheap:'muse-spark-1.3',mid:'muse-spark-1.3',strong:'muse-spark-1.3'},cost:{cheap:2,mid:2,strong:2},maxTokens:8192},
   claude:{cartao:true,name:'Claude',api:'anthropic',maxTokens:8192,chatUrl:'https://claude.ai/new',tiers:{cheap:'claude-haiku-5-5',mid:'claude-sonnet-5-5',strong:'claude-opus-5-5'},cost:{cheap:1,mid:12,strong:24}},
   chatgpt:{name:'ChatGPT / OpenAI',api:'openai-compatible',endpoint:'https://api.openai.com/v1/chat/completions',chatUrl:'https://chatgpt.com/',tiers:{cheap:'gpt-6-luna',mid:'gpt-4.1-mini',strong:'gpt-4.1'},cost:{cheap:1,mid:2,strong:8}},
   deepseek:{name:'DeepSeek',api:'openai-compatible',endpoint:'https://api.deepseek.com/chat/completions',chatUrl:'https://chat.deepseek.com/',tiers:{cheap:'deepseek-flash',mid:'deepseek-flash',strong:'deepseek-flash'},cost:{cheap:1,mid:1,strong:2}},
   mistral:{cartao:true,name:'Mistral',api:'openai-compatible',endpoint:'https://api.mistral.ai/v1/chat/completions',chatUrl:'https://chat.mistral.ai/chat',tiers:{cheap:'mistral-small-latest',mid:'mistral-medium-latest',strong:'mistral-large-latest'},cost:{cheap:1,mid:3,strong:8}},
   groq:{name:'Groq',api:'openai-compatible',endpoint:'https://api.groq.com/openai/v1/chat/completions',chatUrl:'https://console.groq.com/playground',tiers:{cheap:'llama-3.1-8b-instant',mid:'llama-3.3-70b-versatile',strong:'llama-3.3-70b-versatile'},cost:{cheap:1,mid:2,strong:2}},
-  nvidia:{name:'NVIDIA',api:'openai-compatible',endpoint:'https://integrate.api.nvidia.com/v1/chat/completions',chatUrl:'https://build.nvidia.com/',tiers:{cheap:'meta/llama-3.1-8b-instruct',mid:'meta/llama-3.3-70b-instruct',strong:'meta/llama-3.1-405b-instruct'},cost:{cheap:1,mid:2,strong:6},maxTokens:8192},
+  nvidia:{name:'NVIDIA',api:'openai-compatible',endpoint:'https://integrate.api.nvidia.com/v1/chat/completions',chatUrl:'https://build.nvidia.com/',tiers:{cheap:'meta/llama-3.1-8b-instruct',mid:'meta/llama-3.3-70b-instruct',strong:'meta/llama-3.1-405b-instruct'},cost:{cheap:1,mid:2,strong:6},minTokens:8192,maxTokens:8192},
   openrouter:{name:'OpenRouter',api:'openai-compatible',endpoint:'https://openrouter.ai/api/v1/chat/completions',chatUrl:'https://openrouter.ai/chat',tiers:{cheap:'openai/gpt-4.1-nano',mid:'openai/gpt-4.1-mini',strong:'anthropic/claude-sonnet-4.5'},cost:{cheap:1,mid:2,strong:12}},
   xai:{name:'xAI / Grok',api:'openai-compatible',endpoint:'https://api.x.ai/v1/chat/completions',chatUrl:'https://grok.com/',tiers:{cheap:'grok-4.3',mid:'grok-4.3',strong:'grok-4.3'},cost:{cheap:2,mid:2,strong:12}},
   watson:{name:'IBM Watson (watsonx.ai)',api:'watsonx',maxTokens:8192,endpoint:'https://us-south.ml.cloud.ibm.com',chatUrl:'https://dataplatform.cloud.ibm.com/',tiers:{cheap:'ibm/granite-3-3-8b-instruct',mid:'ibm/granite-3-3-8b-instruct',strong:'ibm/granite-3-3-8b-instruct'},cost:{cheap:1,mid:1,strong:1},needsProjectId:true,projectLabel:'Project ID do IBM Watson (watsonx.ai)'},
@@ -161,14 +160,14 @@ async function watsonIam(apiKey,fetchImpl=fetch,onFetch=null){
   watsonToken={key:apiKey,token:d.access_token,exp:d.expiration?d.expiration*1000:Date.now()+(d.expires_in||3600)*1000};
   return watsonToken.token;
 }
-export const TIMEOUT_MS=60000;
+export const TIMEOUT_MS=120000; // 2 min digitando
 function withTimeout(fetchImpl,url,opts,signalExterno){
   const ctl=typeof AbortController!=='undefined'?new AbortController():null;
   if(signalExterno&&ctl){if(signalExterno.aborted)ctl.abort();else signalExterno.addEventListener?.('abort',()=>ctl.abort(),{once:true});}
   const timer=ctl?setTimeout(()=>ctl.abort(),TIMEOUT_MS):null;
   const done=()=>{if(timer)clearTimeout(timer);};
   return fetchImpl(url,ctl?{...opts,signal:ctl.signal}:opts).then(r=>{done();return r;},e=>{done();
-    if(e&&(e.name==='AbortError')){if(signalExterno?.aborted)throw e;throw new Error('A IA demorou demais e a sala desistiu dela (timeout).');}
+    if(e&&(e.name==='AbortError')){if(signalExterno?.aborted)throw e;throw new Error('IA passou de 2 min digitando (timeout 120s) — substituta entra.');}
     throw e;});
 }
 export function retryAfterSegundos(v,agora=Date.now()){const t=String(v||'').trim();if(!t)return null;if(/^\d+(\.\d+)?$/.test(t))return Math.ceil(parseFloat(t));const q=Date.parse(t);return Number.isFinite(q)?Math.max(0,Math.ceil((q-agora)/1000)):null;}
@@ -220,9 +219,7 @@ async function callProviderInner({provider,apiKey,model,endpoint,projectId,promp
   if(!model)throw new Error('Falta o modelo de '+p.name+'.');
   const tRaw=temperature??params?.temperature, mRaw=maxTokens??params?.maxTokens;
   const effTemp=tRaw!=null&&Number.isFinite(Number(tRaw))?Math.min(2,Math.max(0,Number(tRaw))):0.2;
-  // Teto por empresa: maxTokens gigante vira 400, não resposta.
-  // Gemini até 65536; sem teto próprio, 32768.
-  const maxCap=p.api==='gemini'?65536:(p.maxTokens||32768);
+    const maxCap=p.api==='gemini'?65536:(p.maxTokens||32768);
   const effMax=mRaw!=null&&Number(mRaw)>0?Math.min(maxCap,Math.max(p.minTokens||0,Math.floor(Number(mRaw)))):(p.maxTokens||p.minTokens);
   if(!apiKey&&!p.noKey)throw new Error('Falta a chave de '+p.name);
   // sem registro, não sai
@@ -234,7 +231,7 @@ async function callProviderInner({provider,apiKey,model,endpoint,projectId,promp
   let r;
   if(p.api==='gemini'){
     assertEgressUrl(egress,'https://generativelanguage.googleapis.com');
-    await solicitar(await registrar('chat'));r=await browserCall(p.name,F,`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':apiKey},body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{temperature:effTemp,...(effMax?{maxOutputTokens:effMax}:{})}})});
+    await solicitar(await registrar('chat'));r=await browserCall(p.name,F,`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':apiKey},body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{...(/^gemini-3/i.test(model)?{}:{temperature:effTemp}),...(effMax?{maxOutputTokens:effMax}:{})}})});
     const d=await r.json().catch(()=>({})); if(!r.ok)throw httpError(d.error?.message||`Gemini respondeu ${r.status}.`,r.status,r); uso(d);
     return vazioComMotivo(d.candidates?.[0]?.content?.parts?.map(x=>x.text||'').join('')||'',d.candidates?.[0]?.finishReason||d.promptFeedback?.blockReason);
   }
@@ -263,7 +260,7 @@ async function callProviderInner({provider,apiKey,model,endpoint,projectId,promp
   await solicitar(await registrar('chat'));
   const reasoning=/^(o\d|gpt-5)/i.test(model||'');
   const noTemp=reasoning||/reasoner/i.test(model||'');
-  r=await browserCall(p.name,F,url,{method:'POST',headers:{'Content-Type':'application/json',...(apiKey?{Authorization:`Bearer ${apiKey}`}:{})},body:JSON.stringify({model,messages:[{role:'user',content:prompt}],...(noTemp?{}:{temperature:effTemp}),...(effMax?{[reasoning?'max_completion_tokens':'max_tokens']:effMax}:{})})});
+  r=await browserCall(p.name,F,url,{method:'POST',headers:{'Content-Type':'application/json',...(apiKey?{Authorization:`Bearer ${apiKey}`}:{})},body:JSON.stringify({model,messages:[{role:'user',content:prompt}],...(noTemp?{}:{temperature:effTemp}),...(effMax?{[(reasoning||provider==='chatgpt')?'max_completion_tokens':'max_tokens']:effMax}:{})})});
   const d=await r.json().catch(()=>({})); if(!r.ok)throw httpError(d.error?.message||d.detail||`${p.name} respondeu ${r.status}. Confira a chave e os créditos.`,r.status,r); uso(d);
   return vazioComMotivo(textFromContent(d.choices?.[0]?.message?.content),d.choices?.[0]?.finish_reason);
 }
