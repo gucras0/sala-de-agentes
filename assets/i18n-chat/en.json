@@ -966,5 +966,7 @@
  "modelo SambaNova": "SambaNova model",
  "chave SambaNova": "SambaNova key",
  "https://sala-sambanova-relay.guca0.workers.dev": "https://sala-sambanova-relay.guca0.workers.dev",
- "relay SambaNova": "SambaNova relay"
+ "relay SambaNova": "SambaNova relay",
+ "Nemotron 3.5 Super VL 120B A12B": "Nemotron 3.5 Super VL 120B A12B",
+ "nvidia/nemotron-3.5-super-vl-120b-a12b": "nvidia/nemotron-3.5-super-vl-120b-a12b"
 }
