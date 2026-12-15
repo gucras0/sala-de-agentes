@@ -30,4 +30,4 @@ assert.equal(r.pedido.headers['x-goog-api-key'], 'AIza-falsa');
 assert.ok(!r.pedido.url.includes('AIza'), 'chave fora da URL');
 assert.ok(!('temperature' in r.pedido.body.generationConfig), 'Gemini 3 sem temperature');
 assert.equal(r.pedido.body.generationConfig.maxOutputTokens, 4000, 'piso pra cápsula completa, sem monossílabo');
-console.log('chat-integracao-docs-labs147 ok');
+console.log('chat-integracao-docs-labs148 ok');

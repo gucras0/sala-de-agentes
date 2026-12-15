@@ -1,4 +1,4 @@
-// labs147 completa: sem limite 20/hora, até 2 min digitando com
+// labs148 completa: sem limite 20/hora, até 2 min digitando com
 // relógio, scroll direto sem prender, interface perto do polegar
 // e BLOCO-CÁPSULA obrigatório por posição.
 import assert from 'node:assert/strict';
@@ -20,7 +20,7 @@ assert.match(fichaPosicaoSwarm('revisora'), /BLOCO-CÁPSULA[\s\S]*DECISAO-GUSTAV
 const pacote = montarPacoteCapsulas([{ posicao: 'revisora', agente: 'Madame Gemini', texto: capsula }], [{ nome: 'revisora' }, { nome: 'adversária' }]);
 assert.match(pacote, /PACOTE SWARM PARA A MUSE/);
 assert.match(pacote, /Posições sem cápsula completa: adversária/);
-const log = exportLogMarkdown([], '', { versao: 'labs147', posicoes: [{ nome: 'revisora', agente: 'Madame Gemini', estado: 'respondeu' }], pacotesCapsula: [{ posicao: 'revisora', agente: 'Madame Gemini', texto: capsula }] });
+const log = exportLogMarkdown([], '', { versao: 'labs148', posicoes: [{ nome: 'revisora', agente: 'Madame Gemini', estado: 'respondeu' }], pacotesCapsula: [{ posicao: 'revisora', agente: 'Madame Gemini', texto: capsula }] });
 assert.match(log, /Pacotes Swarm para a Muse \(cápsulas por posição\)/);
 assert.match(log, /BLOCO-CÁPSULA/);
 const html = readFileSync(new URL('../chat.html', import.meta.url), 'utf8');
@@ -44,7 +44,7 @@ fila = atualizarFilaLeitura(fila, 'Leitura: chat.html = IMPOSSÍVEL sem navegado
 assert.equal(placarLeitura(fila).fechada, true);
 assert.match(montarPacoteCapsulas([], [], fila), /Placar de leitura[\s\S]*fila de leitura fechada/);
 // OpenAI, NVIDIA e Google primeiro; outras depois, sem apagar.
-assert.deepEqual(PRIORIDADE_FORMACAO, ['chatgpt', 'nvidia', 'gemini']);
+assert.deepEqual(PRIORIDADE_FORMACAO, ['chatgpt', 'nvidia', 'gemini', 'deepseek']);
 const agentes = [
   { nick: 'SambaNova', provider: 'sambanova', name: 'SambaNova', model: 'gpt-oss-120b', grupo: 's|1' },
   { nick: 'Madame Gemini', provider: 'gemini', name: 'Google Gemini', model: 'gemini-3.5-flash-lite', grupo: 'g|1' },
@@ -55,5 +55,5 @@ const agentes = [
 const benchP = filaBenchmarkSwarm(agentes, { teto: 13 });
 assert.deepEqual(benchP.inicio.slice(0, 3).map(x => x.agente.provider), ['chatgpt', 'nvidia', 'gemini']);
 assert.deepEqual(benchP.inicio.slice(3).map(x => x.agente.provider).sort(), ['groq', 'sambanova'], 'outras depois, sem apagar');
-assert.match(html, /⭐ OpenAI, NVIDIA e Google primeiro/);
-console.log('chat-labs147-completa ok');
+assert.match(html, /⭐ OpenAI, NVIDIA, Google e DeepSeek primeiro/);
+console.log('chat-labs148-completa ok');

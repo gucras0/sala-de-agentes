@@ -35,9 +35,9 @@ assert.equal(madameBloqueada(bloqueios, agentes[1]), null);
 assert.equal(madameBloqueada(bloqueios, agentes[2]), null);
 // Monossílabo não cumpre; log mostra instância sem valor da chave.
 assert.equal(avaliarFalaSwarm('Sim.', []).cumpre, false);
-const log = exportLogMarkdown([], '', { versao: 'labs147',
+const log = exportLogMarkdown([], '', { versao: 'labs148',
   agentes: agentes.map(a => ({ nick: a.nick, name: a.name, provider: a.provider, model: a.model, instancia: identidadeInstancia(a), estado: 'formação' })),
   posicoes: bench.inicio.map(x => ({ nome: x.posicao.nome, agente: x.agente.nick, provedor: x.agente.name, modelo: x.agente.model, instancia: identidadeInstancia(x.agente), estado: 'aguardando' })) });
 for (const c of chaves) assert.ok(!log.includes(c), 'chave fora do log');
 assert.match(log, /gemini#[0-9a-f]{6}/);
-console.log('chat-google-tres-chaves-labs147 ok');
+console.log('chat-google-tres-chaves-labs148 ok');

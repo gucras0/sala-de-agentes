@@ -17,7 +17,7 @@ const store=(full=false)=>{const m=new Map();return{getItem:k=>m.get(k)??null,
    e=>e.name==='StorageNaoSalvouError'&&/storage não salvou/.test(e.message));}
 // Q1: chat reconhece CapLocalError/Storage e pré-checa antes de calls++
 {const chat=readFileSync(new URL('../assets/chat.js',import.meta.url),'utf8');
- assert.doesNotMatch(chat,/CapLocalError|textoPausaUltimaHora/,'labs147: sem pausa horária no chat');
+ assert.doesNotMatch(chat,/CapLocalError|textoPausaUltimaHora/,'labs148: sem pausa horária no chat');
  assert.match(chat,/StorageNaoSalvouError/,'chat reconhece storage não salvou');
  assert.match(chat,/baixando de novo/,'aviso cache despejado na Sala');}
 // Q4: idle no carregar é longo (10x gerar), mas dispara se mudo

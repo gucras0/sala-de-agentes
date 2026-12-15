@@ -68,10 +68,10 @@ test('cache exato vence: duas versões guardadas, serve a do ?v= pedido', async 
   assert.equal(await r.text(), 'atual');
 });
 
-test('ignoreSearch continua como reserva offline (só versão velha guardada)', async () => {
+test('labs148: asset ?v= nunca recebe módulo de outra versão do cache', async () => {
   const dispatch = loadSw({ entries: [[BASE + '?v=labs32', 'velho']], fetchImpl: offline });
   const r = await dispatch(BASE + '?v=labs47');
-  assert.equal(await r.text(), 'velho');
+  assert.notEqual(await r.text(), 'velho', 'mistura de versões matava os botões');
 });
 
 test('503 rápido da rede não ganha do cache', async () => {

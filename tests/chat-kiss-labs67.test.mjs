@@ -4,8 +4,8 @@ assert.match(CHAT_VERSION,/^labs\d+$/);
 const h=readFileSync(new URL('../chat.html',import.meta.url),'utf8');
 const js=readFileSync(new URL('../assets/chat.js',import.meta.url),'utf8');
 // Frente KISS: assunto -> madames logadas -> abrir sala -> copiar log
-for(const s of ['Sala das madames','id="assunto"','id="madames-logadas"','Madames logadas','id="abrir-chaves"','id="abrir-tutorial"','id="ask"','id="copy-log"','⚙️ Mais opções','id="mais-opcoes"','id="mais-opcoes-canal"','id="madames-chaves"','id="apagar-chaves"','Apagar chaves guardadas','chaves ficam guardadas neste aparelho','id="tutorial-google"','labs'])assert.ok(h.includes(s),s);
-assert.ok(h.indexOf('id="assunto"')<h.indexOf('id="madames-logadas"'));
+for(const s of ['Sala das madames','id="assunto"','id="madames-logadas"','Na sala:','id="abrir-chaves"','id="abrir-tutorial"','id="ask"','id="copy-log"','⚙️ Mais opções','id="mais-opcoes"','id="mais-opcoes-canal"','id="madames-chaves"','id="apagar-chaves"','Apagar chaves guardadas','chaves ficam guardadas neste aparelho','id="tutorial-google"','labs'])assert.ok(h.includes(s),s);
+assert.ok(h.indexOf('id="madames-logadas"')<h.indexOf('id="chatlog"'),'labs148 presença no topo do chat');
 assert.ok(h.indexOf('id="madames-logadas"')<h.indexOf('id="ask"'));
 assert.ok(h.indexOf('id="ask"')<h.indexOf('id="copy-log"'));
 assert.ok(h.indexOf('id="copy-log"')<h.indexOf('id="mais-opcoes-canal"'),'resto recolhido depois do principal');

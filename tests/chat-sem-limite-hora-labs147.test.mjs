@@ -1,4 +1,4 @@
-// labs147: Gustavo tirou o limite de 20 chamadas na última hora.
+// labs148: Gustavo tirou o limite de 20 chamadas na última hora.
 // Conversa e sumarizadora não pausam por contador local; freio é
 // teto da conversa confirmado + Parar tudo + anti-loop/eco.
 // Nemotron Super continua padrão. Guardado/chaves não são apagados.
@@ -7,7 +7,7 @@ import { readFileSync } from 'node:fs';
 import { preflightCapLocal, registrarChamadaComCap, CAP_JANELA_PADRAO, CAP_DIA_PADRAO } from '../assets/fichinhas.js';
 import { planejarConversa } from '../assets/planner.js';
 import { CHAT_VERSION } from '../assets/chat.js';
-assert.equal(CHAT_VERSION, 'labs147');
+assert.equal(CHAT_VERSION, 'labs148');
 assert.equal(CAP_JANELA_PADRAO, Infinity);
 assert.equal(CAP_DIA_PADRAO, Infinity);
 assert.equal(preflightCapLocal({ hoje: 9999, planejadas: 13, usadasJanela: 20 }).ok, true);
@@ -23,4 +23,4 @@ assert.doesNotMatch(chat, /textoPausaUltimaHora|CAP_JANELA|bloqueioCap|quandoLib
 assert.match(chat, /Parar tudo|stopRequested/);
 const catalogo = readFileSync(new URL('../assets/nvidia-catalogo.js', import.meta.url), 'utf8') + chat;
 assert.match(catalogo, /nvidia\/nemotron-3\.5-super-vl-120b-a12b/);
-console.log('chat-sem-limite-hora-labs147 ok');
+console.log('chat-sem-limite-hora-labs148 ok');

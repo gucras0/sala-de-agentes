@@ -74,7 +74,7 @@ assert.ok(WorkerFalso.ultimo.msgs.some(m => m.tipo === 'interromper'));
 await cliente.apagarCache(MODELO_LOCAL_PADRAO);
 assert.equal(cliente.pronta, false);
 
-// Planner labs147: sem limite local por hora/dia; local e API
+// Planner labs148: sem limite local por hora/dia; local e API
 // planejam dentro do teto da conversa, contador não bloqueia.
 const plano = planejarConversa({
   logadas: [{ provider: 'gemini', grupo: 'g|1' }, { provider: 'local-webllm', local: true, grupo: 'local' }],

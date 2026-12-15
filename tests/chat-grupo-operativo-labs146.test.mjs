@@ -8,7 +8,7 @@ import {
 } from '../assets/swarm-army.js';
 import { CHAT_VERSION } from '../assets/chat.js';
 
-assert.equal(CHAT_VERSION, 'labs147');
+assert.equal(CHAT_VERSION, 'labs148');
 
 const agentes = [
   { nick: 'Madame Gemini', name: 'Google Gemini', provider: 'gemini', model: 'gemini-x', grupo: 'gemini|a' },
@@ -34,10 +34,10 @@ for (const [i, posicao] of POSICOES_SWARM.entries()) {
   assert.ok(convocacao.includes(`${i + 1}. ${posicao.nome}:`), posicao.nome);
 }
 for (const entrada of formacao.formacao) assert.ok(convocacao.includes(entrada.agente.nick), entrada.agente.nick);
-assert.match(convocacao, /Substitutas na rotação: Madame DeepSeek/);
+assert.ok(formacao.formacao.some(x=>x.agente?.nick==='Madame DeepSeek'), 'labs148: DeepSeek titular na formação'); assert.match(convocacao, /Substitutas na rotação: Madame Mistral/);
 assert.match(convocacao, /Teto: 13 chamada\(s\)\. Esta introdução não gasta fichinha\./);
 assert.match(convocacao, /Nenhuma fica quieta/);
-assert.match(convocacao, /Erro, falta de API, eco ou monossílabo chama substituta/);
+assert.match(convocacao, /Erro, recusa, falta de API, eco ou monossílabo chama substituta/);
 assert.match(convocacao, /Resposta útil vira o disparador da próxima/);
 assert.match(convocacao, /Gustavo decide\. Posição 1, pode conectar e começar\./);
 assert.ok(convocacao.length < 1400, 'introdução curta no celular: ' + convocacao.length);
@@ -46,8 +46,8 @@ assert.ok(!convocacao.includes('gemini|a'), 'grupo/chave não vaza na convocaç�
 // Cadeia mock: erro e monossílabo não fecham posição; substituta
 // completa fecha e vira disparador. Nenhuma chamada real sai daqui.
 const respostas = new Map([
-  ['Madame NVIDIA', () => { chamadasApi++; throw new Error('CORS mock'); }], // labs147: NVIDIA/Google/OpenAI primeiro
-  ['Madame DeepSeek', () => {
+  ['Madame NVIDIA', () => { chamadasApi++; throw new Error('CORS mock'); }], // labs148: NVIDIA/Google/OpenAI primeiro
+  ['Madame Mistral', () => {
     chamadasApi++;
     return [
       'BLOCO-CÁPSULA','ID: SWARM-GUARDIAO-01','Posição: guardião do enquadre',
@@ -64,7 +64,7 @@ const respostas = new Map([
       'NÃO LIDO: aparelho real não lido.','Risco: nome repetido confunde a posição.',
       'Risco ou contraexemplo: nome repetido pode confundir quem ocupa a posição.',
       'Passa para a próxima posição: A1 conferir se a fila visual bate com o motor.',
-      'Próxima prova: campo frio labs147.','CONCLUSAO: medir no aparelho','DECISAO-GUSTAVO:','pagina',
+      'Próxima prova: campo frio labs148.','CONCLUSAO: medir no aparelho','DECISAO-GUSTAVO:','pagina',
     ].join('\n');
   }],
 ]);
@@ -85,7 +85,7 @@ for (let tentativa = 0; tentativa < 3 && !falaUtil; tentativa++) {
     });
   }
 }
-assert.equal(atual.nick, 'Madame DeepSeek');
+assert.equal(atual.nick, 'Madame Mistral', 'labs148: DeepSeek titular, Mistral substituta');
 assert.match(falaUtil, /Informação nova:/);
 assert.equal(chamadasApi, 2, 'só as tentativas das IAs contam; convocação é zero');
 assert.equal(avaliarFalaSwarm('Sim.', []).cumpre, false);
@@ -102,14 +102,14 @@ assert.match(chat, /conectou e respondeu na posição/);
 assert.match(chat, /falhou:/);
 assert.match(chat, /rotação Swarm: .* entra na posição/);
 assert.match(chat, /disparador .*resposta útil.*vira pergunta disparadora/);
-assert.match(html, /labs147/);
+assert.match(html, /labs148/);
 assert.match(html, /cole suas chaves, uma por linha/i);
 assert.match(chat, /normalizarRelaySambaNova/);
 assert.match(chat, /nemotron/i);
 
 console.log('chat-grupo-operativo-labs146 ok');
 
-// Sessão do log labs144/146 + labs147: Gustavo tirou o limite de
+// Sessão do log labs144/146 + labs148: Gustavo tirou o limite de
 // 20 chamadas na última hora. Com 20 registros na janela, a
 // conversa NÃO pausa: introdução primeiro, log antigo fora e o
 // freio é só o teto confirmado (13) + Parar tudo/anti-eco.
@@ -128,7 +128,7 @@ registrarChamadaComCap(storeJanela, 'g', { agora: new Date(agora) }); // 21ª na
 const logNovo = exportLogMarkdown([
   { author: 'Muse', text: convocacao, kind: 'ia', ts: agora },
 ], '', {
-  versao: 'labs147', quando: new Date(agora).toISOString(), assunto: 'SWARM-SALA-147-01',
+  versao: 'labs148', quando: new Date(agora).toISOString(), assunto: 'SWARM-SALA-147-01',
   inicioLog: 0, turnosAnteriores: 99, rodadas: 1, planejadas: 7, teto: 13, chamadas: 0,
   benchmark: true, convocacaoMuse: convocacao, parada: 'conversando…',
   agentes: formacao.formacao.map(x => ({ nick: x.agente.nick, name: x.agente.name, provider: x.agente.provider, model: x.agente.model, estado: x.posicao.nome })),
@@ -186,7 +186,7 @@ const campoErrado = collectAgents([{ provider: 'chatgpt', nick: 'Madame OpenAI',
 assert.equal(campoErrado.provider, 'sambanova');
 assert.equal(campoErrado.model, 'gpt-oss-120b');
 assert.match(campoErrado.endpoint, /sala-sambanova-relay/);
-const caixaSamba = collectAgents([], '123e4567-e89b-12d3-a456-426614174000')[0];
+const caixaSamba = collectAgents([], 'sambanova:123e4567-e89b-12d3-a456-426614174000')[0];
 assert.equal(caixaSamba.provider, 'sambanova');
 assert.match(caixaSamba.endpoint, /sala-sambanova-relay/, 'caixa única SambaNova usa relay, não direto CORS');
 const caixaNvidia = collectAgents([], 'nvapi-chave-falsa')[0];
@@ -229,4 +229,4 @@ assert.match(pedido.url, /sala-sambanova-relay/);
 assert.equal(pedido.headers.Authorization, 'Bearer chave-falsa');
 assert.equal(pedido.body.model, 'gpt-oss-120b');
 assert.equal(detectProvider('chave-ambigua-sem-prefixo'), null);
-console.log('chat-grupo-operativo-labs147 sessão/sem-pausa/rotas ok');
+console.log('chat-grupo-operativo-labs148 sessão/sem-pausa/rotas ok');

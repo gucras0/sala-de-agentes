@@ -11,7 +11,7 @@ import { PROVIDERS, callProvider } from '../assets/escola.js';
 import { exportLogMarkdown, CHAT_VERSION, collectAgents } from '../assets/chat.js';
 import { handleSambaNovaRelay } from '../relay/sambanova-worker.mjs';
 
-assert.equal(CHAT_VERSION, 'labs147');
+assert.equal(CHAT_VERSION, 'labs148');
 assert.deepEqual(POSICOES_SWARM.map(p => p.nome), [
   'guardião do enquadre', 'trabalhadora', 'revisora', 'adversária',
   'bibliotecária', 'observador do processo', 'integradora',
@@ -286,7 +286,7 @@ assert.match(html, /deletar sempre longe, no fundo, perto do rodapé/);
 const misturadas = collectAgents([], [
   'AIza123456789012345678901234567890',
   'nvapi-mock-nvidia',
-  '123e4567-e89b-12d3-a456-426614174000',
+  'sambanova:123e4567-e89b-12d3-a456-426614174000',
   'gsk_mockgroq',
   'sk-or-mockopenrouter',
   'csk-mockcerebras',

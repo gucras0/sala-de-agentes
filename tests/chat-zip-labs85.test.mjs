@@ -111,7 +111,7 @@ const html = readFileSync(new URL('../chat.html', import.meta.url), 'utf8');
 for (const t of ['id="colocar-zip"', 'Colocar ZIP pras madames analisarem', 'id="zip-arquivo"', 'accept=".zip', 'id="zip-previa"', 'id="apagar-zip"', 'Apagar ZIP', 'sai do aparelho', 'Modo restrito/Missão bloqueia', 'Nunca coloque chave'])
   assert.ok(html.includes(t), t);
 assert.ok(html.indexOf('id="assunto"') < html.indexOf('id="colocar-zip"'));
-assert.ok(html.indexOf('id="colocar-zip"') < html.indexOf('id="madames-logadas"'));
+assert.ok(html.indexOf('id="madames-logadas"') < html.indexOf('id="chatlog"'), 'labs148: quem está na sala no topo do chat');
 const src = readFileSync(new URL('../assets/chat.js', import.meta.url), 'utf8');
 for (const t of ['lerZipSala', 'zipTextoAtual()', 'ZIP apagado', 'Modo restrito/Missão ligado: ZIP bloqueado', 'conteúdo do ZIP'])
   assert.ok(src.includes(t), t);
