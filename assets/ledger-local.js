@@ -14,8 +14,8 @@ export const LEDGER_KEY='sala-ledger-local';
 export const LEDGER_PROTOCOL_ID='campo-v1';
 export const LEDGER_SCHEMA_VERSION=1;
 export const LEDGER_CONSENT_VERSION=1;
-export const LEDGER_TIPOS=['intent','outcome','pending','checkpoint'];
-export const LEDGER_RESULTADOS=['ok','erro','429','abortada','timeout','pendente','sem-desfecho','confirmado'];
+export const LEDGER_TIPOS=['intent','outcome','pending','checkpoint','tarefa'];
+export const LEDGER_RESULTADOS=['ok','erro','429','abortada','timeout','pendente','sem-desfecho','confirmado','iniciou','completou','abandonou','recusou'];
 export function ledgerPrivacidadeBloqueia(nav=globalThis.navigator){
   return nav?.doNotTrack==='1'||nav?.doNotTrack==='yes'||nav?.globalPrivacyControl===true;
 }
@@ -31,6 +31,8 @@ export function ledgerEvento(ev={}){
   if(!LEDGER_TIPOS.includes(ev.tipo))return null;
   if(!semVersoes(ev)&&!versoesOk(ev))return null;
   const out={tipo:ev.tipo,protocol_id:LEDGER_PROTOCOL_ID,schema_version:LEDGER_SCHEMA_VERSION,consent_version:LEDGER_CONSENT_VERSION};
+  // Denominador (parte 7): tarefa sem resultado válido polui a conta — recusa.
+  if(ev.tipo==='tarefa'&&!['iniciou','completou','abandonou','recusou'].includes(ev.resultado))return null;
   if(LEDGER_RESULTADOS.includes(ev.resultado))out.resultado=ev.resultado;
   return out;
 }
@@ -72,3 +74,21 @@ export function registrarLedger(store,ev,{nav}={}){
   return lerLedger(store).contadores[chave]===led.contadores[chave];
 }
 export function apagarLedger(store){try{store?.removeItem(LEDGER_KEY);return true;}catch{return false;}}
+// Denominador explícito (parte 7): missing = iniciou sem desfecho
+// (completou/abandonou/recusou). Missing NUNCA é sucesso: fica no
+// denominador da taxa e aparece separado. Sem iniciou, taxa é null
+// (não 0% nem 100%). Desfecho > iniciou marca inconsistente, sem
+// missing negativo. Intent sem outcome é missingOutcome, separado.
+export function resumoDenominador(contadores={}){
+  const n=k=>{const v=+contadores?.[k];return Number.isFinite(v)&&v>0?Math.floor(v):0;};
+  const iniciou=n('tarefa:iniciou'),completou=n('tarefa:completou'),
+    abandonou=n('tarefa:abandonou'),recusou=n('tarefa:recusou');
+  const desfechos=completou+abandonou+recusou;
+  const intent=n('intent');
+  let outcome=0; for(const k of Object.keys(contadores||{})) if(k.startsWith('outcome:')) outcome+=n(k);
+  return {iniciou,completou,abandonou,recusou,
+    missing:Math.max(0,iniciou-desfechos),
+    inconsistente:desfechos>iniciou,
+    taxaSucesso:iniciou?completou/iniciou:null,
+    intent,outcome,missingOutcome:Math.max(0,intent-outcome)};
+}

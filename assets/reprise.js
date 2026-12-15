@@ -84,7 +84,7 @@ if(typeof document!=='undefined'&&document.querySelector('#reprise')){
     status(n?'Conversa guardada pra reprise, saneada sem chave nem e-mail, só neste aparelho.'
       :'Nenhuma conversa gravada ainda — converse uma vez e guarde pra reprise.');
   };
-  $('reprise-apagar').onclick=()=>{parar();apagarReprise(localStorage);
+  $('reprise-apagar').onclick=()=>{if(!confirm('Apagar a conversa gravada da reprise neste aparelho?'))return;parar();apagarReprise(localStorage);
     $('reprise-log').innerHTML='';
     status('Nenhuma conversa gravada ainda — converse uma vez e guarde pra reprise.');};
   $('reprise-parar').onclick=()=>{parar();

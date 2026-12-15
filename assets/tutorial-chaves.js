@@ -6,7 +6,7 @@ const T=(id,nome,url,custo,cartao,passos,campo,fonte='oficial/relato datado; con
 export const TUTORIAL_CHAVES=[
 T('gemini','Madame Gemini (Google)','https://aistudio.google.com/apikey','grátis com cota','sem cartão','Conta Google → Get API key → Create API key → copiar.','API Madame Gemini'),
 T('groq','Madame Groq','https://console.groq.com/keys','grátis com cota','sem cartão relatado','Entrar → API Keys → Create API Key → copiar.','API Madame Groq'),
-T('sambanova','Madame SambaNova','https://cloud.sambanova.ai/','grátis com cota relatada','sem cartão relatado','Entrar → API Keys → criar → copiar.','Outras chaves: sambanova:CHAVE'),
+T('sambanova','Madame SambaNova','https://cloud.sambanova.ai/','Free Tier relatado: 20 pedidos/dia por modelo, modelo Preview','sem cartão relatado','Entrar → API Keys → criar → copiar. Modelo atual: gpt-oss-120b. Direto do navegador pode falhar por CORS; use o campo SambaNova com relay.','Campo Madame SambaNova + relay'),
 T('openrouter','Madame OpenRouter','https://openrouter.ai/keys','modelos :free com cota','sem cartão pros :free relatado','Entrar → Keys → Create Key → usar modelo :free.','Outras chaves / catálogo FreeLLMs'),
 T('cloudflare','Madame Cloudflare','https://dash.cloudflare.com/profile/api-tokens','cota grátis diária','sem cartão pra cota relatado','Workers AI → Use REST API → Create Workers AI API Token; copiar token + Account ID.','API Cloudflare + Account ID'),
 T('github','Madame GitHub Models','https://github.com/marketplace/models','grátis pra prototipar, com limite/preview','sem cartão relatado','Conta GitHub → Models → criar token com acesso a Models → copiar.','API GitHub Models'),

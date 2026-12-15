@@ -12,6 +12,7 @@ export const NVIDIA_MODELOS=[
  {id:'thinkingmachines/inkling-2-mini',nome:'Inkling 2 Mini (Thinkingmachines)',pagina:'https://build.nvidia.com/thinkingmachines/inkling-2-mini'},
  {id:'moonshotai/kimi-k3.1-pro',nome:'Kimi K3.1 Pro (Moonshotai)',pagina:'https://build.nvidia.com/moonshotai/kimi-k3_1-pro'},
  {id:'minimaxai/minimax-m3.1-flash',nome:'MiniMax M3.1 Flash (Minimaxai)',pagina:'https://build.nvidia.com/minimaxai/minimax-m3.1-flash'},
+ {id:'nvidia/nemotron-3.5-lightning-30b-a3b',nome:'Nemotron 3.5 Lightning 30B A3B (NVIDIA)',pagina:'https://build.nvidia.com/nvidia/nemotron-3.5-lightning-30b-a3b'},
  {id:'nvidia/nemotron-3.5-bolt-e4b',nome:'Nemotron 3.5 Bolt E4B (NVIDIA)',pagina:'https://build.nvidia.com/nvidia/nemotron-3.5-bolt-e4b'},
  {id:'poolside/laguna-xs-2.1',nome:'Laguna XS 2.1 (Poolside)',pagina:'https://build.nvidia.com/poolside/laguna-xs-2.1'},
  {id:'mistralai/mistral-large-4-1t-a52b',nome:'Mistral Large 4 (Mistral AI)',pagina:'https://build.nvidia.com/mistralai/mistral-large-4-1t-a52b'},
@@ -27,7 +28,7 @@ const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u03
 // Nada busca rede na abertura da Sala (celular leve, sem gasto).
 export const NVIDIA_CATALOGO_META={
   fonte:NVIDIA_CATALOGO_URL,
-  conferidoEm:'2026-12-11',
+  conferidoEm:'2026-12-15',
   checagemPropostaDias:7,
   cacheChave:'sala-nvidia-catalogo-v1',
   cacheMaxBytes:32768,
