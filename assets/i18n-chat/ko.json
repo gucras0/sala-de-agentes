@@ -1003,5 +1003,16 @@
  "API Madame OpenAI (⚠️ paga)": "API Madame OpenAI (⚠️ paga)",
  "Modelo padrão": "Modelo padrão",
  "gpt-6.2-astra": "gpt-6.2-astra",
- "(Astra atual, doc oficial OpenAI conferida em 15/12/2026): US$ 8 entrada / US$ 40 saída por 1M tokens, sem nível grátis — exige saldo pago e fica fora da rotação grátis; sem saldo, a substituta entra e a chave não é apagada. Nunca é grátis.": "(Astra atual, doc oficial OpenAI conferida em 15/12/2026): US$ 8 entrada / US$ 40 saída por 1M tokens, sem nível grátis — exige saldo pago e fica fora da rotação grátis; sem saldo, a substituta entra e a chave não é apagada. Nunca é grátis."
+ "(Astra atual, doc oficial OpenAI conferida em 15/12/2026): US$ 8 entrada / US$ 40 saída por 1M tokens, sem nível grátis — exige saldo pago e fica fora da rotação grátis; sem saldo, a substituta entra e a chave não é apagada. Nunca é grátis.": "(Astra atual, doc oficial OpenAI conferida em 15/12/2026): US$ 8 entrada / US$ 40 saída por 1M tokens, sem nível grátis — exige saldo pago e fica fora da rotação grátis; sem saldo, a substituta entra e a chave não é apagada. Nunca é grátis.",
+ "Modelo OpenAI": "Modelo OpenAI",
+ "GPT-6.3 Astra (padrão) — US$ 8/US$ 40 por 1M": "GPT-6.3 Astra (padrão) — US$ 8/US$ 40 por 1M",
+ "GPT-6 Luna (opção barata) — US$ 0,10/US$ 0,50 por 1M": "GPT-6 Luna (opção barata) — US$ 0,10/US$ 0,50 por 1M",
+ "Os dois modelos OpenAI, doc oficial conferida em 15/12/2026:": "Os dois modelos OpenAI, doc oficial conferida em 15/12/2026:",
+ "GPT-6.3 Astra": "GPT-6.3 Astra",
+ "gpt-6.3-astra": "gpt-6.3-astra",
+ "(padrão) US$ 8 entrada / US$ 40 saída por 1M tokens;": "(padrão) US$ 8 entrada / US$ 40 saída por 1M tokens;",
+ "GPT-6 Luna": "GPT-6 Luna",
+ "gpt-6-luna": "gpt-6-luna",
+ "(opção barata) US$ 0,10 entrada / US$ 0,50 saída por 1M tokens. Os dois sem nível grátis — exigem saldo pago na conta da API e ficam fora da rotação grátis; sem saldo, a substituta entra e a chave não é apagada. Nunca é grátis.": "(opção barata) US$ 0,10 entrada / US$ 0,50 saída por 1M tokens. Os dois sem nível grátis — exigem saldo pago na conta da API e ficam fora da rotação grátis; sem saldo, a substituta entra e a chave não é apagada. Nunca é grátis.",
+ "modelo OpenAI": "modelo OpenAI"
 }
