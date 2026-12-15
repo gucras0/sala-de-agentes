@@ -1,4 +1,4 @@
-// Swarm Army da Sala (labs146): sete posições reais, uma IA por
+// Swarm Army da Sala (labs147): sete posições reais, uma IA por
 // posição, duplicada exata só por escolha, teto honesto, nenhuma
 // quieta, código liberado com patch conferível e cadeira vazia do
 // dono. Módulo puro: sem DOM, sem rede, sem chave guardada aqui.
@@ -78,6 +78,15 @@ const endpointHost = a => {
 export function grupoExatoSwarm(a = {}) {
   return [provedor(a), texto(a.endpoint), modelo(a), texto(a.grupo || a.nick || a.name)].join('|');
 }
+// labs147 (Gustavo): OpenAI, NVIDIA e Google primeiro — são as
+// que estão funcionando com a API e a Muse tem que fazer
+// funcionar. Outras empresas depois, opcionais, sem apagar
+// chaves guardadas.
+export const PRIORIDADE_FORMACAO = ['chatgpt', 'nvidia', 'gemini'];
+export function rankFormacao(a = {}) {
+  const i = PRIORIDADE_FORMACAO.indexOf(provedor(a));
+  return i < 0 ? PRIORIDADE_FORMACAO.length : i;
+}
 const clampInt = (v, min, max, padrao) => Math.min(max, Math.max(min, Math.floor(+v) || padrao));
 
 function ordenarCandidatos(agentes, escolhas) {
@@ -102,7 +111,7 @@ function ordenarCandidatos(agentes, escolhas) {
     if (!empresas.has(provedor(a))) { empresas.add(provedor(a)); porEmpresa.push(a); }
     else resto.push(a);
   }
-  const semCartaoPrimeiro = lista => [...lista].sort((a,b)=>(a.cartao?1:0)-(b.cartao?1:0));
+  const semCartaoPrimeiro = lista => [...lista].sort((a,b)=>(rankFormacao(a)-rankFormacao(b))||((a.cartao?1:0)-(b.cartao?1:0)));
   return { candidatos: [...semCartaoPrimeiro(porEmpresa), ...semCartaoPrimeiro(resto)], duplicadas };
 }
 
@@ -210,7 +219,7 @@ export function manifestoLinksSwarm(links = []) {
   ].join('\n');
 }
 
-export function fichaPosicaoSwarm(posicao, { achados = [], links = [], benchmark = false } = {}) {
+export function fichaPosicaoSwarm(posicao, { achados = [], links = [], benchmark = false, filaLeitura = [] } = {}) {
   const p = typeof posicao === 'string'
     ? POSICOES_SWARM.find(x => x.id === posicao || x.nome === posicao) : posicao;
   if (!p) return '';
@@ -229,15 +238,37 @@ export function fichaPosicaoSwarm(posicao, { achados = [], links = [], benchmark
     'Achados numerados anteriores para atacar ou construir em cima:',
     recebidos,
     manifestoLinksSwarm(links),
+    ...(filaLeitura.length ? [
+      'Fila NÃO LIDO compartilhada da formação inteira (todas leem juntas, sem repetir):',
+      ...filaLeitura.map(x => '- ' + x.item + ' = ' + x.estado + (x.quem ? ' (' + x.quem + ')' : '') + (x.motivo ? ' — ' + x.motivo : '')),
+      'Pegue o primeiro item NÃO LIDO ou TRUNCADO que ninguém leu ainda e leia esse. Declare item a item no formato exato: Leitura: <item> = LIDO | TRUNCADO | NÃO LIDO | IMPOSSÍVEL <motivo>. Não lido vira tarefa da próxima posição/substituta até tudo estar lido ou impossível com motivo. Link sozinho não é leitura.',
+    ] : []),
     'Nenhuma IA fica quieta: ciência, aguardo, eco, “concordo” sem informação nova e resposta vazia não cumprem a posição.',
-    'Resposta completa obrigatória, sem monossílabo e sem só conclusão:',
+    'Objetivo final: cuspir um pacote Swarm, uma cápsula respondendo à Muse. Resposta sem BLOCO-CÁPSULA completo NÃO cumpre a posição e chama substituta.',
+    'Responda só neste formato completo, sem monossílabo e sem só conclusão:',
+    'BLOCO-CÁPSULA',
+    `ID: SWARM-${p.id.toUpperCase()}-01`,
     `Posição: ${p.nome}`,
+    'Recebido: o que você recebeu da mula, da ficha e do disparador',
+    'Mudou: o que a sua posição muda ou acrescenta',
+    'Passa: achado numerado curto para a próxima posição atacar ou construir',
     'Postura: concordo com motivo e acréscimo | discordo com contraexemplo | parcial dizendo o que falta',
     'Informação nova: uma informação que ainda não estava na rodada',
+    'Fato: só o que tem evidência localizada',
+    'Relato: o que foi relatado, sem virar fato',
+    'Hipótese: o que pode ser, sem prova ainda',
+    'Invenção: o que seria inventar e você não afirma',
     'Natureza: fato × relato × hipótese × invenção, separando cada afirmação',
-    'Risco ou contraexemplo: o que pode quebrar',
-    'Passa para a próxima posição: achado numerado curto para ela atacar ou construir',
-    'Leitura dos links: declare LIDO/TRUNCADO/NÃO LIDO por link.',
+    'Sete níveis: fato; mecanismo; causa; consequência; alternativa; risco/limite; decisão/próxima prova',
+    'Patch/teste: PATCH-SWARM completo abaixo quando houver código, ou “sem patch nesta posição” com o teste/prova que falta',
+    'Leitura: <item> = LIDO/TRUNCADO/NÃO LIDO ou IMPOSSÍVEL <motivo> (uma linha por item da fila)',
+    'NÃO LIDO: o que continua faltando ler para a próxima pegar',
+    'Risco: o que pode quebrar',
+    'Próxima prova: a menor prova que decide',
+    'CONCLUSAO: resolvido | nao resolvido | medir no aparelho | decisao do gustavo',
+    'DECISAO-GUSTAVO:',
+    'pagina',
+    'A última linha é exatamente pagina. DECISAO-GUSTAVO fica em branco.',
     'Se escrever código, use exatamente:',
     'PATCH-SWARM',
     'Caminho: caminho/do/arquivo',
@@ -254,7 +285,6 @@ export function fichaPosicaoSwarm(posicao, { achados = [], links = [], benchmark
     'Não lido: o que você não leu ou não mediu',
     'Antes que não bate, código cortado, segredo, comando destrutivo ou publicação direta recusa o patch.',
     'Não execute código, não publique, não feche ticket e não gaste além do teto. A Muse audita, aplica adaptado, testa e publica.',
-    'DECISAO-GUSTAVO fica em branco: é a cadeira vazia do dono, nunca preenchida por IA.',
     ...(benchmark ? ['Benchmark: uma chamada por IA; se você falhar, outra entra na mesma posição pela rotação, dentro do teto.'] : []),
     '=== FIM DA FICHA DA POSIÇÃO ===',
   ].join('\n');
@@ -317,7 +347,8 @@ export function textoConvocacaoMuse(resultado, opcoes = {}) {
   if (reservas.length) linhas.push('Substitutas na rotação: ' + reservas.map(a => nick(a)).join(' · ') + '.');
   linhas.push(
     `Teto: ${teto} chamada(s). Esta introdução não gasta fichinha.`,
-    'Nenhuma fica quieta: resposta completa, com postura, informação nova, natureza, risco ou contraexemplo e disparador.',
+    'Nenhuma fica quieta: cada posição devolve um BLOCO-CÁPSULA completo para a Muse, terminando em pagina; sem cápsula não cumpre a posição.',
+    'Cada IA tem até 2 minutos digitando, com relógio visível e Parar tudo sempre; depois disso a substituta entra na mesma posição.',
     'Erro, falta de API, eco ou monossílabo chama substituta na mesma posição. Resposta útil vira o disparador da próxima.',
     'Gustavo decide. Posição 1, pode conectar e começar.',
   );
@@ -327,6 +358,84 @@ export function textoConvocacaoMuse(resultado, opcoes = {}) {
 const normalizar = s => texto(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
   .replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
 const palavras = s => new Set(normalizar(s).split(' ').filter(w => w.length > 2));
+
+// Fila NÃO LIDO compartilhada: todas veem o que falta ler,
+// dividem sem repetir e a próxima pega o não lido da anterior.
+// Só fecha quando tudo está LIDO ou IMPOSSÍVEL com motivo.
+export function criarFilaLeitura(itens = []) {
+  return [...new Set((itens || []).map(texto).filter(Boolean))]
+    .map(item => ({ item, estado: 'NÃO LIDO', quem: '', motivo: '' }));
+}
+export function atualizarFilaLeitura(fila = [], textoFala = '', quem = '') {
+  const t = String(textoFala || '');
+  return (fila || []).map(x => {
+    if (x.estado === 'LIDO' || x.estado === 'IMPOSSÍVEL') return x;
+    const esc = x.item.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const m = t.match(new RegExp('Leitura:\\s*' + esc + '\\s*=\\s*(LIDO|TRUNCADO|N[ÃA]O LIDO|IMPOSS[ÍI]VEL)\\b([^\\n]*)', 'i'));
+    if (!m) return x;
+    const bruto = m[1].toUpperCase();
+    const estado = bruto.startsWith('IMPOSS') ? 'IMPOSSÍVEL' : bruto.startsWith('N') ? 'NÃO LIDO' : bruto;
+    const motivo = texto(m[2]).replace(/^[-—:]\s*/, '');
+    if (estado === 'IMPOSSÍVEL' && !motivo) return x; // impossível sem motivo não fecha
+    return { ...x, estado, quem: texto(quem) || x.quem, motivo };
+  });
+}
+export function placarLeitura(fila = []) {
+  const lista = fila || [];
+  const lidos = lista.filter(x => x.estado === 'LIDO').length;
+  const impossiveis = lista.filter(x => x.estado === 'IMPOSSÍVEL').length;
+  const faltam = lista.filter(x => x.estado !== 'LIDO' && x.estado !== 'IMPOSSÍVEL');
+  return {
+    total: lista.length, lidos, impossiveis, faltam,
+    fechada: lista.length > 0 && faltam.length === 0,
+    texto: 'leitura: ' + lidos + '/' + lista.length + ' lido(s)'
+      + (impossiveis ? ', ' + impossiveis + ' impossível(is) com motivo' : '')
+      + (faltam.length ? '; faltam ler: ' + faltam.map(x => x.item + ' (' + x.estado + ')').join(' · ') : '; fila de leitura fechada'),
+  };
+}
+
+// BLOCO-CÁPSULA completo: ID, posição, recebido/mudou/passa,
+// fato/relato/hipótese/invenção, sete níveis, patch/teste,
+// NÃO LIDO, risco, próxima prova, DECISAO-GUSTAVO em branco e
+// pagina como última linha. Faltou um campo = não cumpre.
+export function extrairCapsulaSwarm(textoFala = '') {
+  const t = texto(textoFala);
+  const inicio = t.search(/^BLOCO-C[ÁA]PSULA\s*$/im);
+  if (inicio < 0) return '';
+  const bloco = t.slice(inicio).trim();
+  const linhas = bloco.split('\n').map(l => l.trim()).filter(Boolean);
+  if (linhas[linhas.length - 1] !== 'pagina') return '';
+  const tem = re => re.test(bloco);
+  const decisao = bloco.match(/^DECISAO-GUSTAVO:[ \t]*(.*)$/im);
+  const ok = tem(/^ID:\s*\S+/im) && tem(/^Posi[cç][aã]o:\s*\S+/im)
+    && tem(/^Recebido:\s*\S+/im) && tem(/^Mudou:\s*\S+/im) && tem(/^Passa:\s*\S+/im)
+    && tem(/^Fato:\s*\S+/im) && tem(/^Relato:\s*\S+/im)
+    && tem(/^Hip[oó]tese:\s*\S+/im) && tem(/^Inven[cç][aã]o:\s*\S+/im)
+    && tem(/sete n[ií]veis\s*:/i) && tem(/patch\/teste\s*:|PATCH-SWARM/i)
+    && tem(/N[ÃA]O LIDO\s*:/i) && tem(/^Risco:\s*\S+/im)
+    && tem(/^Pr[oó]xima prova:\s*\S+/im)
+    && decisao && !decisao[1].trim();
+  return ok ? bloco : '';
+}
+
+export function montarPacoteCapsulas(pacotes = [], posicoes = [], filaLeitura = []) {
+  const lista = (pacotes || []).filter(x => x && texto(x.texto));
+  const linhas = ['PACOTE SWARM PARA A MUSE — cápsulas por posição', ''];
+  if (!lista.length) linhas.push('Nenhuma cápsula completa ainda nesta sessão.');
+  for (const x of lista) {
+    linhas.push('## ' + texto(x.posicao || 'posição') + ' · ' + texto(x.agente || 'IA'), '', texto(x.texto), '');
+  }
+  const comCapsula = new Set(lista.map(x => texto(x.posicao)));
+  const faltantes = (posicoes || []).map(x => texto(x.nome || x.posicao)).filter(n => n && !comCapsula.has(n));
+  if (faltantes.length) linhas.push('Posições sem cápsula completa: ' + faltantes.join(' · '), '');
+  if ((filaLeitura || []).length) {
+    linhas.push('## Placar de leitura (fila NÃO LIDO compartilhada)');
+    for (const x of filaLeitura) linhas.push('- ' + x.item + ' = ' + x.estado + (x.quem ? ' (' + x.quem + ')' : '') + (x.motivo ? ' — ' + x.motivo : ''));
+    linhas.push(placarLeitura(filaLeitura).texto, '');
+  }
+  linhas.push('DECISAO-GUSTAVO:', 'pagina');
+  return linhas.join('\n');
+}
 
 export function avaliarFalaSwarm(textoFala = '', anteriores = []) {
   const t = texto(textoFala);
@@ -370,8 +479,13 @@ export function avaliarFalaSwarm(textoFala = '', anteriores = []) {
   if (t.length < 140 || secoes < 2) {
     return { cumpre: false, motivo: 'curta-ou-incompleta', postura, informacaoNova, eco, silencio: false, placar };
   }
+  // labs147: sem BLOCO-CÁPSULA completo não cumpre a posição.
+  const capsula = extrairCapsulaSwarm(t);
+  if (!capsula) {
+    return { cumpre: false, motivo: 'sem-capsula-completa', postura, informacaoNova, eco, silencio: false, placar };
+  }
   placar.informacaoNova = 1;
-  return { cumpre: true, motivo: 'ok', postura, informacaoNova, eco: false, silencio: false, placar };
+  return { cumpre: true, motivo: 'ok', postura, informacaoNova, eco: false, silencio: false, placar, capsula };
 }
 
 const SEGREDO_RE = /(sk-[A-Za-z0-9_-]{16,}|AIza[0-9A-Za-z_-]{20,}|ghp_[A-Za-z0-9]{20,}|nvapi-[A-Za-z0-9_-]{16,}|xai-[A-Za-z0-9_-]{16,}|-----BEGIN [A-Z ]*PRIVATE KEY-----)/;

@@ -58,3 +58,9 @@ que reprova divergência entre constante local e esse arquivo.
 - Local: `labs146` — `assets/chat.js` sha256 `eaca7f1d7d93397d295c8730adc64ae3b07c6f4bff44c407334d0e13075ecf8f` com introdução da Muse convocando o grupo operativo antes da primeira chamada, sem gastar fichinha.
 - Publicada: conferir por fetch após o push; até lá, não copiar a versão local como servida.
 - Campo labs146: pendente no celular frio, sem limpar guardado/chaves. Qualidade/economia: NÃO MEDIDAS.
+
+## Atualização labs147 — 15/12/2026
+
+- Local: `labs147` — `assets/chat.js` sha256 `1aaebf63fba6714174929e54cb1e21372dac4ee8dee364ee7645f25fca450b3b` sem limite de 20 chamadas na última hora (Gustavo tirou; ele não pediu), até 2 minutos digitando por IA com relógio visível, scroll direto para a conversa ao iniciar sem prender quem rola para cima, interface pelo heatmap/logs com copiar log/pacote e Parar perto do polegar, BLOCO-CÁPSULA obrigatório por posição e fila NÃO LIDO compartilhada com placar de leitura.
+- Publicada: conferir por fetch após o push; até lá, não copiar a versão local como servida.
+- Campo labs147: pendente no celular frio, sem limpar guardado/chaves. Qualidade/economia: NÃO MEDIDAS.
