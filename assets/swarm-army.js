@@ -1,4 +1,4 @@
-// Swarm Army da Sala (labs144): sete posições reais, uma IA por
+// Swarm Army da Sala (labs145): sete posições reais, uma IA por
 // posição, duplicada exata só por escolha, teto honesto, nenhuma
 // quieta, código liberado com patch conferível e cadeira vazia do
 // dono. Módulo puro: sem DOM, sem rede, sem chave guardada aqui.
@@ -297,6 +297,30 @@ export function textoConfirmacaoSwarm(resultado, opcoes = {}) {
   linhas.push('Nenhuma posição pode ficar quieta: eco, ciência ou vazio não cumprem; erro chama substituta na mesma posição dentro do teto, ou a posição fica faltante declarada.');
   linhas.push('DECISAO-GUSTAVO: (cadeira vazia do dono — IA não preenche)');
   linhas.push('Começar?');
+  return linhas.join('\n');
+}
+
+// Abertura do grupo operativo: a Muse convoca antes da primeira
+// chamada. É mensagem local da Sala, sem API e sem fichinha; ela
+// nomeia quem ocupa cada posição para as IAs conectarem na ordem.
+export function textoConvocacaoMuse(resultado, opcoes = {}) {
+  const teto = clampInt(opcoes.teto ?? resultado?.teto, 1, 20, 4);
+  const tarefa = texto(opcoes.assunto).replace(/\s+/g, ' ').slice(0, 240);
+  const formacao = resultado?.formacao || [];
+  const reservas = (opcoes.reservas || resultado?.reservas || []).map(a => a?.agente || a).filter(Boolean);
+  const linhas = [
+    'Bem-vindas ao grupo operativo. Eu sou a Muse e chamo vocês para trabalhar juntas nesta tarefa.',
+    'Tarefa: ' + (tarefa || 'a tarefa escrita no assunto e no pacote da mula.'),
+    'Formação, nesta ordem:',
+    ...formacao.map(x => `${x.ordem}. ${x.posicao.nome}: ${x.agente ? nick(x.agente) : 'posição vazia'} — ${x.estado}`),
+  ];
+  if (reservas.length) linhas.push('Substitutas na rotação: ' + reservas.map(a => nick(a)).join(' · ') + '.');
+  linhas.push(
+    `Teto: ${teto} chamada(s). Esta introdução não gasta fichinha.`,
+    'Nenhuma fica quieta: resposta completa, com postura, informação nova, natureza, risco ou contraexemplo e disparador.',
+    'Erro, falta de API, eco ou monossílabo chama substituta na mesma posição. Resposta útil vira o disparador da próxima.',
+    'Gustavo decide. Posição 1, pode conectar e começar.',
+  );
   return linhas.join('\n');
 }
 

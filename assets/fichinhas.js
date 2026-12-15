@@ -158,8 +158,20 @@ export function textoAvisoChave80({rotulo,empresa='',hoje=0,planejadas=0,capDia=
 export function textoSemChaveLivreHoje(detalhes=[]){
   return detalhes.join(' ')+' Nenhuma chamada saiu. Volte amanhã, reduza rodadas/madames ou use outra chave.';
 }
-export function textoPausaUltimaHora({usadas=0,planejadas=0,capJanela=CAP_JANELA_PADRAO}={}){
-  return '⛔ Pausa de segurança da Sala: já foram '+n0(usadas)+' de '+n0(capJanela)+' chamadas na última hora neste aparelho, e esta conversa faria até '+n0(planejadas)+'. Nenhuma chamada saiu. Espere um pouco ou reduza rodadas/madames.';
+export function textoPausaUltimaHora({usadas=0,planejadas=0,capJanela=CAP_JANELA_PADRAO,liberaEm=0,agora=Date.now()}={}){
+  const restam=Math.max(0,n0(capJanela)-n0(usadas));
+  const quando=liberaEm?new Date(liberaEm):null;
+  const hora=quando?String(quando.getHours()).padStart(2,'0')+':'+String(quando.getMinutes()).padStart(2,'0'):'';
+  const minutos=quando?Math.max(1,Math.ceil((liberaEm-agora)/60000)):0;
+  return '⛔ Pausa de segurança da Sala: já foram '+n0(usadas)+' de '+n0(capJanela)+' chamadas na última hora neste aparelho, e esta conversa faria até '+n0(planejadas)+'. Nenhuma chamada saiu e a introdução da Muse não gastou fichinha. '
+    +(quando?'Libera espaço para esta conversa às '+hora+' (hora do aparelho, em cerca de '+minutos+' min). ':'')
+    +'Agora cabem '+restam+' chamada(s): reduza teto/rodadas para '+restam+' ou espere liberar, sem gastar.';
+}
+export function quandoLiberaJanela(store,planejadas=0,capJanela=CAP_JANELA_PADRAO,agora=Date.now()){
+  let lista=[];
+  try{const r=JSON.parse(store?.getItem(JANELA_KEY)||'[]');if(Array.isArray(r))lista=r.map(Number).filter(t=>Number.isFinite(t)&&agora-t<JANELA_CAP_MS).sort((a,b)=>a-b);}catch{}
+  const faltam=lista.length+Math.max(0,Math.round(+planejadas||0))-Math.max(0,Math.round(+capJanela||0));
+  return faltam>0&&lista[faltam-1]?lista[faltam-1]+JANELA_CAP_MS:0;
 }
 export function textoPausaMeioConversa({rotulo,empresa='',hoje=0,capDia=CAP_DIA_PADRAO}={}){
   return '⛔ Pausa de segurança da Sala no meio da conversa: nenhuma chamada nova saiu. '+textoSuaChaveHoje({rotulo,empresa,hoje,capDia});

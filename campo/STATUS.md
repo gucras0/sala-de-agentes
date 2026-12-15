@@ -14,7 +14,7 @@ Canal estável decidido pelo Gustavo em 11/12/2026 15:58 -03 não preenche a col
 
 | Frente | Local (versão + hash do arquivo de versão) | Publicada (versão lida por fetch da URL pública) | Campo (data, aparelho, resultado) |
 |---|---|---|---|
-| Sala de Agentes | `labs144` — `assets/chat.js` sha256 `52b5c425075c362154aa0a61be65969d92f1117aa01f7f0721cb7eddb5f83a3e` | **não lida por fetch de texto** em 2026-12-11 16:33 UTC: `https://gucras0.github.io/sala-de-agentes/chat.html` respondeu, mas a string de versão não aparece no texto extraído (ela vive no JS). Relato anterior de publicação: labs133 — relato, não fetch. | não — moto g15 pendente para labs144 |
+| Sala de Agentes | `labs145` — `assets/chat.js` sha256 `e04fdc25c7b4a0d8ac01ba935e88100e4b6efe2f2b41436826baa62ee3399379` | **não lida por fetch de texto** em 2026-12-11 16:33 UTC: `https://gucras0.github.io/sala-de-agentes/chat.html` respondeu, mas a string de versão não aparece no texto extraído (ela vive no JS). Relato anterior de publicação: labs133 — relato, não fetch. | não — moto g15 pendente para labs145 |
 | Tradutor | `1.1.192` — `assets/basico.js` sha256 `20d2b76a7964515988e4ea894a87b2a6df53ddd946f38008c70c338b7a3f873a` | **não lida por fetch de texto** em 2026-12-11 16:33 UTC: `https://gucras0.github.io/Tradutor-ccxp-pax-tokyogameshow-vibecods/` respondeu (com "Ledger opt-in" na tela), mas a string `1.1.x` não aparece no texto extraído. Relato anterior: 1.1.191 publicada / Pages servindo 1.1.185 em conferência anterior — relatos conflitantes, nenhum é fetch da versão. | não — moto g15 pendente para 1.1.192 estável |
 
 ## Como atualizar (nunca de memória)
@@ -52,3 +52,9 @@ que reprova divergência entre constante local e esse arquivo.
 - Local: `labs144` — `assets/chat.js` sha256 `52b5c425075c362154aa0a61be65969d92f1117aa01f7f0721cb7eddb5f83a3e` com Swarm Army por padrão, caixa única de chaves, SambaNova com relay e Nemotron NVIDIA separados, deletar longe no rodapé.
 - Relay SambaNova: Worker isolado implantado e testado sem chave (origem certa responde ao preflight, origem errada recusa, método errado recusa). Resposta real da SambaNova com chave da pessoa: NÃO PROVADA até campo frio.
 - Campo labs144: pendente no celular frio, sem limpar guardado/chaves. Qualidade/economia: NÃO MEDIDAS.
+
+## Atualização labs145 — 15/12/2026
+
+- Local: `labs145` — `assets/chat.js` sha256 `e04fdc25c7b4a0d8ac01ba935e88100e4b6efe2f2b41436826baa62ee3399379` com introdução da Muse convocando o grupo operativo antes da primeira chamada, sem gastar fichinha.
+- Publicada: conferir por fetch após o push; até lá, não copiar a versão local como servida.
+- Campo labs145: pendente no celular frio, sem limpar guardado/chaves. Qualidade/economia: NÃO MEDIDAS.
