@@ -11,7 +11,7 @@ import { PROVIDERS, callProvider } from '../assets/escola.js';
 import { exportLogMarkdown, CHAT_VERSION, collectAgents } from '../assets/chat.js';
 import { handleSambaNovaRelay } from '../relay/sambanova-worker.mjs';
 
-assert.equal(CHAT_VERSION, 'labs145');
+assert.equal(CHAT_VERSION, 'labs146');
 assert.deepEqual(POSICOES_SWARM.map(p => p.nome), [
   'guardião do enquadre', 'trabalhadora', 'revisora', 'adversária',
   'bibliotecária', 'observador do processo', 'integradora',
@@ -225,14 +225,14 @@ assert.equal(relayOrigem.status, 403);
 assert.equal(PROVIDERS.nvidia.endpoint, 'https://integrate.api.nvidia.com/v1/chat/completions');
 let pedidoNvidia = null;
 const okNvidia = await callProvider({
-  provider: 'nvidia', apiKey: 'nvapi-mock', model: 'nvidia/nemotron-3.5-lightning-30b-a3b', prompt: 'oi',
+  provider: 'nvidia', apiKey: 'nvapi-mock', model: 'nvidia/nemotron-3.5-super-vl-120b-a12b', prompt: 'oi',
   onChamada: async () => ({}),
   fetchImpl: async (url, opts) => { pedidoNvidia = { url, body: JSON.parse(opts.body) };
     return { ok: true, status: 200, headers: { get: () => null }, json: async () => ({ choices: [{ message: { content: 'ok nemotron' }, finish_reason: 'stop' }] }) }; },
 });
 assert.equal(okNvidia, 'ok nemotron');
 assert.equal(pedidoNvidia.url, 'https://integrate.api.nvidia.com/v1/chat/completions');
-assert.equal(pedidoNvidia.body.model, 'nvidia/nemotron-3.5-lightning-30b-a3b');
+assert.equal(pedidoNvidia.body.model, 'nvidia/nemotron-3.5-super-vl-120b-a12b');
 let pedidoRelay = null;
 await callProvider({
   provider: 'sambanova', apiKey: 'chave-mock', prompt: 'oi',
@@ -242,7 +242,7 @@ await callProvider({
     return { ok: true, status: 200, headers: { get: () => null }, json: async () => ({ choices: [{ message: { content: 'ok relay' }, finish_reason: 'stop' }] }) }; },
 });
 assert.equal(pedidoRelay.url, 'https://sala-sambanova-relay.guca0.workers.dev/v1/chat/completions');
-for (const t of ['id="usar-nemotron"', 'id="testar-nemotron"', 'id="testar-sambanova"', 'nvidia/nemotron-3.5-lightning-30b-a3b', 'Nunca ponha chave NVIDIA aqui', 'Nunca ponha chave SambaNova aqui'])
+for (const t of ['id="usar-nemotron"', 'id="testar-nemotron"', 'id="testar-sambanova"', 'nvidia/nemotron-3.5-super-vl-120b-a12b', 'Nunca ponha chave NVIDIA aqui', 'Nunca ponha chave SambaNova aqui'])
   assert.ok(html.includes(t), t);
 
 // Deletar longe: área destrutiva no fundo, depois das ações e
@@ -270,7 +270,7 @@ const misturadas = collectAgents([], [
   'deepseek:mockdeepseek',
   'A'.repeat(40),
 ].join('\n'));
-assert.equal(misturadas.find(a => a.provider === 'nvidia').model, 'nvidia/nemotron-3.5-lightning-30b-a3b');
+assert.equal(misturadas.find(a => a.provider === 'nvidia').model, 'nvidia/nemotron-3.5-super-vl-120b-a12b');
 assert.match(misturadas.find(a => a.provider === 'sambanova').endpoint, /sala-sambanova-relay/);
 assert.ok(misturadas.some(a => a.provider === null), 'ambígua não é chutada');
 const autoBench = filaBenchmarkSwarm(misturadas.filter(a => a.provider), { teto: 13 });

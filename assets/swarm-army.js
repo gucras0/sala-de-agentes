@@ -1,4 +1,4 @@
-// Swarm Army da Sala (labs145): sete posições reais, uma IA por
+// Swarm Army da Sala (labs146): sete posições reais, uma IA por
 // posição, duplicada exata só por escolha, teto honesto, nenhuma
 // quieta, código liberado com patch conferível e cadeira vazia do
 // dono. Módulo puro: sem DOM, sem rede, sem chave guardada aqui.

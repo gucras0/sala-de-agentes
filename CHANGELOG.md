@@ -1,3 +1,7 @@
+## labs146 — 15/12/2026 — grupo operativo, sessão limpa, pausa explicada e rotas certas
+
+- PT: mesma entrega labs145 mais padrão NVIDIA Nemotron 3.5 Super VL `nvidia/nemotron-3.5-super-vl-120b-a12b` (Lightning só opção); sumarizadora que não começa quando a pausa da última hora já está cheia, mostrando quando libera. Campo frio NÃO PROVADO.
+
 ## labs145 — 15/12/2026 — Muse convoca o grupo operativo
 
 - PT: a abertura da Sala começa com introdução curta e visível da Muse, sem gastar fichinha: boas-vindas, tarefa, sete posições com titulares, substitutas, teto, nenhuma quieta/resposta completa, erro/falta/monossílabo chamando substituta, resposta útil virando disparador e Gustavo decidindo. Tela/log mostram conectando, conectou/respondeu, falhou e substituta entrando. Caixa única, SambaNova com relay, Nemotron NVIDIA, sem cartão padrão, deletar longe e guardado/chaves preservados. Sessão nova limpa só o log, cabeçalho com data/plano/formação reais, introdução antes da pausa de segurança e pausa dizendo quando libera/quanto cabe sem gastar. Roteamento auditado: prefixo/formato manda na empresa, campo errado não leva modelo/endereço, catálogo sem endereço provado não chama, SambaNova da caixa única vai pelo relay e NVIDIA da caixa única cai no Nemotron. Mock labs145 sem rede/chave real; campo frio NÃO PROVADO, qualidade/economia NÃO MEDIDAS. AGPL sem venda.
