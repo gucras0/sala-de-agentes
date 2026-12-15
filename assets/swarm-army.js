@@ -72,11 +72,19 @@ const endpointHost = a => {
   if (!e) return '';
   try { return new URL(e).host; } catch { return ''; }
 };
-// Duplicada exata: mesma empresa, mesmo endereço, mesmo modelo e
-// mesmo grupo de chave. O grupo é impressão, nunca a chave; ele não
-// entra em confirmação nem log.
+// Duplicada exata: mesma empresa e mesma chave (impressão no
+// grupo). Campo labs150: Gemini 3 e Gemini 2 com a mesma chave
+// ocuparam duas posições e queimaram alta demanda em dobro —
+// endereço/modelo diferentes não separam a mesma chave. O grupo
+// é impressão, nunca a chave; ele não entra em confirmação nem log.
 export function grupoExatoSwarm(a = {}) {
-  return [provedor(a), texto(a.endpoint), modelo(a), texto(a.grupo || a.nick || a.name)].join('|');
+  const grupo = texto(a.grupo);
+  if (grupo) {
+    // grupo = empresa|endereço|impressão da chave: a impressão manda.
+    const partes = grupo.split('|');
+    return [provedor(a), partes[partes.length - 1]].join('|');
+  }
+  return [provedor(a), texto(a.endpoint), modelo(a), texto(a.nick || a.name)].join('|');
 }
 // labs148 (Gustavo): OpenAI, NVIDIA, Google e DeepSeek primeiro — são as
 // que estão funcionando com a API e a Muse tem que fazer
@@ -123,23 +131,27 @@ export function formarSwarmArmy(agentes = [], opcoes = {}) {
   const porNick = new Map(lista.map(a => [nick(a), a]));
   const { candidatos, duplicadas } = ordenarCandidatos(lista, escolhas, opcoes.placarReforco || {});
   const usados = new Set();
+  const gruposUsados = new Set();
   const atribuidos = new Map();
 
-  // Escolha explícita da pessoa manda, inclusive duplicada exata.
+  // Escolha explícita da pessoa manda numa posição; a mesma chave
+  // não ocupa duas posições nem por escolha salva (labs151).
   for (const pos of POSICOES_SWARM) {
     const escolhido = porNick.get(texto(escolhas[pos.id]));
-    if (escolhido && !usados.has(nick(escolhido))) {
+    if (escolhido && !usados.has(nick(escolhido)) && !gruposUsados.has(grupoExatoSwarm(escolhido))) {
       atribuidos.set(pos.id, escolhido);
       usados.add(nick(escolhido));
+      gruposUsados.add(grupoExatoSwarm(escolhido));
     }
   }
-  const fila = candidatos.filter(a => !usados.has(nick(a)));
+  const fila = candidatos.filter(a => !usados.has(nick(a)) && !gruposUsados.has(grupoExatoSwarm(a)));
   for (const pos of POSICOES_SWARM) {
     if (atribuidos.has(pos.id)) continue;
     const a = fila.shift();
     if (!a) break;
     atribuidos.set(pos.id, a);
     usados.add(nick(a));
+    gruposUsados.add(grupoExatoSwarm(a));
   }
 
   const formacao = POSICOES_SWARM.map((posicao, i) => {
@@ -205,6 +217,60 @@ export function escolherSubstitutaSwarm({
     return a;
   }
   return null;
+}
+
+// Substituta do benchmark (labs151, log labs150): a mesma IA não
+// é nomeada para duas posições, empresa fora por saldo/CORS/auth
+// nunca é nomeada de novo na sessão, quem já chamou não repete e
+// outra empresa viva entra primeiro. Sem empresa viva: null, a
+// posição fica faltante declarada, sem fingir fala.
+export function escolherSubstitutaBenchmark({
+  reservas = [], jaChamaram = [], nomeadas = [], tentaram = [],
+  empresasFora = new Set(), empresaFalhou = '',
+} = {}) {
+  const fora = empresasFora instanceof Set ? empresasFora : new Set(empresasFora || []);
+  const chamaram = new Set(jaChamaram || []);
+  const jaNomeadas = new Set(nomeadas || []);
+  const jaTentaram = new Set(tentaram || []);
+  const candidatos = (reservas || []).filter(a =>
+    a?.provider
+    && !fora.has(provedor(a))
+    && !chamaram.has(nick(a))
+    && !jaNomeadas.has(nick(a))
+    && !jaTentaram.has(nick(a)));
+  if (!candidatos.length) return null;
+  const ordenados = [...candidatos].sort((a, b) =>
+    ((empresaFalhou && provedor(a) === empresaFalhou) ? 1 : 0)
+    - ((empresaFalhou && provedor(b) === empresaFalhou) ? 1 : 0));
+  return ordenados[0];
+}
+
+// Formação não perde agente configurado em silêncio (labs151, log
+// labs150 16:47 UTC: só duas Gemini na formação, cinco vazias e as
+// outras empresas sumiram sem explicação — estavam fora por
+// saldo/CORS da rodada anterior e o anúncio era deduplicado).
+// Quem está fora aparece com empresa, contagem e motivo real, e
+// formação curta diz onde colar mais chaves. Nada é apagado.
+export function linhasForaFormacao(fora = [], { titulares = 0, vazias = 0 } = {}) {
+  const linhas = [];
+  const grupos = new Map();
+  for (const a of fora || []) {
+    if (!a) continue;
+    const empresa = nomeProvedor(a);
+    const motivo = texto(a.motivo) || 'fora desta sessão';
+    const chave = empresa + '|' + motivo;
+    grupos.set(chave, { empresa, motivo, n: (grupos.get(chave)?.n || 0) + 1 });
+  }
+  if (grupos.size) {
+    linhas.push('Fora desta sessão, sem gastar chamada: '
+      + [...grupos.values()].map(g => `${g.empresa} ×${g.n} (${g.motivo})`).join(' · ')
+      + '. Não sumiram: continuam configuradas e guardadas, nada foi apagado.');
+    linhas.push('Para voltar: confira saldo, chave ou relay da empresa, ou cole as chaves de novo na caixa única “cole suas chaves, uma por linha”, no topo da Sala.');
+  }
+  if (vazias > 0) {
+    linhas.push(`Formação curta: ${titulares} IA(s) ligada(s) para 7 posições, ${vazias} vazia(s). Cole mais chaves de outras empresas na caixa única “cole suas chaves, uma por linha” para encher a formação, sem apagar guardado nem chaves.`);
+  }
+  return linhas;
 }
 
 export function manifestoLinksSwarm(links = []) {

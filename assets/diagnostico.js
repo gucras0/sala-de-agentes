@@ -91,6 +91,8 @@ export function classificarErro(log = []) {
   const msgs = (Array.isArray(log) ? log : []).filter((m) => m && m.kind === 'sistema');
   for (let i = msgs.length - 1; i >= 0; i--) {
     const t = String(msgs[i].text || '').toLowerCase();
+    if (/high demand|alta demanda|overloaded/.test(t)) return 'alta-demanda';
+    if (/saldo esgotado|insufficient|sem créditos|sem creditos|billing|no credits/.test(t)) return 'billing';
     if (/429|rate.?limit|quota|limite de chamadas|too many/.test(t)) return 'rate-429';
     if (/api key not valid|invalid api key|\b401\b|\b403\b|unauthorized|forbidden|autentica/.test(t)) return 'auth';
     if (/cors|failed to fetch|network|rede|load failed/.test(t)) return 'rede-cors';
@@ -99,7 +101,7 @@ export function classificarErro(log = []) {
     if (/eco|repetiu o anterior/.test(t)) return 'eco';
     if (/teto de .* atingido/.test(t)) return 'teto';
     if (/parado por você|parar pedido/.test(t)) return 'parado-pessoa';
-    if (/erro|falha|error|fail/.test(t)) return 'desconhecido';
+    if (/erro|falha|falhou|error|fail/.test(t)) return 'desconhecido';
   }
   return 'sem-erro';
 }

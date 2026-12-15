@@ -14,7 +14,7 @@ Canal estável decidido pelo Gustavo em 11/12/2026 15:58 -03 não preenche a col
 
 | Frente | Local (versão + hash do arquivo de versão) | Publicada (versão lida por fetch da URL pública) | Campo (data, aparelho, resultado) |
 |---|---|---|---|
-| Sala de Agentes | `labs150` — `assets/chat.js` sha256 `78e6689a4e538cabff06e825b54b90673a450bb665326afaa9c54f7c5855ce73` | **não lida por fetch de texto** em 2026-12-11 16:33 UTC: `https://gucras0.github.io/sala-de-agentes/chat.html` respondeu, mas a string de versão não aparece no texto extraído (ela vive no JS). Relato anterior de publicação: labs133 — relato, não fetch. | não — moto g15 pendente para labs150 |
+| Sala de Agentes | `labs151` — `assets/chat.js` sha256 `0d391109382562d6295308ee7e6ba91ca829b60258561f272ad509361e90d0f1` | **não lida por fetch de texto** em 2026-12-11 16:33 UTC: `https://gucras0.github.io/sala-de-agentes/chat.html` respondeu, mas a string de versão não aparece no texto extraído (ela vive no JS). Relato anterior de publicação: labs133 — relato, não fetch. | não — moto g15 pendente para labs151 |
 | Tradutor | `1.1.192` — `assets/basico.js` sha256 `20d2b76a7964515988e4ea894a87b2a6df53ddd946f38008c70c338b7a3f873a` | **não lida por fetch de texto** em 2026-12-11 16:33 UTC: `https://gucras0.github.io/Tradutor-ccxp-pax-tokyogameshow-vibecods/` respondeu (com "Ledger opt-in" na tela), mas a string `1.1.x` não aparece no texto extraído. Relato anterior: 1.1.191 publicada / Pages servindo 1.1.185 em conferência anterior — relatos conflitantes, nenhum é fetch da versão. | não — moto g15 pendente para 1.1.192 estável |
 
 ## Como atualizar (nunca de memória)
@@ -76,3 +76,9 @@ que reprova divergência entre constante local e esse arquivo.
 - Local: `labs150` — `assets/chat.js` sha256 `78e6689a4e538cabff06e825b54b90673a450bb665326afaa9c54f7c5855ce73` boot clássico ligando botões essenciais antes dos módulos, banner de erro com Recarregar sem apagar guardado/chaves, links do rodapé como âncoras simples. Gustavo relatou Sala não abrindo e botões/links mortos às 13:36; causa no aparelho NÃO PROVADA.
 - Publicada: conferir por fetch após o push; até lá, não copiar a versão local como servida.
 - Campo labs150: pendente no Moto G15, sem limpar guardado/chaves, sem cobrar teste quente. Qualidade/economia: NÃO MEDIDAS.
+
+## Atualização labs151 — 15/12/2026
+
+- Local: `labs151` — `assets/chat.js` sha256 `0d391109382562d6295308ee7e6ba91ca829b60258561f272ad509361e90d0f1` rotação do benchmark corrigida a partir do log labs150 das 16:44 UTC (6 chamadas, nenhuma cápsula): mesma substituta não é nomeada para duas posições, empresa fora por saldo/CORS/auth nunca é nomeada de novo, pulada sem gastar diz o motivo real (saldo não vira CORS), mesma chave não ocupa duas posições e alta demanda põe empresa+modelo em recuo de 90s com outra empresa assumindo ou espera com relógio. Log seguinte das 16:47 UTC (só duas Gemini, cinco vazias, empresas sumidas): quem está fora por saldo/CORS/auth aparece com empresa, contagem e motivo na confirmação, no log da sessão e na tela, formação curta diz onde colar na caixa única, nada apagado. Mock labs151 reproduzindo os dois logs, vermelho→verde.
+- Publicada: conferir por fetch após o push; até lá, não copiar a versão local como servida.
+- Campo labs151: pendente no Moto G15, sem limpar guardado/chaves, sem cobrar teste quente. Qualidade/economia: NÃO MEDIDAS.

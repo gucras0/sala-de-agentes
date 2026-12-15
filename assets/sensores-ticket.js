@@ -64,11 +64,11 @@ function progressoSensor(p = {}) {
 function sinaisSensor(s = {}) {
   const out = {};
   for (const k of ['autoPausas', 'ocrTimeouts', 'longTasks', 'erros429', 'erros5xx',
-    'errosCORS', 'errosAuth', 'quotaExcedida']) {
+    'errosCORS', 'errosAuth', 'errosAltaDemanda', 'errosBilling', 'quotaExcedida']) {
     if (s && s[k] !== undefined) out[k] = conta(s[k]);
   }
   out.ultimoSinal = umDe(s?.ultimoSinal,
-    ['nenhum', 'auto-pausa', 'ocr-timeout', 'long-task', 'quota', 'rede', 'provedor'],
+    ['nenhum', 'auto-pausa', 'ocr-timeout', 'long-task', 'quota', 'rede', 'provedor', 'alta-demanda'],
     'nenhum');
   return out;
 }
@@ -200,18 +200,27 @@ export function sensoresHumano(s, { links = [] } = {}) {
 // classe fechada, nenhum trecho sai daqui.
 export function sinaisDoLog(log = '') {
   const t = String(log || '');
-  const n = re => (t.match(re) || []).length;
+  // labs151 (ticket #10): conta por mensagem/linha igual ao log —
+  // alta demanda não vira zero, CORS repetido na mesma mensagem
+  // não infla, saldo e chave recusada têm classe própria.
+  const linhas = t.split('\n');
+  const n = re => linhas.filter(l => re.test(l)).length;
   const sinais = {
-    autoPausas: n(/auto-pausa|pausou.*descansar|aparelho.*descansar/gi),
-    ocrTimeouts: n(/ocr-timeout|ocr timeout/gi),
-    longTasks: n(/longtask|long-task|tarefa longa/gi),
-    erros429: n(/\b429\b/g), erros5xx: n(/\b5\d\d\b/g),
-    errosCORS: n(/cors|failed to fetch/gi), errosAuth: n(/\b401\b|\b403\b/g),
-    quotaExcedida: n(/quotaexceeded|quota excedida|armazenamento.*esgotado/gi),
+    autoPausas: n(/auto-pausa|pausou.*descansar|aparelho.*descansar/i),
+    ocrTimeouts: n(/ocr-timeout|ocr timeout/i),
+    longTasks: n(/longtask|long-task|tarefa longa/i),
+    erros429: n(/\b429\b|rate.?limit|cota lotada/i),
+    errosAltaDemanda: n(/high demand|alta demanda|overloaded/i),
+    erros5xx: n(/\b5\d\d\b|server error|internal error/i),
+    errosCORS: n(/cors|failed to fetch|não respondeu do navegador/i),
+    errosAuth: n(/\b401\b|\b403\b|chave recusada|incorrect api key|invalid api key|api key not valid/i),
+    errosBilling: n(/saldo esgotado|insufficient|sem créditos|sem creditos|billing|no credits/i),
+    quotaExcedida: n(/quotaexceeded|quota excedida|armazenamento.*esgotado/i),
   };
   sinais.ultimoSinal = sinais.quotaExcedida ? 'quota'
     : sinais.autoPausas ? 'auto-pausa' : sinais.ocrTimeouts ? 'ocr-timeout'
-    : sinais.errosCORS ? 'rede' : (sinais.erros429 || sinais.erros5xx || sinais.errosAuth)
+    : sinais.errosAltaDemanda ? 'alta-demanda'
+    : sinais.errosCORS ? 'rede' : (sinais.erros429 || sinais.erros5xx || sinais.errosAuth || sinais.errosBilling)
       ? 'provedor' : sinais.longTasks ? 'long-task' : 'nenhum';
   return sinais;
 }
