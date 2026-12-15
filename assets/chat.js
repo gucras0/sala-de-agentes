@@ -859,7 +859,7 @@ if(typeof document!=='undefined'){
       provider:input.dataset.provider,key:input.value,model:div?.querySelector('.agent-model')?.value||input.dataset.model||'',
       nick:div?.querySelector('.agent-nick')?.value||'',name:input.dataset.name||'',endpoint:relay?normalizarRelaySambaNova(relay):(input.dataset.endpoint||''),relay,projectId:div?.querySelector('.agent-project')?.value||''};});
     const agentes=collectAgents(rows,$('keys')?.value||'');
-    for(const a of agentes){ a.model=modeloEfetivoMadame(a)||a.model||''; a.grupo=chaveBloqueioMadame(a); }
+    for(const a of agentes){ a.model=modeloEfetivoMadame(a)||a.model||''; a.grupo=chaveBloqueioMadame(a); a.cartao=!!PROVIDERS[a.provider]?.cartao; }
     if(madameLocalPronta()){ const local=agenteMadameLocal(clienteLocal.modeloCarregado); local.grupo='local|'+(local.model||''); agentes.push(local); }
     return agentes;
   }
@@ -930,9 +930,13 @@ if(typeof document!=='undefined'){
       }
     }
     const st=$('swarm-status');
-    if(st)st.textContent=atual.benchmark
-      ? 'Benchmark ligado: 7 posições, uma chamada por IA, fila progressiva, teto de segurança 13, Parar tudo sempre disponível.'
-      : (atual.resultado.completo?'Formação completa: sete posições dentro do teto.':'Formação incompleta neste teto: a confirmação mostra quem fala e quem fica fora.');
+    if(st){
+      const vazias=(atual.resultado.vazias||[]).length;
+      st.textContent=(atual.benchmark
+        ? 'Benchmark ligado: 7 posições, uma chamada por IA, fila progressiva, teto de segurança 13, Parar tudo sempre disponível.'
+        : (atual.resultado.completo?'Formação completa: sete posições dentro do teto.':'Formação incompleta neste teto: a confirmação mostra quem fala e quem fica fora.'))
+        +(vazias?' Falta API para '+vazias+' posição(ões): cole mais chaves na caixa única acima; posição sem API é pulada sem gastar e substituta entra.':'');
+    }
   }
   // Ponto único de chamada da tela: local gera no aparelho (zero
   // API/fichinha, onChamada de orçamento NÃO dispara); empresa vai
@@ -1400,7 +1404,7 @@ if(typeof document!=='undefined'){
       sessao.chamadas=calls; sessao.chamadasApi=chamadasApi; sessao.chamadasLocal=chamadasLocal; saveSessao(); atualizarContador();
       registrarPlacar(k,posicao,'chamou');
       if(posicao)atualizarPosicao(posicao,{estado:'falando'});
-      say('sistema',ehMadameLocal(k)?`geração local ${calls}/${planned}: Madame Local (${k.nick||k.name}) está digitando neste aparelho… (sem fichinha)`:`chamada ${calls}/${planned}: ${k.nick||k.name}${posicao?' na posição '+posicao.nome:''} está digitando… (gasta token da sua chave)`,'sistema');
+      say('sistema',ehMadameLocal(k)?`geração local ${calls}/${planned}: Madame Local (${k.nick||k.name}) está digitando neste aparelho… (sem fichinha)`:`chamada ${calls}/${planned}: ${k.nick||k.name}${posicao?' na posição '+posicao.nome:''} está digitando… (gasta token da sua chave; timeout visível de 60s, Parar tudo cancela e substituta entra)`,'sistema');
       for(let tentativaCota=0;tentativaCota<2;tentativaCota++){
       try{
         const swarmTexto=batchRodada?'':fichaPosicaoSwarm(posicao,{achados,links:linksSwarm,benchmark});
@@ -1457,8 +1461,9 @@ if(typeof document!=='undefined'){
         const concl=parseConclusion(text);
         if(concl){ sessao.conclusao=concl; sessao.conclusaoDeclarada=concl; sessao.conclusaoPor=k.nick||k.name; saveSessao(); }
         const proxima=tarefas[0]?.k||null;
-        disparador=proximoDisparador({de:k.nick||k.name,fala:ultimaVoz,conclusao:concl||'',proxima,chamadas:calls,teto:maxCalls});
-        if(disparador)say('sistema',`disparador: a resposta de ${k.nick||k.name} vira pergunta disparadora pra ${disparador.para} — informação nova, discordância com motivo ou parcial, sem eco; não é consenso`,'sistema');
+        const util=!batchRodada&&posicao&&respondidas.has(r+':'+posicao.id);
+        disparador=util?proximoDisparador({de:k.nick||k.name,fala:ultimaVoz,conclusao:concl||'',proxima,chamadas:calls,teto:maxCalls}):disparador;
+        if(util&&disparador)say('sistema',`disparador ${achados[achados.length-1]?.id||''}: a resposta útil de ${k.nick||k.name} na posição ${posicao.nome} vira pergunta disparadora pra ${disparador.para} — concordo com acréscimo, discordo com contraexemplo ou parcial dizendo o que falta; erro não vira disparador`,'sistema');
         break;
       }catch(e){
         if(stopRequested||e.name==='AbortError'){ sessao.parada='parado pelo Gustavo (Parar tudo, sem consenso)'; saveSessao(); say('sistema','parado por você — a chamada em voo foi cancelada neste aparelho, nenhuma nova saiu e a madame não fica bloqueada','sistema'); pararTudo=true; break; }
