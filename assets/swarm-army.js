@@ -1,4 +1,4 @@
-// Swarm Army da Sala (labs147): sete posições reais, uma IA por
+// Swarm Army da Sala (labs148): sete posições reais, uma IA por
 // posição, duplicada exata só por escolha, teto honesto, nenhuma
 // quieta, código liberado com patch conferível e cadeira vazia do
 // dono. Módulo puro: sem DOM, sem rede, sem chave guardada aqui.
@@ -78,11 +78,11 @@ const endpointHost = a => {
 export function grupoExatoSwarm(a = {}) {
   return [provedor(a), texto(a.endpoint), modelo(a), texto(a.grupo || a.nick || a.name)].join('|');
 }
-// labs147 (Gustavo): OpenAI, NVIDIA e Google primeiro — são as
+// labs148 (Gustavo): OpenAI, NVIDIA, Google e DeepSeek primeiro — são as
 // que estão funcionando com a API e a Muse tem que fazer
 // funcionar. Outras empresas depois, opcionais, sem apagar
 // chaves guardadas.
-export const PRIORIDADE_FORMACAO = ['chatgpt', 'nvidia', 'gemini'];
+export const PRIORIDADE_FORMACAO = ['chatgpt', 'nvidia', 'gemini', 'deepseek'];
 export function rankFormacao(a = {}) {
   const i = PRIORIDADE_FORMACAO.indexOf(provedor(a));
   return i < 0 ? PRIORIDADE_FORMACAO.length : i;
@@ -262,6 +262,7 @@ export function fichaPosicaoSwarm(posicao, { achados = [], links = [], benchmark
     'Sete níveis: fato; mecanismo; causa; consequência; alternativa; risco/limite; decisão/próxima prova',
     'Patch/teste: PATCH-SWARM completo abaixo quando houver código, ou “sem patch nesta posição” com o teste/prova que falta',
     'Leitura: <item> = LIDO/TRUNCADO/NÃO LIDO ou IMPOSSÍVEL <motivo> (uma linha por item da fila)',
+    'PROVA-LEITURA: "<trecho literal curto, copiado exatamente do material que você recebeu>" — a Sala confere o trecho contra o material mandado; se não bater, vira NÃO LIDO e a posição não cumpre. Link sozinho não é leitura.',
     'NÃO LIDO: o que continua faltando ler para a próxima pegar',
     'Risco: o que pode quebrar',
     'Próxima prova: a menor prova que decide',
@@ -349,7 +350,8 @@ export function textoConvocacaoMuse(resultado, opcoes = {}) {
     `Teto: ${teto} chamada(s). Esta introdução não gasta fichinha.`,
     'Nenhuma fica quieta: cada posição devolve um BLOCO-CÁPSULA completo para a Muse, terminando em pagina; sem cápsula não cumpre a posição.',
     'Cada IA tem até 2 minutos digitando, com relógio visível e Parar tudo sempre; depois disso a substituta entra na mesma posição.',
-    'Erro, falta de API, eco ou monossílabo chama substituta na mesma posição. Resposta útil vira o disparador da próxima.',
+    'Isto é pesquisa e código open-source autorizado pelo Gustavo: podem ler links públicos e declarar LIDO/NÃO LIDO, escrever patch completo e teste, revisar, discordar e procurar documentação oficial, dentro das regras da empresa de cada uma.',
+    'Erro, recusa, falta de API, eco ou monossílabo chama substituta na mesma posição, sem brigar. Resposta útil vira o disparador da próxima.',
     'Gustavo decide. Posição 1, pode conectar e começar.',
   );
   return linhas.join('\n');
@@ -366,7 +368,7 @@ export function criarFilaLeitura(itens = []) {
   return [...new Set((itens || []).map(texto).filter(Boolean))]
     .map(item => ({ item, estado: 'NÃO LIDO', quem: '', motivo: '' }));
 }
-export function atualizarFilaLeitura(fila = [], textoFala = '', quem = '') {
+export function atualizarFilaLeitura(fila = [], textoFala = '', quem = '', material = '') {
   const t = String(textoFala || '');
   return (fila || []).map(x => {
     if (x.estado === 'LIDO' || x.estado === 'IMPOSSÍVEL') return x;
@@ -377,6 +379,8 @@ export function atualizarFilaLeitura(fila = [], textoFala = '', quem = '') {
     const estado = bruto.startsWith('IMPOSS') ? 'IMPOSSÍVEL' : bruto.startsWith('N') ? 'NÃO LIDO' : bruto;
     const motivo = texto(m[2]).replace(/^[-—:]\s*/, '');
     if (estado === 'IMPOSSÍVEL' && !motivo) return x; // impossível sem motivo não fecha
+    if (estado === 'LIDO' && material && !provaLeitura(t, material).ok)
+      return { ...x, estado: 'NÃO LIDO', quem: texto(quem) || x.quem, motivo: 'declarou LIDO sem prova que bate: NÃO LIDO' };
     return { ...x, estado, quem: texto(quem) || x.quem, motivo };
   });
 }
@@ -437,7 +441,20 @@ export function montarPacoteCapsulas(pacotes = [], posicoes = [], filaLeitura = 
   return linhas.join('\n');
 }
 
-export function avaliarFalaSwarm(textoFala = '', anteriores = []) {
+
+// labs148: declaração LIDO sozinha não vale. Quem diz que leu
+// cita trecho literal curto do material recebido; a Sala confere
+// contra o texto que ela mesma mandou. Não bateu = NÃO LIDO.
+export function provaLeitura(textoFala = '', material = '') {
+  const m = String(textoFala || '').match(/PROVA-LEITURA\s*:\s*["“]([^"”\n]{12,160})["”]/i);
+  if (!m) return { ok: false, trecho: '', motivo: 'sem PROVA-LEITURA com trecho literal' };
+  const norm = s => String(s || '').replace(/\s+/g, ' ').trim();
+  const trecho = norm(m[1]);
+  const ok = trecho.length >= 12 && norm(material).includes(trecho);
+  return { ok, trecho, motivo: ok ? 'trecho bate com o material mandado' : 'trecho não bate com o material mandado: NÃO LIDO' };
+}
+
+export function avaliarFalaSwarm(textoFala = '', anteriores = [], opcoes = {}) {
   const t = texto(textoFala);
   const n = normalizar(t);
   const placar = { eco: 0, silencio: 0, concordanciaFacil: 0, informacaoNova: 0, erro: 0 };
@@ -479,10 +496,14 @@ export function avaliarFalaSwarm(textoFala = '', anteriores = []) {
   if (t.length < 140 || secoes < 2) {
     return { cumpre: false, motivo: 'curta-ou-incompleta', postura, informacaoNova, eco, silencio: false, placar };
   }
-  // labs147: sem BLOCO-CÁPSULA completo não cumpre a posição.
+  // labs148: sem BLOCO-CÁPSULA completo não cumpre a posição.
   const capsula = extrairCapsulaSwarm(t);
   if (!capsula) {
     return { cumpre: false, motivo: 'sem-capsula-completa', postura, informacaoNova, eco, silencio: false, placar };
+  }
+  if (opcoes.material) {
+    const prova = provaLeitura(t, opcoes.material);
+    if (!prova.ok) return { cumpre: false, motivo: 'leitura-nao-provada: ' + prova.motivo, postura, informacaoNova, eco: false, silencio: false, placar, prova };
   }
   placar.informacaoNova = 1;
   return { cumpre: true, motivo: 'ok', postura, informacaoNova, eco: false, silencio: false, placar, capsula };

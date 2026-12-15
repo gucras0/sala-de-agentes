@@ -75,7 +75,7 @@ planoCap=planejarConversa({logadas:tres,capDia:500,orcamentosBolso:{'gemini|':50
 assert.deepEqual([planoCap.planejadas,planoCap.disponiveis,planoCap.foraCap,planoCap.bloqueioCap],[2,[1,2],[0],null]);
 assert.equal(preflightCapLocal({hoje:498,planejadas:3,tetoDia:500}).ok,false);
 assert.equal(preflightCapLocal({hoje:497,planejadas:3,tetoDia:500}).ok,true);
-// labs147: padrão sem limite local por hora/dia (Gustavo tirou a pausa)
+// labs148: padrão sem limite local por hora/dia (Gustavo tirou a pausa)
 assert.equal(preflightCapLocal({hoje:9999,planejadas:7,usadasJanela:20}).ok,true);
 assert.equal(planejarConversa({logadas:tres,usadasJanela:20,orcamentosBolso:{'gemini|':9999}}).bloqueioCap,null);
 // Breaker janela mock: 3 conversas x 3 chamadas em 1h, cap 6/h ->

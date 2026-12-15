@@ -14,7 +14,7 @@ Canal estável decidido pelo Gustavo em 11/12/2026 15:58 -03 não preenche a col
 
 | Frente | Local (versão + hash do arquivo de versão) | Publicada (versão lida por fetch da URL pública) | Campo (data, aparelho, resultado) |
 |---|---|---|---|
-| Sala de Agentes | `labs146` — `assets/chat.js` sha256 `eaca7f1d7d93397d295c8730adc64ae3b07c6f4bff44c407334d0e13075ecf8f` | **não lida por fetch de texto** em 2026-12-11 16:33 UTC: `https://gucras0.github.io/sala-de-agentes/chat.html` respondeu, mas a string de versão não aparece no texto extraído (ela vive no JS). Relato anterior de publicação: labs133 — relato, não fetch. | não — moto g15 pendente para labs146 |
+| Sala de Agentes | `labs146` — `assets/chat.js` sha256 `4f6bfb04791114d6284f772f27595ae73c33689a8a131db65124a1bb1176839e` | **não lida por fetch de texto** em 2026-12-11 16:33 UTC: `https://gucras0.github.io/sala-de-agentes/chat.html` respondeu, mas a string de versão não aparece no texto extraído (ela vive no JS). Relato anterior de publicação: labs133 — relato, não fetch. | não — moto g15 pendente para labs146 |
 | Tradutor | `1.1.192` — `assets/basico.js` sha256 `20d2b76a7964515988e4ea894a87b2a6df53ddd946f38008c70c338b7a3f873a` | **não lida por fetch de texto** em 2026-12-11 16:33 UTC: `https://gucras0.github.io/Tradutor-ccxp-pax-tokyogameshow-vibecods/` respondeu (com "Ledger opt-in" na tela), mas a string `1.1.x` não aparece no texto extraído. Relato anterior: 1.1.191 publicada / Pages servindo 1.1.185 em conferência anterior — relatos conflitantes, nenhum é fetch da versão. | não — moto g15 pendente para 1.1.192 estável |
 
 ## Como atualizar (nunca de memória)
@@ -59,8 +59,8 @@ que reprova divergência entre constante local e esse arquivo.
 - Publicada: conferir por fetch após o push; até lá, não copiar a versão local como servida.
 - Campo labs146: pendente no celular frio, sem limpar guardado/chaves. Qualidade/economia: NÃO MEDIDAS.
 
-## Atualização labs147 — 15/12/2026
+## Atualização labs148 — 15/12/2026
 
-- Local: `labs147` — `assets/chat.js` sha256 `1aaebf63fba6714174929e54cb1e21372dac4ee8dee364ee7645f25fca450b3b` sem limite de 20 chamadas na última hora (Gustavo tirou; ele não pediu), até 2 minutos digitando por IA com relógio visível, scroll direto para a conversa ao iniciar sem prender quem rola para cima, interface pelo heatmap/logs com copiar log/pacote e Parar perto do polegar, BLOCO-CÁPSULA obrigatório por posição e fila NÃO LIDO compartilhada com placar de leitura.
+- Local: `labs148` — `assets/chat.js` sha256 `1aaebf63fba6714174929e54cb1e21372dac4ee8dee364ee7645f25fca450b3b` sem limite de 20 chamadas na última hora (Gustavo tirou; ele não pediu), até 2 minutos digitando por IA com relógio visível, scroll direto para a conversa ao iniciar sem prender quem rola para cima, interface pelo heatmap/logs com copiar log/pacote e Parar perto do polegar, BLOCO-CÁPSULA obrigatório por posição e fila NÃO LIDO compartilhada com placar de leitura.
 - Publicada: conferir por fetch após o push; até lá, não copiar a versão local como servida.
-- Campo labs147: pendente no celular frio, sem limpar guardado/chaves. Qualidade/economia: NÃO MEDIDAS.
+- Campo labs148: pendente no celular frio, sem limpar guardado/chaves. Qualidade/economia: NÃO MEDIDAS.

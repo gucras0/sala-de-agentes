@@ -19,7 +19,7 @@ assert.match(textoSemChaveLivreHoje([msg]),/Nenhuma chamada saiu\. Volte amanhã
 // Chat usa capDia do planner/constante real, sem fallback 500.
 const chat=readFileSync(new URL('../assets/chat.js',import.meta.url),'utf8');
 assert.doesNotMatch(chat,/cap local do bolso|aviso 80% do cap|breaker local|capDia\|\|500/);
-assert.doesNotMatch(chat,/textoPausaUltimaHora|CAP_JANELA|bloqueioCap|última hora neste aparelho/,'labs147: chat sem pausa horária');
+assert.doesNotMatch(chat,/textoPausaUltimaHora|CAP_JANELA|bloqueioCap|última hora neste aparelho/,'labs148: chat sem pausa horária');
 // Fragmentos nas 37 línguas, mesmo conjunto de chaves.
 const files=readdirSync(new URL('../assets/i18n-chat/',import.meta.url)).filter(f=>f.endsWith('.json'));
 assert.equal(files.length,37);

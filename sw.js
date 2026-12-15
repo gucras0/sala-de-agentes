@@ -2,7 +2,7 @@
 // compara os bytes de sw.js a cada abertura; mudou a versão aqui,
 // ele instala o worker novo sozinho. Registro com ?v=<velha> fazia a
 // página velha procurar só o worker velho, pra sempre.
-const VERSION='labs147';
+const VERSION='labs148';
 const V=`sala-agentes-${VERSION}`;
 // Pré-cache só do caminho crítico da tela única. Antes eram
 // os 37 dicionários (~400 KB) + todos os módulos na instalação,
@@ -10,7 +10,7 @@ const V=`sala-agentes-${VERSION}`;
 // fora daqui entra no cache ao ser usado (handler de fetch abaixo
 // guarda GET da própria origem): offline depois de aberto uma vez
 // naquela língua. chat.html/chat.js entram ao abrir o #sala.
-const CORE=['./','index.html','chat.html','manifest.webmanifest',`assets/chat.js?v=${VERSION}`,`assets/i18n-chat.js?v=${VERSION}`,`assets/atualizacao.js?v=${VERSION}`,`assets/app.css?v=${VERSION}`,`assets/app.js?v=${VERSION}`,`assets/escola.js?v=${VERSION}`,`assets/swarm-army.js?v=${VERSION}`,`assets/madame-local.js?v=${VERSION}`,`assets/madame-local-worker.js?v=${VERSION}`,`assets/i18n/pt.json?v=${VERSION}`,`assets/i18n/en.json?v=${VERSION}`];
+const CORE=['./','index.html','chat.html','manifest.webmanifest',`assets/boot-botoes.js?v=${VERSION}`,`assets/chat.js?v=${VERSION}`,`assets/fichinhas.js?v=${VERSION}`,`assets/i18n-chat.js?v=${VERSION}`,`assets/atualizacao.js?v=${VERSION}`,`assets/app.css?v=${VERSION}`,`assets/app.js?v=${VERSION}`,`assets/escola.js?v=${VERSION}`,`assets/swarm-army.js?v=${VERSION}`,`assets/madame-local.js?v=${VERSION}`,`assets/madame-local-worker.js?v=${VERSION}`,`assets/i18n/pt.json?v=${VERSION}`,`assets/i18n/en.json?v=${VERSION}`];
 // allSettled + cache.add por arquivo: um 404 não derruba a instalação
 // inteira (addAll é tudo ou nada).
 self.addEventListener('install',e=>{e.waitUntil?.(caches.open(V).then(c=>Promise.allSettled(CORE.map(url=>c.add(url)))).then(()=>self.skipWaiting()));});
@@ -29,7 +29,11 @@ self.addEventListener('fetch',e=>{
     // URL exata primeiro (?v= atual); ignoreSearch só como reserva
     // offline — com duas versões no cache, a busca sem query pode
     // devolver a velha.
-    const cached=(await caches.match(e.request))||(await caches.match(e.request,{ignoreSearch:true}));
+    // labs148: asset com ?v= só casa exato. ignoreSearch servia
+    // módulo de outra versão (chat.js velho + fichinhas novo sem
+    // export antigo = módulo morto, nenhum botão ligava).
+    const temVersao=url.searchParams.has('v');
+    const cached=(await caches.match(e.request))||(temVersao?undefined:await caches.match(e.request,{ignoreSearch:true}));
     const network=fetch(e.request,e.request.mode==='navigate'?{cache:'no-store'}:undefined).then(r=>{
       if(r.ok&&r.status===200){const c=r.clone();e.waitUntil?.(caches.open(V).then(x=>x.put(e.request,c)).catch(()=>{}));return r;}
       // 404/502/503 rápido não rejeita o fetch e ganhava do cache no
