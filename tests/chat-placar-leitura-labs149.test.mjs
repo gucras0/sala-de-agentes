@@ -1,4 +1,4 @@
-// labs149: pacote de campo 15/12 12:39 — bibliotecária e
+// labs150: pacote de campo 15/12 12:39 — bibliotecária e
 // integradora Gemini cuspiram cápsula com prova literal que bate,
 // declarando leitura em lista com hífen, mas o placar ficou 0/6.
 // Causa: o leitor só aceitava "Leitura: item = LIDO" numa linha.
@@ -80,7 +80,7 @@ assert.match(chat, /sala-placar-reforco/, 'placar de reforço guardado no aparel
 assert.match(chat, /aplicarReforco/, 'chat aplica reforço de verdade');
 assert.match(chat, /placarReforco/, 'formação usa o placar');
 assert.doesNotMatch(chat, /localStorage\.clear\(\)/, 'nunca limpa guardado');
-console.log('chat-placar-leitura-labs149 ok');
+console.log('chat-placar-leitura-labs150 ok');
 
 // Campo 12:42: só bibliotecária, prova longa aprovada, placar 0/6
 // de novo; e invenção de canal IRC #sala não vira fato.
@@ -94,4 +94,4 @@ const avalInv = avaliarFalaSwarm(capsulaInventada, [], { material });
 assert.equal(avalInv.cumpre, false, 'cápsula completa com invenção detectável não cumpre');
 assert.match(avalInv.motivo, /invencao|invenção/i);
 assert.ok(recompensaPlacar('invencao') < 0, 'invenção penaliza no reforço');
-console.log('campo-1242 uma-capsula/invencao labs149 ok');
+console.log('campo-1242 uma-capsula/invencao labs150 ok');
