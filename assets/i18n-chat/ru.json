@@ -997,5 +997,11 @@
  "🚗 carrodogolpe": "🚗 carrodogolpe",
  "Fix My Code: em construção": "Fix My Code: em construção",
  "Sala de Agentes labs70 · AGPL-3.0": "Sala de Agentes labs70 · AGPL-3.0",
- "links das salas e das coisas": "links das salas e das coisas"
+ "links das salas e das coisas": "links das salas e das coisas",
+ "🔁 Retestar empresa fora (saldo/CORS lembrados)": "🔁 Retestar empresa fora (saldo/CORS lembrados)",
+ "Empresa fora por saldo/CORS fica lembrada com prazo de 24h pra não gastar chamada repetida. Recarregou o saldo ou mudou o relay? Aperte o botão acima: libera o reteste manual na próxima rodada, sem apagar guardado nem chaves e sem gastar chamada agora.": "Empresa fora por saldo/CORS fica lembrada com prazo de 24h pra não gastar chamada repetida. Recarregou o saldo ou mudou o relay? Aperte o botão acima: libera o reteste manual na próxima rodada, sem apagar guardado nem chaves e sem gastar chamada agora.",
+ "API Madame OpenAI (⚠️ paga)": "API Madame OpenAI (⚠️ paga)",
+ "Modelo padrão": "Modelo padrão",
+ "gpt-6.2-astra": "gpt-6.2-astra",
+ "(Astra atual, doc oficial OpenAI conferida em 15/12/2026): US$ 8 entrada / US$ 40 saída por 1M tokens, sem nível grátis — exige saldo pago e fica fora da rotação grátis; sem saldo, a substituta entra e a chave não é apagada. Nunca é grátis.": "(Astra atual, doc oficial OpenAI conferida em 15/12/2026): US$ 8 entrada / US$ 40 saída por 1M tokens, sem nível grátis — exige saldo pago e fica fora da rotação grátis; sem saldo, a substituta entra e a chave não é apagada. Nunca é grátis."
 }
