@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { planejarConversa, simularCamadasMock, repeticaoIntencaoLocalMock } from '../assets/planner.js';
 const tres=[{nick:'A',provider:'gemini'},{nick:'B',provider:'openrouter'},{nick:'C',provider:'custom',endpoint:'https://exemplo.invalid/v1'}];
 // Aviso 80% não bloqueia.
-let p=planejarConversa({logadas:tres,orcamentosBolso:{'gemini|':399}});
+let p=planejarConversa({logadas:tres,capDia:500,orcamentosBolso:{'gemini|':399}});
 assert.deepEqual([p.avisosCap80.length,p.avisosCap80[0].bloqueia,p.planejadas],[1,false,3]);
 // Sub-orçamento esgotado pula madame, bolso segue, só normal.
 let r=await simularCamadasMock({madames:tres,contexto:['fato um','fato dois','fato tres'],teto:4,

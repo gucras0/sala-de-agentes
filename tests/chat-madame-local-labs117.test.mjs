@@ -74,13 +74,15 @@ assert.ok(WorkerFalso.ultimo.msgs.some(m => m.tipo === 'interromper'));
 await cliente.apagarCache(MODELO_LOCAL_PADRAO);
 assert.equal(cliente.pronta, false);
 
-// Planner: local fora do cap de bolso/janela, dentro do teto.
+// Planner labs147: sem limite local por hora/dia; local e API
+// planejam dentro do teto da conversa, contador não bloqueia.
 const plano = planejarConversa({
   logadas: [{ provider: 'gemini', grupo: 'g|1' }, { provider: 'local-webllm', local: true, grupo: 'local' }],
-  rodadas: 1, teto: 4, orcamentosBolso: { 'g|1': 500 }, usadasJanela: 20, capJanela: 20,
+  rodadas: 1, teto: 4, orcamentosBolso: { 'g|1': 500 }, usadasJanela: 20,
 });
 assert.equal(plano.planejadasLocal, 1);
-assert.equal(plano.planejadasApi, 0); // bolso cheio sai, local fica
+assert.equal(plano.planejadasApi, 1);
+assert.equal(plano.bloqueioCap, null);
 assert.ok(plano.disponiveis.includes(1));
 
 // Benchmark separado: API × local, tokens locais à parte.

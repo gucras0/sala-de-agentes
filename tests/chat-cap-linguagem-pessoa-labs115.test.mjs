@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFileSync,readdirSync} from 'node:fs';
-import {textoChaveForaConversa,textoAvisoChave80,textoSemChaveLivreHoje,textoPausaUltimaHora,textoPausaMeioConversa} from '../assets/fichinhas.js';
+import {textoChaveForaConversa,textoAvisoChave80,textoSemChaveLivreHoje} from '../assets/fichinhas.js';
 import {planejarConversa} from '../assets/planner.js';
 // capDia real do planner, não 500 hardcoded na mensagem.
 let plano=planejarConversa({logadas:[{provider:'gemini',grupo:'gemini||a'}],rodadas:2,teto:4,capDia:10,orcamentosBolso:{'gemini||a':9}});
@@ -16,13 +16,10 @@ assert.match(msg,/Uma das suas chaves do Gemini neste aparelho já usou 498 de 5
 assert.doesNotMatch(msg,/\(Google Gemini\)/);
 assert.match(textoAvisoChave80({empresa:'Google Gemini',hoje:399,planejadas:3,capDia:500}),/399 de 500.*iria a 402 de 500 \(80%\).*só um aviso e não bloqueia/);
 assert.match(textoSemChaveLivreHoje([msg]),/Nenhuma chamada saiu\. Volte amanhã/);
-assert.match(textoPausaUltimaHora({usadas:20,planejadas:3,capJanela:20}),/já foram 20 de 20 chamadas na última hora neste aparelho/);
-assert.match(textoPausaMeioConversa({empresa:'Google Gemini',hoje:500,capDia:500}),/Pausa de segurança da Sala no meio da conversa.*500 de 500 chamadas hoje \(dia local\)/);
 // Chat usa capDia do planner/constante real, sem fallback 500.
 const chat=readFileSync(new URL('../assets/chat.js',import.meta.url),'utf8');
 assert.doesNotMatch(chat,/cap local do bolso|aviso 80% do cap|breaker local|capDia\|\|500/);
-assert.match(chat,/capDia:b\.capDia/);
-assert.match(chat,/Uma das suas chaves/);
+assert.doesNotMatch(chat,/textoPausaUltimaHora|CAP_JANELA|bloqueioCap|última hora neste aparelho/,'labs147: chat sem pausa horária');
 // Fragmentos nas 37 línguas, mesmo conjunto de chaves.
 const files=readdirSync(new URL('../assets/i18n-chat/',import.meta.url)).filter(f=>f.endsWith('.json'));
 assert.equal(files.length,37);

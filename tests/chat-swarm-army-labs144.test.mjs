@@ -11,7 +11,7 @@ import { PROVIDERS, callProvider } from '../assets/escola.js';
 import { exportLogMarkdown, CHAT_VERSION, collectAgents } from '../assets/chat.js';
 import { handleSambaNovaRelay } from '../relay/sambanova-worker.mjs';
 
-assert.equal(CHAT_VERSION, 'labs146');
+assert.equal(CHAT_VERSION, 'labs147');
 assert.deepEqual(POSICOES_SWARM.map(p => p.nome), [
   'guardião do enquadre', 'trabalhadora', 'revisora', 'adversária',
   'bibliotecária', 'observador do processo', 'integradora',
@@ -177,7 +177,31 @@ for (const s of ['id="swarm-army"', 'id="swarm-formacao"', 'id="decisao-gustavo"
 assert.equal(avaliarFalaSwarm('Concordo.').cumpre, false);
 assert.equal(avaliarFalaSwarm('Ciência, aguardo a próxima.').cumpre, false);
 assert.equal(avaliarFalaSwarm('').cumpre, false);
-const falaBoa = 'Posição: revisora. Postura: parcial, porque a formação precisa mostrar quem fica fora. Informação nova: o teto antigo cortava antes da bibliotecária e gastava chamada sem posição. Natureza: fato no log, hipótese na causa. Risco ou contraexemplo: auth na quarta chamada fecha a rodada sem substituta. Passa para a próxima posição: atacar o teto e a rotação.';
+const falaBoa = [
+  'BLOCO-CÁPSULA',
+  'ID: SWARM-REVISORA-01',
+  'Posição: revisora',
+  'Recebido: pacote da mula e ficha da posição.',
+  'Mudou: a formação precisa mostrar quem fica fora pelo teto.',
+  'Passa: A1 atacar o teto e a rotação na próxima posição.',
+  'Postura: parcial, porque a formação precisa mostrar quem fica fora.',
+  'Informação nova: o teto antigo cortava antes da bibliotecária e gastava chamada sem posição.',
+  'Fato: fato no log da rodada.',
+  'Relato: relato de campo sem prova nova.',
+  'Hipótese: hipótese na causa do corte.',
+  'Invenção: inventar ganho seria invenção.',
+  'Natureza: fato × relato × hipótese × invenção separados acima.',
+  'Sete níveis: fato; mecanismo; causa; consequência; alternativa; risco/limite; decisão/próxima prova.',
+  'Patch/teste: sem patch nesta posição; teste é a rotação dentro do teto.',
+  'NÃO LIDO: campo Android não lido.',
+  'Risco: auth na quarta chamada fecha a rodada sem substituta.',
+  'Risco ou contraexemplo: auth na quarta chamada fecha a rodada sem substituta.',
+  'Passa para a próxima posição: atacar o teto e a rotação.',
+  'Próxima prova: campo frio com teto 13.',
+  'CONCLUSAO: medir no aparelho',
+  'DECISAO-GUSTAVO:',
+  'pagina',
+].join('\n');
 assert.equal(avaliarFalaSwarm(falaBoa, ['outra fala sobre zip']).cumpre, true);
 assert.equal(avaliarFalaSwarm(falaBoa, [falaBoa]).cumpre, false);
 assert.equal(avaliarFalaSwarm('[sistema] chamada 4/4: high demand. CONCLUSAO: decisao do gustavo').cumpre, false);

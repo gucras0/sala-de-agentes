@@ -8,7 +8,7 @@ import {
 } from '../assets/swarm-army.js';
 import { CHAT_VERSION } from '../assets/chat.js';
 
-assert.equal(CHAT_VERSION, 'labs146');
+assert.equal(CHAT_VERSION, 'labs147');
 
 const agentes = [
   { nick: 'Madame Gemini', name: 'Google Gemini', provider: 'gemini', model: 'gemini-x', grupo: 'gemini|a' },
@@ -46,16 +46,25 @@ assert.ok(!convocacao.includes('gemini|a'), 'grupo/chave não vaza na convocaç�
 // Cadeia mock: erro e monossílabo não fecham posição; substituta
 // completa fecha e vira disparador. Nenhuma chamada real sai daqui.
 const respostas = new Map([
-  ['Madame Gemini', () => { chamadasApi++; throw new Error('CORS mock'); }],
+  ['Madame NVIDIA', () => { chamadasApi++; throw new Error('CORS mock'); }], // labs147: NVIDIA/Google/OpenAI primeiro
   ['Madame DeepSeek', () => {
     chamadasApi++;
     return [
-      'Posição: guardião do enquadre',
+      'BLOCO-CÁPSULA','ID: SWARM-GUARDIAO-01','Posição: guardião do enquadre',
+      'Recebido: convocação da Muse e ficha da posição.',
+      'Mudou: a abertura nomeia a fila antes da chamada.',
+      'Passa: A1 conferir se a fila visual bate com o motor.',
       'Postura: parcial, porque a abertura precisa nomear a fila antes da chamada.',
       'Informação nova: a convocação local pode ser o disparador inicial sem gastar fichinha.',
-      'Natureza: fato no código local; hipótese no aparelho até o campo frio.',
+      'Fato: fato no código local.','Relato: relato do campo labs146.',
+      'Hipótese: hipótese no aparelho até o campo frio.','Invenção: ganho inventado não entra.',
+      'Natureza: fato × relato × hipótese × invenção separados.',
+      'Sete níveis: fato; mecanismo; causa; consequência; alternativa; risco/limite; decisão/próxima prova.',
+      'Patch/teste: sem patch nesta posição; prova é o campo frio.',
+      'NÃO LIDO: aparelho real não lido.','Risco: nome repetido confunde a posição.',
       'Risco ou contraexemplo: nome repetido pode confundir quem ocupa a posição.',
       'Passa para a próxima posição: A1 conferir se a fila visual bate com o motor.',
+      'Próxima prova: campo frio labs147.','CONCLUSAO: medir no aparelho','DECISAO-GUSTAVO:','pagina',
     ].join('\n');
   }],
 ]);
@@ -72,7 +81,7 @@ for (let tentativa = 0; tentativa < 3 && !falaUtil; tentativa++) {
       formacao: formacao.formacao,
       reservas: formacao.reservas,
       posicaoId: 'guardiao',
-      jaTentaram: ['Madame Gemini'],
+      jaTentaram: ['Madame NVIDIA'],
     });
   }
 }
@@ -93,36 +102,35 @@ assert.match(chat, /conectou e respondeu na posição/);
 assert.match(chat, /falhou:/);
 assert.match(chat, /rotação Swarm: .* entra na posição/);
 assert.match(chat, /disparador .*resposta útil.*vira pergunta disparadora/);
-assert.match(html, /labs146/);
+assert.match(html, /labs147/);
 assert.match(html, /cole suas chaves, uma por linha/i);
 assert.match(chat, /normalizarRelaySambaNova/);
 assert.match(chat, /nemotron/i);
 
 console.log('chat-grupo-operativo-labs146 ok');
 
-// Sessão/pausa do log labs144: cápsula nova não rodou porque a
-// pausa saiu antes da sessão nova. Agora introdução vem primeiro,
-// log antigo não entra e pausa diz quando libera.
+// Sessão do log labs144/146 + labs147: Gustavo tirou o limite de
+// 20 chamadas na última hora. Com 20 registros na janela, a
+// conversa NÃO pausa: introdução primeiro, log antigo fora e o
+// freio é só o teto confirmado (13) + Parar tudo/anti-eco.
 import { exportLogMarkdown, collectAgents, parsePool, rotaDaChave } from '../assets/chat.js';
 import { PROVIDERS, callProvider, detectProvider } from '../assets/escola.js';
-import { textoPausaUltimaHora, quandoLiberaJanela, JANELA_KEY } from '../assets/fichinhas.js';
+import { preflightCapLocal, registrarChamadaComCap, JANELA_KEY } from '../assets/fichinhas.js';
+import { planejarConversa } from '../assets/planner.js';
 const agora = Date.UTC(2026, 11, 15, 14, 23);
 const stamps = Array.from({ length: 20 }, (_, i) => agora - (50 - i) * 60000);
-const store = { getItem: k => k === JANELA_KEY ? JSON.stringify(stamps) : null };
-const libera = quandoLiberaJanela(store, 7, 20, agora);
-assert.equal(libera, stamps[6] + 3600000);
-const pausa = textoPausaUltimaHora({ usadas: 20, planejadas: 7, capJanela: 20, liberaEm: libera, agora });
-assert.match(pausa, /20 de 20 chamadas na última hora/);
-assert.match(pausa, /Nenhuma chamada saiu e a introdução da Muse não gastou fichinha/);
-assert.match(pausa, /Libera espaço para esta conversa às \d{2}:\d{2}/);
-assert.match(pausa, /Agora cabem 0 chamada\(s\): reduza teto\/rodadas para 0 ou espere/);
+assert.equal(preflightCapLocal({ hoje: 9999, planejadas: 7, usadasJanela: 20 }).ok, true, 'sem pausa horária');
+const planoSemPausa = planejarConversa({ logadas: formacao.formacao.map(x => ({ provider: x.agente.provider, grupo: x.agente.provider + '|' })), rodadas: 1, teto: 13, usadasJanela: 20 });
+assert.equal(planoSemPausa.bloqueioCap, null);
+assert.equal(planoSemPausa.parar, false);
+const storeJanela = { m: { [JANELA_KEY]: JSON.stringify(stamps) }, getItem(k) { return this.m[k] ?? null; }, setItem(k, v) { this.m[k] = v; } };
+registrarChamadaComCap(storeJanela, 'g', { agora: new Date(agora) }); // 21ª na hora: não lança
 const logNovo = exportLogMarkdown([
   { author: 'Muse', text: convocacao, kind: 'ia', ts: agora },
-  { author: 'sistema', text: pausa, kind: 'sistema', ts: agora + 1000 },
 ], '', {
-  versao: 'labs146', quando: new Date(agora).toISOString(), assunto: 'SWARM-SALA-145-01',
+  versao: 'labs147', quando: new Date(agora).toISOString(), assunto: 'SWARM-SALA-147-01',
   inicioLog: 0, turnosAnteriores: 99, rodadas: 1, planejadas: 7, teto: 13, chamadas: 0,
-  benchmark: true, convocacaoMuse: convocacao, parada: pausa,
+  benchmark: true, convocacaoMuse: convocacao, parada: 'conversando…',
   agentes: formacao.formacao.map(x => ({ nick: x.agente.nick, name: x.agente.name, provider: x.agente.provider, model: x.agente.model, estado: x.posicao.nome })),
   posicoes: formacao.formacao.map(x => ({ nome: x.posicao.nome, agente: x.agente.nick, provedor: x.agente.name, modelo: x.agente.model, estado: 'aguardando' })),
 });
@@ -131,11 +139,11 @@ assert.match(logNovo, /Plano: benchmark Swarm Army.*planejadas 7 de teto 13 · c
 assert.match(logNovo, /Introdução da Muse ao grupo operativo: presente nesta sessão, sem gastar fichinha/);
 assert.match(logNovo, /turnos anteriores fora desta sessão: 99/);
 assert.ok(!logNovo.includes('turno antigo'));
-assert.equal((logNovo.match(/^\d+\. \[/gm) || []).length, 2, 'só introdução + pausa na sessão nova');
+assert.ok(!/Pausa de segurança|última hora/.test(logNovo), 'log novo sem pausa horária');
+assert.equal((logNovo.match(/^\d+\. \[/gm) || []).length, 1, 'só introdução na sessão nova antes das chamadas');
 const chatSrc = readFileSync(new URL('../assets/chat.js', import.meta.url), 'utf8');
-assert.ok(chatSrc.indexOf('iniciarSessaoNova();') < chatSrc.indexOf('if(plano.bloqueioCap){') + 200);
+assert.doesNotMatch(chatSrc, /textoPausaUltimaHora|CAP_JANELA|bloqueioCap|quandoLiberaJanela/, 'chat sem trava horária');
 assert.match(chatSrc, /log=\[\]; logEditado=false; saveLog\(\); render\(\);/);
-assert.match(chatSrc, /sessao\.parada=pausa; sessao\.chamadas=0/);
 
 // Roteamento: cada prefixo/formato vai para a empresa certa, com
 // endpoint/modelo próprios; ambígua não sonda ninguém.
@@ -221,4 +229,4 @@ assert.match(pedido.url, /sala-sambanova-relay/);
 assert.equal(pedido.headers.Authorization, 'Bearer chave-falsa');
 assert.equal(pedido.body.model, 'gpt-oss-120b');
 assert.equal(detectProvider('chave-ambigua-sem-prefixo'), null);
-console.log('chat-grupo-operativo-labs146 sessão/pausa/rotas ok');
+console.log('chat-grupo-operativo-labs147 sessão/sem-pausa/rotas ok');
