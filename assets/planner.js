@@ -3,8 +3,8 @@
 // estado; teste injeta mock. Coordenador aqui NÃO chama API: é regra
 // local determinística, zero fichinha. Message pool = histórico
 // compartilhado; rodada cega só muda visibilidade, nunca nº chamadas.
-import { PADRAO_ECONOMIA, chamadasPlanejadasEconomia, novidadeFala, LIMIAR_NOVIDADE, preflightCapLocal, CAP_DIA_PADRAO, CAP_JANELA_PADRAO } from './fichinhas.js?v=labs147';
-import { parseBatch, planejadasBatch, escolherBatch } from './batch-rodada.js?v=labs147';
+import { PADRAO_ECONOMIA, chamadasPlanejadasEconomia, novidadeFala, LIMIAR_NOVIDADE, preflightCapLocal, CAP_DIA_PADRAO, CAP_JANELA_PADRAO } from './fichinhas.js?v=labs148';
+import { parseBatch, planejadasBatch, escolherBatch } from './batch-rodada.js?v=labs148';
 
 const clamp=(v,min,max,padrao)=>Math.min(max,Math.max(min,+v||padrao));
 // Grupo = bolso: empresa+endpoint custom. Chave nunca entra aqui.
@@ -18,7 +18,7 @@ export function planejarConversa({logadas=[],rodadas,teto,orcamentoDia=0,orcamen
   const lista=Array.isArray(logadas)?logadas:[];
   let disponiveis=lista.map((m,i)=>disponivelPlano(m,agora)?i:-1).filter(i=>i>=0);
   const fora=lista.map((m,i)=>disponivelPlano(m,agora)?-1:i).filter(i=>i>=0);
-  // labs147: sem limite local por hora/dia no padrão (Gustavo tirou
+  // labs148: sem limite local por hora/dia no padrão (Gustavo tirou
   // a pausa horária). Bolso/janela só bloqueiam se um mock passar
   // cap finito explícito; na Sala, o freio é o teto da conversa
   // confirmado pela pessoa. Contagem conhecida segue informativa.
@@ -73,7 +73,7 @@ export function planejarConversa({logadas=[],rodadas,teto,orcamentoDia=0,orcamen
   const planejadas=dist.total, planejadasApi=dist.totalApi, planejadasLocal=dist.totalLocal;
   const grupos=new Set(disponiveis.map(i=>grupoMadame(lista[i])));
   // Janela da última hora é só contador informativo no padrão
-  // (labs147): não bloqueia conversa nem sumarizadora.
+  // (labs148): não bloqueia conversa nem sumarizadora.
   const preflightJanela=preflightCapLocal({hoje:0,planejadas:planejadasApi,tetoDia:Number.MAX_SAFE_INTEGER,usadasJanela,capJanela});
   const bloqueioCap=!preflightJanela.ok?'cap-janela'
     :(disponiveis.length===0&&bolsosBloqueados.length?'cap-dia':null);
