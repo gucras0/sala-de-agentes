@@ -1,11 +1,11 @@
 let qualidadeP=null;
-function loadQualidade(){if(!qualidadeP)qualidadeP=import('./qualidade.js?v=labs147');return qualidadeP;}
+function loadQualidade(){if(!qualidadeP)qualidadeP=import('./qualidade.js?v=labs148');return qualidadeP;}
 export const PROVIDERS = {
   gemini:{name:'Google Gemini',api:'gemini',minTokens:4000,chatUrl:'https://gemini.google.com/app',tiers:{cheap:'gemini-2.5-flash-lite',mid:'gemini-3.5-flash-lite',strong:'gemini-3.8-flash'},cost:{cheap:1,mid:3,strong:12}},
   meta:{cartao:true,name:'Meta / Muse Spark',api:'openai-compatible',endpoint:'https://api.meta.ai/v1/chat/completions',chatUrl:'https://dev.meta.ai/',tiers:{cheap:'muse-spark-1.3',mid:'muse-spark-1.3',strong:'muse-spark-1.3'},cost:{cheap:2,mid:2,strong:2},maxTokens:8192},
   claude:{cartao:true,name:'Claude',api:'anthropic',maxTokens:8192,chatUrl:'https://claude.ai/new',tiers:{cheap:'claude-haiku-5-5',mid:'claude-sonnet-5-5',strong:'claude-opus-5-5'},cost:{cheap:1,mid:12,strong:24}},
   chatgpt:{name:'ChatGPT / OpenAI',api:'openai-compatible',endpoint:'https://api.openai.com/v1/chat/completions',chatUrl:'https://chatgpt.com/',tiers:{cheap:'gpt-6-luna',mid:'gpt-4.1-mini',strong:'gpt-4.1'},cost:{cheap:1,mid:2,strong:8}},
-  deepseek:{name:'DeepSeek',api:'openai-compatible',endpoint:'https://api.deepseek.com/chat/completions',chatUrl:'https://chat.deepseek.com/',tiers:{cheap:'deepseek-flash',mid:'deepseek-flash',strong:'deepseek-flash'},cost:{cheap:1,mid:1,strong:2}},
+  deepseek:{cartao:true,name:'Madame DeepSeek',api:'openai-compatible',endpoint:'https://api.deepseek.com/chat/completions',chatUrl:'https://chat.deepseek.com/',tiers:{cheap:'deepseek-flash',mid:'deepseek-flash',strong:'deepseek-flash'},cost:{cheap:1,mid:1,strong:2}},
   mistral:{cartao:true,name:'Mistral',api:'openai-compatible',endpoint:'https://api.mistral.ai/v1/chat/completions',chatUrl:'https://chat.mistral.ai/chat',tiers:{cheap:'mistral-small-latest',mid:'mistral-medium-latest',strong:'mistral-large-latest'},cost:{cheap:1,mid:3,strong:8}},
   groq:{name:'Groq',api:'openai-compatible',endpoint:'https://api.groq.com/openai/v1/chat/completions',chatUrl:'https://console.groq.com/playground',tiers:{cheap:'llama-3.1-8b-instant',mid:'llama-3.3-70b-versatile',strong:'llama-3.3-70b-versatile'},cost:{cheap:1,mid:2,strong:2}},
   nvidia:{name:'NVIDIA',api:'openai-compatible',endpoint:'https://integrate.api.nvidia.com/v1/chat/completions',chatUrl:'https://build.nvidia.com/',tiers:{cheap:'meta/llama-3.1-8b-instruct',mid:'meta/llama-3.3-70b-instruct',strong:'meta/llama-3.1-405b-instruct'},cost:{cheap:1,mid:2,strong:6},minTokens:8192,maxTokens:8192},

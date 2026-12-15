@@ -158,7 +158,7 @@ export function textoAvisoChave80({rotulo,empresa='',hoje=0,planejadas=0,capDia=
 export function textoSemChaveLivreHoje(detalhes=[]){
   return detalhes.join(' ')+' Nenhuma chamada saiu. Volte amanhã, reduza rodadas/madames ou use outra chave.';
 }
-// labs147 (Gustavo, 15/12/2026): SEM limite local por hora nem
+// labs148 (Gustavo, 15/12/2026): SEM limite local por hora nem
 // por dia bloqueando conversa/sumarizadora — ele não pediu esse
 // limite. O freio é só o teto da conversa confirmado pela pessoa,
 // Parar tudo e anti-loop/eco. Contadores de dia/bolso/janela
@@ -172,7 +172,7 @@ export const JANELA_KEY='sala-janela-chamadas';
 export function preflightCapLocal({hoje=0,planejadas=0,tetoDia=CAP_DIA_PADRAO,usadasJanela=0,capJanela=CAP_JANELA_PADRAO}={}){
   const h=Math.max(0,+hoje||0),p=Math.max(0,+planejadas||0);
   const td=tetoDia==null?Infinity:Math.max(0,+tetoDia||0),uj=Math.max(0,+usadasJanela||0);
-  // labs147: null/padrão = sem limite local (não bloqueia).
+  // labs148: null/padrão = sem limite local (não bloqueia).
   const cj=capJanela==null?Infinity:Math.max(0,+capJanela||0);
   const restamDia=Math.max(0,td-h),restamJanela=Math.max(0,cj-uj);
   if(p>restamDia)return {ok:false,motivo:'cap-dia',restamDia,restamJanela};
@@ -297,7 +297,7 @@ export function confirmarChamadaPendente(store,id){
 }
 // Registro ÚNICO de chamada (intenção→solicitada→desfecho):
 // todo caminho (conversa, benchmark, sumarizadora, teste) passa
-// por aqui antes do fetch. labs147: sem limite local por hora/dia
+// por aqui antes do fetch. labs148: sem limite local por hora/dia
 // no padrão — registra dia+bolso+janela como informação e segue;
 // só lança se um mock passar cap finito explícito ou se o
 // storage não salvar o registro (aí nenhuma chamada sai).
@@ -370,3 +370,10 @@ export async function registrarChamadaComCapSerializado(store,grupo,{locks=null,
   try{return await L.request('sala-cap-registro',async()=>{entrou=true;return registrarChamadaComCap(store,grupo,opts);});}
   catch(e){if(entrou)throw e;return registrarChamadaComCap(store,grupo,opts);}
 }
+
+// Compat labs148: chat.js de versão anterior em cache importa estes
+// nomes; sem eles o módulo inteiro morre e nenhum botão liga.
+// Sem limite por hora (ordem do Gustavo): nunca pausa, libera já.
+export function quandoLiberaJanela(){ return 0; }
+export function textoPausaUltimaHora(){ return 'Sem pausa por hora nesta versão: o freio é o teto da conversa confirmado e o Parar tudo.'; }
+export function textoPausaMeioConversa(){ return 'Sem pausa local por hora/dia nesta versão: o freio é o teto da conversa confirmado e o Parar tudo.'; }
