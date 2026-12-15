@@ -446,11 +446,12 @@ export function montarPacoteCapsulas(pacotes = [], posicoes = [], filaLeitura = 
 // cita trecho literal curto do material recebido; a Sala confere
 // contra o texto que ela mesma mandou. Não bateu = NÃO LIDO.
 export function provaLeitura(textoFala = '', material = '') {
-  const m = String(textoFala || '').match(/PROVA-LEITURA\s*:\s*["“]([^"”\n]{12,160})["”]/i);
+  const m = String(textoFala || '').match(/PROVA-LEITURA\s*:\s*["“]([^"”\n]{24,200})["”]/i);
   if (!m) return { ok: false, trecho: '', motivo: 'sem PROVA-LEITURA com trecho literal' };
   const norm = s => String(s || '').replace(/\s+/g, ' ').trim();
   const trecho = norm(m[1]);
-  const ok = trecho.length >= 12 && norm(material).includes(trecho);
+  const generico = /^(assunto|tarefa|recebido|pacote|responda)\b/i.test(trecho);
+  const ok = trecho.length >= 24 && !generico && norm(material).includes(trecho);
   return { ok, trecho, motivo: ok ? 'trecho bate com o material mandado' : 'trecho não bate com o material mandado: NÃO LIDO' };
 }
 
@@ -535,4 +536,23 @@ export function validarPatchSwarm(textoPatch = '', { arquivoAtual = '', caminhoE
   if (/\b(publicar|publish|deploy)\b.*\b(agora|direto|sozinha)\b/i.test(t)) erros.push('publicação direta no patch');
   if (/\[(?:truncado|cortado|continua|omitted|restante)\]/i.test(t)) erros.push('código cortado');
   return { ok: erros.length === 0, erros, caminho, antes: antes || '', depois: depois || '', teste, risco, naoLido };
+}
+
+// Reforço no placar (labs148): estado=agente/empresa/posição,
+// ação=chamar, recompensa=cápsula completa+prova aprovada sobe;
+// erro repetido/prova fraca/monossílabo desce e vai pro fim da
+// fila. Sem porcentagem inventada, sem apagar chave/guardado.
+export function recompensaPlacar(evento = '') {
+  return ({ capsulaCompleta: 2, provaAprovada: 2, informacaoNova: 1,
+    provaFraca: -2, erroRepetido: -2, monossilabo: -1, eco: -1, erro: -1 })[evento] ?? 0;
+}
+export function ordenarPorPlacar(agentes = [], placar = {}) {
+  return [...agentes].sort((a, b) =>
+    (placar[b.provider] || 0) - (placar[a.provider] || 0));
+}
+export function resumoReforco(placar = {}) {
+  const linhas = Object.entries(placar).map(([e, p]) => e + ': ' + (p > 0 ? '+' : '') + p);
+  return 'Reforço no placar (estado, ação, recompensa): ' +
+    (linhas.join(' · ') || 'sem eventos ainda') +
+    '. Quem sobe entra primeiro na próxima formação; quem desce vai pro fim da fila, sem apagar chave. Qualidade/economia NÃO MEDIDAS.';
 }

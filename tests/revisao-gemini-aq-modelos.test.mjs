@@ -16,9 +16,9 @@ assert.deepEqual(stripProviderHint('gemini:AQ.' + 'x'.repeat(30)),
 // (roteados e cobrados pelo modelo novo); 2.5-flash-lite segue vivo
 // e continua sendo a sala barata.
 assert.deepEqual(PROVIDERS.gemini.tiers, {
-  cheap: 'gemini-2.5-flash-lite', mid: 'gemini-3.5-flash-lite', strong: 'gemini-3.8-flash' });
-assert.equal(route({ difficulty: 'hard', keys: { gemini: 'k' } })[0].model, 'gemini-3.8-flash');
-assert.equal(route({ difficulty: 'medium', keys: { gemini: 'k' } })[0].model, 'gemini-3.5-flash-lite');
+  cheap: 'gemini-3.5-flash-lite', mid: 'gemini-4-hydrogen', strong: 'gemini-4-hydrogen' });
+assert.equal(route({ difficulty: 'hard', keys: { gemini: 'k' } })[0].model, 'gemini-4-hydrogen');
+assert.equal(route({ difficulty: 'medium', keys: { gemini: 'k' } })[0].model, 'gemini-4-hydrogen');
 const escola = readFileSync(new URL('../assets/escola.js', import.meta.url), 'utf8');
 assert.ok(escola.includes("'x-goog-api-key':apiKey"),
   'chave AQ. vai no cabeçalho x-goog-api-key, nunca Bearer nem na URL');

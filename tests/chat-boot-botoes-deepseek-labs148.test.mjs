@@ -67,17 +67,17 @@ console.log('chat-boot-botoes-deepseek-labs148 ok');
 // Prova de leitura: declaração LIDO sozinha não vale.
 import { provaLeitura, avaliarFalaSwarm as avaliar2, atualizarFilaLeitura, criarFilaLeitura, validarPatchSwarm } from '../assets/swarm-army.js';
 const material = 'Tarefa: corrigir os botões da Sala. Trecho exato do pacote mandado para todas lerem juntas.';
-assert.equal(provaLeitura('PROVA-LEITURA: "corrigir os botões da Sala"', material).ok, true, 'trecho certo passa');
+assert.equal(provaLeitura('PROVA-LEITURA: "corrigir os botões da Sala. Trecho exato"', material).ok, true, 'trecho certo passa');
 assert.equal(provaLeitura('PROVA-LEITURA: "eu li tudo e entendi tudo"', material).ok, false, 'leitura inventada barrada');
 assert.equal(provaLeitura('li tudo, confia', material).ok, false, 'sem prova não vale');
 const capsulaProva = ['BLOCO-CÁPSULA','ID: SWARM-REVISORA-01','Posição: revisora','Recebido: pacote.','Mudou: formação visível.','Passa: A1 atacar teto.','Postura: parcial com motivo.','Informação nova: teto antigo cortava posição sem gastar bem.','Fato: log.','Relato: campo.','Hipótese: causa.','Invenção: ganho inventado fora.','Natureza: fato × relato × hipótese × invenção.','Sete níveis: fato; mecanismo; causa; consequência; alternativa; risco/limite; decisão/próxima prova.','Patch/teste: sem patch; prova no campo.','NÃO LIDO: Android não lido.','Risco: auth fecha rodada.','Risco ou contraexemplo: auth fecha rodada.','Passa para a próxima posição: atacar teto.','Próxima prova: campo frio.','CONCLUSAO: medir no aparelho','DECISAO-GUSTAVO:','pagina'].join('\n');
 assert.equal(avaliar2(capsulaProva, [], { material }).cumpre, false, 'cápsula sem prova de leitura não cumpre');
-assert.equal(avaliar2(capsulaProva.replace('DECISAO-GUSTAVO:','PROVA-LEITURA: "Trecho exato do pacote mandado"\nDECISAO-GUSTAVO:'), [], { material }).cumpre, true, 'com prova que bate cumpre');
+assert.equal(avaliar2(capsulaProva.replace('DECISAO-GUSTAVO:','PROVA-LEITURA: "Trecho exato do pacote mandado para todas"\nDECISAO-GUSTAVO:'), [], { material }).cumpre, true, 'com prova que bate cumpre');
 assert.equal(avaliar2('Sim.', [], { material }).cumpre, false, 'monossílabo chama substituta');
 let fila = criarFilaLeitura(['pacote da mula']);
 fila = atualizarFilaLeitura(fila, 'Leitura: pacote da mula = LIDO', 'Madame X', material);
 assert.equal(fila[0].estado, 'NÃO LIDO', 'LIDO sem prova vira NÃO LIDO na fila');
-fila = atualizarFilaLeitura(fila, 'Leitura: pacote da mula = LIDO\nPROVA-LEITURA: "para todas lerem juntas"', 'Madame Y', material);
+fila = atualizarFilaLeitura(fila, 'Leitura: pacote da mula = LIDO\nPROVA-LEITURA: "Trecho exato do pacote mandado para todas"', 'Madame Y', material);
 assert.equal(fila[0].estado, 'LIDO', 'LIDO com prova que bate fecha');
 const patchInventado = 'PATCH-SWARM\nCaminho: assets/chat.js\nAntes literal:\n```js\ncodigo que nao existe no arquivo\n```\nDepois completo:\n```js\nnovo\n```\nTeste vermelho→verde: node teste\nRisco: baixo\nNão lido: campo';
 assert.equal(validarPatchSwarm(patchInventado, { arquivoAtual: 'conteudo real do arquivo' }).ok, false, 'antes inventado = patch recusado');
@@ -100,3 +100,12 @@ const chatSrc = readFileSync(new URL('../assets/chat.js', import.meta.url), 'utf
 assert.match(chatSrc, /tarefas\.push\(\{k:sub,posicao,rodada,substituta:true\}\)/, 'substituta no fim da fila: sete titulares primeiro');
 assert.doesNotMatch(chatSrc, /tarefas\.unshift\(\{k:sub/, 'substituta não fura a fila queimando o teto numa posição');
 console.log('freio-empresa/fila-justa labs148 ok');
+
+// Campo Gemini: prova genérica "Assunto: Responda o pacote" não prova.
+import { recompensaPlacar, ordenarPorPlacar, resumoReforco } from '../assets/swarm-army.js';
+assert.equal(provaLeitura('PROVA-LEITURA: "Assunto: Responda o pacote"', 'Assunto: Responda o pacote da mula com trechos exatos').ok, false, 'prova genérica reprovada');
+assert.equal(recompensaPlacar('capsulaCompleta') + recompensaPlacar('provaFraca'), 0, 'cápsula com prova fraca: ponto parcial, perde leitura');
+const ordem = ordenarPorPlacar([{provider:'sambanova'},{provider:'deepseek'},{provider:'gemini'}], { sambanova:-4, deepseek:2, gemini:0 });
+assert.deepEqual(ordem.map(a=>a.provider), ['deepseek','gemini','sambanova'], 'próxima formação reordena pelo placar');
+assert.match(resumoReforco({ deepseek: 2 }), /NÃO MEDIDAS/);
+console.log('prova-forte/reforco labs148 ok');
