@@ -25,7 +25,7 @@ const sw = readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
 const chat = readFileSync(new URL('../assets/chat.js', import.meta.url), 'utf8');
 
 // Boot clássico antes dos módulos, ligando os botões da tela vazia.
-assert.ok(html.indexOf('assets/boot-botoes.js?v=labs152') > -1, 'boot-botoes no html');
+assert.ok(html.indexOf('assets/boot-botoes.js?v=labs153') > -1, 'boot-botoes no html');
 assert.ok(html.indexOf('assets/boot-botoes.js') < html.indexOf('assets/chat.js'), 'boot antes do módulo');
 for (const id of ['vazio-chaves','vazio-assunto','vazio-demo','vazio-tutorial','vazio-local','tela-cheia-fixo','copy-log-fixo'])
   assert.ok(boot.includes("'"+id+"'"), 'boot liga '+id);
