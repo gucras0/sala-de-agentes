@@ -227,6 +227,7 @@ export function classeErroBloqueante(mensagem='',status=null){
  // labs140 (tickets #4-#7): 403 genérico ("NVIDIA respondeu 403.
  // Confira a chave") não casava a regex e repetia a cada rodada;
  // o status HTTP manda: 401/403 = chave recusada, sai da fila.
+ if(status===402||/insufficient|sem créditos|sem creditos|billing|quota.*billing|saldo insuficiente/.test(t))return 'billing';
  if(status===401||status===403)return 'auth';
  if(/api key not valid|invalid api key|incorrect api key|invalid x-api-key|authentication_error|unauthorized|forbidden|permission denied|access denied|autentica|\b401\b|\b403\b/.test(t))return 'auth';
  if(/não respondeu do navegador|nao respondeu do navegador|cors|failed to fetch|networkerror|load failed/.test(t))return 'rede-cors';
@@ -256,12 +257,15 @@ export function chaveBloqueioMadame(k={}){
 }
 export function madameBloqueada(bloqueios,k={}){
  if(!bloqueios||typeof bloqueios.get!=='function')return null;
- return bloqueios.get(chaveBloqueioMadame(k))||null;
+ // labs148 freio por empresa: mesmo erro (auth/CORS/billing) corta
+ // a empresa na sessão, sem queimar as outras chaves dela iguais.
+ return bloqueios.get(chaveBloqueioMadame(k))||(k.provider?bloqueios.get('empresa:'+k.provider):null)||null;
 }
 export function registrarBloqueio(bloqueios,k={},mensagem='',status=null){
  const classe=classeErroBloqueante(mensagem,status);
  if(!classe||!bloqueios||typeof bloqueios.set!=='function')return null;
  bloqueios.set(chaveBloqueioMadame(k),classe);
+ if(k.provider&&k.provider!=='gemini')bloqueios.set('empresa:'+k.provider,classe); // Google: 3 chaves isoladas, erro numa não contamina outra
  return classe;
 }
 // Botão "Tirar chaves que não funcionam" (Gustavo):
@@ -1103,7 +1107,7 @@ if(typeof document!=='undefined'){
         : 'Cole suas chaves, uma por linha. A Sala reconhece a empresa quando o formato é seguro e monta formação e fila sozinha.';
     }
     renderSwarmArmy(p);
-    if(m)m.innerHTML=p.length?'<b>Na sala:</b> '+p.map(k=>'● '+escapeHtml(k.nick||k.name)+' (na sala)').join(' · '):'<b>Na sala:</b> nenhuma ainda — aperte “Colocar minhas APIs”.';
+    if(m)m.innerHTML=p.length?'<b>Na sala:</b> '+p.map(k=>'● '+escapeHtml(k.nick||k.name)+' · '+escapeHtml(k.name||k.provider||'')+' · '+escapeHtml(modeloEfetivoMadame(k)||'modelo padrão')+' (agente ligado, na sala)').join('<br>'):'<b>Na sala:</b> nenhuma ainda — aperte “Colocar minhas APIs”.';
   }
   function escapeHtml(t){const d=document.createElement('div');d.textContent=String(t||'');return d.innerHTML;}
   function abrirChaves(){const m=$('madames-chaves');if(m)m.open=true;const f=$('campos-api');if(f)f.open=true;$('sec-chaves')?.scrollIntoView({block:'start'});document.querySelector('.agent-key')?.focus({preventScroll:true});}
@@ -1415,7 +1419,7 @@ if(typeof document!=='undefined'){
       registrarPlacar(sub,posicao,'substituta');
       atualizarPosicao(posicao,{agente:sub.nick||sub.name,provedor:sub.name||sub.provider,modelo:modeloEfetivoMadame(sub)||sub.model||'',instancia:identidadeInstancia(sub),estado:'aguardando substituta',recebido:'pacote da mula + ficha da posição',mudou:motivo,passa:'substituta entra na mesma posição'});
       say('sistema',`rotação Swarm: ${sub.nick||sub.name} entra na posição ${posicao.nome} (${motivo}), dentro do teto ${maxCalls}`,'sistema');
-      tarefas.unshift({k:sub,posicao,rodada,substituta:true});
+      tarefas.push({k:sub,posicao,rodada,substituta:true}); // labs148: fim da fila, sete titulares primeiro
       planned=Math.max(planned,Math.min(maxCalls,calls+tarefas.length)); sessao.planejadas=planned; saveSessao();
       return true;
     };

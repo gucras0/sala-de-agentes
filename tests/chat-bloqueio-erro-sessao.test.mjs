@@ -37,7 +37,7 @@ assert.equal(madameBloqueada(bloqueios,k1),null);
 assert.equal(registrarBloqueio(bloqueios,k1,'Incorrect API key provided'),'auth');
 assert.equal(madameBloqueada(bloqueios,k1),'auth');
 assert.equal(madameBloqueada(bloqueios,k1b),'auth');
-assert.equal(madameBloqueada(bloqueios,k2),null);
+assert.equal(madameBloqueada(bloqueios,k2),'auth','labs148: freio por empresa corta as outras chaves iguais na sessão');
 assert.equal(madameBloqueada(bloqueios,{...k1,provider:'mistral'}),null);
 
 // Repetidas com mesma chave/endereço caem juntas (GLM/NVIDIA/NVIDIA 2).

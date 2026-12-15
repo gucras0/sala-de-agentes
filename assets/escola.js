@@ -57,8 +57,9 @@ export function detectProvider(raw=''){
   if(/^(ghp|gho|ghu|ghs|ghr)_/.test(k)||/^github_pat_/.test(k))return 'github';
   if(/^sk-[0-9a-f]{32}$/i.test(k))return 'deepseek';
   if(/^sk-(proj|svcacct)-/.test(k)||/^sk-[\w-]{40,}$/.test(k))return 'chatgpt';
-  // UUID=SambaNova. Ambígua pede prefixo empresa:chave.
-  if(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(k))return 'sambanova';
+  // labs148: UUID sozinha é ambígua (várias empresas usam esse
+  // formato). Chutar SambaNova queimou 7 chamadas "Incorrect API
+  // key" no log de campo. Ambígua pede prefixo empresa:chave.
   return null; // ambígua: pede prefixo empresa:chave, sem chute
 }
 // Fronteira à esquerda ("imigração"≠"migração"); radical vale.
