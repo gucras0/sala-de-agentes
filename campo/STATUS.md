@@ -64,3 +64,9 @@ que reprova divergência entre constante local e esse arquivo.
 - Local: `labs148` — `assets/chat.js` sha256 `1aaebf63fba6714174929e54cb1e21372dac4ee8dee364ee7645f25fca450b3b` sem limite de 20 chamadas na última hora (Gustavo tirou; ele não pediu), até 2 minutos digitando por IA com relógio visível, scroll direto para a conversa ao iniciar sem prender quem rola para cima, interface pelo heatmap/logs com copiar log/pacote e Parar perto do polegar, BLOCO-CÁPSULA obrigatório por posição e fila NÃO LIDO compartilhada com placar de leitura.
 - Publicada: conferir por fetch após o push; até lá, não copiar a versão local como servida.
 - Campo labs148: pendente no celular frio, sem limpar guardado/chaves. Qualidade/economia: NÃO MEDIDAS.
+
+## Atualização labs149 — 15/12/2026
+
+- Local: `labs149` — `assets/chat.js` sha256 `60477436b0f908cdcf9bf3e46530f860ac4fe0bd93dff6e0d2619c99f4ab50a4` placar de leitura sincronizado com a cápsula (lista com hífen aceita, prova aprovada marca mula LIDO, TRUNCADO não vira NÃO LIDO), faltantes com motivo por posição, próximo pacote do log/placar sem repetir respondido, reforço por empresa guardado no aparelho reordenando a formação. Mock reproduzindo o pacote de campo labs148 das 12:39 (2 cápsulas Gemini, placar 0/6 → 2/6).
+- Publicada: conferir por fetch após o push; até lá, não copiar a versão local como servida.
+- Campo labs149: pendente no celular frio, sem limpar guardado/chaves. Qualidade/economia: NÃO MEDIDAS.

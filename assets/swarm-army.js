@@ -89,7 +89,7 @@ export function rankFormacao(a = {}) {
 }
 const clampInt = (v, min, max, padrao) => Math.min(max, Math.max(min, Math.floor(+v) || padrao));
 
-function ordenarCandidatos(agentes, escolhas) {
+function ordenarCandidatos(agentes, escolhas, placarReforco = {}) {
   const escolhidos = new Set(Object.values(escolhas || {}).map(texto).filter(Boolean));
   const vistosExatos = new Set();
   const unicos = [];
@@ -111,7 +111,7 @@ function ordenarCandidatos(agentes, escolhas) {
     if (!empresas.has(provedor(a))) { empresas.add(provedor(a)); porEmpresa.push(a); }
     else resto.push(a);
   }
-  const semCartaoPrimeiro = lista => [...lista].sort((a,b)=>(rankFormacao(a)-rankFormacao(b))||((a.cartao?1:0)-(b.cartao?1:0)));
+  const semCartaoPrimeiro = lista => [...lista].sort((a,b)=>(((placarReforco[provedor(b)]||0)-(placarReforco[provedor(a)]||0))||(rankFormacao(a)-rankFormacao(b))||((a.cartao?1:0)-(b.cartao?1:0)))); // labs149: reforço reordena, saldo/CORS vão pro fim
   return { candidatos: [...semCartaoPrimeiro(porEmpresa), ...semCartaoPrimeiro(resto)], duplicadas };
 }
 
@@ -121,7 +121,7 @@ export function formarSwarmArmy(agentes = [], opcoes = {}) {
   const escolhas = opcoes.escolhas || {};
   const lista = (agentes || []).filter(a => a && a.provider);
   const porNick = new Map(lista.map(a => [nick(a), a]));
-  const { candidatos, duplicadas } = ordenarCandidatos(lista, escolhas);
+  const { candidatos, duplicadas } = ordenarCandidatos(lista, escolhas, opcoes.placarReforco || {});
   const usados = new Set();
   const atribuidos = new Map();
 
@@ -370,10 +370,17 @@ export function criarFilaLeitura(itens = []) {
 }
 export function atualizarFilaLeitura(fila = [], textoFala = '', quem = '', material = '') {
   const t = String(textoFala || '');
+  const prova = material ? provaLeitura(t, material) : { ok: false };
   return (fila || []).map(x => {
     if (x.estado === 'LIDO' || x.estado === 'IMPOSSÍVEL') return x;
+    // labs149: prova literal aprovada contra o material mandado
+    // marca o pacote da mula LIDO, placar e cápsula sem divergir.
+    if (prova.ok && x.item === 'pacote da mula')
+      return { ...x, estado: 'LIDO', quem: texto(quem) || x.quem, motivo: 'prova de leitura aprovada' };
     const esc = x.item.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    const m = t.match(new RegExp('Leitura:\\s*' + esc + '\\s*=\\s*(LIDO|TRUNCADO|N[ÃA]O LIDO|IMPOSS[ÍI]VEL)\\b([^\\n]*)', 'i'));
+    // Aceita "Leitura: item = LIDO" e lista "- item = LIDO"
+    // (formato real das cápsulas Gemini de campo 15/12 12:39).
+    const m = t.match(new RegExp('(?:Leitura:\\s*|[-*•]\\s*)' + esc + '\\s*=\\s*(LIDO|TRUNCADO|N[ÃA]O LIDO|IMPOSS[ÍI]VEL)\\b([^\\n]*)', 'i'));
     if (!m) return x;
     const bruto = m[1].toUpperCase();
     const estado = bruto.startsWith('IMPOSS') ? 'IMPOSSÍVEL' : bruto.startsWith('N') ? 'NÃO LIDO' : bruto;
@@ -430,13 +437,26 @@ export function montarPacoteCapsulas(pacotes = [], posicoes = [], filaLeitura = 
     linhas.push('## ' + texto(x.posicao || 'posição') + ' · ' + texto(x.agente || 'IA'), '', texto(x.texto), '');
   }
   const comCapsula = new Set(lista.map(x => texto(x.posicao)));
-  const faltantes = (posicoes || []).map(x => texto(x.nome || x.posicao)).filter(n => n && !comCapsula.has(n));
-  if (faltantes.length) linhas.push('Posições sem cápsula completa: ' + faltantes.join(' · '), '');
+  const faltantes = (posicoes || []).filter(x => { const n = texto(x.nome || x.posicao); return n && !comCapsula.has(n); });
+  if (faltantes.length) {
+    linhas.push('Posições sem cápsula completa: ' + faltantes.map(x => texto(x.nome || x.posicao)).join(' · '));
+    for (const x of faltantes)
+      linhas.push('- ' + texto(x.nome || x.posicao) + ' — faltante: ' + (texto(x.motivo || x.mudou) || texto(x.estado) || 'sem substituta viva dentro do teto'));
+    linhas.push('');
+  }
   if ((filaLeitura || []).length) {
     linhas.push('## Placar de leitura (fila NÃO LIDO compartilhada)');
     for (const x of filaLeitura) linhas.push('- ' + x.item + ' = ' + x.estado + (x.quem ? ' (' + x.quem + ')' : '') + (x.motivo ? ' — ' + x.motivo : ''));
     linhas.push(placarLeitura(filaLeitura).texto, '');
   }
+  // labs149 ciclo de pacotes: o próximo nasce do log/placar, com
+  // as posições faltantes primeiro e sem repetir o já respondido.
+  linhas.push('## Próximo pacote (nasce deste log e do placar)');
+  if (faltantes.length) linhas.push('- Primeiro as posições faltantes: ' + faltantes.map(x => texto(x.nome || x.posicao)).join(' · ') + '.');
+  if (comCapsula.size) linhas.push('- Sem repetir o já respondido: ' + [...comCapsula].join(' · ') + ' já cuspiram cápsula; só entram de novo como substitutas ou revisando o novo.');
+  const restantes = (filaLeitura || []).filter(x => x.estado !== 'LIDO' && x.estado !== 'IMPOSSÍVEL');
+  if (restantes.length) linhas.push('- Fila de leitura que continua: ' + restantes.map(x => x.item + ' (' + x.estado + ')').join(' · ') + '.');
+  linhas.push('- Quem respondeu cápsula completa com prova aprovada sobe no placar de reforço e entra primeiro; saldo/CORS/erro repetido descem e vão pro fim da fila, sem apagar chave nem guardado.', '');
   linhas.push('DECISAO-GUSTAVO:', 'pagina');
   return linhas.join('\n');
 }
@@ -453,6 +473,28 @@ export function provaLeitura(textoFala = '', material = '') {
   const generico = /^(assunto|tarefa|recebido|pacote|responda)\b/i.test(trecho);
   const ok = trecho.length >= 24 && !generico && norm(material).includes(trecho);
   return { ok, trecho, motivo: ok ? 'trecho bate com o material mandado' : 'trecho não bate com o material mandado: NÃO LIDO' };
+}
+
+// labs149 campo 12:42: cápsula completa não é cápsula verdadeira.
+// Canal/endereço afirmado que não está no material mandado é
+// invenção detectável: não cumpre, penaliza no reforço e o
+// próximo pacote corrige sem repetir. Declarar NÃO LIDO não é
+// afirmar: linha de leitura fica fora da conferência.
+export function detectarInvencaoDetectavel(textoFala = '', material = '') {
+  const mat = String(material || '');
+  if (!mat) return '';
+  const linhas = String(textoFala || '').split('\n')
+    .filter(l => !/N[ÃA]O LIDO|TRUNCADO|PROVA-LEITURA/i.test(l));
+  const t = linhas.join('\n');
+  for (const m of t.matchAll(/#[a-z0-9_-]{2,}/gi))
+    if (!mat.includes(m[0])) return 'canal ' + m[0] + ' afirmado sem estar no material mandado';
+  for (const m of t.matchAll(/https?:\/\/[^\s)"']+/gi)) {
+    const url = m[0].replace(/[.,;:]$/, '');
+    if (!mat.includes(url)) return 'endereço ' + url + ' afirmado sem estar no material mandado';
+  }
+  if (/\bcanal (de )?irc\b/i.test(t) && !/\birc\b/i.test(mat))
+    return 'canal IRC afirmado sem estar no material mandado';
+  return '';
 }
 
 export function avaliarFalaSwarm(textoFala = '', anteriores = [], opcoes = {}) {
@@ -506,6 +548,8 @@ export function avaliarFalaSwarm(textoFala = '', anteriores = [], opcoes = {}) {
     const prova = provaLeitura(t, opcoes.material);
     if (!prova.ok) return { cumpre: false, motivo: 'leitura-nao-provada: ' + prova.motivo, postura, informacaoNova, eco: false, silencio: false, placar, prova };
   }
+  const invencao = opcoes.material ? detectarInvencaoDetectavel(t, opcoes.material) : '';
+  if (invencao) { placar.erro = 1; return { cumpre: false, motivo: 'invencao-detectavel: ' + invencao, postura, informacaoNova, eco: false, silencio: false, placar, capsula }; }
   placar.informacaoNova = 1;
   return { cumpre: true, motivo: 'ok', postura, informacaoNova, eco: false, silencio: false, placar, capsula };
 }
@@ -544,7 +588,12 @@ export function validarPatchSwarm(textoPatch = '', { arquivoAtual = '', caminhoE
 // fila. Sem porcentagem inventada, sem apagar chave/guardado.
 export function recompensaPlacar(evento = '') {
   return ({ capsulaCompleta: 2, provaAprovada: 2, informacaoNova: 1,
-    provaFraca: -2, erroRepetido: -2, monossilabo: -1, eco: -1, erro: -1 })[evento] ?? 0;
+    provaFraca: -2, erroRepetido: -2, invencao: -2, monossilabo: -1, eco: -1, erro: -1 })[evento] ?? 0;
+}
+export function aplicarReforco(placar = {}, empresa = '', evento = '') {
+  const chave = texto(empresa);
+  if (!chave) return { ...(placar || {}) };
+  return { ...(placar || {}), [chave]: (placar?.[chave] || 0) + recompensaPlacar(evento) };
 }
 export function ordenarPorPlacar(agentes = [], placar = {}) {
   return [...agentes].sort((a, b) =>
