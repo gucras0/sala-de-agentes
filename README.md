@@ -1,12 +1,12 @@
 # Sala de Agentes
 
-> **Versão estável labs152 — Sala de Agentes publicada em 37 línguas. Se der alguma coisa, submeta o ticket em “Não funcionou? Clique aqui”. Android testado em campo específico, não validado por completo.**
+> **Versão estável labs153 — Sala de Agentes publicada em 37 línguas. Se der alguma coisa, submeta o ticket em “Não funcionou? Clique aqui”. Android testado em campo específico, não validado por completo.**
 
 [pt](README.md) · [gn](README.gn.md) · [en](README.en.md) · [es](README.es.md) · [fr](README.fr.md) · [ar](README.ar.md) · [da](README.da.md) · [de](README.de.md) · [zh](README.zh.md) · [ja](README.ja.md) · [ru](README.ru.md) · [sl](README.sl.md) · [uk](README.uk.md) · [az](README.az.md) · [it](README.it.md) · [rm](README.rm.md) · [fa](README.fa.md) · [af](README.af.md) · [zu](README.zu.md) · [xh](README.xh.md) · [id](README.id.md) · [eo](README.eo.md) · [sv](README.sv.md) · [ga](README.ga.md) · [jv](README.jv.md) · [zh-TW](README.zh-TW.md) · [hi](README.hi.md) · [ko](README.ko.md) · [tr](README.tr.md) · [vi](README.vi.md) · [th](README.th.md) · [pl](README.pl.md) · [nl](README.nl.md) · [he](README.he.md) · [tup](README.tup.md) · [sux](README.sux.md) · [ms](README.ms.md)
 
 **Escola de IAs no navegador: a barata resolve o simples, a forte treina a fraca no seu conteúdo. Economiza fichinha.**
 
-Licença AGPL-3.0-or-later · 37 línguas · versão estável labs152 · código aberto
+Licença AGPL-3.0-or-later · 37 línguas · versão estável labs153 · código aberto
 
 ## [▶ Usar agora](https://gucras0.github.io/sala-de-agentes/chat.html)
 
@@ -14,11 +14,11 @@ Licença AGPL-3.0-or-later · 37 línguas · versão estável labs152 · código
 2. Cole sua chave de IA (opcional — fica só nesta aba).
 3. Mande e veja a resposta; boletim, prova e formatura ficam em Mais opções.
 
-## Swarm Army por padrão (labs152)
+## Swarm Army por padrão (labs153)
 
 Ao abrir, o Swarm Army já é o padrão. A chamada começa com uma introdução curta da Muse chamando as IAs para o grupo operativo: boas-vindas, tarefa, quem ocupa cada posição, substitutas, teto e regras; essa introdução é local e não gasta fichinha. Depois a posição 1 conecta e a resposta útil vira disparador da próxima. sete posições (guardião do enquadre, trabalhadora, revisora, adversária, bibliotecária, observador do processo, integradora), uma chamada de cada IA, substitutas entrando progressivamente na mesma posição e teto de segurança 13 no benchmark. A pessoa cola as chaves numa caixa única, uma por linha; a Sala reconhece a empresa quando o formato é seguro, monta formação e fila sozinha e pede prefixo `empresa:chave` só na chave ambígua. Campos avançados por empresa ficam recolhidos e opcionais. Nenhuma IA pode ficar quieta: ciência, eco, vazio ou imitação de sistema não cumprem posição e chamam substituta dentro do teto. Código só entra como patch conferível para a Muse auditar; a Sala não publica nem altera repositório sozinha. Nemotron é modelo NVIDIA NIM (chave `nvapi-` no campo NVIDIA); SambaNova é outra empresa, com chave própria e relay porque o navegador pode bloquear o acesso direto por CORS. Botão de deletar fica sempre longe de enviar/copiar/colar/abrir sala, no fundo, perto do rodapé. Campo com chave real ainda depende do teste frio da pessoa; ganho de qualidade/economia NÃO MEDIDO. Sem limite local de chamadas por hora/dia bloqueando a conversa: o freio é o teto confirmado pela pessoa, Parar tudo e anti-eco. Cada IA tem até 2 minutos digitando com relógio visível; ao iniciar, a tela rola para a conversa sem prender quem rola para cima. Cada posição devolve um BLOCO-CÁPSULA completo para a Muse (sem cápsula não cumpre), com fila NÃO LIDO compartilhada até tudo estar lido ou impossível com motivo, e botão para copiar o pacote por posição.
 
-## 📖 Tutorial do Google — Sala das madames no celular (labs152)
+## 📖 Tutorial do Google — Sala das madames no celular (labs153)
 
 1. **Chave grátis do Google, sem cartão:** abra [aistudio.google.com/apikey](https://aistudio.google.com/apikey) → entre com sua conta Google → **Get API key** → **Create API key** → copie (começa com `AIza` ou `AQ.`) → cole no campo **API Madame Gemini** da [Sala](https://gucras0.github.io/sala-de-agentes/chat.html). Nunca cole chave em ticket ou chat.
 2. **Mais madames:** Groq, SambaNova, OpenRouter, GitHub Models, Cloudflare, NVIDIA GLM trial e os 24 provedores do catálogo grátis sem cartão — chave sempre no site oficial de cada empresa, no campo dela. Campo vazio não entra; família Claude é API paga.
@@ -107,7 +107,7 @@ Um projeto da Rubik's Cube Human Rights. Código aberto AGPL-3.0-or-later (© 20
 
 ## Limitações honestas e como testar
 
-Site ?v=labs152, 37 línguas. Software publicado pra comunidade testar: instalar os pacotes numa máquina de verdade e testar com chave real no Android ainda é teste da comunidade — quebrou, aperte “Não funcionou? Clique aqui” no rodapé do #sala: um toque vai direto pro GitHub com a issue já preenchida (diagnóstico simples sanitizado, sem conversa nem chave). Pacotes soltos, sem repositório APT/OBS e sem assinatura Windows/Apple. Android/iOS: pelo navegador, sem instalar. TempleOS ficou de fora: não tem rede.
+Site ?v=labs153, 37 línguas. Software publicado pra comunidade testar: instalar os pacotes numa máquina de verdade e testar com chave real no Android ainda é teste da comunidade — quebrou, aperte “Não funcionou? Clique aqui” no rodapé do #sala: um toque vai direto pro GitHub com a issue já preenchida (diagnóstico simples sanitizado, sem conversa nem chave). Pacotes soltos, sem repositório APT/OBS e sem assinatura Windows/Apple. Android/iOS: pelo navegador, sem instalar. TempleOS ficou de fora: não tem rede.
 
 ## Roadmap
 
