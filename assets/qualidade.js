@@ -268,7 +268,10 @@ export function provenanceReport(segments=[],{origins=ORIGINS}={}){
   if(!origins.includes(o))unknown.push(i);
   counts[o]=(counts[o]||0)+1;});
  const reviewed=(counts.revisado||0)+(counts.comunidade||0)+(counts.manual||0);
- return {ok:!unlabeled.length&&!unknown.length,counts,unlabeled,unknown,
+ // Quem sustentou o termo (14/12/2026): só segmento com caseId entra;
+ // sem caso, nada é inventado.
+ const reviewedCases=segments.map((s,i)=>s?.caseId?{index:i,caseId:String(s.caseId),reviewer:String(s.reviewer||'')}:null).filter(Boolean);
+ return {ok:!unlabeled.length&&!unknown.length,counts,unlabeled,unknown,reviewedCases,
   pendingReview:counts.mt||0,reviewedRatio:segments.length?reviewed/segments.length:1};
 }
 // Retrotradução: similaridade de Dice sobre bigramas de LETRAS entre o
@@ -375,4 +378,186 @@ export function toCSV(segments=[],{safeExcel=true}={}){
  const q=v=>`"${guard(String(v??'')).replace(/"/g,'""')}"`;
  const rows=segments.map(s=>[nfc(s?.src??''),nfc(s?.tgt??''),s?.origin??''].map(q).join(','));
  return '\uFEFF'+['src,tgt,origin',...rows].join('\r\n')+'\r\n';
+}
+// Detector semântico leve en→pt (LIC-264): listas fechadas de cores
+// e antônimos, frase curta, 0 rede/fichinha. Marca conferir
+// (SUSPEITA no gate), nunca rejeita sozinho nem substitui falante.
+// Idiomatismo de cor conhecido não acusa.
+const COLOR_IDIOM_EN = /\b(?:out of the blue|feel(?:s|ing)? blue|felt blue|once in a blue moon|black market|black sheep|white lie|red tape|red-handed|green light|green with envy|gr[ae]y area)\b/i;
+const COLORS_EN_PT = [
+ ['blue', ['azul', 'azuis']],
+ ['black', ['preto', 'preta', 'pretos', 'pretas', 'negro', 'negra', 'negros', 'negras']],
+ ['white', ['branco', 'branca', 'brancos', 'brancas']],
+ ['red', ['vermelho', 'vermelha', 'vermelhos', 'vermelhas', 'tinto', 'tinta', 'tintos', 'tintas']],
+ ['green', ['verde', 'verdes']],
+ ['yellow', ['amarelo', 'amarela', 'amarelos', 'amarelas']],
+ ['brown', ['marrom', 'marrons']],
+ ['gray', ['cinza', 'cinzas']], ['grey', ['cinza', 'cinzas']],
+];
+// LIC-265 (Google08): formas conjugadas exatas — 'abra' é abrir
+// certo no imperativo, não antônimo; prefixo solto acusaria
+// 'abraço'/'abrigar'. Presente (opens/fecha) também entra.
+const OPEN_OK = ['aberto','aberta','abertos','abertas','abrir','abriu','abra','abre','abram','abrindo'];
+const CLOSED_OK = ['fechado','fechada','fechados','fechadas','fechar','fechou','feche','fecha','fechem','fechando','cerrado','cerrada','cerrados','cerradas'];
+// LIC-267: listas exatas (patch auditado) — prefixo 'viv'/'mort'
+// acusaria 'vivência'/'mortalidade'; quente/frio entram.
+const ALIVE_OK = ['vivo','viva','vivos','vivas','viver','vive','vivem','viveu','vivendo','vivia'];
+const DEAD_OK = ['morto','morta','mortos','mortas','morrer','morre','morrem','morreu','morrendo','falecido','falecida','falecidos','falecidas'];
+const HOT_OK = ['quente','quentes','calor','aquecido','aquecida','aquecidos','aquecidas'];
+const COLD_OK = ['frio','fria','frios','frias','gelado','gelada','gelados','geladas'];
+const ANTONYMS_EN_PT = [
+ { src: ['open', 'opened', 'opens'], oppSrc: ['closed', 'closes', 'shut'], ok: OPEN_OK, opp: CLOSED_OK, exact: true, label: 'open → fechada' },
+ { src: ['closed', 'closes', 'shut'], oppSrc: ['open', 'opened', 'opens'], ok: CLOSED_OK, opp: [...OPEN_OK, 'destrancado', 'destrancada'], exact: true, label: 'closed → aberta' },
+ { src: ['alive'], oppSrc: ['dead'], ok: ALIVE_OK, opp: DEAD_OK, exact: true, label: 'alive → morto' },
+ { src: ['dead'], oppSrc: ['alive'], ok: DEAD_OK, opp: ALIVE_OK, exact: true, label: 'dead → vivo' },
+ { src: ['hot'], oppSrc: ['cold'], ok: HOT_OK, opp: COLD_OK, exact: true, label: 'hot → fria' },
+ { src: ['cold'], oppSrc: ['hot'], ok: COLD_OK, opp: HOT_OK, exact: true, label: 'cold → quente' },
+ { src: ['full'], oppSrc: ['empty'], ok: ['chei'], opp: ['vazi'], label: 'full → vazio' },
+ { src: ['empty'], oppSrc: ['full'], ok: ['vazi'], opp: ['chei'], label: 'empty → cheio' },
+];
+// LIC-273 ZIP29: guarani entra (blue->hũ passou gateComplete=1).
+// LIC-274: hovy cobre azul E verde (não é mapa 1:1); green entra
+// com o mesmo hovy, senão verde->hũ escapava em silêncio.
+// Procedência: hovy/hu do campo ZIP29 + fixture G0 conferida;
+// moroti/pyta/sayju e antônimos abaixo = INCERTO, sem fonte
+// lexical citada no código — dicionário/falante segue pendente,
+// detector só marca conferir, nunca promove termo.
+// Formas dobradas sem acento: hovy=azul/verde, hu=preto,
+// moroti=branco, pyta=vermelho, sayju=amarelo;
+// ojepe'a=aberta, nemboty=fechada.
+const COLORS_EN_GN = [
+ ['blue', ['hovy']], ['green', ['hovy']], ['black', ['hu']],
+ ['white', ['moroti']], ['red', ['pyta']], ['yellow', ['sayju']],
+];
+const ANTONYMS_EN_GN = [
+ { src: ['open', 'opened', 'opens'], oppSrc: ['closed', 'closes', 'shut'], ok: ['ojepe', 'ipea', 'jepea'], opp: ['onemboty', 'nemboty', 'mboty'], exact: true, label: 'open → oñemboty' },
+ { src: ['closed', 'closes', 'shut'], oppSrc: ['open', 'opened', 'opens'], ok: ['onemboty', 'nemboty', 'mboty'], opp: ['ojepe', 'ipea', 'jepea'], exact: true, label: 'closed → ojepe\'a' },
+ { src: ['alive'], oppSrc: ['dead'], ok: ['oikove', 'ikove'], opp: ['omano', 'mano'], exact: true, label: 'alive → omano' },
+ { src: ['dead'], oppSrc: ['alive'], ok: ['omano', 'mano'], opp: ['oikove', 'ikove'], exact: true, label: 'dead → oikove' },
+ { src: ['hot'], oppSrc: ['cold'], ok: ['haku', 'aku'], opp: ['roysa'], exact: true, label: 'hot → ro\'ysã' },
+ { src: ['cold'], oppSrc: ['hot'], ok: ['roysa'], opp: ['haku', 'aku'], exact: true, label: 'cold → haku' },
+ { src: ['full'], oppSrc: ['empty'], ok: ['henyhe'], opp: ['nandi'], exact: true, label: 'full → nandi' },
+ { src: ['empty'], oppSrc: ['full'], ok: ['nandi'], opp: ['henyhe'], exact: true, label: 'empty → henyhẽ' },
+];
+export function semanticContrastCheck({ source = '', translation = '',
+  sourceLanguage = '', targetLanguage = '' } = {}) {
+ const fold = s => String(s || '').toLowerCase().normalize('NFD')
+   .replace(/[\u0300-\u036f]/g, '');
+ const lang = s => fold(s).trim();
+ const isPt = /^(pt|portugues|portuguese)/.test(lang(targetLanguage));
+ const isGn = /^(gn|guarani)/.test(lang(targetLanguage));
+ // LIC-275 campo G0 imagem: origem automática (vazia) desligava o
+ // detector e azul/verde->hu passava. Sem lingua declarada, palavra
+ // inglesa fechada de cor/antonimo no original liga o detector en.
+ // LIC-278 ZIP36: OCR cola copula+polo ("isopen"/"isclosad") e
+ // o detector nao via open/closed. Normaliza so forma fechada.
+ const unglue = t => fold(t)
+   .replace(/\b(is|was|are|were)(open|opened|closed|closad)\b/g,
+     (m, a, b) => `${a} ${b === 'closad' ? 'closed' : b}`)
+   .replace(/\bclosad\b/g, 'closed');
+ const srcFold0 = unglue(source);
+ const autoEn = !lang(sourceLanguage) &&
+   /\b(blue|green|black|white|red|yellow|open|closed|alive|dead|hot|cold|full|empty)\b/.test(srcFold0);
+ if ((!autoEn && !/^(en|ingles|english)/.test(lang(sourceLanguage))) || (!isPt && !isGn)) return [];
+ // Nota do tradutor nao e texto traduzido: fora da contagem de
+ // palavras (nota longa estourava o teto e calava o detector).
+ translation = String(translation || '').replace(/\[N\. do T\.:[^\]]*\]/gi, ' ');
+ const COLORS = isGn ? COLORS_EN_GN : COLORS_EN_PT;
+ const ANTONYMS = isGn ? ANTONYMS_EN_GN : ANTONYMS_EN_PT;
+ const wordsOf = s => unglue(s).match(/[a-z]+/g) || [];
+ // LIC-265: negação explícita em oração curta; idiomatismo
+ // conhecido e prefixo negativo pt (in-/im-/des-) não acusam.
+ const NEG_IDIOM = /\b(not only|not bad|never mind|cannot help|can t help|no problem|no wonder)\b/;
+ const NEG_EN = /\b(not|never|cannot|can t|won t|don t|doesn t|didn t|isn t|aren t|wasn t|weren t|couldn t|wouldn t|shouldn t|hasn t|haven t|hadn t|mustn t|needn t|mightn t|daren t|oughtn t|ain t)\b/;
+ const NEG_PT = /\b(nao|nunca|jamais|nem|nenhum|nenhuma|ninguem|nada|sem|tampouco)\b/;
+ // LIC-269: prefixo genérico (iniciaram/descobriu/imediatamente)
+// escondia inversão — lista fechada de negativos pt reais.
+ const NEG_PREFIX_PT = /\b(incapaz(?:es)?|impossivel|impossiveis|infeliz(?:es)?|injust[oa]s?|incorret[oa]s?|incomplet[oa]s?|invisivel|invisiveis|ilegal|ilegais|irregular(?:es)?|desonest[oa]s?|desconhecid[oa]s?|desnecessari[oa]s?|desigual|desiguais|inaceitavel|inaceitaveis|indesejavel|indesejaveis|improvavel|improvaveis|impraticavel|impraticaveis|inutil|inuteis|inadequad[oa]s?|insuficiente(?:s)?|desfavoravel|desfavoraveis|desagradavel|desagradaveis|desativad[oa]s?|desligad[oa]s?)\b/;
+ // LIC-267: negação acrescentada (en sem negação, pt com
+ // não/nunca/jamais) também inverte. Correção ao patch: negação
+ // implícita inglesa (refused/keep out/without/unable...) e
+ // pergunta não acusam — 'refused'→'não aceitou' é certo.
+ const NEG_IMPLICIT_EN = /\b(no|none|nothing|nobody|nowhere|neither|nor|without|hardly|barely|scarcely|unless|unable|impossible|invisible|incorrect|incomplete|unfair|unknown|unhappy|illegal|irregular|dishonest)\b|\b(stop|avoid|prevent|refrain|lack|miss|forget|fail|refus|deni|reject|forbid|prohibit|ban)[a-z]*\b|\b(?:keep|kept|stay(?:ed|s)?|remain(?:ed|s)?)\s+(?:out|away|inside)\b/;
+ const NEG_PT_STRICT = /\b(nao|nunca|jamais)\b/;
+ const checkClause = (src, dst) => {
+  const srcW = wordsOf(src), dstW = wordsOf(dst);
+  if (!srcW.length || srcW.length > 24 || dstW.length > 32) return [];
+  const issues = [];
+  if (!COLOR_IDIOM_EN.test(src)) {
+   for (const [enColor, ptExpected] of COLORS) {
+    if (!srcW.includes(enColor) || dstW.some(w => ptExpected.includes(w))) continue;
+    for (const [otherEn, otherPts] of COLORS) {
+     if (otherEn === enColor || srcW.includes(otherEn)) continue;
+     // LIC-266: 'dark bread' -> 'pão preto' é certo; dark isenta preto.
+     if (otherEn === 'black' && srcW.includes('dark')) continue;
+     const hit = dstW.find(w => otherPts.includes(w));
+     if (hit) { issues.push(`cor trocada (${enColor} → ${hit}) — conferir sentido`); break; }
+    }
+   }
+  }
+  const hitTerm = (rule, list) => rule.exact
+    ? list.some(w => dstW.includes(w))
+    : list.some(p => dstW.some(w => w.startsWith(p)));
+  for (const rule of ANTONYMS) {
+   if (!rule.src.some(w => srcW.includes(w))) continue;
+   // LIC-266: oposto também no original ('closed eyes, open mind')
+   // explica o termo na tradução — não é inversão.
+   if (rule.oppSrc?.some(w => srcW.includes(w))) continue;
+   if (hitTerm(rule, rule.ok)) continue;
+   if (hitTerm(rule, rule.opp))
+    issues.push(`antônimo / sentido oposto (${rule.label}) — conferir sentido`);
+  }
+  // LIC-268: fold mantém apóstrofo (didn't), NEG_EN espera espaço
+  // (didn t) — contração falhava dos dois lados. Normaliza ' ’ ʼ `
+  // para espaço antes de testar negação/idiomatismo.
+  const fSrc = fold(src).replace(/['\u2019\u02BC`]/g, ' '), fDst = fold(dst);
+  if (isPt && srcW.length <= 18 && NEG_EN.test(fSrc) && !NEG_IDIOM.test(fSrc)
+      && !NEG_PT.test(fDst) && !NEG_PREFIX_PT.test(fDst))
+   issues.push('negação pode ter invertido — conferir sentido');
+  if (isPt && srcW.length <= 18 && !String(src).includes('?')
+      && !NEG_EN.test(fSrc) && !NEG_IMPLICIT_EN.test(fSrc)
+      && !NEG_IDIOM.test(fSrc) && NEG_PT_STRICT.test(fDst))
+   issues.push('negação pode ter invertido — conferir sentido');
+  return issues;
+ };
+ const srcW = wordsOf(source), dstW = wordsOf(translation);
+ // LIC-278 ZIP36: aberto+fechado na mesma parte se cancelavam no
+ // saco inteiro (oppSrc presente calava os dois). Frase pareada
+ // decide primeiro; sem pareamento, cai no saco abaixo.
+ const srcS0 = String(source || '').split(/[.!?;:\n]+/).map(x => x.trim()).filter(Boolean);
+ const dstS0 = String(translation || '').split(/[.!?;:\n]+/).map(x => x.trim()).filter(Boolean);
+ if (srcS0.length > 1 && srcS0.length === dstS0.length) {
+  const paired = [...new Set(srcS0.flatMap((x, i) => checkClause(x, dstS0[i])))];
+  if (paired.length) return paired;
+ }
+ if (srcW.length <= 24 && dstW.length <= 32) return checkClause(source, translation);
+ // LIC-265: parágrafo comum passa de 24 palavras — fatia frase a
+ // frase só com pareamento 1:1; sem pareamento, silêncio seguro
+ // (saco-de-palavras de 5 frases acusaria cor de outra frase).
+ // LIC-266: ';' e ':' também separam oração — sem isso, tradução
+ // que junta com ponto-e-vírgula escapava do pareamento.
+ const srcSents = String(source || '').split(/[.!?;:\n]+/).map(x => x.trim()).filter(Boolean);
+ const dstSents = String(translation || '').split(/[.!?;:\n]+/).map(x => x.trim()).filter(Boolean);
+ if (srcSents.length > 1 && srcSents.length === dstSents.length) {
+  const paired = [...new Set(srcSents.flatMap((x, i) => checkClause(x, dstSents[i])))];
+  if (paired.length) return paired;
+ }
+ // LIC-275: sem pareamento (OCR/nota/ingles sobrando), cor em saco
+ // fechado ainda acusa: original blue/green sem hovy e com hu na
+ // traducao e cor trocada, nao silencio. Preto legitimo nao acusa
+ // porque black no original explica o hu.
+ if (!COLOR_IDIOM_EN.test(source)) {
+  const issues = [];
+  for (const [enColor, expected] of COLORS) {
+   if (!srcW.includes(enColor) || dstW.some(w => expected.includes(w))) continue;
+   for (const [otherEn, otherPts] of COLORS) {
+    if (otherEn === enColor || srcW.includes(otherEn)) continue;
+    if (otherEn === 'black' && srcW.includes('dark')) continue;
+    const hit = dstW.find(w => otherPts.includes(w));
+    if (hit) { issues.push(`cor trocada (${enColor} → ${hit}) — conferir sentido`); break; }
+   }
+  }
+  if (issues.length) return issues;
+ }
+ return [];
 }

@@ -70,6 +70,6 @@ els['ticket'].click();
 assert.match(decodeURIComponent(aberto.at(-1) || ''), /title=\[problema\]/,
   'ticket principal segue problema no boot');
 
-assert.match(sw, /const VERSION='labs160'/);
-assert.match(html, /Sala de Agentes labs160/);
+const V=/CHAT_VERSION='([^']+)'/.exec(readFileSync(new URL('../assets/chat.js',import.meta.url),'utf8'))[1];assert.ok(sw.includes("const VERSION='"+V+"'"));
+assert.ok(html.includes('Sala de Agentes '+V));
 console.log('chat-botoes-labs160 ok');

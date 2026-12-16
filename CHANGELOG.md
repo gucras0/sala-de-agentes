@@ -1,3 +1,7 @@
+## labs161 — 2026-12-16
+
+- Suíte inteira rodada: 1 arquivo falhava em labs160 (STATUS sem crase na versão); corrigido, qualidade.js sincronizado com o Tradutor, suíte inteira verde local (168 arquivos). Resultado bruto em campo/suite-2026-12-16.md. Rollback labs160. Campo NÃO PROVADO. Nenhum ticket fechado.
+
 ## labs160 — 16/12/2026 — auditoria botão a botão
 
 - PT: inventário dos 80 botões do chat.html (nenhum onclick inline; handler em chat.js, boot-botoes.js ou reprise.js; câmera da demo por data-camera; mais opções e prévia do ticket são details nativos; links do rodapé são âncoras). Mock comportamental clicando enviar/falar, parar tudo, copiar log/pacote, prévia do ticket, apagar com confirmação cancelada/confirmada, demo/câmera, madame local sem WebGPU, formação Swarm, mais opções e rodapé, sem chave e sem rede. Defeito provado no boot (módulo principal morto): “Sugerir ideia” do rodapé abria ticket de [problema] e “Sugerir ideia” do topo e “Enviar ticket” ficavam mortos; agora sugerir abre [sugestão] e enviar ticket abre [problema] também no boot. Enviar mensagem vazia era silêncio (botão morto na mão); agora avisa “Escreva alguma coisa pra entrar na conversa.” Mock vermelho→verde; suíte inteira NÃO rodada; campo NÃO PROVADO. Nenhum ticket fechado.

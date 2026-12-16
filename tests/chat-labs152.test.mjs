@@ -13,7 +13,7 @@ import {
   textoFalhaComTempo, FORA_GUARDADO_PRAZO_MS,
 } from '../assets/chat.js';
 
-assert.equal(CHAT_VERSION, 'labs160');
+assert.match(CHAT_VERSION, /^labs\d+$/);
 
 // 1) Retorno do recuo: alta demanda é temporária. Titular em
 // recuo com outra empresa viva adia (não some); sem outra viva,

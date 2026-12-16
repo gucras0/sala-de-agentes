@@ -2,10 +2,10 @@
 
 ## Estado atual — 2026-12-16 America/Sao_Paulo (esta seção manda; abaixo é histórico)
 
-- **Tradutor v1.1.313** — repositório `gucras0/Tradutor-ccxp-pax-tokyogameshow-vibecods`, commit `f59fed43fa2c861d91f20bff392cce07074124cc`, rollback v1.1.312 `334c642ae4d81973b8a920eaf43a1d2add4a1940`. `package.json` e `APP_VERSION` em `assets/basico.js` marcam 1.1.313; sha256 local de `assets/basico.js`: `f0b0761243a1f513275ec4548f06c5977101990f1eecd12303890a57c75f3b00`.
-- **Sala labs160** (auditoria botão a botão; commit desta rodada, rollback labs159 `8f569aebc8c103ed61af74f04453f38fbe0674ab`) — repositório **separado** `gucras0/sala-de-agentes`. Rodapé de `chat.html` marca labs160; sha256 local de `assets/chat.js`: `a4f231a4c27e5ef9b2ec545f03dd1aef587c4795df6fedcec5ad39d771776828`.
-- **GitHub Actions:** os dois repositórios têm `.github/workflows/ci.yml` rodando em push/pull_request (`node ci-local.mjs`; Tradutor com `npm ci` antes). O conector GitHub desta sessão não expõe ferramenta de Actions, então execução/resultado da suíte no Actions segue **NÃO VERIFICADO** — workflow existir não prova suíte verde. Suíte inteira local também NÃO rodada nesta rodada; só testes vizinhos nomeados nos pacotes.
-- **Campo Moto G15: NÃO PROVADO** para v1.1.313 e labs160. Tickets 64 Tradutor / 10 Sala / 0 carrodogolpe, nenhum fechado sem campo e palavra do Gustavo.
+- **Tradutor v1.1.315** — suíte inteira verde local; rollback v1.1.314 `efa243a896e1cda04306abe12739a1d327970857`.
+- **Sala `labs161`** — suíte inteira verde local (168 arquivos), qualidade.js sincronizado com o Tradutor; rollback labs160 `28a439e7dcf59623af9cb0a3658b06983b9a8e22`. Rodapé marca labs161; sha256 local de `assets/chat.js`: `d9d9edeaf237954f03949f2f4e18a8ea40780c0f9d05d921323b43fbb3ee25dc`.
+- **GitHub Actions:** os dois repositórios têm `.github/workflows/ci.yml` rodando em push/pull_request (`node ci-local.mjs`; Tradutor com `npm ci` antes). O conector GitHub desta sessão não expõe ferramenta de Actions, então execução/resultado da suíte no Actions segue **NÃO VERIFICADO** — workflow existir não prova suíte verde. Suíte inteira local rodada em 2026-12-16: ver resultado bruto publicado.
+- **Campo Moto G15: NÃO PROVADO** para v1.1.315 e labs161. Tickets 64 Tradutor / 10 Sala / 0 carrodogolpe, nenhum fechado sem campo e palavra do Gustavo.
 - Registros antigos abaixo (1.1.248, 1.1.300, labs137 etc.) são histórico e não descrevem o estado atual.
 
 ---

@@ -11,7 +11,7 @@ import { PROVIDERS, callProvider } from '../assets/escola.js';
 import { exportLogMarkdown, CHAT_VERSION, collectAgents } from '../assets/chat.js';
 import { handleSambaNovaRelay } from '../relay/sambanova-worker.mjs';
 
-assert.equal(CHAT_VERSION, 'labs160');
+assert.match(CHAT_VERSION, /^labs\d+$/);
 assert.deepEqual(POSICOES_SWARM.map(p => p.nome), [
   'guardião do enquadre', 'trabalhadora', 'revisora', 'adversária',
   'bibliotecária', 'observador do processo', 'integradora',

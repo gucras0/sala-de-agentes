@@ -12,7 +12,7 @@ import {
 } from '../assets/swarm-army.js';
 import { CHAT_VERSION, rotuloErroBloqueio } from '../assets/chat.js';
 
-assert.equal(CHAT_VERSION, 'labs160');
+assert.match(CHAT_VERSION, /^labs\d+$/);
 
 // Mesma chave (mesmo grupo) com endpoint/modelo diferentes continua
 // duplicada exata: não ocupa duas posições, nem por escolha salva.
