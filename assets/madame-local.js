@@ -193,6 +193,17 @@ export function promptLocal(prompt = '') {
   }
   return 'Responda em português simples e curto. Você é um modelo pequeno rodando no aparelho da pessoa: se não souber, diga que não sabe; não invente fato, número nem fonte.\n\n' + texto;
 }
+// labs156 (auditoria Google): Sala e Tradutor dividem a mesma
+// origem (gucras0.github.io) e o mesmo orçamento de armazenamento.
+// Sem espaço medido, baixar modelo grande pode despejar o guardado
+// do Tradutor. estimate desconhecida = cabe null (não medido).
+export function espacoParaDownload(estimate, downloadMB) {
+  const quota = Number(estimate?.quota) || 0, usage = Number(estimate?.usage) || 0;
+  const precisa = Math.max(0, Number(downloadMB) || 0) * 1048576;
+  if (!quota) return { cabe: null, livreMB: null, precisaMB: Math.round(precisa / 1048576) };
+  const livre = Math.max(0, quota - usage);
+  return { cabe: usage + precisa <= quota * 0.95, livreMB: Math.round(livre / 1048576), precisaMB: Math.round(precisa / 1048576) };
+}
 export function textoConfirmacaoDownload(modelo = MODELO_LOCAL_PADRAO) {
   const m = modeloLocalPorId(modelo?.id || modelo?.modelId || modelo);
   return 'Baixar a madame local ' + m.nome + ' (' + m.porte + ', licença ' + m.licenca + ')?\n\n' +
@@ -200,7 +211,8 @@ export function textoConfirmacaoDownload(modelo = MODELO_LOCAL_PADRAO) {
     'Memória estimada ao rodar: cerca de ' + m.memoriaMB + ' MB. Um modelo por vez; aparelho fraco pode ficar lento, esquentar ou fechar a aba.\n\n' +
     'Depois do download ela conversa e resume neste aparelho, sem chave, sem chamada de API e sem gastar fichinha. ' +
     'O download mostra ao hospedeiro seu endereço de internet e qual modelo baixou; o texto da conversa não sai do aparelho. ' +
-    'Modelo pequeno erra mais e pode escrever português fraco. Dá pra apagar o cache depois.\n\nBaixar agora?';
+    'Modelo pequeno erra mais e pode escrever português fraco. Dá pra apagar o cache depois. ' +
+    'A Sala e o Tradutor dividem o mesmo espaço de armazenamento desta origem: modelo grande pode fazer o navegador despejar guardado do Tradutor se o aparelho estiver cheio.\n\nBaixar agora?';
 }
 // Cliente RPC do worker isolado. O worker não tem acesso ao DOM nem
 // ao localStorage (chaves guardadas ficam fora do alcance dele);
@@ -255,7 +267,7 @@ export function criarClienteMadameLocal({ WorkerImpl = globalThis.Worker, worker
     if (worker) return worker;
     if (typeof WorkerImpl !== 'function')
       throw new Error('este navegador não tem Web Worker — a madame local não roda aqui; nenhuma API externa foi chamada');
-    const w = new WorkerImpl(workerUrl || new URL('./madame-local-worker.js?v=labs155', import.meta.url),
+    const w = new WorkerImpl(workerUrl || new URL('./madame-local-worker.js?v=labs156', import.meta.url),
       { type: 'module' });
     worker = w;
     w.onmessage = (e) => {

@@ -1,5 +1,5 @@
 let qualidadeP=null;
-function loadQualidade(){if(!qualidadeP)qualidadeP=import('./qualidade.js?v=labs155');return qualidadeP;}
+function loadQualidade(){if(!qualidadeP)qualidadeP=import('./qualidade.js?v=labs156');return qualidadeP;}
 export const PROVIDERS = {
   gemini:{name:'Google Gemini',api:'gemini',minTokens:4000,chatUrl:'https://gemini.google.com/app',tiers:{cheap:'gemini-3.5-flash-lite',mid:'gemini-4-hydrogen',strong:'gemini-4-hydrogen'},cost:{cheap:1,mid:3,strong:12}},
   meta:{cartao:true,name:'Meta / Muse Spark',api:'openai-compatible',endpoint:'https://api.meta.ai/v1/chat/completions',chatUrl:'https://dev.meta.ai/',tiers:{cheap:'muse-spark-1.3',mid:'muse-spark-1.3',strong:'muse-spark-1.3'},cost:{cheap:2,mid:2,strong:2},maxTokens:8192},

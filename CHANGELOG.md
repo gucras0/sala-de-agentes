@@ -1,3 +1,8 @@
+## labs156 — 16/12/2026 — diagnóstico sem falso negativo e espaço antes do download local
+
+- PT: auditoria Google conferida no código. Falha real do sistema fora do padrão antigo ("madame local não ligou", "copiar falhou", "fora por erro", "não salvou") agora acusa ERR_CHAT_LOG; conversa falando erro segue limpa. Sala e Tradutor dividem o mesmo armazenamento da origem: antes de baixar madame local, a Sala mede o espaço livre e não baixa se não couber, pra não despejar guardado do Tradutor. Mock vermelho→verde; campo no Moto G15 NÃO PROVADO. Tickets #1–#10 abertos, nenhum fechado sem campo e palavra de Gustavo. AGPL sem venda.
+- EN: real system failures outside the old pattern now flag ERR_CHAT_LOG; local-model download checks free origin storage first so it cannot evict the translator's saved work. Cold field NOT PROVED.
+
 ## labs155 — 15/12/2026 — diagnóstico do ticket só acusa erro real do sistema
 
 - PT: validações sem fichinha do repasse dos tickets: abertura/conversa normal falando a palavra erro virava ERR_CHAT_LOG no diagnóstico (falso positivo, ticket #8 logs=2). Agora só mensagem do sistema que anuncia falha conta; erro real continua ERR_CHAT_LOG. Mock vermelho→verde; campo no Moto G15 NÃO PROVADO. Tickets #1–#10 abertos, nenhum fechado sem campo e palavra de Gustavo. AGPL sem venda.
