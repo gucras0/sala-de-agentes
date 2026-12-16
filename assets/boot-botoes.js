@@ -53,7 +53,11 @@
     ligar('sum-resumir',aindaCarregando);
     ligar('colocar-zip',function(){ var z=$('zip-arquivo'); if(z&&z.click)z.click(); else aindaCarregando(); });
     var ticket=function(){ if(window.open)window.open('https://github.com/gucras0/sala-de-agentes/issues/new?title='+encodeURIComponent('[problema] Sala de Agentes #sala')+'&body='+encodeURIComponent('A Sala não abriu ou os botões não funcionaram. Escrever é opcional. Nunca cole chave.'),'_blank','noopener'); };
-    ligar('ticket',ticket); ligar('ticket-topo',ticket); ligar('sugerir-rodape',ticket);
+    // labs160: sugerir é sugestão, não problema; enviar ticket e
+    // sugerir do topo também funcionam sem o módulo principal.
+    var sugerir=function(){ if(window.open)window.open('https://github.com/gucras0/sala-de-agentes/issues/new?title='+encodeURIComponent('[sugestão] Sala de Agentes #sala')+'&body='+encodeURIComponent('## Minha ideia\n(escreva aqui, do seu jeito — pode apagar isto)\n\nSugestão nova passa pelo Gustavo antes de virar mudança. Nunca cole chave.'),'_blank','noopener'); };
+    ligar('ticket',ticket); ligar('ticket-topo',ticket); ligar('ticket-enviar',ticket);
+    ligar('sugerir',sugerir); ligar('sugerir-rodape',sugerir);
   }
   var bannerMostrado=false;
   function mostrarErroBoot(){

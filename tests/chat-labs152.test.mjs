@@ -13,7 +13,7 @@ import {
   textoFalhaComTempo, FORA_GUARDADO_PRAZO_MS,
 } from '../assets/chat.js';
 
-assert.equal(CHAT_VERSION, 'labs159');
+assert.equal(CHAT_VERSION, 'labs160');
 
 // 1) Retorno do recuo: alta demanda é temporária. Titular em
 // recuo com outra empresa viva adia (não some); sem outra viva,
@@ -96,7 +96,7 @@ const capsulaColada = 'SWARM-SALA-152-01\nRecebido: Sala labs151.\nDECISAO-GUSTA
 const logMd = exportLogMarkdown(
   [{ kind: 'sistema', author: 'sistema', text: 'teste', ts: agora }],
   '',
-  { versao: 'labs159', assunto: 'teste', decisaoGustavo: capsulaColada, posicoes: [] },
+  { versao: 'labs160', assunto: 'teste', decisaoGustavo: capsulaColada, posicoes: [] },
 );
 assert.match(logMd, /^DECISAO-GUSTAVO:\s*$/m, 'cadeira em branco no log');
 assert.ok(!logMd.includes('SWARM-SALA-152-01'), 'cápsula não entra no log pela cadeira');

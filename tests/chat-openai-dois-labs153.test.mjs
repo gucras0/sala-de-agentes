@@ -47,4 +47,4 @@ assert.ok(!/gpt-6\.2-astra/.test(html), 'Astra velho não fica como atual na tel
 // Confirmação da conversa inclui o aviso antes de gastar.
 const chat = readFileSync(new URL('../assets/chat.js', import.meta.url), 'utf8');
 assert.match(chat, /avisoOpenAIConfirmacao\(/, 'aviso entra na confirmação');
-console.log('chat-openai-dois-labs159 ok');
+console.log('chat-openai-dois-labs160 ok');

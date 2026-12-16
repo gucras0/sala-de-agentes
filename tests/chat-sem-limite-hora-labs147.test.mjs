@@ -7,7 +7,7 @@ import { readFileSync } from 'node:fs';
 import { preflightCapLocal, registrarChamadaComCap, CAP_JANELA_PADRAO, CAP_DIA_PADRAO } from '../assets/fichinhas.js';
 import { planejarConversa } from '../assets/planner.js';
 import { CHAT_VERSION } from '../assets/chat.js';
-assert.equal(CHAT_VERSION, 'labs159');
+assert.equal(CHAT_VERSION, 'labs160');
 assert.equal(CAP_JANELA_PADRAO, Infinity);
 assert.equal(CAP_DIA_PADRAO, Infinity);
 assert.equal(preflightCapLocal({ hoje: 9999, planejadas: 13, usadasJanela: 20 }).ok, true);

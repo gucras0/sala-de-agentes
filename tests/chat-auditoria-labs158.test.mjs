@@ -44,4 +44,4 @@ const install=sw.slice(sw.indexOf("addEventListener('install'"),sw.indexOf("addE
 assert.ok(!install.includes('self.skipWaiting()'),'install sem skipWaiting cego');
 assert.match(sw,/addEventListener\('message'[\s\S]*skipWaiting/,'skipWaiting só por mensagem');
 assert.match(atu,/postMessage/,'página pede ativação quando parado');
-console.log('chat-auditoria-labs159 ok');
+console.log('chat-auditoria-labs160 ok');
