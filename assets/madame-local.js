@@ -193,7 +193,7 @@ export function promptLocal(prompt = '') {
   }
   return 'Responda em português simples e curto. Você é um modelo pequeno rodando no aparelho da pessoa: se não souber, diga que não sabe; não invente fato, número nem fonte.\n\n' + texto;
 }
-// labs156 (auditoria Google): Sala e Tradutor dividem a mesma
+// labs157 (auditoria Google): Sala e Tradutor dividem a mesma
 // origem (gucras0.github.io) e o mesmo orçamento de armazenamento.
 // Sem espaço medido, baixar modelo grande pode despejar o guardado
 // do Tradutor. estimate desconhecida = cabe null (não medido).
@@ -267,7 +267,7 @@ export function criarClienteMadameLocal({ WorkerImpl = globalThis.Worker, worker
     if (worker) return worker;
     if (typeof WorkerImpl !== 'function')
       throw new Error('este navegador não tem Web Worker — a madame local não roda aqui; nenhuma API externa foi chamada');
-    const w = new WorkerImpl(workerUrl || new URL('./madame-local-worker.js?v=labs156', import.meta.url),
+    const w = new WorkerImpl(workerUrl || new URL('./madame-local-worker.js?v=labs157', import.meta.url),
       { type: 'module' });
     worker = w;
     w.onmessage = (e) => {

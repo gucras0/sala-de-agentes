@@ -1,3 +1,8 @@
+## labs157 — 16/12/2026 — prévia do ticket igual ao envio
+
+- PT: prévia omitia diag e sinais que o envio incluía; agora prévia e envio usam o mesmo diagnóstico e sinais do log, sem chave nem conversa. Mock vermelho→verde; campo NÃO PROVADO. Nenhum ticket fechado.
+- EN: ticket preview now matches the sent ticket diagnostics and log signals. Cold field NOT PROVED.
+
 ## labs156 — 16/12/2026 — diagnóstico sem falso negativo e espaço antes do download local
 
 - PT: auditoria Google conferida no código. Falha real do sistema fora do padrão antigo ("madame local não ligou", "copiar falhou", "fora por erro", "não salvou") agora acusa ERR_CHAT_LOG; conversa falando erro segue limpa. Sala e Tradutor dividem o mesmo armazenamento da origem: antes de baixar madame local, a Sala mede o espaço livre e não baixa se não couber, pra não despejar guardado do Tradutor. Mock vermelho→verde; campo no Moto G15 NÃO PROVADO. Tickets #1–#10 abertos, nenhum fechado sem campo e palavra de Gustavo. AGPL sem venda.

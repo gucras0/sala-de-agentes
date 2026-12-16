@@ -14,7 +14,7 @@ Canal estável decidido pelo Gustavo em 11/12/2026 15:58 -03 não preenche a col
 
 | Frente | Local (versão + hash do arquivo de versão) | Publicada (versão lida por fetch da URL pública) | Campo (data, aparelho, resultado) |
 |---|---|---|---|
-| Sala de Agentes | `labs156` | **não lida por fetch de texto** em 2026-12-11 16:33 UTC: `https://gucras0.github.io/sala-de-agentes/chat.html` respondeu, mas a string de versão não aparece no texto extraído (ela vive no JS). Relato anterior de publicação: labs133 — relato, não fetch. | não — moto g15 pendente para labs156 |
+| Sala de Agentes | `labs157` | **não lida por fetch de texto** em 2026-12-11 16:33 UTC: `https://gucras0.github.io/sala-de-agentes/chat.html` respondeu, mas a string de versão não aparece no texto extraído (ela vive no JS). Relato anterior de publicação: labs133 — relato, não fetch. | não — moto g15 pendente para labs157 |
 | Tradutor | `1.1.192` — `assets/basico.js` sha256 `20d2b76a7964515988e4ea894a87b2a6df53ddd946f38008c70c338b7a3f873a` | **não lida por fetch de texto** em 2026-12-11 16:33 UTC: `https://gucras0.github.io/Tradutor-ccxp-pax-tokyogameshow-vibecods/` respondeu (com "Ledger opt-in" na tela), mas a string `1.1.x` não aparece no texto extraído. Relato anterior: 1.1.191 publicada / Pages servindo 1.1.185 em conferência anterior — relatos conflitantes, nenhum é fetch da versão. | não — moto g15 pendente para 1.1.192 estável |
 
 ## Como atualizar (nunca de memória)
@@ -95,6 +95,6 @@ que reprova divergência entre constante local e esse arquivo.
 - Publicada: conferir por fetch após o push; até lá, não copiar a versão local como servida.
 - Campo labs154: pendente no Moto G15, sem limpar guardado/chaves, sem cobrar teste quente. Qualidade/economia: NÃO MEDIDAS. Ticket #10 aberto.
 
-## Atualização labs156 — 15/12/2026
+## Atualização labs157 — 15/12/2026
 
-- Diagnóstico do ticket só acusa erro real do sistema; conversa normal com a palavra erro não vira ERR_CHAT_LOG. Mock vermelho→verde. Campo labs156 pendente no Moto G15. Tickets #1–#10 abertos.
+- Diagnóstico do ticket só acusa erro real do sistema; conversa normal com a palavra erro não vira ERR_CHAT_LOG. Mock vermelho→verde. Campo labs157 pendente no Moto G15. Tickets #1–#10 abertos.

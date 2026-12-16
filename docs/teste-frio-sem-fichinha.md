@@ -7,7 +7,7 @@ Conversar normal com chaves logadas **gasta fichinha** e envia o assunto para a 
 ## Teste sem gastar
 
 1. Fechar as abas e abrir https://gucras0.github.io/sala-de-agentes/chat.html
-2. Conferir **labs156** no rodapé, sem limpar guardado nem chaves.
+2. Conferir **labs157** no rodapé, sem limpar guardado nem chaves.
 3. Usar **demo simulada** ou **madame local** para falar a palavra "erro" sem chamada paga.
 4. Abrir **"Ver prévia do ticket"** no rodapé e conferir se `ERR_CHAT_LOG` sumiu, sem submeter ticket de teste.
 

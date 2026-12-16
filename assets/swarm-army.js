@@ -232,7 +232,7 @@ export function escolherSubstitutaSwarm({
   const escolhidas = Array.isArray(reservasEscolhidas)
     ? new Set(reservasEscolhidas.map(texto).filter(Boolean)) : null;
   const atribuidos = new Set((formacao || []).map(x => x.agente && nick(x.agente)).filter(Boolean));
-  // Auditoria labs156: a mesma chave não ocupa duas posições nem
+  // Auditoria labs157: a mesma chave não ocupa duas posições nem
   // entrando de substituta — reserva com a chave de OUTRA titular
   // (não a que falhou) fica fora, mesmo se escolhida como reserva.
   // Antes só a duplicada de quem falhou era barrada e a reserva
@@ -282,7 +282,7 @@ export function escolherSubstitutaBenchmark({
   const chamaram = new Set(jaChamaram || []);
   const jaNomeadas = new Set(nomeadas || []);
   const jaTentaram = new Set(tentaram || []);
-  // Auditoria labs156: apelido diferente com a mesma chave de quem
+  // Auditoria labs157: apelido diferente com a mesma chave de quem
   // já chamou ou já está nomeada não volta — grupo exato usado
   // barra igual ao apelido (uma chamada por chave no benchmark).
   const gruposJaUsados = new Set(gruposUsados || []);
