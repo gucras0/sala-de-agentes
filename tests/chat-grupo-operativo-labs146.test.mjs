@@ -8,7 +8,7 @@ import {
 } from '../assets/swarm-army.js';
 import { CHAT_VERSION } from '../assets/chat.js';
 
-assert.equal(CHAT_VERSION, 'labs156');
+assert.equal(CHAT_VERSION, 'labs159');
 
 const agentes = [
   { nick: 'Madame Gemini', name: 'Google Gemini', provider: 'gemini', model: 'gemini-x', grupo: 'gemini|a' },
@@ -102,7 +102,7 @@ assert.match(chat, /conectou e respondeu na posição/);
 assert.match(chat, /falhou:/);
 assert.match(chat, /rotação Swarm: .* entra na posição/);
 assert.match(chat, /disparador .*resposta útil.*vira pergunta disparadora/);
-assert.match(html, /labs156/);
+assert.match(html, /labs158/);
 assert.match(html, /cole suas chaves, uma por linha/i);
 assert.match(chat, /normalizarRelaySambaNova/);
 assert.match(chat, /nemotron/i);

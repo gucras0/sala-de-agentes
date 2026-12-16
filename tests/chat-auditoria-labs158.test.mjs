@@ -28,9 +28,8 @@ assert.equal(code([{author:'sistema',kind:'sistema',text:'não deu pra abrir o t
 // 3. espaço: gate antes do byte — sem estimate medido, não baixa.
 assert.equal(espacoParaDownload(null,500).cabe,null);
 assert.equal(espacoParaDownload({quota:100*1048576,usage:90*1048576},500).cabe,false);
-const gate=chat.slice(chat.indexOf('espacoParaDownload(await'),chat.indexOf('clienteLocal.carregar'));
-assert.match(gate,/esp\.cabe!==true/,'gate barra cabe false E null antes de baixar');
-assert.ok(gate.indexOf('esp.cabe!==true')<gate.indexOf('confirmar('),'gate antes da confirmação/download');
+// labs159: gate virou função executável (prova comportamental em chat-prova-labs159)
+assert.match(chat,/baixarModeloLocalComGate\(/,'chat usa gate executável antes de baixar');
 
 // 4. mesma chave substituta: outra titular barra; benchmark grupo usado barra.
 const titular={nick:'Gemini 2',name:'Gemini',provider:'gemini',grupo:'gemini|host|imp1'};
@@ -45,4 +44,4 @@ const install=sw.slice(sw.indexOf("addEventListener('install'"),sw.indexOf("addE
 assert.ok(!install.includes('self.skipWaiting()'),'install sem skipWaiting cego');
 assert.match(sw,/addEventListener\('message'[\s\S]*skipWaiting/,'skipWaiting só por mensagem');
 assert.match(atu,/postMessage/,'página pede ativação quando parado');
-console.log('chat-auditoria-labs158 ok');
+console.log('chat-auditoria-labs159 ok');

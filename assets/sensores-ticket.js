@@ -199,7 +199,11 @@ export function sensoresHumano(s, { links = [] } = {}) {
 // Sinais contados do log unificado já sanitizado: só contagem por
 // classe fechada, nenhum trecho sai daqui.
 export function sinaisDoLog(log = '') {
-  const t = String(log || '');
+  // labs159: array com autor conta só mensagem do sistema —
+  // conversa falando CORS/saldo não vira sinal de erro.
+  const t = Array.isArray(log)
+    ? log.filter(m=>m?.kind==='sistema'||m?.author==='sistema').map(m=>String(m?.text||'')).join('\n')
+    : String(log || '');
   // labs152 (ticket #10): conta por mensagem/linha igual ao log —
   // alta demanda não vira zero, CORS repetido na mesma mensagem
   // não infla, saldo e chave recusada têm classe própria.

@@ -204,6 +204,16 @@ export function espacoParaDownload(estimate, downloadMB) {
   const livre = Math.max(0, quota - usage);
   return { cabe: usage + precisa <= quota * 0.95, livreMB: Math.round(livre / 1048576), precisaMB: Math.round(precisa / 1048576) };
 }
+// labs159: gate executável — carregar (primeiro byte) só roda com
+// espaço medido cabendo E confirmação. Sem medida (cabe null) ou
+// sem caber, nenhum byte baixa. Testável com espião de carregar.
+export async function baixarModeloLocalComGate({estimate=null,downloadMB=0,confirmar=()=>false,carregar,aoBloquear=null,aoCancelar=null}={}) {
+  const esp=espacoParaDownload(estimate,downloadMB);
+  if(esp.cabe!==true){aoBloquear?.(esp);return{baixou:false,motivo:esp.cabe===null?'sem-medida':'sem-espaco',esp};}
+  if(!confirmar(esp)){aoCancelar?.(esp);return{baixou:false,motivo:'cancelado',esp};}
+  await carregar(esp);
+  return{baixou:true,motivo:'baixou',esp};
+}
 export function textoConfirmacaoDownload(modelo = MODELO_LOCAL_PADRAO) {
   const m = modeloLocalPorId(modelo?.id || modelo?.modelId || modelo);
   return 'Baixar a madame local ' + m.nome + ' (' + m.porte + ', licença ' + m.licenca + ')?\n\n' +
@@ -267,7 +277,7 @@ export function criarClienteMadameLocal({ WorkerImpl = globalThis.Worker, worker
     if (worker) return worker;
     if (typeof WorkerImpl !== 'function')
       throw new Error('este navegador não tem Web Worker — a madame local não roda aqui; nenhuma API externa foi chamada');
-    const w = new WorkerImpl(workerUrl || new URL('./madame-local-worker.js?v=labs158', import.meta.url),
+    const w = new WorkerImpl(workerUrl || new URL('./madame-local-worker.js?v=labs159', import.meta.url),
       { type: 'module' });
     worker = w;
     w.onmessage = (e) => {

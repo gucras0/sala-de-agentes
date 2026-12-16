@@ -1,3 +1,8 @@
+## labs159 — 16/12/2026 — prova executada, não só código encontrado
+
+- PT: gate de espaço virou função executável provada com espião (sem medida/sem caber/cancelado = nenhum byte; cabendo+confirmado = baixa uma vez); sinais do log só contam mensagem do sistema (conversa falando CORS/saldo não vira erro); prévia do ticket é exatamente o payload enviado, com hash íntegro mesmo em diagnóstico longo (antes prévia cortava em 4 mil e envio em 6 mil, podendo cortar o hash); mesma chave barrada em titular, segunda posição e substituta; install sem skipWaiting. Classificação: MOCK VERDE — CAMPO NÃO PROVADO. Suíte inteira NÃO rodada. Nenhum ticket fechado.
+- EN: executable space gate proven with a spy; log signals count system messages only; ticket preview equals sent payload with intact hash; duplicate key blocked everywhere; no forced SW activation. Mock green, cold field NOT PROVED.
+
 ## labs158 — 16/12/2026 — auditoria comportamental da labs157
 
 - PT: prévia e envio do ticket agora montam o corpo pelo mesmo caminho (antes a prévia omitia userAgent e pendentes e divergia); aviso ⚠️ não vira ERR_CHAT_LOG e posição faltante/não deu pra acusam; download da madame local sem espaço medido não baixa nenhum byte; service worker não força skipWaiting no install — versão nova ativa só quando a página parada pede, sem interromper conversa. Mesma chave de substituta conferida por teste comportamental, já barrada. Mock vermelho→verde; suíte inteira NÃO rodada; campo NÃO PROVADO. Nenhum ticket fechado.

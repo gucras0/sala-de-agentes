@@ -6,4 +6,4 @@ assert.match(salaDiagLine({log:[{author:'Muse',text:'Sala aberta. Se der erro, a
 // Erro real do sistema continua ERR_CHAT_LOG.
 assert.match(salaDiagLine({log:[{author:'sistema',text:'erro teste Gemini: saldo',kind:'sistema'}],userAgent:'Linux Chrome'}),/code=ERR_CHAT_LOG/);
 assert.match(salaDiagLine({log:[{author:'sistema',text:'Gemini demorou 98s e falhou (alta demanda)',kind:'sistema'}],userAgent:'Linux Chrome'}),/code=ERR_CHAT_LOG/);
-console.log('chat-diag-erro-labs158 ok');
+console.log('chat-diag-erro-labs159 ok');
