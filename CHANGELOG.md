@@ -1,3 +1,8 @@
+## labs154 — 15/12/2026 — substituta nunca com a mesma chave de outra posição
+
+- PT: falha de campo da labs150 (mesma chave em duas posições) ainda entrava pela substituta: a formação barrava, mas a escolha da substituta só barrava a duplicada de quem falhou. Agora substituta com a mesma chave de outra titular fica fora, mesmo escolhida como reserva; sem reserva de chave livre a posição fica faltante declarada, sem fingir fala. Benchmark também não renomeia apelido novo com a mesma chave de quem já chamou ou já está nomeada. Mock vermelho→verde sem rede; campo no Moto G15 NÃO PROVADO. Tickets #8, #9 e #10 abertos. AGPL sem venda.
+- EN: a substitute can no longer enter with the same key as another seated agent (the labs150 field failure), in either the swarm or benchmark path; with no free-key reserve the position stays declared missing. Cold field NOT PROVED.
+
 ## labs153 — 15/12/2026 — os dois modelos OpenAI visíveis: Astra padrão e Luna barata
 
 - PT: Gustavo mandou pôr os dois. Campo Madame OpenAI agora tem seletor visível com os dois modelos nomeados: GPT-6.3 Astra `gpt-6.3-astra` selecionado como padrão (US$ 8 entrada / US$ 40 saída por 1M tokens) e GPT-6 Luna `gpt-6-luna` como opção barata (US$ 0,10 / US$ 0,50), IDs e preços conferidos na documentação oficial OpenAI em 15/12/2026. Os dois sem nível grátis (Free não suportado): exigem saldo pago na conta da API, ficam fora da rotação grátis e a confirmação da conversa mostra modelo, preço e saldo antes de gastar, dentro do teto; sem saldo, a substituta entra e a chave não é apagada, guardado intacto. Mock labs153 vermelho→verde; campo no Moto G15 NÃO PROVADO. Ticket #10 aberto. AGPL sem venda.

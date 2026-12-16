@@ -94,7 +94,7 @@ assert.match(boot, /addEventListener\('error'/, 'boot escuta erro de módulo');
 assert.match(boot, /unhandledrejection/, 'boot escuta promessa rejeitada');
 
 // SW: versão única, asset com ?v= só casa exato, navegação rede primeiro.
-assert.match(sw, /const VERSION='labs153'/);
+assert.match(sw, /const VERSION='labs154'/);
 assert.match(sw, /temVersao\?undefined:await caches\.match\(e\.request,\{ignoreSearch:true\}\)/);
-assert.match(html, /Sala de Agentes labs153/);
+assert.match(html, /Sala de Agentes labs154/);
 console.log('chat-boot-morto-labs150 ok');

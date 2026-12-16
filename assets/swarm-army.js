@@ -232,8 +232,24 @@ export function escolherSubstitutaSwarm({
   const escolhidas = Array.isArray(reservasEscolhidas)
     ? new Set(reservasEscolhidas.map(texto).filter(Boolean)) : null;
   const atribuidos = new Set((formacao || []).map(x => x.agente && nick(x.agente)).filter(Boolean));
+  // Auditoria labs154: a mesma chave não ocupa duas posições nem
+  // entrando de substituta — reserva com a chave de OUTRA titular
+  // (não a que falhou) fica fora, mesmo se escolhida como reserva.
+  // Antes só a duplicada de quem falhou era barrada e a reserva
+  // queimava a mesma cota da titular em dobro (campo labs150).
+  const gruposOutrasTitulares = new Map();
+  for (const x of formacao || []) {
+    if (!x.agente || x.posicao?.id === posicaoId) continue;
+    const g = grupoExatoSwarm(x.agente);
+    if (!gruposOutrasTitulares.has(g)) gruposOutrasTitulares.set(g, new Set());
+    gruposOutrasTitulares.get(g).add(nick(x.agente));
+  }
   const candidatos = (reservas || []).filter(a => {
     if (!a?.provider || tentaram.has(nick(a))) return false;
+    // A própria agente fora pelo teto pode se mover pra posição;
+    // outra agente com a mesma chave, não.
+    const donasDaChave = gruposOutrasTitulares.get(grupoExatoSwarm(a));
+    if (donasDaChave && [...donasDaChave].some(n => n !== nick(a))) return false;
     if (bloqueadas?.has?.(a.grupo) || bloqueadas?.has?.(grupoExatoSwarm(a))) return false;
     if (escolhidas) return escolhidas.has(nick(a));
     return !atribuidos.has(nick(a));
@@ -260,18 +276,23 @@ export function escolherSubstitutaSwarm({
 // posição fica faltante declarada, sem fingir fala.
 export function escolherSubstitutaBenchmark({
   reservas = [], jaChamaram = [], nomeadas = [], tentaram = [],
-  empresasFora = new Set(), empresaFalhou = '',
+  empresasFora = new Set(), empresaFalhou = '', gruposUsados = [],
 } = {}) {
   const fora = empresasFora instanceof Set ? empresasFora : new Set(empresasFora || []);
   const chamaram = new Set(jaChamaram || []);
   const jaNomeadas = new Set(nomeadas || []);
   const jaTentaram = new Set(tentaram || []);
+  // Auditoria labs154: apelido diferente com a mesma chave de quem
+  // já chamou ou já está nomeada não volta — grupo exato usado
+  // barra igual ao apelido (uma chamada por chave no benchmark).
+  const gruposJaUsados = new Set(gruposUsados || []);
   const candidatos = (reservas || []).filter(a =>
     a?.provider
     && !fora.has(provedor(a))
     && !chamaram.has(nick(a))
     && !jaNomeadas.has(nick(a))
-    && !jaTentaram.has(nick(a)));
+    && !jaTentaram.has(nick(a))
+    && !gruposJaUsados.has(grupoExatoSwarm(a)));
   if (!candidatos.length) return null;
   const ordenados = [...candidatos].sort((a, b) =>
     ((empresaFalhou && provedor(a) === empresaFalhou) ? 1 : 0)

@@ -1,4 +1,4 @@
-// labs153: log de campo 15/12 17:02 UTC (labs151). Formação
+// labs154: log de campo 15/12 17:02 UTC (labs151). Formação
 // 6 Gemini + OpenAI, 4 chamadas, nenhuma cápsula. Recuo de 90s
 // funcionou, mas a Sala encerrou com faltantes sem esperar o
 // recuo e tentar de novo as Gemini que nunca chamaram.
@@ -13,7 +13,7 @@ import {
   textoFalhaComTempo, FORA_GUARDADO_PRAZO_MS,
 } from '../assets/chat.js';
 
-assert.equal(CHAT_VERSION, 'labs153');
+assert.equal(CHAT_VERSION, 'labs154');
 
 // 1) Retorno do recuo: alta demanda é temporária. Titular em
 // recuo com outra empresa viva adia (não some); sem outra viva,
@@ -32,7 +32,7 @@ assert.equal(decisaoRetornoRecuo({ recuoAte: agora + 80000, agora, outraViva: fa
 const chat = readFileSync(new URL('../assets/chat.js', import.meta.url), 'utf8');
 assert.match(chat, /retornoRecuo/, 'titular em recuo volta pra fila, não some');
 assert.match(chat, /decisaoRetornoRecuo/);
-console.log('chat-labs153 retorno-recuo ok');
+console.log('chat-labs154 retorno-recuo ok');
 
 // 2) Formação titular diversificada: seis da mesma empresa é
 // frágil. Mesmo com escolha salva concentrada, titular no
@@ -66,7 +66,7 @@ assert.match(conf, /diversidade|mesma empresa/i, 'confirmação diz quem ficou n
 // inventa empresa que não existe nem deixa posição vazia à toa).
 const soGemini = formarSwarmArmy(agentesLog.slice(0, 6), { teto: 7 });
 assert.equal(soGemini.formacao.filter(x => x.agente).length, 6);
-console.log('chat-labs153 formacao-diversa ok');
+console.log('chat-labs154 formacao-diversa ok');
 
 // 3) Saldo/CORS lembrados entre sessões com prazo e reteste
 // manual: guardado vigente barra nomear substituta já sabida
@@ -88,7 +88,7 @@ assert.ok(foraGuardadoVigente(guardado, agora + 60000).nvidia, 'limpar uma não 
 assert.deepEqual(registrarForaGuardado({}, 'gemini', 'alta-demanda', agora), {});
 assert.match(chat, /sala-fora-guardado/, 'fora guardado persiste no aparelho');
 assert.match(chat, /retestar/i, 'reteste manual claro na tela/log');
-console.log('chat-labs153 fora-guardado ok');
+console.log('chat-labs154 fora-guardado ok');
 
 // 4) Cadeira vazia: cápsula colada nunca entra na conclusão do
 // log. DECISAO-GUSTAVO sai em branco sempre no log.
@@ -96,11 +96,11 @@ const capsulaColada = 'SWARM-SALA-152-01\nRecebido: Sala labs151.\nDECISAO-GUSTA
 const logMd = exportLogMarkdown(
   [{ kind: 'sistema', author: 'sistema', text: 'teste', ts: agora }],
   '',
-  { versao: 'labs153', assunto: 'teste', decisaoGustavo: capsulaColada, posicoes: [] },
+  { versao: 'labs154', assunto: 'teste', decisaoGustavo: capsulaColada, posicoes: [] },
 );
 assert.match(logMd, /^DECISAO-GUSTAVO:\s*$/m, 'cadeira em branco no log');
 assert.ok(!logMd.includes('SWARM-SALA-152-01'), 'cápsula não entra no log pela cadeira');
-console.log('chat-labs153 cadeira-vazia ok');
+console.log('chat-labs154 cadeira-vazia ok');
 
 // 5) Chamada longa que falha alta demanda mostra tempo decorrido
 // e próximo passo, sem prender a tela.
@@ -109,7 +109,7 @@ assert.match(falha, /98s/);
 assert.match(falha, /recuo|tentar de novo/i);
 assert.match(textoFalhaComTempo('Madame OpenAI', 2000, 'billing'), /2s/);
 assert.match(chat, /textoFalhaComTempo\(/, 'falha na tela/log mostra tempo e próximo passo');
-console.log('chat-labs153 tempo-falha ok');
+console.log('chat-labs154 tempo-falha ok');
 
 // 6) OpenAI Astra atual (docs oficiais developers.openai.com,
 // conferido 15/12/2026): padrão sai da Luna pro gpt-6.3-astra,
@@ -120,4 +120,4 @@ assert.equal(PROVIDERS.chatgpt.cartao, true, 'Astra exige saldo pago: fora da ro
 const html152 = readFileSync(new URL('../chat.html', import.meta.url), 'utf8');
 assert.match(html152, /gpt-6\.3-astra/);
 assert.match(html152, /sem nível grátis|não é grátis/i);
-console.log('chat-labs153 astra ok');
+console.log('chat-labs154 astra ok');
