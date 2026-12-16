@@ -3,9 +3,9 @@
 ## Estado atual — 2026-12-16 America/Sao_Paulo (esta seção manda; abaixo é histórico)
 
 - **Tradutor v1.1.315** — suíte inteira verde local; rollback v1.1.314 `efa243a896e1cda04306abe12739a1d327970857`.
-- **Sala `labs161`** — suíte inteira verde local (168 arquivos), qualidade.js sincronizado com o Tradutor; rollback labs160 `28a439e7dcf59623af9cb0a3658b06983b9a8e22`. Rodapé marca labs161; sha256 local de `assets/chat.js`: `d9d9edeaf237954f03949f2f4e18a8ea40780c0f9d05d921323b43fbb3ee25dc`.
+- **Sala `labs162`** — correções 1–3 da triagem dos tickets (uma régua só de erro, sinal errosDesconhecidos, parada só da sessão atual); rollback labs161 `7577f28451ad0a30af43f6ec9305e8c4b007279c`. Rodapé marca labs162; sha256 local de `assets/chat.js`: `51257f60a4ed599382c176bc6db29a9317a2e3023ecda1d2ca6b98b5f9935faf`.
 - **GitHub Actions:** os dois repositórios têm `.github/workflows/ci.yml` rodando em push/pull_request (`node ci-local.mjs`; Tradutor com `npm ci` antes). O conector GitHub desta sessão não expõe ferramenta de Actions, então execução/resultado da suíte no Actions segue **NÃO VERIFICADO** — workflow existir não prova suíte verde. Suíte inteira local rodada em 2026-12-16: ver resultado bruto publicado.
-- **Campo Moto G15: NÃO PROVADO** para v1.1.315 e labs161. Tickets 64 Tradutor / 10 Sala / 0 carrodogolpe, nenhum fechado sem campo e palavra do Gustavo.
+- **Campo Moto G15: NÃO PROVADO** para v1.1.315 e labs162. Tickets 64 Tradutor / 10 Sala / 0 carrodogolpe, nenhum fechado sem campo e palavra do Gustavo.
 - Registros antigos abaixo (1.1.248, 1.1.300, labs137 etc.) são histórico e não descrevem o estado atual.
 
 ---

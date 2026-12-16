@@ -4,6 +4,7 @@
 // sem nome, arquivo, livro, trecho, chave, IP, fingerprint ou
 // user-agent. Temperatura: JavaScript não lê a do Android; sem
 // fingir — só PressureObserver onde existir + sinais medidos.
+import { classificarMensagemSistema } from './diagnostico.js?v=labs162';
 export const TICKET_CATEGORIAS = [
   ['auto', 'Não sei / automático'], ['travou', 'Travou ou fechou'],
   ['ocr', 'Leitura da página escaneada (OCR)'], ['traducao', 'Tradução errada ou parada'],
@@ -64,11 +65,11 @@ function progressoSensor(p = {}) {
 function sinaisSensor(s = {}) {
   const out = {};
   for (const k of ['autoPausas', 'ocrTimeouts', 'longTasks', 'erros429', 'erros5xx',
-    'errosCORS', 'errosAuth', 'errosAltaDemanda', 'errosBilling', 'quotaExcedida']) {
+    'errosCORS', 'errosAuth', 'errosAltaDemanda', 'errosBilling', 'errosDesconhecidos', 'quotaExcedida']) {
     if (s && s[k] !== undefined) out[k] = conta(s[k]);
   }
   out.ultimoSinal = umDe(s?.ultimoSinal,
-    ['nenhum', 'auto-pausa', 'ocr-timeout', 'long-task', 'quota', 'rede', 'provedor', 'alta-demanda'],
+    ['nenhum', 'auto-pausa', 'ocr-timeout', 'long-task', 'quota', 'rede', 'provedor', 'alta-demanda', 'desconhecido'],
     'nenhum');
   return out;
 }
@@ -213,19 +214,24 @@ export function sinaisDoLog(log = '') {
     autoPausas: n(/auto-pausa|pausou.*descansar|aparelho.*descansar/i),
     ocrTimeouts: n(/ocr-timeout|ocr timeout/i),
     longTasks: n(/longtask|long-task|tarefa longa/i),
-    erros429: n(/\b429\b|rate.?limit|cota lotada/i),
+    erros429: n(/\b429\b|rate.?limit|cota (lotada|esgotada)/i),
     errosAltaDemanda: n(/high demand|alta demanda|overloaded/i),
     erros5xx: n(/\b5\d\d\b|server error|internal error/i),
     errosCORS: n(/cors|failed to fetch|não respondeu do navegador/i),
     errosAuth: n(/\b401\b|\b403\b|chave recusada|incorrect api key|invalid api key|api key not valid/i),
     errosBilling: n(/saldo esgotado|insufficient|sem créditos|sem creditos|billing|no credits/i),
+    // labs162 (ticket #9): erro fora dos padrões conhecidos vira
+    // sinal fechado contado pela régua única — só contagem, sem
+    // texto. Antes desconhecido×3 saía com sinais todos zerados.
+    errosDesconhecidos: linhas.filter(l => classificarMensagemSistema(l) === 'desconhecido').length,
     quotaExcedida: n(/quotaexceeded|quota excedida|armazenamento.*esgotado/i),
   };
   sinais.ultimoSinal = sinais.quotaExcedida ? 'quota'
     : sinais.autoPausas ? 'auto-pausa' : sinais.ocrTimeouts ? 'ocr-timeout'
     : sinais.errosAltaDemanda ? 'alta-demanda'
     : sinais.errosCORS ? 'rede' : (sinais.erros429 || sinais.erros5xx || sinais.errosAuth || sinais.errosBilling)
-      ? 'provedor' : sinais.longTasks ? 'long-task' : 'nenhum';
+      ? 'provedor' : sinais.errosDesconhecidos ? 'desconhecido'
+        : sinais.longTasks ? 'long-task' : 'nenhum';
   return sinais;
 }
 

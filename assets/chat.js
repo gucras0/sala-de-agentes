@@ -2,30 +2,30 @@
 // Rede de IA só pelo ponto único (callProvider/assertEgressUrl em
 // escola.js). GitHub: só api.github.com/raw.githubusercontent.com,
 // com o token da pessoa, pra ler arquivo do repo dela.
-import { PROVIDERS, detectProvider, stripProviderHint, callProvider } from './escola.js?v=labs161';
-import { createVoxelWorld, setVoxel, drawVoxels, VOXEL_VIEW_DEFAULT, clampVoxelView, panVoxelView, zoomVoxelViewAt } from './voxel.js?v=labs161';
-import { IRC_TOPIC, IRC_STAFF_CHECKLIST, ircSetupCommands } from './irc.js?v=labs161';
-import { runBenchmark, benchmarkReportMarkdown } from './benchmark-madames.js?v=labs161';
-import { runSummarizer, summaryMarkdown, opcoesSumarizadora, identidadeMadame, marcarResumoAnterior, metricasResumo } from './sumarizadora.js?v=labs161';
-import { NVIDIA_MODELOS, buscarModelosNVIDIA, modeloNVIDIAConferido } from './nvidia-catalogo.js?v=labs161';
-import { coletarSensores, sensoresHumano, sinaisDoLog, TICKET_CATEGORIAS } from './sensores-ticket.js?v=labs161';
-import { coletarDiagnostico, diagHumano, DIAG_PLUGIN_KEY, iniciarHeatmap, obterHeatmap } from './diagnostico.js?v=labs161';
-import { lerZipSala, formatarZipParaMadames, previaZip, ZIP_LIMITES } from './zip-sala.js?v=labs161';
-import { montarPacoteMula, linhaLogMula } from './mula-contexto.js?v=labs161';
-import { registrarLedger } from './ledger-local.js?v=labs161';
-import { decisaoEsperaCota, textoRelogioCota, ateQuandoCotaMorta, textoDuracaoCota, ROTULO_COTA_MORTA } from './espera-cota.js?v=labs161';
-import { PADRAO_ECONOMIA, decisaoNadaMuda, lerOrcamentoDia, textoOrcamentoDia, registrarChamadaComCapSerializado, lerChamadasPendentes, confirmarChamadaPendente, marcarChamadaSolicitada, reconciliarChamadasPendentes, normalizarTexto, palavrasRelevantes } from './fichinhas.js?v=labs161';
-import { instrucaoBatch, escolherBatch } from './batch-rodada.js?v=labs161';
-import { planejarConversa, outraEmpresaLivrePlano } from './planner.js?v=labs161';
-import { executarTentativa } from './executor.js?v=labs161';
-import { criarRecorderDebate } from './recorder.js?v=labs161';
-import { criarTransporteDom } from './transporte.js?v=labs161';
-import { consultarCotaServidor, provedorInformaCota } from './cota-servidor.js?v=labs161';
-import { criarProtocoloBenchmark, registroDebate, guardarRegistroDebate, lerHistoricoDebate, textoResumoDebate, enviarFeedbackAgregado, classificarDesperdicio, impressaoEntrada, BENCH_DEBATE_KEY } from './benchmark-debate.js?v=labs161';
-import { MODELOS_LOCAIS, MODELO_LOCAL_PADRAO, modeloLocalPorId, ehMadameLocal, agenteMadameLocal, detectarWebGPU, pedirPersistenciaCache, textoConfirmacaoDownload, espacoParaDownload, baixarModeloLocalComGate, criarClienteMadameLocal } from './madame-local.js?v=labs161';
-import { REPRISE_KEY } from './reprise.js?v=labs161';
-import { POSICOES_SWARM, formarSwarmArmy, fichaPosicaoSwarm, textoConfirmacaoSwarm, textoConvocacaoMuse, escolherSubstitutaSwarm, escolherSubstitutaBenchmark, linhasForaFormacao, manifestoLinksSwarm, avaliarFalaSwarm, validarPatchSwarm, filaBenchmarkSwarm, extrairCapsulaSwarm, montarPacoteCapsulas, criarFilaLeitura, atualizarFilaLeitura, placarLeitura, PRIORIDADE_FORMACAO, aplicarReforco, resumoReforco, grupoExatoSwarm } from './swarm-army.js?v=labs161';
-export const CHAT_VERSION='labs161';
+import { PROVIDERS, detectProvider, stripProviderHint, callProvider } from './escola.js?v=labs162';
+import { createVoxelWorld, setVoxel, drawVoxels, VOXEL_VIEW_DEFAULT, clampVoxelView, panVoxelView, zoomVoxelViewAt } from './voxel.js?v=labs162';
+import { IRC_TOPIC, IRC_STAFF_CHECKLIST, ircSetupCommands } from './irc.js?v=labs162';
+import { runBenchmark, benchmarkReportMarkdown } from './benchmark-madames.js?v=labs162';
+import { runSummarizer, summaryMarkdown, opcoesSumarizadora, identidadeMadame, marcarResumoAnterior, metricasResumo } from './sumarizadora.js?v=labs162';
+import { NVIDIA_MODELOS, buscarModelosNVIDIA, modeloNVIDIAConferido } from './nvidia-catalogo.js?v=labs162';
+import { coletarSensores, sensoresHumano, sinaisDoLog, TICKET_CATEGORIAS } from './sensores-ticket.js?v=labs162';
+import { coletarDiagnostico, diagHumano, DIAG_PLUGIN_KEY, iniciarHeatmap, obterHeatmap, classificarErro } from './diagnostico.js?v=labs162';
+import { lerZipSala, formatarZipParaMadames, previaZip, ZIP_LIMITES } from './zip-sala.js?v=labs162';
+import { montarPacoteMula, linhaLogMula } from './mula-contexto.js?v=labs162';
+import { registrarLedger } from './ledger-local.js?v=labs162';
+import { decisaoEsperaCota, textoRelogioCota, ateQuandoCotaMorta, textoDuracaoCota, ROTULO_COTA_MORTA } from './espera-cota.js?v=labs162';
+import { PADRAO_ECONOMIA, decisaoNadaMuda, lerOrcamentoDia, textoOrcamentoDia, registrarChamadaComCapSerializado, lerChamadasPendentes, confirmarChamadaPendente, marcarChamadaSolicitada, reconciliarChamadasPendentes, normalizarTexto, palavrasRelevantes } from './fichinhas.js?v=labs162';
+import { instrucaoBatch, escolherBatch } from './batch-rodada.js?v=labs162';
+import { planejarConversa, outraEmpresaLivrePlano } from './planner.js?v=labs162';
+import { executarTentativa } from './executor.js?v=labs162';
+import { criarRecorderDebate } from './recorder.js?v=labs162';
+import { criarTransporteDom } from './transporte.js?v=labs162';
+import { consultarCotaServidor, provedorInformaCota } from './cota-servidor.js?v=labs162';
+import { criarProtocoloBenchmark, registroDebate, guardarRegistroDebate, lerHistoricoDebate, textoResumoDebate, enviarFeedbackAgregado, classificarDesperdicio, impressaoEntrada, BENCH_DEBATE_KEY } from './benchmark-debate.js?v=labs162';
+import { MODELOS_LOCAIS, MODELO_LOCAL_PADRAO, modeloLocalPorId, ehMadameLocal, agenteMadameLocal, detectarWebGPU, pedirPersistenciaCache, textoConfirmacaoDownload, espacoParaDownload, baixarModeloLocalComGate, criarClienteMadameLocal } from './madame-local.js?v=labs162';
+import { REPRISE_KEY } from './reprise.js?v=labs162';
+import { POSICOES_SWARM, formarSwarmArmy, fichaPosicaoSwarm, textoConfirmacaoSwarm, textoConvocacaoMuse, escolherSubstitutaSwarm, escolherSubstitutaBenchmark, linhasForaFormacao, manifestoLinksSwarm, avaliarFalaSwarm, validarPatchSwarm, filaBenchmarkSwarm, extrairCapsulaSwarm, montarPacoteCapsulas, criarFilaLeitura, atualizarFilaLeitura, placarLeitura, PRIORIDADE_FORMACAO, aplicarReforco, resumoReforco, grupoExatoSwarm } from './swarm-army.js?v=labs162';
+export const CHAT_VERSION='labs162';
 export const KEYS_STORE='sala-chat-keys-v1';
 // labs148: até 2 minutos digitando por IA, relógio visível.
 export const ESPERA_IA_MS=120000;
@@ -696,17 +696,12 @@ export function apagarChavesGuardadas(store,valores=[]){
 export function salaDiagLine({log=[],aconteceu='',userAgent='',version=CHAT_VERSION}={}){
  const ua=String(userAgent||'').toLowerCase();
  const dev=/android/.test(ua)?(/chrome|crios/.test(ua)?'and-chr':'and'):/iphone|ipad/.test(ua)?'ios':/windows/.test(ua)?'win':/macintosh|mac os/.test(ua)?'mac':/linux/.test(ua)?'linux':'other';
- // labs157: falar a palavra erro na conversa não é erro do sistema.
- // Só mensagem do sistema que anuncia falha conta (abertura/conversa
- // normal não vira ERR_CHAT_LOG; ticket #8 logs=2 era esse falso).
- // labs157 (auditoria Google): falha real fora do padrão antigo
- // ("madame local não ligou", "copiar falhou", "fora por erro",
- // "⚠️ não salvou") também conta — sem acusar "se der erro" da abertura.
- const hasErr=(Array.isArray(log)?log:[]).some(m=>{
-  const t=String(m?.text||'').trim();
-  const sistema=m?.kind==='sistema'||m?.author==='sistema';
-  return sistema&&(/^(erro|falha|falhou|error|failed)\b/i.test(t)||/\bfalhou\b/i.test(t)||/\bFALHOU em \d+ms\b/.test(t)||/\bnão (ligou|salvou|carregou)\b/i.test(t)||/\bfora por erro\b/i.test(t)||/\bfaltante\b/i.test(t)||/não deu pra/i.test(t));
- });
+ // labs162: UMA régua só — o código usa a mesma classificarErro do
+ // diagnóstico (diagnostico.js), pra ticket não se contradizer.
+ // Conversa falando erro não acusa; aviso informativo ("se der
+ // erro...") não acusa; falha real (não cumprida, respondeu vazio,
+ // recusada, fora desta rodada, falhou...) acusa nos dois lados.
+ const hasErr=classificarErro(Array.isArray(log)?log:[])!=='sem-erro';
  const code=hasErr?'ERR_CHAT_LOG':String(aconteceu||'').trim()?'ERR_USER_REPORT':'NO_PROOF';
  return 'DIAG: v='+sanitizeTicket(version).replace(/[^\w.-]/g,'').slice(0,20)+'|dev='+dev+'|site=sala|logs='+Math.min(999,Array.isArray(log)?log.length:0)+'|code='+code;
 }
@@ -919,6 +914,10 @@ if(typeof document!=='undefined'){
     finally{ abortos.liberar(ctl);
       if(!running&&abortos.tamanho===0)setPararDisabled(true); } };
   let sessao={}; try{sessao=JSON.parse(localStorage.getItem('sala-chat-meta')||'{}');}catch{}
+  // labs162 (ticket #8): sessão guardada ao abrir é de outra
+  // abertura — a parada dela não entra no ticket como se fosse
+  // agora. Só sessão criada nesta página é atual.
+  let sessaoDestaPagina=false;
   const saveSessao=()=>{try{localStorage.setItem('sala-chat-meta',JSON.stringify(sessao));}catch{}};
   const saveLog=()=>{try{localStorage.setItem('sala-chat-log',JSON.stringify(log.slice(-200)));}catch{}};
   const bloqueiosSessao=new Map();
@@ -1316,7 +1315,7 @@ if(typeof document!=='undefined'){
   // Catálogo FreeLLMs labs63: todos os provedores, sem exceção.
   const sel=$('freellms-provider');
   if(sel){let FREELLMS_PROVIDERS=[],FREELLMS_URL='https://freellms.org/?free=1&nocard=1',freellmsById=()=>null;
-    const loadCat=async()=>{if(FREELLMS_PROVIDERS.length)return;const m=await import('./freellms-catalogo.js?v=labs161');FREELLMS_PROVIDERS=m.FREELLMS_PROVIDERS;FREELLMS_URL=m.FREELLMS_URL;freellmsById=m.freellmsById;for(const pr of FREELLMS_PROVIDERS){const o=document.createElement('option');o.value=pr.id;o.textContent=pr.name+' — '+pr.limit+' · rota/CORS não provados';sel.append(o);}sync();};
+    const loadCat=async()=>{if(FREELLMS_PROVIDERS.length)return;const m=await import('./freellms-catalogo.js?v=labs162');FREELLMS_PROVIDERS=m.FREELLMS_PROVIDERS;FREELLMS_URL=m.FREELLMS_URL;freellmsById=m.freellmsById;for(const pr of FREELLMS_PROVIDERS){const o=document.createElement('option');o.value=pr.id;o.textContent=pr.name+' — '+pr.limit+' · rota/CORS não provados';sel.append(o);}sync();};
     $('freellms')?.addEventListener('toggle',e=>{if(e.target.open)loadCat();});sel.addEventListener('focus',loadCat);
     const sync=()=>{const pr=freellmsById(sel.value);if(!pr)return;$('freellms-info').textContent=pr.name+': limite relatado '+pr.limit+'. '+(pr.endpoint?'Endereço OpenAI-compatível preenchido, CORS não provado.':'Sem endereço provado: cole a Base URL da página do modelo no catálogo.')+' Modelos de exemplo: '+pr.models.join(', ')+'. Qualquer outro modelo do catálogo: digite o ID.';
       $('freellms-model').value=pr.models[0]||'';$('freellms-base').value=pr.endpoint?pr.endpoint.replace(/\/chat\/completions$/,''):'';
@@ -1444,6 +1443,7 @@ if(typeof document!=='undefined'){
         reservasCandidatas.forEach(k=>addAgenteSessao(k,benchmark?'fila de rotação':'reserva'));
         fora.forEach(k=>addAgenteSessao(k,'fora desta sessão · '+(foraComMotivo.find(x=>x.nick===(k.nick||k.name))?.motivo||'fora')));
       }
+      sessaoDestaPagina=true; // sessão nova desta página: parada dela vale no ticket
       sessao={versao:CHAT_VERSION,quando:new Date().toISOString(),assunto:assuntoBruto,inicioLog:0,turnosAnteriores,mulaChars:0,ficha:($('ficha')?.value||'').trim(),agentes:agentesSessao,rodadas:rounds,planejadas:planned,teto:maxCalls,chamadas:0,rodada:0,parada:'conversando…',conclusao:'',conclusaoDeclarada:'',conclusaoPor:'',benchmark,gastoConhecido:'NÃO MEDIDO',decisaoGustavo:$('decisao-gustavo')?.value||localStorage.getItem('sala-swarm-decisao-gustavo')||'',posicoes:batchRodada?[]:resultadoSwarm.formacao.map(x=>({id:x.posicao.id,nome:x.posicao.nome,agente:x.agente?(x.agente.nick||x.agente.name):'',provedor:x.agente?(x.agente.name||x.agente.provider):'',modelo:x.agente?(modeloEfetivoMadame(x.agente)||x.agente.model||''):'',instancia:x.agente?identidadeInstancia(x.agente):'',estado:x.estado,recebido:x.agente?'pacote da mula + ficha da posição':'nada',mudou:'',passa:'',informacaoNova:'',placar:''})),placarSwarm:'',pacoteCodigo:'',pacotesCapsula:[],filaLeitura:[]};
       if(!batchRodada){
         convocacaoMuse=textoConvocacaoMuse(resultadoSwarm,{assunto:assuntoBruto,teto:maxCalls,reservas:reservasCandidatas});
@@ -1813,7 +1813,7 @@ if(typeof document!=='undefined'){
   restaurarChaves();bindAgentInputs();renderPool();
   $('keys').addEventListener('input',()=>{renderPool();salvarChaves();});
   if($('abrir-chaves'))$('abrir-chaves').onclick=abrirChaves;
-  if($('tutorial-chaves'))$('tutorial-chaves').addEventListener('toggle',async e=>{if(!e.target.open)return;try{const m=await import('./tutorial-chaves.js?v=labs161');m.montarTutorialChaves(document);}catch{const c=$('tutorial-chaves-lista');if(c)c.textContent='Tutorial não carregou. Recarregue a página e tente de novo.';}});
+  if($('tutorial-chaves'))$('tutorial-chaves').addEventListener('toggle',async e=>{if(!e.target.open)return;try{const m=await import('./tutorial-chaves.js?v=labs162');m.montarTutorialChaves(document);}catch{const c=$('tutorial-chaves-lista');if(c)c.textContent='Tutorial não carregou. Recarregue a página e tente de novo.';}});
   if($('abrir-tutorial'))$('abrir-tutorial').onclick=()=>{const m=$('mais-opcoes');if(m)m.open=true;const t=$('tutorial-google');if(t){t.open=true;t.scrollIntoView({block:'start'});}};
   if($('apagar-chaves'))$('apagar-chaves').onclick=()=>{
     if(!confirmar('Apagar todas as chaves guardadas neste aparelho?'))return;
@@ -2007,7 +2007,7 @@ if(typeof document!=='undefined'){
     if(decisao==='rodando'){ if(st)st.textContent='Conversa rodando — aperte Parar tudo primeiro, depois limpe o diálogo.'; return; }
     if(decisao==='vazio'){ if(st)st.textContent='O diálogo já está vazio — nada pra limpar.'; return; }
     if(!confirmar('Limpar todo o diálogo ('+log.length+' mensagem(ns))?\n\nApaga a conversa da tela e a guardada neste aparelho (não volta ao reabrir), o rascunho do log e o resumo.\nNÃO apaga: suas chaves, o assunto nem o ZIP colocado.'))return;
-    log=[]; sessao={}; humanoPendente=null; logEditado=false; contadorModo='planejado';
+    log=[]; sessao={}; sessaoDestaPagina=false; humanoPendente=null; logEditado=false; contadorModo='planejado';
     limparDialogoGuardado(localStorage);
     if($('log-edit'))$('log-edit').value='';
     if($('sum-texto'))$('sum-texto').value='';
@@ -2211,7 +2211,7 @@ if(typeof document!=='undefined'){
       versao:CHAT_VERSION,
       modulos:{chat:CHAT_VERSION,escola:CHAT_VERSION,voxel:CHAT_VERSION,benchmark:CHAT_VERSION,sumarizadora:CHAT_VERSION,diagnostico:CHAT_VERSION},
       etapa:running?'conversa':(sessao?.chamadas?'conversa':'abertura'),
-      log,sessao,provedores:pool().filter(k=>k.provider).map(k=>k.provider),modelos:pool().filter(k=>k.provider).map(k=>k.model||''),
+      log,sessao,sessaoAtual:sessaoDestaPagina,provedores:pool().filter(k=>k.provider).map(k=>k.provider),modelos:pool().filter(k=>k.provider).map(k=>k.model||''),
       userAgent:navigator.userAgent,larguraTela:window.innerWidth,
       deviceMemory:navigator.deviceMemory,idioma:document.documentElement.lang||'',
       restrito:!!$('modo-restrito')?.checked,
@@ -2415,7 +2415,7 @@ if(typeof document!=='undefined'){
    if(mt){try{mt.checked=localStorage.getItem('sala-musica-on')!=='0';}catch{}
     let music=null,musicP=null;
     const loadMusic=()=>{if(music||musicP||!mt.checked)return;const cn=navigator.connection;if(cn&&(cn.saveData||/^(slow-)?2g$/.test(cn.effectiveType||'')))return;
-      musicP=import('./musica.js?v=labs161').then(m=>{music=m.createMusic({bgMount:$('music')});music.setEnabled(mt.checked);}).catch(()=>{});};
+      musicP=import('./musica.js?v=labs162').then(m=>{music=m.createMusic({bgMount:$('music')});music.setEnabled(mt.checked);}).catch(()=>{});};
     mt.onchange=()=>{try{localStorage.setItem('sala-musica-on',mt.checked?'1':'0');}catch{}
       if(mt.checked)loadMusic();else music?.setEnabled(false);};
     if(mt.checked){const idle=window.requestIdleCallback||(f=>setTimeout(f,1200));idle(loadMusic);
@@ -2428,5 +2428,5 @@ if(typeof document!=='undefined'){
     try{etapa();}catch(e){try{console.error('sala boot',e);}catch{}}
   }
   window.__salaBootOk=true;
-  import('./atualizacao.js?v=labs161').then(m=>{m.restaurarRascunho();m.vigiarAtualizacao();}).catch(()=>{});
+  import('./atualizacao.js?v=labs162').then(m=>{m.restaurarRascunho();m.vigiarAtualizacao();}).catch(()=>{});
 }

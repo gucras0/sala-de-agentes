@@ -37,7 +37,7 @@ assert.match(html, /#contador-conversa|contador-conversa"[^>]*font-size:1\.3em/)
 const js = readFileSync(new URL('../assets/chat.js', import.meta.url), 'utf8');
 for (const s of ['atualizarContador()', "contadorModo='rodando'", "contadorModo=calls>0?'feito':'planejado'",
   'sessao.rodada=r+1', "for(const id of ['rounds','maxcalls'])",
-  "log=[]; sessao={}; humanoPendente=null; logEditado=false; contadorModo='planejado'"])
+  "log=[]; sessao={}; sessaoDestaPagina=false; humanoPendente=null; logEditado=false; contadorModo='planejado'"])
   assert.ok(js.includes(s), s);
 assert.ok((js.match(/atualizarContador\(\)/g) || []).length >= 8, 'atualiza em vários pontos');
 

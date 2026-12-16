@@ -26,7 +26,7 @@
 
 export const DIAG_PLUGIN_KEY = 'sala-diag-plugin';
 export const DIAG_ETAPAS = ['abertura', 'conversa', 'benchmark', 'sumarizadora', 'demo', 'ticket', 'desconhecida'];
-export const DIAG_ERROS = ['sem-erro', 'auth', 'rate-429', 'rede-cors', 'timeout', 'servidor-5xx', 'eco', 'teto', 'parado-pessoa', 'conclusao', 'desconhecido'];
+export const DIAG_ERROS = ['sem-erro', 'auth', 'rate-429', 'rede-cors', 'timeout', 'servidor-5xx', 'eco', 'teto', 'alta-demanda', 'billing', 'parado-pessoa', 'conclusao', 'desconhecido'];
 export const DIAG_PARADAS = ['conversando', 'rodadas-completas', 'teto', 'anti-eco', 'parado-pessoa', 'conclusao', 'sem-sessao', 'desconhecida'];
 export const DIAG_TELAS = ['pequena', 'media', 'grande', 'desconhecida'];
 export const DIAG_MEMORIAS = ['ate-2gb', '4gb', '6-8gb', 'mais-8gb', 'desconhecida'];
@@ -84,24 +84,46 @@ export function familiaSO(userAgent = '') {
   if (/linux/.test(ua)) return 'linux';
   return 'outro';
 }
-// Classifica o ÚLTIMO erro do log por padrão fechado. O texto do
-// erro nunca sai daqui — só o código. Corpo de resposta de
-// provedor não entra em lugar nenhum.
+// UMA régua só de erro (labs162, triagem dos tickets #8/#9/#10):
+// esta é a lista única de falha do sistema. O código do ticket
+// (salaDiagLine no chat.js), a classe daqui e o sinal desconhecido
+// (sensores-ticket.js) chamam esta função — antes cada um tinha a
+// sua régua e o ticket se contradizia (NO_PROOF com "onde bugou"
+// acusando, ou falha real sem acusação nenhuma). Aviso informativo
+// não acusa ("se der erro...", rede local aberta, parada da
+// pessoa); falha real acusa, inclusive posição não cumprida,
+// respondeu vazio, interface/patch/proposta recusada e fora desta
+// rodada. O texto do erro nunca sai daqui — só a classe fechada.
+export const ehMensagemSistema = (m) => !!m && (m.kind === 'sistema' || m.author === 'sistema');
+export function classificarMensagemSistema(texto = '') {
+  const t = String(texto || '').toLowerCase();
+  // Informativo primeiro: falar de erro não é erro.
+  if (/se der (erro|alguma coisa)|erro não vira disparador/.test(t)) return 'sem-erro';
+  if (/nenhuma (chave|madame|empresa)[^.]*falhou|não houve erro|sem erro no log/.test(t)) return 'sem-erro';
+  if (/parado por você|parar pedido|cancelado por você/.test(t)) return 'sem-erro'; // parada da pessoa, não falha; vai no campo parada
+  if (/rede local[^.]*\b(aberta|disponível|pronta)\b/.test(t)) return 'sem-erro';
+  if (/exige saldo/.test(t) && !/saldo esgotado/.test(t)) return 'sem-erro'; // aviso de saldo, não esgotou
+  if (/high demand|alta demanda|overloaded/.test(t)) return 'alta-demanda';
+  if (/saldo esgotado|insufficient|sem créditos|sem creditos|billing|no credits/.test(t)) return 'billing';
+  if (/\b429\b|rate.?limit|quota|cota (lotada|esgotada)|limite de chamadas|too many/.test(t)) return 'rate-429';
+  if (/api key not valid|invalid api key|incorrect api key|\b401\b|\b403\b|unauthorized|forbidden|autentica|chave recusada/.test(t)) return 'auth';
+  if (/cors|failed to fetch|network error|load failed|não respondeu do navegador|erro de rede|falha de rede|sem conexão/.test(t)) return 'rede-cors';
+  if (/timeout|timed out|tempo esgotado|demorou demais|\babort/.test(t)) return 'timeout';
+  if (/\b5\d\d\b|server error|internal error/.test(t)) return 'servidor-5xx';
+  if (/repetiu o anterior|anti-eco|eco detectado|parou por eco/.test(t)) return 'eco';
+  if (/teto de .* atingido|fora pelo teto/.test(t)) return 'teto';
+  if (/\bfalhou\b|\bfalha\b|\berro\b|\berror\b|\bfailed\b/.test(t)) return 'desconhecido';
+  if (/não cumprida|respondeu vazio|resposta vazia|recusad[ao]\b|fora desta rodada|\bfaltante\b|não deu pra|fora por erro|batch sem formato/.test(t)) return 'desconhecido';
+  if (/não (ligou|salvou|carregou|abriu|achei|devolveu|respondeu)\b/.test(t)) return 'desconhecido';
+  return 'sem-erro';
+}
+// Classifica o ÚLTIMO erro do log pela régua única. Conversa
+// (humano/IA falando erro) nunca conta.
 export function classificarErro(log = []) {
-  const msgs = (Array.isArray(log) ? log : []).filter((m) => m && m.kind === 'sistema');
+  const msgs = (Array.isArray(log) ? log : []).filter(ehMensagemSistema);
   for (let i = msgs.length - 1; i >= 0; i--) {
-    const t = String(msgs[i].text || '').toLowerCase();
-    if (/high demand|alta demanda|overloaded/.test(t)) return 'alta-demanda';
-    if (/saldo esgotado|insufficient|sem créditos|sem creditos|billing|no credits/.test(t)) return 'billing';
-    if (/429|rate.?limit|quota|limite de chamadas|too many/.test(t)) return 'rate-429';
-    if (/api key not valid|invalid api key|\b401\b|\b403\b|unauthorized|forbidden|autentica/.test(t)) return 'auth';
-    if (/cors|failed to fetch|network|rede|load failed/.test(t)) return 'rede-cors';
-    if (/timeout|timed out|demorou|abort/.test(t)) return 'timeout';
-    if (/\b5\d\d\b|server error|internal error/.test(t)) return 'servidor-5xx';
-    if (/eco|repetiu o anterior/.test(t)) return 'eco';
-    if (/teto de .* atingido/.test(t)) return 'teto';
-    if (/parado por você|parar pedido/.test(t)) return 'parado-pessoa';
-    if (/erro|falha|falhou|error|fail/.test(t)) return 'desconhecido';
+    const classe = classificarMensagemSistema(msgs[i].text);
+    if (classe !== 'sem-erro') return classe;
   }
   return 'sem-erro';
 }
@@ -152,7 +174,7 @@ function errosDoLog(log = []) {
   const msgs = Array.isArray(log) ? log : [];
   const porClasse = {}; let ultimoTurno = 0;
   msgs.forEach((m, i) => {
-    if (!m || m.kind !== 'sistema') return;
+    if (!ehMensagemSistema(m)) return;
     const classe = classificarErro([m]);
     if (classe !== 'sem-erro') { porClasse[classe] = Math.min(99, (porClasse[classe] || 0) + 1); ultimoTurno = i + 1; }
   });
@@ -228,7 +250,7 @@ export function iniciarHeatmap({ doc = globalThis.document, win = globalThis.win
 // Qualquer campo fora da lista (chave, assunto, conversa, nome,
 // texto livre) é descartado aqui, antes de ticket/benchmark.
 export function coletarDiagnostico({
-  versao = '', modulos = {}, etapa = 'desconhecida', log = [], sessao = null,
+  versao = '', modulos = {}, etapa = 'desconhecida', log = [], sessao = null, sessaoAtual = true,
   provedores = [], modelos = [], userAgent = '', larguraTela = null, deviceMemory = null,
   idioma = '', restrito = false, benchOptin = false, agoraMs = null, heatmap = null,
 } = {}) {
@@ -244,7 +266,12 @@ export function coletarDiagnostico({
     modulos: mods,
     etapa: umDe(etapa, DIAG_ETAPAS, 'desconhecida'),
     erro: classificarErro(log),
-    parada: classificarParada(s?.parada || '', !!s),
+    // labs162 (ticket #8): parada só vale se for da sessão atual.
+    // Abertura sem chamada nova, ou sessão guardada de outra
+    // abertura (sessaoAtual=false, marca do chat.js), não herda a
+    // parada velha — diz sem-sessao, sem fingir que parou agora.
+    parada: (sessaoAtual === false || etapa === 'abertura')
+      ? 'sem-sessao' : classificarParada(s?.parada || '', !!s),
     mensagens: conta(Array.isArray(log) ? log.length : 0),
     rodadas: conta(s?.rodadas, 99),
     planejadas: conta(s?.planejadas, 99),
@@ -259,7 +286,7 @@ export function coletarDiagnostico({
     errosPorClasse: errosDoLog(log).porClasse,
     ultimoErroTurno: conta(errosDoLog(log).ultimoTurno),
     conclusao: conclusaoOk(s?.conclusao),
-    disparadores: conta((Array.isArray(log) ? log : []).filter((m) => m && m.kind === 'sistema' && /disparador/i.test(String(m.text || ''))).length, 99),
+    disparadores: conta((Array.isArray(log) ? log : []).filter((m) => ehMensagemSistema(m) && /disparador/i.test(String(m.text || ''))).length, 99),
     duracaoSessao: faixaDuracao(duracaoMs),
     tela: faixaTela(larguraTela),
     memoria: faixaMemoria(deviceMemory),
