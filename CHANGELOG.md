@@ -1,3 +1,8 @@
+## labs155 — 15/12/2026 — diagnóstico do ticket só acusa erro real do sistema
+
+- PT: validações sem fichinha do repasse dos tickets: abertura/conversa normal falando a palavra erro virava ERR_CHAT_LOG no diagnóstico (falso positivo, ticket #8 logs=2). Agora só mensagem do sistema que anuncia falha conta; erro real continua ERR_CHAT_LOG. Mock vermelho→verde; campo no Moto G15 NÃO PROVADO. Tickets #1–#10 abertos, nenhum fechado sem campo e palavra de Gustavo. AGPL sem venda.
+- EN: ticket diagnostics no longer flag normal conversation mentioning the word error; only real system failure messages count. Cold field NOT PROVED.
+
 ## labs154 — 15/12/2026 — substituta nunca com a mesma chave de outra posição
 
 - PT: falha de campo da labs150 (mesma chave em duas posições) ainda entrava pela substituta: a formação barrava, mas a escolha da substituta só barrava a duplicada de quem falhou. Agora substituta com a mesma chave de outra titular fica fora, mesmo escolhida como reserva; sem reserva de chave livre a posição fica faltante declarada, sem fingir fala. Benchmark também não renomeia apelido novo com a mesma chave de quem já chamou ou já está nomeada. Mock vermelho→verde sem rede; campo no Moto G15 NÃO PROVADO. Tickets #8, #9 e #10 abertos. AGPL sem venda.
