@@ -1,4 +1,9 @@
-## labs163 candidata — 2026-12-16 (NÃO PUBLICADA nesta preparação)
+## labs164 — 2026-12-16 — ticket #130: modelo SambaNova salvo migra para a lista do relay
+
+- PT: o ticket #130 do Tradutor (campo v1.1.331) mostrou desencontro de listas: modelo SambaNova antigo fora da lista do relay tomava 400 antes de chegar à SambaNova. Na Sala, `completarAgenteAutomatico` agora migra modelo salvo fora da lista do relay para `gpt-oss-120b`; modelo atual da lista fica como está. Relay deployado no Cloudflare em 2026-12-16 com `Access-Control-Expose-Headers` (Retry-After/x-ratelimit), testado sem chave real: OPTIONS 204, modelo antigo 400, `gpt-oss-120b` com chave falsa 401 upstream. Teste `tests/ticket130-sambanova-modelo-salvo.test.mjs` vermelho→verde. Rollback labs163 commit `7d79d0e09b2d89b46e1354444b6d7a2592d3bc3e`. Tickets ao vivo: 10 Sala (mais novo #10), 72 Tradutor (mais novo #130, aberto), 0 carrodogolpe; nenhum fechado. Campo frio Moto G15 NÃO PROVADO.
+- EN: saved SambaNova model outside the relay allowlist now migrates to `gpt-oss-120b` (Tradutor ticket #130); current models stay. Relay deployed and probed without a real key. Rollback labs163. Cold field NOT PROVED; no ticket closed.
+
+## labs163 — 2026-12-16 (publicada)
 
 - PT: acumulado local auditado: `qualidade.js` sincronizado com o Tradutor, relay SambaNova repassando status/`Retry-After`/`x-ratelimit-*` com `Access-Control-Expose-Headers` no código (deploy do Worker NÃO feito), regressão da prova/fila de leitura da Qwen, créditos de todas as participantes e `.gitignore` barrando backups locais. Rollback da publicada labs162: commit `06ee65b1321a4044e598fd18525e8b8ae3c0bff8`. Tickets conferidos: Sala 10 abertos (mais novo #10), Tradutor 71 (mais novo #129), carrodogolpe 0; nenhum fechado. Campo frio Moto G15 NÃO PROVADO. Pacotes desktop seguem `1.0.0+labs39` antigos e não foram remontados nesta candidata web. Mythic/Sala 2 local não entra nesta publicação.
 

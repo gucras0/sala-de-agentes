@@ -2,10 +2,10 @@
 
 ## Estado atual — 2026-12-16 America/Sao_Paulo (esta seção manda; abaixo é histórico)
 
-- **Tradutor candidata v1.1.331 NÃO PUBLICADA** — publicada segue v1.1.330 commit `3f63cfe45e9cb0d1016a31a667f1f23b453f5a24` (rollback da candidata).
-- **Sala candidata `labs163` NÃO PUBLICADA** — publicada segue labs162 commit `06ee65b1321a4044e598fd18525e8b8ae3c0bff8` (rollback da candidata). Rodapé local marca labs163; sha256 local de `assets/chat.js`: `8189c4e3ea2fb4d66acf3fc90fb35f4db3fa48c74b5dc660d9547468aa15b58f`. Relay SambaNova corrigido no código, deploy do Worker NÃO feito.
+- **Tradutor v1.1.332 nesta publicação** (rollback v1.1.331 `ffd9988e4bfd4b78f1ff65764ddb54794dd07165`): correção do ticket #130, modelos SambaNova alinhados à lista exata do relay e modelo salvo fora da lista migrando antes do fetch. Campo da correção NÃO PROVADO; ticket #130 aberto.
+- **Sala `labs164` nesta publicação** (rollback labs163 `7d79d0e09b2d89b46e1354444b6d7a2592d3bc3e`): migração de modelo SambaNova salvo fora da lista do relay para `gpt-oss-120b` em `completarAgenteAutomatico` (ticket #130 do Tradutor; modelo atual fica). sha256 local de `assets/chat.js`: `3d6b302be9484ceb8099e421ff24d749b2b8df72dee0b23fa8f1bd8594fa3e1c`. Relay SambaNova deployado no Cloudflare em 2026-12-16 e testado sem chave real (preflight 204, modelo antigo 400, `gpt-oss-120b` 401 só pela chave falsa). Tickets ao vivo: 72 Tradutor (mais novo #130), 10 Sala (mais novo #10), 0 carrodogolpe; nenhum fechado. Campo frio Moto G15 NÃO PROVADO.
 - **GitHub Actions:** os dois repositórios têm `.github/workflows/ci.yml` rodando em push/pull_request (`node ci-local.mjs`; Tradutor com `npm ci` antes). O conector GitHub desta sessão não expõe ferramenta de Actions, então execução/resultado da suíte no Actions segue **NÃO VERIFICADO** — workflow existir não prova suíte verde. Suíte inteira local rodada em 2026-12-16: ver resultado bruto publicado.
-- **Campo Moto G15: NÃO PROVADO** para v1.1.330/labs162 publicadas e candidatas v1.1.331/labs163. Tickets 71 Tradutor (mais novo #129) / 10 Sala (mais novo #10) / 0 carrodogolpe, nenhum fechado sem campo e palavra do Gustavo.
+- **Campo Moto G15:** v1.1.331 testada pelo Gustavo em 2026-12-16 e falhou no ticket #130 (SambaNova modelo fora da lista do relay); correção publicada em v1.1.332/labs164, aguarda novo campo. Tickets Tradutor (mais novo #130, aberto) / 10 Sala (mais novo #10) / 0 carrodogolpe, nenhum fechado sem campo e palavra do Gustavo.
 - Registros antigos abaixo (1.1.248, 1.1.300, labs137 etc.) são histórico e não descrevem o estado atual.
 
 ---

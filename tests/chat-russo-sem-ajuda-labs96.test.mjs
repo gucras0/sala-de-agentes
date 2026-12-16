@@ -9,8 +9,9 @@ assert(ru['🔑 Tutorial de chave de cada madame — grátis, trial ou paga, sem
 // demo começa ao tocar; estado vazio compacto
 assert(chat.includes("scrollIntoView({block:'start'});demoPlay()"));
 assert(html.includes('#chatlog:has(#estado-vazio){height:auto'));
-// rede lenta/save-data: sem música nem contador (dados e som surpresa)
-assert(chat.includes('cn.saveData')&&vis.includes('cn.saveData'));
+// decisão Gustavo 16/12: música sempre funcionando (sem freio
+// save-data); contador de visitas segue respeitando save-data
+assert(!chat.includes('cn.saveData')&&vis.includes('cn.saveData'));
 // offline: i18n do chat no pré-cache; seletor de língua legível sem dicionário
 assert(sw.includes('i18n-chat.js?v=${VERSION}'));
 assert(i18n.includes('Язык'));
