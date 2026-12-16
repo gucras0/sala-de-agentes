@@ -1,3 +1,8 @@
+## labs158 — 16/12/2026 — auditoria comportamental da labs157
+
+- PT: prévia e envio do ticket agora montam o corpo pelo mesmo caminho (antes a prévia omitia userAgent e pendentes e divergia); aviso ⚠️ não vira ERR_CHAT_LOG e posição faltante/não deu pra acusam; download da madame local sem espaço medido não baixa nenhum byte; service worker não força skipWaiting no install — versão nova ativa só quando a página parada pede, sem interromper conversa. Mesma chave de substituta conferida por teste comportamental, já barrada. Mock vermelho→verde; suíte inteira NÃO rodada; campo NÃO PROVADO. Nenhum ticket fechado.
+- EN: ticket preview and send now share one body builder; warnings no longer flag ERR_CHAT_LOG while real missing-position failures do; local-model download requires measured free space; service worker no longer force-activates during a conversation. Cold field NOT PROVED.
+
 ## labs157 — 16/12/2026 — prévia do ticket igual ao envio
 
 - PT: prévia omitia diag e sinais que o envio incluía; agora prévia e envio usam o mesmo diagnóstico e sinais do log, sem chave nem conversa. Mock vermelho→verde; campo NÃO PROVADO. Nenhum ticket fechado.

@@ -1,5 +1,14 @@
 # STATUS — local × publicada × campo (Sala de Agentes e Tradutor)
 
+## Estado atual — 2026-12-16 America/Sao_Paulo (esta seção manda; abaixo é histórico)
+
+- **Tradutor v1.1.313** — repositório `gucras0/Tradutor-ccxp-pax-tokyogameshow-vibecods`, commit `f59fed43fa2c861d91f20bff392cce07074124cc`, rollback v1.1.312 `334c642ae4d81973b8a920eaf43a1d2add4a1940`. `package.json` e `APP_VERSION` em `assets/basico.js` marcam 1.1.313; sha256 local de `assets/basico.js`: `f0b0761243a1f513275ec4548f06c5977101990f1eecd12303890a57c75f3b00`.
+- **Sala labs158** (auditoria comportamental; commit desta rodada, rollback labs157 `05fd18575badbb952ef7c383eef8aab7f08b3cb1`) — antes labs157 — repositório **separado** `gucras0/sala-de-agentes` (não é o repositório do Tradutor; procurar `labs157` no Tradutor não encontra nada, e isso é o esperado), commit `05fd18575badbb952ef7c383eef8aab7f08b3cb1`, rollback labs156 `f06010e22825ddcd86b87862ac1a9366f71aaec8`. Rodapé de `chat.html` marca labs158; sha256 local de `assets/chat.js`: `f44d8a78b62c998e26f95c6b8bdf290b0942aac6e2ac300732ef4a7c5bc2857e`.
+- **GitHub Actions:** os dois repositórios têm `.github/workflows/ci.yml` rodando em push/pull_request (`node ci-local.mjs`; Tradutor com `npm ci` antes). O conector GitHub desta sessão não expõe ferramenta de Actions, então execução/resultado da suíte no Actions segue **NÃO VERIFICADO** — workflow existir não prova suíte verde. Suíte inteira local também NÃO rodada nesta rodada; só testes vizinhos nomeados nos pacotes.
+- **Campo Moto G15: NÃO PROVADO** para v1.1.313 e labs157. Tickets 64 Tradutor / 10 Sala / 0 carrodogolpe, nenhum fechado sem campo e palavra do Gustavo.
+- Registros antigos abaixo (1.1.248, 1.1.300, labs137 etc.) são histórico e não descrevem o estado atual.
+
+---
 Versão: 1
 Atualizado: 2026-12-12 America/Sao_Paulo (frente Sala labs143; fetch da versão publicada pendente)
 Responsável pela decisão: Gustavo. Nenhuma IA manda parar o projeto.

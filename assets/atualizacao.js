@@ -30,6 +30,13 @@ export function vigiarAtualizacao(){
   let recarregou=false;
   const recarregar=()=>{ if(recarregou)return; recarregou=true;
     try{guardarRascunho();}catch{} location.reload(); };
+  // labs158: SW novo espera; página parada pede ativação e recarrega
+  // quando ele assume. Conversando, só o botão do aviso faz isso.
+  let workerNovo=null;
+  const ativarERecarregar=()=>{ if(!workerNovo){recarregar();return;}
+    navigator.serviceWorker.addEventListener('controllerchange',recarregar,{once:true});
+    workerNovo.postMessage({tipo:'ativar-versao-nova'});
+    setTimeout(recarregar,3000); };
   const avisar=()=>{
     if(document.getElementById('nova-versao'))return;
     const barra=document.createElement('div'); barra.id='nova-versao';
@@ -39,7 +46,7 @@ export function vigiarAtualizacao(){
     const b=document.createElement('button'); b.type='button';
     b.textContent='🔄 Atualizar agora';
     b.style.cssText='min-height:56px;font-size:1em;padding:12px 20px;border-radius:12px;border:0;background:#fff;color:#14532d;font-weight:900';
-    b.onclick=recarregar; barra.append(b); document.body.append(barra);
+    b.onclick=ativarERecarregar; barra.append(b); document.body.append(barra);
   };
   const aoInstalar=reg=>{
     const novo=reg.installing; if(!novo)return;
@@ -47,12 +54,15 @@ export function vigiarAtualizacao(){
       if(novo.state!=='installed'||!navigator.serviceWorker.controller)return;
       // Conversa rodando não é interrompida: aviso com botão.
       // Parado, atualiza sozinho uma vez.
-      if(deveRecarregarSozinho({temControlador:true,conversando:!!window.__salaConversando,jaRecarregou:recarregou}))recarregar();
+      workerNovo=novo;
+      if(deveRecarregarSozinho({temControlador:true,conversando:!!window.__salaConversando,jaRecarregou:recarregou}))ativarERecarregar();
       else avisar();
     });
   };
   navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{
-    if(reg.waiting&&navigator.serviceWorker.controller)avisar();
+    if(reg.waiting&&navigator.serviceWorker.controller){workerNovo=reg.waiting;
+      if(deveRecarregarSozinho({temControlador:true,conversando:!!window.__salaConversando,jaRecarregou:recarregou}))ativarERecarregar();
+      else avisar();}
     reg.addEventListener('updatefound',()=>aoInstalar(reg));
     const checar=()=>reg.update().catch(()=>{});
     checar();

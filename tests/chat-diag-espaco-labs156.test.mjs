@@ -18,4 +18,4 @@ assert.equal(espacoParaDownload({usage:900_000_000,quota:1_000_000_000},880).cab
 assert.equal(espacoParaDownload({usage:100_000_000,quota:2_000_000_000},210).cabe,true);
 assert.equal(espacoParaDownload(null,210).cabe,null); // não medido, não inventa
 assert.match(textoConfirmacaoDownload('smollm2-360m'),/mesmo espaço|origem/i);
-console.log('chat-diag-espaco-labs156 ok');
+console.log('chat-diag-espaco-labs158 ok');

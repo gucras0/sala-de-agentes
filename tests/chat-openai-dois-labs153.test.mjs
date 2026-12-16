@@ -1,4 +1,4 @@
-// labs156: Gustavo mandou pôr os dois modelos OpenAI visíveis e
+// labs158: Gustavo mandou pôr os dois modelos OpenAI visíveis e
 // nomeados — Astra atual padrão e Luna opção barata. Docs oficiais
 // OpenAI conferidas em 15/12/2026: gpt-6.3-astra US$ 8/US$ 40 por
 // 1M tokens; gpt-6-luna US$ 0,10/US$ 0,50; os dois sem nível grátis
@@ -47,4 +47,4 @@ assert.ok(!/gpt-6\.2-astra/.test(html), 'Astra velho não fica como atual na tel
 // Confirmação da conversa inclui o aviso antes de gastar.
 const chat = readFileSync(new URL('../assets/chat.js', import.meta.url), 'utf8');
 assert.match(chat, /avisoOpenAIConfirmacao\(/, 'aviso entra na confirmação');
-console.log('chat-openai-dois-labs156 ok');
+console.log('chat-openai-dois-labs158 ok');

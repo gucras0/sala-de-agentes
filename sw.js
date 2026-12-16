@@ -2,7 +2,7 @@
 // compara os bytes de sw.js a cada abertura; mudou a versão aqui,
 // ele instala o worker novo sozinho. Registro com ?v=<velha> fazia a
 // página velha procurar só o worker velho, pra sempre.
-const VERSION='labs157';
+const VERSION='labs158';
 const V=`sala-agentes-${VERSION}`;
 // Pré-cache só do caminho crítico da tela única. Antes eram
 // os 37 dicionários (~400 KB) + todos os módulos na instalação,
@@ -13,7 +13,11 @@ const V=`sala-agentes-${VERSION}`;
 const CORE=['./','index.html','chat.html','manifest.webmanifest',`assets/boot-botoes.js?v=${VERSION}`,`assets/chat.js?v=${VERSION}`,`assets/fichinhas.js?v=${VERSION}`,`assets/i18n-chat.js?v=${VERSION}`,`assets/atualizacao.js?v=${VERSION}`,`assets/app.css?v=${VERSION}`,`assets/app.js?v=${VERSION}`,`assets/escola.js?v=${VERSION}`,`assets/swarm-army.js?v=${VERSION}`,`assets/madame-local.js?v=${VERSION}`,`assets/madame-local-worker.js?v=${VERSION}`,`assets/i18n/pt.json?v=${VERSION}`,`assets/i18n/en.json?v=${VERSION}`];
 // allSettled + cache.add por arquivo: um 404 não derruba a instalação
 // inteira (addAll é tudo ou nada).
-self.addEventListener('install',e=>{e.waitUntil?.(caches.open(V).then(c=>Promise.allSettled(CORE.map(url=>c.add(url)))).then(()=>self.skipWaiting()));});
+// labs158: install NÃO força skipWaiting — versão nova não ativa no
+// meio de conversa rodando nem apaga cache da versão em uso. A página
+// pede ativação por mensagem quando parada (atualizacao.js).
+self.addEventListener('install',e=>{e.waitUntil?.(caches.open(V).then(c=>Promise.allSettled(CORE.map(url=>c.add(url)))));});
+self.addEventListener('message',e=>{if(e.data&&e.data.tipo==='ativar-versao-nova')self.skipWaiting();});
 // Activate só apaga cache com o prefixo deste app: Sala e Tradutor
 // moram na mesma origem (gucras0.github.io) e dividem o CacheStorage
 // — sem o filtro, um derrubava o offline do outro a cada versão.
