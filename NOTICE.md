@@ -46,3 +46,14 @@ aparelho, 1x por sessão, opt-out neste aparelho) e benchmark da
 página opt-in desligado por padrão. Do Not Track/Global Privacy
 Control desligam sempre. Sem nome, chave, conversa ou IP guardado
 pela Sala nesses contadores.
+
+## Créditos
+
+Pessoas e IAs que auditaram ou ajudaram estão citadas em
+[CREDITS.md](CREDITS.md), incluindo Qwen, Google/Gemini,
+Perplexity e GitHub Copilot. Citar não transfere decisão do
+Gustavo nem prova de campo.
+
+## Manifesto Rubik's Cube Human Rights
+
+O manifesto ético do projeto está em [LICENCA-RUBIK.md](LICENCA-RUBIK.md): princípio da necessidade, ticket que aprende com consentimento, não incomodar, cláusula anticartel e autoria citada. É anexo ético; não substitui a AGPL-3.0-or-later nem licenças de terceiros e não acrescenta restrição da Seção 7/10.

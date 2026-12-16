@@ -10,7 +10,7 @@ só local (`127.0.0.1:8766`): offline, sem depender do GitHub Pages, chave de
 IA só na aba. Pacotes vão em base64 no repo (envio só aceita texto), cada um
 com `SHA256SUMS`.
 
-**Versão uniforme `labs39`:** site, pacotes desktop, plugin Minecraft, mod Minetest/Luanti e replay estão todos na mesma versão `labs39` — o pacote publicado é o site atual, sem snapshot antigo.
+**Pacotes desktop antigos `labs39`:** não são a candidata web labs163 nem a publicada labs162; não foram remontados nesta preparação. Plugin Minecraft, mod Minetest/Luanti e replay também seguem snapshot antigo até prova própria.
 
 Remontar do código-fonte: `python3 desktop/build-desktop.py`
 (Windows/macOS), `python3 linux/build-deb.py` (Linux `.deb`) e

@@ -26,6 +26,12 @@ function corsHeaders(origem) {
     'Access-Control-Allow-Methods': 'POST, OPTIONS',
     'Access-Control-Allow-Headers': 'Authorization, Content-Type',
     'Access-Control-Max-Age': '86400',
+    // LIC-307 (Google 16): sem Expose-Headers o navegador
+    // esconde Retry-After/x-ratelimit do JS e a espera vira cega.
+    'Access-Control-Expose-Headers':
+      'Retry-After, x-ratelimit-remaining-requests, ' +
+      'x-ratelimit-remaining-tokens, x-ratelimit-reset-requests, ' +
+      'x-ratelimit-reset, x-ratelimit-remaining',
     'Vary': 'Origin',
   };
 }
@@ -85,13 +91,20 @@ export async function handleSambaNovaRelay(request, fetchImpl = fetch) {
     body: JSON.stringify(limpo),
   });
   const textoResposta = await upstream.text();
+  const headers = {
+    'Content-Type': upstream.headers.get('Content-Type') || 'application/json',
+    ...corsHeaders(origem),
+  };
+  // Repassa espera/limite do upstream (inclusive 429/5xx) p/ o
+  // cliente ler via Expose-Headers; nada de chave/texto logado.
+  for (const nome of ['Retry-After', 'x-ratelimit-remaining-requests',
+    'x-ratelimit-remaining-tokens', 'x-ratelimit-reset-requests',
+    'x-ratelimit-reset', 'x-ratelimit-remaining']) {
+    const valor = upstream.headers.get(nome);
+    if (valor) headers[nome] = valor;
+  }
   return new Response(textoResposta, {
-    status: upstream.status,
-    headers: {
-      'Content-Type': upstream.headers.get('Content-Type') || 'application/json',
-      ...corsHeaders(origem),
-    },
-  });
+    status: upstream.status, headers });
 }
 
 export default {

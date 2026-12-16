@@ -2,10 +2,10 @@
 
 ## Estado atual — 2026-12-16 America/Sao_Paulo (esta seção manda; abaixo é histórico)
 
-- **Tradutor v1.1.315** — suíte inteira verde local; rollback v1.1.314 `efa243a896e1cda04306abe12739a1d327970857`.
-- **Sala `labs162`** — correções 1–3 da triagem dos tickets (uma régua só de erro, sinal errosDesconhecidos, parada só da sessão atual); rollback labs161 `7577f28451ad0a30af43f6ec9305e8c4b007279c`. Rodapé marca labs162; sha256 local de `assets/chat.js`: `51257f60a4ed599382c176bc6db29a9317a2e3023ecda1d2ca6b98b5f9935faf`.
+- **Tradutor candidata v1.1.331 NÃO PUBLICADA** — publicada segue v1.1.330 commit `3f63cfe45e9cb0d1016a31a667f1f23b453f5a24` (rollback da candidata).
+- **Sala candidata `labs163` NÃO PUBLICADA** — publicada segue labs162 commit `06ee65b1321a4044e598fd18525e8b8ae3c0bff8` (rollback da candidata). Rodapé local marca labs163; sha256 local de `assets/chat.js`: `8189c4e3ea2fb4d66acf3fc90fb35f4db3fa48c74b5dc660d9547468aa15b58f`. Relay SambaNova corrigido no código, deploy do Worker NÃO feito.
 - **GitHub Actions:** os dois repositórios têm `.github/workflows/ci.yml` rodando em push/pull_request (`node ci-local.mjs`; Tradutor com `npm ci` antes). O conector GitHub desta sessão não expõe ferramenta de Actions, então execução/resultado da suíte no Actions segue **NÃO VERIFICADO** — workflow existir não prova suíte verde. Suíte inteira local rodada em 2026-12-16: ver resultado bruto publicado.
-- **Campo Moto G15: NÃO PROVADO** para v1.1.315 e labs162. Tickets 64 Tradutor / 10 Sala / 0 carrodogolpe, nenhum fechado sem campo e palavra do Gustavo.
+- **Campo Moto G15: NÃO PROVADO** para v1.1.330/labs162 publicadas e candidatas v1.1.331/labs163. Tickets 71 Tradutor (mais novo #129) / 10 Sala (mais novo #10) / 0 carrodogolpe, nenhum fechado sem campo e palavra do Gustavo.
 - Registros antigos abaixo (1.1.248, 1.1.300, labs137 etc.) são histórico e não descrevem o estado atual.
 
 ---

@@ -99,6 +99,7 @@ const appSrc = readFileSync(new URL('../assets/app.js', import.meta.url), 'utf8'
 assert.ok(appSrc.includes("atualizacao.js?v=labs"), 'vigia de atualização labs102');
 // Contador de visitas intocado nesta versão (decisão do Gustavo).
 const visitas = readFileSync(new URL('../assets/visitas.js', import.meta.url), 'utf8');
-assert.ok(html.includes('contadorVisitas("sala"') && visitas.length > 0);
+const bootVisitas = readFileSync(new URL('../assets/boot-visitas.js', import.meta.url), 'utf8');
+assert.ok(bootVisitas.includes("contadorVisitas('sala'") && visitas.length > 0);
 
 console.log('ticket-direto-github-labs102.test OK');

@@ -1,4 +1,4 @@
-// Auditoria labs156 (tickets #8/#9/#10): a formação já barra a
+// Auditoria labs158 (tickets #8/#9/#10): a formação já barra a
 // mesma chave em duas posições, mas a substituta só era barrada
 // contra quem falhou. Reserva com a mesma chave de OUTRA titular
 // entrava na posição que falhou: mesma chave em duas posições,

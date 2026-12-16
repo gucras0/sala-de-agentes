@@ -46,7 +46,7 @@ step('fonte única: rodapé/README sem versão velha como atual', () => {
   if (rodape.length !== 1 || rodape[0] !== v)
     throw new Error(`rodapé chat.html ${rodape.join(',')||'ausente'} != sw ${v}`);
   if (!chat.includes('Versão estável ' + v + '.'))
-    throw new Error('chat.html sem "Versão estável ' + v + '"');
+    throw new Error('chat.html sem "Versão estável ' + v + '."');
   // Guard Google item1: qualquer labsN divergente no chat.html
   // (ex. labs108 residual) barra; histórico fora dele não entra.
   const labsDivergentes=[...chat.matchAll(/\b(labs\d+)\b/g)].map(m=>m[1]).filter(x=>x!==v);
@@ -96,7 +96,7 @@ step('soberania: fetch só no ponto único', () => {
 // (e sem atualizar os dois hashes), o CI barra.
 step('qualidade.js idêntico nos dois repos (sha256)', () => {
   const sha = createHash('sha256').update(readFileSync('assets/qualidade.js')).digest('hex');
-  if (sha !== '5424776833f409d7f8069d9aaccb6e829d363e047381541613bbfa919f29adb3') throw new Error('qualidade.js divergiu: ' + sha);
+  if (sha !== 'd3f8dbb05407d2048195377f2346427ddc0276e1d4b9f862e2b09afe188e8fd5') throw new Error('qualidade.js divergiu: ' + sha);
 });
 
 step('workflow presente (sobe pela interface do GitHub)', () => {

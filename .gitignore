@@ -5,3 +5,8 @@
 .DS_Store
 *.log
 node_modules/
+
+# Backups locais e metadados de sincronização — nunca publicar
+*.bak*
+*.muse-github-snapshot-sync.json
+*.muse-github-snapshot-sync.json.tmp-*
