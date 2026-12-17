@@ -324,7 +324,7 @@ export function registrarChamadaComCap(store,grupo,{capDia=CAP_DIA_PADRAO,capJan
         [PENDENTES_KEY,'[]']])
       store.setItem(chave,store.getItem(chave)??padrao);
   }catch{throw naoSalvou();}
-  const pendenteId=(globalThis.crypto?.randomUUID?.()||(agora.getTime()+'-'+Math.random().toString(36).slice(2)));
+  const pendenteId=(globalThis.crypto?.randomUUID?.()||(agora.getTime()+'-'+globalThis.crypto.getRandomValues(new Uint32Array(1))[0].toString(36)));
   registrarChamadaDia(store,agora);
   const bolso=registrarChamadaBolso(store,grupo,agora);
   const cjEf=capJanela==null?Infinity:Math.max(0,+capJanela||0);
