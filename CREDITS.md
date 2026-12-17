@@ -14,7 +14,11 @@ decisão, autoria do produto nem responsabilidade de campo a elas.
 - DeepSeek/Madame Dixie, auditorias e scaffold.
 - NVIDIA Nemotron, auditorias e método de inputs.
 - Claude Code, revisão e experimento quântico/clássico.
+- Sonnet, entrou na dança por ordem do Gustavo em 17/12/2026.
 - Grok e Hayaku, auditorias pontuais registradas.
+- ruvnet/ruflo (MIT): projeto lido para comparação de topologia,
+  checkpoint anti-deriva, memória e roteamento; ideia geral
+  reimplementada com código próprio, nenhum código copiado.
 - OpenBookTranslation, bilingual_book_maker e Dusk Translate:
   projetos lidos para comparação; licenças e limites em
   `https://github.com/gucras0/Tradutor-ccxp-pax-tokyogameshow-vibecods` (repositório do Tradutor).
