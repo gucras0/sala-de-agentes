@@ -26,7 +26,7 @@
 
 export const DIAG_PLUGIN_KEY = 'sala-diag-plugin';
 export const DIAG_ETAPAS = ['abertura', 'conversa', 'benchmark', 'sumarizadora', 'demo', 'ticket', 'desconhecida'];
-export const DIAG_ERROS = ['sem-erro', 'auth', 'rate-429', 'rede-cors', 'timeout', 'servidor-5xx', 'eco', 'teto', 'alta-demanda', 'billing', 'parado-pessoa', 'conclusao', 'desconhecido'];
+export const DIAG_ERROS = ['sem-erro', 'auth', 'rate-429', 'rede-cors', 'timeout', 'servidor-5xx', 'eco', 'teto', 'alta-demanda', 'billing', 'parado-pessoa', 'conclusao', 'formacao-incompleta', 'modelo-invalido', 'desconhecido'];
 export const DIAG_PARADAS = ['conversando', 'rodadas-completas', 'teto', 'anti-eco', 'parado-pessoa', 'conclusao', 'sem-sessao', 'desconhecida'];
 export const DIAG_TELAS = ['pequena', 'media', 'grande', 'desconhecida'];
 export const DIAG_MEMORIAS = ['ate-2gb', '4gb', '6-8gb', 'mais-8gb', 'desconhecida'];
@@ -103,6 +103,13 @@ export function classificarMensagemSistema(texto = '') {
   if (/parado por você|parar pedido|cancelado por você/.test(t)) return 'sem-erro'; // parada da pessoa, não falha; vai no campo parada
   if (/rede local[^.]*\b(aberta|disponível|pronta)\b/.test(t)) return 'sem-erro';
   if (/exige saldo/.test(t) && !/saldo esgotado/.test(t)) return 'sem-erro'; // aviso de saldo, não esgotou
+  // labs165 (varredura 17/12, defeito 5): formação curta com
+  // posições vazias é falha nomeada, não sem-erro/NO_PROOF — a
+  // pessoa clicou porque a conversa saiu incompleta (ticket #10).
+  if (/formação curta|formacao curta/.test(t) && /vazia/.test(t)) return 'formacao-incompleta';
+  // labs165 (defeito 8): 400/404 de modelo tem classe própria;
+  // aviso de modelo digitado fora da lista conferida não acusa.
+  if (/\b(400|404)\b[^.]*\b(model|modelo)\b|\b(model|modelo)\b[^.]*\b(400|404|not found|não existe|nao existe|not supported|não suportado|nao suportado|invalid|inválido|invalido)\b|models\/[^\s]+ is not found/.test(t)) return 'modelo-invalido';
   if (/high demand|alta demanda|overloaded/.test(t)) return 'alta-demanda';
   if (/saldo esgotado|insufficient|sem créditos|sem creditos|billing|no credits/.test(t)) return 'billing';
   if (/\b429\b|rate.?limit|quota|cota (lotada|esgotada)|limite de chamadas|too many/.test(t)) return 'rate-429';
@@ -255,7 +262,14 @@ export function coletarDiagnostico({
   idioma = '', restrito = false, benchOptin = false, agoraMs = null, heatmap = null,
 } = {}) {
   const s = sessao && typeof sessao === 'object' ? sessao : null;
-  const inicio = s?.quando ? Date.parse(s.quando) : NaN;
+  // labs165 (defeito 1): sessão guardada de outra abertura não
+  // empresta número pra esta — atuais zerados, velhos só nomeados
+  // como sessão anterior. Duração/conclusão idem.
+  const atual = sessaoAtual !== false;
+  const sessaoAnterior = (!atual && s && (conta(s.planejadas, 99) || conta(s.teto, 99) || conta(s.chamadas, 99) || conta(s.rodadas, 99)))
+    ? Object.freeze({ rodadas: conta(s.rodadas, 99), planejadas: conta(s.planejadas, 99), teto: conta(s.teto, 99), chamadas: conta(s.chamadas, 99) })
+    : null;
+  const inicio = atual && s?.quando ? Date.parse(s.quando) : NaN;
   const duracaoMs = Number.isFinite(inicio) && Number.isFinite(agoraMs) ? agoraMs - inicio : null;
   const mods = {};
   for (const nome of ['chat', 'escola', 'voxel', 'benchmark', 'sumarizadora', 'diagnostico']) {
@@ -273,10 +287,11 @@ export function coletarDiagnostico({
     parada: (sessaoAtual === false || etapa === 'abertura')
       ? 'sem-sessao' : classificarParada(s?.parada || '', !!s),
     mensagens: conta(Array.isArray(log) ? log.length : 0),
-    rodadas: conta(s?.rodadas, 99),
-    planejadas: conta(s?.planejadas, 99),
-    teto: conta(s?.teto, 99),
-    chamadas: conta(s?.chamadas, 99),
+    rodadas: atual ? conta(s?.rodadas, 99) : 0,
+    planejadas: atual ? conta(s?.planejadas, 99) : 0,
+    teto: atual ? conta(s?.teto, 99) : 0,
+    chamadas: atual ? conta(s?.chamadas, 99) : 0,
+    sessaoAnterior,
     madames: conta(Array.isArray(provedores) ? provedores.length : 0, 99),
     chavesUsadas: conta(Array.isArray(provedores) ? provedores.length : 0, 99),
     provedores: contarProvedores(provedores),
@@ -285,7 +300,7 @@ export function coletarDiagnostico({
     falasIA: conta((Array.isArray(log) ? log : []).filter((m) => m && m.kind === 'ia').length),
     errosPorClasse: errosDoLog(log).porClasse,
     ultimoErroTurno: conta(errosDoLog(log).ultimoTurno),
-    conclusao: conclusaoOk(s?.conclusao),
+    conclusao: atual ? conclusaoOk(s?.conclusao) : 'sem-conclusao',
     disparadores: conta((Array.isArray(log) ? log : []).filter((m) => ehMensagemSistema(m) && /disparador/i.test(String(m.text || ''))).length, 99),
     duracaoSessao: faixaDuracao(duracaoMs),
     tela: faixaTela(larguraTela),
@@ -312,6 +327,7 @@ export function diagLinha(diag) {
     + '|etapa=' + diag.etapa + '|erro=' + diag.erro + '|parada=' + diag.parada
     + '|msgs=' + diag.mensagens + '|rodadas=' + diag.rodadas
     + '|chamadas=' + diag.chamadas + '/' + diag.planejadas + '|teto=' + diag.teto
+    + (diag.sessaoAnterior ? '|sessaoAnterior=' + diag.sessaoAnterior.chamadas + '/' + diag.sessaoAnterior.planejadas + ',teto=' + diag.sessaoAnterior.teto + ',rodadas=' + diag.sessaoAnterior.rodadas : '')
     + '|madames=' + diag.madames + '|chaves=' + (diag.chavesUsadas ?? diag.madames) + (prov ? '|prov=' + prov : '')
     + (Object.keys(diag.modelos || {}).length ? '|modelos=' + Object.entries(diag.modelos).sort().map(([k, v]) => k + '=' + v).join(',') : '')
     + '|perguntas=' + (diag.perguntas ?? 0) + '|falasIA=' + (diag.falasIA ?? 0)
@@ -347,6 +363,10 @@ export function diagHumano(diag) {
       + ' · conclusão ' + (diag.conclusao || 'sem-conclusao') + ' · disparadores ' + (diag.disparadores ?? 0),
     '- Aparelho em faixas: tela ' + diag.tela + ' · memória ' + diag.memoria
       + ' · navegador ' + diag.navegador + ' · sistema ' + diag.so + ' · idioma ' + diag.idioma,
+    ...(diag.sessaoAnterior
+      ? ['- Sessão anterior (não é esta abertura): chamadas ' + diag.sessaoAnterior.chamadas + '/' + diag.sessaoAnterior.planejadas
+        + ' (teto ' + diag.sessaoAnterior.teto + ') · rodadas ' + diag.sessaoAnterior.rodadas]
+      : []),
     '- Sessão: duração ' + diag.duracaoSessao + ' · modo restrito ' + (diag.restrito ? 'ligado' : 'desligado')
       + ' · benchmark agregado ' + (diag.benchOptin ? 'ligado' : 'desligado'),
     ...(Object.keys(diag.heatmap || {}).length

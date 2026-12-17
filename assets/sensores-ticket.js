@@ -4,7 +4,7 @@
 // sem nome, arquivo, livro, trecho, chave, IP, fingerprint ou
 // user-agent. Temperatura: JavaScript não lê a do Android; sem
 // fingir — só PressureObserver onde existir + sinais medidos.
-import { classificarMensagemSistema } from './diagnostico.js?v=labs164';
+import { classificarMensagemSistema } from './diagnostico.js?v=labs165';
 export const TICKET_CATEGORIAS = [
   ['auto', 'Não sei / automático'], ['travou', 'Travou ou fechou'],
   ['ocr', 'Leitura da página escaneada (OCR)'], ['traducao', 'Tradução errada ou parada'],
@@ -65,11 +65,11 @@ function progressoSensor(p = {}) {
 function sinaisSensor(s = {}) {
   const out = {};
   for (const k of ['autoPausas', 'ocrTimeouts', 'longTasks', 'erros429', 'erros5xx',
-    'errosCORS', 'errosAuth', 'errosAltaDemanda', 'errosBilling', 'errosDesconhecidos', 'quotaExcedida']) {
+    'errosCORS', 'errosAuth', 'errosAltaDemanda', 'errosBilling', 'errosDesconhecidos', 'errosFormacaoIncompleta', 'errosModeloInvalido', 'quotaExcedida']) {
     if (s && s[k] !== undefined) out[k] = conta(s[k]);
   }
   out.ultimoSinal = umDe(s?.ultimoSinal,
-    ['nenhum', 'auto-pausa', 'ocr-timeout', 'long-task', 'quota', 'rede', 'provedor', 'alta-demanda', 'desconhecido'],
+    ['nenhum', 'auto-pausa', 'ocr-timeout', 'long-task', 'quota', 'rede', 'provedor', 'alta-demanda', 'formacao-incompleta', 'modelo-invalido', 'desconhecido'],
     'nenhum');
   return out;
 }
@@ -132,8 +132,8 @@ export async function coletarSensores({
     bateria, storage, pressao,
     progresso: progressoSensor(progresso),
     contexto: {
-      etapa: umDe(contexto?.etapa, ['preparo','ocr','traducao','reparo','pdf','sala','desconhecida'], 'desconhecida'),
-      provedor: umDe(contexto?.provedor, ['gemini','openrouter','sambanova','nvidia','claude','openai','deepseek','groq','local','outro','desconhecido'], 'desconhecido'),
+      etapa: umDe(contexto?.etapa, ['preparo','ocr','traducao','reparo','pdf','sala','abertura','conversa','desconhecida'], 'desconhecida'),
+      provedor: umDe(contexto?.provedor, ['gemini','meta','claude','chatgpt','openai','deepseek','mistral','groq','nvidia','openrouter','xai','sambanova','cerebras','telekom','local','outro','desconhecido'], 'desconhecido'),
       modelo: /^[a-z0-9][a-z0-9._/-]{1,60}$/.test(String(contexto?.modelo||'').toLowerCase())
         && !/^(aiza|nvapi|sk-|gsk_|xai-|hf_)/.test(String(contexto.modelo).toLowerCase())
         ? String(contexto.modelo).toLowerCase() : 'desconhecido',
@@ -224,13 +224,19 @@ export function sinaisDoLog(log = '') {
     // sinal fechado contado pela régua única — só contagem, sem
     // texto. Antes desconhecido×3 saía com sinais todos zerados.
     errosDesconhecidos: linhas.filter(l => classificarMensagemSistema(l) === 'desconhecido').length,
+    // labs165 (defeitos 5 e 8): formação curta e modelo inválido
+    // são sinais contados próprios, pela mesma régua única.
+    errosFormacaoIncompleta: linhas.filter(l => classificarMensagemSistema(l) === 'formacao-incompleta').length,
+    errosModeloInvalido: linhas.filter(l => classificarMensagemSistema(l) === 'modelo-invalido').length,
     quotaExcedida: n(/quotaexceeded|quota excedida|armazenamento.*esgotado/i),
   };
   sinais.ultimoSinal = sinais.quotaExcedida ? 'quota'
     : sinais.autoPausas ? 'auto-pausa' : sinais.ocrTimeouts ? 'ocr-timeout'
     : sinais.errosAltaDemanda ? 'alta-demanda'
     : sinais.errosCORS ? 'rede' : (sinais.erros429 || sinais.erros5xx || sinais.errosAuth || sinais.errosBilling)
-      ? 'provedor' : sinais.errosDesconhecidos ? 'desconhecido'
+      ? 'provedor' : sinais.errosModeloInvalido ? 'modelo-invalido'
+      : sinais.errosFormacaoIncompleta ? 'formacao-incompleta'
+      : sinais.errosDesconhecidos ? 'desconhecido'
         : sinais.longTasks ? 'long-task' : 'nenhum';
   return sinais;
 }

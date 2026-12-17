@@ -32,7 +32,7 @@ const conversa=[{author:'gustavo',kind:'humano',text:'falei CORS e saldo esgotad
 assert.equal(sinaisDoLog(conversa).errosCORS,0,'conversa não vira sinal CORS');
 assert.equal(sinaisDoLog(conversa).errosBilling,0);
 assert.equal(sinaisDoLog([{author:'sistema',kind:'sistema',text:'CORS: failed to fetch'}]).errosCORS,1);
-assert.match(chat,/sinaisDoLog\(log\)/,'chat passa log com autor, não texto solto');
+assert.match(chat,/sinaisDoLog\(logTicket\)/,'chat passa recorte do log com autor, não texto solto (labs165: só sessão/abertura atual)');
 
 // 3. prévia = payload enviado, hash íntegro mesmo com log longo
 const logLongo=Array.from({length:200},(_,i)=>({author:'sistema',kind:'sistema',text:'linha '+i+' '+'x'.repeat(80)}));

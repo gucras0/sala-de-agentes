@@ -2,30 +2,30 @@
 // Rede de IA só pelo ponto único (callProvider/assertEgressUrl em
 // escola.js). GitHub: só api.github.com/raw.githubusercontent.com,
 // com o token da pessoa, pra ler arquivo do repo dela.
-import { PROVIDERS, detectProvider, stripProviderHint, callProvider } from './escola.js?v=labs164';
-import { createVoxelWorld, setVoxel, drawVoxels, VOXEL_VIEW_DEFAULT, clampVoxelView, panVoxelView, zoomVoxelViewAt } from './voxel.js?v=labs164';
-import { IRC_TOPIC, IRC_STAFF_CHECKLIST, ircSetupCommands } from './irc.js?v=labs164';
-import { runBenchmark, benchmarkReportMarkdown } from './benchmark-madames.js?v=labs164';
-import { runSummarizer, summaryMarkdown, opcoesSumarizadora, identidadeMadame, marcarResumoAnterior, metricasResumo } from './sumarizadora.js?v=labs164';
-import { NVIDIA_MODELOS, buscarModelosNVIDIA, modeloNVIDIAConferido } from './nvidia-catalogo.js?v=labs164';
-import { coletarSensores, sensoresHumano, sinaisDoLog, TICKET_CATEGORIAS } from './sensores-ticket.js?v=labs164';
-import { coletarDiagnostico, diagHumano, DIAG_PLUGIN_KEY, iniciarHeatmap, obterHeatmap, classificarErro } from './diagnostico.js?v=labs164';
-import { lerZipSala, formatarZipParaMadames, previaZip, ZIP_LIMITES } from './zip-sala.js?v=labs164';
-import { montarPacoteMula, linhaLogMula } from './mula-contexto.js?v=labs164';
-import { registrarLedger } from './ledger-local.js?v=labs164';
-import { decisaoEsperaCota, textoRelogioCota, ateQuandoCotaMorta, textoDuracaoCota, ROTULO_COTA_MORTA } from './espera-cota.js?v=labs164';
-import { PADRAO_ECONOMIA, decisaoNadaMuda, lerOrcamentoDia, textoOrcamentoDia, registrarChamadaComCapSerializado, lerChamadasPendentes, confirmarChamadaPendente, marcarChamadaSolicitada, reconciliarChamadasPendentes, normalizarTexto, palavrasRelevantes } from './fichinhas.js?v=labs164';
-import { instrucaoBatch, escolherBatch } from './batch-rodada.js?v=labs164';
-import { planejarConversa, outraEmpresaLivrePlano } from './planner.js?v=labs164';
-import { executarTentativa } from './executor.js?v=labs164';
-import { criarRecorderDebate } from './recorder.js?v=labs164';
-import { criarTransporteDom } from './transporte.js?v=labs164';
-import { consultarCotaServidor, provedorInformaCota } from './cota-servidor.js?v=labs164';
-import { criarProtocoloBenchmark, registroDebate, guardarRegistroDebate, lerHistoricoDebate, textoResumoDebate, enviarFeedbackAgregado, classificarDesperdicio, impressaoEntrada, BENCH_DEBATE_KEY } from './benchmark-debate.js?v=labs164';
-import { MODELOS_LOCAIS, MODELO_LOCAL_PADRAO, modeloLocalPorId, ehMadameLocal, agenteMadameLocal, detectarWebGPU, pedirPersistenciaCache, textoConfirmacaoDownload, espacoParaDownload, baixarModeloLocalComGate, criarClienteMadameLocal } from './madame-local.js?v=labs164';
-import { REPRISE_KEY } from './reprise.js?v=labs164';
-import { POSICOES_SWARM, formarSwarmArmy, fichaPosicaoSwarm, textoConfirmacaoSwarm, textoConvocacaoMuse, escolherSubstitutaSwarm, escolherSubstitutaBenchmark, linhasForaFormacao, manifestoLinksSwarm, avaliarFalaSwarm, validarPatchSwarm, filaBenchmarkSwarm, extrairCapsulaSwarm, montarPacoteCapsulas, criarFilaLeitura, atualizarFilaLeitura, placarLeitura, PRIORIDADE_FORMACAO, aplicarReforco, resumoReforco, grupoExatoSwarm } from './swarm-army.js?v=labs164';
-export const CHAT_VERSION='labs164';
+import { PROVIDERS, detectProvider, stripProviderHint, callProvider } from './escola.js?v=labs165';
+import { createVoxelWorld, setVoxel, drawVoxels, VOXEL_VIEW_DEFAULT, clampVoxelView, panVoxelView, zoomVoxelViewAt } from './voxel.js?v=labs165';
+import { IRC_TOPIC, IRC_STAFF_CHECKLIST, ircSetupCommands } from './irc.js?v=labs165';
+import { runBenchmark, benchmarkReportMarkdown } from './benchmark-madames.js?v=labs165';
+import { runSummarizer, summaryMarkdown, opcoesSumarizadora, identidadeMadame, marcarResumoAnterior, metricasResumo } from './sumarizadora.js?v=labs165';
+import { NVIDIA_MODELOS, buscarModelosNVIDIA, modeloNVIDIAConferido } from './nvidia-catalogo.js?v=labs165';
+import { coletarSensores, sensoresHumano, sinaisDoLog, TICKET_CATEGORIAS } from './sensores-ticket.js?v=labs165';
+import { coletarDiagnostico, diagHumano, DIAG_PLUGIN_KEY, iniciarHeatmap, obterHeatmap, classificarErro } from './diagnostico.js?v=labs165';
+import { lerZipSala, formatarZipParaMadames, previaZip, ZIP_LIMITES } from './zip-sala.js?v=labs165';
+import { montarPacoteMula, linhaLogMula } from './mula-contexto.js?v=labs165';
+import { registrarLedger } from './ledger-local.js?v=labs165';
+import { decisaoEsperaCota, textoRelogioCota, ateQuandoCotaMorta, textoDuracaoCota, ROTULO_COTA_MORTA } from './espera-cota.js?v=labs165';
+import { PADRAO_ECONOMIA, decisaoNadaMuda, lerOrcamentoDia, textoOrcamentoDia, registrarChamadaComCapSerializado, lerChamadasPendentes, confirmarChamadaPendente, marcarChamadaSolicitada, reconciliarChamadasPendentes, normalizarTexto, palavrasRelevantes } from './fichinhas.js?v=labs165';
+import { instrucaoBatch, escolherBatch } from './batch-rodada.js?v=labs165';
+import { planejarConversa, outraEmpresaLivrePlano } from './planner.js?v=labs165';
+import { executarTentativa } from './executor.js?v=labs165';
+import { criarRecorderDebate } from './recorder.js?v=labs165';
+import { criarTransporteDom } from './transporte.js?v=labs165';
+import { consultarCotaServidor, provedorInformaCota } from './cota-servidor.js?v=labs165';
+import { criarProtocoloBenchmark, registroDebate, guardarRegistroDebate, lerHistoricoDebate, textoResumoDebate, enviarFeedbackAgregado, classificarDesperdicio, impressaoEntrada, BENCH_DEBATE_KEY } from './benchmark-debate.js?v=labs165';
+import { MODELOS_LOCAIS, MODELO_LOCAL_PADRAO, modeloLocalPorId, ehMadameLocal, agenteMadameLocal, detectarWebGPU, pedirPersistenciaCache, textoConfirmacaoDownload, espacoParaDownload, baixarModeloLocalComGate, criarClienteMadameLocal } from './madame-local.js?v=labs165';
+import { REPRISE_KEY } from './reprise.js?v=labs165';
+import { POSICOES_SWARM, formarSwarmArmy, fichaPosicaoSwarm, textoConfirmacaoSwarm, textoConvocacaoMuse, escolherSubstitutaSwarm, escolherSubstitutaBenchmark, linhasForaFormacao, manifestoLinksSwarm, avaliarFalaSwarm, validarPatchSwarm, filaBenchmarkSwarm, extrairCapsulaSwarm, montarPacoteCapsulas, criarFilaLeitura, atualizarFilaLeitura, placarLeitura, PRIORIDADE_FORMACAO, aplicarReforco, resumoReforco, grupoExatoSwarm } from './swarm-army.js?v=labs165';
+export const CHAT_VERSION='labs165';
 export const KEYS_STORE='sala-chat-keys-v1';
 // labs148: até 2 minutos digitando por IA, relógio visível.
 export const ESPERA_IA_MS=120000;
@@ -230,6 +230,13 @@ export function classeErroBloqueante(mensagem='',status=null){
  // Confira a chave") não casava a regex e repetia a cada rodada;
  // o status HTTP manda: 401/403 = chave recusada, sai da fila.
  if(status===402||/insufficient|sem créditos|sem creditos|billing|quota.*billing|saldo insuficiente/.test(t))return 'billing';
+ // labs165 (varredura 17/12, defeito 8): 400/404 DE MODELO
+ // (modelo fora da lista/inexistente) não se cura repetindo —
+ // classe própria, bloqueia aquela madame/modelo na sessão e a
+ // substituta assume, sem bloquear a empresa nem culpar a chave.
+ // 400 genérico sem falar de modelo NÃO bloqueia.
+ if(((status===400||status===404)&&/\b(model|modelo)\b|models\//.test(t))
+  ||/\b(model|modelo)\b[^.]*\b(not found|não existe|nao existe|not supported|não suportado|nao suportado|invalid|inválido|invalido)\b|models\/[^\s]+ is not found/.test(t))return 'modelo-invalido';
  if(status===401||status===403)return 'auth';
  if(/api key not valid|invalid api key|incorrect api key|invalid x-api-key|authentication_error|unauthorized|forbidden|permission denied|access denied|autentica|\b401\b|\b403\b/.test(t))return 'auth';
  if(/não respondeu do navegador|nao respondeu do navegador|cors|failed to fetch|networkerror|load failed/.test(t))return 'rede-cors';
@@ -242,6 +249,7 @@ export function rotuloErroBloqueio(classe=''){
  if(classe==='auth')return 'chave recusada';
  if(classe==='rede-cors')return 'navegador/CORS';
  if(classe==='alta-demanda')return 'alta demanda';
+ if(classe==='modelo-invalido')return 'modelo recusado/fora da lista (400/404)';
  return 'erro da chamada';
 }
 export function classeErroMensagem(mensagem='',status=null){
@@ -292,6 +300,7 @@ export function textoFalhaComTempo(nome='',decorridoMs=0,classe=''){
   :classe==='billing'?'empresa fora por saldo nesta sessão e lembrada com prazo; substituta assume, reteste manual quando recarregar'
   :classe==='rede-cors'?'empresa fora por navegador/CORS nesta sessão e lembrada com prazo; substituta assume, reteste manual se mudar o relay'
   :classe==='auth'?'conferir ou trocar a chave; substituta assume'
+  :classe==='modelo-invalido'?'conferir ou trocar o modelo desta madame (a chave não é o problema); substituta assume e ela não repete nesta sessão'
   :'substituta assume a posição dentro do teto';
  return (nome||'IA')+' demorou '+seg+'s e falhou ('+rotuloErroBloqueio(classe)+'); próximo passo: '+proximo;
 }
@@ -317,15 +326,21 @@ export function identidadeInstancia(k={}){
 export function chaveBloqueioMadame(k={}){
  return [k.provider||'',k.endpoint||'',impressaoChave(k.key)].join('|');
 }
+export function chaveBloqueioModeloMadame(k={}){
+ return [k.provider||'',k.endpoint||'',modeloEfetivoMadame(k)||k.model||'',impressaoChave(k.key)].join('|');
+}
 export function madameBloqueada(bloqueios,k={}){
  if(!bloqueios||typeof bloqueios.get!=='function')return null;
  // labs148 freio por empresa: mesmo erro (auth/CORS/billing) corta
  // a empresa na sessão, sem queimar as outras chaves dela iguais.
- return bloqueios.get(chaveBloqueioMadame(k))||(k.provider?bloqueios.get('empresa:'+k.provider):null)||null;
+ // labs165: modelo-invalido corta só madame+modelo (chave com
+ // modelo incluído); outro modelo da mesma empresa segue vivo.
+ return bloqueios.get(chaveBloqueioMadame(k))||bloqueios.get('modelo:'+chaveBloqueioModeloMadame(k))||(k.provider?bloqueios.get('empresa:'+k.provider):null)||null;
 }
 export function registrarBloqueio(bloqueios,k={},mensagem='',status=null){
  const classe=classeErroBloqueante(mensagem,status);
  if(!classe||!bloqueios||typeof bloqueios.set!=='function')return null;
+ if(classe==='modelo-invalido'){ bloqueios.set('modelo:'+chaveBloqueioModeloMadame(k),classe); return classe; }
  bloqueios.set(chaveBloqueioMadame(k),classe);
  if(k.provider&&k.provider!=='gemini')bloqueios.set('empresa:'+k.provider,classe); // Google: 3 chaves isoladas, erro numa não contamina outra
  return classe;
@@ -335,7 +350,7 @@ export function registrarBloqueio(bloqueios,k={},mensagem='',status=null){
 // sem valor nem fragmento de chave. CORS = falhou nesta sessão,
 // não é prova definitiva contra a chave/modelo.
 export function madamesQueNaoFuncionam(bloqueios,pool=[]){
- return (pool||[]).filter(k=>k&&k.provider&&madameBloqueada(bloqueios,k))
+ return (pool||[]).filter(k=>k&&k.provider&&madameBloqueada(bloqueios,k)&&madameBloqueada(bloqueios,k)!=='modelo-invalido')
   .map(k=>({nick:k.nick||k.name||k.provider,classe:madameBloqueada(bloqueios,k)}));
 }
 // Cota morta (campo labs91, conserto labs95): cota do dia do
@@ -695,6 +710,16 @@ export function apagarChavesGuardadas(store,valores=[]){
 // DIAG simples e minerável: versão, tipo de aparelho, site, quantas
 // mensagens havia (só o número) e código. Sem chave, sem dado
 // pessoal, sem texto da conversa, sem user-agent inteiro.
+// labs165 (varredura 17/12, defeito 1): ticket conta só a sessão
+// atual — ou, sem sessão nesta abertura, só as mensagens desta
+// abertura (inicioAbertura = tamanho do log guardado ao abrir).
+// Erro velho do log guardado não acusa como se fosse agora
+// (padrão cumulativo dos tickets #4-#7).
+export function recorteLogTicket({log=[],sessao=null,sessaoAtual=false,inicioAbertura=0}={}){
+ const msgs=Array.isArray(log)?log:[];
+ const corte=sessaoAtual?Math.floor(+sessao?.inicioLog)||0:Math.floor(+inicioAbertura)||0;
+ return msgs.slice(Math.max(0,Math.min(msgs.length,corte)));
+}
 export function salaDiagLine({log=[],aconteceu='',userAgent='',version=CHAT_VERSION}={}){
  const ua=String(userAgent||'').toLowerCase();
  const dev=/android/.test(ua)?(/chrome|crios/.test(ua)?'and-chr':'and'):/iphone|ipad/.test(ua)?'ios':/windows/.test(ua)?'win':/macintosh|mac os/.test(ua)?'mac':/linux/.test(ua)?'linux':'other';
@@ -920,6 +945,12 @@ if(typeof document!=='undefined'){
   // abertura — a parada dela não entra no ticket como se fosse
   // agora. Só sessão criada nesta página é atual.
   let sessaoDestaPagina=false;
+  // labs165: onde o log guardado terminava ao abrir — ticket sem
+  // sessão nova conta só daqui pra frente (defeito 1). Última
+  // chamada (só provedor/modelo, nunca chave) alimenta o contexto
+  // dos sensores do ticket (defeito 6).
+  let inicioLogAbertura=log.length;
+  let ultimaChamadaSala={provedor:'desconhecido',modelo:'desconhecido'};
   const saveSessao=()=>{try{localStorage.setItem('sala-chat-meta',JSON.stringify(sessao));}catch{}};
   const saveLog=()=>{try{localStorage.setItem('sala-chat-log',JSON.stringify(log.slice(-200)));}catch{}};
   const bloqueiosSessao=new Map();
@@ -1306,7 +1337,7 @@ if(typeof document!=='undefined'){
       say('sistema',nome+' respondeu no teste teto 1','sistema');
     }catch(e){
       const classe=registrarBloqueio(bloqueiosSessao,k,e.message,e.status);
-      const curto=classe==='auth'?'chave recusada — confira a chave no campo certo':classe==='rede-cors'?'navegador/CORS — não é prova de chave errada; confira relay/conexão':sanitizeTicket(e.message).slice(0,220);
+      const curto=classe==='auth'?'chave recusada — confira a chave no campo certo':classe==='rede-cors'?'navegador/CORS — não é prova de chave errada; confira relay/conexão':classe==='modelo-invalido'?'modelo recusado/fora da lista (400/404) — confira ou troque o modelo, a chave não é o problema':sanitizeTicket(e.message).slice(0,220);
       if(st)st.textContent=nome+': erro curto — '+curto+'. Não repito nesta sessão sem mudar chave/relay/configuração.';
       say('sistema','erro teste '+nome+': '+curto,'sistema');
       renderPool();
@@ -1317,7 +1348,7 @@ if(typeof document!=='undefined'){
   // Catálogo FreeLLMs labs63: todos os provedores, sem exceção.
   const sel=$('freellms-provider');
   if(sel){let FREELLMS_PROVIDERS=[],FREELLMS_URL='https://freellms.org/?free=1&nocard=1',freellmsById=()=>null;
-    const loadCat=async()=>{if(FREELLMS_PROVIDERS.length)return;const m=await import('./freellms-catalogo.js?v=labs164');FREELLMS_PROVIDERS=m.FREELLMS_PROVIDERS;FREELLMS_URL=m.FREELLMS_URL;freellmsById=m.freellmsById;for(const pr of FREELLMS_PROVIDERS){const o=document.createElement('option');o.value=pr.id;o.textContent=pr.name+' — '+pr.limit+' · rota/CORS não provados';sel.append(o);}sync();};
+    const loadCat=async()=>{if(FREELLMS_PROVIDERS.length)return;const m=await import('./freellms-catalogo.js?v=labs165');FREELLMS_PROVIDERS=m.FREELLMS_PROVIDERS;FREELLMS_URL=m.FREELLMS_URL;freellmsById=m.freellmsById;for(const pr of FREELLMS_PROVIDERS){const o=document.createElement('option');o.value=pr.id;o.textContent=pr.name+' — '+pr.limit+' · rota/CORS não provados';sel.append(o);}sync();};
     $('freellms')?.addEventListener('toggle',e=>{if(e.target.open)loadCat();});sel.addEventListener('focus',loadCat);
     const sync=()=>{const pr=freellmsById(sel.value);if(!pr)return;$('freellms-info').textContent=pr.name+': limite relatado '+pr.limit+'. '+(pr.endpoint?'Endereço OpenAI-compatível preenchido, CORS não provado.':'Sem endereço provado: cole a Base URL da página do modelo no catálogo.')+' Modelos de exemplo: '+pr.models.join(', ')+'. Qualquer outro modelo do catálogo: digite o ID.';
       $('freellms-model').value=pr.models[0]||'';$('freellms-base').value=pr.endpoint?pr.endpoint.replace(/\/chat\/completions$/,''):'';
@@ -1387,7 +1418,7 @@ if(typeof document!=='undefined'){
       if(foraAnunciados.has(chave))return false;
       foraAnunciados.add(chave); return true;
     });
-    if(foraNovos.length)say('sistema','fora desta rodada, sem gastar chamada: '+foraNovos.map(k=>(k.nick||k.name)+' ('+(cotaMortaAte(cotaMortaSessao,k)?'cota esgotada até '+horaCotaMorta(cotaMortaAte(cotaMortaSessao,k))+' neste modelo':rotuloErroBloqueio(madameBloqueada(bloqueiosSessao,k))+(madameBloqueada(bloqueiosSessao,k)==='auth'?' — confira ou troque a chave':madameBloqueada(bloqueiosSessao,k)==='rede-cors'?' — não é prova de chave errada; confira relay/conexão':' — empresa fora da rotação nesta sessão, sem repetir'))+')').join(', ')+' — erro que não se cura sozinho nesta sessão','sistema');
+    if(foraNovos.length)say('sistema','fora desta rodada, sem gastar chamada: '+foraNovos.map(k=>(k.nick||k.name)+' ('+(cotaMortaAte(cotaMortaSessao,k)?'cota esgotada até '+horaCotaMorta(cotaMortaAte(cotaMortaSessao,k))+' neste modelo':rotuloErroBloqueio(madameBloqueada(bloqueiosSessao,k))+(madameBloqueada(bloqueiosSessao,k)==='auth'?' — confira ou troque a chave':madameBloqueada(bloqueiosSessao,k)==='rede-cors'?' — não é prova de chave errada; confira relay/conexão':madameBloqueada(bloqueiosSessao,k)==='modelo-invalido'?' — confira ou troque o modelo dela, a chave não é o problema':' — empresa fora da rotação nesta sessão, sem repetir'))+')').join(', ')+' — erro que não se cura sozinho nesta sessão','sistema');
     if(!p.length){ say('sistema','todas as madames logadas estão fora por erro de chave/CORS ou cota esgotada nesta sessão — nenhuma chamada saiu','sistema'); return; }
     if($('modo-restrito')?.checked){
       const locais=p.filter(k=>ehMadameLocal(k));
@@ -1446,7 +1477,7 @@ if(typeof document!=='undefined'){
         fora.forEach(k=>addAgenteSessao(k,'fora desta sessão · '+(foraComMotivo.find(x=>x.nick===(k.nick||k.name))?.motivo||'fora')));
       }
       sessaoDestaPagina=true; // sessão nova desta página: parada dela vale no ticket
-      sessao={versao:CHAT_VERSION,quando:new Date().toISOString(),assunto:assuntoBruto,inicioLog:0,turnosAnteriores,mulaChars:0,ficha:($('ficha')?.value||'').trim(),agentes:agentesSessao,rodadas:rounds,planejadas:planned,teto:maxCalls,chamadas:0,rodada:0,parada:'conversando…',conclusao:'',conclusaoDeclarada:'',conclusaoPor:'',benchmark,gastoConhecido:'NÃO MEDIDO',decisaoGustavo:$('decisao-gustavo')?.value||localStorage.getItem('sala-swarm-decisao-gustavo')||'',posicoes:batchRodada?[]:resultadoSwarm.formacao.map(x=>({id:x.posicao.id,nome:x.posicao.nome,agente:x.agente?(x.agente.nick||x.agente.name):'',provedor:x.agente?(x.agente.name||x.agente.provider):'',modelo:x.agente?(modeloEfetivoMadame(x.agente)||x.agente.model||''):'',instancia:x.agente?identidadeInstancia(x.agente):'',estado:x.estado,recebido:x.agente?'pacote da mula + ficha da posição':'nada',mudou:'',passa:'',informacaoNova:'',placar:''})),placarSwarm:'',pacoteCodigo:'',pacotesCapsula:[],filaLeitura:[]};
+      sessao={versao:CHAT_VERSION,quando:new Date().toISOString(),assunto:assuntoBruto,inicioLog:log.length,turnosAnteriores,mulaChars:0,ficha:($('ficha')?.value||'').trim(),agentes:agentesSessao,rodadas:rounds,planejadas:planned,teto:maxCalls,chamadas:0,rodada:0,parada:'conversando…',conclusao:'',conclusaoDeclarada:'',conclusaoPor:'',benchmark,gastoConhecido:'NÃO MEDIDO',decisaoGustavo:$('decisao-gustavo')?.value||localStorage.getItem('sala-swarm-decisao-gustavo')||'',posicoes:batchRodada?[]:resultadoSwarm.formacao.map(x=>({id:x.posicao.id,nome:x.posicao.nome,agente:x.agente?(x.agente.nick||x.agente.name):'',provedor:x.agente?(x.agente.name||x.agente.provider):'',modelo:x.agente?(modeloEfetivoMadame(x.agente)||x.agente.model||''):'',instancia:x.agente?identidadeInstancia(x.agente):'',estado:x.estado,recebido:x.agente?'pacote da mula + ficha da posição':'nada',mudou:'',passa:'',informacaoNova:'',placar:''})),placarSwarm:'',pacoteCodigo:'',pacotesCapsula:[],filaLeitura:[]};
       if(!batchRodada){
         convocacaoMuse=textoConvocacaoMuse(resultadoSwarm,{assunto:assuntoBruto,teto:maxCalls,reservas:reservasCandidatas});
         sessao.convocacaoMuse=convocacaoMuse;
@@ -1588,7 +1619,7 @@ if(typeof document!=='undefined'){
       }
       if(madameBloqueada(bloqueiosSessao,k)){
         const classe=madameBloqueada(bloqueiosSessao,k);
-        say('sistema',(k.nick||k.name)+' pulada sem gastar chamada — '+rotuloErroBloqueio(classe)+' nesta sessão'+(classe==='auth'?'; confira ou troque a chave':classe==='rede-cors'?'; não é prova de chave errada, confira relay/conexão':'; empresa fora da rotação, sem repetir'),'sistema');
+        say('sistema',(k.nick||k.name)+' pulada sem gastar chamada — '+rotuloErroBloqueio(classe)+' nesta sessão'+(classe==='auth'?'; confira ou troque a chave':classe==='rede-cors'?'; não é prova de chave errada, confira relay/conexão':classe==='modelo-invalido'?'; confira ou troque o modelo dela, a chave não é o problema':'; empresa fora da rotação, sem repetir'),'sistema');
         if(batchRodada){ const prox=p.find(o=>o!==k&&disponivelAgora(o)); if(prox)tarefas.unshift({k:prox,posicao:null,rodada:r,batch:true}); }
         else inserirSubstituta(posicao,r,rotuloErroBloqueio(classe),k.provider);
         continue;
@@ -1645,6 +1676,7 @@ if(typeof document!=='undefined'){
         continue;
       }
       calls++; chamadasPorAgente.add(k.nick||k.name); gruposChamados.add(grupoExatoSwarm(k));
+      ultimaChamadaSala={provedor:ehMadameLocal(k)?'local':(k.provider||'desconhecido'),modelo:modeloEfetivoMadame(k)||k.model||'desconhecido'};
       if(ehMadameLocal(k))chamadasLocal++; else chamadasApi++;
       sessao.chamadas=calls; sessao.chamadasApi=chamadasApi; sessao.chamadasLocal=chamadasLocal; saveSessao(); atualizarContador();
       registrarPlacar(k,posicao,'chamou');
@@ -1725,10 +1757,10 @@ if(typeof document!=='undefined'){
         if(e.name==='StorageNaoSalvouError'){ sessao.parada='registro local não salvou — nenhuma chamada saiu (sem consenso)'; saveSessao(); say('sistema','⚠️ '+(k.nick||k.name)+': '+e.message+' — conversa pausada sem gastar chamada','sistema'); pararTudo=true; break; }
         recorder.registrarErro(classificarDesperdicio({status:e.status,mensagem:e.message}));
         registrarPlacar(k,posicao,'erro');
-        const classeBloqueio=ehMadameLocal(k)?null:registrarBloqueio(bloqueiosSessao,k,e.message,e.status); if(classeBloqueio)aplicarReforcoEmpresa(k,'erro'); sessao.placarReforco=resumoReforco(placarReforco);
+        const classeBloqueio=ehMadameLocal(k)?null:registrarBloqueio(bloqueiosSessao,k,e.message,e.status); if(classeBloqueio&&classeBloqueio!=='modelo-invalido')aplicarReforcoEmpresa(k,'erro'); sessao.placarReforco=resumoReforco(placarReforco);
         registrarForaGuardadoEmpresa(k,classeBloqueio);
         if(!ehMadameLocal(k)&&classeErroMensagem(e.message,e.status)==='alta-demanda'){ recuoAltaDemanda.set(chaveRecuo(k),Date.now()+90000); if(tarefa.retornoRecuo)retornoFalhouAltaDemanda=true; } // recuo 90s empresa+modelo
-        say('sistema',(k.nick||k.name)+' falhou: '+(classeBloqueio==='billing'?'saldo esgotado (billing) — empresa fora da rotação nesta sessão, sem repetir. ':classeBloqueio==='auth'?'chave recusada pela empresa — confira ou troque a chave dela. ':classeBloqueio==='rede-cors'?'não respondeu do navegador (conexão ou bloqueio CORS) — não é prova de chave errada; confira relay/conexão. ':'')+(sanitizeTicket(e.message).length>180?sanitizeTicket(e.message).slice(0,180)+'…':sanitizeTicket(e.message))+(classeBloqueio==='auth'?' — fica fora das próximas chamadas desta sessão até trocar a chave':classeBloqueio==='rede-cors'?' — fica fora desta sessão até mudar relay/conexão/configuração, sem mandar trocar a chave':'')+' · '+textoFalhaComTempo(k.nick||k.name,Date.now()-relogioInicio,classeBloqueio||classeErroMensagem(e.message,e.status)) ,'sistema');
+        say('sistema',(k.nick||k.name)+' falhou: '+(classeBloqueio==='billing'?'saldo esgotado (billing) — empresa fora da rotação nesta sessão, sem repetir. ':classeBloqueio==='auth'?'chave recusada pela empresa — confira ou troque a chave dela. ':classeBloqueio==='rede-cors'?'não respondeu do navegador (conexão ou bloqueio CORS) — não é prova de chave errada; confira relay/conexão. ':classeBloqueio==='modelo-invalido'?'modelo recusado/fora da lista (400/404) — confira ou troque o modelo dela, a chave não é o problema. ':'')+(sanitizeTicket(e.message).length>180?sanitizeTicket(e.message).slice(0,180)+'…':sanitizeTicket(e.message))+(classeBloqueio==='auth'?' — fica fora das próximas chamadas desta sessão até trocar a chave':classeBloqueio==='rede-cors'?' — fica fora desta sessão até mudar relay/conexão/configuração, sem mandar trocar a chave':classeBloqueio==='modelo-invalido'?' — fica fora desta sessão neste modelo, substituta assume, sem repetir até o teto':'')+' · '+textoFalhaComTempo(k.nick||k.name,Date.now()-relogioInicio,classeBloqueio||classeErroMensagem(e.message,e.status)) ,'sistema');
         if(posicao)atualizarPosicao(posicao,{estado:'erro',mudou:sanitizeTicket(e.message),passa:'substituta ou posição faltante'});
         const grupo=chaveBloqueioMadame(k);
         const outraLivre=tarefas.some(t=>chaveBloqueioMadame(t.k)!==grupo&&disponivelAgora(t.k))||reservasCandidatas.some(a=>disponivelAgora(a));
@@ -1815,7 +1847,7 @@ if(typeof document!=='undefined'){
   restaurarChaves();bindAgentInputs();renderPool();
   $('keys').addEventListener('input',()=>{renderPool();salvarChaves();});
   if($('abrir-chaves'))$('abrir-chaves').onclick=abrirChaves;
-  if($('tutorial-chaves'))$('tutorial-chaves').addEventListener('toggle',async e=>{if(!e.target.open)return;try{const m=await import('./tutorial-chaves.js?v=labs164');m.montarTutorialChaves(document);}catch{const c=$('tutorial-chaves-lista');if(c)c.textContent='Tutorial não carregou. Recarregue a página e tente de novo.';}});
+  if($('tutorial-chaves'))$('tutorial-chaves').addEventListener('toggle',async e=>{if(!e.target.open)return;try{const m=await import('./tutorial-chaves.js?v=labs165');m.montarTutorialChaves(document);}catch{const c=$('tutorial-chaves-lista');if(c)c.textContent='Tutorial não carregou. Recarregue a página e tente de novo.';}});
   if($('abrir-tutorial'))$('abrir-tutorial').onclick=()=>{const m=$('mais-opcoes');if(m)m.open=true;const t=$('tutorial-google');if(t){t.open=true;t.scrollIntoView({block:'start'});}};
   if($('apagar-chaves'))$('apagar-chaves').onclick=()=>{
     if(!confirmar('Apagar todas as chaves guardadas neste aparelho?'))return;
@@ -1877,11 +1909,11 @@ if(typeof document!=='undefined'){
     document.querySelectorAll('.agent-key').forEach(input=>{
       const row={provider:input.dataset.provider,key:input.value,model:input.dataset.model||'',nick:input.closest('.agent')?.querySelector('.agent-nick')?.value||'',name:input.dataset.name||'',endpoint:input.dataset.endpoint||'',projectId:input.closest('.agent')?.querySelector('.agent-project')?.value||''};
       const agente=collectAgents([row])[0];
-      if(agente&&madameBloqueada(bloqueiosSessao,agente)){ input.value=''; const proj=input.closest('.agent')?.querySelector('.agent-project'); if(proj)proj.value=''; bloqueiosSessao.delete(chaveBloqueioMadame(agente)); tiradas++; }
+      if(agente&&madameBloqueada(bloqueiosSessao,agente)&&madameBloqueada(bloqueiosSessao,agente)!=='modelo-invalido'){ input.value=''; const proj=input.closest('.agent')?.querySelector('.agent-project'); if(proj)proj.value=''; bloqueiosSessao.delete(chaveBloqueioMadame(agente)); tiradas++; }
     });
     const extra=$('keys');
     if(extra&&extra.value.trim()){
-      const ficam=extra.value.split(/\n/).filter(linha=>{ const agente=collectAgents([],[linha.trim()].join(''))[0]; if(agente&&madameBloqueada(bloqueiosSessao,agente)){ bloqueiosSessao.delete(chaveBloqueioMadame(agente)); tiradas++; return false; } return true; });
+      const ficam=extra.value.split(/\n/).filter(linha=>{ const agente=collectAgents([],[linha.trim()].join(''))[0]; if(agente&&madameBloqueada(bloqueiosSessao,agente)&&madameBloqueada(bloqueiosSessao,agente)!=='modelo-invalido'){ bloqueiosSessao.delete(chaveBloqueioMadame(agente)); tiradas++; return false; } return true; });
       extra.value=ficam.join('\n');
     }
     salvarChaves(); renderPool();
@@ -2009,7 +2041,7 @@ if(typeof document!=='undefined'){
     if(decisao==='rodando'){ if(st)st.textContent='Conversa rodando — aperte Parar tudo primeiro, depois limpe o diálogo.'; return; }
     if(decisao==='vazio'){ if(st)st.textContent='O diálogo já está vazio — nada pra limpar.'; return; }
     if(!confirmar('Limpar todo o diálogo ('+log.length+' mensagem(ns))?\n\nApaga a conversa da tela e a guardada neste aparelho (não volta ao reabrir), o rascunho do log e o resumo.\nNÃO apaga: suas chaves, o assunto nem o ZIP colocado.'))return;
-    log=[]; sessao={}; sessaoDestaPagina=false; humanoPendente=null; logEditado=false; contadorModo='planejado';
+    log=[]; sessao={}; sessaoDestaPagina=false; inicioLogAbertura=0; ultimaChamadaSala={provedor:'desconhecido',modelo:'desconhecido'}; humanoPendente=null; logEditado=false; contadorModo='planejado';
     limparDialogoGuardado(localStorage);
     if($('log-edit'))$('log-edit').value='';
     if($('sum-texto'))$('sum-texto').value='';
@@ -2209,11 +2241,18 @@ if(typeof document!=='undefined'){
   // antes a prévia omitia userAgent e pendentes e o corpo divergia.
   const corpoTicketAtual=async()=>{
     const pluginLigado=!diagPlugin||diagPlugin.checked;
+    // labs165 (defeitos 1, 6 e 7 da varredura): diagnóstico,
+    // sensores e código do ticket contam só o recorte desta
+    // sessão/abertura; etapa é a desta página (sessão velha com
+    // chamadas não vira conversa agora) e sensores levam o
+    // contexto real (etapa + último provedor/modelo, sem chave).
+    const logTicket=recorteLogTicket({log,sessao,sessaoAtual:sessaoDestaPagina,inicioAbertura:inicioLogAbertura});
+    const etapaTicket=(running||sessaoDestaPagina)?'conversa':'abertura';
     const diag=pluginLigado?coletarDiagnostico({
       versao:CHAT_VERSION,
       modulos:{chat:CHAT_VERSION,escola:CHAT_VERSION,voxel:CHAT_VERSION,benchmark:CHAT_VERSION,sumarizadora:CHAT_VERSION,diagnostico:CHAT_VERSION},
-      etapa:running?'conversa':(sessao?.chamadas?'conversa':'abertura'),
-      log,sessao,sessaoAtual:sessaoDestaPagina,provedores:pool().filter(k=>k.provider).map(k=>k.provider),modelos:pool().filter(k=>k.provider).map(k=>k.model||''),
+      etapa:etapaTicket,
+      log:logTicket,sessao,sessaoAtual:sessaoDestaPagina,provedores:pool().filter(k=>k.provider).map(k=>k.provider),modelos:pool().filter(k=>k.provider).map(k=>k.model||''),
       userAgent:navigator.userAgent,larguraTela:window.innerWidth,
       deviceMemory:navigator.deviceMemory,idioma:document.documentElement.lang||'',
       restrito:!!$('modo-restrito')?.checked,
@@ -2222,10 +2261,11 @@ if(typeof document!=='undefined'){
     const categoria=document.getElementById('ticket-categoria')?.value||'auto';
     const sensores=semGravar?.checked?null:await coletarSensores({versao:CHAT_VERSION,
       site:'sala',categoria,gravarLog:true,
-      progresso:{chamadas:sessao?.chamadas||0,teto:sessao?.teto||0,
+      contexto:{etapa:etapaTicket,provedor:ultimaChamadaSala.provedor,modelo:ultimaChamadaSala.modelo},
+      progresso:{chamadas:sessaoDestaPagina?(sessao?.chamadas||0):0,teto:sessaoDestaPagina?(sessao?.teto||0):0,
         pendentes:lerChamadasPendentes().length},
-      sinais:sinaisDoLog(log)}).catch(()=>null);
-    return ticketBody({log,userAgent:navigator.userAgent,semGravar:!!semGravar?.checked,diag,sensores,categoria});
+      sinais:sinaisDoLog(logTicket)}).catch(()=>null);
+    return ticketBody({log:logTicket,userAgent:navigator.userAgent,semGravar:!!semGravar?.checked,diag,sensores,categoria});
   };
   const enviarTicket=async()=>{
     try{ await travaTicket.executar(async()=>{
@@ -2417,7 +2457,7 @@ if(typeof document!=='undefined'){
    if(mt){try{mt.checked=localStorage.getItem('sala-musica-on')!=='0';}catch{}
     let music=null,musicP=null;
     const loadMusic=()=>{if(music||musicP||!mt.checked)return; // decisão Gustavo: música sempre funcionando
-      musicP=import('./musica.js?v=labs164').then(m=>{music=m.createMusic({bgMount:$('music'),enabled:mt.checked,consent:(()=>{try{return localStorage.getItem('sala-musica-on')==='1'}catch{return false}})()});music.setEnabled(mt.checked);}).catch(()=>{});};
+      musicP=import('./musica.js?v=labs165').then(m=>{music=m.createMusic({bgMount:$('music'),enabled:mt.checked,consent:(()=>{try{return localStorage.getItem('sala-musica-on')==='1'}catch{return false}})()});music.setEnabled(mt.checked);}).catch(()=>{});};
     mt.onchange=()=>{try{localStorage.setItem('sala-musica-on',mt.checked?'1':'0');}catch{}
       if(mt.checked){loadMusic();music?.setEnabled(true,true);}else music?.setEnabled(false);};
     if(mt.checked){const idle=window.requestIdleCallback||(f=>setTimeout(f,1200));idle(loadMusic);
@@ -2430,5 +2470,5 @@ if(typeof document!=='undefined'){
     try{etapa();}catch(e){try{console.error('sala boot',e);}catch{}}
   }
   window.__salaBootOk=true;
-  import('./atualizacao.js?v=labs164').then(m=>{m.restaurarRascunho();m.vigiarAtualizacao();}).catch(()=>{});
+  import('./atualizacao.js?v=labs165').then(m=>{m.restaurarRascunho();m.vigiarAtualizacao();}).catch(()=>{});
 }
