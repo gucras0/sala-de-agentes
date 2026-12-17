@@ -412,6 +412,38 @@ export function fichaPosicaoSwarm(posicao, { achados = [], links = [], benchmark
   ].join('\n');
 }
 
+// Coordenação anti-deriva (auditoria do Ruflo oficial, 17/12/2026;
+// ideia geral reimplementada, nenhum código copiado): a Sala já
+// tinha sete posições, teto, substituta e fila NÃO LIDO, mas a
+// topologia e o checkpoint ficavam implícitos. Aqui viram plano
+// puro e visível antes de gastar: hierarquia curta com guardião
+// conferindo o enquadre, memória compartilhada só no pacote da
+// mula/fila NÃO LIDO, circuito abre em teto/eco/erro sem
+// substituta e consenso continua não sendo prova. Gustavo decide.
+export function planoCoordenacaoSwarm(resultado = {}, opcoes = {}) {
+  const teto = clampInt(opcoes.teto ?? resultado?.teto, 1, 20, 4);
+  const rodadas = clampInt(opcoes.rodadas ?? resultado?.rodadas, 1, 5, 1);
+  return {
+    topologia: 'hierarquica',
+    coordenadora: 'guardiao',
+    maxAgentes: Math.min(teto, POSICOES_SWARM.length),
+    rodadas,
+    checkpointAposCadaPosicao: true,
+    memoriaCompartilhada: 'pacote-da-mula-e-fila-nao-lido',
+    circuitoAbreEm: [
+      'teto', 'eco-ou-sem-informacao-nova', 'erro-sem-substituta',
+      'parar-tudo',
+    ],
+    roteamento: [
+      'deterministico-local', 'configurada-gratis-ou-barata',
+      'forte-so-com-justificativa',
+    ],
+    consensoEhProva: false,
+    decide: 'Gustavo',
+    gastaChamadas: 0,
+  };
+}
+
 function linhaAgente(a) {
   if (!a) return 'vazia';
   const host = endpointHost(a);
@@ -448,6 +480,7 @@ export function textoConfirmacaoSwarm(resultado, opcoes = {}) {
   if (duplicadas.length) linhas.push('Duplicadas exatas fora da formação automática: ' + duplicadas.map(nick).join(' · ')
     + ' — só entram se você escolher na formação/reserva.');
   linhas.push(`Máximo de chamadas: ${teto}. Cada chamada de empresa gasta token da sua chave; madame local gera no aparelho sem fichinha.`);
+  linhas.push('Coordenação anti-deriva: topologia hierárquica curta, guardião confere o enquadre, checkpoint depois de cada posição e memória compartilhada só no pacote da mula e na fila NÃO LIDO; circuito abre no teto, em eco/sem informação nova ou erro sem substituta. Consenso não é prova; Gustavo decide.');
   linhas.push('O assunto, a ficha, o pacote da mula e as falas SAEM do aparelho pros provedores listados acima. Sem chave, livro restrito ou documento pessoal no pacote.');
   linhas.push('Nenhuma posição pode ficar quieta: eco, ciência ou vazio não cumprem; erro chama substituta na mesma posição dentro do teto, ou a posição fica faltante declarada.');
   linhas.push('DECISAO-GUSTAVO: (cadeira vazia do dono — IA não preenche)');
@@ -472,6 +505,7 @@ export function textoConvocacaoMuse(resultado, opcoes = {}) {
   if (reservas.length) linhas.push('Substitutas na rotação: ' + reservas.map(a => nick(a)).join(' · ') + '.');
   linhas.push(
     `Teto: ${teto} chamada(s). Esta introdução não gasta fichinha.`,
+    'Anti-deriva: hierarquia curta, checkpoint por posição; consenso não prova. Gustavo decide.',
     'Nenhuma fica quieta: cada posição devolve um BLOCO-CÁPSULA completo para a Muse, terminando em pagina; sem cápsula não cumpre a posição.',
     'Cada IA tem até 2 minutos digitando, com relógio visível e Parar tudo sempre; depois disso a substituta entra na mesma posição.',
     'Isto é pesquisa e código open-source autorizado pelo Gustavo: podem ler links públicos e declarar LIDO/NÃO LIDO, escrever patch completo e teste, revisar, discordar e procurar documentação oficial, dentro das regras da empresa de cada uma.',

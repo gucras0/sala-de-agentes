@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self';script-src 'self';style-src 'self' 'unsafe-inline';img-src 'self' data:;connect-src 'none';object-src 'none';base-uri 'self';form-action 'self'">
+<link rel="jslicense" href="licencas-js.html">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sala 3 — Ruflo × madames × futuro PR Agent</title>
+<meta name="description" content="Laboratório da Sala 3: plano Swarm anti-deriva para o futuro PR Agent com Ruflo nativo, hospedado no computador da pessoa, sem gastar fichinha nesta página.">
+<style>
+body{font-family:system-ui,sans-serif;font-size:20px;line-height:1.55;background:#000;color:#fff;margin:0;padding:12px}
+main,footer{max-width:920px;margin:auto}
+a{color:#8ab4f8}.card{border:1px solid #333;border-radius:12px;padding:14px;margin:12px 0;background:#141414}
+label{display:block;font-weight:800;margin:14px 0 6px}
+textarea,input,select{width:100%;box-sizing:border-box;background:#000;color:#fff;border:1px solid #555;border-radius:10px;padding:12px;font:inherit}
+textarea{min-height:150px}#sala3-saida{min-height:420px}
+button{background:#1f6feb;color:#fff;border:0;border-radius:12px;padding:16px 20px;font-weight:900;margin:8px 4px 8px 0;font-size:1.05em;min-height:60px}
+button.secundario{background:#14532d}.aviso{border-left:6px solid #f9e2af;padding-left:12px}
+nav{display:flex;flex-wrap:wrap;gap:8px}nav a{display:inline-block;background:#14532d;color:#fff;border-radius:12px;padding:14px 18px;font-weight:800;text-decoration:none}
+:focus-visible{outline:4px solid #f9e2af;outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+<h1>Sala 3 — Ruflo × madames × futuro PR Agent</h1>
+<p><b>Esta é a sala de estudo e prova do merge.</b> O Ruflo vai entrar nativo no próximo aplicativo, misturado ao novo PR Agent e hospedado no computador da pessoa. Até lá, a Sala 3 aplica na Sala das madames o que já foi auditado: topologia curta, checkpoint por posição, memória compartilhada governada, circuito anti-deriva e roteamento determinístico antes de gastar fichinha.</p>
+<p class="aviso"><b>Honesto:</b> esta página não instala Ruflo, daemon ou MCP, não lê chave, não chama API e não executa código. Ela monta o plano e a cápsula. Código do Ruflo só entra depois de auditoria por módulo, licença conferida no commit exato, crédito, menor patch e teste vermelho→verde. Consenso não é prova; Gustavo decide.</p>
+
+<section class="card" aria-labelledby="plano-titulo">
+<h2 id="plano-titulo">Montar o plano</h2>
+<label for="sala3-tarefa">Tarefa</label>
+<textarea id="sala3-tarefa" placeholder="Ex.: auditar um ticket, reproduzir o defeito e propor o menor patch com teste. Nunca cole chave, nome completo, livro restrito ou dado pessoal."></textarea>
+<label for="sala3-teto">Teto de chamadas</label>
+<input id="sala3-teto" type="number" min="1" max="20" value="4" inputmode="numeric">
+<label for="sala3-rodadas">Rodadas</label>
+<input id="sala3-rodadas" type="number" min="1" max="5" value="1" inputmode="numeric">
+<label for="sala3-autonomia">Autonomia do futuro PR Agent</label>
+<select id="sala3-autonomia">
+<option value="comentar">A — só comentar/revisar</option>
+<option value="branch-pr">B — abrir branch/PR com teste verde</option>
+<option value="publicar-com-clique">C — nunca publicar sem meu clique</option>
+</select>
+
+<h3>GitHub — onde o Ruflo vai mexer nos arquivos</h3>
+<p>O Ruflo/PR Agent roda no <b>computador da pessoa</b>, lê o repositório, edita numa <b>branch própria</b>, roda os testes e abre <b>pull request</b>. Ele não faz push direto na branch principal e não faz merge sozinho.</p>
+<p class="aviso"><b>Nunca cole o token nesta página.</b> O botão abaixo só abre a tela oficial do GitHub já com permissões mínimas. Lá, escolha <b>somente este repositório</b>. O token fica no gerenciador de credenciais do computador, fora do sandbox.</p>
+<label for="sala3-github-repo">Repositório GitHub</label>
+<input id="sala3-github-repo" value="gucras0/sala-de-agentes" autocomplete="off" spellcheck="false" placeholder="dono/repo">
+<label for="sala3-github-base">Branch base</label>
+<input id="sala3-github-base" value="main" autocomplete="off" spellcheck="false">
+<label for="sala3-github-branch">Branch de trabalho do Ruflo</label>
+<input id="sala3-github-branch" value="sala3/ruflo-github" autocomplete="off" spellcheck="false">
+<label for="sala3-github-caminhos">Arquivos permitidos, um por linha</label>
+<textarea id="sala3-github-caminhos" spellcheck="false">assets/sala3.js
+sala3.html</textarea>
+<nav id="sala3-github-links" aria-label="links seguros do GitHub"></nav>
+
+<button id="sala3-gerar" type="button">Montar plano da Sala 3</button>
+<button id="sala3-copiar" class="secundario" type="button">Copiar cápsula</button>
+<p id="sala3-status" aria-live="polite"></p>
+<label for="sala3-saida">Cápsula pronta para conferir</label>
+<textarea id="sala3-saida" readonly></textarea>
+</section>
+
+<section class="card">
+<h2>Como o merge vai funcionar</h2>
+<ol>
+<li><b>Plan:</b> só leitura no computador da pessoa; declarar LIDO/TRUNCADO/NÃO LIDO.</li>
+<li><b>Aprovação:</b> a pessoa decide teto e autonomia.</li>
+<li><b>Build:</b> cópia isolada/worktree a partir do GitHub, chaves fora do sandbox, patch mínimo e teste vermelho→verde.</li>
+<li><b>GitHub:</b> push só da branch de trabalho e pull request para a base; nunca main direto, force-push ou merge automático.</li>
+<li><b>Prova:</b> diff, suíte, rollback e campo antes de qualquer “pronto”.</li>
+</ol>
+<p>OpenRouter e APIs grátis são o caminho principal do futuro PR Agent, respeitando quota, termos e privacidade. Grátis não é ilimitado: 429/402 pausa e guarda o progresso para Retomar, sem loop cego.</p>
+<p>Fontes oficiais para estudar: <a href="https://github.com/ruvnet/ruflo" target="_blank" rel="noopener">Ruflo no GitHub</a> · <a href="https://github.com/ruvnet/ruflo/blob/main/docs/USERGUIDE.md" target="_blank" rel="noopener">guia do Ruflo</a>.</p>
+</section>
+</main>
+<footer>
+<nav aria-label="links das salas e dos projetos">
+<a href="chat.html">💬 Sala das madames</a>
+<a href="sala2.html">Sala 2</a>
+<a href="sala3.html" aria-current="page">Sala 3 — Ruflo</a>
+<a href="sala5.html">Sala 5 — chamada</a>
+<a href="https://gucras0.github.io/Tradutor-ccxp-pax-tokyogameshow-vibecods/">🌐 Tradutor</a>
+<a href="https://github.com/gucras0/sala-de-agentes">código da Sala</a>
+<a href="licencas-js.html">licenças JS</a>
+</nav>
+<p>Sala 3 em laboratório. Campo frio NÃO PROVADO. Se quebrar, volte para a Sala das madames e toque “Não funcionou? Clique aqui”.</p>
+</footer>
+<script type="module" src="assets/sala3.js"></script>
+</body>
+</html>

@@ -12,6 +12,7 @@
 // Deezer deslogado tocava só prévia de 30s (teste 07/12/2026,
 // decisão do Gustavo pelo YouTube), então Deezer entra como link
 // oficial visível, sem segundo player e sem fingir faixa inteira.
+import { randomFloatSync, primeRandomOrg } from './aleatorio-random-org.js';
 export const SPOTIFY_PLAYLIST_URL = 'https://open.spotify.com/playlist/4FcsvqnYYddP4p4T5T4K4C';
 export const DEEZER_ARTIST_URL = 'https://www.deezer.com/artist/298489131';
 export const DEEZER_LATEST_ALBUMS = [
@@ -25,10 +26,11 @@ export const PLAYLISTS = [
   'OLAK5uy_k28qjCC4zFdS9VVwLF751aZ5HzD_COLC8', // Carnaval 2027 social assistant
 ];
 export const MIN_TRACK_SECONDS = 120;
-export function pickPlaylist(rng = Math.random) {
+export function pickPlaylist(rng = randomFloatSync) {
   return PLAYLISTS[Math.min(PLAYLISTS.length - 1, Math.floor(rng() * PLAYLISTS.length))];
 }
-export function createMusic({ doc = document, win = window, rng = Math.random, bgMount = null, enabled: startEnabled = true, consent: startConsent = false } = {}) {
+export function createMusic({ doc = document, win = window, rng = randomFloatSync, bgMount = null, enabled: startEnabled = true, consent: startConsent = false } = {}) {
+  primeRandomOrg().catch(() => {}); // lote random.org p/ sorteio da playlist; reserva crypto nomeada
   const standalone = !!win.matchMedia?.('(display-mode: standalone)')?.matches || win.navigator?.standalone === true;
   let interacted = standalone || !!win.__interacted;
 
