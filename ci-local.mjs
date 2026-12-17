@@ -20,8 +20,22 @@ step('sintaxe assets/*.js', () => {
 });
 step('qualidade.js: 23 testes', () => run('node --test tests/qualidade.test.mjs', ['--test', 'tests/qualidade.test.mjs']));
 step('suíte inteira', () => {
-  for (const f of readdirSync('tests').filter(f => f.endsWith('.test.mjs')).sort())
-    execFileSync(process.execPath, ['tests/' + f], { stdio: 'pipe' });
+  // Grok-02: coleta TODAS as falhas (não aborta na primeira) e
+  // maxBuffer grande — o padrão de 1 MB do Node matava teste falho
+  // com saída grande (ENOBUFS) escondendo a causa real.
+  const falhas = [];
+  for (const f of readdirSync('tests').filter(f => f.endsWith('.test.mjs')).sort()) {
+    try {
+      execFileSync(process.execPath, ['tests/' + f],
+        { stdio: 'pipe', maxBuffer: 64 * 1024 * 1024 });
+    } catch (e) {
+      const msg = [e?.stderr, e?.stdout].map(b => b ? String(b).trim() : '')
+        .filter(Boolean).join(' | ') || String(e?.message || e);
+      falhas.push(`${f}: ${msg.split('\n').slice(-4).join(' | ')}`);
+    }
+  }
+  if (falhas.length)
+    throw new Error(`${falhas.length} arquivo(s) falharam:\n  ` + falhas.join('\n  '));
 });
 step('versão única index x assets', () => {
   const index = readFileSync('index.html', 'utf8');
@@ -99,8 +113,14 @@ step('qualidade.js idêntico nos dois repos (sha256)', () => {
   if (sha !== 'd3f8dbb05407d2048195377f2346427ddc0276e1d4b9f862e2b09afe188e8fd5') throw new Error('qualidade.js divergiu: ' + sha);
 });
 
-step('workflow presente (sobe pela interface do GitHub)', () => {
-  if (!existsSync('.github/workflows/ci.yml')) console.log('  aviso: .github/workflows/ci.yml ausente localmente');
+step('workflow presente e executando ci-local (Grok-02)', () => {
+  if (!existsSync('.github/workflows/ci.yml')) throw new Error('.github/workflows/ci.yml ausente: erro estrutural é falha, não aviso');
+  const wf = readFileSync('.github/workflows/ci.yml', 'utf8');
+  for (const need of ["node-version: '22'", 'node ci-local.mjs', 'contents: read'])
+    if (!wf.includes(need)) throw new Error('workflow sem ' + need);
+  for (const action of ['actions/checkout', 'actions/setup-node'])
+    if (!new RegExp(action.replace('/', '\\/') + '@[0-9a-f]{40}').test(wf))
+      throw new Error('workflow sem pin SHA completo de ' + action);
 });
 console.log(failed ? `\nCI local: ${failed} etapa(s) falharam.` : '\nCI local: tudo verde.');
 process.exit(failed ? 1 : 0);
