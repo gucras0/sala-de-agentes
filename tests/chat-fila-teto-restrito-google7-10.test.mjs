@@ -104,7 +104,7 @@ const storeMock = () => { const m = new Map(); return {
 {
   const readme = readFileSync('README.md', 'utf8');
   assert.ok(!readme.includes('1.1.192') && !readme.includes('?v=labs114'));
-  const V=/CHAT_VERSION='([^']+)'/.exec(readFileSync('assets/chat.js','utf8'))[1];assert.ok(readme.includes('1.1.315') && readme.includes('?v='+V));
+  const V=/CHAT_VERSION='([^']+)'/.exec(readFileSync('assets/chat.js','utf8'))[1];assert.ok(readme.includes('1.1.378') && readme.includes('?v='+V));
 }
 
 console.log('chat-fila-teto-restrito-google7-10: ok');

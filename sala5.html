@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self';script-src 'self';style-src 'self' 'unsafe-inline';img-src 'self' data:;connect-src 'none';object-src 'none';base-uri 'self';form-action 'self'">
+<link rel="jslicense" href="licencas-js.html">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sala 5 — chamada aos agentes: conferir as opções antes</title>
+<meta name="description" content="Sala 5: conferir modo, rota, teto, cache, substituta e privacidade antes de fazer a chamada aos agentes, sem gastar fichinha nesta página.">
+<style>
+body{font-family:system-ui,sans-serif;font-size:20px;line-height:1.55;background:#000;color:#fff;margin:0;padding:12px}
+main,footer{max-width:920px;margin:auto}
+a{color:#8ab4f8}.card{border:1px solid #333;border-radius:12px;padding:14px;margin:12px 0;background:#141414}
+label{display:block;font-weight:800;margin:14px 0 6px}
+label.caixa{display:flex;gap:12px;align-items:flex-start;font-weight:700}
+label.caixa input{width:32px;height:32px;flex:0 0 auto;margin-top:4px}
+textarea,input,select{width:100%;box-sizing:border-box;background:#000;color:#fff;border:1px solid #555;border-radius:10px;padding:12px;font:inherit}
+textarea{min-height:150px}#sala5-saida{min-height:420px}
+button{background:#1f6feb;color:#fff;border:0;border-radius:12px;padding:16px 20px;font-weight:900;margin:8px 4px 8px 0;font-size:1.05em;min-height:60px}
+button.secundario{background:#14532d}.aviso{border-left:6px solid #f9e2af;padding-left:12px}
+nav{display:flex;flex-wrap:wrap;gap:8px}nav a{display:inline-block;background:#14532d;color:#fff;border-radius:12px;padding:14px 18px;font-weight:800;text-decoration:none}
+:focus-visible{outline:4px solid #f9e2af;outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+<h1>Sala 5 — chamada aos agentes</h1>
+<p><b>Conferir as opções antes de fazer a chamada.</b> Aqui você escolhe o modo, a rota, o teto, o cache, a substituta e a privacidade, e a Sala 5 monta a cápsula da chamada para conferir. A chamada de verdade acontece depois, na Sala das madames ou no futuro PR Agent, com as chaves já configuradas lá.</p>
+<p class="aviso"><b>Honesto:</b> esta página não chama API, não pede nem lê chave e não gasta fichinha. Ensaio gasta zero. Restrito/só-local nunca vira rota de nuvem. Consenso não é prova; Gustavo decide.</p>
+
+<section class="card" aria-labelledby="opcoes-titulo">
+<h2 id="opcoes-titulo">Opções da chamada</h2>
+<label for="sala5-tarefa">Tarefa</label>
+<textarea id="sala5-tarefa" placeholder="Ex.: auditar um ticket e propor o menor patch com teste. Nunca cole chave, nome completo, livro restrito ou dado pessoal."></textarea>
+<label for="sala5-modo">Modo da chamada</label>
+<select id="sala5-modo">
+<option value="ensaio">Ensaio — conferir sem gastar</option>
+<option value="uma">Uma agente</option>
+<option value="cruzada">Revisão cruzada — trabalhadora, revisora e adversária</option>
+<option value="swarm">Swarm completo — sete posições</option>
+<option value="benchmark">Benchmark — uma chamada de cada configurada</option>
+</select>
+<label for="sala5-rota">Rota</label>
+<select id="sala5-rota">
+<option value="deterministico">Determinístico local primeiro; IA só no que sobrar</option>
+<option value="gratis">OpenRouter/API grátis configurada por mim</option>
+<option value="barata">Configurada grátis/barata</option>
+<option value="forte">Modelo forte, com justificativa</option>
+<option value="local">Modelo local, sem sair do aparelho/computador</option>
+</select>
+<label for="sala5-teto">Teto de chamadas</label>
+<input id="sala5-teto" type="number" min="1" max="20" value="4" inputmode="numeric">
+<label for="sala5-rodadas">Rodadas</label>
+<input id="sala5-rodadas" type="number" min="1" max="5" value="1" inputmode="numeric">
+<label for="sala5-tempo">Tempo máximo por agente, em segundos</label>
+<input id="sala5-tempo" type="number" min="15" max="120" value="120" inputmode="numeric">
+<label for="sala5-cache">Resposta guardada (cache)</label>
+<select id="sala5-cache">
+<option value="mesma-tarefa">Reaproveitar só com a mesma tarefa, versão e rota</option>
+<option value="nunca">Nunca reaproveitar nesta chamada</option>
+</select>
+<label for="sala5-saida-tipo">Saída pedida</label>
+<select id="sala5-saida-tipo">
+<option value="capsula">Cápsula completa</option>
+<option value="patch">Patch conferível com teste</option>
+<option value="resumo">Resumo</option>
+<option value="ticket">Ticket</option>
+</select>
+<label class="caixa" for="sala5-substituta"><input id="sala5-substituta" type="checkbox" checked> Substituta entra na mesma posição, dentro do teto, se houver eco, silêncio ou erro</label>
+<label class="caixa" for="sala5-restrito"><input id="sala5-restrito" type="checkbox"> Material restrito/só-local: nada sai do aparelho</label>
+
+<button id="sala5-gerar" type="button">Conferir opções da chamada</button>
+<button id="sala5-copiar" class="secundario" type="button">Copiar cápsula</button>
+<p id="sala5-status" aria-live="polite"></p>
+<label for="sala5-saida">Cápsula da chamada, pronta para conferir</label>
+<textarea id="sala5-saida" readonly></textarea>
+</section>
+
+<section class="card">
+<h2>Como a chamada vai funcionar</h2>
+<ol>
+<li><b>Conferir aqui:</b> modo, rota, teto, cache, substituta e privacidade, sem gastar nada.</li>
+<li><b>Chamar lá:</b> na <a href="chat.html">Sala das madames</a>, com as chaves já configuradas; introdução curta local antes da primeira chamada paga.</li>
+<li><b>Durante:</b> relógio por agente, Parar tudo visível, substituta dentro do teto, 429/402 pausa e guarda para Retomar.</li>
+<li><b>Depois:</b> cápsula por posição, fila NÃO LIDO e prova antes de qualquer “pronto”.</li>
+</ol>
+</section>
+</main>
+<footer>
+<nav aria-label="links das salas e dos projetos">
+<a href="chat.html">💬 Sala das madames</a>
+<a href="sala2.html">Sala 2</a>
+<a href="sala3.html">Sala 3 — Ruflo</a>
+<a href="sala5.html" aria-current="page">Sala 5 — chamada</a>
+<a href="https://gucras0.github.io/Tradutor-ccxp-pax-tokyogameshow-vibecods/">🌐 Tradutor</a>
+<a href="https://github.com/gucras0/sala-de-agentes">código da Sala</a>
+<a href="licencas-js.html">licenças JS</a>
+</nav>
+<p>Sala 5 em laboratório. Campo frio NÃO PROVADO. Se quebrar, volte para a Sala das madames e toque “Não funcionou? Clique aqui”.</p>
+</footer>
+<script type="module" src="assets/sala5.js"></script>
+</body>
+</html>

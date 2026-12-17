@@ -42,8 +42,11 @@ assert.equal(hash(join(pasta, 'assets/mythic-ponte.js')), hash(join(raiz, 'asset
 assert.equal(hash(join(pasta, 'assets/mythic-folha.js')), hash(join(raiz, 'assets/mythic-folha.js')));
 assert.equal(hash(join(pasta, 'assets/mythic-motor.js')), hash(join(raiz, 'assets/mythic-motor.js')));
 
-// Sala 1 intacta: nao importa o experimento (deletar a pasta nao a toca).
+// Sala 1 nao importa o experimento; link de rodapé para Sala 2/Sala 3
+// (pedido do Gustavo 17/12/2026) nao carrega Mythic nem acopla a Sala 1.
 const sala1 = readFileSync(join(raiz, 'chat.html'), 'utf8');
-assert.ok(!/mythic|sala2/i.test(sala1), 'chat.html nao pode importar Mythic/Sala 2');
+assert.ok(!/mythic/i.test(sala1), 'chat.html nao pode importar Mythic');
+assert.match(sala1, /href="sala2\.html"/, 'rodapé sem link Sala 2');
+assert.match(sala1, /href="sala3\.html"/, 'rodapé sem link Sala 3');
 
 console.log(`mythic-copia-isolada: PASS arquivos=5 referencias=${refs} externas=0 foraDaPasta=0 sala1Importa=0`);
