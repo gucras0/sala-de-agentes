@@ -3,7 +3,7 @@
 // './musica.js' se quiser usar o player real da Sala — a assinatura
 // createMusic({ enabled }) é a mesma; nesse caso a playlist sorteada
 // passa a ser a da Sala, não a do portal.
-import { createMusic } from './musica-portal.js?v=labs172';
+import { createMusic } from './musica-portal.js?v=labs173';
 
 const music = createMusic({ enabled: true }); // tocando sempre, sem opt-in
 

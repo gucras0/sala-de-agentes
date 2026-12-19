@@ -1,0 +1,83 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sala 6</title>
+<style>body{font-family:system-ui,sans-serif;font-size:20px;line-height:1.55;background:#000;color:#fff;margin:0;padding:12px}a{color:#8ab4f8}button,a.botao{display:block;background:#1f6feb;color:#fff;border:0;border-radius:14px;padding:18px 20px;font-weight:800;margin:8px 2px;font-size:1.1em;min-height:72px;width:100%;box-sizing:border-box;text-align:center;text-decoration:none}button.opcao{min-height:80px;font-size:1.25em}button.parar{background:#b91c1c;font-size:1.3em}.grade{display:grid;grid-template-columns:1fr 1fr;gap:8px}input,select,textarea{width:100%;box-sizing:border-box;background:#000;color:#eee;border:1px solid #444;border-radius:8px;padding:14px;font:inherit}.card{border:1px solid #333;border-radius:12px;padding:14px;margin:12px 0;background:#141414}pre{white-space:pre-wrap;word-break:break-word}#log{max-height:40vh;overflow:auto;border:1px solid #333;border-radius:12px;padding:12px}video{width:100%;border-radius:12px;background:#111}#area-destrutiva{margin:160px 0 24px;padding:24px;border:4px solid #b91c1c;border-radius:16px}</style></head><body>
+<h1>⌨ Sala 6</h1>
+<p><b>Tudo numa página só.</b> Portal da banda, Grupo de jornalistas asiáticos, PR Agent, laboratório, Swarm, continuidade, editor, voz, câmera, GitHub e Drive. Leve para Moto G15: nada pesado roda no aparelho.</p>
+<h2>O que você quer fazer?</h2>
+<div class="grade">
+<button class="opcao" data-opcao="conversar" type="button">💬 Conversar</button>
+<button class="opcao" data-opcao="editar" type="button">✏ Editar código</button>
+<button class="opcao" data-opcao="traduzir" type="button">🌐 Traduzir</button>
+<button class="opcao" data-opcao="revisar" type="button">🐰 Revisar PR</button>
+<button class="opcao" data-opcao="musica" type="button">🎵 Música</button>
+<button class="opcao" data-opcao="experimento" type="button">🧪 Experimento</button>
+<button class="opcao" data-opcao="github" type="button">⬇ GitHub</button>
+<button class="opcao" data-opcao="drive" type="button">☁ Drive</button>
+<button class="opcao" data-opcao="voz" type="button">🎙 Voz</button>
+<button class="opcao" data-opcao="camera" type="button">📷 Câmera</button>
+</div>
+<button id="parar" class="parar" type="button">🛑 PARAR</button>
+<section class="card" id="secao-conversar"><h2>Conversar com uma IA</h2>
+<p><b>Sou o assistente da Sala, não sou você.</b> Nunca falo por você sem consentimento. A pessoa escolhe a IA: OpenRouter, Google Gemini, NVIDIA Nemotron Super, Anthropic, OpenAI ou compatível, Groq, DeepSeek, Mistral, xAI, Ollama local, endpoint personalizado ou demo sem chave. Chave própria, não salva, nunca no log/export. Teto decidido pela pessoa; cota acabou = pausado-cota, sem retry.</p>
+<label>IA / provedor<select id="provedor"></select></label>
+<label>Modelo (qualquer modelo)<input id="modelo" value="demo-simulada (sem chave)"></label>
+<label>Chave própria (não salva)<input id="chave" type="password" autocomplete="off"></label>
+<label>Teto de fichinhas<input id="teto" type="number" min="1" value="10"></label>
+<div id="log" aria-live="polite"></div>
+<label>Sua mensagem<textarea id="mensagem" rows="4" placeholder="Escreva ou fale…"></textarea></label>
+<button id="enviar" type="button">▶ Enviar</button></section>
+<section class="card" id="secao-editar"><h2>Editar código (leve)</h2>
+<div class="grade"><button data-simbolo="{}" type="button">{ }</button><button data-simbolo="()" type="button">( )</button><button data-simbolo="[]" type="button">[ ]</button><button data-simbolo="=&gt;" type="button">=&gt;</button><button data-simbolo=";" type="button">;</button><button data-simbolo="&#9;" type="button">Tab</button></div>
+<label>Código<textarea id="editor" rows="10" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Cole ou puxe do GitHub…"></textarea></label>
+<button id="aplicar-editor" type="button">Aplicar mensagem no editor</button>
+<button id="desfazer-editor" type="button">Desfazer</button></section>
+<section class="card" id="secao-traduzir"><h2>Traduzir</h2>
+<p>Use Conversar com o comando Traduzir, ou o Tradutor completo:</p>
+<a class="botao" href="https://gucras0.github.io/Tradutor-ccxp-pax-tokyogameshow-vibecods/?v=1.1.403">🌐 Abrir Tradutor v1.1.403</a></section>
+<section class="card" id="secao-revisar"><h2>Revisar PR — Grupo de jornalistas asiáticos</h2>
+<p>PR Agent registrado: <b>Grupo de jornalistas paquistaneses</b>. Revisão tipo CodeRabbit no aparelho, verificador separado, nunca aprova nem merge sozinho; Gustavo aprova publicar.</p>
+<button id="revisar" type="button">🐰 Revisar código do editor</button><pre id="saida-pr"></pre>
+<a class="botao" href="swarm.html">🐝 Swarm / PR Agent completo</a></section>
+<section class="card" id="secao-musica"><h2>Música da banda</h2>
+<p>CD tocando sempre; só pausa no botão da pessoa.</p><div id="musica"></div>
+<a class="botao" href="portal.html">🎧 Portal da banda</a>
+<a class="botao" href="https://humanrights.bio.link/">🔗 bio.link da banda</a></section>
+<section class="card" id="secao-experimento"><h2>Experimento / laboratório</h2>
+<a class="botao" href="laboratorio.html">🧪 Laboratório aberto de IA</a>
+<a class="botao" href="vibe.html">🎙 Vibe code aberto</a></section>
+<section class="card" id="secao-github"><h2>GitHub</h2>
+<label>Repositório<input id="repo" value="gucras0/sala-de-agentes" autocomplete="off"></label>
+<button id="puxar-github" type="button">⬇ Puxar e mostrar árvore</button><pre id="saida-github"></pre></section>
+<section class="card" id="secao-drive"><h2>Drive / nuvem Google</h2>
+<p>Drive é o armazenamento da conta da pessoa, login oficial Google, escopo mínimo, sem senha aqui.</p>
+<a class="botao" href="nuvem.html">☁ GitHub + Drive completo</a></section>
+<section class="card" id="secao-voz"><h2>Voz e câmera</h2>
+<label><input id="consentimento" type="checkbox" style="width:auto"> Consinto voz/câmera nesta sessão</label>
+<button id="ouvir" type="button">🎙 Ouvir comando em pt-BR</button>
+<button id="falar" type="button">🔊 Ouvir resposta</button>
+<div id="secao-camera"><video id="camera" autoplay playsinline muted></video>
+<button id="ligar-camera" type="button">📷 Ligar câmera (só aqui)</button>
+<button id="desligar-camera" type="button">Desligar câmera</button></div></section>
+<section class="card"><h2>Continuidade sem Muse</h2>
+<p>Sessão longa Omega com checkpoint e recuperação; cápsula exportável sem chave, para levar a qualquer IA quando as fichinhas acabarem.</p>
+<label>Memória da pessoa<textarea id="memoria" rows="3"></textarea></label>
+<button id="sessao" type="button">💾 Guardar sessão longa</button>
+<button id="exportar-capsula" type="button">📦 Exportar cápsula</button>
+<label>Cápsula<textarea id="saida-capsula" rows="6" readonly></textarea></label></section>
+<section class="card"><h2>Todas as salas e projetos</h2>
+<a class="botao" href="chat.html">💬 Sala das madames</a>
+<a class="botao" href="index.html">🏠 Sala</a>
+<a class="botao" href="sala2.html">Sala 2</a><a class="botao" href="sala3.html">Sala 3</a><a class="botao" href="sala5.html">Sala 5</a>
+<a class="botao" href="https://gucras0.github.io/carrodogolpe.com/">📰 carrodogolpe</a>
+<a class="botao" href="https://github.com/gucras0/sala-de-agentes">GitHub Sala</a>
+<a class="botao" href="https://github.com/gucras0/Tradutor-ccxp-pax-tokyogameshow-vibecods">GitHub Tradutor</a>
+<a class="botao" href="https://github.com/gucras0/carrodogolpe.com">GitHub carrodogolpe</a></section>
+<section class="card" id="governanca"><h2>Governança da IA</h2>
+<p>Quem autoriza: <b>você</b> (Gustavo decide no projeto; cada pessoa decide na sua chave e no seu teto). Quem monitora: <b>verificador e monitor</b> do Swarm, separados de quem executa. Quem interrompe: <b>você, no botão PARAR</b>, a qualquer momento.</p>
+<p>Registro de ações: tudo aparece no registro da conversa acima; exportar cápsula guarda o histórico sem chave. Teto de fichinhas decidido pela pessoa; cota acabou = pausado-cota, sem retry escondido.</p>
+<p>Marco Legal da IA: acompanhamos o debate e o monitoramento público <b>sem inventar lei</b> — aqui não afirmamos lei vigente nem artigo que não conferimos em fonte oficial. Regra da casa: consentimento, identidade clara, nunca falar/viver pela pessoa, apagar longe e decisão humana final.</p></section>
+<div id="area-destrutiva"><h2>Área destrutiva</h2><p>Longe do enviar, de propósito. Apagar guardado/chaves não fica aqui: só nas páginas próprias, com confirmação.</p></div>
+<footer>Sala de Agentes labs173 · Sala 6 · campo frio Moto G15 NÃO PROVADO</footer>
+<script type="module" src="assets/sala6.js?v=labs173"></script>
+</body></html>
