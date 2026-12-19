@@ -32,7 +32,7 @@ console.log('sala7-mais-ferramentas ok');
 
 for(const t of ['RAG-Anything','LightRAG','equação','Girru','memória local','kepano','JSON Canvas','Minimal','Flexoki','40 perguntas','Obsidian é proprietário e não entra','Paperless-ngx','OCR','buscável'])assert((html+js).includes(t),t);
 assert(m.FERRAMENTAS.length>=13);
-console.log('sala7-labs176 ok');
+console.log('sala7-labs177 ok');
 
 for(const t of ['NativeScreen','zoom automático','consentimento','Traverse','um cursor','flectar/mail','email aberto'])assert((html+js).includes(t),t);
 assert(m.FERRAMENTAS.length>=16);
