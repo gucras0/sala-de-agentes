@@ -1,15 +1,15 @@
 // Sala 6 — terminal único — tudo numa página só, leve para Moto G15 (4 GB).
 // Reusa laboratório (provedores BYO), PR Agent, sessão longa Omega e
 // música do portal. Clean-room AGPL; chave só em memória, nunca salva.
-import {PROVEDORES,criarExperimento,executarExperimento} from './laboratorio.js?v=labs175';
-import {buscarArvore} from './nuvem.js?v=labs175';
-import {revisarPR} from './pr-agent.js?v=labs175';
-import {criarSessao,checkpoint,armazenamentoAparelho,exportarSessao} from './sessao-longa.js?v=labs175';
-import {criarBarramento} from './confiabilidade.js?v=labs175';
+import {PROVEDORES,criarExperimento,executarExperimento} from './laboratorio.js?v=labs176';
+import {buscarArvore} from './nuvem.js?v=labs176';
+import {revisarPR} from './pr-agent.js?v=labs176';
+import {criarSessao,checkpoint,armazenamentoAparelho,exportarSessao} from './sessao-longa.js?v=labs176';
+import {criarBarramento} from './confiabilidade.js?v=labs176';
 export const OPCOES=['conversar','editar','traduzir','revisar','musica','experimento','github','drive','voz','camera'];
 export function montarCapsula({memoria='',objetivo='',historico=[]}={}){
  const limpo=t=>String(t).replace(/(sk-or-v1-|sk-|ghp_|github_pat_|AIza|ya29\.)[A-Za-z0-9_\-]{8,}/g,'[segredo removido]');
- return JSON.stringify({tipo:'capsula-sala6',versao:'labs175',objetivo:limpo(objetivo),
+ return JSON.stringify({tipo:'capsula-sala6',versao:'labs176',objetivo:limpo(objetivo),
   memoria:limpo(memoria),historico:historico.map(h=>({quem:h.quem,texto:limpo(h.texto)})),
   chave:'nunca exportada'},null,2);
 }
@@ -92,6 +92,6 @@ if(typeof document!=='undefined'){
  $('#exportar-capsula').onclick=()=>{$('#saida-capsula').value=montarCapsula({
    memoria:$('#memoria').value,objetivo:$('#mensagem').value})};
  // Música sempre: player do portal, só pausa no botão da pessoa.
- import('./musica-portal.js?v=labs175').then(m=>m.createMusic({bgMount:$('#musica')})).catch(()=>{});
+ import('./musica-portal.js?v=labs176').then(m=>m.createMusic({bgMount:$('#musica')})).catch(()=>{});
  mostrarSaude();dizer('Sala 6','O que você quer fazer? Toque numa opção grande acima.');
 }

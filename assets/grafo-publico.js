@@ -62,8 +62,8 @@ export const FERRAMENTAS=[
  {nome:'OpenDroid (agente Android)',licenca:'Apache-2.0',uso:'agente Android que planeja, executa, confere e adapta usando acessibilidade e modelo local/remoto à escolha',cuidado:'governança: consentimento claro, mostrar plano, confirmar ação externa, botão PARAR sempre; acessibilidade vê/controla a tela — nunca falar/viver pela pessoa nem agir escondido',url:'https://github.com/JMAN730/opendroid.git'},
  {nome:'agent-orchestrator',licenca:'Apache-2.0',uso:'Kanban de agentes de código: worker com branch/worktree isolada, preview, PR, CI e revisão; 25+ harnesses',cuidado:'desktop; ideia para o PR Agent — nunca main direto, nunca merge sozinho, Gustavo aprova publicar',url:'https://github.com/Untrivial-ai/agent-orchestrator.git'}];
 export const ROADMAP_SALA78=[
- {fase:'agora — labs175',item:'Sala 7 grafo público com fonte clicável, catálogo de agentes, segundo cérebro local/exportável e ferramentas conferidas'},
- {fase:'agora — labs175',item:'Sala 8 mapa de perguntas públicas: pergunta boa, fonte original, ligação não é culpa'},
+ {fase:'agora — labs176',item:'Sala 7 grafo público com fonte clicável, catálogo de agentes, segundo cérebro local/exportável e ferramentas conferidas'},
+ {fase:'agora — labs176',item:'Sala 8 mapa de perguntas públicas: pergunta boa, fonte original, ligação não é culpa'},
  {fase:'próxima',item:'feeds públicos leves estilo World Monitor em lista, sem globo 3D pesado no Moto G15, Ollama só no computador da pessoa'},
  {fase:'próxima',item:'câmeras públicas legais: só câmera oficial/pública com fonte e licença claras, link para a fonte, sem reconhecimento facial, sem placa, sem seguir pessoa'},
  {fase:'depois',item:'perguntas para IA com evidência: cada resposta aponta documento/fonte; sem fonte, bloqueia; humano decide'},
