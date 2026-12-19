@@ -1,0 +1,33 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sala 7 — grafo público</title><style>body{font-family:system-ui,sans-serif;font-size:20px;line-height:1.55;background:#000;color:#fff;margin:0;padding:12px}a{color:#8ab4f8}button,a.botao{display:block;background:#1f6feb;color:#fff;border:0;border-radius:14px;padding:18px;font-weight:800;margin:8px 2px;font-size:1.05em;min-height:72px;width:100%;box-sizing:border-box;text-align:center;text-decoration:none}.grade{display:grid;grid-template-columns:1fr 1fr;gap:8px}.card{border:1px solid #333;border-radius:12px;padding:14px;margin:12px 0;background:#141414}textarea{width:100%;box-sizing:border-box;background:#000;color:#eee;border:1px solid #444;border-radius:8px;padding:14px;font:inherit}svg{width:100%;height:auto;background:#111;border-radius:12px}#area-destrutiva{margin:160px 0 24px;padding:24px;border:4px solid #b91c1c;border-radius:16px}</style></head><body>
+<h1>🕸 Sala 7 — grafo de investigação</h1>
+<p><b>Só dados públicos.</b> Empresas, órgãos, campanhas, figuras públicas e documentos. Sem vigilância de pessoas comuns, sem CPF, sem endereço residencial, sem localização. Cada ligação tem <b>fonte original clicável</b>. <b>Ligação não é prova de culpa.</b></p>
+<p>Ideia do OpenPlanter (<a href="https://github.com/ShinMegamiBoson/OpenPlanter">ShinMegamiBoson/OpenPlanter</a>, MIT) reimplementada com código próprio AGPL; nenhum código copiado. Toque num nó para ver a fonte.</p>
+<svg viewBox="0 0 100 18" role="img" aria-label="Paisagem de montanhas em tinta, fundo leve" style="width:100%;height:auto;display:block"><path d="M0 16 L12 7 L22 13 L34 4 L46 12 L58 6 L70 14 L82 5 L100 15 L100 18 L0 18Z" fill="#1f6feb" opacity=".45"/><path d="M0 17 L16 10 L30 15 L48 8 L64 15 L80 9 L100 16 L100 18 L0 18Z" fill="#8ab4f8" opacity=".35"/></svg><p>Fundo leve em SVG próprio, ideia Shan Shui Infinite (MIT), sem copiar código e sem animação pesada.</p>
+<div class="grade"><button data-filtro="tudo" type="button">Tudo</button><button data-filtro="doações" type="button">Doações</button><button data-filtro="contratos" type="button">Contratos</button><button data-filtro="empresas" type="button">Empresas</button><button data-filtro="lobby" type="button">Lobby</button><a class="botao" href="sala6.html">⌨ Sala 6</a></div>
+<section class="card"><h2>Exemplo: doadores, empresa e contrato</h2><div id="grafo"></div><div id="detalhe" aria-live="polite"></div><ul id="lista"></ul>
+<a class="botao" href="https://gucras0.github.io/carrodogolpe.com/noticia-doadores-2026.html">📰 Matéria completa dos doadores</a></section>
+<section class="card"><h2>Catálogo de agentes</h2>
+<p>Catálogo <a href="https://github.com/slavakurilyak/awesome-ai-agents">slavakurilyak/awesome-ai-agents</a> (MIT): 300+ projetos em 36 categorias, dados em <a href="https://raw.githubusercontent.com/slavakurilyak/awesome-ai-agents/main/awesome-agents.json">JSON</a> e YAML no repositório. Licença da lista não é licença de cada projeto: conferir projeto por projeto. Nada é baixado nem executado aqui.</p>
+<ul id="catalogo"></ul></section>
+<section class="card"><h2>Segundo cérebro — memória local e exportável</h2>
+<p>Memória fica no aparelho da pessoa e sai em Markdown/JSON quando ela quiser. Sem prender usuário, sem gravar tela/áudio escondido.</p>
+<ul id="segundo-cerebro"></ul>
+<label>Nota do segundo cérebro<textarea id="nota" rows="4" placeholder="Escreva uma nota…"></textarea></label>
+<button id="guardar-nota" type="button">💾 Guardar nota neste aparelho</button>
+<button id="exportar-nota" type="button">📦 Exportar memória em Markdown</button>
+<label>Memória exportável<textarea id="saida-nota" rows="6" readonly></textarea></label></section>
+<section class="card"><h2>Ferramentas conferidas — ideias, sem instalar nada aqui</h2>
+<p>Licença conferida na documentação pública; nenhum código copiado, nada baixado nem executado nesta página. Benchmark de fora é <b>NÃO MEDIDO</b> aqui.</p>
+<ul id="ferramentas"></ul></section>
+<section class="card"><h2>Roadmap Sala 7 / Sala 8 — Open Palantir aberto e legal</h2>
+<p>Mapa de perguntas com dados públicos e fonte original. Câmera só pública/oficial e legal, sem reconhecimento facial e sem vigiar pessoa.</p>
+<ul id="roadmap-sala78"></ul>
+<a class="botao" href="sala8.html">🗺 Sala 8 — mapa de perguntas públicas</a></section>
+<section class="card"><h2>Importar / exportar grafo</h2>
+<p>JSON com nós públicos e ligações com fonte https. Sem fonte, bloqueia.</p>
+<label>Grafo JSON<textarea id="json" rows="8"></textarea></label>
+<button id="importar" type="button">Importar grafo</button><button id="exportar" type="button">Exportar grafo</button></section>
+<section class="card"><h2>Todas as salas</h2><a class="botao" href="portal.html">🎧 Portal da banda</a><a class="botao" href="chat.html">💬 Sala das madames</a><a class="botao" href="laboratorio.html">🧪 Laboratório</a><a class="botao" href="swarm.html">🐝 Swarm / PR Agent</a></section>
+<div id="area-destrutiva"><h2>Área destrutiva</h2><p>Longe do resto, de propósito.</p></div>
+<footer>Sala de Agentes labs174 · Sala 7 · campo frio Moto G15 NÃO PROVADO</footer>
+<script type="module" src="assets/grafo-publico.js?v=labs174"></script></body></html>

@@ -23,10 +23,10 @@ assert(!/localStorage\.setItem\([^)]*chave/i.test(js),'chave nunca salva');
 assert(/pausado-cota|sem retry/i.test(html+js),'cota sem retry');
 // Leve Moto G15: página+js próprios pequenos, sem modelo pesado
 assert(html.length+js.length<60000,'sala6 leve <60KB: '+(html.length+js.length));
-// Versão única labs173 no sw e precache
+// Versão única labs174 no sw e precache
 const sw=readFileSync('sw.js','utf8');
-assert(sw.includes("VERSION='labs173'"),'sw labs173');
+assert(sw.includes("VERSION='labs174'"),'sw labs174');
 assert(sw.includes('sala6.html'),'precache terminal');
 for(const s of ['Governança da IA','Quem autoriza','Quem monitora','Quem interrompe','Registro de ações','Marco Legal','sem inventar lei'])
   assert(html.includes(s),'governanca: '+s);
-console.log('sala6-labs173 ok');
+console.log('sala6-labs174 ok');

@@ -23,6 +23,26 @@ decisão, autoria do produto nem responsabilidade de campo a elas.
   com código próprio na sessão longa da Sala, nenhum código copiado.
   Benchmarks do Omega são avaliações internas seladas dele:
   NÃO MEDIDOS aqui.
+- nasa/fprime (Apache-2.0): framework de software de voo do NASA
+  Jet Propulsion Laboratory, usado no helicóptero Ingenuity e com
+  exemplo para Raspberry Pi; documentação pública lida
+  (componentes, portas, comandos, telemetria, eventos, parâmetros,
+  saúde). Ideias gerais reimplementadas com código próprio leve em
+  `assets/confiabilidade.js`, nenhum código copiado, nada instalado.
+- ShinMegamiBoson/OpenPlanter (MIT) e slavakurilyak/awesome-ai-agents (MIT): ideias de grafo de conhecimento com fonte clicável e catálogo de agentes lidas pela documentação pública; reimplementadas com código próprio na Sala 7, nenhum código copiado. Licença de cada projeto do catálogo é conferida no projeto.
+- RyanCodrai/turbovec (MIT), BatchDrake/SigDigger (LGPL-3.0 no GitHub;
+  componentes citados como GPLv3 no site — conferir), saravanaspar/F.R.I.D.A.Y
+  (MIT), koala73/worldmonitor (AGPL-3.0-only) e
+  Untrivial-ai/agent-orchestrator (Apache-2.0): ideias lidas pela
+  documentação pública e reimplementadas/resumidas com código próprio
+  na Sala 7/8, nenhum código copiado, nada instalado. Benchmarks de
+  fora NÃO MEDIDOS aqui.
+- LingDong-/shan-shui-inf (MIT), extend-hq/jevbox (MIT no código
+  original segundo README atual; terceiros licenças próprias),
+  opengeos/GeoLibre (MIT; RustGIS Apache-2.0) e bookorbit/bookorbit
+  (AGPL-3.0-only): ideias lidas pela documentação pública, fundo SVG
+  próprio e resumos na Sala 7/8/portal, nenhum código copiado, nada
+  instalado.
 - ruvnet/ruflo (MIT): projeto lido para comparação de topologia,
   checkpoint anti-deriva, memória e roteamento; ideia geral
   reimplementada com código próprio, nenhum código copiado.

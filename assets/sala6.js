@@ -1,19 +1,32 @@
 // Sala 6 — terminal único — tudo numa página só, leve para Moto G15 (4 GB).
 // Reusa laboratório (provedores BYO), PR Agent, sessão longa Omega e
 // música do portal. Clean-room AGPL; chave só em memória, nunca salva.
-import {PROVEDORES,criarExperimento,executarExperimento} from './laboratorio.js?v=labs173';
-import {buscarArvore} from './nuvem.js?v=labs173';
-import {revisarPR} from './pr-agent.js?v=labs173';
-import {criarSessao,checkpoint,armazenamentoAparelho,exportarSessao} from './sessao-longa.js?v=labs173';
+import {PROVEDORES,criarExperimento,executarExperimento} from './laboratorio.js?v=labs174';
+import {buscarArvore} from './nuvem.js?v=labs174';
+import {revisarPR} from './pr-agent.js?v=labs174';
+import {criarSessao,checkpoint,armazenamentoAparelho,exportarSessao} from './sessao-longa.js?v=labs174';
+import {criarBarramento} from './confiabilidade.js?v=labs174';
 export const OPCOES=['conversar','editar','traduzir','revisar','musica','experimento','github','drive','voz','camera'];
 export function montarCapsula({memoria='',objetivo='',historico=[]}={}){
  const limpo=t=>String(t).replace(/(sk-or-v1-|sk-|ghp_|github_pat_|AIza|ya29\.)[A-Za-z0-9_\-]{8,}/g,'[segredo removido]');
- return JSON.stringify({tipo:'capsula-sala6',versao:'labs173',objetivo:limpo(objetivo),
+ return JSON.stringify({tipo:'capsula-sala6',versao:'labs174',objetivo:limpo(objetivo),
   memoria:limpo(memoria),historico:historico.map(h=>({quem:h.quem,texto:limpo(h.texto)})),
   chave:'nunca exportada'},null,2);
 }
 if(typeof document!=='undefined'){
  const $=s=>document.querySelector(s);let controle=null,stream=null;
+ // Confiabilidade estilo F Prime (ideia, código próprio): componentes
+ // nomeados, comando com sequência, telemetria/eventos limitados,
+ // falha contida sem derrubar a página, saúde visível.
+ const barramento=criarBarramento({limiteEventos:50,timeoutMs:120000});
+ barramento.parametro('teto-fichinhas',{padrao:10,min:1,max:100000});
+ const mostrarSaude=()=>{const el=$('#saude');if(el)el.textContent=
+  barramento.saude().map(x=>x.componente+': '+x.estado+(x.falhas?' (falhas '+x.falhas+')':'')).join('\n')+
+  '\nEventos recentes: '+barramento.eventos().slice(-5).map(e=>e.severidade+' '+e.componente).join(' · ')};
+ barramento.registrar('sistema',{comandos:{PARAR:()=>{controle?.abort();pararCamera();return'parado'}},saude:()=>true});
+ barramento.registrar('conversa',{comandos:{},saude:()=>true});
+ barramento.registrar('camera',{comandos:{},saude:()=>true});
+ barramento.telemetria('sala6.estado','pronto');
  const log=$('#log');const dizer=(quem,texto)=>{const p=document.createElement('p');
   p.textContent=quem+': '+texto;log.append(p);log.scrollTop=log.scrollHeight;return p};
  const sel=$('#provedor');for(const[id,p]of Object.entries(PROVEDORES)){
@@ -32,10 +45,10 @@ if(typeof document!=='undefined'){
   try{const exp=criarExperimento({provedor:sel.value,modelo:$('#modelo').value,
     prompt:texto,tetoFichinhas:Number($('#teto').value)||10});
    const r=await executarExperimento(exp,$('#chave').value,{signal:controle.signal});
-   dizer('IA ('+r.estado+')',r.texto);
+   barramento.telemetria('conversa.estado',r.estado);mostrarSaude();dizer('IA ('+r.estado+')',r.texto);
    if(r.estado==='pausado-cota')dizer('Sala 6','pausado-cota, sem retry. Retoma só quando você tocar de novo.');
-  }catch(e){dizer('Sala 6','Erro nomeado: '+e.message)}};
- $('#parar').onclick=()=>{controle?.abort();pararCamera();dizer('Sala 6','PARAR: tudo parado por você.')};
+  }catch(e){barramento.evento('falha','conversa',e.message);mostrarSaude();dizer('Sala 6','Erro nomeado: '+e.message)}};
+ $('#parar').onclick=async()=>{await barramento.despachar('sistema','PARAR');barramento.telemetria('sala6.estado','parado');mostrarSaude();dizer('Sala 6','PARAR: tudo parado por você.')};
  // Editor leve: símbolos grandes, aplicar com desfazer guardado.
  let anterior='';document.querySelectorAll('[data-simbolo]').forEach(b=>b.onclick=()=>{
   const ed=$('#editor');ed.setRangeText(b.dataset.simbolo,ed.selectionStart,ed.selectionEnd,'end');ed.focus()});
@@ -79,6 +92,6 @@ if(typeof document!=='undefined'){
  $('#exportar-capsula').onclick=()=>{$('#saida-capsula').value=montarCapsula({
    memoria:$('#memoria').value,objetivo:$('#mensagem').value})};
  // Música sempre: player do portal, só pausa no botão da pessoa.
- import('./musica-portal.js?v=labs173').then(m=>m.createMusic({bgMount:$('#musica')})).catch(()=>{});
- dizer('Sala 6','O que você quer fazer? Toque numa opção grande acima.');
+ import('./musica-portal.js?v=labs174').then(m=>m.createMusic({bgMount:$('#musica')})).catch(()=>{});
+ mostrarSaude();dizer('Sala 6','O que você quer fazer? Toque numa opção grande acima.');
 }
