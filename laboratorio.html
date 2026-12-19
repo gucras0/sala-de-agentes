@@ -19,11 +19,22 @@
 <button id="parar" type="button">⏹ Parar</button>
 <button id="revisar-codigo" type="button">🔎 Revisar código/PR (CodeRabbit + PR Agent, no aparelho)</button>
 <pre id="saida" aria-live="polite"></pre></section>
+<section class="card"><h2>Sessão longa — memória e recuperação de queda</h2>
+<p>Ideias do <b>Omega</b> (<a href="https://github.com/future-agi/omega" rel="noopener">future-agi/omega</a>, Apache-2.0) reimplementadas com código próprio: objetivo guardado na hora, checkpoint a cada passo, se a página cair a sessão volta do checkpoint <b>sem repetir passo concluído</b>, memória escopada neste aparelho, especialistas (pesquisadora, revisora, adversária, verificadora) e orçamento compartilhado com teto. Modelo no formato <code>vendor:modelo</code>, ex.: <code>openrouter:qwen/qwen3-coder</code>. Sem servidor, nada roda escondido: a sessão anda com a página aberta ou ao reabrir. Demo sem chave, sem rede.</p>
+<label>Objetivo da sessão<input id="sessao-objetivo" value="revisar um PR longo sem perder o fio"></label>
+<button id="sessao-criar" type="button">▶ Criar sessão longa (checkpoint)</button>
+<button id="sessao-avancar" type="button">⏭ Avançar um passo (demo)</button>
+<button id="sessao-queda" type="button">💥 Simular queda e recuperar</button>
+<label>Memória deste aparelho<input id="memoria-texto" placeholder="ex.: prefiro pt-BR simples"></label>
+<button id="memoria-guardar" type="button">🧠 Guardar na memória</button>
+<button id="memoria-lembrar" type="button">🔎 Lembrar</button>
+<pre id="sessao-saida" aria-live="polite"></pre></section>
 <section class="card"><h2>Como funciona</h2>
 <p>Experimento → provedor com sua chave → resultado com latência e tokens quando o provedor informa (senão: nao-informado) → comparar modelos → exportar JSON sem chave. Erro de CORS/rede vira erro nomeado, sem contorno. Revisão de código roda no aparelho pelo PR Agent do Grupo de jornalistas paquistaneses.</p>
 <p>Música: assets/musica.js sempre funcionando; só desliga se você desligar.</p></section>
 <div id="music"></div>
 <footer><p>AGPL, sem venda. Laboratório aberto: a pessoa escolhe provedor, modelo e teto.</p></footer>
 <div id="area-destrutiva"><h2>Área destrutiva — longe dos botões de uso</h2><button id="apagar-historico" type="button">Apagar só resultados desta tela</button></div>
-<script type="module" src="assets/laboratorio.js?v=labs169"></script>
+<script type="module" src="assets/laboratorio.js?v=labs171"></script>
+<script type="module" src="assets/sessao-longa.js?v=labs171"></script>
 </body></html>

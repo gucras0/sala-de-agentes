@@ -10,7 +10,7 @@ for (const m of chat.matchAll(/<script\b([^>]*)>/g))
   assert.match(m[1], /\bsrc=/, `script inline bloqueado pela CSP: ${m[0]}`);
 assert.doesNotMatch(chat, /\son(click|change|input|submit|load|error|keydown|keyup)=/,
   'handler inline bloqueado pela CSP');
-assert.ok(chat.includes('assets/boot-visitas.js?v=labs168'), 'boot-visitas nao ligado em ' + pagina);
+assert.ok(chat.includes('assets/boot-visitas.js?v=labs171'), 'boot-visitas nao ligado em ' + pagina);
 }
 assert.ok(existsSync(new URL('assets/boot-visitas.js', root)), 'boot-visitas.js ausente');
 const boot = readFileSync(new URL('assets/boot-visitas.js', root), 'utf8');
