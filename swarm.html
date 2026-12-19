@@ -1,0 +1,40 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Swarm Board — Sala de Agentes</title>
+<style>body{font-family:system-ui,sans-serif;font-size:20px;line-height:1.55;background:#000;color:#fff;margin:0;padding:12px}a{color:#8ab4f8}button{background:#1f6feb;color:#fff;border:0;border-radius:12px;padding:16px 20px;font-weight:800;margin:6px 2px;font-size:1.05em;min-height:56px;width:100%}textarea{width:100%;box-sizing:border-box;background:#000;color:#eee;border:1px solid #444;border-radius:8px;padding:12px;font:inherit}.card{border:1px solid #333;border-radius:12px;padding:14px;margin:12px 0;background:#141414}pre{white-space:pre-wrap}#area-destrutiva{margin:160px 0 24px;padding:24px;border:4px solid #b91c1c;border-radius:16px}#area-destrutiva button{background:#7f1d1d}</style></head><body>
+<h1>🐝 Swarm Board</h1>
+<p><a href="chat.html">← Sala das madames</a> · <a href="index.html">Sala</a></p>
+<p><b>Clean-room:</b> ideias da documentação pública do /swarm e do <b>OpenRouter</b> (chave própria), código próprio AGPL. Nenhum código proprietário do Google copiado. <b>Gustavo decide</b>; IA não fecha ticket nem declara pronto. Demo simulada, sem chave e sem gastar fichinha. Campo no Moto G15: NÃO PROVADO.</p>
+<p>Sete vozes: guardião do enquadre, trabalhadora, revisora, adversária, bibliotecária, observador do processo, integradora. Verificador: 1 para cada 2–4 trabalhadoras. Monitor acorda se todos ficarem quietos. Cota acabou = pausado-cota, sem retry.</p>
+<button id="rodar-demo" type="button">▶ Rodar demo do Swarm</button>
+<button id="monitor-agora" type="button">👁 Monitor anti-silêncio</button>
+<button id="pausar-cota" type="button">⏸ Simular pausado-cota (sem retry)</button>
+<p id="status" aria-live="polite"></p>
+<section class="card"><h2>Board — quadro compartilhado</h2><div id="board" aria-live="polite"></div>
+<label>Postar no quadro<textarea id="texto-quadro" rows="2" placeholder="@verifier confere isto"></textarea></label>
+<button id="enviar-quadro" type="button">Enviar ao quadro</button></section>
+<section class="card"><h2>Members — quem trabalha, quem espera</h2><ul id="members"></ul></section>
+<section class="card"><h2>Graph — quem mencionou quem</h2><pre id="graph"></pre></section>
+<section class="card"><h2>OpenRouter — rota de modelos</h2><p>OpenRouter com chave própria da pessoa, allowlist de modelos, teto por agente, pausado-cota sem retry, chave nunca no código/log/ticket. Grupo de jornalistas paquistaneses: Parar visível, executor nunca aprova o próprio trabalho, nunca main, nunca merge sozinho. OpenHands fica só como referência opcional MIT, sem instalar.</p><p>Música: assets/musica.js sempre funcionando.</p></section>
+<section class="card"><h2>PR Agent — Grupo de jornalistas paquistaneses</h2>
+<p>Revisão de PR estilo <b>CodeRabbit</b> e comandos estilo PR Agent original, clean-room, código próprio AGPL: resumo, walkthrough arquivo por arquivo, comentários por linha, sugestões, testes sugeridos, segurança e licença. <b>Demo sem chave</b> rotulada: cole um diff e revise no aparelho, sem rede e sem gastar fichinha.</p>
+<p>Comandos: <code>/revisar /descrever /melhorar /testes /seguranca /perguntar</code>. Modos vibe code: perguntar, planejar, editar, agente, revisar — plano só-leitura antes de editar, checkpoint antes de mudança grande, preview isolado, teto de custo com pausa.</p>
+<label>Diff do PR<textarea id="diff-pr" rows="8" placeholder="diff --git a/assets/x.js b/assets/x.js"></textarea></label>
+<button id="revisar-pr" type="button">🔎 Revisar PR (demo sem chave)</button>
+<button id="descrever-pr" type="button">📝 Descrever PR</button>
+<button id="testes-pr" type="button">🧪 Sugerir testes</button>
+<pre id="saida-pr" aria-live="polite"></pre></section>
+<section class="card"><h2>Auto-desenvolvimento controlado</h2>
+<p>O site propõe o próximo patch em <b>clone/branch</b>, roda testes, o verificador separado confere e <b>Gustavo aprova publicar</b>. Nunca main direto, nunca merge sozinho, executor nunca aprova o próprio trabalho. Sem backend, o navegador não executa shell nem grava no repositório sozinho: ele monta a fila, a proposta e a revisão; publicar é toque humano.</p>
+<label>Teto de fichinhas (decisão sua)<input id="teto-fichinhas" type="number" min="0" value="10" style="width:100%;box-sizing:border-box;padding:14px;font:inherit"></label>
+<label>Modelo OpenRouter permitido<input id="modelo-openrouter" value="demo-simulada (sem chave)" style="width:100%;box-sizing:border-box;padding:14px;font:inherit"></label>
+<label>Chave OpenRouter própria (opcional, não salva, não loga)<input id="chave-openrouter" type="password" autocomplete="off" placeholder="só se você quiser chamar modelo real" style="width:100%;box-sizing:border-box;padding:14px;font:inherit"></label>
+<label>Próxima tarefa<textarea id="tarefa-autodev" rows="2" placeholder="melhorar a Sala sem quebrar música nem guardado"></textarea></label>
+<button id="enfileirar-autodev" type="button">➕ Enfileirar proposta</button>
+<button id="parar-autodev" type="button">⏹ Parar</button>
+<pre id="saida-autodev" aria-live="polite"></pre></section>
+<div id="music"></div>
+<footer><p>AGPL, sem venda. Música sempre funcionando; só desliga se você desligar.</p></footer>
+<div id="area-destrutiva"><h2>Área destrutiva — longe dos botões de uso</h2><button id="apagar-quadro" type="button">Apagar só este quadro demo</button></div>
+<script type="module" src="assets/swarm-board.js?v=labs168"></script>
+</body></html>

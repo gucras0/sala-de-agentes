@@ -2,7 +2,7 @@
 // compara os bytes de sw.js a cada abertura; mudou a versão aqui,
 // ele instala o worker novo sozinho. Registro com ?v=<velha> fazia a
 // página velha procurar só o worker velho, pra sempre.
-const VERSION='labs166';
+const VERSION='labs168';
 const V=`sala-agentes-${VERSION}`;
 // Pré-cache só do caminho crítico da tela única. Antes eram
 // os 37 dicionários (~400 KB) + todos os módulos na instalação,
@@ -10,7 +10,7 @@ const V=`sala-agentes-${VERSION}`;
 // fora daqui entra no cache ao ser usado (handler de fetch abaixo
 // guarda GET da própria origem): offline depois de aberto uma vez
 // naquela língua. chat.html/chat.js entram ao abrir o #sala.
-const CORE=['./','index.html','chat.html','sala3.html','sala5.html','manifest.webmanifest',`assets/boot-botoes.js?v=${VERSION}`,`assets/boot-visitas.js?v=${VERSION}`,`assets/visitas.js?v=${VERSION}`,`assets/chat.js?v=${VERSION}`,`assets/fichinhas.js?v=${VERSION}`,`assets/i18n-chat.js?v=${VERSION}`,`assets/atualizacao.js?v=${VERSION}`,`assets/app.css?v=${VERSION}`,`assets/app.js?v=${VERSION}`,`assets/escola.js?v=${VERSION}`,`assets/swarm-army.js?v=${VERSION}`,'assets/sala3.js','assets/sala5.js','assets/aleatorio-random-org.js',`assets/madame-local.js?v=${VERSION}`,`assets/madame-local-worker.js?v=${VERSION}`,`assets/i18n/pt.json?v=${VERSION}`,`assets/i18n/en.json?v=${VERSION}`];
+const CORE=['./','index.html','chat.html','sala3.html','sala5.html','swarm.html',`assets/swarm-board.js?v=${VERSION}`,`assets/pr-agent.js?v=${VERSION}`,'manifest.webmanifest',`assets/boot-botoes.js?v=${VERSION}`,`assets/boot-visitas.js?v=${VERSION}`,`assets/visitas.js?v=${VERSION}`,`assets/chat.js?v=${VERSION}`,`assets/fichinhas.js?v=${VERSION}`,`assets/i18n-chat.js?v=${VERSION}`,`assets/atualizacao.js?v=${VERSION}`,`assets/app.css?v=${VERSION}`,`assets/app.js?v=${VERSION}`,`assets/escola.js?v=${VERSION}`,`assets/swarm-army.js?v=${VERSION}`,'assets/sala3.js','assets/sala5.js','assets/aleatorio-random-org.js',`assets/madame-local.js?v=${VERSION}`,`assets/madame-local-worker.js?v=${VERSION}`,`assets/i18n/pt.json?v=${VERSION}`,`assets/i18n/en.json?v=${VERSION}`];
 // allSettled + cache.add por arquivo: um 404 não derruba a instalação
 // inteira (addAll é tudo ou nada).
 // labs158: install NÃO força skipWaiting — versão nova não ativa no
