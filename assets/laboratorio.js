@@ -2,6 +2,9 @@
 // Ideia genérica tipo laboratório de IA: a pessoa traz a chave e o modelo
 // que quiser (BYO). Nenhum código/texto/interface proprietária copiado.
 // Chave nunca salva por padrão, nunca no corpo/log/export/ticket.
+// Catálogo de provedores inspirado no Omega (future-agi/omega,
+// Apache-2.0): rotas OpenAI-compatíveis nomeadas; CORS de cada
+// provedor no navegador segue NÃO PROVADO até campo com chave da pessoa.
 export const PROVEDORES={
  demo:{nome:'Demo sem chave',url:'',tipo:'demo',precisaChave:false},
  openrouter:{nome:'OpenRouter',url:'https://openrouter.ai/api/v1/chat/completions',tipo:'openai',precisaChave:true},
@@ -9,6 +12,10 @@ export const PROVEDORES={
  anthropic:{nome:'Anthropic',url:'https://api.anthropic.com/v1/messages',tipo:'anthropic',precisaChave:true},
  gemini:{nome:'Google Gemini (chave da pessoa)',url:'https://generativelanguage.googleapis.com/v1beta/models',tipo:'gemini',precisaChave:true},
  'ollama-local':{nome:'Ollama local (seu aparelho/computador)',url:'http://localhost:11434/v1/chat/completions',tipo:'openai',precisaChave:false},
+ groq:{nome:'Groq (chave da pessoa)',url:'https://api.groq.com/openai/v1/chat/completions',tipo:'openai',precisaChave:true},
+ deepseek:{nome:'DeepSeek (chave da pessoa)',url:'https://api.deepseek.com/chat/completions',tipo:'openai',precisaChave:true},
+ mistral:{nome:'Mistral (chave da pessoa)',url:'https://api.mistral.ai/v1/chat/completions',tipo:'openai',precisaChave:true},
+ xai:{nome:'xAI Grok (chave da pessoa)',url:'https://api.x.ai/v1/chat/completions',tipo:'openai',precisaChave:true},
  personalizado:{nome:'Endpoint personalizado',url:'',tipo:'openai',precisaChave:false}};
 export const PRESETS=[
  {nome:'Revisar código (CodeRabbit/PR Agent)',prompt:'Revise este diff: resumo, comentários por linha, segurança, testes. Não aprove sozinho.'},
