@@ -16,6 +16,13 @@ decisão, autoria do produto nem responsabilidade de campo a elas.
 - Claude Code, revisão e experimento quântico/clássico.
 - Sonnet, entrou na dança por ordem do Gustavo em 17/12/2026.
 - Grok e Hayaku, auditorias pontuais registradas.
+- future-agi/omega (Apache-2.0): framework TypeScript de agentes
+  long-running lido pela documentação pública do repositório
+  (sessões duráveis, checkpoint, recuperação de queda, memória
+  escopada, especialistas, 33 provedores); ideias reimplementadas
+  com código próprio na sessão longa da Sala, nenhum código copiado.
+  Benchmarks do Omega são avaliações internas seladas dele:
+  NÃO MEDIDOS aqui.
 - ruvnet/ruflo (MIT): projeto lido para comparação de topologia,
   checkpoint anti-deriva, memória e roteamento; ideia geral
   reimplementada com código próprio, nenhum código copiado.
