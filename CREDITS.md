@@ -43,6 +43,32 @@ decisão, autoria do produto nem responsabilidade de campo a elas.
   (AGPL-3.0-only): ideias lidas pela documentação pública, fundo SVG
   próprio e resumos na Sala 7/8/portal, nenhum código copiado, nada
   instalado.
+- HKUDS/RAG-Anything e HKUDS/LightRAG (MIT; MinerU termos extras),
+  Dpro-at/Girru (MIT), kepano/kepano-obsidian + Minimal + Flexoki +
+  obsidianmd/jsoncanvas (MIT; 40-questions sem licença, só leitura;
+  Obsidian proprietário não entra) e paperless-ngx/paperless-ngx
+  (GPL-3.0): ideias lidas pela documentação pública e resumidas na
+  Sala 7, nenhum código copiado, nada instalado. Benchmarks NÃO
+  MEDIDOS aqui.
+- maitrungduc1410/NativeScreen e getopenscreen/openscreen (MIT),
+  NeyRoxWZ/traverse (GPL-3.0) e flectar/mail (AGPL-3.0): ideias lidas
+  pela documentação pública e resumidas na Sala 7 com privacidade,
+  consentimento e segurança escritos; nenhum código copiado, nada
+  instalado nem gravado.
+- TryGhost/Ghost (MIT), onyx-dot-app/onyx-foss (MIT Community/FOSS;
+  Enterprise licença própria), m1k1o/neko (Apache-2.0),
+  opensandbox-group/OpenSandbox (Apache-2.0) e vas3k/TaxHacker
+  (MIT): ideias lidas pela documentação pública e resumidas na
+  Sala 7/8, nenhum código copiado, nada instalado. Sem venda por
+  decisão do Gustavo.
+- securo-finance/securo (AGPL-3.0), ARahim3/DigUp (MIT),
+  RadMageIRL/netforge (MIT) e Crosstalk-Solutions/project-nomad
+  (Apache-2.0): ideias lidas pela documentação pública e resumidas
+  na Sala 7, nenhum código copiado, nada instalado.
+- fballiano/drivecraft (MIT ou Apache-2.0, sobre rclone) e
+  JMAN730/opendroid (Apache-2.0): ideias lidas pela documentação
+  pública e resumidas na Sala 7 com backup, consentimento, governança
+  e PARAR escritos; nenhum código copiado, nada instalado.
 - ruvnet/ruflo (MIT): projeto lido para comparação de topologia,
   checkpoint anti-deriva, memória e roteamento; ideia geral
   reimplementada com código próprio, nenhum código copiado.

@@ -1,12 +1,12 @@
 # Agent Classroom
 
-> **Version labs174 — Sala de Agentes published in 37 languages. If anything happens, submit the ticket via “It didn't work? Click here”. Android field-tested in specific flows, not fully validated.**
+> **Version labs175 — Sala de Agentes published in 37 languages. If anything happens, submit the ticket via “It didn't work? Click here”. Android field-tested in specific flows, not fully validated.**
 
 [pt](README.md) · [gn](README.gn.md) · [en](README.en.md) · [es](README.es.md) · [fr](README.fr.md) · [ar](README.ar.md) · [da](README.da.md) · [de](README.de.md) · [zh](README.zh.md) · [ja](README.ja.md) · [ru](README.ru.md) · [sl](README.sl.md) · [uk](README.uk.md) · [az](README.az.md) · [it](README.it.md) · [rm](README.rm.md) · [fa](README.fa.md) · [af](README.af.md) · [zu](README.zu.md) · [xh](README.xh.md) · [id](README.id.md) · [eo](README.eo.md) · [sv](README.sv.md) · [ga](README.ga.md) · [jv](README.jv.md) · [zh-TW](README.zh-TW.md) · [hi](README.hi.md) · [ko](README.ko.md) · [tr](README.tr.md) · [vi](README.vi.md) · [th](README.th.md) · [pl](README.pl.md) · [nl](README.nl.md) · [he](README.he.md) · [tup](README.tup.md) · [sux](README.sux.md) · [ms](README.ms.md)
 
 **An AI school in your browser: the cheap one handles the simple stuff, the strong one trains the weak one on your content. Saves your tokens.**
 
-AGPL-3.0-or-later license · 37 languages · version labs174 · open source
+AGPL-3.0-or-later license · 37 languages · version labs175 · open source
 
 ## [▶ Use it now](https://gucras0.github.io/sala-de-agentes/chat.html)
 
@@ -22,13 +22,13 @@ AGPL-3.0-or-later license · 37 languages · version labs174 · open source
 
 [Sala 5](https://gucras0.github.io/sala-de-agentes/sala5.html) checks the options before making the call: mode (zero-spend rehearsal, one agent, cross review, seven-position Swarm or benchmark), route (deterministic first, OpenRouter/free API, cheap, strong with justification, or local), ceiling, rounds, time per agent, cache only for the same task/version/route, substitute within the ceiling, requested output, and restricted/local-only material blocking cloud routes. It builds the call capsule without calling any API, asking for a key, or spending tokens; the real call happens afterwards in the Sala. Linked from the Sala, Sala 2, Sala 3 and Sala 5 footers. Cold field proof is still pending. SWARM-36 checked formation/substitute routing and Sala 3/5 footer links.
 
-## Swarm Army by default (labs174)
+## Swarm Army by default (labs175)
 
 Sala 3 — Ruflo × madames × future PR Agent: [sala3.html](sala3.html) builds an anti-drift plan/capsule for the future app hosted on the person's computer, with no API, no key, and no daemon/MCP installation on that page.
 
 On open, Swarm Army is already the default: seven positions, one call per AI, progressive substitutes in the same position, and a visible safety cap of 13 in benchmark mode. Paste keys into one box, one per line; the room recognizes the company when the format is safe, builds the formation and queue by itself, and asks for an `empresa:chave` prefix only for ambiguous keys. Advanced per-company fields stay collapsed and optional. No AI may stay quiet: acknowledgement, echo, empty replies, or system imitation do not fulfill a position and call a substitute within the cap. Code only enters as a checkable patch for Muse to audit; the room never publishes or changes a repository by itself. Nemotron is an NVIDIA NIM model (`nvapi-` key in the NVIDIA field); SambaNova is a different company with its own key and a relay because browsers may block direct access through CORS. Delete buttons always stay far from send/copy/paste/open-room actions, at the bottom near the footer. Real-key field behavior still depends on a cold phone test; quality/economy gain NOT MEASURED. No local per-hour/per-day call limit blocks the conversation: the brakes are the person-confirmed cap, Stop-all, and anti-echo. Each AI gets up to 2 minutes typing with a visible clock; on start the screen scrolls to the conversation without trapping anyone who scrolls up. Each position returns a complete BLOCO-CÁPSULA for Muse (no capsule, position not fulfilled), with a shared NÃO LIDO queue until everything is read or impossible with a reason, plus a copy-package button by position.
 
-## 📖 Google tutorial — the madames' room on your phone (labs174)
+## 📖 Google tutorial — the madames' room on your phone (labs175)
 
 1. **Free Google key, no card:** open [aistudio.google.com/apikey](https://aistudio.google.com/apikey) → sign in with your Google account → **Get API key** → **Create API key** → copy it (starts with `AIza` or `AQ.`) → paste it into the **Madame Gemini API** field in the [Room](https://gucras0.github.io/sala-de-agentes/chat.html). Never paste a key into a ticket or chat.
 2. **More madames:** Groq, SambaNova, OpenRouter, GitHub Models, Cloudflare, NVIDIA GLM trial and all 24 no-card catalog providers — always get the key on each company's official site, paste it in her field. Empty field = she does not join; the Claude family API is paid.
@@ -60,7 +60,7 @@ Two options, with no function changed in this round:
 
 | Option | Where | Who it is for |
 |---|---|---|
-| **Current version** (`main` branch, this page, `labs174 stable`) | [Use it now on the site](https://gucras0.github.io/sala-de-agentes/chat.html) · [main branch](https://github.com/gucras0/sala-de-agentes/tree/main) | Anyone who wants to use it today: this is the version GitHub Pages serves |
+| **Current version** (`main` branch, this page, `labs175 stable`) | [Use it now on the site](https://gucras0.github.io/sala-de-agentes/chat.html) · [main branch](https://github.com/gucras0/sala-de-agentes/tree/main) | Anyone who wants to use it today: this is the version GitHub Pages serves |
 | **Experimental** (`experimental` branch) | [experimental branch on GitHub](https://github.com/gucras0/sala-de-agentes/tree/experimental) | Anyone who wants to test what is being born: **it may break**, run it locally or from a package; Pages serves a single branch, so it does not switch inside the page. It starts identical to the current version and diverges from there |
 
 The Classroom follows the RPG Book Translator, which is at current version 1.1.378 (cold-phone field proof still pending, no pretending it is validated; Translator ticket #76 remains open) with a many-languages menu (386 counted selectable languages, an estimate before spending your key, one ZIP with one PDF per language), live AI work view (timer, ETA ranges, real-log terminal and page preview) and interface-language expansion in waves: [Translator](https://github.com/gucras0/Tradutor-ccxp-pax-tokyogameshow-vibecods). Every change in both projects is recorded step by step, in Portuguese and English, in the [development diary](https://github.com/gucras0/Tradutor-ccxp-pax-tokyogameshow-vibecods/blob/main/docs/diario-de-desenvolvimento.md). **Decision of 2026-12-08: the school leaves the Translator and the Classroom stays separate, with its own school here** — training, exams, report card and graduation live on this site, independent of the Translator; **Minetest/voxel also leave the Translator: Classroom, Minecraft and Minetest stay separate here**, with voxel optional and OFF on every open, never blocking the main screen; the history of when the two moved together stays recorded, not erased. While in development, new texts are written in Portuguese and English only; the full translation into the 37 languages arrives all at once at the “we close the product” ritual — that is why this README and the Portuguese one have this section and the other 35 do not yet.
@@ -117,7 +117,7 @@ A Rubik's Cube Human Rights project. Open source AGPL-3.0-or-later (© 2026 Rubi
 
 ## Honest limitations and how to test
 
-Site ?v=labs174, 37 languages. Stable channel decided by Gustavo; if anything happens, submit the ticket. Community field testing continues: installing the packages on a real machine and testing with a real key on Android is still community testing — if it breaks, tap “Não funcionou? Clique aqui” in the #sala footer: one tap goes straight to GitHub with the issue pre-filled (simple sanitized diagnostics, no chat or key). Loose packages, no APT/OBS repository and no Windows/Apple signature. Android/iOS: in the browser, no install. TempleOS stayed out: it has no network.
+Site ?v=labs175, 37 languages. Stable channel decided by Gustavo; if anything happens, submit the ticket. Community field testing continues: installing the packages on a real machine and testing with a real key on Android is still community testing — if it breaks, tap “Não funcionou? Clique aqui” in the #sala footer: one tap goes straight to GitHub with the issue pre-filled (simple sanitized diagnostics, no chat or key). Loose packages, no APT/OBS repository and no Windows/Apple signature. Android/iOS: in the browser, no install. TempleOS stayed out: it has no network.
 
 ## Roadmap
 

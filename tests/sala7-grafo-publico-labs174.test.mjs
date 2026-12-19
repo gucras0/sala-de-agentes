@@ -29,3 +29,23 @@ for(const t of ['Shan Shui Infinite','paisagem','Jevbox','cita página/seção',
 assert(m.FERRAMENTAS.length>=9);
 const portal=readFileSync('portal.html','utf8');assert(portal.includes('sala7.html')&&portal.includes('sala8.html'),'portal sala7/8');
 console.log('sala7-mais-ferramentas ok');
+
+for(const t of ['RAG-Anything','LightRAG','equação','Girru','memória local','kepano','JSON Canvas','Minimal','Flexoki','40 perguntas','Obsidian é proprietário e não entra','Paperless-ngx','OCR','buscável'])assert((html+js).includes(t),t);
+assert(m.FERRAMENTAS.length>=13);
+console.log('sala7-labs175 ok');
+
+for(const t of ['NativeScreen','zoom automático','consentimento','Traverse','um cursor','flectar/mail','email aberto'])assert((html+js).includes(t),t);
+assert(m.FERRAMENTAS.length>=16);
+console.log('sala7-tela-cursor-mail ok');
+
+for(const t of ['cidade 3D','mapas históricos','Ghost CMS','sem venda','Onyx','conectores','Neko','WebRTC','OpenSandbox','cofre de credencial','TaxHacker','recibo'])assert((html+js+sala8).includes(t),t);
+assert(m.FERRAMENTAS.length>=21);
+console.log('sala7-ghost-onyx-neko-sandbox-tax ok');
+
+for(const t of ['Securo','finanças pessoais','DigUp','NetForge','offline','Project NOMAD','Kiwix','4 GB'])assert((html+js).includes(t),t);
+assert(m.FERRAMENTAS.length>=25);
+console.log('sala7-securo-digup-netforge-nomad ok');
+
+for(const t of ['DriveCraft','rclone','backup','OpenDroid','planeja','confere','adapta','PARAR'])assert((html+js).includes(t),t);
+assert(m.FERRAMENTAS.length>=27);
+console.log('sala7-drivecraft-opendroid ok');

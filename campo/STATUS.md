@@ -1,6 +1,6 @@
 # STATUS — local × publicada × campo (Sala de Agentes e Tradutor)
 
-- **Sala `labs174` nesta publicação** Sala 7 grafo público/catálogo/segundo cérebro/ferramentas + Sala 8 mapa de perguntas públicas + confiabilidade leve estilo F Prime na Sala 6; rollback labs173 `c40cca08c5e205541b79a7df9fc422570dc32f39`; sha256 local de `assets/chat.js`: `1f28f28a0ff7d0d4dc509f5d0379fc20c9a5041a7a504ac9b914f032deab0c50`; campo frio Moto G15 NÃO PROVADO.
+- **Sala `labs175` nesta publicação** Sala 7 ferramentas conferidas (TurboVec/SigDigger/F.R.I.D.A.Y/World Monitor/agent-orchestrator/Shan Shui/Jevbox/GeoLibre/BookOrbit/RAG-Anything/Girru/vault kepano/Paperless-ngx) + Sala 8 mapa de perguntas; rollback labs174 `55cc62de9d0004fcf2f008449d2398d9aa0de95e`; sha256 local de `assets/chat.js`: `fa63cadfb68b5a1c649b48519e434f30e855a6b61039cbe4cb1c173b8731f0bc`; campo frio Moto G15 NÃO PROVADO.
 ## Estado atual — 2026-12-19 America/Sao_Paulo (esta seção manda; abaixo é histórico)
 
 - **Tradutor v1.1.332 nesta publicação** (rollback v1.1.331 `ffd9988e4bfd4b78f1ff65764ddb54794dd07165`): correção do ticket #130, modelos SambaNova alinhados à lista exata do relay e modelo salvo fora da lista migrando antes do fetch. Campo da correção NÃO PROVADO; ticket #130 aberto.

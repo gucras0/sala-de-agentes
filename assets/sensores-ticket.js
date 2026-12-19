@@ -4,7 +4,7 @@
 // sem nome, arquivo, livro, trecho, chave, IP, fingerprint ou
 // user-agent. Temperatura: JavaScript não lê a do Android; sem
 // fingir — só PressureObserver onde existir + sinais medidos.
-import { classificarMensagemSistema } from './diagnostico.js?v=labs174';
+import { classificarMensagemSistema } from './diagnostico.js?v=labs175';
 export const TICKET_CATEGORIAS = [
   ['auto', 'Não sei / automático'], ['travou', 'Travou ou fechou'],
   ['ocr', 'Leitura da página escaneada (OCR)'], ['traducao', 'Tradução errada ou parada'],
