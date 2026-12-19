@@ -1,0 +1,70 @@
+/* Portal Rubik's Cube Human Rights — simples, bonito, celular primeiro.
+   Links grandes de verdade: dedo grande, tela pequena, sem procurar. */
+* { box-sizing: border-box; }
+:root {
+  --bg: #14101f; --card: #221a38; --card2: #2b2147;
+  --text: #fff8ec; --muted: #cfc4e8; --accent: #ffd23f; --line: #453a6b;
+}
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.45;
+}
+.hero {
+  text-align: center; padding: 2rem 1rem 1.25rem;
+  background: linear-gradient(160deg, #2b1055 0%, #14101f 70%);
+}
+.cube {
+  display: grid; grid-template-columns: repeat(3, 34px); gap: 5px;
+  justify-content: center; margin: 0 auto 1rem; transform: rotate(-4deg);
+}
+.cube span { width: 34px; height: 34px; border-radius: 8px; border: 2px solid #14101f; }
+.c-r { background: #e63946; } .c-w { background: #f8f9fa; } .c-b { background: #4361ee; }
+.c-y { background: #ffd23f; } .c-g { background: #2ec4b6; } .c-o { background: #fb8500; }
+.kicker { margin: 0; color: var(--accent); font-weight: 700; letter-spacing: .04em; }
+h1 { margin: .35rem 0; font-size: clamp(2rem, 9vw, 3.2rem); line-height: 1.08; }
+.sub { margin: 0 auto 1.25rem; color: var(--muted); font-size: 1.08rem; max-width: 34rem; }
+main, .hero-actions { max-width: 44rem; margin: 0 auto; padding: 0 1rem; }
+section { margin: 1.75rem 0; }
+h2 { font-size: 1.45rem; margin: 0 0 .35rem; }
+.hint { color: var(--muted); margin: 0 0 .8rem; }
+.grid { display: grid; gap: .7rem; }
+@media (min-width: 640px) { .grid { grid-template-columns: 1fr 1fr; } }
+
+/* Link grande: alvo de toque >= 64px, texto >= 18px. */
+.big-link {
+  display: flex; flex-direction: column; justify-content: center; gap: .15rem;
+  min-height: 64px; padding: .85rem 1rem;
+  font-size: 1.125rem; font-weight: 700; color: var(--text);
+  background: var(--card); border: 2px solid var(--line); border-radius: 16px;
+  text-decoration: none; word-break: break-word;
+}
+.big-link span { font-size: .95rem; font-weight: 400; color: var(--muted); }
+.big-link:active { background: var(--card2); transform: scale(.99); }
+.big-link:focus-visible, button:focus-visible {
+  outline: 3px solid var(--accent); outline-offset: 2px;
+}
+.big-link.primary {
+  background: var(--accent); color: #241a00; border-color: var(--accent);
+  font-size: 1.3rem; text-align: center; align-items: center;
+}
+.hero-actions { display: grid; gap: .7rem; }
+.hero-actions .big-link { text-align: center; align-items: center; }
+.big-link.disabled { opacity: .65; border-style: dashed; }
+
+footer {
+  max-width: 44rem; margin: 2rem auto 0; padding: 1.25rem 1rem 2.5rem;
+  border-top: 2px solid var(--line); text-align: center;
+}
+.foot-note { color: var(--muted); }
+#music-toggle {
+  min-height: 56px; padding: .7rem 1.4rem; margin-bottom: 1rem;
+  font-size: 1.05rem; font-weight: 700; color: var(--text);
+  background: var(--card); border: 2px solid var(--line); border-radius: 999px;
+  cursor: pointer;
+}
+/* Player visível 200x200 (menor que isso o YouTube pausa) — padrão da Sala. */
+#music-bg { display: flex; justify-content: center; }
+#music-bg iframe { border: 0; border-radius: 16px; max-width: 100%; }
+@media (prefers-reduced-motion: reduce) { .cube { transform: none; } }
