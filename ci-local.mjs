@@ -91,6 +91,9 @@ const EGRESS_ALLOW=[
   ['escola.js',/fetchImpl=fetch/,'ponto único de saída, com assertEgressUrl em callProvider'],
   ['chat.js',/fetch\(url,\{headers:tok/,'GitHub raw do repo da pessoa, host validado em githubRawUrl'],
   ['visitas.js',/\/v1\/(visitas|stats)/,'contador de visitas agregado do Worker do Tradutor, sem conteúdo/chave'],
+  ['nuvem.js',/fetchImpl=globalThis\.fetch/,'GitHub/Google da pessoa, hosts oficiais validados em nuvem.js, token só memória'],
+  ['nuvem.js',/await fetch\(url/,'Drive da pessoa, host googleapis fixo, token só memória'],
+  ['nuvem.js',/await fetch\(e\.url/,'Gmail enviar da pessoa, host gmail.googleapis fixo'],
   ['benchmark-pagina.js',/\/v1\/(stats)/,'benchmark agregado opt-in da página, esquema fechado sem conteúdo/chave'],
 ];
 step('soberania: fetch só no ponto único', () => {

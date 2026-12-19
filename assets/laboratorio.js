@@ -16,6 +16,7 @@ export const PROVEDORES={
  deepseek:{nome:'DeepSeek (chave da pessoa)',url:'https://api.deepseek.com/chat/completions',tipo:'openai',precisaChave:true},
  mistral:{nome:'Mistral (chave da pessoa)',url:'https://api.mistral.ai/v1/chat/completions',tipo:'openai',precisaChave:true},
  xai:{nome:'xAI Grok (chave da pessoa)',url:'https://api.x.ai/v1/chat/completions',tipo:'openai',precisaChave:true},
+ 'nvidia-nemotron-super':{nome:'NVIDIA Nemotron Super (chave própria nova)',url:'https://integrate.api.nvidia.com/v1/chat/completions',tipo:'openai',precisaChave:true},
  personalizado:{nome:'Endpoint personalizado',url:'',tipo:'openai',precisaChave:false}};
 export const PRESETS=[
  {nome:'Revisar código (CodeRabbit/PR Agent)',prompt:'Revise este diff: resumo, comentários por linha, segurança, testes. Não aprove sozinho.'},

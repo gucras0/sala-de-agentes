@@ -1,6 +1,6 @@
 # STATUS — local × publicada × campo (Sala de Agentes e Tradutor)
 
-- **Sala `labs171` nesta publicação** Sessão longa estilo Omega (memória escopada, checkpoint, recuperação de queda) no laboratório + portal da banda `portal.html`; rollback labs170 .nojekyll `21b3b1ae440970e52c6330aa4585e78ce824b34a`; campo frio e propagação Pages NÃO PROVADOS até abrir no aparelho. sha256 local de `assets/chat.js`: `1e774fb812ced98542bd1bce9bbf227c416e25d39dd086813a9424bc0e8f1505`.
+- **Sala `labs172` nesta publicação** Grupo de jornalistas asiáticos GitHub/Drive/Gmail + vibe voz/APIs/plugins/GUI/NVIDIA; rollback labs171 Omega/.nojekyll; sha256 local de `assets/chat.js`: `b3537b2f0b13ec303d56aa7c85025314a145547aa0bf3a54eac75a97ed9ba3f0`; campo frio/OAuth/voz NÃO PROVADOS.
 ## Estado atual — 2026-12-19 America/Sao_Paulo (esta seção manda; abaixo é histórico)
 
 - **Tradutor v1.1.332 nesta publicação** (rollback v1.1.331 `ffd9988e4bfd4b78f1ff65764ddb54794dd07165`): correção do ticket #130, modelos SambaNova alinhados à lista exata do relay e modelo salvo fora da lista migrando antes do fetch. Campo da correção NÃO PROVADO; ticket #130 aberto.

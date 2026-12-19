@@ -1,0 +1,43 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grupo de jornalistas asiáticos — GitHub e nuvem Google</title>
+<style>body{font-family:system-ui,sans-serif;font-size:20px;line-height:1.55;background:#000;color:#fff;margin:0;padding:12px}a{color:#8ab4f8}button,a.botao{display:block;background:#1f6feb;color:#fff;border:0;border-radius:12px;padding:16px 20px;font-weight:800;margin:8px 2px;font-size:1.05em;min-height:64px;width:100%;box-sizing:border-box;text-align:center;text-decoration:none}input,textarea{width:100%;box-sizing:border-box;background:#000;color:#eee;border:1px solid #444;border-radius:8px;padding:14px;font:inherit}.card{border:1px solid #333;border-radius:12px;padding:14px;margin:12px 0;background:#141414}pre{white-space:pre-wrap;word-break:break-word}#area-destrutiva{margin:160px 0 24px;padding:24px;border:4px solid #b91c1c;border-radius:16px}#area-destrutiva button{background:#7f1d1d}</style></head><body>
+<h1>🌏 Grupo de jornalistas asiáticos</h1>
+<p><a href="portal.html">← Portal da banda</a> · <a href="swarm.html">Swarm / PR Agent</a> · <a href="laboratorio.html">Laboratório</a> · <a href="chat.html">Sala das madames</a></p>
+<p><b>Puxe o código do GitHub, olhe o código e guarde na sua nuvem Google.</b> O PR Agent registrado continua se chamando <b>Grupo de jornalistas paquistaneses</b>; esta página é do Grupo de jornalistas asiáticos.</p>
+<p><b>Sem senha.</b> GitHub público lê sem token. Escrever/propor PR usa o token da própria pessoa, só em memória, nunca salvo, nunca no log/export. Google entra pelo login oficial do Google (OAuth), escopo mínimo: <b>Drive é o armazenamento</b> (só arquivos que este app cria/abre, <code>drive.file</code>); Gmail é só enviar uma cópia (<code>gmail.send</code>), pedido separado. Sem Google e sem token, <b>demo/local</b> funciona no aparelho.</p>
+<section class="card"><h2>1 · Puxar do GitHub</h2>
+<label>URL do repositório ou dono/repo<input id="repo" value="https://github.com/gucras0/sala-de-agentes" autocomplete="off"></label>
+<label>Branch<input id="branch" value="main" autocomplete="off"></label>
+<label>Token GitHub próprio (opcional, só em memória, não salva)<input id="token-github" type="password" autocomplete="off" placeholder="só para repo privado ou propor PR"></label>
+<button id="puxar" type="button">⬇ Puxar código e mostrar árvore</button>
+<button id="demo" type="button">🧪 Demo/local sem rede</button>
+<button id="parar" type="button">⏹ Parar</button>
+<a class="botao" id="baixar-zip" href="https://codeload.github.com/gucras0/sala-de-agentes/zip/refs/heads/main">📦 Baixar ZIP do repositório</a>
+<h3>Árvore de arquivos</h3><pre id="arvore">Ainda nada puxado.</pre>
+<label>Caminho do arquivo<input id="caminho" value="README.md" autocomplete="off"></label>
+<button id="abrir-arquivo" type="button">👀 Abrir e olhar o código</button>
+<label>Código / diff<textarea id="codigo" rows="14" aria-label="Código aberto ou diff"></textarea></label>
+<label>Branch de proposta<input id="branch-proposta" value="grupo-jornalistas/proposta" autocomplete="off"></label>
+<button id="diff" type="button">🔀 Ver diff branch × proposta</button>
+<button id="proposta" type="button">🌿 Propor branch/PR draft (nunca main, nunca merge sozinho)</button>
+</section>
+<section class="card"><h2>2 · Nuvem Google da pessoa</h2>
+<p>Pré-requisito honesto: para o botão Google funcionar neste site, precisa existir um cliente OAuth Web do Google Cloud com a origem deste site cadastrada. Cole aqui o <b>client_id público</b> (não é senha, não é segredo). Sem isso, o erro é nomeado e demo/local continua.</p>
+<label>Google client_id público<input id="google-client-id" autocomplete="off" placeholder="...apps.googleusercontent.com"></label>
+<button id="google-entrar" type="button">🔐 Entrar com Google (oficial, sem senha aqui)</button>
+<button id="drive-salvar" type="button">☁ Salvar projeto no meu Drive</button>
+<button id="drive-abrir" type="button">☁ Abrir projeto do meu Drive</button>
+<label>Enviar cópia para o e-mail<input id="gmail-para" type="email" autocomplete="off" placeholder="voce@exemplo.com"></label>
+<button id="gmail-enviar" type="button">✉ Enviar cópia pelo meu Gmail</button>
+</section>
+<section class="card"><h2>3 · Local, sem nuvem</h2>
+<button id="exportar-local" type="button">💾 Baixar projeto JSON (sem chave/token)</button>
+<label>Abrir projeto JSON local<input id="importar-local" type="file" accept="application/json,.json"></label>
+<pre id="saida" aria-live="polite"></pre>
+<p>Música sempre funcionando no portal; só desliga se você desligar. Campo no Moto G15: NÃO PROVADO até testar frio.</p></section>
+<div id="music"></div>
+<footer><p>AGPL, sem venda. Gustavo decide. Executor nunca aprova o próprio trabalho.</p></footer>
+<div id="area-destrutiva"><h2>Área destrutiva — longe dos botões de uso</h2><button id="apagar-tela" type="button" onclick="document.getElementById('codigo').value='';document.getElementById('saida').textContent='Tela limpa. Nada apagado no GitHub nem no Drive.'">Limpar só esta tela</button></div>
+<script type="module" src="assets/nuvem.js?v=labs172"></script>
+<p><a href="vibe.html">🎙 Vibe code aberto — voz pt-BR, APIs, plugins e GUI</a></p></body></html>
